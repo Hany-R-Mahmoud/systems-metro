@@ -1,0 +1,22 @@
+.sm-place .sm-place-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; padding: 6px; border: 2px solid var(--ink); border-radius: 10px; background: var(--pale); }
+.sm-place .sm-place-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; padding: 4px 2px; border: 2px solid var(--ink); border-radius: 10px; background: var(--tile); font-size: 13px; line-height: 1.15; text-align: center; transition: transform 140ms; }
+.sm-place .sm-place-tile > svg { width: 30px; height: 30px; flex: none; }
+.sm-place-name { max-width: 100%; overflow-wrap: anywhere; }
+.sm-place-left { font-weight: 700; }
+.sm-place .sm-place-tile.is-used { border-style: dashed; opacity: 0.45; cursor: default; }
+.sm-place .sm-place-tile.sm-play-picked { transform: translateY(-3px); }
+
+/* an open platform: a dashed bay over its edge line, which opens when a piece is held */
+.sm-place .sm-board-node { transition: transform 150ms; }
+.sm-place .sm-board-node.is-empty::before { content: ''; position: absolute; left: 7px; right: 7px; bottom: 5px; border-bottom: 3px solid var(--ink); }
+.sm-place .sm-board-node.is-empty.sm-play-target { transform: scale(1.08); }
+.sm-place .sm-board-node.sm-place-settle { animation: sm-place-settle 180ms ease-out; }
+@keyframes sm-place-settle { from { transform: scale(1.16); } to { transform: scale(1); } }
+
+/* the ghost leaves the board, so it needs the board's hidden rule again */
+.sm-place .sm-play-ghost { scale: 1.08; transition: none; animation: none; }
+.sm-place .sm-play-ghost [hidden] { display: none !important; }
+
+.sm-place-hint { position: absolute; display: flex; align-items: center; gap: 3px; width: max-content; max-width: 112px; padding: 2px 4px; border: 2px dashed var(--ink); border-radius: 8px; background: var(--tile); font-size: 12px; font-weight: 700; line-height: 1.1; text-align: left; pointer-events: none; }
+.sm-place-hint > svg { width: 18px; height: 18px; flex: none; }
+.sm-place-hint > .sm-play-mark { width: 11px; height: 11px; }
