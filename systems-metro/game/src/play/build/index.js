@@ -145,7 +145,9 @@ export function mount(el, { view, case: c, onSubmit }) {
     for (const [id, p] of partOf) {
       const node = board.nodeEl(id);
       const count = Number(build[p.id]);
-      node.dataset.gaAction ??= `node:${id}`; // a name the board gave wins
+      // a locked control has no name, so a scripted player is never offered it
+      if (locked) delete node.dataset.gaAction;
+      else node.dataset.gaAction ??= `node:${id}`; // a name the board gave wins
       node.tabIndex = 0;
       node.setAttribute('aria-disabled', String(locked));
       node.setAttribute('aria-description', describe(p));
@@ -270,6 +272,7 @@ export function mount(el, { view, case: c, onSubmit }) {
     selected = null;
     root.classList.add('bul-locked');
     run.setAttribute('aria-disabled', 'true');
+    delete run.dataset.gaAction;
     paint();
   }
 
