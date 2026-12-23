@@ -97,10 +97,10 @@
    "scope": "K1119, K1120, K1121, K1122"
   },
   {
-   "id": "rfc8446-l11",
-   "publisher": "IETF, RFC 8446 TLS 1.3",
-   "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
-   "version": "August 2018",
+   "id": "rfc9846-l11",
+   "publisher": "IETF, RFC 9846 TLS 1.3",
+   "url": "https://www.rfc-editor.org/rfc/rfc9846.html",
+   "version": "July 2026",
    "summary": "The secure channel between two peers.",
    "scope": "K1123"
   },
@@ -424,7 +424,7 @@
    "boundary": "exact",
    "statement": "TLS protects data on the way between the two ends of one connection: others cannot read it or change it unnoticed.",
    "misconception": "TLS also protects data after it arrives.",
-   "sourceId": "rfc8446-l11",
+   "sourceId": "rfc9846-l11",
    "section": "1. Introduction",
    "dependsOn": []
   },
