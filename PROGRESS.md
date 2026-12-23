@@ -18,6 +18,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 ## Phase notes
 - 2026-12-23: folder prepared from the package (15 data files). Game-Anything 0.1.1 installed at `7c16186727f937c0a5867d16f800a1b27e39d1a5`; `npx ga doctor`: headless runtime PASS, Playwright Chromium present. Images: 0 of 19.
 - 2026-12-23: all four leads reported. Oracles equal the gold keys with 0 differences (lead C: 18 cases; lead D: 41 cases). Contract amendment 2 committed at `6b35a47`.
+- 2026-12-23: contract amendment 3 at `44bdab0` (optional `first` on a step, `accepts(c)` for `build` families, generated content committed only by the dispatcher). Load average 24 with four leads and about 20 workers.
+- 2026-12-23: for the fact review: lead D's line 1 workers read extracts of some RFCs, so section numbers need checking; K129 holds an interpretation the source does not state.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -35,6 +37,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 |---|---|---|---|
 | 2026-12-23 | `lead/b-board` | `3043ccf` | Board plan and template views (documents) |
 | 2026-12-23 | `lead/a-shell` | `778d9cb` | Clarify files, Game-Anything scaffold, skeleton, colour tokens |
+| 2026-12-23 | `lead/b-board` | `1fa9a6a` | Plan review applied, template views version 2 (documents) |
+| 2026-12-23 | `lead/c-sim` | `5aac6e4` | C1: base model engine, oracle, `rush-hour` family; engine equals oracle on 9 gold cases and 200 seeds |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -57,4 +61,5 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 - Wait for lead notes. Merge on `MERGE READY`. Forward owner gate verdicts to lead A.
+- When `systems-metro/tools/build.mjs` reaches `main`: run it after each merge that changes `/content/` and commit `game/content/` and `game/sw.js`.
 - After the first hour: `owf.py usage` on the build folder, numbers to the owner.
