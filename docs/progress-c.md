@@ -36,11 +36,11 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- MERGE READY sent: control fix (536 case screens at 4 sizes, 0 faults), `hideLimit`, `needs`, `rulingLines`, limiter and zones diagrams, gold summary, K7 and K11 notes, and `data-ga-action` names `run`, `minus`, `plus`, `node:<id>` (three families and L04-S09 played by name).
-- Known, not fixed: a long meter wraps "Met" to a second line; locked `run` and `node:*` stay in `legalActions` after Run and do nothing.
-- The dispatcher runs `tools/build.mjs` after the merge. Lead A to call `rulingLines` in `ui/play-host.js`.
-- Line 12: rules, 14 families, three reviews and one fix round done, line check 0 failures, merged into `lead/c-sim`, MERGE READY sent. Six changed boards seen on the phone size only after the fixes.
-- Line 11 (`c/L11`, `../c-sim-L11`): rules, 15 families, three reviews done; fix round running (`docs/briefs/c-fix-L11.md`). Then line check, merge, MERGE READY. Asked lead D whether OpenID Connect Core and MDN are allowed sources; both kept until told otherwise.
-- Readouts: every number on the build board and in its ruling lines has the places of its target, cut toward missing it (0.9899999 against 0.99 reads 0.98). `tests/c/format-check.mjs`: 72324 readouts, 0 faults.
-- Recheck of lines 11 and 12 done: 608 screens, 0 faults, nothing blocks play (`docs/reviews/recheck-L11-L12.md`). `must-wait` cases reordered after it.
-- After both lines: rerun play-by-name when lead B's board names are on `main`. Cause steps of L11-S02, L11-S03, L12-S08 are lead D's.
+- Specs C1 to C3 and lines 11 and 12 are on `main`. Amendment 7 is done on `lead/c-sim`, `MERGE READY` sent: cause steps `crack-cost-cause` (L11-S02), `revoke-window-cause` (L11-S03) and `warm-or-cold-cause` (L12-S08); K1130 cites the cookie standard (draft-ietf-httpbis-rfc6265bis-22, link to update once the RFC is published); new rule K1232 on copies kept started.
+- Build boards after lead B's names and the rounding: 536 case screens at 4 sizes, 12 plays by name, 0 faults; `L04-S09` played by name in the real game. A step button at its limit, and every control after Run, carries no `data-ga-action`.
+- Readouts have the places of their target, cut toward missing it: `tests/c/format-check.mjs`, 72324 readouts, 0 faults.
+- Recheck of lines 11 and 12: 608 screens, nothing blocks play (`docs/reviews/recheck-L11-L12.md`).
+- Known, not lead C's files: 11 points for lead B in the shared note `c-sim-interfaces.md`; the game's ruling sheet covers the Cost row and Run at 390x844.
+- Known, not fixed: a long meter wraps "Met" to a second line.
+- Not checked: real finger drags, a screen reader, Safari, Firefox.
+- When the dispatcher has merged: send the final note, ending `DONE: C`.
