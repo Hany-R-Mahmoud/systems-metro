@@ -63,8 +63,8 @@
   {
    "id": "hash-07-two-salts",
    "answer": [
-    "ana",
-    "bo"
+    "bo",
+    "ana"
    ],
    "rules": [
     "K1105",

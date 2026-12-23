@@ -1,6 +1,13 @@
 const ASK = 'A thief holds these copies, all made before anyone signed out. Sort them.';
 const NAMES = ['Ana', 'Ben', 'Bo', 'Cy', 'Dee', 'Eve', 'Fay', 'Gus', 'Ian', 'Jo', 'Kim', 'Lee', 'Max'];
 
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
+
 function mulberry32(a) {
   return () => {
     a = (a + 0x6D2B79F5) | 0;
@@ -31,7 +38,7 @@ export function board(c) {
       { label: 'Sessions', value: 'end only when deleted' },
       { label: 'API checks tokens', value: checks },
     ],
-    items: c.copies.map((k) => ({ id: k.id, label: k.kind === 'session' ? `${k.who} session ID` : `${k.who} token to ${k.ends}` })),
+    items: c.copies.map((k) => ({ id: k.id, label: k.kind === 'session' ? `${k.who} session ID` : `${k.who} token, ends ${k.ends}` })),
   };
 }
 
@@ -52,6 +59,7 @@ export function generate(seed, tag = 'logout-effect', level = 0) {
   const tooEasy = () => {
     if (new Set(Object.values(solve(c).answer)).size < 2) return true;
     if (c.signedOut.some((who) => !c.copies.some((k) => k.who === who))) return true;
+    if (telling(Object.values(solve(c).answer))) return true;
     if (level !== 1) return false;
     const live = (listed) => c.copies.some((k) => k.kind === 'token' && k.ends > c.now
       && c.signedOut.includes(k.who) && c.listed.includes(k.who) === listed);
@@ -68,7 +76,7 @@ export function generate(seed, tag = 'logout-effect', level = 0) {
     const count = 4 + int(4);
     while (seen.size < count) {
       const who = users[int(users.length)];
-      const ends = int(2) === 0 ? undefined : int(7) === 0 ? now : Math.max(1, now - 15 + int(46));
+      const ends = int(2) === 0 ? undefined : int(7) === 0 ? now : Math.min(99, Math.max(1, now - 15 + int(46)));
       const copy = ends === undefined ? { who, kind: 'session' } : { who, kind: 'token', ends };
       seen.set(`${who} ${ends}`, copy); // no copy appears twice
     }

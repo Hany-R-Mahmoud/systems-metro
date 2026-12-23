@@ -9,7 +9,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 6000,
    "accounts": 20,
    "salts": "each",
@@ -51,7 +51,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 6000,
    "accounts": 20,
    "salts": "one",
@@ -93,7 +93,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 12000,
    "accounts": 10,
    "salts": "none",
@@ -135,7 +135,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 30000,
    "accounts": 1,
    "salts": "each",
@@ -177,7 +177,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 18000,
    "accounts": 5,
    "salts": "each",
@@ -219,7 +219,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 60000,
    "accounts": 20,
    "salts": "each",
@@ -261,7 +261,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 30000,
    "accounts": 2,
    "salts": "one",
@@ -303,7 +303,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 12000,
    "accounts": 5,
    "salts": "each",
@@ -345,7 +345,7 @@
     "K1106",
     "K1107"
    ],
-   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 60000,
    "accounts": 10,
    "salts": "none",

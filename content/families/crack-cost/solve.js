@@ -1,4 +1,4 @@
-const ASK = 'The thief tries the whole word list on every account. Set the hashes needed and the time.';
+const ASK = 'The thief wants every word checked for every account. Set the fewest hashes needed and the time.';
 const WORDS = [6000, 12000, 18000, 30000, 60000];
 const ACCOUNTS = [1, 2, 5, 10, 20];
 const RATES = [10, 20, 50, 100];

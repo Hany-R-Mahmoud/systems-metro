@@ -17,7 +17,7 @@ DEFENCE = {
     "A crafted search link makes the site's own results page run its script.": "escape",
     "A ticket subject runs a script when staff open the ticket list page.": "escape",
     "A profile bio runs code in the browser of each visitor to the profile.": "escape",
-    "An error page prints a web address holding a script, and it runs.": "escape",
+    "An error page shows the address you asked for, and a script in it runs.": "escape",
     "Another site auto-sends a hidden form that changes your account email.": "token",
     "A page elsewhere posts a money transfer while you are signed in to your bank.": "token",
     "A hidden form on some other forum makes your browser follow a user here.": "token",

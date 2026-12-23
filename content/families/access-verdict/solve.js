@@ -6,6 +6,13 @@ const ROLES = {
 const NAMES = ['Ana', 'Ben', 'Cy', 'Dee', 'Eve', 'Fay', 'Gus', 'Ian', 'Jo', 'Kim', 'Lee', 'Max'];
 const LOGINS = { valid: 'login valid', expired: 'login expired' };
 
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
+
 function mulberry32(a) {
   return () => {
     a = (a + 0x6D2B79F5) | 0;
@@ -51,6 +58,7 @@ export function generate(seed, tag = 'access-verdict', level = 0) {
   const tooEasy = () => {
     if (new Set(Object.values(solve(c).answer)).size < 3) return true;
     if (c.people.some((p) => !c.requests.some((r) => r.who === p.name))) return true;
+    if (telling(Object.values(solve(c).answer))) return true;
     if (level !== 1) return false;
     const bad = c.people.filter((p) => p.login !== 'valid');
     return bad.length < 2 || !bad.some((p) => p.role === 'admin');

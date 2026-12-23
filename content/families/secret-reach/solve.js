@@ -12,6 +12,13 @@ const PARTS = [
 ];
 const HOLDERS = 5; // the first five parts may hold secrets
 
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
+
 function mulberry32(a) {
   return () => {
     a = (a + 0x6D2B79F5) | 0;
@@ -62,13 +69,22 @@ export function generate(seed, tag = 'secret-reach', level = 0) {
     // Something is reached, something is not, and level 1 has a chain of three arrows.
     done = far.size > 1 && far.size < size && (level !== 1 || Math.max(...far.values()) >= 3);
   }
+  // Only the pickable list is reordered; the diagram keeps its layout.
+  const others = nodes.filter((n) => n.id !== taken);
+  const far = hops(holds, taken);
+  while (telling(others.map((n) => far.has(n.id)))) {
+    for (let i = others.length - 1; i > 0; i--) {
+      const j = int(i + 1);
+      [others[i], others[j]] = [others[j], others[i]];
+    }
+  }
   return {
     id: `secret-reach-seed-${seed}`, tag, rules: ['K1132'],
     ask: `The thief controls ${nodes.find((n) => n.id === taken).label}. Tap everything they can get into.`,
     nodes, holds, taken,
     board: {
       nodes: nodes.map((n) => (n.id === taken ? { ...n, tag: 'taken' } : n)),
-      others: nodes.filter((n) => n.id !== taken),
+      others,
     },
   };
 }

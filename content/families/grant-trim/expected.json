@@ -8,6 +8,6 @@
   {"id": "gt-same-verb", "answer": ["read-payroll", "add-invoices", "read-refunds"], "rule": "K1131"},
   {"id": "gt-delete-used", "answer": ["delete-orders", "change-carts", "all-payroll"], "rule": "K1131"},
   {"id": "gt-two-broad", "answer": ["all-products", "all-users", "read-users"], "rule": "K1131"},
-  {"id": "gt-long-list", "answer": ["change-payroll", "add-users", "read-orders", "delete-users", "all-reviews", "read-reviews", "add-reviews", "all-payroll"], "rule": "K1131"}
+  {"id": "gt-long-list", "answer": ["change-payroll", "add-users", "read-orders", "delete-users", "all-reviews", "all-payroll"], "rule": "K1131"}
  ]
 }

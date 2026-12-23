@@ -1,4 +1,4 @@
-const ASK = 'Tap everything this user can do.';
+const ASK = 'No role denies anything. Tap everything this user can do.';
 const LABELS = {
   'read-posts': 'read posts', 'edit-posts': 'edit posts', 'delete-posts': 'delete posts', 'read-bills': 'read bills',
   'refund-bills': 'refund bills', 'read-logs': 'read logs', 'add-users': 'add users', 'ban-users': 'ban users',
@@ -13,6 +13,13 @@ const ROLES = {
   Billing: ['read-bills', 'refund-bills'],
 };
 const NAMES = ['Ana', 'Ben', 'Cy', 'Dee', 'Eve', 'Fay', 'Gus', 'Ian', 'Jo', 'Kim', 'Lee', 'Max'];
+
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
 
 function mulberry32(a) {
   return () => {
@@ -58,6 +65,7 @@ export function generate(seed, tag = 'role-grants', level = 0) {
     if (shown.length > 8) return true;
     const can = new Set(held.flatMap((r) => roles[r]));
     if (can.size === shown.length) return true;
+    if (telling(shown.map((a) => can.has(a)))) return true;
     if (level !== 1) return false;
     return !roles[held[0]].some((a) => roles[held[1]].includes(a)) || roles.Admin.every((a) => can.has(a));
   };

@@ -2,9 +2,9 @@
  "family": "csrf-lands",
  "answers": [
   {"id": "cl-none-no-token", "answer": ["post-form", "script"], "rules": ["K1129", "K1130"]},
-  {"id": "cl-lax", "answer": ["link", "get-form"], "rules": ["K1129", "K1130"]},
+  {"id": "cl-lax", "answer": ["get-form", "link"], "rules": ["K1129", "K1130"]},
   {"id": "cl-lax-link", "answer": ["link"], "rules": ["K1129", "K1130"]},
-  {"id": "cl-token-and-get", "answer": ["link", "image"], "rules": ["K1129", "K1130"]},
+  {"id": "cl-token-and-get", "answer": ["image", "link"], "rules": ["K1129", "K1130"]},
   {"id": "cl-strict", "answer": [], "rules": ["K1129", "K1130"]},
   {"id": "cl-lax-safe-get", "answer": [], "rules": ["K1129", "K1130"]},
   {"id": "cl-wide-open", "answer": ["link", "get-form", "image", "frame", "post-form", "script"], "rules": ["K1129", "K1130"]},

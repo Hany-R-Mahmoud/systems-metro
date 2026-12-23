@@ -15,7 +15,7 @@
     "value": {
      "$pick": "$.tlsUser",
      "from": {
-      "true": "TLS",
+      "true": "TLS, ends at the balancer",
       "false": "plain"
      }
     }
@@ -65,7 +65,7 @@
     "value": {
      "$pick": "$.field",
      "from": {
-      "true": "before storing it",
+      "true": "before sending it to the database",
       "false": "no"
      }
     }

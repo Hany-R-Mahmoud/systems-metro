@@ -41,7 +41,7 @@
      "salt": "none"
     }
    ],
-   "note": "Tempting mistake: some rows share only the password.",
+   "note": "Tempting mistake: the password",
    "board": {
     "facts": [
      {
@@ -167,15 +167,15 @@
    },
    "rows": [
     {
-     "id": "bo",
-     "name": "Bo",
-     "password": "kite3",
-     "salt": "q7"
-    },
-    {
      "id": "cy",
      "name": "Cy",
      "password": "moss9",
+     "salt": "q7"
+    },
+    {
+     "id": "bo",
+     "name": "Bo",
+     "password": "kite3",
      "salt": "q7"
     },
     {
@@ -209,12 +209,12 @@
     ],
     "items": [
      {
-      "id": "bo",
-      "label": "Bo: kite3, q7"
-     },
-     {
       "id": "cy",
       "label": "Cy: moss9, q7"
+     },
+     {
+      "id": "bo",
+      "label": "Bo: kite3, q7"
      },
      {
       "id": "dee",
@@ -467,10 +467,10 @@
    },
    "rows": [
     {
-     "id": "ana",
-     "name": "Ana",
+     "id": "cy",
+     "name": "Cy",
      "password": "pear5",
-     "salt": "z9"
+     "salt": "m4"
     },
     {
      "id": "bo",
@@ -479,10 +479,10 @@
      "salt": "z9"
     },
     {
-     "id": "cy",
-     "name": "Cy",
+     "id": "ana",
+     "name": "Ana",
      "password": "pear5",
-     "salt": "m4"
+     "salt": "z9"
     },
     {
      "id": "dee",
@@ -521,16 +521,16 @@
     ],
     "items": [
      {
-      "id": "ana",
-      "label": "Ana: pear5, z9"
+      "id": "cy",
+      "label": "Cy: pear5, m4"
      },
      {
       "id": "bo",
       "label": "Bo: pear5, z9"
      },
      {
-      "id": "cy",
-      "label": "Cy: pear5, m4"
+      "id": "ana",
+      "label": "Ana: pear5, z9"
      },
      {
       "id": "dee",

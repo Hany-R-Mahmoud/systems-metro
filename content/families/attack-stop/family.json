@@ -6,8 +6,8 @@
   "K1128",
   "K1129"
  ],
- "replay": "A seed picks 4 to 6 attacks from a fixed pool of 18, at least one for each defence.",
- "levels": "Six attacks, always with the crafted search link.",
+ "replay": "A seed picks 4 or 5 attacks from a fixed pool of 18, at least one for each defence.",
+ "levels": "Always five attacks, with the crafted search link among them.",
  "view": {
   "facts": {
    "$each": "$.attacks",

@@ -5,7 +5,7 @@
    "If one service is taken over, its permissions and secrets decide how much else falls with it.",
    "Give each service only the actions it needs, on only the resources it needs.",
    "A secret is a key to whatever it opens. Anyone who can read it, or run code that receives it, can use it.",
-   "A secret saved in a code repository is open to everyone who can read the repository. Encoding it does not hide it."
+   "Once a secret is committed, everyone with access to the repository has it, even if it was encoded first."
   ],
   "diagram": {
    "nodes": [

@@ -4,9 +4,9 @@
   "points": [
    "Three common web attacks turn user input or a signed-in browser against the site. Each has its own defence.",
    "SQL injection: input becomes part of a database command. Send values apart from the command, as bound parameters.",
-   "Cross site scripting: input runs as code in someone else's page. Escape user text when it is put into the page.",
+   "Cross site scripting: input runs as code in another person's page. Escape user text to suit the exact place in the page where it goes.",
    "Cross site request forgery: another site makes your browser send a request. Require a token that site cannot read.",
-   "SameSite limits cross-site cookies: Strict never sends them, Lax only on a full-page GET-style navigation, None always.",
+   "SameSite limits cross-site cookies: Strict never sends them, Lax only on a full-page GET-style visit, None sets no limit but needs Secure.",
    "GET requests carry no CSRF token check, so they should never change data."
   ],
   "diagram": {

@@ -10,7 +10,7 @@
   "facts": [
    {
     "label": "Stored with a file",
-    "value": "its own data key, locked by each key named"
+    "value": "its own data key; each key named locks its own copy of it"
    },
    {
     "label": "Event",

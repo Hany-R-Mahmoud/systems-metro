@@ -71,7 +71,7 @@
      },
      {
       "id": "c2",
-      "label": "Ana token to 45"
+      "label": "Ana token, ends 45"
      },
      {
       "id": "c3",
@@ -79,7 +79,7 @@
      },
      {
       "id": "c4",
-      "label": "Bo token to 20"
+      "label": "Bo token, ends 20"
      }
     ]
    }
@@ -153,7 +153,7 @@
      },
      {
       "id": "c2",
-      "label": "Ana token to 45"
+      "label": "Ana token, ends 45"
      },
      {
       "id": "c3",
@@ -161,7 +161,7 @@
      },
      {
       "id": "c4",
-      "label": "Bo token to 20"
+      "label": "Bo token, ends 20"
      }
     ]
    }
@@ -185,13 +185,13 @@
      "id": "c1",
      "who": "Dee",
      "kind": "token",
-     "ends": 40
+     "ends": 41
     },
     {
      "id": "c2",
      "who": "Dee",
      "kind": "token",
-     "ends": 41
+     "ends": 40
     },
     {
      "id": "c3",
@@ -231,11 +231,11 @@
     "items": [
      {
       "id": "c1",
-      "label": "Dee token to 40"
+      "label": "Dee token, ends 41"
      },
      {
       "id": "c2",
-      "label": "Dee token to 41"
+      "label": "Dee token, ends 40"
      },
      {
       "id": "c3",
@@ -320,11 +320,11 @@
     "items": [
      {
       "id": "c1",
-      "label": "Eve token to 90"
+      "label": "Eve token, ends 90"
      },
      {
       "id": "c2",
-      "label": "Fay token to 60"
+      "label": "Fay token, ends 60"
      },
      {
       "id": "c3",
@@ -332,7 +332,7 @@
      },
      {
       "id": "c4",
-      "label": "Gus token to 50"
+      "label": "Gus token, ends 50"
      },
      {
       "id": "c5",
@@ -413,7 +413,7 @@
     "items": [
      {
       "id": "c1",
-      "label": "Jo token to 70"
+      "label": "Jo token, ends 70"
      },
      {
       "id": "c2",
@@ -421,11 +421,11 @@
      },
      {
       "id": "c3",
-      "label": "Lee token to 70"
+      "label": "Lee token, ends 70"
      },
      {
       "id": "c4",
-      "label": "Lee token to 55"
+      "label": "Lee token, ends 55"
      },
      {
       "id": "c5",
@@ -499,11 +499,11 @@
     "items": [
      {
       "id": "c1",
-      "label": "Max token to 75"
+      "label": "Max token, ends 75"
      },
      {
       "id": "c2",
-      "label": "Ian token to 60"
+      "label": "Ian token, ends 60"
      },
      {
       "id": "c3",
@@ -593,19 +593,19 @@
     "items": [
      {
       "id": "c1",
-      "label": "Bo token to 15"
+      "label": "Bo token, ends 15"
      },
      {
       "id": "c2",
-      "label": "Bo token to 95"
+      "label": "Bo token, ends 95"
      },
      {
       "id": "c3",
-      "label": "Ana token to 95"
+      "label": "Ana token, ends 95"
      },
      {
       "id": "c4",
-      "label": "Ana token to 15"
+      "label": "Ana token, ends 15"
      },
      {
       "id": "c5",
@@ -705,7 +705,7 @@
      },
      {
       "id": "c2",
-      "label": "Ana token to 51"
+      "label": "Ana token, ends 51"
      },
      {
       "id": "c3",
@@ -713,7 +713,7 @@
      },
      {
       "id": "c4",
-      "label": "Bo token to 49"
+      "label": "Bo token, ends 49"
      },
      {
       "id": "c5",
@@ -721,11 +721,11 @@
      },
      {
       "id": "c6",
-      "label": "Cy token to 50"
+      "label": "Cy token, ends 50"
      },
      {
       "id": "c7",
-      "label": "Cy token to 99"
+      "label": "Cy token, ends 99"
      }
     ]
    }

@@ -2,10 +2,10 @@
  "id": "L11-S02",
  "card": {
   "points": [
-   "A service stores a slow hash of each password, not the password, so a stolen table does not hand over the passwords.",
+   "A service stores a slow hash, not the password itself. A thief who takes the table still has to guess each password.",
    "A salt is an extra input to the hash, stored beside it, and different for every password.",
    "The same password, salt and cost always give the same stored value. A login computes it again and compares.",
-   "With different salts, a thief has to repeat every guess for each account, and a table prepared in advance is no use.",
+   "With different salts, a thief has to repeat every guess for each account, and preparing a table in advance is not practical.",
    "Repeating the hash many times makes each guess cost that much more, for the thief and for the real login."
   ],
   "diagram": {

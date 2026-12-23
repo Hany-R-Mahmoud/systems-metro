@@ -32,9 +32,9 @@
   {
    "id": "roles-04-overlap",
    "answer": [
-    "read-posts",
     "edit-posts",
-    "delete-posts"
+    "delete-posts",
+    "read-posts"
    ],
    "rules": [
     "K1104"
@@ -65,9 +65,9 @@
   {
    "id": "roles-07-read-and-write",
    "answer": [
-    "read-bills",
     "refund-bills",
-    "read-logs"
+    "read-logs",
+    "read-bills"
    ],
    "rules": [
     "K1104"

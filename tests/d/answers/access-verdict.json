@@ -1,7 +1,7 @@
 {
  "samples": [
-  {"case": "access-01-mixed", "answer": {"r1": "ok", "r2": "403", "r3": "401", "r4": "401"}, "correct": true},
-  {"case": "access-03-boundary-expired", "answer": {"r1": "401", "r2": "401", "r3": "ok", "r4": "403"}, "correct": true},
+  {"case": "access-01-mixed", "answer": {"r1": "401", "r2": "403", "r3": "401", "r4": "ok"}, "correct": true},
+  {"case": "access-03-boundary-expired", "answer": {"r1": "403", "r2": "401", "r3": "ok", "r4": "401"}, "correct": true},
   {"case": "access-02-tempting-403", "answer": {"r1": "401", "r2": "ok", "r3": "ok", "r4": "401"}, "correct": false},
   {"case": "access-03-boundary-expired", "answer": {"r1": "ok", "r2": "ok", "r3": "ok", "r4": "403"}, "correct": false}
  ]

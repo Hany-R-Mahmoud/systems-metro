@@ -3,6 +3,13 @@ const PASSWORDS = ['tea42', 'moss9', 'sun7', 'kite3', 'lamp8', 'pear5', 'blue1',
 const SALTS = ['q7', 'k2', 'm4', 'z9', 't3', 'w8'];
 const askFor = (name) => `Tap every account whose stored hash is the same as ${name}'s.`;
 
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
+
 function mulberry32(a) {
   return () => {
     a = (a + 0x6D2B79F5) | 0;
@@ -57,7 +64,10 @@ export function generate(seed, tag = 'hash-match', level = 0) {
   const fill = level === 1 ? [samePassword, sameSalt] : [samePassword, sameSalt, neither];
   const kinds = [...Array(matches).fill(match), samePassword, sameSalt];
   while (kinds.length < size) kinds.push(pick(fill));
-  const rows = shuffle(kinds.slice(0, size)).map((kind, i) => {
+  let order;
+  do order = shuffle(kinds.slice(0, size));
+  while (telling(order.map((kind) => kind === match)));
+  const rows = order.map((kind, i) => {
     const [password, salt] = kind();
     return { id: names[i].toLowerCase(), name: names[i], password, salt };
   });

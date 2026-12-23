@@ -2,6 +2,13 @@ const ASK = 'Tap every permission to take away so only what the code needs is le
 const VERBS = ['read', 'add', 'change', 'delete'];
 const THINGS = ['products', 'orders', 'payroll', 'reviews', 'invoices', 'users', 'carts', 'refunds'];
 
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
+
 function mulberry32(a) {
   return () => {
     a = (a + 0x6D2B79F5) | 0;
@@ -41,8 +48,11 @@ export function generate(seed, tag = 'grant-trim', level = 0) {
       .filter((g, i, list) => list.findIndex((x) => x.verb === g.verb && x.thing === g.thing) === i)),
   ];
   const size = Math.max(calls.length + same.length - fixed.length + 1, 5) + int(level === 1 ? 3 : 4);
-  const grants = shuffled([...calls, ...spare.slice(0, size - calls.length)])
-    .map(({ verb, thing }) => ({ id: `${verb}-${thing}`, verb, thing }));
+  let grants;
+  do {
+    grants = shuffled([...calls, ...spare.slice(0, size - calls.length)])
+      .map(({ verb, thing }) => ({ id: `${verb}-${thing}`, verb, thing }));
+  } while (telling(grants.map((g) => calls.some((c) => c.verb === g.verb && c.thing === g.thing))));
   const shown = shuffled(calls);
   const does = shown.map((c) => `${c.verb}s ${c.thing}`).join(', ');
   return { id: `grant-trim-seed-${seed}`, tag, rules: ['K1131'], ask: ASK, calls: shown, grants, board: { does } };

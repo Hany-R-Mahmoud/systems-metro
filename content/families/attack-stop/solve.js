@@ -17,7 +17,7 @@ const POOL = {
     CRAFTED_LINK,
     'A ticket subject runs a script when staff open the ticket list page.',
     'A profile bio runs code in the browser of each visitor to the profile.',
-    'An error page prints a web address holding a script, and it runs.',
+    'An error page shows the address you asked for, and a script in it runs.',
   ],
   token: [
     'Another site auto-sends a hidden form that changes your account email.',
@@ -28,6 +28,13 @@ const POOL = {
     "A different site's page submits a new delivery address to your store.",
   ],
 };
+
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
 
 function mulberry32(a) {
   return () => {
@@ -48,17 +55,19 @@ export function solve({ attacks }) {
 export function generate(seed, tag = 'attack-stop', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
-  const count = level === 1 ? 6 : 4 + int(3);
+  const count = level === 1 ? 5 : 4 + int(2);
   const rest = Object.values(POOL).flat();
   const take = (from) => rest.splice(rest.indexOf(from[int(from.length)]), 1)[0];
   // One per defence first, then any.
   const texts = level === 1 ? [take([CRAFTED_LINK]), take(POOL.param), take(POOL.token)]
     : Object.values(POOL).map(take);
   while (texts.length < count) texts.push(take(rest));
-  for (let i = texts.length - 1; i > 0; i--) {
-    const j = int(i + 1);
-    [texts[i], texts[j]] = [texts[j], texts[i]];
-  }
+  do {
+    for (let i = texts.length - 1; i > 0; i--) {
+      const j = int(i + 1);
+      [texts[i], texts[j]] = [texts[j], texts[i]];
+    }
+  } while (telling(texts.map(defenceOf)));
   const c = { id: `attack-stop-seed-${seed}`, tag, ask: ASK, attacks: texts.map((text, i) => ({ id: 'abcdef'[i], text })) };
   return { ...c, rules: solve(c).rules };
 }

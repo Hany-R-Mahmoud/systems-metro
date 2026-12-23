@@ -23,7 +23,7 @@
     "aud": "billing",
     "ends": 5
    },
-   "note": "Tempting mistake: the signature is not the only check.",
+   "note": "Tempting mistake: a good signature",
    "board": {
     "facts": [
      {

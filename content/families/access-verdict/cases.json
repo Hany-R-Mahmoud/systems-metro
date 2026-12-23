@@ -40,7 +40,7 @@
    "requests": [
     {
      "id": "r1",
-     "who": "Ana",
+     "who": "Cy",
      "action": "read"
     },
     {
@@ -55,7 +55,7 @@
     },
     {
      "id": "r4",
-     "who": "Cy",
+     "who": "Ana",
      "action": "read"
     }
    ],
@@ -86,7 +86,7 @@
     "items": [
      {
       "id": "r1",
-      "label": "Ana: read"
+      "label": "Cy: read"
      },
      {
       "id": "r2",
@@ -98,7 +98,7 @@
      },
      {
       "id": "r4",
-      "label": "Cy: read"
+      "label": "Ana: read"
      }
     ]
    }
@@ -230,7 +230,7 @@
    "requests": [
     {
      "id": "r1",
-     "who": "Max",
+     "who": "Ana",
      "action": "delete"
     },
     {
@@ -245,7 +245,7 @@
     },
     {
      "id": "r4",
-     "who": "Ana",
+     "who": "Max",
      "action": "delete"
     }
    ],
@@ -272,7 +272,7 @@
     "items": [
      {
       "id": "r1",
-      "label": "Max: delete"
+      "label": "Ana: delete"
      },
      {
       "id": "r2",
@@ -284,7 +284,7 @@
      },
      {
       "id": "r4",
-      "label": "Ana: delete"
+      "label": "Max: delete"
      }
     ]
    }
@@ -554,12 +554,12 @@
    "requests": [
     {
      "id": "r1",
-     "who": "Ben",
+     "who": "Cy",
      "action": "export"
     },
     {
      "id": "r2",
-     "who": "Cy",
+     "who": "Ben",
      "action": "export"
     },
     {
@@ -596,11 +596,11 @@
     "items": [
      {
       "id": "r1",
-      "label": "Ben: export"
+      "label": "Cy: export"
      },
      {
       "id": "r2",
-      "label": "Cy: export"
+      "label": "Ben: export"
      },
      {
       "id": "r3",

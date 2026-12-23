@@ -4,7 +4,7 @@
   "points": [
    "After a login the service needs a way to recognise the next request without asking for the password again.",
    "Server session: the cookie holds only an ID. The server looks up a record, and deleting the record ends the session.",
-   "Self-contained token: the token itself says who you are and until when. The API accepts it without asking the issuer.",
+   "Self-contained token: it says who you are and until when. The API checks it itself, without asking the issuer.",
    "A token is refused from its end time on. Cancelling it sooner needs an extra check, such as a list of cancelled tokens."
   ],
   "diagram": {

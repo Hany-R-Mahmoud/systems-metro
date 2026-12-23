@@ -5,6 +5,13 @@ const ASKS = {
 };
 const NAMES = ['Invoice', 'Report', 'Payroll', 'Scan', 'Photo', 'Ledger', 'Memo', 'Claim'];
 
+// Items that come grouped by answer, or in a repeating turn, give the answer away.
+function telling(seq) {
+  const kinds = new Set(seq).size;
+  if (kinds < 2 || kinds === seq.length || seq.length < 4) return false;
+  return seq.filter((x, i) => i && x !== seq[i - 1]).length === kinds - 1 || seq.every((x, i) => x === seq[i % kinds]);
+}
+
 function mulberry32(a) {
   return () => {
     a = (a + 0x6D2B79F5) | 0;
@@ -46,7 +53,9 @@ export function generate(seed, tag = 'key-reach', level = 0) {
       keys: shuffled(['A', 'B', 'C']).slice(0, 1 + int(2)).sort(),
     }));
     event = type === 'data-key' ? { type, file: files[int(files.length)].id } : { type, keys: lost };
-  } while (new Set(Object.values(solve({ files, event }).answer)).size < 2);
+    const answers = Object.values(solve({ files, event }).answer);
+    if (new Set(answers).size > 1 && !telling(answers)) break;
+  } while (true);
 
   const which = `wrapping key${lost.length > 1 ? 's' : ''} ${lost.join(' and ')}`;
   const text = {
@@ -56,6 +65,6 @@ export function generate(seed, tag = 'key-reach', level = 0) {
   }[type];
   return {
     id: `key-reach-seed-${seed}`, tag, rules: ['K1126'], ask: ASKS[type], files, event,
-    board: { event: text, items: files.map((f) => ({ id: f.id, label: `${f.name}: ${f.keys.join('+')}` })) },
+    board: { event: text, items: files.map((f) => ({ id: f.id, label: `${f.name}: ${f.keys.join(', ')}` })) },
   };
 }

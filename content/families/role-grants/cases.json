@@ -8,7 +8,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Reader": [
      "read-posts"
@@ -89,7 +89,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Reader": [
      "read-posts"
@@ -155,7 +155,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Reader": [
      "read-posts"
@@ -175,12 +175,12 @@
    ],
    "actions": [
     {
-     "id": "read-posts",
-     "label": "read posts"
-    },
-    {
      "id": "edit-posts",
      "label": "edit posts"
+    },
+    {
+     "id": "read-posts",
+     "label": "read posts"
     },
     {
      "id": "read-bills",
@@ -223,7 +223,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Editor": [
      "read-posts",
@@ -245,8 +245,8 @@
    ],
    "actions": [
     {
-     "id": "read-posts",
-     "label": "read posts"
+     "id": "read-bills",
+     "label": "read bills"
     },
     {
      "id": "edit-posts",
@@ -257,8 +257,8 @@
      "label": "delete posts"
     },
     {
-     "id": "read-bills",
-     "label": "read bills"
+     "id": "read-posts",
+     "label": "read posts"
     },
     {
      "id": "refund-bills",
@@ -297,7 +297,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Reader": [
      "read-posts"
@@ -378,7 +378,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Reader": [
      "read-posts"
@@ -445,7 +445,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Billing": [
      "read-bills",
@@ -466,8 +466,8 @@
    ],
    "actions": [
     {
-     "id": "read-bills",
-     "label": "read bills"
+     "id": "edit-posts",
+     "label": "edit posts"
     },
     {
      "id": "refund-bills",
@@ -478,8 +478,8 @@
      "label": "read logs"
     },
     {
-     "id": "edit-posts",
-     "label": "edit posts"
+     "id": "read-bills",
+     "label": "read bills"
     },
     {
      "id": "read-posts",
@@ -514,7 +514,7 @@
    "rules": [
     "K1104"
    ],
-   "ask": "Tap everything this user can do.",
+   "ask": "No role denies anything. Tap everything this user can do.",
    "roles": {
     "Editor": [
      "read-posts",

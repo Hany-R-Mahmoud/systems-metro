@@ -50,8 +50,8 @@
      "$pick": "$.code",
      "from": {
       "fresh": "fresh",
-      "used": "already used",
-      "expired": "after its time"
+      "used": "already used; the app then shows an error",
+      "expired": "after its time; the app then shows an error"
      }
     }
    },
@@ -68,21 +68,25 @@
    "nodes": [
     {
      "id": "browser",
+     "at": [0, 1],
      "piece": "client",
      "label": "Browser"
     },
     {
      "id": "app",
+     "at": [1, 1],
      "piece": "service",
      "label": "App server"
     },
     {
      "id": "auth",
+     "at": [1, 0],
      "piece": "gateway",
      "label": "Auth server"
     },
     {
      "id": "api",
+     "at": [2, 1],
      "piece": "service",
      "label": {
       "$pick": "$.what",
@@ -97,19 +101,23 @@
    "links": [
     {
      "from": "browser",
-     "to": "app"
+     "to": "app",
+     "both": true
     },
     {
      "from": "browser",
-     "to": "auth"
+     "to": "auth",
+     "both": true
     },
     {
      "from": "app",
-     "to": "auth"
+     "to": "auth",
+     "both": true
     },
     {
      "from": "app",
-     "to": "api"
+     "to": "api",
+     "both": true
     }
    ]
   },

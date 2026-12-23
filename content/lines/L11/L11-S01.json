@@ -5,7 +5,7 @@
    "A protected service answers two questions in order: who is asking, then what that caller may do.",
    "No valid proof of who you are, such as a missing or expired login, gets the answer 401.",
    "A caller with a valid login but without the permission gets the answer 403.",
-   "Roles are bundles of permissions. A user may do everything any of their roles grants, and nothing that none of them grants."
+   "Roles are bundles of permissions. Where roles only grant, a user may do all that any of their roles grants, and nothing else."
   ],
   "diagram": {
    "nodes": [

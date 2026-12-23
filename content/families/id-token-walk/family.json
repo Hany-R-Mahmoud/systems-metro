@@ -28,7 +28,7 @@
     "value": "ends {$.board.ends}, nonce {$.idToken.nonce}, signature good"
    },
    {
-    "label": "It holds",
+    "label": "ID token holds",
     "value": "{$.board.holds}"
    },
    {
@@ -62,15 +62,18 @@
    "links": [
     {
      "from": "browser",
-     "to": "app"
+     "to": "app",
+     "both": true
     },
     {
      "from": "app",
-     "to": "auth"
+     "to": "auth",
+     "both": true
     },
     {
      "from": "app",
-     "to": "info"
+     "to": "info",
+     "both": true
     }
    ]
   },
