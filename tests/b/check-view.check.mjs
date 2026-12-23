@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkView } from './check-view.mjs';
+
+const read = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+const view = (f) => read(`./views/${f}.json`);
+const FAMILIES = ['cache-aside', 'lru-evict', 'ttl-fresh', 'availability'];
+
+test('gold views pass, broken views and station cards are reported', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sm-view-'));
+  const put = (name, data) => writeFile(join(dir, name), JSON.stringify(data));
+  try {
+    for (const name of FAMILIES) {
+      await put('family.json', await view(name));
+      await put('cases.json', await read(`../../data/cases/${name}.json`));
+      await put('expected.json', await read(`../../data/expected/${name}.json`));
+      assert.deepEqual(await checkView(dir), [], name);
+    }
+    const file = await view('availability');
+    file.view.dials[0].label = 'x'.repeat(25);
+    file.view.expect.parts[0].availability = '$solved.availability';
+    file.view.bins = [];
+    await put('family.json', file);
+    const problems = (await checkView(dir)).join('\n');
+    assert.match(problems, /view\.bins is not a field of dial/);
+    assert.match(problems, /over 24 characters/);
+    assert.match(problems, /a string with 4 decimals/);
+
+    const nodes = Array.from({ length: 7 }, (_, i) => ({ id: `n${i}`, piece: 'service', label: i ? 'App' : 'A long node name' }));
+    await put('station.json', { id: 'L01-S01', card: { diagram: { nodes, links: [{ from: 'n0', to: 'gone' }] } } });
+    const card = (await checkView(join(dir, 'station.json'))).join('\n');
+    assert.match(card, /over 12 characters/);
+    assert.match(card, /unknown node "gone"/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

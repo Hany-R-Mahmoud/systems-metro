@@ -21,7 +21,7 @@
 |---|---|---|
 | w1 pieces | 1 | 0 |
 | w2 board | 1 | 0 |
-| w3 play core | 1 (running) | 0 |
+| w3 play core | 1 | 0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -41,6 +41,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- w3 (frame, mover, test page, `check-view`) reports: review, commit on `b/w3`, merge, remove its worktree.
-- Make worktrees `b-board-w4` and `b-board-w5`, launch `docs/briefs/b-w4.md` (`order`) and `b-w5.md` (`mark`), then MERGE READY.
-- Later: the board's own words move from `board.js` to `play/strings.js` or a map the shell can replace.
+- Wave 2 and most of wave 3 run together: w4 `order`, w5 `mark`, w6 `trace`, w7 `place`, w8 `connect`, each in `.worktrees/b-board-<id>`. When one reports: review, commit on its branch, merge, remove its worktree. MERGE READY once `order` and `mark` are in.
+- Then w9 `sort` and w10 `dial`, briefs to write in the shape of `docs/briefs/b-template.md`.
+- Then w11: keyboard and phone pass over all seven, and the board's own words moved out of `board.js` so the shell can replace them.
