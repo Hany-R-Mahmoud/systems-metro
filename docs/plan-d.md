@@ -50,7 +50,7 @@ export function generate(seed, tag) // a new case in the shape of cases.json, id
 export function accepts(c)     // optional: other right answers, a list in the template's shape
 ```
 
-- `generate(seed)` takes an unsigned 32-bit integer, uses a small seeded generator in the file (mulberry32), no `Math.random`, no dates. It never returns an unanswerable or trivial case, and a dial never starts on its answer. At least 60 distinct cases over seeds 0 to 199, counted with `id`, `note` and `ask` removed; 20 are enough for a family over a fixed set of facts, and `replay` says so.
+- `generate(seed)` takes an unsigned 32-bit integer, uses a small seeded generator in the file (mulberry32), no `Math.random`, no dates. It never returns an unanswerable or trivial case, and a dial never starts on its answer. At least 60 distinct cases over seeds 0 to 199, counted with `id`, `note` and `ask` removed; 20 are enough for a family over a fixed set of facts, and `replay` says so with the word "fixed".
 - For a family over a fixed set of facts, the item texts live in a pool in `solve.js`. The oracle keeps its own table keyed on the exact item text, or decides from a property stated in the case, never on an item id. It is written from the rules, not copied from `solve.js`.
 - Numbers: integers where possible. Decimals are strings computed exactly (scaled BigInt or integer arithmetic; Python `Fraction` or `Decimal`).
 

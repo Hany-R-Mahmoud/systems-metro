@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "aside-read-miss", "answer": { "parts": [["read-cache", "read-store", "add-to-cache", "return"]], "flags": { "cachedAtEnd": true } }, "correct": true },
+  { "case": "through-update", "answer": { "parts": [["write-cache", "write-store"]], "flags": { "cachedAtEnd": true } }, "correct": true },
+  { "case": "aside-update", "answer": { "parts": [["write-store", "invalidate-cache"]], "flags": { "cachedAtEnd": false } }, "correct": true },
+  { "case": "aside-update", "answer": { "parts": [["invalidate-cache", "write-store"]], "flags": { "cachedAtEnd": false } }, "correct": false },
+  { "case": "aside-read-miss", "answer": { "parts": [["read-cache", "read-store", "return"]], "flags": { "cachedAtEnd": false } }, "correct": false },
+  { "case": "aside-update", "answer": { "parts": [["write-store", "invalidate-cache"]], "flags": { "cachedAtEnd": true } }, "correct": false }
+ ]
+}
