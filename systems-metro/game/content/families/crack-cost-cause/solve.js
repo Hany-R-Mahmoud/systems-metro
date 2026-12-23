@@ -19,12 +19,22 @@ const passes = (c) => (c.salts === 'each' ? c.accounts : c.salts === 'mixed' ? c
 const loginMs = (c, n) => (1000 * n) / c.serverK;
 const thiefSeconds = (c, n) => (c.wordsK * passes(c) * n) / c.thiefM;
 
+// Rounded down: the limits are whole, so a time short of its limit never shows as reaching it.
+const spell = (seconds) => {
+  const s = Math.floor(seconds);
+  return [s >= 60 && `${Math.floor(s / 60)} min`, (s % 60 || !s) && `${s % 60} s`].filter(Boolean).join(' ');
+};
+
 export function judge(c, answer) {
   const n = answer?.repeats;
   if (!Number.isInteger(n) || n < 1 || n > TOP) return { correct: false };
   const login = loginMs(c, n) <= c.maxMs;
   const thief = thiefSeconds(c, n) >= c.minMinutes * 60;
-  return { correct: login && thief, login, thief };
+  const notes = [
+    `A login takes ${Math.ceil(loginMs(c, n))} ms, ${c.maxMs} ms allowed.`,
+    `The thief needs ${spell(thiefSeconds(c, n))}, at least ${c.minMinutes} min asked.`,
+  ];
+  return { correct: login && thief, login, thief, notes };
 }
 
 const counts = () => Array.from({ length: TOP }, (_, i) => i + 1);
@@ -41,12 +51,6 @@ export function solve(c) {
 }
 
 export const accepts = (c) => solve(c).accepts;
-
-// Rounded down: the limits are whole, so a time short of its limit never shows as reaching it.
-const spell = (seconds) => {
-  const s = Math.floor(seconds);
-  return s % 60 ? `${s} s` : `${s / 60} min`;
-};
 
 export function replay(c, answer) {
   const n = answer?.repeats ?? 1;

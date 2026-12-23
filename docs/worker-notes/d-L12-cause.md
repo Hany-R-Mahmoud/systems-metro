@@ -15,3 +15,5 @@ Open:
 
 - The reduced-motion replay table heads its first column "Read" (shared `play` strings, not owned here); for requests that word is wrong. Other cause steps with a request strip share it.
 - `systems-metro/game/content/` does not list the new family yet; it is not edited here.
+
+Later (lead C): `judge` returns `notes`, two outcome sentences for the ruling, as lead D's brief asks.

@@ -399,6 +399,13 @@ function checkCause(family, meta, mod, cases, where, keyed) {
       need(extremes.length >= 2 && !byExtremes.every(Boolean), 'fewer than 2 extremes, or all of them right', c);
       byExtremes.forEach((v, i) => { alwaysRight[i] = (alwaysRight[i] ?? true) && v; });
       need(MALFORMED.every((a) => mod.judge(c, a).correct === false), 'judge takes a malformed answer', c);
+      // A cause step's ruling says what the answer caused.
+      if (family.endsWith('-cause')) {
+        need([...accepted, answers[1]].every((a) => {
+          const { notes } = mod.judge(c, a);
+          return isList(notes) && notes.length >= 1 && notes.length <= 2 && notes.every((n) => isText(n) && n.length <= 90);
+        }), 'judge notes are not 1 or 2 texts of at most 90 characters', c);
+      }
       if (!all) return;
       const right = all.filter((_, i) => rest[i]); // what is left of the verdicts is all
       need(right.length > 0 && right.length * 3 <= all.length, 'no possible answer is right, or over a third are', c);
