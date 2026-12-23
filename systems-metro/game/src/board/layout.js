@@ -449,8 +449,8 @@ export function layout(diagram, { width, height, extra = [] }) {
       id: z.id,
       x,
       y,
-      width: Math.min(width - 1, Math.max(...member.map((r) => r.x1)) + 7) - x,
-      height: Math.min(height - 1, Math.max(...member.map((r) => r.y1)) + 6) - y,
+      width: Math.max(0, Math.min(width - 1, Math.max(...member.map((r) => r.x1)) + 7) - x), // 0 in a box not laid out yet
+      height: Math.max(0, Math.min(height - 1, Math.max(...member.map((r) => r.y1)) + 6) - y),
     };
   });
   wanted.forEach((l, i) => {
