@@ -82,7 +82,7 @@
    "storeCapacity": {
     "label": "Counter capacity",
     "unit": "req/s",
-    "fail": "The counter nodes can take {limit} req/s and {actual} reports arrive."
+    "fail": "The counter nodes can take {actual} req/s and {limit} reports arrive."
    },
    "latency": {
     "label": "Added time",
