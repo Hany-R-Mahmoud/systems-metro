@@ -1,0 +1,8 @@
+{ "samples": [
+  {"case": "timeout-cut-cause-01", "answer": {"timeout": 250}, "correct": true},
+  {"case": "timeout-cut-cause-03", "answer": {"timeout": 350}, "correct": true},
+  {"case": "timeout-cut-cause-07", "answer": {"timeout": 640}, "correct": true},
+  {"case": "timeout-cut-cause-02", "answer": {"timeout": 1500}, "correct": false},
+  {"case": "timeout-cut-cause-03", "answer": {"timeout": 340}, "correct": false},
+  {"case": "timeout-cut-cause-01", "answer": {"timeout": 410}, "correct": false}
+]}
