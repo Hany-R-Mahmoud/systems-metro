@@ -42,7 +42,8 @@
 | w17 line 4 findings and cause steps | 1 | 0 |
 | w18 lead C's board points | 2 | 0 |
 | w22 board keeps its arrangement, names and rings | 1 (running) | 0 |
-| w20 lead C's template points | 1 (running) | 0 |
+| w20 lead C's template points | 1 | 0 |
+| w23 swiping on cards scrolls, picking does not move the screen | 1 (running) | 0 |
 | w21 the last picture of a replay stays | 1 (running) | 0 |
 | w19 rest of line 4's cause steps | 1 | 0 |
 

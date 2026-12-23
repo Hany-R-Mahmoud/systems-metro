@@ -25,7 +25,7 @@ async function withPage({ f, c }, size, run) {
 
 const node = (page, id) => page.locator(`#host .sm-board-node[data-id="${id}"]`);
 const stop = (page, i) => page.locator('#host .sm-play-stop').nth(i);
-const crosses = (page) => page.locator('#host .sm-play-mark[aria-label="Wrong"]').count();
+const crosses = (page) => page.locator('#host .sm-trace-walks .sm-play-mark[aria-label="Wrong"]').count();
 const said = (page, pattern) => page.waitForFunction((p) => new RegExp(p).test(document.querySelector('.sm-play-live').textContent), pattern);
 
 /** Buttons that cover each other, and the walk rows running into the board. */
