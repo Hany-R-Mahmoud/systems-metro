@@ -51,8 +51,8 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - For the owner: `line-13.png` has a drawing defect at the upper left of the ring (one track missing, ragged stubs, broken outline). It needs a new picture; the game uses it as it is until then.
 - At publish time `og:image` needs the full address.
 - `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
-- a-core is merged (921adf4): 49 of 49 unit checks, spec-check lint and the assets check pass, no retired-theme words left.
-- Running: a-core2 (`.worktrees/a-shell-core`, branch `a/core`): amendment 4 in the shell, the card diagram, and the screens not yet tried.
+- a-core and a-core2 are merged: 53 of 53 unit checks. Amendment 4 is in the shell; the replay path has not run in a browser yet.
+- Running: a-pics (`.worktrees/a-shell-core`, `a/core`, port 4315): places for the second picture batch, how to play, the final replay signal. a-offline (`.worktrees/a-shell-off`, `a/off`, port 4316): later pictures offline, update bar and offline checks, button words.
 - Then the style gate. It needs lead B's `mark` template and lead D's L04-S05 on `main`; until then the play screen can only show the stub or `rush-hour`.
 - Tell the dispatcher that `node systems-metro/tools/build.mjs` can join its merge steps.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.
