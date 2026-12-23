@@ -5,7 +5,9 @@
 - [x] C1: model engine in `systems-metro/game/src/sim/`
 - [x] C2: `build` template in `systems-metro/game/src/play/build/`
 - [x] C3: model extensions, line 13 scenarios, last station of lines 3, 4, 5, 6, 7 and 9
-- [ ] Merged into `main` by the dispatcher
+- [x] C1 to C3 merged into `main` by the dispatcher
+- [x] Lines 11 and 12 whole, with their three cause steps
+- [x] Every cause step outside line 4 played as a new player; new replay drawings seen on a phone
 
 ## Phase notes
 - 2026-12-23: started; spec, contract and amendment 1 read.
@@ -17,6 +19,7 @@
 
 ## Rounds
 - c-oracle 1, c-redteam 1, c-engine 2 (second: amendment 2 shapes), c-oracle-ext 1, c-engine-ext 1, c-build 1, c-fam-1 to 4: 1 each, c-review 1, c-fix 1, c-level 1, c-board 1
+- After C3: c-actions 1, build control names 2 (second: no name at a limit), readout rounding 1, line 11: build 1, reviews 3, fix 1; line 12: build 1, reviews 3, fix 1; screen recheck 1, rerun 1; cause steps 1 each and one wording fix; sources 2; play and look runs: no fix rounds of their own
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -36,10 +39,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- On `main`: specs C1 to C3, lines 11 and 12 with their three cause steps, the browser reruns, and the findings from playing 12 cause steps.
-- Ready on `lead/c-sim`, `MERGE READY` sent: findings from the 8 cause steps of lines 9 and 10, a sample of the ruling sentences, and lead C's own three (`docs/worker-notes/c-cause-play.md`, `c-cause-play-L1112.md`); plainer words in L11-S03 and L12-S08 and in rules K1107, K1118, K1227 and K1232.
-- Not seen on a screen: the ruling with those four rule texts, and the last label change in `warm-or-cold-cause` ("After a request"). They need the content built on `main`.
-- Known, not lead C's files: the points for lead B in the shared note `c-sim-interfaces.md`, and the lists per lead in `c-cause-play.md`.
+- Nothing open for lead C. The last commit holds only notes; the dispatcher merges it.
 - Update the K1130 link when draft-ietf-httpbis-rfc6265bis is published as an RFC.
-- Not checked: real finger drags, a screen reader, Safari, Firefox.
-- Last: the final note, ending `DONE: C`, once this is merged.
+- For lead B and lead D: `docs/worker-notes/c-cause-play.md`, last section first; for lead B also the shared note `c-sim-interfaces.md`.
+- Not checked anywhere: real finger drags, a screen reader, Safari, Firefox.
