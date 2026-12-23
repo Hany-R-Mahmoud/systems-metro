@@ -42,6 +42,7 @@
 | w17 line 4 findings and cause steps | 1 | 0 |
 | w18 lead C's board points | 2 | 0 |
 | w22 board keeps its arrangement, names and rings | 1 | 0 |
+| w27 the player steps the replay and can see it again | waits for w24 | 0 |
 | w26 links never share a line, the ring stays through the ruling, one "more below" sign | 1 (running) | 0 |
 | w20 lead C's template points | 1 | 0 |
 | w24 `links` in frames, replay headings, chosen room, the end stays readable | 1 (running) | 0 |
@@ -74,6 +75,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
 - Lead A's four points (`docs/worker-notes/a-full.md`): the scroll after the ruling is in w24 (before the gate); the cut card of L02-S07 step 1 is in w23 (before the gate); labels on cards are w25 (`docs/briefs/b-w25.md`), starts when w26 is merged, does not hold the gate, needed before the final check; after the gate: move the `place` rules after the ruling from lead A's `ui.css` (the `.sm-place` lines under "the spent pieces") into `place/place.css`, then tell lead A to delete the copy.
 - On `main` 9a8d86c the every-picture check finds 92 faults, all node badges 5 to 8 px below the board in `quorum-pick-cause` and `vector-order-cause` (208 replays checked): in w26, before the gate.
+- w27 (`docs/briefs/b-w27.md`): the player steps every picture, "See it again" from the ruling. Starts when w24 is merged (same files), before the gate. MERGE READY names the actions `step`, `skip`, `next`, `replay` and the timing for leads A and C.
 - After the gate: the 10 small points of lines 2 to 8 and the 9 of lines 9 and 10 in `docs/worker-notes/c-cause-play.md` (lead B's tables).
 - Full rerun only with a load average under 20 (`uptime`): lead D's check timed out once under load.
 - Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
