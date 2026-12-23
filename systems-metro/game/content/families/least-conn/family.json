@@ -1,0 +1,16 @@
+{
+ "family": "least-conn",
+ "template": "mark",
+ "rules": ["K306", "K307"],
+ "replay": "A seed varies the open counts and the order in which requests arrive and connections close.",
+ "levels": "Four servers, six arrivals, two closes or more, one turning the busiest server into the least busy.",
+ "view": {
+  "facts": [
+   { "label": "Policy", "value": "Least connections" },
+   { "label": "Open now", "value": "$.board.open" }
+  ],
+  "strips": [{ "label": "What happens, in order", "items": "$.board.strip" }],
+  "items": { "$each": "$.servers", "item": { "id": "$item.id", "label": { "$pick": "$item.id", "from": { "a": "Server A", "b": "Server B", "c": "Server C", "d": "Server D" } }, "piece": "service" } },
+  "parts": { "$each": "$.board.arrivals", "item": { "label": "$item", "max": 1 } }
+ }
+}

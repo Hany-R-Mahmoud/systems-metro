@@ -32,17 +32,26 @@ export function solve(c) {
   return { answer, rule, callers };
 }
 
-export function generate(seed, tag = 'stampede-guard') {
+export function generate(seed, tag = 'stampede-guard', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
-  const guard = ['none', 'lock', 'serve-stale'][int(3)];
-  // At least 100, so there are enough distinct arrival times before the refill for any size.
-  const loadMs = 100 + 10 * int(31);
-  const waitLimitMs = 10 * (1 + int(loadMs / 10));
-  const size = 3 + int(8);
+  const hard = level === 1;
+  const guard = hard ? ['lock', 'serve-stale'][int(2)] : ['none', 'lock', 'serve-stale'][int(3)];
+  // At least 100 (150 at level 1), so there are enough distinct arrival times before the refill for any size.
+  const loadMs = hard ? 150 + 10 * int(26) : 100 + 10 * int(31);
+  // Level 1: one caller waits exactly the limit and an earlier one waits longer.
+  const atLimit = hard ? 20 + 10 * int(loadMs / 10 - 3) : 0;
+  const waitLimitMs = hard ? loadMs - atLimit : 10 * (1 + int(loadMs / 10));
+  const size = hard ? 10 + int(3) : 3 + int(8);
   // At least two callers before the refill and at least one at or after it.
   const late = 1 + int(Math.min(3, size - 2));
   const times = new Set([0]);
+  // Level 1 also has a caller at the very moment the new value is cached.
+  if (hard) {
+    if (guard === 'lock') times.add(atLimit).add(10 * (1 + int(atLimit / 10 - 1)));
+    while (times.size < size - late) times.add(10 * (1 + int(loadMs / 10 - 1)));
+    times.add(loadMs);
+  }
   while (times.size < size - late) times.add(10 * (1 + int(loadMs / 10 - 1)));
   while (times.size < size) times.add(loadMs + 10 * int(12));
   const boardNote = {

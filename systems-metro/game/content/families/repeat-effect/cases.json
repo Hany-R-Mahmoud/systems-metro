@@ -1,0 +1,511 @@
+{
+ "family": "repeat-effect",
+ "replay": "A seed varies the starting notes and stock, the requests, how often each arrives and their order.",
+ "cases": [
+  {
+   "id": "repeat-effect-01-plain",
+   "tag": "repeat-effect",
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 3,
+   "stockStart": 6,
+   "log": [
+    {
+     "op": "post",
+     "times": 3
+    },
+    {
+     "op": "put",
+     "times": 2,
+     "value": 9
+    },
+    {
+     "op": "get",
+     "times": 2
+    },
+    {
+     "op": "patch",
+     "times": 1,
+     "add": 2
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "POST /notes",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "PUT stock = 9",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "GET /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PATCH stock +2",
+      "sub": "\u00d71"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repeat-effect-02-mixed",
+   "tag": "repeat-effect",
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 4,
+   "stockStart": 10,
+   "log": [
+    {
+     "op": "post",
+     "times": 3
+    },
+    {
+     "op": "delete",
+     "times": 2,
+     "note": 2
+    },
+    {
+     "op": "put",
+     "times": 3,
+     "value": 5
+    },
+    {
+     "op": "patch",
+     "times": 2,
+     "add": 2
+    },
+    {
+     "op": "get",
+     "times": 4
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "POST /notes",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "DELETE /notes/2",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PUT stock = 5",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "PATCH stock +2",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "GET /notes",
+      "sub": "\u00d74"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repeat-effect-03-delete-again-boundary",
+   "tag": "repeat-effect",
+   "rules": [
+    "K208",
+    "K209"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 5,
+   "stockStart": 4,
+   "log": [
+    {
+     "op": "delete",
+     "times": 1,
+     "note": 3
+    },
+    {
+     "op": "get",
+     "times": 2
+    },
+    {
+     "op": "delete",
+     "times": 3,
+     "note": 3
+    },
+    {
+     "op": "put",
+     "times": 2,
+     "value": 7
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "DELETE /notes/3",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "GET /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "DELETE /notes/3",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "PUT stock = 7",
+      "sub": "\u00d72"
+     }
+    ]
+   },
+   "note": "Boundary: deleting the same note again changes nothing."
+  },
+  {
+   "id": "repeat-effect-04-patch-mistake",
+   "tag": "repeat-effect",
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 2,
+   "stockStart": 3,
+   "log": [
+    {
+     "op": "patch",
+     "times": 3,
+     "add": 3
+    },
+    {
+     "op": "get",
+     "times": 2
+    },
+    {
+     "op": "post",
+     "times": 2
+    },
+    {
+     "op": "put",
+     "times": 1,
+     "value": 12
+    },
+    {
+     "op": "patch",
+     "times": 3,
+     "add": 1
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "PATCH stock +3",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "GET /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "POST /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PUT stock = 12",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "PATCH stock +1",
+      "sub": "\u00d73"
+     }
+    ]
+   },
+   "note": "Tempting mistake: counting a repeated POST or PATCH once."
+  },
+  {
+   "id": "repeat-effect-05-put-overwrites",
+   "tag": "repeat-effect",
+   "rules": [
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 3,
+   "stockStart": 8,
+   "log": [
+    {
+     "op": "patch",
+     "times": 3,
+     "add": 2
+    },
+    {
+     "op": "put",
+     "times": 2,
+     "value": 4
+    },
+    {
+     "op": "patch",
+     "times": 2,
+     "add": -1
+    },
+    {
+     "op": "post",
+     "times": 2
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "PATCH stock +2",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "PUT stock = 4",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PATCH stock -1",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "POST /notes",
+      "sub": "\u00d72"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repeat-effect-06-two-deletes",
+   "tag": "repeat-effect",
+   "rules": [
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 6,
+   "stockStart": 12,
+   "log": [
+    {
+     "op": "delete",
+     "times": 2,
+     "note": 1
+    },
+    {
+     "op": "delete",
+     "times": 3,
+     "note": 4
+    },
+    {
+     "op": "post",
+     "times": 2
+    },
+    {
+     "op": "patch",
+     "times": 4,
+     "add": -2
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "DELETE /notes/1",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "DELETE /notes/4",
+      "sub": "\u00d73"
+     },
+     {
+      "label": "POST /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PATCH stock -2",
+      "sub": "\u00d74"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repeat-effect-07-gets",
+   "tag": "repeat-effect",
+   "rules": [
+    "K208",
+    "K209"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 2,
+   "stockStart": 9,
+   "log": [
+    {
+     "op": "get",
+     "times": 4
+    },
+    {
+     "op": "post",
+     "times": 4
+    },
+    {
+     "op": "delete",
+     "times": 1,
+     "note": 2
+    },
+    {
+     "op": "put",
+     "times": 3,
+     "value": 9
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "GET /notes",
+      "sub": "\u00d74"
+     },
+     {
+      "label": "POST /notes",
+      "sub": "\u00d74"
+     },
+     {
+      "label": "DELETE /notes/2",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "PUT stock = 9",
+      "sub": "\u00d73"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repeat-effect-08-patch-then-put",
+   "tag": "repeat-effect",
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 4,
+   "stockStart": 5,
+   "log": [
+    {
+     "op": "patch",
+     "times": 2,
+     "add": 3
+    },
+    {
+     "op": "put",
+     "times": 1,
+     "value": 10
+    },
+    {
+     "op": "patch",
+     "times": 1,
+     "add": 3
+    },
+    {
+     "op": "get",
+     "times": 2
+    },
+    {
+     "op": "delete",
+     "times": 2,
+     "note": 4
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "PATCH stock +3",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PUT stock = 10",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "PATCH stock +3",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "GET /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "DELETE /notes/4",
+      "sub": "\u00d72"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repeat-effect-09-split-posts",
+   "tag": "repeat-effect",
+   "rules": [
+    "K209",
+    "K210"
+   ],
+   "ask": "Set what the server holds after every copy arrives.",
+   "notesStart": 3,
+   "stockStart": 7,
+   "log": [
+    {
+     "op": "post",
+     "times": 2
+    },
+    {
+     "op": "delete",
+     "times": 1,
+     "note": 1
+    },
+    {
+     "op": "post",
+     "times": 1
+    },
+    {
+     "op": "delete",
+     "times": 2,
+     "note": 1
+    },
+    {
+     "op": "patch",
+     "times": 3,
+     "add": -1
+    }
+   ],
+   "board": {
+    "log": [
+     {
+      "label": "POST /notes",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "DELETE /notes/1",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "POST /notes",
+      "sub": "\u00d71"
+     },
+     {
+      "label": "DELETE /notes/1",
+      "sub": "\u00d72"
+     },
+     {
+      "label": "PATCH stock -1",
+      "sub": "\u00d73"
+     }
+    ]
+   }
+  }
+ ]
+}

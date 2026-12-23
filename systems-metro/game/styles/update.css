@@ -43,3 +43,10 @@
   background: var(--concrete);
   color: var(--ink);
 }
+
+/* The offline screen's picture (src/ui/offline.js). */
+.sm-offline-picture {
+  max-width: min(360px, 100%);
+  max-height: 40dvh;
+  border-radius: var(--radius);
+}

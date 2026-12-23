@@ -1,0 +1,36 @@
+{
+  "family": "place-wide",
+  "template": "place",
+  "view": {
+    "facts": [{ "label": "App copies", "value": "{$.copies}" }, { "label": "Reads", "value": "Mostly repeats" }],
+    "diagram": {
+      "nodes": [
+        { "id": "user", "piece": "client", "label": "User" },
+        { "id": "front", "slot": true },
+        { "id": "app", "piece": "service", "label": "App", "count": "$.copies" },
+        { "id": "hot", "slot": true },
+        { "id": "db", "piece": "database", "label": "Database" },
+        { "id": "buffer", "slot": true },
+        { "id": "worker", "piece": "worker", "label": "Worker" },
+        { "id": "files", "piece": "store", "label": "Files" },
+        { "id": "near", "slot": true }
+      ],
+      "links": [
+        { "from": "user", "to": "front" }, { "from": "front", "to": "app" }, { "from": "app", "to": "hot" }, { "from": "app", "to": "db" },
+        { "from": "app", "to": "buffer" }, { "from": "buffer", "to": "worker" }, { "from": "worker", "to": "files" }, { "from": "files", "to": "near" }
+      ],
+      "zones": [{ "id": "data", "label": "Data", "nodes": ["hot", "db"] }]
+    },
+    "tiles": [
+      { "piece": "balancer", "label": "Balancer" },
+      { "piece": "cache", "label": "Cache", "count": 2 },
+      { "piece": "queue", "label": "Queue" },
+      { "piece": "cdn", "label": "CDN" },
+      { "piece": "search", "label": "Search" },
+      { "piece": "lock", "label": "Lock" }
+    ],
+    "expect": "$solved.slots"
+  },
+  "cases": [{ "id": "wide-01", "ask": "Fill the platforms: share the load, hold slow work, and cache the hot data.", "copies": 3 }],
+  "expected": [{ "id": "wide-01", "slots": { "front": "balancer", "hot": "cache", "buffer": "queue", "near": "cache" } }]
+}
