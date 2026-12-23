@@ -1,0 +1,28 @@
+{
+ "family": "crack-cost-cause",
+ "template": "dial",
+ "rules": ["K1105", "K1106", "K1107"],
+ "replay": "A seed varies the word list, the accounts, the salting, both hash speeds and both time limits.",
+ "levels": "Some accounts have their own salt and the rest share one, and at most 5 counts work.",
+ "view": {
+  "facts": [
+   { "label": "Word list", "value": "{$.wordsK} thousand, all tried" },
+   { "label": "Accounts", "value": "{$.accounts}" },
+   { "label": "Salts", "value": "$.board.salts" },
+   { "label": "Login server", "value": "{$.serverK} thousand hashes a second" },
+   { "label": "Thief", "value": "{$.thiefM} million hashes a second" },
+   { "label": "One repeat", "value": "one hash, for a login and for each guess" }
+  ],
+  "diagram": {
+   "nodes": [
+    { "id": "user", "piece": "client", "label": "User" },
+    { "id": "app", "piece": "service", "label": "Login server" },
+    { "id": "db", "piece": "database", "label": "Salt and hash" },
+    { "id": "thief", "piece": "client", "label": "Thief's copy" }
+   ],
+   "links": [{ "from": "user", "to": "app" }, { "from": "app", "to": "db" }, { "from": "db", "to": "thief", "dashed": true }]
+  },
+  "dials": [{ "id": "repeats", "label": "Repeats, thousands", "min": 1, "max": 100, "step": 1, "start": 1 }],
+  "replay": {}
+ }
+}
