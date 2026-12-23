@@ -52,9 +52,13 @@
     const { mount } = await import(`${dir}/index.js`);
     const host = document.getElementById('host');
     const family = { family: f, template: file.template, view: file.view };
+    // only when asked, so the other checks still get their ruling at once
+    const extra = query.has('replay') ? await import(`/tests/b/views/${f}.replay.js`) : null;
     const dev = {
       submits: [],
       verdict: null,
+      ended: null,
+      frames: extra?.replay(c) ?? [],
       shell: [...document.body.children],
       expected: plain(expectedFor(family, c, module.solve(c))),
     };
@@ -62,11 +66,15 @@
       family,
       view: file.view,
       case: c,
-      onSubmit(answer) {
+      async onSubmit(answer) {
         dev.submits.push(structuredClone(answer));
         dev.verdict = judge({ family, module, case: c, answer });
         out.textContent = `${dev.verdict.correct ? 'correct' : 'wrong'} ${JSON.stringify(answer)}`;
-        dev.handle.reveal(dev.verdict.expected);
+        if (extra) {
+          dev.ended = await dev.handle.replay(extra.replay(c, answer));
+          if (!dev.ended.ended) return;
+        }
+        dev.handle.reveal(dev.verdict.expected, dev.verdict);
       },
     });
     window.__dev = dev;

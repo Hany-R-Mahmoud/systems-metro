@@ -426,7 +426,14 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       frame.setFlags(answer.flags);
       draw();
     },
-    reveal(expected) {
+    replay(frames) { lock(); return frame.replay(frames, { name: `${family.family}, case ${c.id}`, called: picks[parts.findIndex((p) => p.ordered)] }); },
+    reveal(expected, result) {
+      if (expected === undefined) {
+        lock();
+        frame.judged(result);
+        if (tiles && parts.length > 1) result?.parts?.forEach((ok, i) => { trays[i]?.head.querySelector('.sm-play-mark')?.remove(); trays[i]?.head.append(markIcon(ok)); });
+        return;
+      }
       const lists = wrapped ? expected.parts : [expected];
       key = lists.map((e, i) => ({ list: plain(e), ordered: e?.orderMatters ?? parts[i].ordered === true }));
       locked = true;
