@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bindView, expectedFor, plain } from '../../systems-metro/game/src/play/answer.js';
+import { checkFrames } from '../../systems-metro/game/src/play/replay.js';
 
 const TEMPLATES = {
   order: ['tiles', 'repeat', 'parts'],
@@ -15,7 +16,7 @@ const TEMPLATES = {
   mark: ['items', 'pickable', 'max', 'parts'],
   dial: ['dials'],
 };
-const COMMON = ['ask', 'facts', 'strips', 'diagram', 'flags', 'expect'];
+const COMMON = ['ask', 'facts', 'strips', 'replay', 'diagram', 'flags', 'expect'];
 const PIECES = 'client dns cdn balancer gateway service cache database replica queue worker store search lock clock monitor zone'.split(' ');
 
 const isList = Array.isArray;
@@ -61,6 +62,48 @@ function checkDiagram(say, d) {
   return { nodes, links };
 }
 
+function checkReplayView(say, bound) {
+  const r = bound.replay;
+  if (!isMap(r)) return say('replay must be a map');
+  for (const k of Object.keys(r)) if (!['strip', 'room', 'label', 'ends', 'named'].includes(k)) say(`replay.${k} is not a field`);
+  const strip = r.strip ?? 0;
+  if (!Number.isInteger(strip) || strip < 0 || strip >= Math.max(1, bound.strips.length)) say(`replay.strip ${strip} is not a strip`);
+  if (r.room !== undefined && !(Number.isInteger(r.room) && r.room >= 1)) say('replay.room must be a whole number of 1 or more');
+  if (r.label !== undefined && typeof r.label !== 'string') say('replay.label must be text');
+  if (r.ends !== undefined && !(isList(r.ends) && r.ends.length === 2 && r.ends.every((x) => typeof x === 'string'))) say('replay.ends must be two texts');
+  if (r.named !== undefined && bound.items && !bound.items.some((x) => x.id === r.named)) say(`replay.named "${r.named}" is not an item`);
+  return undefined;
+}
+
+/** What the template returns when the player has moved nothing. */
+function emptyAnswer(template, bound) {
+  const core = (part) => {
+    if (template === 'trace') return [part?.start ?? bound.start];
+    if (template === 'place' || template === 'sort') return {};
+    if (template === 'dial') return Object.fromEntries(bound.dials.map((d) => [d.id, d.decimals ? Number(d.start).toFixed(d.decimals) : d.start]));
+    return [];
+  };
+  if (bound.parts === undefined && !bound.flags.length) return core();
+  const flags = Object.fromEntries(bound.flags.map((f) => [f.id, Boolean(f.start)]));
+  return { parts: (bound.parts ?? [undefined]).map(core), ...(bound.flags.length ? { flags } : {}) };
+}
+
+/** Runs the family's own replay on the right answer and on an empty one. */
+function checkReplay(say, family, c, module, keys) {
+  const bound = bindView(family, c);
+  const right = keys.length ? plain(keys[0].key) : module.accepts?.(structuredClone(c))?.[0];
+  for (const [what, answer] of [['the right answer', right], ['an empty answer', emptyAnswer(family.template, bound)]]) {
+    if (answer === undefined) continue;
+    try {
+      const frames = module.replay(structuredClone(c), structuredClone(answer));
+      checkFrames(frames, { bound, name: family.family });
+      if (!frames.length) say(`replay on ${what}: no frames`);
+    } catch (err) {
+      say(`replay on ${what}: ${err.message}`);
+    }
+  }
+}
+
 function problemsFor(family, c, keys) {
   const out = [];
   const say = (msg) => out.push(msg);
@@ -79,6 +122,8 @@ function problemsFor(family, c, keys) {
   if (bound.facts.length > 3 && bound.strips.length > 1 && (bound.parts?.length ?? 0) > 3) {
     say('phone fit: at most two of facts over 3, strips over 1 and parts over 3');
   }
+
+  if (bound.replay !== undefined) checkReplayView(say, bound);
 
   let nodes = [];
   let links = [];
@@ -252,6 +297,7 @@ export async function checkView(path) {
         (module?.accepts?.(structuredClone(c)) ?? []).forEach((key, i) => keys.push({ name: `accepts ${i + 1}`, key }));
       }
       for (const msg of problemsFor(family, c, keys)) out.push(`${c.id}: ${msg}`);
+      if (module?.replay) checkReplay((msg) => out.push(`${c.id}: ${msg}`), family, c, module, keys);
     } catch (err) {
       out.push(`${c.id}: ${err.message}`);
     }

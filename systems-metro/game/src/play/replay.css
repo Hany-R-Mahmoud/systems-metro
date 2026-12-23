@@ -1,0 +1,50 @@
+/* The replay after Run. Loaded by play.css. */
+.sm-play.is-replay > .sm-play-work, .sm-play.is-replay > .sm-play-side, .sm-play.is-replay .sm-play-stops { display: none; }
+.sm-replay { display: flex; flex: 1 1 0; flex-direction: column; gap: 10px; min-height: 0; grid-area: 2 / 1 / 3 / -1; }
+.sm-replay-stage { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; min-height: 0; overflow: auto; }
+
+.sm-replay-shelfbox { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.sm-play .sm-replay-label { font-weight: 700; font-size: 17px; }
+.sm-replay-incoming { display: flex; justify-content: flex-end; gap: 6px; width: 100%; height: 78px; padding: 0 9px; }
+.sm-replay-incoming > .sm-replay-tile { width: 76px; height: 76px; border-style: dashed; box-shadow: none; }
+.sm-replay-shelf { display: flex; justify-content: center; gap: 6px; width: 100%; padding: 6px; border: 3px solid var(--ink); border-top-width: 0; border-bottom-width: 9px; border-radius: 0 0 14px 14px; background: var(--pale); }
+.sm-replay-shelf.is-full { box-shadow: 0 0 0 4px var(--line), 0 0 0 6px var(--ink); }
+.sm-replay-slot { display: flex; flex: 1 1 0; min-width: 0; height: 84px; border: 2px dashed var(--ink); border-radius: 10px; }
+.sm-replay-slot > .sm-replay-tile { flex: 1; margin: -2px; }
+.sm-replay-ends { display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 13px; }
+
+.sm-replay-tile { display: flex; flex-direction: column; flex: none; align-items: center; justify-content: center; gap: 2px; min-width: 0; height: 84px; padding: 3px; border: 3px solid var(--ink); border-radius: 10px; background: var(--tile); box-shadow: 0 2px 0 var(--ink); font-size: 13px; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.sm-replay-tile.is-short { font-size: 34px; }
+.sm-replay-tile > svg { width: 30px; height: 30px; flex: none; }
+
+.sm-replay-out { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+.sm-replay-pair { display: flex; gap: 8px; padding: 8px; border: 2px solid var(--ink); border-radius: 14px; }
+.sm-replay-pair.is-landed { border-width: 4px; padding: 6px; }
+.sm-replay-side { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sm-replay-side .sm-replay-tile, .sm-replay-spot { width: 80px; }
+.sm-replay-spot { position: relative; z-index: 1; height: 84px; border-radius: 10px; }
+.sm-replay-spot:empty { border: 2px dashed var(--ink); }
+.sm-replay-side.is-call .sm-replay-tile { background: var(--pale); box-shadow: none; }
+.sm-replay-tile.is-none { font-size: 13px; font-weight: 400; }
+.sm-replay-caption { font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+.sm-replay-board { position: relative; flex: 1 1 0; width: 100%; min-height: 220px; }
+
+.sm-play .sm-replay-note { flex: none; min-height: 2.6em; font-size: 17px; font-weight: 700; text-align: center; }
+.sm-replay-controls { display: flex; flex: none; justify-content: center; gap: 10px; padding: 0 5px 5px; }
+.sm-play .sm-replay-button { flex: 1 1 0; max-width: 220px; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-weight: 700; font-size: 17px; }
+.sm-play .sm-replay-button.is-main { background: var(--ink); color: var(--tile); }
+
+.sm-play .sm-replay-asked { font-size: 17px; font-weight: 700; }
+.sm-replay-scroll { width: 100%; max-width: 620px; max-height: 100%; min-height: 0; overflow: auto; }
+.sm-replay-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sm-replay-table th, .sm-replay-table td { padding: 5px 6px; border-bottom: 2px solid var(--ink); text-align: left; vertical-align: middle; }
+.sm-replay-table td:first-child { font-weight: 700; font-size: 17px; text-align: center; }
+.sm-replay-cell { white-space: nowrap; }
+.sm-replay-cell .sm-replay-tile { display: inline-flex; min-width: 30px; height: 34px; margin-right: 4px; vertical-align: middle; font-size: 15px; box-shadow: none; }
+.sm-replay-cell .sm-replay-tile > svg { display: none; }
+
+.sm-play-strip-item.is-lit { background: var(--ink); color: var(--tile); }
+.sm-play .sm-play-verdict { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 6px; border: 3px solid var(--ink); border-radius: 8px; font-weight: 700; }
+.sm-play-verdict .sm-play-mark { width: 22px; height: 22px; }
+.sm-play-stop > .sm-play-stop-mark { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; padding: 2px; border: 2px solid var(--ink); border-radius: 50%; background: var(--tile); }

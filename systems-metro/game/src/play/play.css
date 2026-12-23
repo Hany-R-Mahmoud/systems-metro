@@ -1,3 +1,4 @@
+@import url('replay.css');
 /* The frame and the mover. Colour tokens come from the page (contract section 8). */
 .sm-play {
   position: relative;
