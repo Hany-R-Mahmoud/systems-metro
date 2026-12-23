@@ -29,6 +29,7 @@ export function mount(el, { view, case: c, onSubmit }) {
   for (const p of parts) build[p.id] ??= p.kind === 'toggle' ? false : p.min;
   let selected = null;
   let locked = false;
+  let revealed = false;
 
   const host = make('div', 'bul-host', el); // the size container the layout queries
   const root = make('div', 'bul-root', host);
@@ -99,23 +100,34 @@ export function mount(el, { view, case: c, onSubmit }) {
     const meta = view.checks?.[check.id] ?? {};
     make('span', 'bul-mark', row).setAttribute('aria-hidden', 'true');
     make('span', 'bul-name', row, meta.label ?? check.id);
+    row.dataset.check = check.id;
     rows[check.id] = {
-      row, label: meta.label ?? check.id, unit: meta.unit ?? '',
+      row, label: meta.label ?? check.id, unit: meta.unit ?? '', hideLimit: meta.hideLimit, needs: meta.needs,
       state: make('strong', 'bul-state', row),
       numbers: make('span', 'bul-numbers', row),
     };
+  }
+
+  // A check that needs a part which is absent is neither met nor missed.
+  function status(check) {
+    const needs = rows[check.id]?.needs;
+    if (needs && !Number(build[needs])) return 'not used';
+    return check.ok ? 'met' : 'not met';
   }
 
   function paintMeters(checks = last.checks) {
     for (const check of checks) {
       const meter = rows[check.id];
       if (!meter) continue;
-      meter.row.classList.toggle('bul-ok', check.ok);
-      meter.state.textContent = check.ok ? 'Met' : 'Not met';
+      const now = status(check);
+      meter.row.classList.toggle('bul-ok', now === 'met');
+      meter.row.classList.toggle('bul-off', now === 'not used');
+      meter.state.textContent = now[0].toUpperCase() + now.slice(1);
       if (check.actual === undefined) continue;
       const [actual, limit] = compare(check);
-      const target = `${check.op === '<=' ? 'at most' : 'at least'} ${limit} ${meter.unit}`;
-      meter.numbers.textContent = `${actual} (${target.trim()})`;
+      const target = `${check.op === '<=' ? 'at most' : 'at least'} ${limit} ${meter.unit}`.trim();
+      const shown = meter.hideLimit && !revealed ? `${actual} ${meter.unit}`.trim() : `${actual} (${target})`;
+      meter.numbers.textContent = now === 'not used' ? '' : shown;
     }
   }
 
@@ -187,26 +199,36 @@ export function mount(el, { view, case: c, onSubmit }) {
 
     stepper.classList.remove('is-docked');
     if (stepper.parentNode !== area) area.append(stepper);
-    const box = area.getBoundingClientRect();
-    const node = target.getBoundingClientRect();
+    // The shell may be scaling the board (docs/template-views.md section 10), so rects are taken back
+    // to layout pixels inside the area, the unit of `offsetWidth` and `style.left`.
+    const outer = area.getBoundingClientRect();
+    const kx = outer.width / area.offsetWidth || 1;
+    const ky = outer.height / area.offsetHeight || 1;
+    const local = (element) => {
+      const r = element.getBoundingClientRect();
+      const [left, right] = [r.left, r.right].map((x) => (x - outer.left) / kx);
+      const [top, bottom] = [r.top, r.bottom].map((y) => (y - outer.top) / ky);
+      return { left, right, top, bottom };
+    };
+    const node = local(target);
     const wide = stepper.offsetWidth;
     const tall = stepper.offsetHeight;
     // Margins hold the count, mark and badge that stick out of a node, shown now or not.
     const taken = [
-      ...[...area.querySelectorAll('.sm-board-node')].map((n) => [n.getBoundingClientRect(), 13, 9, 15]),
-      ...[...area.querySelectorAll('.sm-board-link-name, .sm-board-zone-name')].map((n) => [n.getBoundingClientRect(), 0, 0, 0]),
+      ...[...area.querySelectorAll('.sm-board-node')].map((n) => [local(n), 13, 9, 15]),
+      ...[...area.querySelectorAll('.sm-board-link-name, .sm-board-zone-name')].map((n) => [local(n), 0, 0, 0]),
     ].map(([r, side, above, below]) => ({ left: r.left - side, right: r.right + side, top: r.top - above, bottom: r.bottom + below }));
-    const free = ([x, y]) => x >= box.left && x + wide <= box.right && y >= box.top && y + tall <= box.bottom
+    const free = ([x, y]) => x >= 0 && x + wide <= area.offsetWidth && y >= 0 && y + tall <= area.offsetHeight
       && !taken.some((o) => o.left < x + wide && o.right > x && o.top < y + tall && o.bottom > y);
-    const xs = [node.left + (node.width - wide) / 2, node.left, node.right - wide];
-    const middle = node.top + (node.height - tall) / 2;
+    const xs = [(node.left + node.right - wide) / 2, node.left, node.right - wide];
+    const middle = (node.top + node.bottom - tall) / 2;
     const spot = [
       ...[node.bottom + 16, node.top - tall - 10].flatMap((y) => xs.map((x) => [x, y])),
       [node.right + 14, middle], [node.left - wide - 14, middle],
     ].find(free);
     if (spot) {
-      stepper.style.left = `${spot[0] - box.left}px`;
-      stepper.style.top = `${spot[1] - box.top}px`;
+      stepper.style.left = `${spot[0]}px`;
+      stepper.style.top = `${spot[1]}px`;
     } else {
       stepper.classList.add('is-docked');
       dock.append(stepper);
@@ -225,11 +247,11 @@ export function mount(el, { view, case: c, onSubmit }) {
       ? dir > 0
       : Math.min(part.max, Math.max(part.min, build[part.id] + dir * (part.step ?? 1)));
     if (next === build[part.id]) return;
+    const before = Object.fromEntries(last.checks.map((k) => [k.id, status(k)]));
     build[part.id] = next;
-    const before = Object.fromEntries(last.checks.map((k) => [k.id, k.ok]));
     refresh();
-    const changed = last.checks.filter((k) => k.ok !== before[k.id])
-      .map((k) => ` ${rows[k.id].label} ${k.ok ? 'met' : 'not met'}.`);
+    const changed = last.checks.filter((k) => status(k) !== before[k.id])
+      .map((k) => ` ${rows[k.id].label} ${status(k)}.`);
     const said = part.kind === 'toggle' ? (next ? 'added' : 'removed') : next;
     live.textContent = `${part.label}: ${said}.${changed.join('')}`;
   }
@@ -313,9 +335,10 @@ export function mount(el, { view, case: c, onSubmit }) {
       lock();
       // `result` is a report, or a judge result that carries one.
       const checks = result?.checks ?? result?.report?.checks ?? report(c, { ...build }).checks;
+      revealed = true;
       paintMeters(checks);
       root.classList.add('bul-revealed');
-      live.textContent = checks.map((k) => `${rows[k.id]?.label ?? k.id} ${k.ok ? 'met' : 'not met'}.`).join(' ');
+      live.textContent = checks.map((k) => `${rows[k.id]?.label ?? k.id} ${status(k)}.`).join(' ');
     },
   };
 }
