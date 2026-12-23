@@ -1,0 +1,95 @@
+{
+ "family": "wal-commit",
+ "template": "order",
+ "rules": [
+  "K526",
+  "K527",
+  "K528",
+  "K529"
+ ],
+ "replay": "A seed varies the commit mode and the times of the flush, the page write and the crash.",
+ "levels": "Asynchronous commit or an early page writer, with the crash 1 ms from a flush or a reply.",
+ "view": {
+  "facts": [
+   {
+    "label": "Commit mode",
+    "value": {
+     "$pick": "$.mode",
+     "from": {
+      "sync": "synchronous",
+      "async": "asynchronous"
+     }
+    }
+   },
+   {
+    "label": "Reply takes",
+    "value": "2 ms to reach the client"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Planned, in ms",
+    "items": [
+     {
+      "label": "Change in memory",
+      "sub": "{$.changeMs} ms"
+     },
+     {
+      "label": "Log flush due",
+      "sub": "{$.flushMs} ms"
+     },
+     {
+      "label": "Page writer due",
+      "sub": "{$.pageMs} ms"
+     },
+     {
+      "label": "Power fails",
+      "sub": "{$.crashMs} ms"
+     }
+    ]
+   }
+  ],
+  "tiles": [
+   {
+    "id": "change",
+    "label": "Change in memory",
+    "piece": "cache"
+   },
+   {
+    "id": "flush",
+    "label": "Flush log to disk",
+    "piece": "store"
+   },
+   {
+    "id": "ok",
+    "label": "Client told saved",
+    "piece": "client"
+   },
+   {
+    "id": "page",
+    "label": "Write data page",
+    "piece": "database"
+   },
+   {
+    "id": "crash",
+    "label": "Power fails",
+    "piece": "clock"
+   },
+   {
+    "id": "redo",
+    "label": "Replay the log",
+    "piece": "worker"
+   },
+   {
+    "id": "new",
+    "label": "Row reads new",
+    "piece": "database"
+   },
+   {
+    "id": "old",
+    "label": "Row reads old",
+    "piece": "database"
+   }
+  ]
+ }
+}

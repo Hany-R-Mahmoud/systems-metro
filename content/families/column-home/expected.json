@@ -1,0 +1,126 @@
+{
+ "family": "column-home",
+ "answers": [
+  {
+   "id": "column-home-01",
+   "answer": {
+    "c1": "pair",
+    "c2": "one",
+    "c3": "two",
+    "c4": "one",
+    "c5": "three"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-ch-fact-of-a-fact",
+   "answer": {
+    "c1": "pair",
+    "c2": "one",
+    "c3": "three",
+    "c4": "two",
+    "c5": "one"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-ch-in-the-middle",
+   "answer": {
+    "c1": "three",
+    "c2": "one",
+    "c3": "pair",
+    "c4": "one",
+    "c5": "two"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-04",
+   "answer": {
+    "c1": "two",
+    "c2": "pair",
+    "c3": "one",
+    "c4": "three",
+    "c5": "one",
+    "c6": "pair"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-05",
+   "answer": {
+    "c1": "three",
+    "c2": "two",
+    "c3": "pair",
+    "c4": "one",
+    "c5": "pair",
+    "c6": "one"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-06",
+   "answer": {
+    "c1": "pair",
+    "c2": "two",
+    "c3": "three",
+    "c4": "one",
+    "c5": "two",
+    "c6": "one"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-07",
+   "answer": {
+    "c1": "two",
+    "c2": "three",
+    "c3": "pair",
+    "c4": "two",
+    "c5": "three",
+    "c6": "pair"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-08",
+   "answer": {
+    "c1": "three",
+    "c2": "two",
+    "c3": "pair",
+    "c4": "two",
+    "c5": "pair"
+   },
+   "rules": [
+    "K514"
+   ]
+  },
+  {
+   "id": "column-home-09",
+   "answer": {
+    "c1": "three",
+    "c2": "pair",
+    "c3": "two",
+    "c4": "pair",
+    "c5": "three"
+   },
+   "rules": [
+    "K514"
+   ]
+  }
+ ]
+}

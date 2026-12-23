@@ -1,0 +1,157 @@
+{
+ "family": "engine-read",
+ "answers": [
+  {
+   "id": "engine-read-01",
+   "answer": {
+    "parts": [
+     [
+      "root",
+      "in2",
+      "lf3"
+     ]
+    ]
+   },
+   "rules": [
+    "K504"
+   ]
+  },
+  {
+   "id": "engine-read-er-read-everything",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f2",
+      "f1"
+     ]
+    ]
+   },
+   "rules": [
+    "K520",
+    "K521"
+   ]
+  },
+  {
+   "id": "engine-read-er-deleted-on-top",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f3"
+     ]
+    ]
+   },
+   "rules": [
+    "K520",
+    "K521"
+   ]
+  },
+  {
+   "id": "engine-read-04",
+   "answer": {
+    "parts": [
+     [
+      "mem"
+     ]
+    ]
+   },
+   "rules": [
+    "K520",
+    "K521"
+   ]
+  },
+  {
+   "id": "engine-read-05",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f1"
+     ]
+    ]
+   },
+   "rules": [
+    "K520",
+    "K521"
+   ]
+  },
+  {
+   "id": "engine-read-06",
+   "answer": {
+    "parts": [
+     [
+      "root",
+      "in2",
+      "lf3"
+     ]
+    ]
+   },
+   "rules": [
+    "K504"
+   ]
+  },
+  {
+   "id": "engine-read-07",
+   "answer": {
+    "parts": [
+     [
+      "root",
+      "in1",
+      "lf2"
+     ]
+    ]
+   },
+   "rules": [
+    "K504"
+   ]
+  },
+  {
+   "id": "engine-read-08",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f3",
+      "f1"
+     ]
+    ]
+   },
+   "rules": [
+    "K520",
+    "K521"
+   ]
+  },
+  {
+   "id": "engine-read-09",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f3",
+      "f2"
+     ]
+    ]
+   },
+   "rules": [
+    "K520",
+    "K521"
+   ]
+  },
+  {
+   "id": "engine-read-10",
+   "answer": {
+    "parts": [
+     [
+      "root",
+      "in1",
+      "lf1"
+     ]
+    ]
+   },
+   "rules": [
+    "K504"
+   ]
+  }
+ ]
+}

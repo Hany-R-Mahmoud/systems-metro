@@ -1,0 +1,309 @@
+{
+ "family": "store-match",
+ "replay": "A fixed set of access patterns: a seed picks the items and their order.",
+ "cases": [
+  {
+   "id": "store-match-01",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Login sessions",
+     "text": "Each session is read and saved whole, found only by its session id."
+    },
+    {
+     "id": "t2",
+     "label": "Product catalog",
+     "text": "Products have differing nested fields, and shoppers search by several."
+    },
+    {
+     "id": "t3",
+     "label": "Meter data",
+     "text": "Billions of mostly empty rows, scanned one column group at a time."
+    },
+    {
+     "id": "t4",
+     "label": "Fraud rings",
+     "text": "Follow shared cards and phones between accounts, any number of steps out."
+    }
+   ]
+  },
+  {
+   "id": "store-match-sm-by-id-or-by-field",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K523",
+    "K524"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Saved carts",
+     "text": "A cart is fetched and saved whole by its cart id, never queried inside."
+    },
+    {
+     "id": "t2",
+     "label": "Product catalog",
+     "text": "Products have differing nested fields, and shoppers search by several."
+    },
+    {
+     "id": "t3",
+     "label": "Clinic forms",
+     "text": "Forms differ in shape and are searched by fields inside them."
+    },
+    {
+     "id": "t4",
+     "label": "Short links",
+     "text": "A short code is looked up to get its one web address."
+    },
+    {
+     "id": "t5",
+     "label": "Sensor readings",
+     "text": "Huge sparse rows; a read takes one group of columns for many readings."
+    }
+   ],
+   "note": "Boundary: data reached by an id beside data reached through its fields."
+  },
+  {
+   "id": "store-match-sm-relation-so-graph",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Shop listings",
+     "text": "Nested hours and branches, filtered by city and by category."
+    },
+    {
+     "id": "t2",
+     "label": "Saved carts",
+     "text": "A cart is fetched and saved whole by its cart id, never queried inside."
+    },
+    {
+     "id": "t3",
+     "label": "Friend ideas",
+     "text": "Walk from a person to friends of friends and further."
+    },
+    {
+     "id": "t4",
+     "label": "Articles",
+     "text": "Each page holds its tags and notes; pages are found by author or tag."
+    },
+    {
+     "id": "t5",
+     "label": "Click history",
+     "text": "Very wide rows per user; a query reads just one group of columns."
+    }
+   ],
+   "note": "Tempting mistake: choosing by a word instead of by how the data is read."
+  },
+  {
+   "id": "store-match-04",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Feature switches",
+     "text": "One value per switch name. Nothing is ever searched inside a value."
+    },
+    {
+     "id": "t2",
+     "label": "Supplier risk",
+     "text": "Find every product that depends, directly or not, on one supplier."
+    },
+    {
+     "id": "t3",
+     "label": "Sensor readings",
+     "text": "Huge sparse rows; a read takes one group of columns for many readings."
+    },
+    {
+     "id": "t4",
+     "label": "Articles",
+     "text": "Each page holds its tags and notes; pages are found by author or tag."
+    }
+   ]
+  },
+  {
+   "id": "store-match-05",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Short links",
+     "text": "A short code is looked up to get its one web address."
+    },
+    {
+     "id": "t2",
+     "label": "Clinic forms",
+     "text": "Forms differ in shape and are searched by fields inside them."
+    },
+    {
+     "id": "t3",
+     "label": "Click history",
+     "text": "Very wide rows per user; a query reads just one group of columns."
+    },
+    {
+     "id": "t4",
+     "label": "Friend ideas",
+     "text": "Walk from a person to friends of friends and further."
+    },
+    {
+     "id": "t5",
+     "label": "Login sessions",
+     "text": "Each session is read and saved whole, found only by its session id."
+    },
+    {
+     "id": "t6",
+     "label": "Shop listings",
+     "text": "Nested hours and branches, filtered by city and by category."
+    }
+   ]
+  },
+  {
+   "id": "store-match-06",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Meter data",
+     "text": "Billions of mostly empty rows, scanned one column group at a time."
+    },
+    {
+     "id": "t2",
+     "label": "Saved carts",
+     "text": "A cart is fetched and saved whole by its cart id, never queried inside."
+    },
+    {
+     "id": "t3",
+     "label": "Supplier risk",
+     "text": "Find every product that depends, directly or not, on one supplier."
+    },
+    {
+     "id": "t4",
+     "label": "Fraud rings",
+     "text": "Follow shared cards and phones between accounts, any number of steps out."
+    },
+    {
+     "id": "t5",
+     "label": "Feature switches",
+     "text": "One value per switch name. Nothing is ever searched inside a value."
+    }
+   ]
+  },
+  {
+   "id": "store-match-07",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K523",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Product catalog",
+     "text": "Products have differing nested fields, and shoppers search by several."
+    },
+    {
+     "id": "t2",
+     "label": "Sensor readings",
+     "text": "Huge sparse rows; a read takes one group of columns for many readings."
+    },
+    {
+     "id": "t3",
+     "label": "Click history",
+     "text": "Very wide rows per user; a query reads just one group of columns."
+    },
+    {
+     "id": "t4",
+     "label": "Friend ideas",
+     "text": "Walk from a person to friends of friends and further."
+    },
+    {
+     "id": "t5",
+     "label": "Clinic forms",
+     "text": "Forms differ in shape and are searched by fields inside them."
+    }
+   ]
+  },
+  {
+   "id": "store-match-08",
+   "tag": "store-match",
+   "ask": "Pick the store family that fits how each set of data is used.",
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "label": "Supplier risk",
+     "text": "Find every product that depends, directly or not, on one supplier."
+    },
+    {
+     "id": "t2",
+     "label": "Articles",
+     "text": "Each page holds its tags and notes; pages are found by author or tag."
+    },
+    {
+     "id": "t3",
+     "label": "Login sessions",
+     "text": "Each session is read and saved whole, found only by its session id."
+    },
+    {
+     "id": "t4",
+     "label": "Meter data",
+     "text": "Billions of mostly empty rows, scanned one column group at a time."
+    },
+    {
+     "id": "t5",
+     "label": "Short links",
+     "text": "A short code is looked up to get its one web address."
+    },
+    {
+     "id": "t6",
+     "label": "Product catalog",
+     "text": "Products have differing nested fields, and shoppers search by several."
+    }
+   ]
+  }
+ ]
+}
