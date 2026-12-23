@@ -1,0 +1,147 @@
+.sm-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  background: var(--tile);
+  color: var(--ink);
+  isolation: isolate;
+}
+.sm-board.is-static { min-height: 0; }
+.sm-board [hidden] { display: none !important; }
+.sm-board-wires, .sm-board-texts, .sm-board-nodes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sm-board-wires { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.sm-board-texts, .sm-board-nodes { pointer-events: none; }
+.sm-board-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sm-board-zone { stroke: var(--concrete); stroke-width: 2; stroke-dasharray: 2 5; fill: var(--pale); fill-opacity: .5; }
+.sm-board-zone.is-off { stroke: var(--ink); stroke-dasharray: none; fill: var(--concrete); fill-opacity: .25; }
+.sm-board-zone-cross { stroke: var(--concrete); stroke-width: 3; }
+.sm-board-link, .sm-board-head { stroke: var(--ink); stroke-width: 3; }
+.sm-board-link.is-dashed { stroke-dasharray: 6 6; }
+.sm-board-edge { stroke: var(--ink); stroke-width: 7; }
+.sm-board-edge.is-walk { stroke-width: 10; }
+.sm-board-link.is-drawn { stroke: var(--line); stroke-width: 3; }
+.sm-board-walk { stroke: var(--line); stroke-width: 6; }
+
+.sm-board-zone-name, .sm-board-link-name, .sm-board-step { position: absolute; white-space: nowrap; font-size: 12px; line-height: 15px; }
+.sm-board-zone-name { padding: 0 2px; background: var(--tile); font-weight: 600; }
+.sm-board-link-name { transform: translate(-50%, -50%); padding: 0 3px; border-radius: 3px; background: var(--tile); }
+.sm-board-step {
+  transform: translate(-50%, -50%);
+  min-width: 15px;
+  padding: 0 3px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--tile);
+  font-weight: 700;
+  text-align: center;
+}
+
+.sm-board-node {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 2px 1px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.1;
+  text-align: center;
+  pointer-events: auto;
+}
+button.sm-board-node { cursor: pointer; }
+.sm-board.is-small .sm-board-node { font-size: 12px; }
+.sm-board-icon { flex: 1 1 0; min-height: 14px; width: 100%; max-height: 44px; display: flex; justify-content: center; }
+.sm-board-icon svg { height: 100%; width: auto; max-width: 100%; }
+.sm-board-icon:empty { display: none; }
+.sm-board-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; flex: none; overflow-wrap: anywhere; }
+.sm-board-tag { flex: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.sm-board-node.is-empty { border-style: dashed; background: var(--pale); }
+/* rings, not depth: ink around the line colour keeps line 13 (white) visible */
+.sm-board-node.is-selected { box-shadow: 0 0 0 2px var(--tile), 0 0 0 5px var(--line), 0 0 0 7px var(--ink); }
+.sm-board-node.is-missed { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.sm-board-node.is-token { border-width: 4px; padding: 0; }
+.sm-board-node.is-stack:not(.is-selected) { box-shadow: 2px -2px 0 -0.5px var(--tile), 2px -2px 0 1px var(--ink); }
+.sm-board-node.is-off { border-color: var(--concrete); background: var(--pale); }
+.sm-board-node.is-off .sm-board-icon { opacity: .4; filter: grayscale(1); }
+button.sm-board-node:focus-visible, .sm-board-cut:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+
+.sm-board-cross { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); display: none; stroke: var(--ink); stroke-width: 2; fill: none; opacity: .55; pointer-events: none; }
+.sm-board-node.is-off .sm-board-cross { display: block; }
+
+.sm-board-node.has-load { padding-top: 9px; }
+.sm-board-load { position: absolute; top: 2px; left: 7px; right: 7px; height: 6px; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.sm-board-fill { display: block; height: 100%; box-sizing: border-box; background: var(--line); border-right: 2px solid var(--ink); }
+.sm-board-node.is-overload .sm-board-fill { background: repeating-linear-gradient(135deg, var(--ink) 0 3px, var(--tile) 3px 5px); }
+
+.sm-board-count, .sm-board-warn, .sm-board-mark, .sm-board-badge {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--tile);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.sm-board-count { right: -12px; top: 45%; padding: 0 2px; }
+.sm-board-node.is-lost .sm-board-count { border-style: dashed; }
+.sm-board-warn { left: -10px; top: 40%; width: 18px; height: 18px; background: var(--ink); color: var(--tile); }
+.sm-board-mark { right: -9px; top: -9px; width: 20px; height: 20px; border-radius: 50%; }
+.sm-board-mark svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sm-board-badge { left: 50%; bottom: -14px; transform: translateX(-50%); padding: 0 4px; }
+
+.sm-board-token {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--line);
+  box-shadow: 0 0 0 2px var(--tile);
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.sm-board-cut {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.sm-board-cut::after {
+  content: "×";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--ink);
+  font: 700 14px/13px sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-board-token { transition: none; }
+}

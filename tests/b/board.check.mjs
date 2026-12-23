@@ -1,0 +1,194 @@
+// Mount checks for the board. SHOTS=<dir outside the repo> also writes screenshots there.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { DIAGRAMS, SIZES } from './layout.check.mjs';
+
+const game = new URL('../../systems-metro/game/', import.meta.url);
+const tokens = existsSync(new URL('styles/tokens.css', game))
+  ? '<link rel="stylesheet" href="/styles/tokens.css">'
+  : '<style>:root{--tile:#F7F5EF;--ink:#14213D;--concrete:#8D99AE;--pale:#E5E7EB}</style>';
+const PAGE = `<!doctype html><meta charset="utf-8"><title>board check</title>${tokens}
+<link rel="stylesheet" href="/src/board/board.css">
+<style>body{margin:0;background:var(--concrete);font-family:sans-serif;--line:#0a9396;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}</style>
+<script type="module">import { mountBoard } from '/src/board/board.js'; window.mountBoard = mountBoard;</script>`;
+const TYPES = { js: 'text/javascript', css: 'text/css' };
+
+let server;
+let browser;
+let base;
+
+before(async () => {
+  server = createServer((req, res) => {
+    if (req.url === '/') return res.writeHead(200, { 'content-type': 'text/html' }).end(PAGE);
+    const file = fileURLToPath(new URL(`.${req.url}`, game));
+    if (!file.startsWith(fileURLToPath(game)) || !existsSync(file)) return res.writeHead(404).end();
+    res.writeHead(200, { 'content-type': TYPES[file.split('.').pop()] ?? 'text/plain' }).end(readFileSync(file));
+  });
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  base = `http://127.0.0.1:${server.address().port}/`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser?.close(); server.close(); });
+
+async function open(viewport = { width: 800, height: 700 }) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('favicon') && !m.text().includes('404')) errors.push(m.text()); });
+  await page.goto(base);
+  await page.waitForFunction(() => window.mountBoard);
+  return { page, errors };
+}
+
+// Puts one board in a new box and keeps it on window.board.
+const mount = (page, diagram, options = {}, size = [358, 360]) => page.evaluate(({ diagram, options, size }) => {
+  const host = document.body.appendChild(document.createElement('div'));
+  host.style.width = `${size[0]}px`;
+  if (options.interactive || options.links) host.style.height = `${size[1]}px`;
+  window.host = host;
+  window.calls = [];
+  window.board = window.mountBoard(host, {
+    diagram,
+    ...options,
+    onNode: (id) => window.calls.push(id),
+    onLink: options.links ? (link) => window.calls.push(link.join('>')) : undefined,
+  });
+}, { diagram, options, size });
+
+test('a static board is an image with a description and sets its own height', async () => {
+  const { page, errors } = await open();
+  await mount(page, DIAGRAMS.nine);
+  await mount(page, DIAGRAMS.chain3, { label: 'Read path' }, [640]);
+  const boards = await page.locator('.sm-board').all();
+  assert.equal(await boards[0].getAttribute('role'), 'img');
+  assert.match(await boards[0].getAttribute('aria-label'), /App to Cache, read/);
+  assert.match(await boards[1].getAttribute('aria-label'), /^Read path\. Parts: Load balancer, App, Cache\./);
+  assert.equal(await page.locator('.sm-board button').count(), 0);
+  const heights = await page.evaluate(() => [...document.querySelectorAll('.sm-board')].map((b) => {
+    const outer = b.getBoundingClientRect();
+    const inner = [...b.querySelectorAll('.sm-board-node')].map((n) => n.getBoundingClientRect());
+    return { height: outer.height, host: b.parentElement.getBoundingClientRect().height, inside: inner.every((r) => r.top >= outer.top && r.bottom <= outer.bottom) };
+  }));
+  for (const h of heights) assert.ok(h.inside && h.height === h.host && h.height > 50, JSON.stringify(h));
+  assert.ok(heights[1].height < 160, `one row should be short, got ${heights[1].height}`);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('setState then getState gives the same state for every key', async () => {
+  const { page, errors } = await open();
+  await mount(page, DIAGRAMS.rows, { interactive: true });
+  const next = {
+    diagram: DIAGRAMS.cycle, slots: { app: { id: 't', piece: 'cache', label: 'Cache' }, q: null }, links: [['app', 'w']],
+    selected: ['q'], token: 'w', path: ['app', 'q', 'w'], marks: { app: 'right', q: 'wrong', w: 'missed' },
+    badges: { db: '40 ms' }, load: { db: 1.5 }, off: ['back'], lost: { app: 1 }, interactive: ['app', 'db'], counts: { app: 3 },
+  };
+  const got = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, next);
+  assert.deepEqual(got, next);
+  for (const [key, value] of Object.entries(next)) {
+    const one = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, { [key]: value });
+    assert.deepEqual(one[key], value, key);
+  }
+  assert.equal(await page.locator('button.sm-board-node').count(), 2);
+  assert.equal(await page.locator('.sm-board-node.is-off').count(), 2, 'an off zone takes its nodes with it');
+  assert.equal(await page.evaluate(() => window.board.nodeEl('app').getAttribute('aria-label')), 'App, 3 copies, 1 down, right');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('press and keyboard reach onNode and onLink once each', async () => {
+  const { page, errors } = await open();
+  await mount(page, DIAGRAMS.chain3, { interactive: true, links: true });
+  await page.evaluate(() => window.board.setState({ links: [['lb', 'cache']] }));
+  const calls = () => page.evaluate(() => window.calls.splice(0));
+  const focused = () => page.evaluate(() => document.activeElement.dataset.id);
+  await page.click('[data-id="app"]');
+  assert.deepEqual(await calls(), ['app']);
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await focused(), 'lb');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await focused(), 'cache');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
+  assert.deepEqual(await calls(), ['cache', 'cache']);
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  assert.deepEqual(await calls(), ['cache'], 'a held key is one press');
+  assert.equal(await page.locator('.sm-board button[tabindex="0"]').count(), 1);
+
+  const cut = page.getByRole('button', { name: 'Remove link Load balancer to Cache' });
+  const box = await cut.boundingBox();
+  assert.ok(box.width >= 44 && box.height >= 44);
+  await cut.click();
+  assert.deepEqual(await calls(), ['lb>cache']);
+
+  const under = await page.evaluate(() => {
+    const r = window.board.nodeEl('app').getBoundingClientRect();
+    return [window.board.pointToNode(r.x + r.width / 2, r.y + r.height / 2), window.board.pointToNode(2000, 2000)];
+  });
+  assert.deepEqual(under, ['app', null]);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('focus stays through a new diagram and a resize, destroy empties the box', async () => {
+  const { page, errors } = await open();
+  await mount(page, DIAGRAMS.chain3, { interactive: true });
+  await page.focus('[data-id="app"]');
+  const kept = await page.evaluate(async (diagram) => {
+    const el = window.board.nodeEl('app');
+    window.board.setState({ diagram });
+    window.host.style.width = '640px';
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return el === window.board.nodeEl('app') && document.activeElement === el && el.getBoundingClientRect().right <= 640;
+  }, DIAGRAMS.chain6);
+  assert.ok(kept);
+  await page.evaluate(() => window.board.setState({ diagram: { nodes: [{ id: 'db', piece: 'database', label: 'Database' }, { id: 'c', piece: 'client', label: 'Client' }] } }));
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), 'BUTTON', 'focus moves to a node that stayed');
+  assert.equal(await page.evaluate(() => { window.board.destroy(); return window.host.childNodes.length; }), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('screenshots', { skip: !process.env.SHOTS }, async () => {
+  for (const [width, height] of SIZES) {
+    const { page, errors } = await open({ width: width < 400 ? 1094 : 1290, height: 700 });
+    for (const [name, diagram] of Object.entries(DIAGRAMS)) {
+      await mount(page, diagram, { interactive: true, links: true, label: name }, [width, height]);
+      await page.evaluate(() => {
+        const { diagram } = window.board.getState();
+        const ids = diagram.nodes.map((n) => n.id);
+        const links = diagram.links ?? ids.slice(1).map((to, i) => ({ from: ids[i], to }));
+        const second = links.find((l) => l.from === links[0].to);
+        const path = [links[0].from, links[0].to, ...(second ? [second.to] : [])];
+        const last = ids.at(-1);
+        window.board.setState({
+          path,
+          token: path.at(-1),
+          links: [[ids[0], last]],
+          marks: { [ids[0]]: 'right', [ids[1]]: 'wrong', [ids[2]]: 'missed' },
+          badges: { [ids[1]]: '40 ms' },
+          load: { [ids[0]]: 0.5, [ids[2]]: 1.4 },
+          counts: { [ids[1]]: 3 },
+          lost: { [ids[1]]: 1 },
+          selected: ids[3] ? [ids[3]] : [],
+          off: ids.length > 4 ? [last] : (diagram.zones ?? []).map((z) => z.id),
+        });
+      });
+    }
+    await page.screenshot({ path: `${process.env.SHOTS}/states-${width}x${height}.png`, fullPage: true });
+    assert.deepEqual(errors, []);
+    await page.close();
+
+    const card = await open({ width: width < 400 ? 1094 : 1290, height: 700 });
+    for (const diagram of Object.values(DIAGRAMS)) await mount(card.page, diagram, {}, [width]);
+    await card.page.screenshot({ path: `${process.env.SHOTS}/cards-${width}.png`, fullPage: true });
+    await card.page.close();
+  }
+});
