@@ -59,6 +59,11 @@
     const family = { family: f, template: file.template, view: file.view };
     // only when asked, so the other checks still get their ruling at once
     const extra = !query.has('replay') ? null : real ? (file.view.replay ? solver : null) : await import(`/tests/b/views/${f}.replay.js`);
+    // for a cause step: the first of its belief and extremes that its own judge calls wrong
+    const wrong = () => {
+      const all = solver.solve(c);
+      return [all.belief?.answer, ...(all.extremes ?? [])].find((a) => a && !solver.judge(c, a).correct);
+    };
     const dev = {
       submits: [],
       verdict: null,
@@ -66,6 +71,7 @@
       frames: extra?.replay(c) ?? [],
       shell: [...document.body.children],
       expected: key(),
+      wrong: solver?.judge ? wrong() : null,
     };
     dev.handle = mount(host, {
       family,

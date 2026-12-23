@@ -35,11 +35,11 @@
 .sm-play .sm-replay-button { flex: 1 1 0; max-width: 220px; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-replay-button.is-main { background: var(--ink); color: var(--tile); }
 
-.sm-play .sm-replay-asked { font-size: 17px; font-weight: 700; }
+.sm-play .sm-replay-asked { flex: none; font-size: 17px; font-weight: 700; text-align: center; }
 .sm-replay-scroll { width: 100%; max-width: 620px; max-height: 100%; min-height: 0; overflow: auto; }
 .sm-replay-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .sm-replay-table th, .sm-replay-table td { padding: 5px 6px; border-bottom: 2px solid var(--ink); text-align: left; vertical-align: middle; }
-.sm-replay-table td:first-child { font-weight: 700; font-size: 17px; text-align: center; }
+.sm-replay-table.has-place td:first-child { font-weight: 700; font-size: 17px; text-align: center; }
 .sm-replay-cell { white-space: nowrap; }
 .sm-replay-cell .sm-replay-tile { display: inline-flex; min-width: 30px; height: 34px; margin-right: 4px; vertical-align: middle; font-size: 15px; box-shadow: none; }
 .sm-replay-cell .sm-replay-tile > svg { display: none; }
@@ -50,6 +50,13 @@
 .sm-play-stop > .sm-play-stop-mark { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; padding: 2px; border: 2px solid var(--ink); border-radius: 50%; background: var(--tile); }
 
 @media (max-width: 700px) {
+  /* a short phone: the stage keeps its full height and the screen scrolls to it, as before Run */
+  .sm-play.is-replay { overflow: hidden auto; }
+  .sm-ui-play .sm-play.sm-play.is-replay { height: auto; min-height: 100%; overflow: visible; }
+  .sm-replay { flex: 1 0 auto; }
+  .sm-replay-stage { flex: 1 0 auto; overflow: visible; }
+  /* the still table scrolls inside itself, in a window of a few rows at least */
+  .sm-replay.is-still .sm-replay-stage { flex: 1 0 220px; overflow: auto; }
   /* five pairs have to fit a phone */
   .sm-replay-out { gap: 6px; }
   .sm-replay-pair { gap: 4px; padding: 4px; }

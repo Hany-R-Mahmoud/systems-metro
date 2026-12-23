@@ -77,12 +77,12 @@ const make = (tag, className, content) => {
 };
 
 /**
- * @param {{ root: HTMLElement, bound: object, frames: object[], called?: string[], board?: { links?: string[][], slots?: object },
+ * @param {{ root: HTMLElement, bound: object, frames: object[], called?: string[], chosen?: string, board?: { links?: string[][], slots?: object },
  *   light: (at: number | null) => void, placeName: (at: number) => string, announce: (message: string) => void, after: HTMLElement }} options
  *   `frames` already checked; `after` takes the focus when the replay held it.
  * @returns {{ done: Promise<{ ended: boolean, skipped: boolean }>, stop: () => void }}
  */
-export function playReplay({ root, bound, frames, called, board, light, placeName, announce, after }) {
+export function playReplay({ root, bound, frames, called, chosen, board, light, placeName, announce, after }) {
   const view = bound.replay ?? {};
   const label = view.label ?? text('replay.shelf');
   const items = new Map((bound.items ?? []).map((item) => [item.id, item]));
@@ -105,8 +105,13 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
   const note = make('p', 'sm-replay-note');
   const controls = make('div', 'sm-replay-controls');
   box.append(stage, note, controls);
+  // the player's own values, where the template's controls are hidden
+  if (chosen) box.prepend(make('p', 'sm-replay-asked', chosen));
   root.append(box);
   root.classList.add('is-replay');
+  box.classList.toggle('is-still', still);
+  // on a short phone the screen scrolls: bring the stage, the note and the controls into sight
+  const show = () => box.scrollIntoView({ block: 'end' });
 
   let timer = 0;
   let mine = null; // the replay's own board
@@ -142,11 +147,14 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
     }
     const table = make('table', 'sm-replay-table');
     const head = table.createTHead().insertRow();
-    for (const name of [text('replay.place'), ...(shelfUsed ? [label] : []), text('replay.what')]) head.append(make('th', '', name));
+    // checkFrames refuses `at` without a strip, so this also covers a view that has none
+    const placed = frames.some((f) => f.at !== undefined);
+    table.classList.toggle('has-place', placed);
+    for (const name of [...(placed ? [text('replay.place')] : []), ...(shelfUsed ? [label] : []), text('replay.what')]) head.append(make('th', '', name));
     const body = table.createTBody();
     for (const f of frames) {
       const row = body.insertRow();
-      row.insertCell().textContent = f.at === undefined ? '' : placeName(f.at);
+      if (placed) row.insertCell().textContent = f.at === undefined ? '' : placeName(f.at);
       if (shelfUsed) {
         const cell = row.insertCell();
         cell.className = 'sm-replay-cell';
@@ -162,6 +170,7 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
     stage.append(scroll);
     note.remove();
     control('replay.next', 'is-main', () => end(false)).focus();
+    show();
     return handle;
   }
 
@@ -189,6 +198,14 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
     pairs.push({ pair, spot });
   }
 
+  let full = 0;
+  let before = [];
+  const pushes = frames.map((f) => {
+    const push = f.leaves.length > 0 && before.length === view.room;
+    before = f.holds ?? before;
+    if (push) full += 1;
+    return push;
+  });
   if (shelfUsed) {
     const wrap = make('div', 'sm-replay-shelfbox');
     const width = `calc(${view.room} * 84px + ${view.room - 1} * 6px + 18px)`;
@@ -201,10 +218,11 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
     const ends = make('div', 'sm-replay-ends');
     ends.append(...(view.ends ?? []).map((name) => make('span', '', name)));
     for (const node of [incoming, shelf, ends]) node.style.maxWidth = width;
-    wrap.append(incoming, shelf, ends, make('p', 'sm-replay-label', label));
+    // no row for a newcomer or a leaver when no frame has one: a short phone needs the height
+    wrap.append(...(full ? [incoming] : []), shelf, ends, make('p', 'sm-replay-label', label));
     outRow = make('div', 'sm-replay-out');
     for (let i = 0; i < Math.max(1, asked?.length ?? 0); i++) addPair(asked?.[i]);
-    stage.append(wrap, outRow);
+    stage.append(wrap, ...(asked || frames.some((f) => f.leaves.length) ? [outRow] : []));
   }
   if (frames.some((f) => f.board)) {
     const holder = make('div', 'sm-replay-board');
@@ -226,14 +244,6 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
   let auto = true;
 
   const per = Math.min(800, Math.max(280, 4000 / frames.length));
-  let full = 0;
-  let before = [];
-  const pushes = frames.map((f) => {
-    const push = f.leaves.length > 0 && before.length === view.room;
-    before = f.holds ?? before;
-    if (push) full += 1;
-    return push;
-  });
   const hold = Math.min(550, 1000 / (full || 1));
   const wait = (ms, then) => { clearTimeout(timer); timer = setTimeout(then, ms); };
 
@@ -257,6 +267,7 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
         // the newest pair is always in sight, even when the pairs don't all fit
         const under = pair.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom;
         if (under > 0) stage.scrollTop += under;
+        show();
         if (was.has(id)) fly(node, was.get(id), 420, 'cubic-bezier(.5, 0, .7, 1.25)');
       }
       shown.clear();
@@ -307,5 +318,6 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
   control('replay.skip', '', () => end(true));
   step.focus();
   next();
+  show();
   return handle;
 }

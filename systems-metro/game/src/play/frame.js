@@ -298,16 +298,16 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     },
     /**
      * Plays `frames` in place of the work area (docs/template-views.md section 8).
-     * @param {{ name?: string, called?: string[], board?: object }} [context]
+     * @param {{ name?: string, called?: string[], chosen?: string, board?: object }} [context]
      * @returns {Promise<{ ended: boolean, skipped: boolean }>}
      */
-    replay(frames, { name, called, board } = {}) {
+    replay(frames, { name, called, chosen, board } = {}) {
       lock();
       player?.stop();
       if (!frames || (Array.isArray(frames) && !frames.length)) return Promise.resolve({ ended: true, skipped: false });
       const checked = checkFrames(frames, { bound, name });
       player = playReplay({
-        root, bound, frames: checked, called, board, light, announce, after: run,
+        root, bound, frames: checked, called, chosen, board, light, announce, after: run,
         placeName: (at) => stripItems[bound.replay?.strip ?? 0]?.[at]?.firstChild?.textContent ?? '',
       });
       return player.done;
