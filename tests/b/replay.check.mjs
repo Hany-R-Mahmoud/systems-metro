@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkView } from './check-view.mjs';
+import { checkFrames, endLine } from '../../systems-metro/game/src/play/replay.js';
 import { openDev, pageScroll, SIZES, smallTargets } from './mount.mjs';
 
 const folder = process.env.SHOTS;
@@ -19,6 +20,88 @@ test('check-view runs the family replay on the right and the empty answer', asyn
 export const replay = (c, answer) => (answer.parts[0].length ? [{ holds: ['A'], note: 'ok' }] : [{ note: 'bad' }]);
 `);
   assert.deepEqual(await checkView(dir), ['x: replay on an empty answer: lru-evict, frame 1: needs holds or board']);
+});
+
+test('board.links: pairs of known nodes', () => {
+  const nodes = ['a', 'b', 'd'].map((id) => ({ id, piece: 'service', label: id.toUpperCase() }));
+  const bound = { diagram: { nodes, links: [] } };
+  const good = [{ board: { token: 'd', links: [['a', 'd'], ['d', 'b']], badges: { d: 'at 29' } }, note: 'D joins' }];
+  assert.deepEqual(checkFrames(good, { bound })[0].board, good[0].board);
+  const bad = (links) => () => checkFrames([{ board: { links }, note: 'x' }], { bound, name: 'ring' });
+  assert.throws(bad([['a', 'z']]), /ring, frame 1: board names unknown node "z"/);
+  for (const links of ['ad', ['a', 'd'], [['a']], [['a', 'b', 'd']], [['a', 2]]]) assert.throws(bad(links), /list of pairs/);
+});
+
+test('room on the first frame, and the line that stays', () => {
+  const bound = { replay: { room: 4, label: 'Buffer' }, items: [{ id: 'm1', label: 'M1' }] };
+  const run = (frames) => checkFrames(frames, { bound });
+  const two = run([{ room: 2, holds: ['m1', 'M2'], note: 'full' }, { holds: ['M2'], note: 'Idle: M9 waits' }]);
+  assert.equal(endLine(two, bound), 'Buffer at the end: M2. Idle: M9 waits');
+  assert.equal(endLine(run([{ holds: ['m1'], note: 'a' }, { holds: [], note: 'b' }]), bound), 'Buffer at the end: none. b');
+  assert.equal(endLine([{ board: {}, note: 'only the note' }], bound), 'only the note');
+  assert.throws(() => run([{ holds: ['A'], note: 'a' }, { room: 2, holds: ['A'], note: 'b' }]), /frame 2: room goes on the first frame only/);
+  for (const room of [0, 5, 1.5, '2']) assert.throws(() => run([{ room, holds: [], note: 'a' }]), /frame 1: room .* is not a whole number/);
+  assert.throws(() => run([{ room: 1, holds: ['A'], note: 'a' }, { holds: ['A', 'B'], note: 'b' }]), /frame 2: holds 2, room is 1/);
+});
+
+test('room, the out heading, the line after the replay and where the board rests', async (t) => {
+  const dev = await openDev({ t: 'mark', f: 'lru-evict', c: 'lru-02', size: 'phone', replay: true });
+  t.after(dev.close);
+  const { page } = dev;
+  const frames = [{ room: 1, holds: ['A'], note: 'A comes in' }, { holds: ['B'], note: 'B pushes A out' }];
+  const start = () => page.evaluate((f) => { window.__run = window.__dev.handle.replay(f); }, frames);
+  const fresh = async () => {
+    await page.reload();
+    await page.waitForFunction(() => window.__dev?.handle);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  };
+  const line = page.locator('.sm-play-end');
+
+  await fresh();
+  await start();
+  assert.equal(await page.locator('.sm-replay-slot').count(), 1);
+  assert.equal(await page.locator('.sm-replay-caption').first().textContent(), 'Taken out');
+  assert.equal(await page.locator('.sm-replay-shelfbox > :first-child').textContent(), 'Cache');
+  await page.getByRole('button', { name: 'Skip' }).click();
+  await page.evaluate(() => window.__run);
+  assert.equal(await line.textContent(), 'Cache at the end: B. B pushes A out');
+  assert.equal(await line.evaluate((el) => el.closest('.sm-play-head') !== null && !el.closest('[aria-live]')), true);
+  assert.equal((await page.locator('.sm-play-live').textContent()).includes('at the end'), false);
+
+  await fresh();
+  await start();
+  await page.evaluate(() => window.__dev.handle.destroy());
+  await page.evaluate(() => window.__run);
+  assert.equal(await line.count(), 0);
+
+  // a ruling takes room from the board: it moves once, to the top or to the line, and not after a scroll
+  for (const scrolled of [false, true]) {
+    await fresh();
+    await start();
+    await page.getByRole('button', { name: 'Skip' }).click();
+    await page.evaluate(() => window.__run);
+    const at = await page.evaluate(async (byPlayer) => {
+      const screen = document.querySelector('.sm-play');
+      screen.scrollTop = 30;
+      if (byPlayer) screen.dispatchEvent(new WheelEvent('wheel', { bubbles: true }));
+      const was = screen.scrollTop;
+      const shrink = (px) => {
+        document.body.style.height = `${px}px`;
+        document.getElementById('host').style.height = `${px - 56}px`;
+        return new Promise((done) => setTimeout(done, 150));
+      };
+      await shrink(420);
+      const first = screen.scrollTop;
+      screen.scrollTop = 7;
+      await shrink(400);
+      const top = screen.getBoundingClientRect().top;
+      return { was, first, second: screen.scrollTop, line: document.querySelector('.sm-play-end').getBoundingClientRect().top - top + 7 };
+    }, scrolled);
+    if (scrolled) assert.equal(at.first, at.was);
+    else assert.ok(at.first === 0 || Math.abs(at.first - at.line) < 2, JSON.stringify(at));
+    assert.equal(at.second, 7);
+  }
+  assert.deepEqual(dev.errors, []);
 });
 
 for (const size of ['phone', 'desktop']) {
