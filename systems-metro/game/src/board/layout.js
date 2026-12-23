@@ -118,7 +118,7 @@ function fit(cells, orientation, width, height, gap, extra, clear, word) {
   return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 10 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
 }
 
-function arrange(d, width, height, only, clear, word) {
+function arrange(d, width, height, only, clear, word, keep) {
   const tall = width <= height;
   const order = only ? [only] : tall ? ['column', 'row'] : ['row', 'column'];
   const gap = Math.max(d.links.some((l) => l.label) ? 44 : 32, clear);
@@ -191,6 +191,9 @@ function arrange(d, width, height, only, clear, word) {
   const least = Math.min(...options.filter((o) => o.fits).map(intruders));
   let fitting = options.filter((o) => o.fits && intruders(o) === least);
   if (fitting.some(whole)) fitting = fitting.filter(whole);
+  // the arrangement on screen stays while it fits, so a board that grows or shrinks stays the same picture
+  const kept = keep && fit(keep.cells, keep.orientation, width, height, gap, extra, clear, word);
+  if (kept?.fits && !(intruders(kept) > least) && (whole(kept) || !fitting.some(whole))) return kept;
   const best = fitting.find((o) => o.roomy) ?? fitting.sort((a, b) => score(b) - score(a))[0];
   if (best) return best;
 
@@ -383,8 +386,22 @@ function route(link, nodes, w, h, used, width, height, side) {
   return straight ?? simpleRoutes(a, b)[0];
 }
 
+/** The free w by h spot nearest to a link, no farther than `reach` from it, or undefined. */
+export function freeSpot(points, w, h, width, height, ok, reach) {
+  const dots = samples(points);
+  let best;
+  for (let y = h / 2; y <= height - h / 2; y += 2) {
+    for (let x = w / 2; x <= width - w / 2; x += 2) {
+      let far = Infinity;
+      for (const q of dots) far = Math.min(far, Math.hypot(q.x - x, q.y - y));
+      if (far <= reach && !(far >= best?.far) && ok(x, y)) best = { x, y, far };
+    }
+  }
+  return best;
+}
+
 // A free spot on the link for its label: off nodes and other labels, then off other links.
-function labelSpot(link, text, boxes, taken, used, width, height) {
+function labelSpot(link, text, boxes, taken, used, width, height, reach) {
   const w = Math.min(text.length * 6.8 + 8, 110);
   const h = 17;
   let best = null;
@@ -402,6 +419,14 @@ function labelSpot(link, text, boxes, taken, used, width, height) {
       if (!best || cost < best.cost) best = { cost, box, x: round(x), y: round(y) };
     }
   }
+  // no room at the usual places: any free spot beside the link, off other links if one is
+  if (!best) {
+    const boxAt = (x, y) => ({ x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 });
+    const free = (x, y) => ![...boxes, ...taken].some((r) => overlaps(boxAt(x, y), r));
+    const clear = (x, y) => free(x, y) && !used.some((q) => q.link !== link && inside(boxAt(x, y), [q.x, q.y]));
+    const spot = freeSpot(link.points, w, h, width, height, clear, reach) ?? freeSpot(link.points, w, h, width, height, free, reach);
+    if (spot) best = { box: boxAt(spot.x, spot.y), x: round(spot.x), y: round(spot.y) };
+  }
   if (!best) return null;
   taken.push(best.box);
   return { x: best.x, y: best.y };
@@ -412,18 +437,19 @@ function labelSpot(link, text, boxes, taken, used, width, height) {
  * @param {{width: number, height: number, extra?: string[][], orientation?: 'row'|'column', clear?: number}} size
  *   `extra` links are routed but never move nodes; `orientation` is otherwise chosen from the box; `clear` is the least gap between nodes.
  *   `word` is the width the longest word of a name needs; links stop outside the rings of `ringed` nodes.
- * @returns {{orientation: 'row'|'column', nodeSize: number, nodeHeight: number,
+ *   `keep` is an earlier result's `cells` and `orientation`, used again while it fits; `badges` are the texts under nodes.
+ * @returns {{orientation: 'row'|'column', cells: Object<string, number[]>, nodeSize: number, nodeHeight: number,
  *   nodes: Object<string, {x: number, y: number}>,
  *   links: {from: string, to: string, points: number[][], label: {x: number, y: number}|null, drawn?: boolean}[],
  *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
  */
-export function layout(diagram, { width, height, extra = [], orientation: only, clear = 0, word = 0, ringed = [] }) {
+export function layout(diagram, { width, height, extra = [], orientation: only, clear = 0, word = 0, ringed = [], keep, badges = {} }) {
   const d = normalise(diagram);
   // zone frames need room for their name above the nodes
   const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
   const inW = width - 2 * inset.x;
   const inH = height - inset.top - inset.bottom;
-  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH, only, clear, word);
+  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH, only, clear, word, keep);
   const nodes = {};
   for (const [id, [gx, gy]] of Object.entries(cells)) {
     nodes[id] = {
@@ -464,12 +490,21 @@ export function layout(diagram, { width, height, extra = [], orientation: only, 
     return out;
   });
 
-  const boxes = Object.values(nodes).map((n) => rect(n, w, h, 1));
+  // what a link label must stay off: nodes with their rings, copy counts and badges
+  const boxes = d.nodes.flatMap((n) => {
+    const c = nodes[n.id];
+    const out = [rect(c, w, h, ringed.includes(n.id) ? 7 : 1)];
+    if (n.count > 1) out.push({ x0: c.x + w / 2 + 2 - 7 * String(n.count).length - 8, y0: c.y - h / 2 - 9, x1: c.x + w / 2 + 12, y1: c.y - h / 2 + 12 });
+    const badge = String(badges[n.id] ?? '');
+    if (badge) out.push({ x0: c.x - badge.length * 3.5 - 6, y0: c.y + h / 2 - 4, x1: c.x + badge.length * 3.5 + 6, y1: c.y + h / 2 + 14 });
+    return out;
+  });
   const taken = [];
   const zones = d.zones.map((z) => {
     const member = z.nodes.map((id) => rect(nodes[id], w, h));
     const x = Math.max(1, Math.min(...member.map((r) => r.x0)) - 7);
-    const y = Math.max(1, Math.min(...member.map((r) => r.y0)) - 19);
+    // high enough that the name stays clear of a selection ring under it
+    const y = Math.max(1, Math.min(...member.map((r) => r.y0)) - 24);
     if (z.label) taken.push({ x0: x, y0: y, x1: x + z.label.length * 7 + 14, y1: y + 17 });
     return {
       id: z.id,
@@ -480,7 +515,7 @@ export function layout(diagram, { width, height, extra = [], orientation: only, 
     };
   });
   wanted.forEach((l, i) => {
-    if (l.label) links[i].label = labelSpot(links[i], String(l.label), boxes, taken, used, width, height);
+    if (l.label) links[i].label = labelSpot(links[i], String(l.label), boxes, taken, used, width, height, h / 2 + 20);
   });
-  return { orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
+  return { cells, orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
 }

@@ -134,6 +134,24 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
   });
 
+  test('an earlier arrangement is kept while it fits, and dropped when it does not', () => {
+    const keep = layout(DIAGRAMS.nine, { width: 358, height: 600 });
+    for (const [width, height] of [[358, 520], [390, 640], [600, 600]]) {
+      assert.deepEqual(layout(DIAGRAMS.nine, { width, height, keep }).cells, keep.cells, `${width}x${height}`);
+    }
+    const low = { width: 640, height: 150 };
+    assert.deepEqual(layout(DIAGRAMS.nine, { ...low, keep }), layout(DIAGRAMS.nine, low));
+  });
+
+  test('a link label stays off the ring of a selected node', () => {
+    const out = layout(DIAGRAMS.rows, { width: 358, height: 360, ringed: ['app', 'db'] });
+    for (const link of out.links.filter((x) => x.label)) {
+      for (const id of ['app', 'db']) {
+        assert.ok(!overlap(box(link.label, 20, 15), box(out.nodes[id], out.nodeSize + 14, out.nodeHeight + 14)), `${link.from}>${link.to} on the ring of ${id}`);
+      }
+    }
+  });
+
   test('a bad diagram throws with the path', () => {
     assert.throws(() => normalise({ nodes: [] }), /nodes/);
     assert.throws(() => normalise({ nodes: [{ id: 'a' }, { id: 'a' }] }), /used twice/);

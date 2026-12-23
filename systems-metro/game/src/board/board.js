@@ -1,6 +1,6 @@
 // The diagram board: HTML nodes over one SVG layer for links and zones.
 import { pieceSvg } from '../icons/pieces.js';
-import { along, layout, normalise } from './layout.js';
+import { along, freeSpot, layout, normalise } from './layout.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const MARKS = { right: 'M3 9l4 4 8-9', wrong: 'M4 4l10 10M14 4L4 14' };
@@ -172,6 +172,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
   let size = '';
   let turn; // the orientation, once kept
   let drawnAt; // the last layout's input
+  let kept; // the arrangement on screen, and the diagram it was made for
 
   function makeNode(id) {
     const press = pressable(id);
@@ -343,7 +344,10 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     // boxes a pill must stay off: nodes (drawn above it) and link labels
     const box = (x, y, w, h) => ({ x, y, w, h });
     const taken = [
-      ...Object.values(result.nodes).map((n) => box(n.x, n.y, result.nodeSize, result.nodeHeight)),
+      ...Object.entries(result.nodes).map(([id, n]) => {
+        const ring = state.selected.includes(id) ? 14 : 0;
+        return box(n.x, n.y, result.nodeSize + ring, result.nodeHeight + ring);
+      }),
       ...result.zones.map((z, i) => box(z.x + 6 + data.zones[i].label.length * 4, z.y + 10, data.zones[i].label.length * 8 + 40, 16)),
       ...result.links.flatMap((l, i) => (l.label ? [box(l.label.x, l.label.y, String(data.links[i].label).length * 6.8 + 8, 16)] : [])),
       ...result.links.flatMap((l, i) => {
@@ -364,7 +368,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       const rows = [...new Set([1, 2, 3, 4].map((r) => Math.ceil(numbers.length / r)))].map((per) => {
         const lines = [];
         for (let i = 0; i < numbers.length; i += per) lines.push(numbers.slice(i, i + per).join(' '));
-        return { text: lines.join('\n'), w: Math.max(...lines.map((x) => x.length)) * 7 + 11, h: 2 + 15 * lines.length };
+        return { text: lines.join('\n'), w: Math.max(15, ...lines.map((x) => x.length * 7)) + 11, h: 4 + 15 * lines.length };
       });
       const spotsFor = ({ w, h }) => {
         const on = AT.map((t) => along(link.points, t));
@@ -387,6 +391,10 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
           if (spot) { best = { ...spot, ...row }; break; }
         }
         if (best) break;
+      }
+      for (const row of best ? [] : rows) {
+        const spot = freeSpot(link.points, row.w, row.h, width, height, (x, y) => fits({ x, y }, row), 60);
+        if (spot) { best = { ...spot, ...row }; break; }
       }
       // shortcut: with no free spot at all the pill sits on the middle of its link, held inside the board.
       if (!best) {
@@ -498,11 +506,13 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       .filter(([a, b]) => !known.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     let height = selfSized ? (width < 480 ? Math.max(width + 1, 360) : 479) : root.clientHeight || 360;
     const { diagram, word } = shaped();
-    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected] };
+    const made = JSON.stringify([data.nodes.map((n) => [n.id, n.at]), data.links.map((l) => [l.from, l.to]), data.zones.map((z) => z.nodes)]);
+    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected], badges: { ...state.badges }, keep: kept?.made === made ? kept : undefined };
     const result = layout(diagram, { ...drawnAt, extra: [...state.links, ...walked] });
     drawnAt.orientation = root.dataset.orientation = result.orientation;
     // a box not laid out yet says nothing about the shape
     if (keepOrientation && root.clientWidth) turn = result.orientation;
+    if (root.clientWidth && (selfSized || root.clientHeight)) kept = { made, cells: result.cells, orientation: result.orientation };
     if (selfSized) {
       height = cropHeight(result);
       root.style.height = `${height}px`;
