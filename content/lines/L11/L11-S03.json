@@ -5,7 +5,8 @@
    "After a login the service needs a way to recognise the next request without asking for the password again.",
    "Server session: the cookie holds only an ID. The server looks up a record, and deleting the record ends the session.",
    "Self-contained token: it says who you are and until when. The API checks it itself, without asking the issuer.",
-   "A token is refused from its end time on. Cancelling it sooner needs an extra check, such as a list of cancelled tokens."
+   "A token is refused from its end time on. Cancelling it sooner needs an extra check, such as a list of cancelled tokens.",
+   "When a token ends, the app can renew it: it sends a refresh token to the token issuer, which gives out a new access token or refuses."
   ],
   "diagram": {
    "nodes": [
@@ -51,7 +52,8 @@
   "rules": [
    "K1109",
    "K1110",
-   "K1113"
+   "K1113",
+   "K1118"
   ]
  },
  "steps": [
