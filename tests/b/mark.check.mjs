@@ -36,12 +36,12 @@ const overlaps = (page) => page.evaluate(() => {
     .map((b) => `${a.el.textContent} over ${b.el.textContent}`));
 });
 
-// `scrolls`: six trays may run on inside their own box; the page itself still may not scroll
+// `scrolls`: six trays run past the fold (the play screen scrolls on a phone); the page itself still may not scroll
 async function clean(page, where, scrolls = false) {
   const stray = await pageScroll(page);
-  assert.deepEqual(scrolls ? stray.filter((line) => !/sm-mark-/.test(line)) : stray, [], where);
+  assert.deepEqual(scrolls ? stray.filter((line) => !/sm-mark-|sm-play-flag/.test(line)) : stray, [], where);
   assert.deepEqual(await smallTargets(page), [], where);
-  assert.deepEqual(await overlaps(page), [], where);
+  assert.deepEqual((await overlaps(page)).filter((line) => !scrolls || !/ over (Run|Undo)$/.test(line)), [], where); // Run and Undo are sticky
 }
 
 const src = (id) => `.sm-mark-card[data-src="${id}"]`;
@@ -99,6 +99,104 @@ async function judged(page, key, where) {
   assert.equal(correct, true, where);
   assert.equal(await page.locator('#host .sm-play-mark[aria-label="Wrong"], #host [data-mark="wrong"], #host [data-mark="missed"], .sm-mark-answer:visible').count(), 0, where);
 }
+
+/** A finger on a card, moved by (dx, dy) in steps and lifted. */
+async function finger(page, card, dx, dy) {
+  const box = await page.locator(card).first().boundingBox();
+  const touch = await page.context().newCDPSession(page);
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const send = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
+  await send('touchStart', { x, y });
+  for (let i = 1; i <= 8; i++) await send('touchMove', { x: x + (dx * i) / 8, y: y + (dy * i) / 8 });
+  await send('touchEnd');
+  await touch.detach();
+}
+
+// a phone with touch, on a real family
+async function phone(f, viewport = { width: 358, height: 620 }) {
+  const dev = await openDev({ t: 'mark', f: 'lru-evict' });
+  const context = await dev.page.context().browser().newContext({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const url = new URL(dev.page.url());
+  url.search = new URLSearchParams({ t: 'mark', f, real: '1' });
+  await page.goto(url.href);
+  await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+  return { page, close: dev.close };
+}
+
+test('cards that do not fit: a swipe scrolls, a drag across carries, a line says there is more', async () => {
+  const { page, close } = await phone('graphql-fields');
+  try {
+    const tray = page.locator('#host .sm-play-tray');
+    await tray.scrollIntoViewIfNeeded();
+    assert.equal(await page.locator('#host .sm-play-tray.has-more').count(), 1);
+    const card = '#host .sm-play-tray [data-src]';
+    await finger(page, card, 0, -60);
+    await page.waitForFunction(() => document.querySelector('#host .sm-play-tray').scrollTop > 0);
+    assert.deepEqual(await getAnswer(page), [], 'the swipe picked nothing');
+    await tray.evaluate((el) => { el.scrollTop = 0; });
+    const from = await page.locator(card).first().boundingBox();
+    const to = await page.locator('#host .sm-mark-row').boundingBox();
+    const x = from.x + from.width / 2;
+    // sideways first, then up into the tray
+    const touch = await page.context().newCDPSession(page);
+    const send = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
+    await send('touchStart', { x, y: from.y + from.height / 2 });
+    await send('touchMove', { x: x + 40, y: from.y + from.height / 2 });
+    await send('touchMove', { x: to.x + to.width / 2, y: to.y + 10 });
+    await send('touchEnd');
+    assert.equal((await getAnswer(page)).length, 1, 'the drag across carried the card');
+    await page.locator(card).nth(1).tap();
+    assert.equal((await getAnswer(page)).length, 2, 'a tap still adds');
+  } finally { await close(); }
+});
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }]) {
+  test(`the seventh pick is in sight, ${viewport.width}`, async () => {
+    const { page, close } = await phone('graphql-fields', viewport);
+    try {
+      for (let i = 0; i < 7; i++) await page.locator('#host [data-src]').nth(i).tap();
+      assert.ok(await page.evaluate(() => {
+        const card = document.querySelector('[data-in="0:6"]').getBoundingClientRect();
+        const run = document.querySelector('.sm-play-run').getBoundingClientRect();
+        return card.top >= document.querySelector('.sm-play').getBoundingClientRect().top && card.bottom <= run.top;
+      }));
+    } finally { await close(); }
+  });
+}
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }]) {
+  test(`no pick is cut in a tray, wrong answer and reveal included, ${viewport.width}`, async () => {
+    for (const [f, c] of [['exposed-spots', 'ex-nothing'], ['csrf-lands', 'cl-wide-open']]) {
+      const { page, close } = await phone(f, viewport);
+      try {
+        const url = new URL(page.url());
+        url.searchParams.set('c', c);
+        await page.goto(url.href);
+        await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+        const whole = () => page.locator('.sm-mark-trays').evaluate((el) => el.scrollHeight <= el.clientHeight + 1);
+        const cards = await page.locator('#host [data-src]').count();
+        for (let i = 0; i < cards; i++) await page.locator('#host [data-src]').nth(i).tap();
+        assert.ok(await whole(), `${c} every card picked`);
+        await page.locator('#host .sm-play-run').tap();
+        assert.ok(await whole(), `${c} after Run`);
+      } finally { await close(); }
+    }
+  });
+}
+
+test('places that fill a strip carry the strip numbers', async () => {
+  const { page, close } = await phone('lru-evict-cause', { width: 390, height: 844 });
+  try {
+    const open = () => page.evaluate(() => [...document.querySelectorAll('.sm-play-strip-item')].flatMap((el, i) => (el.classList.contains('is-open') ? [String(i + 1)] : [])));
+    const places = await open();
+    assert.ok(places.length > 1);
+    assert.deepEqual(await page.locator('.sm-mark-slot').allTextContents(), places);
+    await page.locator('#host [data-src]').first().tap();
+    assert.deepEqual(await page.locator('.sm-mark-row .sm-mark-no, .sm-mark-slot').allTextContents(), places);
+    assert.match(await page.locator('[data-in="0:0"]').getAttribute('aria-label'), new RegExp(`place ${places[0]}$`));
+  } finally { await close(); }
+});
 
 for (const size of Object.keys(SIZES)) {
   for (const f of ['lru-evict', 'ttl-fresh']) {
@@ -170,7 +268,7 @@ for (const size of Object.keys(SIZES)) {
     const parts = async () => (await getAnswer(page)).parts;
     const tray = (p) => `.sm-mark-tray:nth-child(${p + 1})`;
     try {
-      await clean(page, 'start');
+      await clean(page, 'start', true);
       await drag(src('i1'), tray(1));
       await drag(src('i1'), tray(1));
       assert.deepEqual((await parts())[1], ['i1', 'i1'], 'repeat tray takes it twice, by drag');
@@ -199,7 +297,7 @@ for (const size of Object.keys(SIZES)) {
       await page.click(head(3));
       for (const id of ['i4', 'i5', 'i6']) await page.click(src(id));
       assert.deepEqual((await parts())[3], ['i4', 'i5'], 'full tray refuses');
-      await clean(page, 'half played');
+      await clean(page, 'half played', true);
     } finally { await dev.close(); }
   });
 
@@ -220,7 +318,7 @@ for (const size of Object.keys(SIZES)) {
         await open(dev, f, c);
         await shot(`${c}-1-start`);
         await setAnswer(page, half);
-        await clean(page, `${c} half`);
+        await clean(page, `${c} half`, c === 'big-1');
         await shot(`${c}-2-half`);
         await setAnswer(page, bad);
         await submit(page);

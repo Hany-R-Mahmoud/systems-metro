@@ -144,6 +144,12 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const sources = new Map();
   let sourceRow = null;
   const hints = `sm-mark-hint-${++mounts}`;
+  let trayBox = null;
+  // a tray that fills open places of a strip counts as the strip does
+  const stripNo = new Map((bound.strips ?? []).flatMap((s) => s.items.flatMap((x, at) => (x.entry === undefined ? [] : [[`${x.part ?? 0}:${x.entry}`, at + 1]]))));
+  const placeNo = (p, i) => stripNo.get(`${p}:${i}`) ?? i + 1;
+  const numbered = (p) => Boolean(parts[p].ordered) || stripNo.has(`${p}:0`);
+
 
   function card(tag, id, extra = '') {
     const item = byId.get(id) ?? { label: id };
@@ -202,7 +208,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     commit(next);
     trays[p].row.children[to].focus();
     mover.refresh();
-    frame.announce(text('mark.card', { name: nameOf(picks[p][to]), tray: parts[p].label, n: to + 1 }));
+    frame.announce(text('mark.card', { name: nameOf(picks[p][to]), tray: parts[p].label, n: placeNo(p, to) }));
   }
 
   function onDrop(source, target) {
@@ -253,6 +259,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       trays.push({ box: tray, head, count, row, answer });
     }
     frame.work.append(box);
+    trayBox = box;
 
     sourceRow = make('div', 'sm-mark-sources');
     sourceRow.dataset.group = 'src';
@@ -314,8 +321,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         const node = card('button', id, fresh?.part === p && fresh.index === i ? ' is-new' : '');
         node.dataset.in = `${p}:${i}`;
         node.dataset.gaAction = `take:${p}:${i}`;
-        node.setAttribute('aria-label', text('mark.card', { name: nameOf(id), tray: info.label, n: i + 1 }));
-        if (info.ordered) node.append(make('span', 'sm-mark-no', i + 1));
+        node.setAttribute('aria-label', text('mark.card', { name: nameOf(id), tray: info.label, n: placeNo(p, i) }));
+        if (numbered(p)) node.append(make('span', 'sm-mark-no', placeNo(p, i)));
         if (result) {
           node.setAttribute('aria-disabled', 'true');
           node.setAttribute('aria-label', `${node.getAttribute('aria-label')}, ${text(result.right[i] ? 'play.right' : 'play.wrong')}`);
@@ -331,7 +338,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const free = max !== undefined ? Math.max(0, max - cards.length) : info.ordered && !locked ? 1 : 0;
       const slots = Array.from({ length: free }, (_, i) => {
         // without a limit the open place carries no number: it must not read as a missing answer
-        const slot = make('span', `sm-mark-slot${max === undefined ? ' is-spare' : ''}`, info.ordered && max !== undefined ? cards.length + i + 1 : undefined);
+        const slot = make('span', `sm-mark-slot${max === undefined ? ' is-spare' : ''}`, numbered(p) && max !== undefined ? placeNo(p, cards.length + i) : undefined);
         slot.setAttribute('aria-hidden', 'true');
         return slot;
       });
@@ -349,7 +356,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         list.setAttribute('aria-label', `${result.title}, ${info.label}`);
         result.show.forEach((id, i) => {
           const item = card('li', id, ' sm-mark-key');
-          if (key[p].ordered) item.append(make('span', 'sm-mark-no', i + 1));
+          if (key[p].ordered || stripNo.has(`${p}:0`)) item.append(make('span', 'sm-mark-no', placeNo(p, i)));
           list.append(item);
         });
         if (!result.show.length) list.append(make('li', 'sm-mark-card sm-mark-key', text('mark.nothing')));
@@ -373,6 +380,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     });
     frame.setUndo(history.length && parts.some((p) => p.ordered) ? undo : null);
     mover?.refresh();
+    if (fresh && tiles) trays[fresh.part].row.children[fresh.index]?.scrollIntoView({ block: 'nearest' });
   }
 
   if (tiles) {
@@ -394,6 +402,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       onDrop,
       onBack: back,
       announce: frame.announce,
+      scrolls: [frame.trayEl, trayBox],
     });
   } else {
     board = mountBoard(frame.work, {
