@@ -23,6 +23,4 @@
 @media (max-width: 700px) {
   /* two lines of stops: a longer walk scrolls here and the board keeps its size */
   .sm-trace:not(.is-revealed) .sm-trace-walks { height: 76px; overflow: auto; }
-  /* any taller and the board gets wider than tall and lays the diagram out again */
-  .sm-trace.is-revealed .sm-trace-walks { max-height: 196px; overflow: auto; }
 }
