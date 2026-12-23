@@ -57,7 +57,8 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - Template layout is lead B's alone (b-w14); the worker's trial overrides were taken out of `styles/ui.css`.
 - The style gate opens only after two merges on `main` (the dispatcher's call): `view.replay` in `lru-evict` and `evict-compare` (lead D), and b-w14 (lead B). Then retake `play`, `ruling-*`, `rush-play`, add `replay`, look, and run `ga checkpoint systems-metro style`.
 - a-clean is merged: stub and dev pages gone, build rulings name each failed target (`rulingLines`), the phone ruling shows when there is more text. Stations 1, 2 and the failing ruling of 9 were played.
-- Running: a-line4 (`docs/briefs/a-line4.md`): the replay and second step of L04-S05, stations 3 to 9, line complete, reopening a station.
+- a-line4 is merged: the L04-S05 replay (alone, Step, Skip, reduced motion, Back in the middle) and its second step work, stations 1 to 6 were played, no console errors.
+- Running: a-line4b (`docs/briefs/a-line4b.md`): stations 7 to 9, line complete, reload, reopening a station, desktop.
 - For lead B: in `place` on a phone the right-answer chips overlap nodes; in `order`, Run moves to part 2 without a hint that part 1 is short. For lead C: uptime reads 0.9899999.
 - Small, later: `conductor-point` has no place yet (how to play opened from the menu); `mark` buttons carry no `data-ga-action` (lead B), so `__GA__` can't play those stations; a fresh save now passes through how to play, so journeys need that step.
 - Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
