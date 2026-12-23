@@ -48,7 +48,9 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Running: a-full (`docs/briefs/a-full.md`) in `../a-shell-core`: map, 13 line pages, 114 cards, line and network complete on full content.
+- When the dispatcher says lead B's playability merge is on `main`: merge `main`, launch a-grey (`docs/briefs/a-grey.md`), then `npx ga checkpoint systems-metro greybox` in the background, log `.logs/gate-greybox.log`.
+- a-full is merged: 114 of 114 cards and first challenges opened at both sizes; 13 line pages, map, line and network complete checked from real saves. Fixed: `place` right answers in view on a phone, a "more below" cue above Run, map hint follows progress, Back no longer skips the network card, four phone cards with cut points. The sweep was not rerun after the last card and play-host edits; a-grey does it.
+- For lead B from a-full: `src/play/frame.js` near line 221 (`sized`) scrolls the board after the ruling (L02-S04, L02-S08, L03-S02, L03-S03, L04-S08); `.sm-play-tray` on L02-S07 step 1 cuts a card with no cue; `ui.css` now lays out `place` after the ruling on phones, with `!important` against its inline sizes. `src/board/layout.js` `labelSpot`: at 390, 27 cards have a label on an arrow head and 69 drop at least one label (desktop 10 and 19).
 - a-pics2 is merged: every place of amendment 5 seen with the real pictures at both sizes; card, list, how-to, empty and ruling pictures are bigger where there is room; a build card shows one picture, not two; the resting conductor stands beside Install. The `place` fault is gone (L04-S01, phone, wrong answer). 36 new stills, all looked at.
 - For the owner, only if they want them redrawn (small drawing in a big empty frame): `station-L13-S01`, `station-L07-S02`, `station-L07-S03`, `station-L09-S01`, `play-journey`, `empty`.
 - Owner images arrived (main 9307bf3), D-1 closed; a-art is merged: icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
