@@ -1,60 +1,61 @@
 {
- "id": "L04-S03",
- "card": {
-  "points": [
-   "A write strategy decides where new data goes first, and when the database gets it.",
-   "Write-through: each write goes to the database and the cache, so the next read finds it cached.",
-   "Write-behind: the write lands in the cache and reaches the database later. Fast, but briefly the only copy.",
-   "Write-around: the write goes to the database and skips the cache until someone reads the item.",
-   "A finished write does not tell you where it lives. Ask what survives if the cache is wiped now."
-  ],
-  "diagram": {
-   "nodes": [
-    {
-     "id": "app",
-     "piece": "service",
-     "label": "App"
+  "id": "L04-S03",
+  "card": {
+    "points": [
+      "A write strategy decides where new data goes first, and when the database gets it.",
+      "Write-through: each write goes to the database and the cache, so the next read finds it cached.",
+      "Write-behind: the write lands in the cache and reaches the database later. Fast, but briefly the only copy.",
+      "Write-around: the write goes to the database and skips the cache until someone reads the item.",
+      "A finished write does not tell you where it lives. Ask what survives if the cache is wiped now."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "write"
+        },
+        {
+          "from": "cache",
+          "to": "db",
+          "label": "behind: later"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "around"
+        }
+      ]
     },
-    {
-     "id": "cache",
-     "piece": "cache",
-     "label": "Cache"
-    },
-    {
-     "id": "db",
-     "piece": "database",
-     "label": "Database"
-    }
-   ],
-   "links": [
-    {
-     "from": "app",
-     "to": "cache",
-     "label": "write"
-    },
-    {
-     "from": "cache",
-     "to": "db",
-     "label": "behind: later"
-    },
-    {
-     "from": "app",
-     "to": "db",
-     "label": "around"
-    }
-   ]
+    "rules": [
+      "K4",
+      "K405",
+      "K406"
+    ]
   },
-  "rules": [
-   "K4",
-   "K405",
-   "K406"
+  "steps": [
+    {
+      "family": "write-outcome",
+      "tag": "write-outcome",
+      "required": true,
+      "first": "wo-behind-no-wipe"
+    }
   ]
- },
- "steps": [
-  {
-   "family": "write-outcome",
-   "tag": "write-outcome",
-   "required": true
-  }
- ]
 }

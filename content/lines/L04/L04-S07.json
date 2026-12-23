@@ -1,70 +1,71 @@
 {
- "id": "L04-S07",
- "card": {
-  "points": [
-   "When data changes, the old cached copy has to go, or readers keep seeing it.",
-   "Cache-aside update: save to the database, then delete the cached item. The next read is a miss.",
-   "Delete first, and a reader in the gap can load the old value and cache it again.",
-   "The right order still has a gap: a reader that loaded the old value can cache it after the delete.",
-   "Follow each reader: what it took from the database, and when it put that into the cache."
-  ],
-  "diagram": {
-   "nodes": [
-    {
-     "id": "writer",
-     "piece": "service",
-     "label": "Writer"
+  "id": "L04-S07",
+  "card": {
+    "points": [
+      "When data changes, the old cached copy has to go, or readers keep seeing it.",
+      "Cache-aside update: save to the database, then delete the cached item. The next read is a miss.",
+      "Delete first, and a reader in the gap can load the old value and cache it again.",
+      "The right order still has a gap: a reader that loaded the old value can cache it after the delete.",
+      "Follow each reader: what it took from the database, and when it put that into the cache."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "writer",
+          "piece": "service",
+          "label": "Writer"
+        },
+        {
+          "id": "reader",
+          "piece": "service",
+          "label": "Reader"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "writer",
+          "to": "db",
+          "label": "1. save"
+        },
+        {
+          "from": "writer",
+          "to": "cache",
+          "label": "2. delete"
+        },
+        {
+          "from": "reader",
+          "to": "cache",
+          "label": "look, fill"
+        },
+        {
+          "from": "reader",
+          "to": "db",
+          "label": "on a miss"
+        }
+      ]
     },
-    {
-     "id": "reader",
-     "piece": "service",
-     "label": "Reader"
-    },
-    {
-     "id": "cache",
-     "piece": "cache",
-     "label": "Cache"
-    },
-    {
-     "id": "db",
-     "piece": "database",
-     "label": "Database"
-    }
-   ],
-   "links": [
-    {
-     "from": "writer",
-     "to": "db",
-     "label": "1. save"
-    },
-    {
-     "from": "writer",
-     "to": "cache",
-     "label": "2. delete"
-    },
-    {
-     "from": "reader",
-     "to": "cache",
-     "label": "look, fill"
-    },
-    {
-     "from": "reader",
-     "to": "db",
-     "label": "on a miss"
-    }
-   ]
+    "rules": [
+      "K3",
+      "K411",
+      "K412"
+    ]
   },
-  "rules": [
-   "K3",
-   "K411",
-   "K412"
+  "steps": [
+    {
+      "family": "update-race",
+      "tag": "update-race",
+      "required": true,
+      "first": "ur-fill-before-delete"
+    }
   ]
- },
- "steps": [
-  {
-   "family": "update-race",
-   "tag": "update-race",
-   "required": true
-  }
- ]
 }
