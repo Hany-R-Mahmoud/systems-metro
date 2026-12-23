@@ -1,0 +1,213 @@
+{
+ "family": "weight-share",
+ "replay": "Vary the number of servers, their weights and the number of requests.",
+ "cases": [
+  {
+   "id": "weight-share-01",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 5
+    },
+    {
+     "id": "B",
+     "weight": 1
+    },
+    {
+     "id": "C",
+     "weight": 1
+    }
+   ],
+   "requests": 14,
+   "board": {
+    "start": 14
+   },
+   "note": "Tempting mistake: splitting the requests equally."
+  },
+  {
+   "id": "weight-share-02",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 3
+    },
+    {
+     "id": "B",
+     "weight": 2
+    },
+    {
+     "id": "C",
+     "weight": 0
+    }
+   ],
+   "requests": 25,
+   "board": {
+    "start": 25
+   },
+   "note": "Boundary: weight 0 gets nothing."
+  },
+  {
+   "id": "weight-share-03",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 3
+    },
+    {
+     "id": "B",
+     "weight": 1
+    }
+   ],
+   "requests": 20,
+   "board": {
+    "start": 20
+   }
+  },
+  {
+   "id": "weight-share-04",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 2
+    },
+    {
+     "id": "B",
+     "weight": 3
+    },
+    {
+     "id": "C",
+     "weight": 5
+    }
+   ],
+   "requests": 50,
+   "board": {
+    "start": 50
+   }
+  },
+  {
+   "id": "weight-share-05",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 4
+    },
+    {
+     "id": "B",
+     "weight": 0
+    },
+    {
+     "id": "C",
+     "weight": 1
+    },
+    {
+     "id": "D",
+     "weight": 3
+    }
+   ],
+   "requests": 32,
+   "board": {
+    "start": 32
+   }
+  },
+  {
+   "id": "weight-share-06",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 5
+    },
+    {
+     "id": "B",
+     "weight": 5
+    },
+    {
+     "id": "C",
+     "weight": 2
+    }
+   ],
+   "requests": 36,
+   "board": {
+    "start": 36
+   }
+  },
+  {
+   "id": "weight-share-07",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 4
+    },
+    {
+     "id": "B",
+     "weight": 2
+    },
+    {
+     "id": "C",
+     "weight": 1
+    }
+   ],
+   "requests": 21,
+   "board": {
+    "start": 21
+   },
+   "note": "A weight is a share of the total, not a number of requests."
+  },
+  {
+   "id": "weight-share-08",
+   "tag": "weight-share",
+   "rules": [
+    "K305"
+   ],
+   "ask": "Set how many of these requests each server gets.",
+   "servers": [
+    {
+     "id": "A",
+     "weight": 1
+    },
+    {
+     "id": "B",
+     "weight": 4
+    }
+   ],
+   "requests": 45,
+   "board": {
+    "start": 45
+   }
+  }
+ ]
+}

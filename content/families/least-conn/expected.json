@@ -1,0 +1,226 @@
+{
+ "family": "least-conn",
+ "answers": [
+  {
+   "id": "least-conn-01",
+   "answer": {
+    "parts": [
+     [
+      "a"
+     ],
+     [
+      "a"
+     ],
+     [
+      "c"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 5,
+    "b": 6,
+    "c": 3
+   }
+  },
+  {
+   "id": "least-conn-02",
+   "answer": {
+    "parts": [
+     [
+      "b"
+     ],
+     [
+      "a"
+     ],
+     [
+      "c"
+     ],
+     [
+      "c"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 3,
+    "b": 3,
+    "c": 3
+   }
+  },
+  {
+   "id": "least-conn-03",
+   "answer": {
+    "parts": [
+     [
+      "a"
+     ],
+     [
+      "c"
+     ],
+     [
+      "c"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 3,
+    "b": 4,
+    "c": 3
+   }
+  },
+  {
+   "id": "least-conn-04",
+   "answer": {
+    "parts": [
+     [
+      "a"
+     ],
+     [
+      "a"
+     ],
+     [
+      "a"
+     ],
+     [
+      "b"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 3,
+    "b": 1,
+    "c": 5
+   }
+  },
+  {
+   "id": "least-conn-05",
+   "answer": {
+    "parts": [
+     [
+      "b"
+     ],
+     [
+      "b"
+     ],
+     [
+      "a"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 4,
+    "b": 5,
+    "c": 7
+   }
+  },
+  {
+   "id": "least-conn-06",
+   "answer": {
+    "parts": [
+     [
+      "a"
+     ],
+     [
+      "a"
+     ],
+     [
+      "b"
+     ],
+     [
+      "b"
+     ],
+     [
+      "c"
+     ],
+     [
+      "c"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 4,
+    "b": 3,
+    "c": 3
+   }
+  },
+  {
+   "id": "least-conn-07",
+   "answer": {
+    "parts": [
+     [
+      "a"
+     ],
+     [
+      "b"
+     ],
+     [
+      "b"
+     ],
+     [
+      "a"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 1,
+    "b": 2,
+    "c": 10
+   }
+  },
+  {
+   "id": "least-conn-08",
+   "answer": {
+    "parts": [
+     [
+      "b"
+     ],
+     [
+      "c"
+     ],
+     [
+      "c"
+     ],
+     [
+      "a"
+     ]
+    ]
+   },
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "openAtEnd": {
+    "a": 2,
+    "b": 5,
+    "c": 5
+   }
+  }
+ ]
+}

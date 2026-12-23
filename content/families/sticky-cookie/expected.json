@@ -1,0 +1,124 @@
+{
+ "family": "sticky-cookie",
+ "answers": [
+  {
+   "id": "sticky-cookie-01",
+   "answer": {
+    "R1": "a",
+    "R2": "b",
+    "R3": "new",
+    "R4": "new",
+    "R5": "a"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-02",
+   "answer": {
+    "R1": "a",
+    "R2": "new",
+    "R3": "new",
+    "R4": "new",
+    "R5": "c"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-03",
+   "answer": {
+    "R1": "new",
+    "R2": "a",
+    "R3": "b",
+    "R4": "new",
+    "R5": "c"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-04",
+   "answer": {
+    "R1": "new",
+    "R2": "new",
+    "R3": "a",
+    "R4": "new",
+    "R5": "c",
+    "R6": "new"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-05",
+   "answer": {
+    "R1": "new",
+    "R2": "b",
+    "R3": "new",
+    "R4": "new",
+    "R5": "new",
+    "R6": "b"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-06",
+   "answer": {
+    "R1": "b",
+    "R2": "new",
+    "R3": "c",
+    "R4": "new",
+    "R5": "new",
+    "R6": "new",
+    "R7": "c",
+    "R8": "new"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-07",
+   "answer": {
+    "R1": "new",
+    "R2": "b",
+    "R3": "new",
+    "R4": "a",
+    "R5": "new",
+    "R6": "new",
+    "R7": "b"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  },
+  {
+   "id": "sticky-cookie-08",
+   "answer": {
+    "R1": "c",
+    "R2": "new",
+    "R3": "new",
+    "R4": "new",
+    "R5": "c"
+   },
+   "rules": [
+    "K310",
+    "K311"
+   ]
+  }
+ ]
+}

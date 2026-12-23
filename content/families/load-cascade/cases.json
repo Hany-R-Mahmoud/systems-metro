@@ -1,0 +1,779 @@
+{
+ "family": "load-cascade",
+ "replay": "Vary how many servers there are, their capacities, the total load and which one stops.",
+ "cases": [
+  {
+   "id": "load-cascade-01",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 600,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 400
+    },
+    {
+     "id": "b",
+     "capacity": 180
+    },
+    {
+     "id": "c",
+     "capacity": 250
+    },
+    {
+     "id": "d",
+     "capacity": 700
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 180"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 250"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "cap 700"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "load-cascade-02",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 750,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 400
+    },
+    {
+     "id": "b",
+     "capacity": 250
+    },
+    {
+     "id": "c",
+     "capacity": 350
+    },
+    {
+     "id": "d",
+     "capacity": 500
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 250"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 350"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "cap 500"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   "note": "Boundary: a share equal to capacity is still carried."
+  },
+  {
+   "id": "load-cascade-03",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 900,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 400
+    },
+    {
+     "id": "b",
+     "capacity": 250
+    },
+    {
+     "id": "c",
+     "capacity": 350
+    },
+    {
+     "id": "d",
+     "capacity": 500
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 250"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 350"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "cap 500"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   "note": "Tempting mistake: stopping after the first server that fails."
+  },
+  {
+   "id": "load-cascade-04",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 400,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 300
+    },
+    {
+     "id": "b",
+     "capacity": 300
+    },
+    {
+     "id": "c",
+     "capacity": 300
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 300"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 300"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "load-cascade-05",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 900,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 500
+    },
+    {
+     "id": "b",
+     "capacity": 280
+    },
+    {
+     "id": "c",
+     "capacity": 500
+    },
+    {
+     "id": "d",
+     "capacity": 500
+    }
+   ],
+   "stopped": "d",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "cap 500"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 280"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 500"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "stopped"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     }
+    ],
+    "pickable": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "load-cascade-06",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 1000,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 300
+    },
+    {
+     "id": "b",
+     "capacity": 220
+    },
+    {
+     "id": "c",
+     "capacity": 500
+    },
+    {
+     "id": "d",
+     "capacity": 500
+    },
+    {
+     "id": "e",
+     "capacity": 600
+    }
+   ],
+   "stopped": "c",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "cap 300"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 220"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "stopped"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "cap 500"
+     },
+     {
+      "id": "e",
+      "piece": "service",
+      "label": "Server E",
+      "tag": "cap 600"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     },
+     {
+      "from": "lb",
+      "to": "e"
+     }
+    ],
+    "pickable": [
+     "a",
+     "b",
+     "d",
+     "e"
+    ]
+   }
+  },
+  {
+   "id": "load-cascade-07",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 900,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 240
+    },
+    {
+     "id": "b",
+     "capacity": 320
+    },
+    {
+     "id": "c",
+     "capacity": 280
+    },
+    {
+     "id": "d",
+     "capacity": 600
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 320"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 280"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "cap 600"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "load-cascade-08",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 1200,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 400
+    },
+    {
+     "id": "b",
+     "capacity": 250
+    },
+    {
+     "id": "c",
+     "capacity": 230
+    },
+    {
+     "id": "d",
+     "capacity": 300
+    },
+    {
+     "id": "e",
+     "capacity": 700
+    },
+    {
+     "id": "f",
+     "capacity": 700
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 250"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 230"
+     },
+     {
+      "id": "d",
+      "piece": "service",
+      "label": "Server D",
+      "tag": "cap 300"
+     },
+     {
+      "id": "e",
+      "piece": "service",
+      "label": "Server E",
+      "tag": "cap 700"
+     },
+     {
+      "id": "f",
+      "piece": "service",
+      "label": "Server F",
+      "tag": "cap 700"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     },
+     {
+      "from": "lb",
+      "to": "d"
+     },
+     {
+      "from": "lb",
+      "to": "e"
+     },
+     {
+      "from": "lb",
+      "to": "f"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ]
+   }
+  },
+  {
+   "id": "load-cascade-09",
+   "tag": "load-cascade",
+   "rules": [
+    "K303"
+   ],
+   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "total": 500,
+   "servers": [
+    {
+     "id": "a",
+     "capacity": 250
+    },
+    {
+     "id": "b",
+     "capacity": 200
+    },
+    {
+     "id": "c",
+     "capacity": 260
+    }
+   ],
+   "stopped": "a",
+   "board": {
+    "nodes": [
+     {
+      "id": "lb",
+      "piece": "balancer",
+      "label": "Balancer"
+     },
+     {
+      "id": "a",
+      "piece": "service",
+      "label": "Server A",
+      "tag": "stopped"
+     },
+     {
+      "id": "b",
+      "piece": "service",
+      "label": "Server B",
+      "tag": "cap 200"
+     },
+     {
+      "id": "c",
+      "piece": "service",
+      "label": "Server C",
+      "tag": "cap 260"
+     }
+    ],
+    "links": [
+     {
+      "from": "lb",
+      "to": "a"
+     },
+     {
+      "from": "lb",
+      "to": "b"
+     },
+     {
+      "from": "lb",
+      "to": "c"
+     }
+    ],
+    "pickable": [
+     "b",
+     "c"
+    ]
+   }
+  }
+ ]
+}

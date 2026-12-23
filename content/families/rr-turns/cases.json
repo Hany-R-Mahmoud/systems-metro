@@ -1,0 +1,332 @@
+{
+ "family": "rr-turns",
+ "replay": "Vary the number of servers, whose turn it is and how long each request takes.",
+ "cases": [
+  {
+   "id": "rr-turns-01",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "next": "A",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 8
+    },
+    {
+     "id": "R2",
+     "seconds": 1
+    },
+    {
+     "id": "R3",
+     "seconds": 1
+    },
+    {
+     "id": "R4",
+     "seconds": 1
+    },
+    {
+     "id": "R5",
+     "seconds": 1
+    }
+   ],
+   "note": "Tempting mistake: skipping A at R4 because it still works on R1."
+  },
+  {
+   "id": "rr-turns-02",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "next": "B",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 9
+    },
+    {
+     "id": "R2",
+     "seconds": 1
+    },
+    {
+     "id": "R3",
+     "seconds": 1
+    },
+    {
+     "id": "R4",
+     "seconds": 1
+    },
+    {
+     "id": "R5",
+     "seconds": 2
+    }
+   ]
+  },
+  {
+   "id": "rr-turns-03",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B"
+   ],
+   "next": "B",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 2
+    },
+    {
+     "id": "R2",
+     "seconds": 7
+    },
+    {
+     "id": "R3",
+     "seconds": 1
+    },
+    {
+     "id": "R4",
+     "seconds": 3
+    },
+    {
+     "id": "R5",
+     "seconds": 2
+    },
+    {
+     "id": "R6",
+     "seconds": 4
+    }
+   ]
+  },
+  {
+   "id": "rr-turns-04",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "next": "D",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 3
+    },
+    {
+     "id": "R2",
+     "seconds": 3
+    },
+    {
+     "id": "R3",
+     "seconds": 6
+    },
+    {
+     "id": "R4",
+     "seconds": 1
+    },
+    {
+     "id": "R5",
+     "seconds": 2
+    }
+   ],
+   "note": "Boundary: after the last server the turn goes back to the first."
+  },
+  {
+   "id": "rr-turns-05",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "next": "C",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 2
+    },
+    {
+     "id": "R2",
+     "seconds": 2
+    },
+    {
+     "id": "R3",
+     "seconds": 2
+    },
+    {
+     "id": "R4",
+     "seconds": 2
+    },
+    {
+     "id": "R5",
+     "seconds": 2
+    },
+    {
+     "id": "R6",
+     "seconds": 2
+    }
+   ]
+  },
+  {
+   "id": "rr-turns-06",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "next": "B",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 1
+    },
+    {
+     "id": "R2",
+     "seconds": 9
+    },
+    {
+     "id": "R3",
+     "seconds": 1
+    },
+    {
+     "id": "R4",
+     "seconds": 8
+    },
+    {
+     "id": "R5",
+     "seconds": 1
+    },
+    {
+     "id": "R6",
+     "seconds": 7
+    },
+    {
+     "id": "R7",
+     "seconds": 1
+    },
+    {
+     "id": "R8",
+     "seconds": 6
+    }
+   ]
+  },
+  {
+   "id": "rr-turns-07",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B"
+   ],
+   "next": "A",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 12
+    },
+    {
+     "id": "R2",
+     "seconds": 1
+    },
+    {
+     "id": "R3",
+     "seconds": 1
+    },
+    {
+     "id": "R4",
+     "seconds": 1
+    },
+    {
+     "id": "R5",
+     "seconds": 1
+    }
+   ]
+  },
+  {
+   "id": "rr-turns-08",
+   "tag": "rr-turns",
+   "rules": [
+    "K304",
+    "K307"
+   ],
+   "ask": "Put each request on the server that gets it.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "next": "C",
+   "requests": [
+    {
+     "id": "R1",
+     "seconds": 1
+    },
+    {
+     "id": "R2",
+     "seconds": 2
+    },
+    {
+     "id": "R3",
+     "seconds": 3
+    },
+    {
+     "id": "R4",
+     "seconds": 4
+    },
+    {
+     "id": "R5",
+     "seconds": 5
+    },
+    {
+     "id": "R6",
+     "seconds": 6
+    },
+    {
+     "id": "R7",
+     "seconds": 7
+    }
+   ]
+  }
+ ]
+}

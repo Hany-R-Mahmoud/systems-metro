@@ -1,0 +1,766 @@
+{
+ "family": "sticky-cookie",
+ "replay": "Vary which servers are healthy, which cookies arrive and which have expired.",
+ "cases": [
+  {
+   "id": "sticky-cookie-01",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "A",
+    "B"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": null,
+     "expired": false
+    },
+    {
+     "id": "R4",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R5",
+     "cookie": "A",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "A, B",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie A"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie B"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 no cookie"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 cookie C"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 cookie A"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sticky-cookie-02",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "A",
+    "C"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": null,
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R4",
+     "cookie": "C",
+     "expired": true
+    },
+    {
+     "id": "R5",
+     "cookie": "C",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "A, C",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie A"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 no cookie"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 cookie B"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 C, expired"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 cookie C"
+     }
+    ]
+   },
+   "note": "Tempting mistake: sending the cookie for B to B although B is not healthy."
+  },
+  {
+   "id": "sticky-cookie-03",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "A",
+    "B",
+    "C"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "A",
+     "expired": true
+    },
+    {
+     "id": "R2",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R4",
+     "cookie": "B",
+     "expired": true
+    },
+    {
+     "id": "R5",
+     "cookie": "C",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "A, B, C",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 A, expired"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie A"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 cookie B"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 B, expired"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 cookie C"
+     }
+    ]
+   },
+   "note": "Boundary: an expired cookie is not used, even for a healthy server."
+  },
+  {
+   "id": "sticky-cookie-04",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "A",
+    "C"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R4",
+     "cookie": "B",
+     "expired": true
+    },
+    {
+     "id": "R5",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R6",
+     "cookie": null,
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "A, C",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie B"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie B"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 cookie A"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 B, expired"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 cookie C"
+     },
+     {
+      "id": "R6",
+      "label": "R6 \u00b7 no cookie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sticky-cookie-05",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "B"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R4",
+     "cookie": null,
+     "expired": false
+    },
+    {
+     "id": "R5",
+     "cookie": "B",
+     "expired": true
+    },
+    {
+     "id": "R6",
+     "cookie": "B",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "B",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie A"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie B"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 cookie C"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 no cookie"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 B, expired"
+     },
+     {
+      "id": "R6",
+      "label": "R6 \u00b7 cookie B"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sticky-cookie-06",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "B",
+    "C"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R4",
+     "cookie": "C",
+     "expired": true
+    },
+    {
+     "id": "R5",
+     "cookie": "B",
+     "expired": true
+    },
+    {
+     "id": "R6",
+     "cookie": null,
+     "expired": false
+    },
+    {
+     "id": "R7",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R8",
+     "cookie": "A",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "B, C",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie B"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie A"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 cookie C"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 C, expired"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 B, expired"
+     },
+     {
+      "id": "R6",
+      "label": "R6 \u00b7 no cookie"
+     },
+     {
+      "id": "R7",
+      "label": "R7 \u00b7 cookie C"
+     },
+     {
+      "id": "R8",
+      "label": "R8 \u00b7 cookie A"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sticky-cookie-07",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "A",
+    "B"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "A",
+     "expired": true
+    },
+    {
+     "id": "R4",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R5",
+     "cookie": "C",
+     "expired": true
+    },
+    {
+     "id": "R6",
+     "cookie": null,
+     "expired": false
+    },
+    {
+     "id": "R7",
+     "cookie": "B",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "A, B",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie C"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie B"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 A, expired"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 cookie A"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 C, expired"
+     },
+     {
+      "id": "R6",
+      "label": "R6 \u00b7 no cookie"
+     },
+     {
+      "id": "R7",
+      "label": "R7 \u00b7 cookie B"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sticky-cookie-08",
+   "tag": "sticky-cookie",
+   "rules": [
+    "K310",
+    "K311"
+   ],
+   "ask": "Put each request on the server it goes to, or on New pick.",
+   "healthy": [
+    "C"
+   ],
+   "requests": [
+    {
+     "id": "R1",
+     "cookie": "C",
+     "expired": false
+    },
+    {
+     "id": "R2",
+     "cookie": "A",
+     "expired": false
+    },
+    {
+     "id": "R3",
+     "cookie": "C",
+     "expired": true
+    },
+    {
+     "id": "R4",
+     "cookie": "B",
+     "expired": false
+    },
+    {
+     "id": "R5",
+     "cookie": "C",
+     "expired": false
+    }
+   ],
+   "board": {
+    "healthy": "C",
+    "bins": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "piece": "service"
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "piece": "service"
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "piece": "service"
+     },
+     {
+      "id": "new",
+      "label": "New pick",
+      "piece": "balancer"
+     }
+    ],
+    "items": [
+     {
+      "id": "R1",
+      "label": "R1 \u00b7 cookie C"
+     },
+     {
+      "id": "R2",
+      "label": "R2 \u00b7 cookie A"
+     },
+     {
+      "id": "R3",
+      "label": "R3 \u00b7 C, expired"
+     },
+     {
+      "id": "R4",
+      "label": "R4 \u00b7 cookie B"
+     },
+     {
+      "id": "R5",
+      "label": "R5 \u00b7 cookie C"
+     }
+    ]
+   }
+  }
+ ]
+}

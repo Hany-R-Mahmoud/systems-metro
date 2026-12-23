@@ -1,0 +1,104 @@
+{
+ "family": "queue-backlog",
+ "answers": [
+  {
+   "id": "queue-backlog-01",
+   "answer": {
+    "backlog": 600,
+    "waitSeconds": 6
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-02",
+   "answer": {
+    "backlog": 0,
+    "waitSeconds": 0
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-03",
+   "answer": {
+    "backlog": 0,
+    "waitSeconds": 0
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-04",
+   "answer": {
+    "backlog": 1800,
+    "waitSeconds": 36
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-05",
+   "answer": {
+    "backlog": 300,
+    "waitSeconds": 3
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-06",
+   "answer": {
+    "backlog": 1200,
+    "waitSeconds": 30
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-07",
+   "answer": {
+    "backlog": 3600,
+    "waitSeconds": 45
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-08",
+   "answer": {
+    "backlog": 600,
+    "waitSeconds": 3
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  },
+  {
+   "id": "queue-backlog-09",
+   "answer": {
+    "backlog": 300,
+    "waitSeconds": 2
+   },
+   "rules": [
+    "K301",
+    "K302"
+   ]
+  }
+ ]
+}
