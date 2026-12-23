@@ -3,7 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { chromium } from 'playwright';
 import { openDev, SIZES, expectedAnswer, setAnswer, getAnswer, submit, readResult, smallTargets, pageScroll, leftovers } from './mount.mjs';
+import { startServer } from './server.mjs';
 import { judge } from '../../systems-metro/game/src/play/answer.js';
 import { solve } from './views/dial-six.solve.js';
 
@@ -242,4 +244,57 @@ test('phone: seven digits fit, and a bad view throws with its place', async () =
     assert.deepEqual(await getAnswer(page), { x: '0.50' });
     await clean(page);
   });
+});
+
+// The real shell: the ruling takes room from the screen, and the diagram must stay the same picture.
+const WITH_DIAGRAM = ['ring-place-cause', 'quorum-pick-cause', 'stampede-guard-cause', 'shard-place-cause', 'bucket-gate-cause', 'weight-share-cause', 'quorum-size-cause'];
+
+/** The board's box, and each node's column and row by rank. */
+const picture = (page) => page.evaluate(() => {
+  const board = document.querySelector('.sm-dial-board .sm-board');
+  const nodes = [...board.querySelectorAll('.sm-board-node')].map((n) => {
+    const r = n.getBoundingClientRect();
+    return { name: n.textContent.trim(), x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  const rank = (node, k) => new Set(nodes.filter((n) => n[k] < node[k] - 12).map((n) => Math.round(n[k] / 12))).size;
+  const box = board.getBoundingClientRect();
+  return { box: [Math.round(box.width), Math.round(box.height)], cells: nodes.map((n) => `${n.name} ${rank(n, 'x')},${rank(n, 'y')}`) };
+});
+
+test('real shell: a diagram keeps its cells from the start through the ruling', async () => {
+  const { stations } = await json('../../systems-metro/game/content/index.json');
+  const steps = Object.entries(stations).flatMap(([id, station]) => (station.steps ?? station)
+    .flatMap((s, i) => (WITH_DIAGRAM.includes(s.family) ? [`${id}/${i + 1}`] : [])));
+  assert.equal(steps.length, WITH_DIAGRAM.length);
+  const server = await startServer();
+  const browser = await chromium.launch();
+  try {
+    for (const [width, height] of [[390, 844], [358, 620], [1280, 800]]) {
+      for (const step of steps) {
+        const at = `${step} ${width}x${height}`;
+        const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+        await page.goto(`${server.url}/systems-metro/game/index.html?hook=1&seed=1#/${step}`);
+        await page.locator('.sm-dial-board .sm-board-node').first().waitFor();
+        await page.waitForTimeout(300);
+        const start = await picture(page);
+        await page.locator('.sm-play-run').click();
+        await page.locator('[data-ga-action="next"]').click();
+        await page.locator('.sm-ui-play.is-ruled').waitFor();
+        await page.waitForTimeout(500);
+        const ruled = await picture(page);
+        assert.deepEqual(ruled.cells, start.cells, at);
+        if (width < 700) assert.deepEqual(ruled.box, start.box, at);
+        const seen = await page.evaluate(() => {
+          const view = document.querySelector('.sm-ui-play-board').getBoundingClientRect();
+          const line = document.querySelector('.sm-play-end').getBoundingClientRect();
+          return line.top >= view.top - 1 && line.bottom <= view.bottom + 1;
+        });
+        assert.ok(seen, `${at}: the kept line is out of sight`);
+        await page.close();
+      }
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
 });
