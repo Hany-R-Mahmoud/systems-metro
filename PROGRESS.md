@@ -28,6 +28,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: first run of `node systems-metro/tools/build.mjs` on `main`: exit 0, 0 stations, 5 families, 32 rules; output committed at `9307bf3`.
 - 2026-12-23: the owner finds 19 images too few and too little used. A second image batch is being decided with the owner; no lead acts on it yet.
 - 2026-12-23: the central PreToolUse hook failed closed twice on a shell call (`The value of "timeout" is out of range. It must be an unsigned integer`). This file was edited with the editor tool; the commit of these lines is pending.
+- 2026-12-23: owner chose the large second image batch ("الكبيرة 154 صورة"). Prompts written in the package as `visual-assets-prompt-2.md` (154 prompts, names unique, no clash with batch 1). Contract amendment 5 says where they show; a missing batch 2 picture leaves no slot, so it is never a blocker. Images: batch 1 19 of 19, batch 2 0 of 154.
+- 2026-12-23: merged `lead/a-shell` `c7441ed` and `lead/b-board` `ca237f8`. Lead B waits for the owner's word to retry a merge that a safety hook refused twice.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
