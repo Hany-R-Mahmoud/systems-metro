@@ -1,0 +1,165 @@
+{
+  "family": "rush-complete",
+  "answers": [
+    {
+      "id": "complete-one-copy",
+      "values": {
+        "requestsPerSecond": "6000",
+        "indexRps": "1800",
+        "shardGB": "50",
+        "nodeRps": "450",
+        "answerMs": "20.4",
+        "availability": "0.96059601",
+        "cost": "700"
+      },
+      "checks": {
+        "memory": true,
+        "load": true,
+        "latency": true,
+        "availability": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "complete-shop",
+      "values": {
+        "requestsPerSecond": "6000",
+        "indexRps": "1800",
+        "shardGB": "50",
+        "nodeRps": "225",
+        "answerMs": "20.4",
+        "availability": "0.9996000599960001",
+        "cost": "1100"
+      },
+      "checks": {
+        "memory": true,
+        "load": true,
+        "latency": true,
+        "availability": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "complete-three-shards",
+      "values": {
+        "requestsPerSecond": "6000",
+        "indexRps": "1800",
+        "shardGB": "66.666666666667",
+        "nodeRps": "300",
+        "answerMs": "20.4",
+        "availability": "0.999700029999",
+        "cost": "900"
+      },
+      "checks": {
+        "memory": false,
+        "load": true,
+        "latency": true,
+        "availability": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "complete-no-cache",
+      "values": {
+        "requestsPerSecond": "6000",
+        "indexRps": "6000",
+        "shardGB": "50",
+        "nodeRps": "500",
+        "answerMs": "40",
+        "availability": "0.999996000005999996000001",
+        "cost": "1200"
+      },
+      "checks": {
+        "memory": true,
+        "load": true,
+        "latency": false,
+        "availability": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "complete-spare-copy",
+      "values": {
+        "requestsPerSecond": "6000",
+        "indexRps": "1800",
+        "shardGB": "50",
+        "nodeRps": "150",
+        "answerMs": "20.4",
+        "availability": "0.999996000005999996000001",
+        "cost": "1500"
+      },
+      "checks": {
+        "memory": true,
+        "load": true,
+        "latency": true,
+        "availability": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "complete-address-busy",
+      "values": {
+        "requestsPerSecond": "4800",
+        "indexRps": "4800",
+        "shardGB": "25",
+        "nodeRps": "600",
+        "answerMs": "40",
+        "availability": "0.9996000599960001",
+        "cost": "800"
+      },
+      "checks": {
+        "memory": true,
+        "load": false,
+        "latency": true,
+        "availability": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "complete-address-cache",
+      "values": {
+        "requestsPerSecond": "4800",
+        "indexRps": "2400",
+        "shardGB": "25",
+        "nodeRps": "300",
+        "answerMs": "26",
+        "availability": "0.9996000599960001",
+        "cost": "1400"
+      },
+      "checks": {
+        "memory": true,
+        "load": true,
+        "latency": true,
+        "availability": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "complete-address",
+      "values": {
+        "requestsPerSecond": "4800",
+        "indexRps": "4800",
+        "shardGB": "25",
+        "nodeRps": "400",
+        "answerMs": "40",
+        "availability": "0.999996000005999996000001",
+        "cost": "1200"
+      },
+      "checks": {
+        "memory": true,
+        "load": true,
+        "latency": true,
+        "availability": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}

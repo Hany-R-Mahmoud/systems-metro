@@ -1,0 +1,141 @@
+{
+  "family": "rush-files",
+  "answers": [
+    {
+      "id": "files-two-copies",
+      "values": {
+        "totalTB": "200",
+        "keepChance": "0.9999",
+        "originGbps": "8",
+        "readMs": "32",
+        "cost": "1700"
+      },
+      "checks": {
+        "keep": false,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "files-shared",
+      "values": {
+        "totalTB": "300",
+        "keepChance": "0.999999",
+        "originGbps": "8",
+        "readMs": "32",
+        "cost": "2200"
+      },
+      "checks": {
+        "keep": true,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "files-no-origin",
+      "values": {
+        "totalTB": "300",
+        "keepChance": "0.999999",
+        "originGbps": "8",
+        "readMs": "32",
+        "cost": "2100"
+      },
+      "checks": {
+        "keep": true,
+        "origin": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "files-no-edge",
+      "values": {
+        "totalTB": "300",
+        "keepChance": "0.999999",
+        "originGbps": "40",
+        "readMs": "80",
+        "cost": "1900"
+      },
+      "checks": {
+        "keep": true,
+        "origin": true,
+        "latency": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "files-four-copies",
+      "values": {
+        "totalTB": "400",
+        "keepChance": "0.99999999",
+        "originGbps": "8",
+        "readMs": "32",
+        "cost": "2700"
+      },
+      "checks": {
+        "keep": true,
+        "origin": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "files-archive-edge",
+      "values": {
+        "totalTB": "2000",
+        "keepChance": "0.99999984",
+        "originGbps": "3.2",
+        "readMs": "100",
+        "cost": "9000"
+      },
+      "checks": {
+        "keep": true,
+        "origin": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "files-archive-three",
+      "values": {
+        "totalTB": "1500",
+        "keepChance": "0.999992",
+        "originGbps": "4",
+        "readMs": "120",
+        "cost": "6100"
+      },
+      "checks": {
+        "keep": false,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "files-archive",
+      "values": {
+        "totalTB": "2000",
+        "keepChance": "0.99999984",
+        "originGbps": "4",
+        "readMs": "120",
+        "cost": "8100"
+      },
+      "checks": {
+        "keep": true,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}

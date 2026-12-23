@@ -1,0 +1,124 @@
+{
+  "family": "rush-burst",
+  "answers": [
+    {
+      "id": "burst-fits",
+      "values": {
+        "workRps": "500",
+        "backlog": "30000",
+        "queueHolds": "30000",
+        "drainSeconds": "100",
+        "cost": "260"
+      },
+      "checks": {
+        "keepsUp": true,
+        "queueFits": true,
+        "drain": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "burst-queue-short",
+      "values": {
+        "workRps": "500",
+        "backlog": "30000",
+        "queueHolds": "25000",
+        "drainSeconds": "100",
+        "cost": "250"
+      },
+      "checks": {
+        "keepsUp": true,
+        "queueFits": false,
+        "drain": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "burst-slow-drain",
+      "values": {
+        "workRps": "400",
+        "backlog": "36000",
+        "queueHolds": "40000",
+        "drainSeconds": "180",
+        "cost": "240"
+      },
+      "checks": {
+        "keepsUp": true,
+        "queueFits": true,
+        "drain": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "burst-over-budget",
+      "values": {
+        "workRps": "700",
+        "backlog": "18000",
+        "queueHolds": "20000",
+        "drainSeconds": "36",
+        "cost": "320"
+      },
+      "checks": {
+        "keepsUp": true,
+        "queueFits": true,
+        "drain": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "burst-falls-behind",
+      "values": {
+        "workRps": "150",
+        "backlog": "51000",
+        "queueHolds": "55000",
+        "drainSeconds": "never",
+        "cost": "170"
+      },
+      "checks": {
+        "keepsUp": false,
+        "queueFits": true,
+        "drain": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "burst-short-big-queue",
+      "values": {
+        "workRps": "300",
+        "backlog": "51000",
+        "queueHolds": "55000",
+        "drainSeconds": "510",
+        "cost": "230"
+      },
+      "checks": {
+        "keepsUp": true,
+        "queueFits": true,
+        "drain": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "burst-short-many-workers",
+      "values": {
+        "workRps": "600",
+        "backlog": "42000",
+        "queueHolds": "45000",
+        "drainSeconds": "105",
+        "cost": "330"
+      },
+      "checks": {
+        "keepsUp": true,
+        "queueFits": true,
+        "drain": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}

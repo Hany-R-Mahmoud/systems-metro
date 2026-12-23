@@ -1,0 +1,133 @@
+{
+  "family": "rush-video",
+  "answers": [
+    {
+      "id": "video-three-sites",
+      "values": {
+        "demandGbps": "400",
+        "originGbps": "10",
+        "segmentMs": "27.5",
+        "cost": "1050"
+      },
+      "checks": {
+        "edge": false,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "video-series",
+      "values": {
+        "demandGbps": "400",
+        "originGbps": "10",
+        "segmentMs": "27.5",
+        "cost": "1250"
+      },
+      "checks": {
+        "edge": true,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "video-no-shield",
+      "values": {
+        "demandGbps": "400",
+        "originGbps": "40",
+        "segmentMs": "38",
+        "cost": "1400"
+      },
+      "checks": {
+        "edge": true,
+        "origin": true,
+        "latency": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "video-no-origin",
+      "values": {
+        "demandGbps": "400",
+        "originGbps": "10",
+        "segmentMs": "27.5",
+        "cost": "1100"
+      },
+      "checks": {
+        "edge": true,
+        "origin": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "video-spare-sites",
+      "values": {
+        "demandGbps": "400",
+        "originGbps": "10",
+        "segmentMs": "27.5",
+        "cost": "1600"
+      },
+      "checks": {
+        "edge": true,
+        "origin": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "video-club-shield",
+      "values": {
+        "demandGbps": "100",
+        "originGbps": "10",
+        "segmentMs": "37",
+        "cost": "1000"
+      },
+      "checks": {
+        "edge": true,
+        "origin": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "video-club-one-origin",
+      "values": {
+        "demandGbps": "100",
+        "originGbps": "20",
+        "segmentMs": "46",
+        "cost": "500"
+      },
+      "checks": {
+        "edge": true,
+        "origin": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "video-club",
+      "values": {
+        "demandGbps": "100",
+        "originGbps": "20",
+        "segmentMs": "46",
+        "cost": "600"
+      },
+      "checks": {
+        "edge": true,
+        "origin": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}

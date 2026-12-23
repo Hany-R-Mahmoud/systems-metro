@@ -1,0 +1,66 @@
+{
+ "id": "L09-S09",
+ "card": {
+  "points": [
+   "The system must keep serving its full load when one whole zone goes dark.",
+   "Spread copies evenly over zones; after losing the fullest one, only the copies elsewhere count.",
+   "With more zones, each holds a smaller share, so you need fewer spare copies, but every zone adds cost.",
+   "A design passes only if the app and the data both carry the load and the total cost fits the budget.",
+   "This simplified model treats every database request as a read.",
+   "It also leaves out the time to switch over and the traffic sent between zones."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "users",
+     "piece": "client",
+     "label": "Users"
+    },
+    {
+     "id": "near",
+     "piece": "zone",
+     "label": "Zone 1: app and data"
+    },
+    {
+     "id": "mid",
+     "piece": "zone",
+     "label": "Zone 2: app and data"
+    },
+    {
+     "id": "far",
+     "piece": "zone",
+     "label": "Zone 3: down"
+    }
+   ],
+   "links": [
+    {
+     "from": "users",
+     "to": "near",
+     "label": "served"
+    },
+    {
+     "from": "users",
+     "to": "mid",
+     "label": "served"
+    },
+    {
+     "from": "users",
+     "to": "far",
+     "label": "lost"
+    }
+   ]
+  },
+  "rules": [
+   "K1308",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-zones",
+   "tag": "rush-zones",
+   "required": true,
+   "first": "zones-app-short"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "L13-S01",
+ "card": {
+  "points": [
+   "A link shortener saves each new link once and then sends many visitors on to the long address, quickly.",
+   "Every database copy applies every write and shares the reads, so more copies never spread the writes.",
+   "A cache answers repeat visits and spares the database; when few links repeat, it may not earn its cost.",
+   "The mean redirect time is the app time plus the cache time for hits and the database time for misses.",
+   "A design passes only if load, speed and cost all hold.",
+   "This simplified model uses averages and leaves out queueing delay and very popular links."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Visitors"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "Redirect servers"
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Popular links"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "All links"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "app",
+     "label": "short link"
+    },
+    {
+     "from": "app",
+     "to": "cache",
+     "label": "look up"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "miss, save"
+    }
+   ]
+  },
+  "rules": [
+   "K10",
+   "K11",
+   "K1304",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-shortener",
+   "tag": "rush-shortener",
+   "required": true,
+   "first": "short-writes-one-copy"
+  }
+ ]
+}

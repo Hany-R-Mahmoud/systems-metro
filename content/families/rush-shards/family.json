@@ -1,0 +1,146 @@
+{
+  "family": "rush-shards",
+  "template": "build",
+  "rules": [
+    "K1305",
+    "K1319"
+  ],
+  "replay": "A seed changes the ordinary load, the hot key's reads and writes, shard capacity and cost, read and merge time, targets and build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      {
+        "label": "Ordinary requests",
+        "path": "$.scenario.ordinaryRps",
+        "unit": "req/s"
+      },
+      {
+        "label": "Hot key reads",
+        "path": "$.scenario.hot.readsPerSecond",
+        "unit": "req/s"
+      },
+      {
+        "label": "Hot key writes",
+        "path": "$.scenario.hot.writesPerSecond",
+        "unit": "req/s"
+      },
+      {
+        "label": "Read of one part",
+        "path": "$.scenario.readMs",
+        "unit": "ms"
+      }
+    ],
+    "parts": [
+      {
+        "id": "shards",
+        "label": "Shards",
+        "piece": "database",
+        "kind": "count",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.shard.unitCost",
+        "stats": [
+          {
+            "label": "Takes",
+            "path": "$.scenario.shard.capacityRps",
+            "unit": "req/s"
+          }
+        ]
+      },
+      {
+        "id": "hotParts",
+        "label": "Hot key parts",
+        "piece": "store",
+        "kind": "count",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "cost": null,
+        "stats": [
+          {
+            "label": "Each extra part adds",
+            "path": "$.scenario.gatherMs",
+            "unit": "ms"
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "shardLoad": {
+        "label": "Busiest shard",
+        "unit": "req/s",
+        "fail": "One shard is swamped: it gets {actual} req/s and takes {limit} req/s."
+      },
+      "latency": {
+        "label": "Hot key read time",
+        "unit": "ms",
+        "fail": "Reading the hot key is too slow: {actual} ms against a target of {limit} ms."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "parts",
+          "piece": "store",
+          "label": "Hot key parts",
+          "at": [
+            2,
+            0
+          ],
+          "part": "hotParts"
+        },
+        {
+          "id": "shards",
+          "piece": "database",
+          "label": "Shards",
+          "at": [
+            2,
+            1
+          ],
+          "part": "shards"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "request"
+        },
+        {
+          "from": "app",
+          "to": "parts",
+          "label": "hot key"
+        },
+        {
+          "from": "app",
+          "to": "shards",
+          "label": "other keys"
+        }
+      ]
+    }
+  }
+}

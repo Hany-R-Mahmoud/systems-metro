@@ -1,0 +1,147 @@
+{
+  "family": "rush-pool",
+  "template": "build",
+  "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+  ],
+  "replay": "A seed changes the request rate, app capacity and cost, hold time, spare share, database limit, budget and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      {
+        "label": "Requests",
+        "path": "$.scenario.requestsPerSecond",
+        "unit": "req/s"
+      },
+      {
+        "label": "Connection held for",
+        "path": "$.scenario.holdMs",
+        "unit": "ms"
+      },
+      {
+        "label": "Spare share for bursts",
+        "path": "$.scenario.spareShare",
+        "unit": ""
+      },
+      {
+        "label": "Database limit",
+        "path": "$.scenario.db.maxConnections",
+        "unit": "connections"
+      }
+    ],
+    "parts": [
+      {
+        "id": "appServers",
+        "label": "App servers",
+        "piece": "service",
+        "kind": "count",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.app.unitCost",
+        "stats": [
+          {
+            "label": "Takes",
+            "path": "$.scenario.app.capacityRps",
+            "unit": "req/s"
+          }
+        ]
+      },
+      {
+        "id": "poolSize",
+        "label": "Pool size per server",
+        "piece": "gateway",
+        "kind": "count",
+        "min": 5,
+        "max": 200,
+        "step": 5,
+        "cost": null,
+        "stats": []
+      }
+    ],
+    "checks": {
+      "capacity": {
+        "label": "App capacity",
+        "unit": "req/s",
+        "fail": "The app servers are too few: they take {actual} req/s and {limit} req/s arrive."
+      },
+      "enough": {
+        "label": "Enough connections",
+        "unit": "connections",
+        "fail": "Requests wait for a connection: {actual} are open and {limit} are needed.", "hideLimit": true
+      },
+      "dbLimit": {
+        "label": "Database limit",
+        "unit": "connections",
+        "fail": "The database refuses connections: {actual} would be open and it allows {limit}."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App servers",
+          "at": [
+            1,
+            0
+          ],
+          "part": "appServers"
+        },
+        {
+          "id": "pool",
+          "piece": "gateway",
+          "label": "Pool per server",
+          "at": [
+            2,
+            0
+          ],
+          "part": "poolSize"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database",
+          "at": [
+            3,
+            0
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "request"
+        },
+        {
+          "from": "app",
+          "to": "pool",
+          "label": "borrow"
+        },
+        {
+          "from": "pool",
+          "to": "db",
+          "label": "query"
+        }
+      ]
+    }
+  }
+}
