@@ -1,0 +1,45 @@
+{
+ "family": "group-share",
+ "template": "dial",
+ "rules": [
+  "K713",
+  "K714"
+ ],
+ "replay": "A seed varies the number of partitions and each group's members and stopped members.",
+ "levels": "Up to 24 partitions, each group loses a member, and one group still has more members than partitions.",
+ "view": {
+  "facts": {
+   "$concat": [
+    [
+     {
+      "label": "Partitions",
+      "value": "{$.partitions}"
+     },
+     {
+      "label": "Sharing",
+      "value": "as even as can be"
+     }
+    ],
+    {
+     "$each": "$.groups",
+     "item": {
+      "label": "{$item.name} group",
+      "value": "$item.says"
+     }
+    }
+   ]
+  },
+  "dials": {
+   "$each": "$.dials",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "start": "$item.start",
+    "piece": "worker"
+   }
+  }
+ }
+}

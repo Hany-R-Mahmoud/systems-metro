@@ -1,0 +1,11 @@
+{"family": "outbox-reach", "answers": [
+  {"id": "outbox-reach-01", "answer": {"parts": [["app", "db", "relay", "broker"], ["app", "db"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-02", "answer": {"parts": [["app"], ["app", "db", "relay", "broker"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-03", "answer": {"parts": [["app", "db", "app", "broker"], ["app", "broker", "app", "db"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-04", "answer": {"parts": [["app", "db"], ["app", "db", "relay", "broker"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-05", "answer": {"parts": [["app", "broker"], ["app"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-06", "answer": {"parts": [["app", "broker"], ["app", "db", "relay", "broker"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-07", "answer": {"parts": [["app"], ["app", "db"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-08", "answer": {"parts": [["app", "db", "relay", "broker"], ["app", "broker"]]}, "rules": ["K722", "K723", "K724"]},
+  {"id": "outbox-reach-09", "answer": {"parts": [["app", "db", "relay", "broker"], ["app", "db"], ["app", "broker"]]}, "rules": ["K722", "K723", "K724"]}
+]}

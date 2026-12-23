@@ -1,0 +1,11 @@
+{"family": "prefetch-window", "answers": [
+  {"id": "prefetch-window-01", "answer": ["M4", "M5", "M6"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-02", "answer": ["M4", "M5", "M6", "M7"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-03", "answer": ["M4", "M5", "M6"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-04", "answer": ["M2", "M4"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-05", "answer": ["M1", "M2", "M4"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-06", "answer": ["M3", "M5", "M6", "M7", "M8"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-07", "answer": ["M5", "M6"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-08", "answer": ["M6", "M7", "M8"], "rules": ["K718", "K719"]},
+  {"id": "prefetch-window-09", "answer": ["M5", "M6"], "rules": ["K718", "K719"]}
+]}
