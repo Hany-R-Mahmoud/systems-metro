@@ -1,0 +1,53 @@
+{
+ "family": "ttl-fresh",
+ "answers": [
+  {
+   "id": "fresh-01",
+   "fresh": true
+  },
+  {
+   "id": "fresh-02",
+   "fresh": true
+  },
+  {
+   "id": "fresh-03",
+   "fresh": false
+  },
+  {
+   "id": "fresh-04",
+   "fresh": false
+  },
+  {
+   "id": "fresh-05",
+   "fresh": false
+  },
+  {
+   "id": "fresh-06",
+   "fresh": true
+  },
+  {
+   "id": "fresh-07",
+   "fresh": false
+  },
+  {
+   "id": "fresh-08",
+   "fresh": false
+  },
+  {
+   "id": "fresh-09",
+   "fresh": false
+  },
+  {
+   "id": "fresh-10",
+   "fresh": false
+  },
+  {
+   "id": "fresh-11",
+   "fresh": true
+  },
+  {
+   "id": "fresh-12",
+   "fresh": true
+  }
+ ]
+}

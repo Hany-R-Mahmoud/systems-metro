@@ -1,0 +1,130 @@
+{
+ "family": "cache-aside",
+ "replay": "Vary the strategy, whether the item starts in the cache, and a sequence of 1 to 5 reads and updates.",
+ "steps": [
+  "read-cache",
+  "read-store",
+  "add-to-cache",
+  "write-store",
+  "invalidate-cache",
+  "write-cache",
+  "return"
+ ],
+ "cases": [
+  {
+   "id": "aside-read-hit",
+   "tag": "cache-aside",
+   "rules": [
+    "K1"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": true,
+   "ops": [
+    "read"
+   ]
+  },
+  {
+   "id": "aside-read-miss",
+   "tag": "cache-aside",
+   "rules": [
+    "K2"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": false,
+   "ops": [
+    "read"
+   ]
+  },
+  {
+   "id": "aside-miss-then-hit",
+   "tag": "cache-aside",
+   "rules": [
+    "K1",
+    "K2"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": false,
+   "ops": [
+    "read",
+    "read"
+   ]
+  },
+  {
+   "id": "aside-update",
+   "tag": "cache-aside",
+   "rules": [
+    "K3"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": true,
+   "ops": [
+    "update"
+   ]
+  },
+  {
+   "id": "aside-update-then-read",
+   "tag": "cache-aside",
+   "rules": [
+    "K2",
+    "K3"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": true,
+   "ops": [
+    "update",
+    "read"
+   ]
+  },
+  {
+   "id": "aside-read-update-read-read",
+   "tag": "cache-aside",
+   "rules": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": false,
+   "ops": [
+    "read",
+    "update",
+    "read",
+    "read"
+   ]
+  },
+  {
+   "id": "through-update",
+   "tag": "cache-aside",
+   "rules": [
+    "K4"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "write-through",
+   "cachedAtStart": false,
+   "ops": [
+    "update"
+   ]
+  },
+  {
+   "id": "through-update-then-read",
+   "tag": "cache-aside",
+   "rules": [
+    "K1",
+    "K4"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "write-through",
+   "cachedAtStart": false,
+   "ops": [
+    "update",
+    "read"
+   ]
+  }
+ ]
+}

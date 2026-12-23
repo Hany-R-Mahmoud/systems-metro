@@ -1,0 +1,50 @@
+{
+ "family": "availability",
+ "answers": [
+  {
+   "id": "avail-one",
+   "availability": "0.99",
+   "meetsTarget": true
+  },
+  {
+   "id": "avail-series-two",
+   "availability": "0.9801",
+   "meetsTarget": false
+  },
+  {
+   "id": "avail-series-three",
+   "availability": "0.997002999",
+   "meetsTarget": false
+  },
+  {
+   "id": "avail-parallel-two",
+   "availability": "0.9999",
+   "meetsTarget": true
+  },
+  {
+   "id": "avail-parallel-three",
+   "availability": "0.999",
+   "meetsTarget": true
+  },
+  {
+   "id": "avail-web-and-db",
+   "availability": "0.9989001",
+   "meetsTarget": false
+  },
+  {
+   "id": "avail-three-tier",
+   "availability": "0.9998980002009999",
+   "meetsTarget": true
+  },
+  {
+   "id": "avail-weak-link",
+   "availability": "0.9499999905",
+   "meetsTarget": false
+  },
+  {
+   "id": "avail-exact-target",
+   "availability": "0.99",
+   "meetsTarget": true
+  }
+ ]
+}
