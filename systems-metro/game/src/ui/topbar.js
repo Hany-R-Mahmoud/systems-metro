@@ -15,7 +15,7 @@ export function mountTopbar(el, { t, onBack, onAction }) {
     if (on) menu.querySelector('button').focus();
   }
   const pick = (action, label) => button(action, label, () => { open(false); onAction(action); });
-  menu.append(pick('open:progress', t('title.progress', 'Backup')), pick('open:credits', t('credits.title', 'Credits')));
+  menu.append(pick('open:howto', t('nav.howto', 'How to play')), pick('open:progress', t('title.progress', 'Backup')), pick('open:credits', t('credits.title', 'Credits')));
 
   const nav = h('nav', { class: 'sm-ui-nav' },
     button('back', t('nav.back', 'Back'), onBack),

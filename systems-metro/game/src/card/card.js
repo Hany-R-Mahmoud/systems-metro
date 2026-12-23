@@ -51,7 +51,7 @@ export function lineBand(className, line) {
   return band;
 }
 
-export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, picture, drawDiagram, onStart }) {
+export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, art = [], picture, drawDiagram, onStart }) {
   const root = make('section', 'sm-card');
   lineColours(root, line);
   const head = make('header', 'sm-card-head');
@@ -80,6 +80,12 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     more.textContent = page === 0 ? t('card.more', 'More') : t('card.back', 'Back');
   };
   const more = button('sm-card-btn sm-card-more', 'more', '', () => { showPage(1 - page); list.scrollTop = 0; });
+  const shown = art.filter(Boolean);
+  if (shown.length) {
+    const row = make('div', 'sm-card-art');
+    row.append(...shown);
+    text.append(row);
+  }
   text.append(list, more);
   const panel = make('div', 'sm-card-diagram');
   let visual = null;
