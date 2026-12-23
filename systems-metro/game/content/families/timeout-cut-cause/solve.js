@@ -67,7 +67,7 @@ export function replay(c, answer) {
       token: 'caller', badges: { caller: `cut ${cut}`, server: `${waiting} waiting` },
       marks: { caller: mark(cut <= c.goal.maxCut), server: mark(waiting <= c.goal.maxWaiting) },
     },
-    note: `Hung: ${waiting} ${waiting === 1 ? 'call waits' : 'calls wait'}, at most ${c.goal.maxWaiting} may wait`,
+    note: `Cut ${cut}, ${c.goal.maxCut} allowed. Hung: ${waiting} waiting, ${c.goal.maxWaiting} allowed`,
   }];
 }
 

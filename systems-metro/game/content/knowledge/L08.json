@@ -45,7 +45,7 @@
    "publisher": "etcd documentation, FAQ",
    "url": "https://etcd.io/docs/v3.5/faq/",
    "version": "read 2026-12-23",
-   "summary": "Quorum size and how many members a cluster can lose.",
+   "summary": "Quorum size and how many nodes a cluster can lose.",
    "scope": "K817, K818"
   },
   {
@@ -292,7 +292,7 @@
    "id": "K817",
    "kind": "formula",
    "boundary": "exact",
-   "statement": "With n members, agreement takes n divided by 2, rounded down, plus 1 of them. The cluster keeps working while at least that many are up.",
+   "statement": "A cluster of n nodes needs n divided by 2, rounded down, plus 1 of them to agree. It keeps working as long as that many are up.",
    "misconception": "Adding a fourth node to three lets the cluster lose one more.",
    "sourceId": "etcd-faq",
    "section": "Why an odd number of cluster members?",
@@ -302,7 +302,7 @@
    "id": "K818",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "When the network splits a cluster, only a side that holds a majority of all members can go on accepting writes, so at most one side can. An even split may leave no side able to.",
+   "statement": "When the network splits a cluster, only a side that holds a majority of all nodes can go on accepting writes, so at most one side can. An even split may leave no side able to.",
    "misconception": "Each side of a split picks its own leader and both keep accepting writes.",
    "sourceId": "etcd-faq",
    "section": "What is failure tolerance?",

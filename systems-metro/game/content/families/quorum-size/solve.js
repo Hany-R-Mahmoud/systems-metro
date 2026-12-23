@@ -1,4 +1,4 @@
-const ASK = 'Set the majority, and how many more members the cluster can lose and still work.';
+const ASK = 'Set the majority, and how many more nodes the cluster can lose and still work.';
 
 function mulberry32(a) {
   return () => {

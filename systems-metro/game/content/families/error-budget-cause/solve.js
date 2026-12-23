@@ -77,6 +77,10 @@ export function replay(c, answer) {
     { board: { badges: { mon: `budget ${budget}` } }, note: `At ${spell(at)}%, up to ${budget} requests may fail` },
     outage('A', c.mustFit),
     outage('B', c.mustBreak),
+    {
+      board: { badges: { mon: `budget ${budget}` } },
+      note: `A: ${word(met(c, at, c.mustFit))}, B: ${word(met(c, at, c.mustBreak))}. Asked: A met, B missed`,
+    },
   ];
 }
 

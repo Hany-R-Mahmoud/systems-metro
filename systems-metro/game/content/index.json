@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "3e20eed858506908",
+ "version": "b672240ffca3a184",
  "model": {
   "label": "Simplified model"
  },
@@ -395,7 +395,7 @@
       "id": "L06-S09",
       "title": "Rush hour: split the hot shard",
       "play": "rush-hour",
-      "goal": "Rebalance shards until no node is over its limit."
+      "goal": "Split a hot key so that no shard is over its limit and reads stay fast enough."
      }
     ]
    },
@@ -807,7 +807,7 @@
       "id": "L13-S05",
       "title": "Notification service",
       "play": "rush-hour",
-      "goal": "Fan out notices without sending one twice."
+      "goal": "Fan out notices without falling behind, and stop most repeats."
      },
      {
       "id": "L13-S06",
