@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"tcp-data-basic","answer":["syn","synack","ack","data","data-ack"],"correct":true},
+  {"case":"tcp-close-client","answer":["fin-a","ack-fin-a","data","ack-data","fin-b","ack-fin-b","time-wait"],"correct":true},
+  {"case":"tcp-open-tempting-ack-repeats","answer":["syn","synack-same","ack"],"correct":false},
+  {"case":"tcp-close-tempting-first-fin","answer":["fin-a","ack-fin-a","fin-b","ack-fin-b","time-wait"],"correct":false}
+ ]
+}
