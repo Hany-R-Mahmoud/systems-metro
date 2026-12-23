@@ -5,9 +5,7 @@
    "A rate limit keeps a caller from swamping a service while still letting a short burst through.",
    "Picture a bucket of tokens. It has a fixed maximum, and tokens are added back at a set rate.",
    "The price of a request is one token. When the bucket is empty, the request is turned away.",
-   "A full bucket wastes its top-ups, so however long you stay quiet, your next burst is no bigger than the bucket.",
-   "HTTP reports too many requests with status 429, and the reply may say how long to wait.",
-   "Tokens are easy to overcount: a long pause never leaves more than a full bucket."
+   "HTTP reports too many requests with status 429, and the reply may say how long to wait."
   ],
   "diagram": {
    "nodes": [
