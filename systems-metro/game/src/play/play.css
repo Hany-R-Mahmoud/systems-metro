@@ -46,7 +46,7 @@
 .sm-play-flags, .sm-play-run, .sm-play-undo, .sm-play-note { flex: none; }
 .sm-play .sm-play-undo { align-self: flex-start; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--tile); }
 .sm-play .sm-play-undo[hidden], .sm-play .sm-play-note[hidden] { display: none; }
-.sm-play .sm-play-note { font-weight: 700; font-size: 13px; }
+.sm-play .sm-play-note { font-weight: 700; font-size: 13px; scroll-margin-bottom: 64px; }
 .sm-play-flags { display: flex; flex-wrap: wrap; gap: 6px; }
 .sm-play .sm-play-flag { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 2px solid var(--ink); border-radius: 22px; background: var(--tile); text-align: left; }
 .sm-play-flag > svg { width: 24px; height: 24px; flex: none; }

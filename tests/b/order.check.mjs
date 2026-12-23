@@ -152,7 +152,14 @@ test('Run waits for every part and goes to the first empty one', async () => {
     await page.click('.sm-play-run', { force: true }); // aria-disabled, still pressable
     assert.equal((await readResult(page)).submits.length, 0);
     assert.equal(await page.locator('.sm-play-stop >> nth=1').getAttribute('aria-current'), 'step');
-    assert.match(await page.locator('.sm-play-note').textContent(), /every part/);
+    // the words name the empty part and the way back, whatever part 1 holds
+    const words = 'Part 2 is still empty. You can go back to part 1 and change it.';
+    assert.equal(await page.locator('.sm-play-note').textContent(), words);
+    await page.waitForFunction((w) => document.querySelector('.sm-play-live').textContent === w, words);
+    await page.click('.sm-play-stop >> nth=0');
+    await page.click(tile('write-cache'));
+    await page.click('.sm-play-run', { force: true });
+    assert.equal(await page.locator('.sm-play-note').textContent(), words);
   });
 });
 
