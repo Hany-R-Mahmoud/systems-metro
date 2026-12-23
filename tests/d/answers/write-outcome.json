@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "wo-written-again-after-flush", "answer": { "A": "lost", "B": "db", "C": "lost", "D": "cache" }, "correct": true },
+  { "case": "wo-around-read-fills", "answer": { "A": "db", "B": "both", "C": "db" }, "correct": true },
+  { "case": "wo-written-again-after-flush", "answer": { "A": "db", "B": "db", "C": "lost", "D": "cache" }, "correct": false },
+  { "case": "wo-flush-just-before-wipe", "answer": { "A": "lost", "B": "lost", "C": "cache" }, "correct": false }
+ ]
+}

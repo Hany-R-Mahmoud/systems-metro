@@ -19,17 +19,23 @@
 - 2026-12-23: line 2 rules (K201 to K231), nine cards and eleven family designs committed on `d/L02`.
 - 2026-12-23: line 3 rules (K301 to K323), eight cards and twelve designs committed on `d/L03`; goals of L03-S04 and L03-S08 corrected in `titles.json`.
 - 2026-12-23: line 4 families written (8 families, 77 cases, 1600 seeds), views judged with lead B's `answer.js`. Line 1 families a written (5).
+- 2026-12-23: `judge` and `check-view` are on (`02d4de5`). Line 4: 8 families, 77 cases, 1600 seeds, 8 stations, 0 failures, both parts included; a label made too long on purpose was caught.
+- 2026-12-23: line 1 (9 families, 85 cases, 1800 seeds) and line 2 (11 families, 97 cases, 2200 seeds) written, 0 failures each.
+- 2026-12-23: line 4 reviews done. Facts: 15 rules OK, 1 wrong (K404, an expired edge copy still asks the origin). Originality: 156 sentences, 13 flags, 4 of them on gold rules. Fix round running.
 
 ## Rounds
-- L04: rules 1, families 1.
-- L01: rules 1, families 1.
-- L02, L03: rules 1.
+- L04: rules 1, families 1, reviews 1, fix 1 (running).
+- L01: rules 1, families 1, reviews 1 (running).
+- L02: rules 1, families 1.
+- L03: rules 1, families 1 (running).
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `owf-worker` has no web tools. Workers that must open sources (rules writers, fact and originality reviewers) run as `general-purpose` with `model: "sonnet"`, `effort: "high"`. All others run as `owf-worker`.
+
+- The central hook failed closed three times on `git` calls (`The value of "timeout" is out of range. It must be an unsigned integer`), at a load average near 28. It works again on a later try. Reported to the owner; not edited or bypassed.
 
 ## Appendix D — Deferred blockers
 
@@ -38,12 +44,14 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-1 | 19 owner images missing (shared) | `assets/` absent | The owner generates them |
 
 ## Prompt findings
+- Gold rules K2, K3, K4 and K6 (originality review of line 4, `docs/reviews/originality-L04.md`): K2 follows its source's read steps, K3 and K4 share seven words in a row with theirs, K6 names Redis though the rule isn't about it. The gold file is copied unchanged, so the wording waits for the package owner.
+- `curriculum.json` L04-S02 "read path": the gold `cache-aside` cases also hold updates and write-through. Title and goal corrected in `content/lines/L04/titles.json`.
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Running: L04 fact and originality reviews (`d-content-L04`), L02 families a and b, L01 families b.
-- Waiting for slots, in this order: L04 fix, L03 families a (S01 to S03 and `sticky-cookie`, `d-content-L03`) and b (`hash-route`, S05 to S08, `d-content-L03b`), L01 reviews, L02 reviews, then rules for lines 5, 6, 7.
-- Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`. Line 4 goes first at every step.
-- Not run yet: `tests/b/check-view.mjs` (lead B hasn't merged it).
-- Amendment 2: lead C writes the `rush-hour` stations, cards included.
+- Running: L04 fix (`d-content-L04`), L01 fact and originality reviews (`d-content-L01`), L03 families a (`d-content-L03`) and b (`d-content-L03b`).
+- When the L04 fix is in: check tool, commit, merge into `lead/d-content`, `MERGE READY`.
+- Waiting for slots, in this order: L01 fix, L02 fact and originality reviews (`d-content-L02`), L03 reviews, then rules for lines 5, 6, 7.
+- Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
+- Concept gate is with the owner; it may add second steps to some stations. Don't start on that before the dispatcher sends it.
 - Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: gold families.

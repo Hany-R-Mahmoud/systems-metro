@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"wrap-middle-router","answer":["link-r2","ip-server","tcp","data"],"correct":true},
+  {"case":"wrap-boundary-last-router","answer":["link-server","ip-server","tcp","data"],"correct":true},
+  {"case":"wrap-tempting-ip-next-router","answer":["link-r1","ip-r1","tcp","data"],"correct":false},
+  {"case":"wrap-middle-router","answer":["data","tcp","ip-server","link-r2"],"correct":false}
+ ]
+}

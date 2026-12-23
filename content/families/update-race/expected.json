@@ -1,0 +1,15 @@
+{
+ "family": "update-race",
+ "answers": [
+  {"id": "ur-right-order-still-stale", "answer": ["check", "load", "save", "drop", "fill", "next-old"], "rule": "K412", "hit": false, "nextRead": "old", "steps": [{"step": "check", "endsAtMs": 7}, {"step": "load", "endsAtMs": 12}, {"step": "save", "endsAtMs": 20}, {"step": "drop", "endsAtMs": 25}, {"step": "fill", "endsAtMs": 42}]},
+  {"id": "ur-delete-first", "answer": ["drop", "check", "load", "fill", "save", "next-old"], "rule": "K411", "hit": false, "nextRead": "old", "steps": [{"step": "drop", "endsAtMs": 4}, {"step": "check", "endsAtMs": 8}, {"step": "load", "endsAtMs": 18}, {"step": "fill", "endsAtMs": 21}, {"step": "save", "endsAtMs": 34}]},
+  {"id": "ur-hit-before-delete", "answer": ["check", "save", "drop", "next-new"], "rule": "K3", "hit": true, "nextRead": "new", "steps": [{"step": "check", "endsAtMs": 12}, {"step": "save", "endsAtMs": 30}, {"step": "drop", "endsAtMs": 35}]},
+  {"id": "ur-fill-before-delete", "answer": ["check", "load", "fill", "save", "drop", "next-new"], "rule": "K3", "hit": false, "nextRead": "new", "steps": [{"step": "check", "endsAtMs": 5}, {"step": "load", "endsAtMs": 15}, {"step": "fill", "endsAtMs": 20}, {"step": "save", "endsAtMs": 30}, {"step": "drop", "endsAtMs": 40}]},
+  {"id": "ur-delete-first-load-after-save", "answer": ["drop", "check", "save", "load", "fill", "next-new"], "rule": "K3", "hit": false, "nextRead": "new", "steps": [{"step": "drop", "endsAtMs": 5}, {"step": "check", "endsAtMs": 10}, {"step": "save", "endsAtMs": 15}, {"step": "load", "endsAtMs": 30}, {"step": "fill", "endsAtMs": 35}]},
+  {"id": "ur-miss-after-delete-new", "answer": ["save", "drop", "check", "load", "fill", "next-new"], "rule": "K3", "hit": false, "nextRead": "new", "steps": [{"step": "save", "endsAtMs": 10}, {"step": "drop", "endsAtMs": 15}, {"step": "check", "endsAtMs": 17}, {"step": "load", "endsAtMs": 25}, {"step": "fill", "endsAtMs": 28}]},
+  {"id": "ur-saved-but-not-yet-deleted", "answer": ["save", "check", "drop", "next-new"], "rule": "K3", "hit": true, "nextRead": "new", "steps": [{"step": "save", "endsAtMs": 5}, {"step": "check", "endsAtMs": 13}, {"step": "drop", "endsAtMs": 35}]},
+  {"id": "ur-delete-first-fill-after-save", "answer": ["check", "load", "drop", "save", "fill", "next-old"], "rule": "K412", "hit": false, "nextRead": "old", "steps": [{"step": "check", "endsAtMs": 5}, {"step": "load", "endsAtMs": 13}, {"step": "drop", "endsAtMs": 20}, {"step": "save", "endsAtMs": 50}, {"step": "fill", "endsAtMs": 53}]},
+  {"id": "ur-fill-1ms-after-delete", "answer": ["check", "load", "save", "drop", "fill", "next-old"], "rule": "K412", "hit": false, "nextRead": "old", "steps": [{"step": "check", "endsAtMs": 2}, {"step": "load", "endsAtMs": 5}, {"step": "save", "endsAtMs": 10}, {"step": "drop", "endsAtMs": 15}, {"step": "fill", "endsAtMs": 16}]},
+  {"id": "ur-delete-first-hit", "answer": ["check", "drop", "save", "next-new"], "rule": "K3", "hit": true, "nextRead": "new", "steps": [{"step": "check", "endsAtMs": 9}, {"step": "drop", "endsAtMs": 20}, {"step": "save", "endsAtMs": 50}]}
+ ]
+}

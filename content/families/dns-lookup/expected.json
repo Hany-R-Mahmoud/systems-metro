@@ -1,0 +1,15 @@
+{
+ "family": "dns-lookup",
+ "answers": [
+  {"id":"dns-nothing-cached","answer":["dev","res","root","res","tld","res","auth","res","dev"],"rule":"K102"},
+  {"id":"dns-address-fresh","answer":["dev","res","dev"],"rule":"K103"},
+  {"id":"dns-tempting-root","answer":["dev","res","auth","res","dev"],"rule":"K103"},
+  {"id":"dns-boundary-age-is-ttl","answer":["dev","res","auth","res","dev"],"rule":"K103"},
+  {"id":"dns-domain-ns-expired","answer":["dev","res","tld","res","auth","res","dev"],"rule":"K103"},
+  {"id":"dns-only-com-ns","answer":["dev","res","tld","res","auth","res","dev"],"rule":"K103"},
+  {"id":"dns-all-expired","answer":["dev","res","root","res","tld","res","auth","res","dev"],"rule":"K103"},
+  {"id":"dns-domain-ns-outlives-com","answer":["dev","res","auth","res","dev"],"rule":"K103"},
+  {"id":"dns-last-second","answer":["dev","res","dev"],"rule":"K103"},
+  {"id":"dns-boundary-com-ns","answer":["dev","res","root","res","tld","res","auth","res","dev"],"rule":"K103"}
+ ]
+}

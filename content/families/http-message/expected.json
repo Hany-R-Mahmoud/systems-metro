@@ -1,0 +1,15 @@
+{
+ "family": "http-message",
+ "answers": [
+  {"id":"http-get-found","answer":{"parts":[["start","host","blank"],["s200","len5","blank","body"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-boundary-head-found","answer":{"parts":[["start","host","blank"],["s200","len5","blank"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-tempting-delete-204","answer":{"parts":[["start","host","blank"],["s204","blank"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-get-missing","answer":{"parts":[["start","host","blank"],["s404","len9","blank","body"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-delete-missing","answer":{"parts":[["start","host","blank"],["s404","len12","blank","body"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-head-missing","answer":{"parts":[["start","host","blank"],["s404","len4","blank"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-get-space-counts","answer":{"parts":[["start","host","blank"],["s200","len8","blank","body"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-head-long","answer":{"parts":[["start","host","blank"],["s200","len12","blank"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-delete-other","answer":{"parts":[["start","host","blank"],["s204","blank"]]},"rules":["K114","K115","K116","K117"]},
+  {"id":"http-get-two-words","answer":{"parts":[["start","host","blank"],["s200","len8","blank","body"]]},"rules":["K114","K115","K116","K117"]}
+ ]
+}

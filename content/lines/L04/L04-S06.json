@@ -1,0 +1,56 @@
+{
+  "id": "L04-S06",
+  "card": {
+    "points": [
+      "Different eviction rules can drop different keys after exactly the same history.",
+      "Least frequently used, LFU, drops the key with the fewest uses. On a tie, the one used longest ago.",
+      "First in, first out, FIFO, drops the key that entered first. Reading it again does not save it.",
+      "Least recently used, LRU, looks only at when each key was last used.",
+      "A key that is safe under one rule may be gone under another. Track count, last use and arrival."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "new key"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "load"
+        }
+      ]
+    },
+    "rules": [
+      "K6",
+      "K409",
+      "K410"
+    ]
+  },
+  "steps": [
+    {
+      "family": "evict-compare",
+      "tag": "evict-compare",
+      "required": true,
+      "first": "ec-two-reads"
+    }
+  ]
+}

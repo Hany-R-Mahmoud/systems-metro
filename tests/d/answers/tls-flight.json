@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"tls-02-no-certificate-again","answer":["ch","sh","ee","sf","cf","req"],"correct":true},
+  {"case":"tls-03-boundary-early","answer":["ch","early","sh","ee","sf","cf"],"correct":true},
+  {"case":"tls-02-no-certificate-again","answer":["ch","sh","ee","cert","cv","sf","cf","req"],"correct":false},
+  {"case":"tls-03-boundary-early","answer":["ch","sh","ee","sf","cf","early"],"correct":false}
+ ]
+}

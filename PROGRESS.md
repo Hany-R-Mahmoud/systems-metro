@@ -23,6 +23,11 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: for the full verification (lead A): Game-Anything has no 'no characters' option, so one check expects idle motion; `ga.json` says no number meters but Build Under Load shows them. Lead D: root `package.json` has no `"type": "module"`, so Node warns on each `solve.js`; left as is, because that file is Game-Anything's install file.
 - 2026-12-23: OWNER GATE concept raised by lead A at `9582754` (`systems-metro/design/concept.md` on `lead/a-shell`): 13 of 16 after three rounds, scorer's verdict still `revise` on real decisions. Three owner decisions asked: title, card as a sign that becomes the board, second 'cause it' steps. With the owner.
 - 2026-12-23: the `--tile` background finding is raised by a hook on every page; all leads left it. One project-wide ignore to decide after the style gate.
+- 2026-12-23: OWNER GATE concept passed. Owner's words: "اعتمد الثلاثة" (title final, card as a sign that becomes the board, cause steps added). Contract amendment 4 at `bcec0c6`; verdict sent to lead A, consequences to leads B, C and D.
+- 2026-12-23: lead C checked all 14 `rush-*` families through lead B's `judge`: 176 cases, 0 wrong. Lead B checked lead D's four gold views: pass, 500 seeds per family.
+- 2026-12-23: first run of `node systems-metro/tools/build.mjs` on `main`: exit 0, 0 stations, 5 families, 32 rules; output committed at `9307bf3`.
+- 2026-12-23: the owner finds 19 images too few and too little used. A second image batch is being decided with the owner; no lead acts on it yet.
+- 2026-12-23: the central PreToolUse hook failed closed twice on a shell call (`The value of "timeout" is out of range. It must be an unsigned integer`). This file was edited with the editor tool; the commit of these lines is pending.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -47,6 +52,7 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 | 2026-12-23 | `lead/c-sim` | `1ce6cd2` | `build` template on a test page, extension oracle, model work to date |
 | 2026-12-23 | `lead/b-board` | `a700dc4` | Play core, `answer.js` (the one `judge`), `tests/b/check-view.mjs`; lead B's unit checks pass |
 | 2026-12-23 | `lead/d-content` | `ad95044` | Plan, briefs, check tool changes |
+| 2026-12-23 | `lead/a-shell` | `504885a` | Concept approved and recorded, sample cleanup, shell work to date, `tools/build.mjs` |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -59,13 +65,14 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
-| D-1 | 19 owner images missing | `assets/` absent | The owner generates them from `visual-assets-prompt.md` |
+| D-1 | CLOSED 2026-12-23: 19 of 19 owner images arrived | `assets/owner/` (19 PNG), `systems-metro/game/art/` (17 WebP 1200x900), commit `de34700` | - |
 
 ## Prompt findings
 - Lead A: `data/knowledge-rules.json` rule kinds `procedure`, `formula`, `model` are not in the Game-Anything schema (`skill`, `fact`); the model source `url` is relative. Built with `skill` and `design/model.md`.
 - Leads A, B, C, D: contract section 4 gives one answer per template while gold keys hold several facts, and `build` has many right answers. Settled in amendment 2.
 - Lead A: `generate(seed)` could not be told the step's tag. Settled in amendment 2.
 - Lead D: K1 to K4 don't say what a write-through read does on a miss; no gold case has one.
+- Package: the image table in `visual-assets-prompt.md` has columns File and Shape, not File and Size, so `owf.py assets-scan` and `assets-convert` can't read it. Images were checked by hand (names and ratios all match) and converted with `cwebp`.
 
 ## Next
 - Wait for lead notes. Merge on `MERGE READY`. Forward owner gate verdicts to lead A.

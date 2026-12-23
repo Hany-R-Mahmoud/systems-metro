@@ -1,6 +1,8 @@
 # Template views
 
-For lead D, who writes the `view` object in each `family.json`, and lead A, who mounts templates and judges answers. Owner: lead B. Version 2, 2026-12-23, after the red-team and contract amendment 2. Later versions only add fields.
+For lead D, who writes the `view` object in each `family.json`, and lead A, who mounts templates and judges answers. Owner: lead B. Version 3, 2026-12-23, after contract amendment 4. Later versions only add fields.
+
+New in version 3: the replay after Run (section 8), cause steps (section 9), the card that becomes the board (section 10), `entry` in strips, and one tray instead of two in the `lru-evict` example. Nothing from version 2 was removed. The code for these follows; until it is on `main`, a view that uses `replay` or `entry` binds and is judged, but these fields draw nothing.
 
 ## 1. How it fits together
 
@@ -15,9 +17,12 @@ Lead A:
 ```js
 import { judge } from './play/answer.js';
 // family = the parsed family.json; module = the family's solve.js
-const handle = mount(el, { family, view: family.view, case: c, onSubmit(answer) {
+const handle = mount(el, { family, view: family.view, case: c, async onSubmit(answer) {
   const result = judge({ family, module, case: c, answer });   // { correct, expected, parts, flags }
-  handle.reveal(result.expected);   // locks the board and marks what was right and wrong
+  const { ended } = await handle.replay(module.replay?.(c, answer));   // section 8; at once without frames
+  if (!ended) return;                      // the template was destroyed while it played
+  handle.reveal(result.expected, result);  // locks the board and marks what was right and wrong
+  // now show the ruling
 } });
 ```
 
@@ -27,7 +32,7 @@ const handle = mount(el, { family, view: family.view, case: c, onSubmit(answer) 
 
 `family.template` is required; nothing is guessed from the view's fields.
 
-`mount` returns `{ destroy(), getAnswer(), setAnswer(answer), submit(), reveal(expected), lock() }`. `reveal` takes `expected` exactly as `judge` returns it. `setAnswer` takes a player's answer; `plain(expected)` from `play/answer.js` turns one into the other. The template draws its own "Run" control and calls `onSubmit` once per attempt; the shell draws the ruling, "Retry" and "Next". A retry is a new `mount` with a new case.
+`mount` returns `{ destroy(), getAnswer(), setAnswer(answer), submit(), replay(frames), reveal(expected, result), lock() }`. `reveal` takes `expected` exactly as `judge` returns it. When the family's own `judge` gives no `expected`, `reveal` marks with `result.parts` and `result.flags` if they are there, and otherwise puts one tick or cross on the whole answer. `setAnswer` takes a player's answer; `plain(expected)` from `play/answer.js` turns one into the other. The template draws its own "Run" control and calls `onSubmit` once per attempt; the shell draws the ruling, "Retry" and "Next". A retry is a new `mount` with a new case.
 
 The page links `src/board/board.css`, `src/play/play.css` and `src/play/<template>/<template>.css` for each template, and sets `--line` on the station root, as `styles/tokens.css` says. A static board on a card sets its own height from its layout, so its container only needs a width.
 
@@ -76,7 +81,8 @@ There is no other logic. If a view needs more, put the derived value in the case
 |---|---|---|
 | `ask` | text | Default `"$.ask"`. At most 110 characters |
 | `facts` | `[{ "label", "value" }]` | Up to 6 short facts from the case |
-| `strips` | `[{ "label", "items": [{ "label", "sub" }] }]` | A sequence shown in order, such as key accesses. Up to 2 strips of 12 |
+| `strips` | `[{ "label", "items": [{ "label", "sub", "entry" }] }]` | A sequence shown in order, such as key accesses. Up to 2 strips of 12. An item is either text (`label`) or an open place (`entry`, section 9) |
+| `replay` | `{ "strip", "room", "label", "ends", "named" }` | How the replay is drawn (section 8) |
 | `diagram` | as in contract section 3.2, plus section 6 below | Needed by `trace`, `place`, `connect`; optional elsewhere |
 | `flags` | `[{ "id", "label", "piece", "start" }]` | Up to 3 switches the player turns on or off beside the main move. `start` defaults to false |
 | `parts` | list, see `order`, `trace`, `mark`, `sort` | Up to 6. The player moves between them on a row of numbered stops |
@@ -202,18 +208,19 @@ A read miss answers `["app", "cache", "app", "store", "app", "cache", "app"]`.
 
 An empty answer is allowed.
 
-Gold example, `lru-evict`:
+A tray with `ordered` and a `max` is drawn as a row of `max` numbered slots. A tray without a `max` always has one open slot at its end, so the number of slots gives nothing away.
+
+Gold example, `lru-evict`, as the approved concept plays it: one row, one question. The answer is `{ "parts": [["B"]] }`.
 
 ```json
 {
+  "ask": "Which keys leave, in order?",
   "facts": [{ "label": "Room for", "value": "{$.capacity} keys" }],
   "strips": [{ "label": "Reads, first to last", "items": { "$each": "$.accesses", "item": { "label": "$item" } } }],
   "items": { "$each": { "$unique": "$.accesses" }, "item": { "id": "$item", "label": "$item" } },
-  "parts": [
-    { "label": "Leaves, in order", "ordered": true, "repeat": true },
-    { "label": "Stays" }
-  ],
-  "expect": { "parts": ["$solved.evicted", "$solved.leastToMostRecent"] }
+  "parts": [{ "label": "Leaves", "ordered": true, "repeat": true }],
+  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"] },
+  "expect": { "parts": ["$solved.evicted"] }
 }
 ```
 
@@ -290,3 +297,110 @@ Pieces: `client`, `dns`, `cdn`, `balancer`, `gateway`, `service`, `cache`, `data
 ## 7. Check a view
 
 `node tests/b/check-view.mjs content/families/<family>` binds the view to every case, checks fields, ids, limits and label lengths, and compares the shape of `expect` with what the template can return. It prints one line per problem and exits 1 if there is any. Given a station file (`content/lines/<line>/<station>.json`), it checks the card's diagram.
+
+A family whose `solve.js` exports `judge` needs no `expect`. For it the checker looks at each `accepts(c)` entry instead: the shape must fit the template and `judge` must call it right. If the family exports `replay`, the checker also runs it on the expected answer, or the first `accepts(c)` entry, and checks the frames against section 8.
+
+## 8. Replay after Run
+
+`replay(c, answer)` in `solve.js` returns a list of frames, 1 to 14. It gets the player's answer in the template's shape. It must work for any answer the template can return, an empty one included.
+
+| Frame field | Shape | Meaning |
+|---|---|---|
+| `at` | whole number from 0, or left out | The place in the strip that lights up. Open places count, also when the player left them empty; make no frame for an empty one |
+| `holds` | list of ids, or left out | What is held after this frame, from the end that leaves next to the safe end. An id of `items` shows that item's label and piece; any other id shows as it is |
+| `leaves` | list of ids, or left out | What dropped out in this frame. Left out, it is worked out from `holds` and the frame before |
+| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, as in the board table below. Keys left out keep their last value |
+| `note` | text, at most 60 characters | What happened, such as "C is new: B leaves" |
+
+Every frame has a `note` and at least one of `holds` and `board`.
+
+| `view.replay` field | Shape | Meaning |
+|---|---|---|
+| `strip` | number | Which strip `at` counts in. Default 0 |
+| `room` | number | How many slots the shelf has. Needed with `holds` |
+| `label` | text | The shelf's name, such as "Cache" |
+| `ends` | `[text, text]` | Names of the two ends of the shelf |
+| `named` | id | The item the ask names, for a cause step. What leaves drops out beside it. Without it, the first thing that leaves drops out beside the player's first entry in the first ordered tray, the second beside the second, and so on |
+
+Example frames for `lru-evict`, room for 2, reads A, B, A, C:
+
+```json
+[
+  { "at": 0, "holds": ["A"], "note": "A is new: it is loaded" },
+  { "at": 1, "holds": ["A", "B"], "note": "B is new: it is loaded" },
+  { "at": 2, "holds": ["B", "A"], "note": "A is read again" },
+  { "at": 3, "holds": ["A", "C"], "note": "C is new: B leaves" }
+]
+```
+
+| Board key | Shape | Meaning |
+|---|---|---|
+| `token` | node id | where the request stands |
+| `path` | list of node ids | the walk so far |
+| `badges` | `{ id: text }` | a short live value on a node |
+| `load` | `{ id: number }` | fill bar; above 1 is overload |
+| `off` | list of node or zone ids | failed |
+| `lost` | `{ id: number }` | copies that are down |
+| `counts` | `{ id: number }` | copies |
+| `marks` | `{ id: "right" or "wrong" or "missed" }` | tick, cross, dashed ring |
+
+What the player sees:
+1. Run locks the answer. The shelf or the board takes the play area; the strip stays above it. The controls are "Step" and "Skip".
+2. The frames play by themselves in about 4 seconds in all, from 280 to 800 ms each, with a short hold before something is pushed out of a full shelf. Step moves on by one and stops the automatic play. Skip goes to the end.
+3. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next".
+
+The signal for the shell: `handle.replay(frames)` returns a promise.
+
+| It resolves with | When |
+|---|---|
+| `{ ended: true, skipped: false }` | The last frame has been shown, stepped to, or the still table was left with "Next". Also at once when `frames` is missing or empty |
+| `{ ended: true, skipped: true }` | The player pressed Skip |
+| `{ ended: false, skipped: false }` | `destroy()` ran first. Show no ruling |
+
+It never rejects because of the player. A bad frame throws at once, naming the family, the case and the frame.
+
+## 9. Cause steps
+
+A cause step gives the outcome and asks the player to cause it (contract amendment 4). It is an ordinary family with its own `judge(c, answer)` and `accepts(c)`. No new template is needed:
+
+- **Entries the player adds to a sequence** (reads, requests, retries): `mark`, with a part that has `ordered`, `repeat` and a `max`. In the strip, an item `{ "entry": 0 }` is an open place that shows the first thing in the first tray as soon as it is there; `{ "entry": 1 }` shows the second. `"part"` names another tray by its number from 0.
+- **A setting** (a timeout, a count, a limit): `dial`.
+- **A change to a drawing**: `place` or `connect`.
+
+Example, `lru-evict-cause`: three slots, reads A, B, C, up to two reads of the player's own, then D. Right answers are `{ "parts": [["A"]] }` and the same with A A, A C and C A.
+
+```json
+{
+  "ask": "Add up to {$.add} reads so that {$.target} leaves.",
+  "facts": [{ "label": "Room for", "value": "{$.capacity} keys" }],
+  "strips": [{
+    "label": "Reads, first to last",
+    "items": { "$concat": [
+      { "$each": "$.before", "item": { "label": "$item" } },
+      { "$each": { "$range": "$.add" }, "item": { "entry": "$index" } },
+      { "$each": "$.after", "item": { "label": "$item" } }
+    ] }
+  }],
+  "items": { "$each": { "$unique": "$.before" }, "item": { "id": "$item", "label": "$item" } },
+  "parts": [{ "label": "Your reads", "ordered": true, "repeat": true, "max": "$.add" }],
+  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"], "named": "$.target" }
+}
+```
+
+Its case holds `capacity`, `before`, `add`, `after` and `target`. In `replay`, `at` for the player's second read is `before.length + 1`, and the first read of `after` is at `before.length + add`, whether or not the player used every place.
+
+The family's `judge` returns `{ correct }`, and may add `expected`, `parts` or `flags` in the template's shape for `reveal`. Give `expected` only if showing one right answer is wanted: the retry has a new case, so it doesn't give that one away.
+
+## 10. From card to board
+
+The card draws its diagram with `mountBoard` and `interactive: false`. On Start it becomes the play board. Lead A's shell does this; templates and views need no field for it.
+
+1. The shell measures the card's diagram panel.
+2. It mounts the template at its full size.
+3. It moves the play area from the panel's box to its own with a CSS transform, in about 260 ms. With reduced motion it swaps at once.
+
+What every template keeps to for this:
+- `mount` draws its first frame at once and at the final size. It has no entry animation of its own.
+- Code that runs inside `mount` measures with layout sizes (`clientWidth`, `offsetWidth`), never with `getBoundingClientRect`, because the area is scaled at that moment. Code that runs later, on a press or a drag, may use either.
+
+For lead D: use the same node ids, pieces and labels in a station's card and in its steps wherever the same part is meant, so the player sees one drawing.

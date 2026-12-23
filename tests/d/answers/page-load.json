@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"load-01","answer":["br","bc","br","cdn","web","cdn","br"],"correct":true},
+  {"case":"load-02-fresh-in-browser","answer":["br","bc","br"],"correct":true},
+  {"case":"load-06-address-still-valid","answer":["br","bc","br","dns","br","cdn","web","cdn","br"],"correct":false},
+  {"case":"load-03-boundary-copy-age-equals-life","answer":["br","bc","br"],"correct":false}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "ec-fifo-just-read", "answer": { "lru": "B", "lfu": "C", "fifo": "A" }, "correct": true },
+  { "case": "ec-two-reads", "answer": { "lru": "B", "lfu": "B", "fifo": "C" }, "correct": true },
+  { "case": "ec-fifo-just-read", "answer": { "lru": "B", "lfu": "C", "fifo": "B" }, "correct": false },
+  { "case": "ec-lfu-tie", "answer": { "lru": "A", "lfu": "B", "fifo": "A" }, "correct": false }
+ ]
+}

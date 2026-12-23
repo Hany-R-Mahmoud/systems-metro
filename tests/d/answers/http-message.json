@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"http-get-found","answer":{"parts":[["start","host","blank"],["s200","len5","blank","body"]]},"correct":true},
+  {"case":"http-boundary-head-found","answer":{"parts":[["start","host","blank"],["s200","len5","blank"]]},"correct":true},
+  {"case":"http-boundary-head-found","answer":{"parts":[["start","host","blank"],["s200","len5","blank","body"]]},"correct":false},
+  {"case":"http-tempting-delete-204","answer":{"parts":[["start","host","blank"],["s200","blank","body"]]},"correct":false}
+ ]
+}
