@@ -16,24 +16,24 @@
    ],
    "calls": [
     {
-     "id": "mail",
-     "service": "Mail",
-     "gives": "receipt"
-    },
-    {
      "id": "pay",
      "service": "Pay",
      "gives": "approval"
     },
     {
-     "id": "seats",
-     "service": "Seats",
-     "gives": "seat"
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
     },
     {
      "id": "stats",
      "service": "Stats",
      "gives": "count"
+    },
+    {
+     "id": "seats",
+     "service": "Seats",
+     "gives": "seat"
     }
    ],
    "board": {
@@ -142,6 +142,11 @@
    ],
    "calls": [
     {
+     "id": "seats",
+     "service": "Seats",
+     "gives": "seat"
+    },
+    {
      "id": "tax",
      "service": "Tax",
      "gives": "record"
@@ -150,11 +155,6 @@
      "id": "mail",
      "service": "Mail",
      "gives": "receipt"
-    },
-    {
-     "id": "seats",
-     "service": "Seats",
-     "gives": "seat"
     },
     {
      "id": "stats",
@@ -205,11 +205,6 @@
    ],
    "calls": [
     {
-     "id": "audit",
-     "service": "Audit",
-     "gives": "record"
-    },
-    {
      "id": "price",
      "service": "Price",
      "gives": "quote"
@@ -218,6 +213,11 @@
      "id": "tax",
      "service": "Tax",
      "gives": "total"
+    },
+    {
+     "id": "audit",
+     "service": "Audit",
+     "gives": "record"
     },
     {
      "id": "search",
@@ -406,24 +406,24 @@
    ],
    "calls": [
     {
-     "id": "mail",
-     "service": "Mail",
-     "gives": "receipt"
-    },
-    {
      "id": "ship",
      "service": "Ship",
      "gives": "date"
     },
     {
-     "id": "tax",
-     "service": "Tax",
-     "gives": "total"
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
     },
     {
      "id": "search",
      "service": "Search",
      "gives": "index"
+    },
+    {
+     "id": "tax",
+     "service": "Tax",
+     "gives": "total"
     }
    ],
    "board": {
@@ -469,14 +469,14 @@
    ],
    "calls": [
     {
-     "id": "stats",
-     "service": "Stats",
-     "gives": "count"
-    },
-    {
      "id": "price",
      "service": "Price",
      "gives": "quote"
+    },
+    {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
     },
     {
      "id": "tax",
