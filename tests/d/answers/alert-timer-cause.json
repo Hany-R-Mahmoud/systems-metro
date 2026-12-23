@@ -1,0 +1,11 @@
+{
+ "samples": [
+  { "case": "alert-cause-01", "answer": { "limit": 4, "wait": 2 }, "correct": true },
+  { "case": "alert-cause-01", "answer": { "limit": 6, "wait": 2 }, "correct": true },
+  { "case": "alert-cause-01", "answer": { "limit": 10, "wait": 0 }, "correct": false },
+  { "case": "alert-cause-01", "answer": { "limit": 4, "wait": 1 }, "correct": false },
+  { "case": "alert-cause-01", "answer": { "limit": 4, "wait": 4 }, "correct": false },
+  { "case": "alert-cause-05", "answer": { "limit": 2, "wait": 6 }, "correct": true },
+  { "case": "alert-cause-08", "answer": { "limit": 5, "wait": 3 }, "correct": true }
+ ]
+}

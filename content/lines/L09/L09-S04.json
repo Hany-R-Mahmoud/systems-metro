@@ -61,6 +61,11 @@
    "family": "breaker-state",
    "tag": "breaker-state",
    "required": true
+  },
+  {
+   "family": "breaker-state-cause",
+   "tag": "breaker-state-cause",
+   "required": true
   }
  ]
 }

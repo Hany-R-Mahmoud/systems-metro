@@ -1,0 +1,10 @@
+{"samples": [
+  {"case": "availability-cause-01", "answer": {"s1": 3, "s2": 2}, "correct": true},
+  {"case": "availability-cause-02", "answer": {"s1": 2, "s2": 2, "s3": 1}, "correct": true},
+  {"case": "availability-cause-03", "answer": {"s1": 3, "s2": 2}, "correct": true},
+  {"case": "availability-cause-05", "answer": {"s1": 3, "s2": 4}, "correct": true},
+  {"case": "availability-cause-01", "answer": {"s1": 4, "s2": 1}, "correct": false},
+  {"case": "availability-cause-02", "answer": {"s1": 1, "s2": 4, "s3": 1}, "correct": false},
+  {"case": "availability-cause-02", "answer": {"s1": 2, "s2": 2, "s3": 2}, "correct": false},
+  {"case": "availability-cause-03", "answer": {"s1": 4, "s2": 2}, "correct": false}
+]}

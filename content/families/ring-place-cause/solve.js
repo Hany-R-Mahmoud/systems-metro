@@ -23,11 +23,16 @@ const joined = (c, at) => [...c.nodes, { id: 'd', pos: at }];
 
 export function judge(c, answer) {
   const at = answer?.at;
-  if (!Number.isInteger(at) || at < 0 || at >= RING || taken(c).includes(at)) return { correct: false };
+  if (!Number.isInteger(at) || at < 0 || at >= RING) return { correct: false };
+  if (taken(c).includes(at)) return { correct: false, notes: ['D cannot sit on a node or a key.'] };
   const after = c.keys.map((k) => owner(joined(c, at), k));
   const held = after.filter((id) => id === c.full).length;
   const moved = after.filter((id) => id === 'd').length;
-  return { correct: held <= c.max && moved <= c.move, held, moved };
+  const notes = [
+    `Node ${c.full.toUpperCase()} holds ${held} ${held === 1 ? 'key' : 'keys'}, at most ${c.max} allowed.`,
+    `${moved} ${moved === 1 ? 'key moves' : 'keys move'}, at most ${c.move} allowed.`,
+  ];
+  return { correct: held <= c.max && moved <= c.move, held, moved, notes };
 }
 
 const spots = (c) => Array.from({ length: RING }, (_, at) => ({ at })).filter((a) => judge(c, a).correct);

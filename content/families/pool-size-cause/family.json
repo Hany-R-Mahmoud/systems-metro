@@ -1,0 +1,59 @@
+{
+ "family": "pool-size-cause",
+ "template": "dial",
+ "rules": [
+  "K915",
+  "K916",
+  "K917"
+ ],
+ "replay": "A seed varies the slots to share, both call rates and times, and how slow Pay may turn.",
+ "levels": "A spare share of 20, 25 or 50 percent on both pools, and at most one slot left over.",
+ "view": {
+  "facts": [
+   {
+    "label": "Slots to share",
+    "value": "{$.total}; some may stay unused"
+   },
+   {
+    "label": "Pay normally",
+    "value": "steady {$.pay.rate}/s, {$.pay.ms} ms each"
+   },
+   {
+    "label": "Pay when slow",
+    "value": "{$.pay.slowMs} ms each"
+   },
+   {
+    "label": "Search",
+    "value": "steady {$.search.rate}/s, {$.search.ms} ms each"
+   },
+   {
+    "label": "A pool needs",
+    "value": "busy slots +{$.spare}% spare, round up"
+   },
+   {
+    "label": "Full pool",
+    "value": "refuses at once; pools never lend"
+   }
+  ],
+  "dials": [
+   {
+    "id": "pay",
+    "label": "Pay slots",
+    "min": 0,
+    "max": "$.total",
+    "step": 1,
+    "start": 0,
+    "piece": "worker"
+   },
+   {
+    "id": "search",
+    "label": "Search slots",
+    "min": 0,
+    "max": "$.total",
+    "step": 1,
+    "start": 0,
+    "piece": "worker"
+   }
+  ]
+ }
+}

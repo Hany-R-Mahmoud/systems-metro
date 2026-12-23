@@ -34,7 +34,13 @@ export function judge(c, answer) {
   const lifetime = answer?.lifetime;
   if (!Number.isInteger(lifetime) || lifetime < 1 || lifetime > LONGEST) return { correct: false };
   const { trips, tooOld } = outcome(c, lifetime);
-  return { correct: trips <= c.maxTrips && !tooOld.length, trips, tooOld };
+  const late = tooOld.length;
+  const notes = [
+    `${trips} ${trips === 1 ? 'trip' : 'trips'} to the origin, ${c.maxTrips} allowed.`,
+    late ? `${late} ${late === 1 ? 'request gets' : 'requests get'} old data over ${c.oldFor} s after a change.`
+      : `No request gets old data over ${c.oldFor} s after a change.`,
+  ];
+  return { correct: trips <= c.maxTrips && !late, trips, tooOld, notes };
 }
 
 const lifetimes = () => Array.from({ length: LONGEST }, (_, i) => i + 1);
@@ -66,7 +72,7 @@ export function replay(c, answer) {
   }));
 }
 
-const askOf = (c) => `Set a lifetime: at most ${c.maxTrips} trips, and old data at most ${c.oldFor} s after a change.`;
+const askOf = (c) => `Set a lifetime: at most ${c.maxTrips} trips to the origin, and old data at most ${c.oldFor} s after a change.`;
 const changesOf = (changes) => changes.map((at) => `${at} s`).join(' and ');
 
 export function generate(seed, tag = 'ttl-fresh-cause', level = 0) {

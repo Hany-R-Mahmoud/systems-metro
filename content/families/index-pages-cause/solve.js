@@ -32,7 +32,11 @@ export function judge(c, answer) {
   const cols = c.searches.map((s) => s.col);
   if (!Array.isArray(answer) || !answer.every((id) => cols.includes(id)) || new Set(answer).size !== answer.length) return { correct: false };
   const { reads, writes } = play(c, answer).at(-1);
-  return { correct: reads <= c.maxReads && writes <= c.maxWrites, reads, writes };
+  const notes = [
+    `${reads} page ${reads === 1 ? 'read' : 'reads'} a minute, at most ${c.maxReads} allowed.`,
+    `${writes} extra write ${writes === 1 ? 'page' : 'pages'} per write, at most ${c.maxWrites} allowed.`,
+  ];
+  return { correct: reads <= c.maxReads && writes <= c.maxWrites, reads, writes, notes };
 }
 
 // Every choice of columns, smallest first.
