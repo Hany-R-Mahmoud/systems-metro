@@ -1,47 +1,187 @@
 {
   "family": "rush-hour",
   "template": "build",
-  "rules": ["K7", "K8", "K9", "K10", "K11", "K12"],
+  "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+  ],
   "replay": "A seed changes the request rate, part capacities, latencies, unit costs, availability, cache hit ratio, targets and starting build.",
   "view": {
     "label": "Simplified model",
     "facts": [
-      { "label": "Requests", "path": "scenario.requestsPerSecond", "unit": "req/s" },
-      { "label": "One app server takes", "path": "scenario.app.capacityRps", "unit": "req/s" },
-      { "label": "App time", "path": "scenario.app.latencyMs", "unit": "ms" },
-      { "label": "App server uptime", "path": "scenario.app.availability", "unit": "" },
-      { "label": "One database node takes", "path": "scenario.db.capacityRps", "unit": "req/s" },
-      { "label": "Database read time", "path": "scenario.db.latencyMs", "unit": "ms" },
-      { "label": "Database node uptime", "path": "scenario.db.availability", "unit": "" },
-      { "label": "Cache hit ratio", "path": "scenario.cache.hitRatio", "unit": "" },
-      { "label": "Cache read time", "path": "scenario.cache.latencyMs", "unit": "ms" },
-      { "label": "Latency target", "path": "scenario.targets.meanLatencyMs", "unit": "ms" },
-      { "label": "Budget", "path": "scenario.targets.budget", "unit": "cost" },
-      { "label": "Uptime target", "path": "scenario.targets.availability", "unit": "" }
+      {
+        "label": "Requests",
+        "path": "$.scenario.requestsPerSecond",
+        "unit": "req/s"
+      }
     ],
     "parts": [
-      { "id": "appServers", "label": "App servers", "piece": "service", "kind": "count", "min": 1, "max": 20, "step": 1, "cost": "scenario.app.unitCost" },
-      { "id": "dbNodes", "label": "Database nodes", "piece": "database", "kind": "count", "min": 1, "max": 20, "step": 1, "cost": "scenario.db.unitCost" },
-      { "id": "cache", "label": "Cache", "piece": "cache", "kind": "toggle", "min": 0, "max": 1, "step": 1, "cost": "scenario.cache.unitCost" }
+      {
+        "id": "appServers",
+        "label": "App servers",
+        "piece": "service",
+        "kind": "count",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.app.unitCost",
+        "stats": [
+          {
+            "label": "Takes",
+            "path": "$.scenario.app.capacityRps",
+            "unit": "req/s"
+          },
+          {
+            "label": "App time",
+            "path": "$.scenario.app.latencyMs",
+            "unit": "ms"
+          },
+          {
+            "label": "Uptime",
+            "path": "$.scenario.app.availability",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "dbNodes",
+        "label": "Database nodes",
+        "piece": "database",
+        "kind": "count",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.db.unitCost",
+        "stats": [
+          {
+            "label": "Takes",
+            "path": "$.scenario.db.capacityRps",
+            "unit": "req/s"
+          },
+          {
+            "label": "Read time",
+            "path": "$.scenario.db.latencyMs",
+            "unit": "ms"
+          },
+          {
+            "label": "Uptime",
+            "path": "$.scenario.db.availability",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "cache",
+        "label": "Cache",
+        "piece": "cache",
+        "kind": "toggle",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "cost": "$.scenario.cache.unitCost",
+        "stats": [
+          {
+            "label": "Hit ratio",
+            "path": "$.scenario.cache.hitRatio",
+            "unit": ""
+          },
+          {
+            "label": "Read time",
+            "path": "$.scenario.cache.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      }
     ],
     "checks": {
-      "appCapacity": { "label": "App capacity", "unit": "servers", "fail": "The load is too big for the app tier: servers running {actual}, servers needed {limit}." },
-      "dbCapacity": { "label": "Database capacity", "unit": "nodes", "fail": "Reads overflow the database: nodes running {actual}, nodes needed {limit}." },
-      "latency": { "label": "Mean latency", "unit": "ms", "fail": "Answers are too slow: the mean is {actual} ms and the target is {limit} ms." },
-      "availability": { "label": "Uptime", "unit": "", "fail": "Too likely to be down: uptime is {actual} and the target is {limit}." },
-      "budget": { "label": "Cost", "unit": "cost", "fail": "Too expensive: this build costs {actual} and the budget is {limit}." }
+      "appCapacity": {
+        "label": "App capacity",
+        "unit": "servers",
+        "fail": "The load is too big for the app tier: servers running {actual}, servers needed {limit}."
+      },
+      "dbCapacity": {
+        "label": "Database capacity",
+        "unit": "nodes",
+        "fail": "Reads overflow the database: nodes running {actual}, nodes needed {limit}."
+      },
+      "latency": {
+        "label": "Mean latency",
+        "unit": "ms",
+        "fail": "Answers are too slow: the mean is {actual} ms and the target is {limit} ms."
+      },
+      "availability": {
+        "label": "Uptime",
+        "unit": "",
+        "fail": "Too likely to be down: uptime is {actual} and the target is {limit}."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
     },
     "diagram": {
       "nodes": [
-        { "id": "client", "piece": "client", "label": "Users" },
-        { "id": "app", "piece": "service", "label": "App servers", "part": "appServers" },
-        { "id": "cache", "piece": "cache", "label": "Cache", "part": "cache" },
-        { "id": "db", "piece": "database", "label": "Database", "part": "dbNodes" }
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App servers",
+          "part": "appServers",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache",
+          "part": "cache",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database",
+          "part": "dbNodes",
+          "at": [
+            2,
+            1
+          ]
+        }
       ],
       "links": [
-        { "from": "client", "to": "app", "label": "request" },
-        { "from": "app", "to": "cache", "label": "read" },
-        { "from": "app", "to": "db", "label": "miss" }
+        {
+          "from": "client",
+          "to": "app",
+          "label": "request"
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "read"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "miss"
+        }
       ]
     }
   }

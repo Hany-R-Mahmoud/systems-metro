@@ -1,0 +1,132 @@
+{
+  "family": "rush-fleet",
+  "template": "build",
+  "rules": [
+    "K10",
+    "K1301",
+    "K1319"
+  ],
+  "replay": "A seed changes the request rate, both server sizes, their unit costs, the budget and the starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      {
+        "label": "Requests",
+        "path": "$.scenario.requestsPerSecond",
+        "unit": "req/s"
+      }
+    ],
+    "parts": [
+      {
+        "id": "small",
+        "label": "Small servers",
+        "piece": "service",
+        "kind": "count",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "cost": "$.scenario.small.unitCost",
+        "stats": [
+          {
+            "label": "Takes",
+            "path": "$.scenario.small.capacityRps",
+            "unit": "req/s"
+          }
+        ]
+      },
+      {
+        "id": "large",
+        "label": "Large servers",
+        "piece": "service",
+        "kind": "count",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "cost": "$.scenario.large.unitCost",
+        "stats": [
+          {
+            "label": "Takes",
+            "path": "$.scenario.large.capacityRps",
+            "unit": "req/s"
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "capacity": {
+        "label": "Capacity",
+        "unit": "req/s",
+        "fail": "The fleet is too small: it takes {actual} req/s and {limit} req/s arrive."
+      },
+      "oneDown": {
+        "label": "With one server lost",
+        "unit": "req/s",
+        "fail": "With the biggest server down the rest take {actual} req/s, and {limit} req/s arrive."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "balancer",
+          "piece": "balancer",
+          "label": "Balancer",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "small",
+          "piece": "service",
+          "label": "Small servers",
+          "at": [
+            2,
+            0
+          ],
+          "part": "small"
+        },
+        {
+          "id": "large",
+          "piece": "service",
+          "label": "Large servers",
+          "at": [
+            2,
+            1
+          ],
+          "part": "large"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "balancer",
+          "label": "request"
+        },
+        {
+          "from": "balancer",
+          "to": "small",
+          "label": "share"
+        },
+        {
+          "from": "balancer",
+          "to": "large",
+          "label": "share"
+        }
+      ]
+    }
+  }
+}

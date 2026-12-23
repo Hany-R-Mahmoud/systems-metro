@@ -1,0 +1,133 @@
+{
+  "family": "rush-pool",
+  "answers": [
+    {
+      "id": "pool-fits",
+      "values": {
+        "connectionsNeeded": "100",
+        "openConnections": "100",
+        "appCapacityRps": "2000",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": true,
+        "dbLimit": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "pool-too-small",
+      "values": {
+        "connectionsNeeded": "100",
+        "openConnections": "80",
+        "appCapacityRps": "2000",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": false,
+        "dbLimit": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "pool-too-big",
+      "values": {
+        "connectionsNeeded": "100",
+        "openConnections": "160",
+        "appCapacityRps": "2000",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": true,
+        "dbLimit": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "pool-few-servers",
+      "values": {
+        "connectionsNeeded": "100",
+        "openConnections": "120",
+        "appCapacityRps": "1500",
+        "cost": "150"
+      },
+      "checks": {
+        "capacity": false,
+        "enough": true,
+        "dbLimit": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "pool-many-servers",
+      "values": {
+        "connectionsNeeded": "100",
+        "openConnections": "120",
+        "appCapacityRps": "3000",
+        "cost": "300"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": true,
+        "dbLimit": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "pool-slow-queries",
+      "values": {
+        "connectionsNeeded": "250",
+        "openConnections": "100",
+        "appCapacityRps": "2000",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": false,
+        "dbLimit": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "pool-slow-fits",
+      "values": {
+        "connectionsNeeded": "250",
+        "openConnections": "280",
+        "appCapacityRps": "2000",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": true,
+        "dbLimit": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "pool-slow-scaled-out",
+      "values": {
+        "connectionsNeeded": "250",
+        "openConnections": "320",
+        "appCapacityRps": "4000",
+        "cost": "400"
+      },
+      "checks": {
+        "capacity": true,
+        "enough": true,
+        "dbLimit": false,
+        "budget": true
+      },
+      "pass": false
+    }
+  ]
+}

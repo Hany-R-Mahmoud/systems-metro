@@ -1,0 +1,117 @@
+{
+  "family": "rush-fleet",
+  "answers": [
+    {
+      "id": "fleet-three-small",
+      "values": {
+        "capacityRps": "900",
+        "afterLossRps": "600",
+        "cost": "120"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "fleet-two-small",
+      "values": {
+        "capacityRps": "600",
+        "afterLossRps": "300",
+        "cost": "80"
+      },
+      "checks": {
+        "capacity": false,
+        "oneDown": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "fleet-four-small",
+      "values": {
+        "capacityRps": "1200",
+        "afterLossRps": "900",
+        "cost": "160"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "fleet-one-large",
+      "values": {
+        "capacityRps": "1000",
+        "afterLossRps": "0",
+        "cost": "100"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "fleet-two-large",
+      "values": {
+        "capacityRps": "2000",
+        "afterLossRps": "1000",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "fleet-busy-six-large",
+      "values": {
+        "capacityRps": "6000",
+        "afterLossRps": "5000",
+        "cost": "600"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "fleet-busy-seven-large",
+      "values": {
+        "capacityRps": "7000",
+        "afterLossRps": "6000",
+        "cost": "700"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "fleet-busy-all-small",
+      "values": {
+        "capacityRps": "6300",
+        "afterLossRps": "6000",
+        "cost": "840"
+      },
+      "checks": {
+        "capacity": true,
+        "oneDown": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}

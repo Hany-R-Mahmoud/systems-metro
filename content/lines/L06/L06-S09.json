@@ -1,0 +1,65 @@
+{
+  "id": "L06-S09",
+  "card": {
+    "points": [
+      "Data is spread over shards, and no shard may get more requests than it can take.",
+      "Ordinary keys spread evenly, but all traffic for one very popular key lands on a single shard.",
+      "Splitting that hot key into parts divides its writes, but every read has to visit every part.",
+      "Each extra part adds merge time, so splitting helps a write-heavy key far more than a read-heavy one.",
+      "This simplified model assumes even ordinary traffic and leaves out the work of moving data."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "hot",
+          "piece": "store",
+          "label": "Hot key parts"
+        },
+        {
+          "id": "one",
+          "piece": "database",
+          "label": "Shard 1"
+        },
+        {
+          "id": "two",
+          "piece": "database",
+          "label": "Shard 2"
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "hot",
+          "label": "hot key"
+        },
+        {
+          "from": "hot",
+          "to": "one",
+          "label": "part A"
+        },
+        {
+          "from": "hot",
+          "to": "two",
+          "label": "part B"
+        }
+      ]
+    },
+    "rules": [
+      "K1305",
+      "K1319"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-shards",
+      "tag": "rush-shards",
+      "required": true,
+      "first": "shards-four-parts"
+    }
+  ]
+}
