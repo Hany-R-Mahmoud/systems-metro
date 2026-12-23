@@ -26,7 +26,8 @@ Every worker of lead D follows this file. The contract (`data/contract.md`, `doc
 4. Statements, misconceptions and card points are our own wording. Read the source, close it, then write what it means for a learner. No sentence copied or closely reworded; no names, logos or examples of a course or publisher. Terms of art (cache-aside, quorum) are fine.
 5. A card has 3 to 6 points, one idea each, at most 160 characters, plain English for an adult who is new to the topic. The first point says what the thing is for. The last one points at the mistake the challenge tests, in plain words and without a label such as "The trap:", and without giving a case's answer.
 6. A card diagram uses the 17 pieces only (`client`, `dns`, `cdn`, `balancer`, `gateway`, `service`, `cache`, `database`, `replica`, `queue`, `worker`, `store`, `search`, `lock`, `clock`, `monitor`, `zone`), 2 to 7 nodes, labels of at most 14 characters, link labels of at most 16. It is designed from the rules, never traced from a source's picture.
-7. `card.rules` lists every rule the card states. Each point is backed by a rule in that list.
+7. A step may carry `first`, the case id that plays first (amendment 3). Set it when the first case in `cases.json` is a poor opener: the first case a player meets shows the rule plainly and is not the boundary.
+8. `card.rules` lists every rule the card states. Each point is backed by a rule in that list.
 
 ## 3. Families
 
@@ -92,6 +93,7 @@ It prints one line per failure and a summary with counts. Exit code 1 on any fai
 | # | Unclear | Read as |
 |---|---|---|
 | I1 | The gold keys hold more than a template returns | `view.expect` in lead B's `docs/template-views.md`. settled by amendment 2 |
+| I3 | K129: a long poll gets through a proxy that holds responses | An interpretation of ours, not stated by RFC 6202; marked `simplified` and said in the rule. The fact reviewer checks that the source doesn't contradict it |
 | I2 | Lead C's files in `content/` | settled by amendment 2, point 7 |
 
 Red-team (`docs/red-team-d.md`): every finding applied, except that the gold oracles and the check tool stay with two workers, who were already running on separate files.
