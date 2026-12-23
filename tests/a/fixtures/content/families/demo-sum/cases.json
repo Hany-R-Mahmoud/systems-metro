@@ -1,0 +1,7 @@
+{
+  "family": "demo-sum",
+  "cases": [
+    { "id": "sum-1", "tag": "small", "rules": ["K499"], "numbers": [1, 2] },
+    { "id": "sum-2", "tag": "big", "rules": ["K499"], "numbers": [40, 50] }
+  ]
+}

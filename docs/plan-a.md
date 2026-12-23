@@ -23,7 +23,7 @@ Covers specs A0 to A3. Authority: `main-prompt.md`, `data/contract.md`, `docs/co
 | `game/src/ga-adapter.js` | `window.__GA__` and the `?hook=1` test hook |
 | `game/src/save.js` | device save |
 | `game/src/i18n.js`, `game/i18n/en.json` | every string of the shell; Appendix B keys exactly as written |
-| `game/src/seq/` | pure logic: `station.js` (steps and states), `compare.js` (answers), `transfer.js` (SM1 codes), `pick.js` (which case to play) |
+| `game/src/seq/` | pure logic: `station.js` (steps and states), `transfer.js` (SM1 codes), `pick.js` (which case to play) |
 | `game/src/world/` | title, metro map, line view, line complete |
 | `game/src/card/` | station card, ruling panel |
 | `game/src/ui/` | small DOM helper, top bar, framed picture, dialogs, credits, progress, update notice |
@@ -31,7 +31,7 @@ Covers specs A0 to A3. Authority: `main-prompt.md`, `data/contract.md`, `docs/co
 | `game/art/` | owner images as they arrive |
 | `game/content/` | generated copy of `/content/` and `data/curriculum.json`; never edited by hand |
 | `tools/` | `build-content.mjs` (copy, check shapes, write `game/content/index.json`), `build-sw.mjs` (precache list and version) |
-| `tests/` | `*.test.mjs` unit tests of lead A's files |
+| `/tests/a/` | `*.test.mjs` unit tests of lead A's files (amendment 2) |
 
 The template's sample files (`game/shell.js`, `rules.js`, `scene.js`, `presentation.js`, `ga-kernel.js`, `sound.js`, `tutorial.*`, `shell.css`, `scene.css`, `game/data/`, `game/i18n/zh-CN.json`, `game/style-pack/`, `game/assets/style-flat-vector/`, `agents/`) go away when `index.html` is replaced. `design/levels.json` is then rewritten for this game.
 
@@ -69,18 +69,22 @@ createGame({ content, save, seed }) -> {
 // content.js
 loadContent(base) -> { curriculum, station(id), family(name) -> Promise<{ meta, cases, solve, generate, target?, judge? }>, rule(id), source(id), model }
 
-// seq/compare.js
-matches(answer, key) -> boolean          // contract section 3.4
 // seq/pick.js
 pickCase(family, tag, seed, attempt)     // attempt 0: a case of cases.json with that tag; later: generate(seed)
 
 // world/map.js, world/line.js, world/title.js, world/line-end.js, card/card.js, card/ruling.js, ui/*.js
 mountX(el, { game, content, t }) -> { update(state), destroy() }
+// except: mountMap(el, { curriculum, states, suggested, onLine, t }), mountLine(el, { line, states, onStation, frame, t })
 ```
-- A played answer is judged in this order: `family.judge(c, answer)` when the family exports it (all `build` families); else `matches(answer, family.target(c))` when it exports `target`; else `matches(answer, solve(c))`. This is the amendment asked for on 2026-12-23: gold keys hold more than one template can return.
-- A retry uses a new seed: `seed = hash(stationId, step, attempt, base)`. If `generate(seed)` gives another tag than the step asks for, try the next seed, up to 200, then fall back to a case of `cases.json` with that tag.
-- Card diagram and play: `mountBoard` and the template's `mount` (lead B, lead C). Until they are on `main`, `card.js` shows an empty `--pale` panel and `play` uses a plain list the shell owns at `ui/stub-play.js`; both go away on their merge.
-- Every `build` screen and ruling shows `model.label`.
+- Judging: `judge` of `game/src/play/answer.js` (lead B), as amendment 2 and `docs/template-views.md` section 1 say. The template draws its ask, facts and Run; the shell draws the ruling, Retry and Next, and calls `handle.reveal(expected)`.
+- First play of a station: attempt 0 plays the step's `first` case when it names one, else a case of `cases.json` with the step's tag. A replay of a done station starts at attempt 1, so it is always generated.
+- Seeds: `seed = hashSeed(base, stationId, step, attempt)`. `base` is `?seed=N` when given, else new at each start of a station. `generate(seed, tag)`; if the case has another tag, the next seed, up to 200, then a case of `cases.json`.
+- The board, `answer.js` and the templates load by dynamic `import()`. While one is missing, the card shows an empty `--pale` panel and play uses the shell's own `ui/stub-play.js`, so no missing module stops the app. The stub goes before lead A's last merge.
+- `states` is `{ [stationId]: 'new' | 'seen' | 'done' }`. A station without content is never `done`; its card says it isn't open yet.
+- The shell sets `--line`, `--line-accent` (same value) and `--line-text` on the station root, draws `model.label` on every `build` screen and ruling, and links lead B's and lead C's stylesheets in `index.html`.
+- On a screen change focus goes to the new screen's heading or first control; after Run to the ruling; after Retry to the board. Key handlers are scoped to their own view.
+- When `save.isSaved()` is false or `save.issue()` is set, one plain line says progress isn't being saved; play goes on from the in-memory save. Import is refused then, with the reason.
+- Test hook (`?hook=1`): `window.__sm = { state, jump(stationId, step), finish(), finishAll() }`, on a scratch save. `finish()` submits the expected answer: from `judge(...).expected`, or for `build` the first entry of `accepts(c)`.
 
 ## 7. Map
 - Two levels. **Map:** the whole network, all 13 lines and 114 rings, each line with its number and name; no station names. **Line view:** one line drawn large with every station's name, state and play kind; vertical on a phone, along a 45-degree-stepped line on desktop.
@@ -90,7 +94,8 @@ mountX(el, { game, content, t }) -> { update(state), destroy() }
 
 ## 8. Phone and offline
 - `manifest.webmanifest`, icons cut from `icon.png`; until it arrives, plain grey squares.
-- `sw.js`: precache of the page, code, styles, fonts and all of `game/content/`; cache name carries the build version; old caches removed on activate; a waiting version shows `update.ready` and takes over only on tap.
+- `sw.js` is generated: `build-sw.mjs` walks all of `game/` except `_dev*`, `_checks`, `.gitkeep` and `sw.js`, and hashes every listed file into the version. Precache with `cache: 'reload'`; answer only from the current version's cache; remove old caches on activate; a waiting version shows `update.ready` and takes over only on tap, then every open tab reloads once. No notice and no reload on the first install.
+- Generated files (`game/content/`, `game/sw.js`) are committed, because the host runs no build. After each merge on `main` the dispatcher runs `node systems-metro/tools/build.mjs`, which runs both tools. Only the dispatcher commits them, on `main` (amendment 3); no lead branch adds or changes them. The output is byte-equal for the same input.
 
 ## 9. Order of work
 
@@ -100,14 +105,22 @@ mountX(el, { game, content, t }) -> { update(state), destroy() }
 | 1 | a-concept | one concept with the game-design skill | `systems-metro/design/concept.md` |
 | 1 | a-save | transfer samples and keys, then save and transfer engine | `content/transfer-code.json`, `game/src/save.js`, `game/src/seq/transfer.js`, their tests |
 | 1 | a-map | routes, map and line view as modules with a dev page | `game/src/world/{routes,geometry,map,line}.js`, `game/styles/world.css`, their tests |
-| 1 | a-build | content build tool and content loader | `tools/build-content.mjs`, `game/src/content.js`, `game/src/seq/{compare,pick}.js`, their tests |
+| 1 | a-build | content build tool and content loader | `tools/build-content.mjs`, `game/src/content.js`, `game/src/seq/pick.js`, their tests |
 | 2 | a-score | scores the concept (fresh worker) | scores in `design/concept.md` |
-| 2 | a-shell | page, store, i18n, title, top bar, card, ruling, adapter; removes the sample | the rest of `game/src/`, `index.html`, styles |
-| gate | concept, then style mock-up, then greybox | |
-| 3 | a-lineend, a-progress, a-pwa, a-credits | line complete, progress screen, manifest and service worker, Credits | separate files each |
+| 2 | a-core | page, store, all strings and routes, top bar, frame, play host, stub, adapter, hook; `ga.json` and `design/` files rewritten for this game; the sample removed | `index.html`, `ga.json`, `design/levels.json`, `env-card.md`, `game/i18n/`, `game/src/{main,game,i18n,ga-adapter}.js`, `game/src/seq/station.js`, `game/src/ui/`, `game/styles/{base,ui}.css` |
+| 2 | a-card | title, station card, ruling, line complete as modules with a dev page | `game/src/card/`, `game/src/world/{title,line-end}.js`, `game/styles/card.css` |
+| 2 | a-pwa | manifest, service worker tool, update notice module | `tools/{build-sw,build}.mjs`, `tools/sw.template.js`, `game/manifest.webmanifest`, `game/icons/`, `game/src/ui/update.js` |
+| 2 | a-screens | progress screen and Credits as modules with a dev page | `game/src/ui/{progress,credits}.js`, `game/styles/screens.css` |
+| gate | concept, then style, then greybox | the merged wave 2 is the style mock-up | |
+| 3 | owner's changes, stubs removed, line 4 slice wired | | |
+
+- Work before a gate may be redone after it; that is accepted for speed (D9, D10).
+- A wave 2 module calls `t(key, fallback)` for strings; a-core puts every key in `en.json` at the merge.
+- The greybox needs lead D's line 4 on `main`. Until then the fixture in `tests/a/fixtures/` made from the gold `lru-evict` files stands in.
 
 ## 10. Readings of unclear rules
 1. `best` has no definition in the contract: section 5 defines it as a streak.
 2. A station's step is `required: true` in every content example; a step with `required: false` doesn't hold back `done`.
 3. The line opening card (with `line-NN.png`) is part of the line view, not a separate screen: a framed picture beside the line on desktop, a thin band above it on a phone.
 4. "Suggested order" is the text `map.hint` plus a quiet marker on the first unfinished line.
+5. Red-team (`docs/red-team-a.md`): findings 1 to 4 and 10 to 12 are settled by amendment 2 and `docs/template-views.md`; 5 to 9 and 13 to 21 and 23 are applied above; 22 is accepted as a risk (section 9).

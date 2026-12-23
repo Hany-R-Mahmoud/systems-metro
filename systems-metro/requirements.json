@@ -1,7 +1,7 @@
 {
   "version": 1,
   "frozen": true,
-  "userWords": "[clarify reply]\nU1: من خلال تجربتنا في تحويل كتابين قبل كده إلى لعبة، عايزين نستفيد من التجربة اللي فاتت\nU2: اللعبة ممكن تبقى مختلفة طبعا، افكار جديدة ممكن نستخدمها، كذلك الديزاين سيستم هيبقى مختلف، الاسيتس هتبقى محتاجة برومبت مستقل بيها\nU3: كله يتمحور حوالين فكرة اللعبة وازاي نعملها\nU4: غير كده أنا موافق\nU5: إحنا مش هنعمل تجربة أولى، ممكن نبدأ التنفيذ كله على بعضه\nU6: الهدف إن أنا أتعلم وغيري يتعلم\nU7: أنا موافق إن إحنا ننفصل تمامًا عنهم وما ناخدش أي حاجة منهم عشان ما يحصلناش أي مشاكل مع الرخصة\nU8: أنت هتدّيني الvisual assets prompt وأنا هاعمل لها generate أيًا كان عددها\nU9: هنستخدم Opus وOpus كقائد، وتحت Opus هيبقى في 4 Opus تانيين، وتحت … كل واحد من ال4 دُولة هيبقى في 5 Sonnet 5.6 على reasoning high\nU10: إحنا عايزين التنفيذ يبقى شباتر كتير parallel في نفس الوقت\nU11: ممكن تحمّل شوية على الsubscription والtoken consumption بس هيبقى التنفيذ أسرع بكتير\nU12: توازي من الأول\nU13: خريطة مترو\nU14: اكتب باقي الحزمة",
+  "userWords": "[clarify reply]\nU1: من خلال تجربتنا في تحويل كتابين قبل كده إلى لعبة، عايزين نستفيد من التجربة اللي فاتت\nU2: اللعبة ممكن تبقى مختلفة طبعا، افكار جديدة ممكن نستخدمها، كذلك الديزاين سيستم هيبقى مختلف، الاسيتس هتبقى محتاجة برومبت مستقل بيها\nU3: كله يتمحور حوالين فكرة اللعبة وازاي نعملها\nU4: غير كده أنا موافق\nU5: إحنا مش هنعمل تجربة أولى، ممكن نبدأ التنفيذ كله على بعضه\nU6: الهدف إن أنا أتعلم وغيري يتعلم\nU7: أنا موافق إن إحنا ننفصل تمامًا عنهم وما ناخدش أي حاجة منهم عشان ما يحصلناش أي مشاكل مع الرخصة\nU8: أنت هتدّيني الvisual assets prompt وأنا هاعمل لها generate أيًا كان عددها\nU9: هنستخدم Opus وOpus كقائد، وتحت Opus هيبقى في 4 Opus تانيين، وتحت … كل واحد من ال4 دُولة هيبقى في 5 Sonnet 5.6 على reasoning high\nU10: إحنا عايزين التنفيذ يبقى شباتر كتير parallel في نفس الوقت\nU11: ممكن تحمّل شوية على الsubscription والtoken consumption بس هيبقى التنفيذ أسرع بكتير\nU12: توازي من الأول\nU13: خريطة مترو\nU14: اكتب باقي الحزمة\n\n[Owner gate 1, concept, 2026-12-23]\nApprove all",
   "requirements": [
     {
       "id": "R1",
@@ -197,6 +197,24 @@
       "text": "A7: Build-only until the owner says publish. The host and the public name are chosen before any SEO work.",
       "source": "user",
       "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R23",
+      "text": "Concept gate: the title is Systems Metro and the concept in design/concept.md is confirmed, with the card as the station's sign that turns into the board. Owner words, answering the concept gate question: \"Approve all\".",
+      "source": "user",
+      "quote": "Approve all",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R24",
+      "text": "Concept gate: where a rule has something the player can change, a station adds a second step that gives an outcome and asks the player to make it happen; its goal fails for the tempting wrong belief. After Run the game replays what happened before the ruling. Owner words, answering the concept gate question: \"Approve all\".",
+      "source": "user",
+      "quote": "Approve all",
       "check": {
         "kind": "play"
       }
