@@ -11,7 +11,8 @@
 .sm-dial-head > svg:not(.sm-play-mark) { width: 26px; height: 26px; flex: none; }
 .sm-dial-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sm-dial-label { font-weight: 700; }
-.sm-dial-answer { font-size: 13px; font-weight: 700; }
+/* the right value is as large as the player's own */
+.sm-dial-answer { font-size: 28px; font-weight: 700; line-height: 1.1; }
 .sm-dial-answer:empty { display: none; }
 .sm-dial-verdict { display: flex; flex: none; }
 .sm-dial-verdict .sm-play-mark { width: 22px; height: 22px; }
@@ -45,4 +46,13 @@
 @media (min-width: 701px) {
   .sm-dial-list.sm-dial-many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
   .sm-dial-list:not(.sm-dial-many) { width: min(100%, 560px); align-self: center; }
+}
+
+@media (min-width: 701px) {
+  .sm-play-work:has(> .sm-dial > .sm-dial-list:only-child) { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+  .sm-dial:has(> .sm-dial-list:only-child) { position: static; min-height: 0; }
+  .sm-dial-list { margin: 0; }
+  .sm-dial-list:not(.sm-dial-many) { align-self: flex-start; }
+  .sm-dial-digits .sm-dial-head, .sm-dial-wheels { justify-content: flex-start; }
+  .sm-dial-digits .sm-dial-name { text-align: left; }
 }

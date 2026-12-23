@@ -17,6 +17,6 @@
 .sm-place .sm-play-ghost { scale: 1.08; transition: none; animation: none; }
 .sm-place .sm-play-ghost [hidden] { display: none !important; }
 
-.sm-place-hint { position: absolute; display: flex; align-items: center; gap: 3px; width: max-content; max-width: 112px; padding: 2px 4px; border: 2px dashed var(--ink); border-radius: 8px; background: var(--tile); font-size: 12px; font-weight: 700; line-height: 1.1; text-align: left; pointer-events: none; }
-.sm-place-hint > svg { width: 18px; height: 18px; flex: none; }
-.sm-place-hint > .sm-play-mark { width: 11px; height: 11px; }
+.sm-place-hint { position: absolute; box-sizing: border-box; width: max-content; max-width: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 1px; border: 2px dashed var(--ink); border-radius: 10px; background: var(--tile); font-size: 13px; font-weight: 700; line-height: 1.1; text-align: center; pointer-events: none; }
+.sm-place-hint > svg { width: 30px; height: 30px; flex: none; }
+.sm-place-hint > .sm-play-mark { position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; }

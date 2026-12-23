@@ -88,8 +88,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   };
 
   /** A step button: one step per press, repeating while held, faster after a second. */
-  function stepper(d, label, shape, act, focus) {
+  function stepper(d, label, shape, act, focus, action) {
     const node = make('button', 'sm-dial-step');
+    node.dataset.gaAction = action;
     node.type = 'button';
     node.tabIndex = -1; // the slider or wheel is the tab stop and takes the arrow keys
     node.setAttribute('aria-label', label);
@@ -134,6 +135,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     const input = make('input', 'sm-dial-slider');
     Object.assign(input, { type: 'range', min: d.lo, max: d.hi, step: d.step });
     input.setAttribute('aria-label', d.label);
+    input.dataset.gaAction = `set:${d.id}`;
     input.addEventListener('input', () => {
       if (locked) input.value = d.value;
       else set(d, Number(input.value));
@@ -146,8 +148,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       if (limit === undefined) move(d, delta);
       else set(d, limit);
     });
-    const lower = stepper(d, text('dial.lower', { name: d.label }), 'M3 8h10', () => move(d, -d.step), () => input);
-    const raise = stepper(d, text('dial.raise', { name: d.label }), 'M3 8h10 M8 3v10', () => move(d, d.step), () => input);
+    const lower = stepper(d, text('dial.lower', { name: d.label }), 'M3 8h10', () => move(d, -d.step), () => input, `minus:${d.id}`);
+    const raise = stepper(d, text('dial.raise', { name: d.label }), 'M3 8h10 M8 3v10', () => move(d, d.step), () => input, `plus:${d.id}`);
     d.head.append(output);
     const row = make('div', 'sm-dial-row');
     row.append(lower, input, raise);
@@ -180,11 +182,12 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       spin.append(glyph);
       spin.tabIndex = i === 0 ? 0 : -1;
       spin.setAttribute('role', 'spinbutton');
+      spin.dataset.gaAction = `digit:${d.id}:${i}`;
       spin.setAttribute('aria-label', name);
       spin.setAttribute('aria-valuemin', '0');
       spin.setAttribute('aria-valuemax', '9');
-      const up = stepper(d, text('dial.raise', { name }), 'M3 11l5-6 5 6', () => move(d, place), () => spin);
-      const down = stepper(d, text('dial.lower', { name }), 'M3 5l5 6 5-6', () => move(d, -place), () => spin);
+      const up = stepper(d, text('dial.raise', { name }), 'M3 11l5-6 5 6', () => move(d, place), () => spin, `plus:${d.id}:${i}`);
+      const down = stepper(d, text('dial.lower', { name }), 'M3 5l5 6 5-6', () => move(d, -place), () => spin, `minus:${d.id}:${i}`);
       spin.addEventListener('focus', () => items.forEach((w) => { w.spin.tabIndex = w.spin === spin ? 0 : -1; }));
       spin.addEventListener('keydown', (e) => {
         const delta = keyDelta(e.key, place);

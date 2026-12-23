@@ -64,7 +64,8 @@ button.sm-board-node { cursor: pointer; }
 .sm-board-icon { flex: 1 1 0; min-height: 14px; width: 100%; max-height: 44px; display: flex; justify-content: center; }
 .sm-board-icon svg { height: 100%; width: auto; max-width: 100%; }
 .sm-board-icon:empty { display: none; }
-.sm-board-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; flex: none; overflow-wrap: anywhere; }
+.sm-board-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; flex: none; overflow-wrap: normal; word-break: keep-all; }
+.sm-board .sm-board-node.is-tight { padding-inline: 0; font-size: 12px; }
 .sm-board-tag { flex: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
 .sm-board-node.is-empty { border-style: dashed; background: var(--pale); }
@@ -96,7 +97,9 @@ button.sm-board-node:focus-visible, .sm-board-cut:focus-visible { outline: 3px s
   line-height: 14px;
   white-space: nowrap;
 }
-.sm-board-count { right: -12px; top: 45%; padding: 0 2px; }
+/* in the top corner: links arrive at the middle of a side. A mark then takes the other corner. */
+.sm-board-count { right: -12px; top: -9px; padding: 0 2px; }
+.sm-board-count:not([hidden]) ~ .sm-board-mark { right: auto; left: -9px; }
 .sm-board-node.is-lost .sm-board-count { border-style: dashed; }
 .sm-board-warn { left: -10px; top: 40%; width: 18px; height: 18px; background: var(--ink); color: var(--tile); }
 .sm-board-mark { right: -9px; top: -9px; width: 20px; height: 20px; border-radius: 50%; }

@@ -48,3 +48,13 @@
 .sm-play .sm-play-verdict { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 6px; border: 3px solid var(--ink); border-radius: 8px; font-weight: 700; }
 .sm-play-verdict .sm-play-mark { width: 22px; height: 22px; }
 .sm-play-stop > .sm-play-stop-mark { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; padding: 2px; border: 2px solid var(--ink); border-radius: 50%; background: var(--tile); }
+
+@media (max-width: 700px) {
+  /* five pairs have to fit a phone */
+  .sm-replay-out { gap: 6px; }
+  .sm-replay-pair { gap: 4px; padding: 4px; }
+  .sm-replay-pair.is-landed { padding: 2px; }
+  .sm-replay-side { gap: 2px; }
+  .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { width: 66px; height: 56px; }
+  .sm-replay-out .sm-replay-tile.is-short { font-size: 26px; }
+}
