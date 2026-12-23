@@ -29,14 +29,18 @@ export function solve(c) {
   return { ops, cachedAtEnd: cached };
 }
 
-export function generate(seed, tag = 'cache-aside') {
+export function generate(seed, tag = 'cache-aside', level = 0) {
   const random = mulberry32(seed >>> 0);
   const strategy = random() < 0.5 ? 'cache-aside' : 'write-through';
   const cachedAtStart = random() < 0.5;
-  const length = 1 + Math.floor(random() * 5);
-  const ops = Array.from({ length }, () => (random() < 0.6 ? 'read' : 'update'));
-  // No gold rule covers a write-through read that misses, so an uncached item is updated first.
-  if (strategy === 'write-through' && !cachedAtStart) ops[0] = 'update';
+  const length = level === 1 ? 4 + Math.floor(random() * 2) : 1 + Math.floor(random() * 5);
+  let ops;
+  do {
+    ops = Array.from({ length }, () => (random() < 0.6 ? 'read' : 'update'));
+    // No gold rule covers a write-through read that misses, so an uncached item is updated first.
+    if (strategy === 'write-through' && !cachedAtStart) ops[0] = 'update';
+    // Level 1 always reads after an update, where the two strategies part.
+  } while (level === 1 && !(ops.includes('update') && ops.lastIndexOf('read') > ops.indexOf('update')));
   const c = { id: `cache-aside-seed-${seed}`, tag, rules: [], ask: ASK, strategy, cachedAtStart, ops };
   c.rules = [...new Set(solve(c).ops.map((o) => o.rule))].sort();
   return c;

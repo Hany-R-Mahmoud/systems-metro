@@ -6,8 +6,7 @@
    "First comes the transport header (TCP or UDP) around the data, then an IP header, then a link header on the outside.",
    "The IP header names the host the data is finally for.",
    "The link header names only the next device on the link the data is crossing now.",
-   "A router drops the old link header, lowers the IP time to live and writes a new link header for the next link.",
-   "The two headers often name different places. Check who is next on this link."
+   "A router drops the old link header, lowers the IP time to live and writes a new link header for the next link."
   ],
   "diagram": {
    "nodes": [

@@ -32,11 +32,11 @@ export function solve(c) {
   return { answer: [...steps.map((s) => s.step), `next-${nextRead}`], rule, hit, nextRead, steps };
 }
 
-export function generate(seed, tag = 'update-race') {
+export function generate(seed, tag = 'update-race', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (min, max) => min + Math.floor(random() * (max - min + 1));
   // Picked first, so stale reads, fresh misses and hits all come up often.
-  const want = ['stale', 'fresh', 'hit'][int(0, 2)];
+  const want = ['stale', 'fresh', 'hit'][int(0, level === 1 ? 1 : 2)];
   for (;;) {
     const writerOrder = random() < 0.5 ? 'save-then-delete' : 'delete-then-save';
     const cachedAtStart = want === 'hit' || random() < 0.5;
@@ -55,6 +55,10 @@ export function generate(seed, tag = 'update-race') {
     };
     const { hit, nextRead, steps } = solve(c);
     const got = hit ? 'hit' : nextRead === 'old' ? 'stale' : 'fresh';
-    if (got === want && new Set(steps.map((s) => s.endsAtMs)).size === steps.length) return c;
+    if (got !== want || new Set(steps.map((s) => s.endsAtMs)).size !== steps.length) continue;
+    // Level 1: the reader always reads the old value, and fills within 3 ms of the delete.
+    const ends = Object.fromEntries(steps.map((s) => [s.step, s.endsAtMs]));
+    if (level === 1 && !(!hit && ends.load < ends.save && Math.abs(ends.fill - ends.drop) <= 3)) continue;
+    return c;
   }
 }

@@ -1,0 +1,55 @@
+{
+ "id": "L02-S04",
+ "card": {
+  "points": [
+   "Long lists are sent a page at a time, so the client has to say where the next page starts.",
+   "Offset paging says: skip this many rows of the list as it is now, then send the next ones.",
+   "Cursor paging says: send the rows that come after this one, the last that I received.",
+   "Cursors need a sort value that no two rows share, and they give up leaping straight to page 40.",
+   "People often assume page 2 starts where page 1 ended, even after rows were added or removed."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "Feed app"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "List API"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Rows"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "api",
+     "label": "next page"
+    },
+    {
+     "from": "api",
+     "to": "db",
+     "label": "skip or seek"
+    }
+   ]
+  },
+  "rules": [
+   "K212",
+   "K213",
+   "K214"
+  ]
+ },
+ "steps": [
+  {
+   "family": "page-next",
+   "tag": "page-next",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "L02-S09",
+ "card": {
+  "points": [
+   "One system has news for another, such as a paid order. The question is who speaks first.",
+   "Polling asks again and again, so news waits for the next ask. A webhook is sent when the change happens.",
+   "If a webhook delivery does not succeed, the sender retries with growing waits and in the end gives up.",
+   "Answer 2xx fast and leave slow work for later, for example on a queue.",
+   "One event can show up more than once. Check each id against your list of handled ones before you act.",
+   "No reply does not mean no work was done, so a retry may bring an event that you already handled."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "src",
+     "piece": "service",
+     "label": "Sender"
+    },
+    {
+     "id": "in",
+     "piece": "gateway",
+     "label": "Receiver"
+    },
+    {
+     "id": "seen",
+     "piece": "database",
+     "label": "Seen ids"
+    },
+    {
+     "id": "q",
+     "piece": "queue",
+     "label": "Work queue"
+    },
+    {
+     "id": "job",
+     "piece": "worker",
+     "label": "Worker"
+    }
+   ],
+   "links": [
+    {
+     "from": "src",
+     "to": "in",
+     "label": "POST event"
+    },
+    {
+     "from": "in",
+     "to": "seen",
+     "label": "check id"
+    },
+    {
+     "from": "in",
+     "to": "q",
+     "label": "add job"
+    },
+    {
+     "from": "q",
+     "to": "job",
+     "label": "later"
+    }
+   ]
+  },
+  "rules": [
+   "K228",
+   "K229",
+   "K230",
+   "K231"
+  ]
+ },
+ "steps": [
+  {
+   "family": "event-arrival",
+   "tag": "event-arrival",
+   "required": true
+  },
+  {
+   "family": "webhook-retry",
+   "tag": "webhook-retry",
+   "required": true
+  }
+ ]
+}

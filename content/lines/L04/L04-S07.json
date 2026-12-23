@@ -3,10 +3,8 @@
   "card": {
     "points": [
       "When data changes, the old cached copy has to go, or readers keep seeing it.",
-      "Cache-aside update: save to the database, then delete the cached item. The next read is a miss.",
-      "Delete first, and a reader in the gap can load the old value and cache it again.",
-      "The right order still has a gap: a reader that loaded the old value can cache it after the delete.",
-      "Follow each reader: what it took from the database, and when it put that into the cache."
+      "Cache-aside update: save to the database, then delete the cached item.",
+      "A reader that misses takes the value from the database first, and puts it in the cache in a later step."
     ],
     "diagram": {
       "nodes": [

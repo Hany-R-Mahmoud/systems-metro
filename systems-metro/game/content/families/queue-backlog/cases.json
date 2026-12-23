@@ -1,0 +1,190 @@
+{
+ "family": "queue-backlog",
+ "replay": "Vary the server's capacity, the arrival rate and how long it lasts.",
+ "cases": [
+  {
+   "id": "queue-backlog-01",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 100,
+   "arrivals": 130,
+   "seconds": 20,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "130 a second",
+    "lasting": "20 s"
+   },
+   "note": "Tempting mistake: 2600 counts every arrival and forgets what the server finished."
+  },
+  {
+   "id": "queue-backlog-02",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 100,
+   "arrivals": 100,
+   "seconds": 30,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "100 a second",
+    "lasting": "30 s"
+   },
+   "note": "Boundary: arrivals exactly equal to capacity."
+  },
+  {
+   "id": "queue-backlog-03",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 200,
+   "arrivals": 150,
+   "seconds": 40,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "150 a second",
+    "lasting": "40 s"
+   },
+   "note": "Tests what unused capacity does to the line."
+  },
+  {
+   "id": "queue-backlog-04",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 50,
+   "arrivals": 80,
+   "seconds": 60,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "80 a second",
+    "lasting": "60 s"
+   }
+  },
+  {
+   "id": "queue-backlog-05",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 100,
+   "arrivals": 105,
+   "seconds": 60,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "105 a second",
+    "lasting": "60 s"
+   },
+   "note": "A little too slow still adds to the line every second."
+  },
+  {
+   "id": "queue-backlog-06",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 40,
+   "arrivals": 100,
+   "seconds": 20,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "100 a second",
+    "lasting": "20 s"
+   }
+  },
+  {
+   "id": "queue-backlog-07",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 80,
+   "arrivals": 200,
+   "seconds": 30,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "200 a second",
+    "lasting": "30 s"
+   }
+  },
+  {
+   "id": "queue-backlog-08",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 200,
+   "arrivals": 220,
+   "seconds": 30,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "220 a second",
+    "lasting": "30 s"
+   }
+  },
+  {
+   "id": "queue-backlog-09",
+   "tag": "queue-backlog",
+   "rules": [
+    "K301",
+    "K302"
+   ],
+   "ask": "Set how long the line is at the end, and how long a new request then waits.",
+   "capacity": 150,
+   "arrivals": 180,
+   "seconds": 10,
+   "board": {
+    "start": {
+     "backlog": 1000,
+     "waitSeconds": 20
+    },
+    "arriving": "180 a second",
+    "lasting": "10 s"
+   }
+  }
+ ]
+}
