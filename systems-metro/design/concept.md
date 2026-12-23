@@ -4,17 +4,12 @@ For the owner to confirm: the world (a metro map), the working title and how the
 
 ## 1. Title, premise, hook
 
-**Working title:** Systems Metro.
-
-**Premise.** Every app is a network that requests travel through. Here that network is a metro map: 13 lines, 114 stations, ordered along the path of a request. Each station is one thing that can happen on the way. You read a short sign, then you work on the diagram yourself: place a part, move a request, or build a system that has to hold under load.
-
-**Hook.** "Call what the system will do, then make it do what you want."
-
-**One surprising rule** (station L04-S05): just reading something keeps it. A full cache can throw out a newer key and keep an older one, because the older one was read again.
-
-**The big moment.** The player presses Run and the requests enter the cache one at a time. A, the first key in, is read again and becomes the safest one; C arrives and pushes out B. A person watching can call which key will leave, and see it happen or not.
-
-**Who the player is.** An engineer keeping a network in working order. Verbs: place, connect, sort, mark, order, set, trace, build. At stake on each attempt: whether the call was right. Over time: the map you have finished.
+- **Working title:** Systems Metro.
+- **Premise.** Every app is a network that requests travel through. Here that network is a metro map: 13 lines, 114 stations, ordered along the path of a request. Each station is one thing that can happen on the way. You read a short sign, then you work on the diagram yourself: place a part, move a request, or build a system that has to hold under load.
+- **Hook.** "Call what the system will do, then make it do what you want."
+- **One surprising rule** (station L04-S05): just reading something keeps it. A full cache can throw out a newer key and keep an older one, because the older one was read again.
+- **The big moment.** The player presses Run and the requests enter the cache one at a time. A, the first key in, is read again and becomes the safest one; C arrives and pushes out B. A person watching can call which key will leave, and see it happen or not.
+- **Who the player is.** An engineer keeping a network in working order. Verbs: place, connect, sort, mark, order, set, trace, build. At stake on each attempt: whether the call was right. Over time: the map you have finished.
 
 **Experience targets.** Each is a moment a player would retell.
 
@@ -25,21 +20,17 @@ For the owner to confirm: the world (a metro map), the working title and how the
 
 ## 2. The card in a station
 
-The card is the station's own sign, not a page about the station. It has the line's colour band, the line number, the station name and the station's ring. The diagram is drawn with the same pieces the board uses. The board stays a clean, plain diagram with no riders or seats: the metro lives in the map, the line band and the station ring.
-
-**On screen:** Back and Map, the sign, 3 to 6 short points, the diagram, Sources, Start. Sources opens a panel of links that open in a new tab.
+The card is the station's own sign, not a page about the station: the line's colour band and number, the station name, the station's ring, 3 to 6 short points, a diagram, Sources and Start, with Back and Map above. The diagram is drawn with the same pieces the board uses. The board stays a clean, plain diagram with no riders or seats: the metro lives in the map, the line band and the station ring. Sources opens a panel of links that open in a new tab.
 
 **Handover.** Start folds the points away. The diagram's cache stays where it is, grows and opens into its slots: the board for this station. With reduced motion the board simply replaces the card.
 
 390×844:
-
 ```
 [Back]                      [Map]
 === 4  Cache Line ===============
 ( ) Eviction: least recently used
 - A cache holds only a few keys.
-- A missing key is loaded when
-  it is asked for.
+- A missing key is loaded.
 - When full, the key unused the
   longest leaves.
 +-------------------------------+
@@ -47,23 +38,16 @@ The card is the station's own sign, not a page about the station. It has the lin
 +-------------------------------+
 [Sources]               [ Start ]
 ```
-
 1280×800:
-
 ```
 [Back] [Map]
 === 4  Cache Line ===  ( ) Eviction: least recently used =====
-+--------------------------+  +------------------------------+
-| - A cache holds only a   |  |                              |
-|   few keys.              |  |  [App] -> [Cache] -> [Data]  |
-| - A missing key is       |  |                              |
-|   loaded when asked for. |  |                              |
-| - When full, the key     |  |                              |
-|   unused longest leaves. |  |                              |
-| [Sources]                |  |                    [ Start ] |
-+--------------------------+  +------------------------------+
+- A cache holds only a few keys.  |
+- A missing key is loaded.        |  [App] -> [Cache] -> [Data]
+- When full, the key unused the   |
+  longest leaves.                 |
+[Sources]                         |                  [ Start ]
 ```
-
 Neither screen scrolls. On a phone, if the points don't fit at normal text size, they split into two halves with a "More" control; the diagram stays put.
 
 ## 3. From the map into play
@@ -75,9 +59,7 @@ Title, Start, map. The map shows all 13 lines with number and name, and 114 ring
 | Card opened | The station's ring gets a dot |
 | A station | The ring fills and gets a tick |
 | A line | The line-complete card with the Conductor, an achievement, then one train runs the line on the map |
-| All 13 lines | Every ring is ticked and trains run all lines together, once |
-
-With reduced motion, trains are drawn standing at the end of their lines.
+| All 13 lines | Every ring is ticked and trains run all lines together, once. With reduced motion, trains stand at the line ends |
 
 ## 4. The first two minutes
 
@@ -90,48 +72,46 @@ Where a station has a surprise, the card shows the parts and the plain rule and 
 | 0:20 | Line view | Tap station L04-S05 | The card appears |
 | 0:25 | Card | Read the points; tap Start | The points fold away; the cache opens into two slots |
 | 0:40 | Call it: strip A, B, A, C; "Which keys leave, in order?"; one empty row; keys A, B, C | Tap A, the first one in | A goes into the row; tap it there to take it back |
-| 0:55 | Wrong call | Tap Run | Replay: A is read again, then C arrives and B leaves |
+| 0:55 | Wrong call | Tap Run | Replay: A is read again, then C arrives and B drops out beside the called A |
 | 1:00 | Ruling | Read, then tap Retry | "A read counts as a use, so the key unused the longest leaves. This game models exact LRU." Source: Redis documentation, Key eviction. B left |
-| 1:10 | New case: three slots; reads A, B, C, A, D | Tap B, then Run | The replay shows B leaving; the call holds |
-| 1:25 | Cause it: reads A, B, A, two gaps, C | Tap Next; then tap B and C into the gaps, then Run | The replay shows B staying and A leaving |
-| 1:55 | Done | Tap Next | The ruling closes and the station ring fills with a tick |
+| 1:10 | A generated case, for example three slots; reads A, B, C, A, D | Tap B, then Run | The replay shows B leaving; the call holds |
+| 1:25 | Cause it: three slots; reads A, B, C, two empty slots, D; "Add two reads so that B leaves" | Tap Next; tap A and C into the slots, then Run | The replay shows B dropping out |
+| 1:55 | Done | Tap Next | The ruling closes; the station is finished |
 
-There is no fail state. A wrong attempt costs nothing but the next try. The first move is always one thing: one ordered row of taps.
+There is no fail state; a wrong attempt costs nothing but the next try. The first move is always one thing: one ordered row of taps.
+
+**Two pictures.** First screenshot: the metro map on plain tile white, the Cache Line lit under the player's pointer with its nine rings, the other lines quiet. Payoff shot: the replay as a key leaves, with the line band and station sign above, three slots, and B dropping out beside the B the ask named.
 
 ### The replay after Run
 
-The requests in the strip light up one at a time. After each one the slots show what they hold, and one short line says what happened, such as "C is new: B leaves". **Next step** (button label "Step") moves on by one and stops the automatic play; **Skip** jumps to the end. It takes about 4 seconds in all. With reduced motion there is no animation: a still table lists every step with its request, the slots after it and the line. The ruling comes after the replay.
-
-It needs one list of frames from the family, `{ at, holds, note }`: the position in the strip, what the slots hold after it, and the short line. In a cause step the frames include the player's own reads.
+The requests in the strip light up one at a time. After each one the slots show what they hold, and one short line says what happened, such as "C is new: B leaves". A key that is read slides to the safe end. Before a full cache pushes a key out there is a short hold; then the leaving key drops out next to the key the player picked (in a cause step, the key the ask names), so right or wrong is seen before it is read. **Next step** (button label "Step") moves on by one and stops the automatic play; **Skip** jumps to the end. It takes about 4 seconds in all. With reduced motion there is no animation: a still table lists every step with its request, the slots after it and the line. The ruling comes after the replay. When the last step is won, the station's ring in the band fills with its tick.
 
 ## 5. Decisions and the three kinds of play
 
-**Call it, then cause it.** Where a rule allows, a station's first step asks what will happen. Its second step gives the outcome and asks the player to cause it. Several answers can be right, so the family judges them itself (`judge`, contract amendment 2).
+**Call it, then cause it.** Where a rule allows, a station's first step asks what will happen. Its second step gives the outcome and asks the player to cause it. Several answers can be right, so the family judges them (`accepts(c)` or `judge`, contract amendment 2). A second step's goal must fail for the tempting wrong belief.
 
-L04-S05, "Pick the key that leaves": the first step asks exactly that. The second: "Add two reads so that B is still in the cache at the end" (two slots; reads A, B, A, your two, then C). Four of the nine pairs work: A then B, B then B, B then C, C then B. B then A fails, so order matters.
+L04-S05, "Pick the key that leaves": the first step asks exactly that. The second: "Add two reads so that B leaves" (three slots; reads A, B, C, your two from A, B or C, then D). Only A A, A C and C A work. A player who thinks the oldest key leaves can't pass, because for them A always leaves.
 
 - **Gets a second step:** a rule with something the player can change to move the outcome, such as eviction, expiry, limits, counts or timeouts.
 - **One step only:** a plain fact or name (status code families, what each HTTP version changed), a fixed order (opening a connection), and Build Under Load, where building already is causing.
 
 Two more with a real trade:
-
 - L09-S02 "Timeouts". Call which requests are cut off. Then set a timeout that cuts off no more than allowed and still frees the caller in time. Short loses good slow answers; long keeps callers waiting.
 - L06-S06 "Quorum reads and writes". Call whether a read can miss the newest write. Then set the read and write counts so it can't, with both still working when one node is down. High counts overlap but survive fewer failures.
 
-**Diagram Workshop: fixing a drawing with your hands.** Example, L04-S01 "Where caches sit": a path from client to data store has empty slots. Drag cache pieces into them. The feeling is a puzzle that clicks into place, and the ruling says why a slot was wrong.
-
-**Request Journey: you are the request.** Example, L01-S09 "Opening a URL, end to end": move the request from the address bar through each part until the page is drawn. The feeling is walking a route where one wrong turn strands you. Some journeys watch from outside: L01-S03 orders the messages two machines send to open and close a connection.
-
-**Build Under Load: a trade with no free option.** Example, L04-S09 "Rush hour: offload the database": add a cache and database nodes and watch load, latency, cost and availability change against the targets, then press Run. The feeling is getting everything to hold at once. It is marked "Simplified model".
+The three kinds of play:
+- **Diagram Workshop: fixing a drawing with your hands.** L04-S01 "Where caches sit": drag cache pieces into the empty slots of a path from client to data store. A puzzle that clicks into place; the ruling says why a slot was wrong.
+- **Request Journey: you are the request.** L01-S09 "Opening a URL, end to end": move the request from the address bar through each part until the page is drawn. One wrong turn strands you. Some journeys watch from outside: L01-S03 orders the messages two machines send to open and close a connection.
+- **Build Under Load: a trade with no free option.** L04-S09 "Rush hour: offload the database": add a cache and database nodes, watch load, latency, cost and availability against the targets, then press Run. Everything must hold at once. It is marked "Simplified model".
 
 In all three the player moves things on the board. Nobody picks an answer from a row of worded buttons.
 
 ## 6. Why play again, and what stays quiet
 
-- A finished station reopens its card and deals a new case: do you still know it?
-- The same rule turns up again further along the map, in a different setting.
-- A reopened Build Under Load station tightens one target or raises the load each time it is passed, so you may need a different build.
-- Ticking every ring and finishing every line.
+- A finished station reopens its card and deals a case from `generate`. Its cases are harder than the first case.
+- A workshop station then changes the limit as well as the values: more slots, one read fewer or a tighter target, within what the family allows.
+- Build Under Load does the same with a tighter target or a higher load, so you may need a different build. No pass count is kept.
+- The same rule turns up again further along the map. Every ring can be ticked and every line finished.
 
 No lives, no timers, no points, no leaderboard, no daily streak. The Run replay and the finished line are the rewards.
 
@@ -146,11 +126,17 @@ The Conductor greets the player from the framed picture on the title and appears
 | Long lists on a phone | One line per screen, never the whole network as a list. Card points stay short and split in two halves if needed. Rows of steps or keys in a challenge wrap and stay short enough to fit without page scroll. Sources, Credits and progress scroll inside their own panel |
 | 114 names on one map | The map carries line names and rings only. Station names live in the line view |
 | The card reads like a lesson | It is a station sign: a few short points, a diagram that turns into the board, one Start. The rule is proved on the board, not explained at length |
-| Repeated challenges feel the same | Each retry has a new seed that changes sizes and order, so the old answer doesn't carry over. Families are reused only where the rule is the same, and the three kinds of play take turns along a line |
-| Guessing instead of thinking | A lucky call still has to get past the cause step, where order matters. A wrong call is replayed step by step, and a retry deals a new case |
+| Repeated challenges feel the same | A new case changes sizes and order, and a second visit changes a limit too. Families are reused only where the rule is the same, and the three kinds of play take turns along a line |
+| Guessing instead of thinking | A lucky call still has to get past the cause step, which the tempting wrong belief can't pass. A wrong call is replayed step by step, and a retry deals a new case |
 | The player works the rule by rote | The player commits first and the game plays the steps only afterwards. The cause step asks for an outcome the rule doesn't hand over. The next move is never marked |
-| Colour or motion not seen | Lines always show their number, station states differ by shape, and every replay has a still form |
-| Keyboard play | Every piece, key and station can be reached and used by keyboard, with a visible focus |
+| Colour, motion or pointer not available | Lines always show their number, station states differ by shape, every replay has a still form, and every piece, key and station works by keyboard with a visible focus |
+
+## 9. What this asks of the other leads
+
+- **Replay:** an optional `replay(c)` in a family returns frames `{ at, holds, note }` (position in the strip, slots after it, short line); the template plays them after Run. In a cause step `c` includes the player's reads.
+- **`mark`:** a row of named slots for the player's reads.
+- **Second steps:** judged by the family. The step's `first` field names the first case.
+- **Harder cases:** `generate` deals cases harder than the first one, and a second step's goal always fails for the tempting wrong belief.
 
 ## Scores
 
