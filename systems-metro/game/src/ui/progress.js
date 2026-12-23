@@ -1,4 +1,5 @@
 // Progress screen: what is done, export a transfer code, import one.
+import { picture } from './frame.js';
 
 export function h(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -50,6 +51,8 @@ export function mountProgress(el, { t, store, curriculum, transfer, onMerged }) 
   const heading = h('h1', { class: 'sm-progress-title', tabindex: '-1' }, t('progress.title', 'Progress'));
   const stationLine = h('p', { class: 'sm-progress-count' });
   const lineLine = h('p', { class: 'sm-progress-count' });
+  // Shown only while there is nothing to show.
+  const empty = picture('empty', { width: 1200, height: 900 });
   const warning = h('div', { class: 'sm-progress-warning', role: 'alert' });
 
   const exportButton = button('export', t('progress.export', 'Export'), true);
@@ -79,6 +82,7 @@ export function mountProgress(el, { t, store, curriculum, transfer, onMerged }) 
     h('div', { class: 'sm-progress-column' },
       heading,
       h('div', { class: 'sm-progress-totals' }, stationLine, lineLine),
+      empty ?? '',
       warning,
       h('div', { class: 'sm-progress-block' },
         h('h2', {}, t('progress.exportTitle', 'Take your progress with you')),
@@ -109,6 +113,7 @@ export function mountProgress(el, { t, store, curriculum, transfer, onMerged }) 
     const why = blocked();
     const save = store.read();
     const n = doneCounts(curriculum, save.done);
+    if (empty && (save.done.length || save.seen.length)) empty.remove();
     stationLine.textContent = fill(t('progress.stations', '{done} of {total} stations done'),
       { done: n.stations, total: n.stationTotal });
     lineLine.textContent = fill(t('progress.lines', '{done} of {total} lines done'),
