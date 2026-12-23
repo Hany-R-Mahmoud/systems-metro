@@ -62,7 +62,14 @@ export const accepts = (c) => solve(c).accepts;
 
 export function judge(c, answer) {
   if (!valid(c, answer)) return { correct: false };
-  return { correct: reached(c, answer), page: page2(c, listAfter(c, answer)) };
+  const correct = reached(c, answer);
+  const page = page2(c, listAfter(c, answer));
+  const { kind, row } = c.goal;
+  let goal = `Page 2 does not ${kind} row ${row}.`;
+  if (correct) goal = `Page 2 ${kind}s row ${row}, as asked.`;
+  else if (answer.includes(`r${row}`)) goal = `Row ${row} is deleted, so page 2 does not ${kind} it.`;
+  const shown = page.length ? `Page 2 shows ${page.length === 1 ? 'row' : 'rows'} ${page.join(', ')}.` : 'Page 2 is empty.';
+  return { correct, page, notes: [goal, shown] };
 }
 
 export function replay(c, answer) {

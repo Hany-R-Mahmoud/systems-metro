@@ -6,11 +6,11 @@
  "levels": "8 to 11 requests, the item changes twice, and at most 6 lifetimes work.",
  "view": {
   "facts": [
-   { "label": "Trips allowed", "value": "{$.maxTrips}" },
+   { "label": "Trips to the origin", "value": "at most {$.maxTrips}" },
    { "label": "Old data allowed", "value": "up to {$.oldFor} s after a change" },
    { "label": "Item changes at", "value": "$.board.changes" },
    { "label": "Cache at 0 s", "value": "empty" },
-   { "label": "A trip", "value": "takes no time; the copy's age is 0 again, changed or not" }
+   { "label": "A trip to the origin", "value": "takes no time; the copy's age is 0 again, changed or not" }
   ],
   "strips": [{ "label": "Requests arrive", "items": { "$each": "$.requests", "item": { "label": "{$item} s" } } }],
   "diagram": {

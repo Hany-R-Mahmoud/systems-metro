@@ -26,7 +26,19 @@ export function judge(c, answer) {
     const [top, bottom] = parts(s.share);
     return weights[i] * bottom === top * total; // whole numbers, so exact
   });
-  return { correct: sharesRight && total <= c.limit, total, sharesRight };
+  let shares = total ? 'Every server gets its share.' : 'No server gets any requests.';
+  if (total && !sharesRight) {
+    const i = c.servers.findIndex((s, n) => {
+      const [top, bottom] = parts(s.share);
+      return weights[n] * bottom !== top * total;
+    });
+    const w = weights[i];
+    const by = gcd(w, total);
+    const got = w === 0 ? 'no requests' : w === total ? 'all requests' : `${w / by}/${total / by} of requests`;
+    shares = `Server ${c.servers[i].id} gets ${got}; asked: ${c.servers[i].share}.`;
+  }
+  const notes = [`Weights add up to ${total}, at most ${c.limit} allowed.`, shares];
+  return { correct: sharesRight && total <= c.limit, total, sharesRight, notes };
 }
 
 export function solve(c) {

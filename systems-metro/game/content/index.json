@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "35b40fac8563e115",
+ "version": "396b0378e20461bf",
  "model": {
   "label": "Simplified model"
  },
@@ -1558,6 +1558,11 @@
     "family": "timeout-cut",
     "tag": "timeout-cut",
     "required": true
+   },
+   {
+    "family": "timeout-cut-cause",
+    "tag": "timeout-cut-cause",
+    "required": true
    }
   ],
   "L09-S03": [
@@ -1570,12 +1575,22 @@
     "family": "retry-call",
     "tag": "retry-call",
     "required": true
+   },
+   {
+    "family": "backoff-times-cause",
+    "tag": "backoff-times-cause",
+    "required": true
    }
   ],
   "L09-S04": [
    {
     "family": "breaker-state",
     "tag": "breaker-state",
+    "required": true
+   },
+   {
+    "family": "breaker-state-cause",
+    "tag": "breaker-state-cause",
     "required": true
    }
   ],
@@ -1588,6 +1603,11 @@
    {
     "family": "pool-size",
     "tag": "pool-size",
+    "required": true
+   },
+   {
+    "family": "pool-size-cause",
+    "tag": "pool-size-cause",
     "required": true
    }
   ],
@@ -1607,6 +1627,11 @@
    {
     "family": "availability",
     "tag": "availability",
+    "required": true
+   },
+   {
+    "family": "availability-cause",
+    "tag": "availability-cause",
     "required": true
    }
   ],
@@ -1658,6 +1683,11 @@
     "family": "error-budget",
     "tag": "error-budget",
     "required": true
+   },
+   {
+    "family": "error-budget-cause",
+    "tag": "error-budget-cause",
+    "required": true
    }
   ],
   "L10-S04": [
@@ -1682,6 +1712,11 @@
     "family": "alert-timer",
     "tag": "alert-timer",
     "required": true
+   },
+   {
+    "family": "alert-timer-cause",
+    "tag": "alert-timer-cause",
+    "required": true
    }
   ],
   "L10-S06": [
@@ -1705,6 +1740,11 @@
    {
     "family": "scale-signal",
     "tag": "scale-signal",
+    "required": true
+   },
+   {
+    "family": "scale-count-cause",
+    "tag": "scale-count-cause",
     "required": true
    }
   ],
@@ -2002,6 +2042,12 @@
     "alert-timer"
    ]
   },
+  "alert-timer-cause": {
+   "template": "dial",
+   "tags": [
+    "alert-timer-cause"
+   ]
+  },
   "anomaly-level": {
    "template": "sort",
    "tags": [
@@ -2032,10 +2078,22 @@
     "availability"
    ]
   },
+  "availability-cause": {
+   "template": "dial",
+   "tags": [
+    "availability-cause"
+   ]
+  },
   "backoff-times": {
    "template": "dial",
    "tags": [
     "backoff-times"
+   ]
+  },
+  "backoff-times-cause": {
+   "template": "dial",
+   "tags": [
+    "backoff-times-cause"
    ]
   },
   "boundary-breaks": {
@@ -2048,6 +2106,12 @@
    "template": "mark",
    "tags": [
     "breaker-state"
+   ]
+  },
+  "breaker-state-cause": {
+   "template": "dial",
+   "tags": [
+    "breaker-state-cause"
    ]
   },
   "bucket-gate": {
@@ -2216,6 +2280,12 @@
    "template": "dial",
    "tags": [
     "error-budget"
+   ]
+  },
+  "error-budget-cause": {
+   "template": "dial",
+   "tags": [
+    "error-budget-cause"
    ]
   },
   "event-arrival": {
@@ -2566,6 +2636,12 @@
     "pool-size"
    ]
   },
+  "pool-size-cause": {
+   "template": "dial",
+   "tags": [
+    "pool-size-cause"
+   ]
+  },
   "prefetch-window": {
    "template": "mark",
    "tags": [
@@ -2806,6 +2882,12 @@
     "scale-count"
    ]
   },
+  "scale-count-cause": {
+   "template": "dial",
+   "tags": [
+    "scale-count-cause"
+   ]
+  },
   "scale-plans": {
    "template": "mark",
    "tags": [
@@ -2948,6 +3030,12 @@
    "template": "mark",
    "tags": [
     "timeout-cut"
+   ]
+  },
+  "timeout-cut-cause": {
+   "template": "dial",
+   "tags": [
+    "timeout-cut-cause"
    ]
   },
   "tls-flight": {

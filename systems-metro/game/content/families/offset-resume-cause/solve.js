@@ -18,7 +18,7 @@ function crashAt(c, before, after, x) {
   const stored = c.records.filter((r) => (before.includes(idOf(r)) && r.n <= x) || (after.includes(idOf(r)) && r.n < x));
   const from = Math.max(c.saved, ...stored.map((r) => r.n + 1));
   const again = c.records.filter((r) => r.n >= from && r.n < x);
-  return { skipped: from > x, redone: again.length, payAgain: again.some((r) => r.kind === 'pay') };
+  return { skipped: from > x, redone: again.length, paid: again.find((r) => r.kind === 'pay')?.n };
 }
 
 export function judge(c, answer) {
@@ -26,12 +26,21 @@ export function judge(c, answer) {
   const ids = c.records.map(idOf);
   const valid = Array.isArray(lists) && lists.length === 2
     && lists.every((l) => Array.isArray(l) && new Set(l).size === l.length && l.every((id) => ids.includes(id)));
-  if (!valid || lists[0].length + lists[1].length > c.limits.saves) return { correct: false };
+  if (!valid) return { correct: false };
+  const saves = lists[0].length + lists[1].length;
+  if (saves > c.limits.saves) return { correct: false, notes: [`${saves} saves chosen, at most ${c.limits.saves} allowed.`] };
   const runs = c.records.map((r) => crashAt(c, lists[0], lists[1], r.n));
   const skipped = runs.some((r) => r.skipped);
-  const payAgain = runs.some((r) => r.payAgain);
+  const paid = runs.find((r) => r.paid !== undefined)?.paid;
+  const payAgain = paid !== undefined;
   const redone = Math.max(...runs.map((r) => r.redone));
-  return { correct: !skipped && !payAgain && redone <= c.goal.redo, skipped, payAgain, redone };
+  const lost = c.records[runs.findIndex((r) => r.skipped)]?.n;
+  let worst = 'No crash skips a record or reruns a pay record.';
+  if (skipped && payAgain) worst = `A crash can skip record ${lost}, and a crash can rerun pay record ${paid}.`;
+  else if (skipped) worst = `A crash during record ${lost} skips it.`;
+  else if (payAgain) worst = `A crash can rerun pay record ${paid}.`;
+  const notes = [worst, `Worst crash reruns ${redone} done ${redone === 1 ? 'record' : 'records'}, at most ${c.goal.redo} allowed.`];
+  return { correct: !skipped && !payAgain && redone <= c.goal.redo, skipped, payAgain, redone, notes };
 }
 
 // Lists of up to `max` ids, in record order.

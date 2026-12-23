@@ -33,7 +33,12 @@ export function judge(c, answer) {
   const steps = play(c, limit);
   const reads = steps.at(-1).reads;
   const late = lateOnes(c, steps);
-  return { correct: reads <= c.maxReads && !late.length, reads, late };
+  const notes = [
+    `${reads} database ${reads === 1 ? 'read' : 'reads'}, ${c.maxReads} allowed.`,
+    late.length ? `${late.length} later ${late.length === 1 ? 'caller is' : 'callers are'} answered after more than ${c.maxCallerMs} ms.`
+      : `Every later caller is answered within ${c.maxCallerMs} ms.`,
+  ];
+  return { correct: reads <= c.maxReads && !late.length, reads, late, notes };
 }
 
 const limits = () => Array.from({ length: LONGEST / STEP + 1 }, (_, i) => i * STEP);

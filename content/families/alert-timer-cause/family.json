@@ -1,0 +1,27 @@
+{
+ "family": "alert-timer-cause",
+ "template": "dial",
+ "rules": ["K1014", "K1015", "K1016"],
+ "replay": "A seed varies the readings, where the short spike and the outage fall and the deadline.",
+ "levels": "The spike lasts 3 checks and the deadline leaves only one wait that works.",
+ "view": {
+  "facts": [
+   { "label": "Real outage", "value": "{$.board.outage}" },
+   { "label": "Page by", "value": "{$.board.by}" },
+   { "label": "Bad check", "value": "errors above the limit" },
+   { "label": "Alert fires", "value": "when bad for the whole wait after the first" },
+   { "label": "While firing", "value": "it pages at each check, until a good one" },
+   { "label": "Checks", "value": "one a minute" }
+  ],
+  "strips": [{ "label": "Errors each minute", "items": "$.board.readings" }],
+  "diagram": {
+   "nodes": [{ "id": "users", "piece": "client", "label": "Users" }, { "id": "app", "piece": "service", "label": "App" }, { "id": "mon", "piece": "monitor", "label": "Checks" }, { "id": "oncall", "piece": "client", "label": "On call" }],
+   "links": [{ "from": "users", "to": "app" }, { "from": "app", "to": "mon" }, { "from": "mon", "to": "oncall" }]
+  },
+  "dials": [
+   { "id": "limit", "label": "Limit", "piece": "monitor", "min": 1, "max": 20, "start": 20, "unit": "%" },
+   { "id": "wait", "label": "Wait", "piece": "monitor", "min": 0, "max": 8, "start": 0, "unit": "min" }
+  ],
+  "replay": { "strip": 0 }
+ }
+}

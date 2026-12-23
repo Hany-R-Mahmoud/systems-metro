@@ -1,0 +1,31 @@
+{
+ "family": "breaker-state-cause",
+ "template": "dial",
+ "rules": ["K911", "K912"],
+ "replay": "A seed varies the reset window, the failure times of the blip and the outage, and the failure the breaker must open by.",
+ "levels": "A count reset always cuts into the outage, and exactly one limit works.",
+ "view": {
+  "facts": [
+   { "label": "Count resets", "value": "every {$.window} s, from 0 s" },
+   { "label": "Opens", "value": "on the failure that hits limit" },
+   { "label": "Good calls", "value": "do not lower the count" },
+   { "label": "Each run", "value": "starts closed, count 0" },
+   { "label": "Outage goal", "value": "open by failure {$.goal.openBy} at latest" }
+  ],
+  "strips": [
+   { "label": "Blip: fails at", "items": { "$each": "$.blip", "item": { "label": "{$item} s" } } },
+   { "label": "Outage: fails at", "items": { "$each": "$.outage", "item": { "label": "{$item} s" } } }
+  ],
+  "diagram": {
+   "nodes": [
+    { "id": "caller", "piece": "service", "label": "Caller" },
+    { "id": "breaker", "piece": "gateway", "label": "Breaker" },
+    { "id": "server", "piece": "service", "label": "Service" },
+    { "id": "count", "piece": "monitor", "label": "Fail count" }
+   ],
+   "links": [{ "from": "caller", "to": "breaker" }, { "from": "breaker", "to": "server" }, { "from": "breaker", "to": "count" }]
+  },
+  "dials": [{ "id": "limit", "label": "Fail limit", "piece": "gateway", "min": 1, "max": 10, "step": 1, "start": 1 }],
+  "replay": { "strip": 1 }
+ }
+}

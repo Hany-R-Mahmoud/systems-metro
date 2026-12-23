@@ -36,7 +36,9 @@ export function judge(c, answer) {
     return { correct: false };
   }
   const { byAge, byCount } = orders([...c.before, ...added]);
-  return { correct: byAge[0] === c.lru && byCount[0] === c.lfu, lru: byAge[0], lfu: byCount[0] };
+  const notes = [['LRU', byAge[0], c.lru], ['LFU', byCount[0], c.lfu]]
+    .map(([policy, out, asked]) => `${policy} drops ${out}, ${out === asked ? 'as asked' : `not ${asked}`}.`);
+  return { correct: byAge[0] === c.lru && byCount[0] === c.lfu, lru: byAge[0], lfu: byCount[0], notes };
 }
 
 export function solve(c) {
@@ -69,14 +71,20 @@ export function replay(c, answer) {
   });
   const { byAge, byCount, count } = orders(uses);
   const at = c.before.length + c.add;
+  const [key] = c.after;
+  // Each cache after its own drop, from the key that leaves next to the safe end.
+  const lru = [...byAge.slice(1), key];
+  const lfu = orders([...uses, key]).byCount.filter((k) => k !== byCount[0]);
   return [
     ...frames,
-    { at, holds: byAge, note: `${c.after[0]} needs room. LRU drops ${byAge[0]}: used longest ago` },
-    { at, holds: byCount, note: `By number of uses: LFU drops ${byCount[0]} (${count[byCount[0]]})` },
+    { at, holds: lru, leaves: [byAge[0]], note: `LRU cache: ${key} comes in, ${byAge[0]} leaves, used longest ago` },
+    // Back to the full cache first, so the second policy's shelf doesn't seem to take a key back in.
+    { at, holds: byCount, leaves: [], note: `LFU cache, same uses, before ${key} comes in` },
+    { at, holds: lfu, leaves: [byCount[0]], note: `LFU cache: ${key} comes in, ${byCount[0]} leaves, fewest uses (${count[byCount[0]]})` },
   ];
 }
 
-const askOf = (c) => `Add up to ${c.add} reads so that LRU drops ${c.lru} and LFU drops ${c.lfu} when ${c.after[0]} arrives.`;
+const askOf = (c) => `Add up to ${c.add} uses so that LRU drops ${c.lru} and LFU drops ${c.lfu} when ${c.after[0]} arrives.`;
 
 export function generate(seed, tag = 'evict-compare-cause', level = 0) {
   const random = mulberry32(seed >>> 0);
