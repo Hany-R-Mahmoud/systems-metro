@@ -1,0 +1,60 @@
+{
+ "id": "L05-S02",
+ "card": {
+  "points": [
+   "An index is a way to reach the rows you want without reading the whole table.",
+   "With no suitable index, the database goes through all of the table to find them.",
+   "A B-tree lookup reads one index page per level, then the table page of each matching row.",
+   "An index has to be kept in step when the table changes, so writes cost more.",
+   "An index existing does not settle it. Count the pages each way before you pick one."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "index",
+     "piece": "search",
+     "label": "Index"
+    },
+    {
+     "id": "table",
+     "piece": "database",
+     "label": "Table"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "index",
+     "label": "look up key"
+    },
+    {
+     "from": "index",
+     "to": "table",
+     "label": "row pages"
+    },
+    {
+     "from": "app",
+     "to": "table",
+     "label": "full scan"
+    }
+   ]
+  },
+  "rules": [
+   "K503",
+   "K504",
+   "K505"
+  ]
+ },
+ "steps": [
+  {
+   "family": "index-pages",
+   "tag": "index-pages",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "L05-S06",
+ "card": {
+  "points": [
+   "A storage engine decides how a write is laid down on disk and how a read finds it.",
+   "A B-tree walks down to the leaf page for a key and changes that page where it is.",
+   "An LSM-tree logs a write, keeps it in memory in key order, and later writes a new file.",
+   "An LSM read may look in several places. The newest entry for a key decides, deletions too.",
+   "A Bloom filter lets a read skip a file that lacks the key. A possible match still needs a look.",
+   "Don't assume a write edits an old file, or that a read has to open every file."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "btree",
+     "piece": "database",
+     "label": "B-tree pages"
+    },
+    {
+     "id": "mem",
+     "piece": "cache",
+     "label": "Memory table"
+    },
+    {
+     "id": "files",
+     "piece": "store",
+     "label": "Sorted files"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "btree",
+     "label": "in place"
+    },
+    {
+     "from": "app",
+     "to": "mem",
+     "label": "new writes"
+    },
+    {
+     "from": "mem",
+     "to": "files",
+     "label": "when full"
+    }
+   ]
+  },
+  "rules": [
+   "K504",
+   "K518",
+   "K519",
+   "K520",
+   "K521"
+  ]
+ },
+ "steps": [
+  {
+   "family": "engine-read",
+   "tag": "engine-read",
+   "required": true
+  },
+  {
+   "family": "engine-write",
+   "tag": "engine-write",
+   "required": true
+  }
+ ]
+}

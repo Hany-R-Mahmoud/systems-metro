@@ -1,0 +1,77 @@
+{
+ "id": "L05-S08",
+ "card": {
+  "points": [
+   "A write-ahead log lets a database recover changes it had not yet put in its data files.",
+   "The log record reaches disk before the changed data may be written to the data files.",
+   "A normal commit reports success only once its log records are safely on disk.",
+   "After a crash, recovery redoes the logged changes, starting from the last checkpoint.",
+   "Asynchronous commit answers sooner, but a crash can lose transactions already reported.",
+   "To know what survives, follow what reached disk before the crash, not what the client heard."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "db",
+     "piece": "service",
+     "label": "Database"
+    },
+    {
+     "id": "mem",
+     "piece": "cache",
+     "label": "Memory"
+    },
+    {
+     "id": "log",
+     "piece": "store",
+     "label": "Log"
+    },
+    {
+     "id": "data",
+     "piece": "database",
+     "label": "Data files"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "db",
+     "label": "commit"
+    },
+    {
+     "from": "db",
+     "to": "mem",
+     "label": "change"
+    },
+    {
+     "from": "db",
+     "to": "log",
+     "label": "log first"
+    },
+    {
+     "from": "db",
+     "to": "data",
+     "label": "write later"
+    }
+   ]
+  },
+  "rules": [
+   "K526",
+   "K527",
+   "K528",
+   "K529"
+  ]
+ },
+ "steps": [
+  {
+   "family": "wal-commit",
+   "tag": "wal-commit",
+   "required": true
+  }
+ ]
+}

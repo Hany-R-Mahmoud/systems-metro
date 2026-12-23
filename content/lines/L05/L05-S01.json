@@ -1,0 +1,54 @@
+{
+ "id": "L05-S01",
+ "card": {
+  "points": [
+   "Keys give each row a name, so a row in one table can point at a row in another.",
+   "A primary key picks out one row. No two rows may share it, and it is never left empty.",
+   "A foreign key must match a key that exists in the table it points at.",
+   "Many rows may point at the same row. An empty foreign key passes unless the column forbids empty values.",
+   "Check which column you are looking at: only some of them have to be different on every row."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "orders",
+     "piece": "database",
+     "label": "Orders"
+    },
+    {
+     "id": "customers",
+     "piece": "database",
+     "label": "Customers"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "orders",
+     "label": "new row"
+    },
+    {
+     "from": "orders",
+     "to": "customers",
+     "label": "customer id"
+    }
+   ]
+  },
+  "rules": [
+   "K501",
+   "K502"
+  ]
+ },
+ "steps": [
+  {
+   "family": "insert-check",
+   "tag": "insert-check",
+   "required": true
+  }
+ ]
+}

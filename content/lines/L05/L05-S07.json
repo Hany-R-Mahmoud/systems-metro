@@ -1,0 +1,77 @@
+{
+ "id": "L05-S07",
+ "card": {
+  "points": [
+   "Store families shape data differently. Choose by how the data will be read.",
+   "Key-value: a known key leads to one value, usually handled as a whole.",
+   "Document: records with nested fields that can differ, searchable by those fields.",
+   "Column-family: large, sparse rows, read one group of columns at a time.",
+   "Graph: things and the links between them, for questions that follow links step after step.",
+   "Similar-sounding data can need different stores. Judge the question asked of it, not its name."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "kv",
+     "piece": "database",
+     "label": "Key-value"
+    },
+    {
+     "id": "doc",
+     "piece": "database",
+     "label": "Documents"
+    },
+    {
+     "id": "col",
+     "piece": "database",
+     "label": "Column family"
+    },
+    {
+     "id": "graph",
+     "piece": "database",
+     "label": "Graph"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "kv",
+     "label": "by key"
+    },
+    {
+     "from": "app",
+     "to": "doc",
+     "label": "by fields"
+    },
+    {
+     "from": "app",
+     "to": "col",
+     "label": "by group"
+    },
+    {
+     "from": "app",
+     "to": "graph",
+     "label": "by links"
+    }
+   ]
+  },
+  "rules": [
+   "K522",
+   "K523",
+   "K524",
+   "K525"
+  ]
+ },
+ "steps": [
+  {
+   "family": "store-match",
+   "tag": "store-match",
+   "required": true
+  }
+ ]
+}

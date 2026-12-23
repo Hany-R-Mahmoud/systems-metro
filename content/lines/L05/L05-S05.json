@@ -1,0 +1,72 @@
+{
+ "id": "L05-S05",
+ "card": {
+  "points": [
+   "Normal forms keep each fact in one place; a join brings the pieces back together.",
+   "A non-key column belongs in the table whose whole key it describes, and nothing else.",
+   "A fact repeated on many rows must be changed everywhere, and can be lost with its last row.",
+   "An inner join makes one row per matching pair and leaves out rows with no partner.",
+   "A left join also keeps left rows with no partner, with the right side left empty.",
+   "Count matching pairs, not table rows: one row may have several partners, another none."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "orders",
+     "piece": "database",
+     "label": "Orders"
+    },
+    {
+     "id": "customers",
+     "piece": "database",
+     "label": "Customers"
+    },
+    {
+     "id": "products",
+     "piece": "database",
+     "label": "Products"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "orders",
+     "label": "join"
+    },
+    {
+     "from": "orders",
+     "to": "customers",
+     "label": "customer id"
+    },
+    {
+     "from": "orders",
+     "to": "products",
+     "label": "product id"
+    }
+   ]
+  },
+  "rules": [
+   "K514",
+   "K515",
+   "K516",
+   "K517"
+  ]
+ },
+ "steps": [
+  {
+   "family": "column-home",
+   "tag": "column-home",
+   "required": true
+  },
+  {
+   "family": "join-rows",
+   "tag": "join-rows",
+   "required": true
+  }
+ ]
+}
