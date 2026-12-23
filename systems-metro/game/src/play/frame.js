@@ -1,0 +1,214 @@
+// The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
+import { text } from './strings.js';
+
+const el = (tag, className, content) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = String(content);
+  return node;
+};
+const button = (className, content) => Object.assign(el('button', className, content), { type: 'button' });
+
+/** A drawn tick or cross, so right and wrong never rest on colour. */
+export function markIcon(right) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('class', 'sm-play-mark');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', text(right ? 'play.right' : 'play.wrong'));
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', right ? 'M3 8.5 6.5 12 13 4.5' : 'M4 4 12 12 M12 4 4 12');
+  svg.append(path);
+  return svg;
+}
+
+/**
+ * @param {HTMLElement} host has a set height
+ * @param {{ bound: object, onRun?: () => void, onPart?: (i: number) => void }} options `bound` from bindView
+ */
+export function mountFrame(host, { bound, onRun, onPart }) {
+  const root = el('div', 'sm-play');
+  const head = el('div', 'sm-play-head');
+  const work = el('div', 'sm-play-work');
+  const side = el('div', 'sm-play-side');
+  const trayEl = el('div', 'sm-play-tray');
+  const live = el('div', 'sm-play-live');
+  live.setAttribute('aria-live', 'polite');
+
+  head.append(el('p', 'sm-play-ask', bound.ask));
+
+  if (bound.facts?.length) {
+    const facts = el('dl', 'sm-play-facts');
+    facts.setAttribute('aria-label', text('play.facts'));
+    for (const fact of bound.facts) {
+      const item = el('div', 'sm-play-fact');
+      item.append(el('dt', '', fact.label), el('dd', '', fact.value));
+      facts.append(item);
+    }
+    head.append(facts);
+  }
+
+  for (const strip of bound.strips ?? []) {
+    const box = el('div', 'sm-play-strip');
+    const list = el('ol', 'sm-play-strip-items');
+    list.setAttribute('aria-label', strip.label);
+    for (const entry of strip.items) {
+      const item = el('li', 'sm-play-strip-item', entry.label);
+      if (entry.sub !== undefined) item.append(el('small', '', entry.sub));
+      list.append(item);
+    }
+    box.append(el('span', 'sm-play-strip-label', strip.label), list);
+    head.append(box);
+  }
+
+  const parts = bound.parts ?? [];
+  const stops = [];
+  const done = parts.map(() => false);
+  let current = 0;
+  const partName = el('span', 'sm-play-stop-name');
+
+  function drawStops() {
+    stops.forEach((stop, i) => {
+      const vars = { n: i + 1, total: parts.length, label: parts[i].label ?? '' };
+      stop.setAttribute('aria-label', text(done[i] ? 'play.stopDone' : 'play.stop', vars));
+      if (i === current) stop.setAttribute('aria-current', 'step');
+      else stop.removeAttribute('aria-current');
+      stop.tabIndex = i === current ? 0 : -1;
+      stop.firstChild.textContent = done[i] ? '✓' : String(i + 1);
+    });
+    if (stops.length) partName.textContent = parts[current].label ?? '';
+  }
+
+  function go(i) {
+    current = i;
+    drawStops();
+    onPart?.(i);
+  }
+
+  if (parts.length > 1) {
+    const row = el('div', 'sm-play-stops');
+    const line = el('div', 'sm-play-line');
+    line.setAttribute('role', 'group');
+    line.setAttribute('aria-label', text('play.stops'));
+    parts.forEach((part, i) => {
+      const stop = button('sm-play-stop');
+      stop.append(el('span', 'sm-play-ring'));
+      stop.addEventListener('click', () => go(i));
+      stops.push(stop);
+      line.append(stop);
+    });
+    line.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = (current + step + parts.length) % parts.length;
+      go(next);
+      stops[next].focus();
+    });
+    row.append(line, partName);
+    head.append(row);
+    drawStops();
+  }
+
+  let locked = false;
+  const flagButtons = new Map();
+  const flagBox = el('div', 'sm-play-flags');
+  flagBox.setAttribute('role', 'group');
+  flagBox.setAttribute('aria-label', text('play.flags'));
+  for (const flag of bound.flags ?? []) {
+    const toggle = button('sm-play-flag');
+    toggle.dataset.flag = flag.id;
+    // shortcut: no piece icon yet (icons/ was written alongside), add pieceSvg(flag.piece) once it is merged
+    if (flag.piece) toggle.dataset.piece = flag.piece;
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-checked', String(Boolean(flag.start)));
+    const knob = el('span', 'sm-play-switch');
+    knob.setAttribute('aria-hidden', 'true');
+    toggle.append(knob, el('span', 'sm-play-flag-label', flag.label));
+    toggle.addEventListener('click', () => {
+      if (!locked) toggle.setAttribute('aria-checked', String(toggle.getAttribute('aria-checked') !== 'true'));
+    });
+    flagButtons.set(flag.id, toggle);
+    flagBox.append(toggle);
+  }
+
+  let timer = 0;
+  const announce = (message) => {
+    // emptied first, so the same sentence twice is read twice
+    clearTimeout(timer);
+    live.textContent = '';
+    timer = setTimeout(() => { live.textContent = message; }, 30);
+  };
+
+  const note = el('p', 'sm-play-note');
+  note.hidden = true;
+  const undo = button('sm-play-undo', text('play.undo'));
+  undo.hidden = true;
+  let onUndo = null;
+  undo.addEventListener('click', () => { if (!locked) onUndo?.(); });
+
+  let waiting = { ready: true };
+  const run = button('sm-play-run', text('play.run'));
+  run.addEventListener('click', () => {
+    if (locked) return;
+    if (waiting.ready) return onRun?.();
+    const { part, message } = waiting;
+    if (part !== undefined && parts.length > 1) go(part);
+    if (message) {
+      note.textContent = message;
+      note.hidden = false;
+      announce(message);
+    }
+  });
+
+  side.append(trayEl, note, undo);
+  if (flagButtons.size) side.append(flagBox);
+  side.append(run);
+  root.append(head, work, side, live);
+  host.append(root);
+
+  const setFlags = (values = {}) => {
+    for (const [id, toggle] of flagButtons) if (id in values) toggle.setAttribute('aria-checked', String(Boolean(values[id])));
+  };
+  const getFlags = () => Object.fromEntries([...flagButtons].map(([id, b]) => [id, b.getAttribute('aria-checked') === 'true']));
+
+  return {
+    work,
+    trayEl,
+    announce,
+    getFlags,
+    setFlags,
+    setPart(i) { current = i; drawStops(); },
+    setPartDone(i, value) { done[i] = Boolean(value); drawStops(); },
+    /** @param {{ ready: boolean, part?: number, message?: string }} state what Run does when pressed */
+    setReady({ ready, part, message }) {
+      if (locked) return;
+      waiting = { ready, part, message };
+      run.setAttribute('aria-disabled', String(!ready));
+      if (ready) note.hidden = true;
+    },
+    /** Shows a 44 px Undo that calls fn; null hides it. */
+    setUndo(fn) {
+      onUndo = fn;
+      if (!fn && document.activeElement === undo) run.focus();
+      undo.hidden = !fn || locked;
+    },
+    lock() {
+      locked = true;
+      note.hidden = true;
+      if (document.activeElement === undo) run.focus();
+      undo.hidden = true;
+      run.setAttribute('aria-disabled', 'true');
+      for (const toggle of flagButtons.values()) toggle.setAttribute('aria-disabled', 'true');
+    },
+    markFlags(expected = {}) {
+      const now = getFlags();
+      for (const [id, toggle] of flagButtons) {
+        toggle.querySelector('.sm-play-mark')?.remove();
+        if (id in expected) toggle.append(markIcon(now[id] === expected[id]));
+      }
+    },
+    destroy() { clearTimeout(timer); root.remove(); },
+  };
+}
