@@ -5,9 +5,9 @@
       "A rollout puts a new version into service while keeping a way back.",
       "Rolling: replace copies in batches, within limits on extra and missing copies. A new copy counts only once it is ready.",
       "To undo a rolling update, roll the previous version out the same way. A stuck rollout does not undo itself.",
-      "Blue-green: start a second set, test it privately, move all traffic, watch. Drop the old set if fine; else go back.",
-      "Canary: start the new set, give it a small share of real traffic, compare. Good: move all, drop the old. Bad: go back.",
-      "Going back means all traffic on the old set, and the new set removed."
+      "Blue-green: start a second set, test it privately, move all traffic, watch. Fine: here, drop the old set. If not: go back.",
+      "Canary: start the new set, give it a small share of real traffic, compare. Good: here, move all at once, drop the old. Bad: go back.",
+      "Going back: if traffic moved, send it all to the old set first. Then remove the new set."
     ],
     "diagram": {
       "nodes": [

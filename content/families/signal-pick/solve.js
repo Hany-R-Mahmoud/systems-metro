@@ -8,7 +8,7 @@ const POOL = {
   route: ['Where did #81 go?', '#42: slowest hop?', '#63 waited where?', '#18 called what?', '#77: which path?',
     '#29: time per hop?'],
   event: ['Error text for #7?', 'SQL run at 9:14?', 'Startup warnings?', 'File that failed?', 'IP refused at 3am?',
-    'What did #5 send?'],
+    'Body sent in #5?'],
 };
 
 function mulberry32(a) {
@@ -38,10 +38,10 @@ export function generate(seed, tag = 'signal-pick', level = 0) {
   const size = level ? 8 : 6 + int(3);
   const want = { many: 2, route: 2, event: 2 };
   for (let i = 6; i < size; i++) want[['many', 'route', 'event'][int(3)]]++;
-  // Level 1 always has a question about many requests that sounds like one, and an event that names a request.
+  // Level 1 always has a load or slowness question about many requests, and an event that names a request.
   const forced = level ? {
     many: [['Are many slow now?', 'Has load doubled?'][int(2)]],
-    event: [['Error text for #7?', 'What did #5 send?'][int(2)]],
+    event: [['Error text for #7?', 'Body sent in #5?'][int(2)]],
   } : {};
   const picked = Object.entries(want).flatMap(([about, n]) => {
     const first = forced[about] ?? [];

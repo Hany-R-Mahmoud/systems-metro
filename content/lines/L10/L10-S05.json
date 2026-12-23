@@ -3,8 +3,8 @@
   "card": {
     "points": [
       "Alerts bring a person in when the system needs one, without waking them for nothing.",
-      "A symptom is what is going wrong as users meet it. A cause is why it happens inside the system.",
-      "Page someone when action is urgent and users are hurt now, or certain to be very soon. Everything else waits.",
+      "Symptom: the trouble users run into. Cause: the thing inside the system that brings it on.",
+      "Page only if users are suffering, or surely soon will be, and a person must act at once. Everything else waits.",
       "An alert has a limit and a wait. It fires when checks stay above the limit for the whole wait, counted from the first one.",
       "A check that is not above the limit starts the wait again."
     ],

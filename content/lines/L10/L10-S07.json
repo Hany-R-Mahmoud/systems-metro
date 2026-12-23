@@ -3,11 +3,10 @@
   "card": {
     "points": [
       "Autoscaling adds or removes machines so that capacity follows demand.",
-      "A signal can steer it if it shows how busy each machine is: double load doubles it, double machines halve it.",
-      "Wanted machines = machines now × reading ÷ target, rounded up. A reading within 10% of its target changes nothing.",
-      "With several signals, each proposes a count and the largest wins, kept between the set minimum and maximum.",
-      "New machines need time before they take load, so a target should leave room for a sudden rise.",
-      "Machines needed for a load: the load divided by what one machine serves, rounded up."
+      "To steer it, pick a per-machine measure of busyness that doubles when load doubles and halves when machines double.",
+      "Wanted = machines now × reading ÷ target, rounded up. A reading within 10% of its target proposes the machines running now.",
+      "Work out a count for every signal separately and go with the biggest, never below the set minimum or above the maximum.",
+      "Here a fresh machine serves nothing until ready, so keep enough headroom in the target to absorb a sudden jump."
     ],
     "diagram": {
       "nodes": [
@@ -56,11 +55,11 @@
       ]
     },
     "rules": [
-      "K10",
       "K1021",
       "K1022",
       "K1023",
-      "K1024"
+      "K1024",
+      "K1029"
     ]
   },
   "steps": [

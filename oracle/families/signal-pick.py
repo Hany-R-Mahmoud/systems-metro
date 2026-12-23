@@ -12,7 +12,7 @@ BIN = {
     "Where did #81 go?": "trace", "#42: slowest hop?": "trace", "#63 waited where?": "trace",
     "#18 called what?": "trace", "#77: which path?": "trace", "#29: time per hop?": "trace",
     "Error text for #7?": "log", "SQL run at 9:14?": "log", "Startup warnings?": "log",
-    "File that failed?": "log", "IP refused at 3am?": "log", "What did #5 send?": "log",
+    "File that failed?": "log", "IP refused at 3am?": "log", "Body sent in #5?": "log",
 }
 
 

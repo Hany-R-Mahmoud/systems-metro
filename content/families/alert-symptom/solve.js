@@ -1,11 +1,11 @@
 const ASK = 'Put each finding where it belongs: page someone, or let it wait.';
 // harm: 'now' users are hurt, 'soon' certain to be very soon, 'none' neither.
 const POOL = {
-  now: ['Checkout fails 8%', 'Logins fail 20%', 'Pages take 12 s', 'Search shows error', 'No emails arrive', 'Uploads all fail', 'Payments time out', 'Signups fail 30%', "Videos won't play", 'App opens blank'],
+  now: ['Checkout fails 8%', 'Logins fail 20%', 'Site takes 12 s', 'Search shows error', 'No emails arrive', 'Uploads all fail', 'Payments time out', 'Signups fail 30%', "Videos won't play", 'App opens blank'],
   soon: ['DB disk full in 1h', 'Cert ends in 2 h', 'No free IDs in 1h', 'Quota gone in 1 h', 'API key ends 1 h'],
-  none: ['CPU 90%, all fast', '1 of 9 copies down', 'Memory 80%, steady', 'Spare disk failed', 'Queue 40, no delay', 'CPU spike, all ok', 'Test system down', 'Disk full in 6 wks', 'Cert ends in 90 d'],
+  none: ['CPU 90%, all fast', '1 of 9 copies down', 'Memory 80%, steady', '1 of 3 spares dead', 'Queue 40, no delay', 'CPU spike, all ok', 'Test system down', 'Disk full in 6 wks', 'Cert ends in 90 d'],
 };
-const ALARMING = ['CPU 90%, all fast', '1 of 9 copies down', 'Memory 80%, steady', 'Spare disk failed', 'CPU spike, all ok', 'Queue 40, no delay'];
+const ALARMING = ['CPU 90%, all fast', '1 of 9 copies down', 'Memory 80%, steady', '1 of 3 spares dead', 'CPU spike, all ok', 'Queue 40, no delay'];
 
 function mulberry32(a) {
   return () => {

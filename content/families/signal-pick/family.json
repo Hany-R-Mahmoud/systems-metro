@@ -3,7 +3,7 @@
  "template": "sort",
  "rules": ["K1001", "K1002", "K1003"],
  "replay": "A seed picks 6 to 8 questions from a fixed pool, at least two for each signal.",
- "levels": "Eight questions, always one that sounds like a single slow request but is about many, and a written detail that names a request.",
+ "levels": "Eight questions, always one about load or slowness across many requests, and a written detail that names a request.",
  "view": {
   "facts": [
    { "label": "Each item", "value": "a question someone asks" },

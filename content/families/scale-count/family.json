@@ -3,7 +3,7 @@
  "template": "dial",
  "rules": [
   "K1022",
-  "K1023"
+  "K1023", "K1029"
  ],
  "replay": "A seed varies the machines running, one or two readings and targets, and the allowed range.",
  "levels": "Two signals pulling opposite ways, with one exactly a tenth off its target or the maximum cutting the result.",

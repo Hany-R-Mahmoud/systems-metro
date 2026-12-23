@@ -10,7 +10,7 @@ function mulberry32(a) {
 }
 
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-const UNITS = ['Units', 'day 86,400 s · 1 KB = 1,000 B · byte = 8 bits'];
+const UNITS = ['Units', 'day 86,400 s · 1 KB = 1,000 B'];
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 // Users are always 43,200 x m, so the average rate is m x requests / 2. All arithmetic stays in whole numbers.

@@ -2,9 +2,9 @@
   "id": "L10-S01",
   "card": {
     "points": [
-      "A running system reports on itself, so you can ask what happened without changing it.",
+      "A running system reports on itself, so you can ask what happened from the outside.",
       "A metric is a number counted or measured over time, across many requests: rates, totals, how busy a machine is.",
-      "A log is a timestamped message a service writes about one event, with the details it saw.",
+      "When a service notes one event, with the time and the details it saw, that entry is a log.",
       "A trace follows one request through the services it touched and times each step."
     ],
     "diagram": {

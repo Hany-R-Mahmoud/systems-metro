@@ -18,7 +18,7 @@ const proposal = (machines, { now, target }) => (
 export function solve(c) {
   const proposals = c.signals.map((s) => proposal(c.machines, s));
   const wanted = Math.min(c.max, Math.max(c.min, ...proposals));
-  return { answer: { wanted }, proposals, rules: ['K1022', 'K1023'] };
+  return { answer: { wanted }, proposals, rules: ['K1022', 'K1023', 'K1029'] };
 }
 
 function board(c) {
@@ -61,6 +61,6 @@ export function generate(seed, tag = 'scale-count', level = 0) {
     min = 2 + int(2);
     max = pick([machines + 2, machines + 4, 20, 30]);
   }
-  const c = { id: `scale-count-seed-${seed}`, tag, rules: ['K1022', 'K1023'], ask: ASK, machines, signals, min, max };
+  const c = { id: `scale-count-seed-${seed}`, tag, rules: ['K1022', 'K1023', 'K1029'], ask: ASK, machines, signals, min, max };
   return { ...c, board: board(c) };
 }

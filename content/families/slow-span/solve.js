@@ -1,5 +1,5 @@
 const RULES = ['K1011', 'K1013'];
-const ASK = 'Follow the calls from the gateway to the service with the most time of its own.';
+const ASK = 'Go down the chain of calls from the gateway to the service with the most time of its own.';
 const NAMES = { gw: 'Gateway', auth: 'Auth', orders: 'Orders', stock: 'Stock', pricing: 'Pricing', db: 'Orders DB' };
 
 function mulberry32(a) {

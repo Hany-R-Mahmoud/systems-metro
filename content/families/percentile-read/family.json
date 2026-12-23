@@ -5,7 +5,6 @@
  "replay": "A seed varies the request times, with one or two far slower than the rest.",
  "levels": "Twelve times and a p95 dial too, so the places have to be rounded up.",
  "view": {
-  "facts": [{ "label": "Each p dial", "value": "same place rule as p90 on the card" }],
   "strips": [{ "label": "Times, as they came", "items": { "$each": "$.times", "item": { "label": "{$item} ms" } } }],
   "dials": { "$concat": [
    { "$each": "$.percents", "item": { "id": "p{$item}", "label": "p{$item}", "min": 0, "max": 3000, "step": 10, "start": "$.board.start", "unit": "ms" } },

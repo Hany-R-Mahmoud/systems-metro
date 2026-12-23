@@ -6,7 +6,7 @@
       "Average rate = a day's total ÷ 86,400 seconds. Plan for the peak: here, the average times the peak factor given.",
       "Storage = items added a day × size of each × days kept × number of copies.",
       "Bandwidth = requests a second × bytes each. Times 8 gives bits. Here 1 KB = 1,000 bytes, and so on upward.",
-      "Servers = peak rate ÷ what one server handles, rounded up. A part that just covers the peak is big enough."
+      "Servers = peak rate ÷ what one server handles, rounded up. Here a part that just covers the peak is big enough."
     ],
     "diagram": {
       "nodes": [

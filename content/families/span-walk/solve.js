@@ -1,5 +1,5 @@
 const RULES = ['K1011', 'K1012'];
-const ASK = 'Move the request through the calls in the order they ran, and back to the gateway.';
+const ASK = 'Move the request through the calls in the order they ran.';
 const NAMES = { gw: 'Gateway', auth: 'Auth', orders: 'Orders', stock: 'Stock', pricing: 'Pricing', db: 'Orders DB' };
 
 function mulberry32(a) {
