@@ -15,5 +15,11 @@ No template or check change was needed: board names are `node:<id>`, the same as
 
 ## Open (not in this brief's files)
 - Real game at 390x844: the ruling sheet covers the Cost row (and Run) of the board.
-- `plus` or `minus` at its limit stays offered and does nothing (`aria-disabled`, not `disabled`).
-- The "Open" line in `c-actions.md` about locked controls staying in `legalActions` is out of date.
+
+## Follow-up: step buttons at a limit
+- `plus` or `minus` at its part's limit now has no `data-ga-action` and gets it back when it can act.
+  `aria-disabled`, clicks and keys are unchanged.
+- The check now wants every offered `plus` or `minus` to change the build, and allows an unnamed
+  step button only when it is `aria-disabled`. With the old behaviour it reported 3 faults.
+- Full check again: 536 case screens, 12 played by name, 0 faults. `L04-S09` by name at 390x844:
+  failing then passing build, no press did nothing, no console errors.
