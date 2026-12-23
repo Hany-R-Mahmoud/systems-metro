@@ -128,6 +128,7 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
       panel.hidden = shot.offsetHeight + panel.offsetHeight + parseFloat(getComputedStyle(visual).rowGap) > visual.clientHeight + 1;
     }
     list.style.minHeight = '';
+    root.classList.remove('is-tight');
     more.hidden = true;
     items.forEach(item => { item.hidden = false; });
     const overflows = () => list.scrollHeight > list.clientHeight + 1;
@@ -142,9 +143,21 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     const keep = page;
     more.hidden = false;
     let tallest = 0;
-    for (const next of [0, 1]) {
-      showPage(next);
-      tallest = Math.max(tallest, list.offsetHeight);
+    let cut = false;
+    const measure = () => {
+      tallest = 0;
+      cut = false;
+      for (const next of [0, 1]) {
+        showPage(next);
+        cut ||= overflows();
+        tallest = Math.max(tallest, list.offsetHeight);
+      }
+    };
+    measure();
+    // A half that still doesn't fit takes the room from the pictures.
+    if (cut) {
+      root.classList.add('is-tight');
+      measure();
     }
     list.style.minHeight = `${tallest}px`;
     showPage(keep);
