@@ -1,6 +1,6 @@
+import { mountBoard } from '../../board/board.js';
 import { report } from '../../sim/model.js';
-import { mountDiagram } from './diagram.js';
-import { shorten } from './format.js';
+import { compare, shorten } from './format.js';
 
 const SHEET = new URL('./build.css', import.meta.url).href;
 
@@ -32,7 +32,10 @@ export function mount(el, { view, case: c, onSubmit }) {
 
   const host = make('div', 'bul-host', el); // the size container the layout queries
   const root = make('div', 'bul-root', host);
-  make('p', 'bul-label', root, view.label ?? 'Simplified model');
+  const top = make('div', 'bul-top', root);
+  make('p', 'bul-label', top, view.label ?? 'Simplified model');
+  const ask = view.ask && !view.ask.startsWith('$') ? view.ask : read(c, view.ask ?? '$.ask');
+  if (ask) make('p', 'bul-ask', top, ask);
   const facts = make('dl', 'bul-facts', root);
   for (const fact of view.facts ?? []) {
     const item = make('div', 'bul-fact', facts);
@@ -40,7 +43,9 @@ export function mount(el, { view, case: c, onSubmit }) {
     make('dd', '', item, `${shorten(read(c, fact.path))} ${fact.unit ?? ''}`.trim());
   }
   const area = make('div', 'bul-area', root);
-  const info = make('p', 'bul-info', root); // the selected part, when the nodes are too small to list it
+  const info = make('div', 'bul-info', root);
+  const about = make('p', 'bul-about', info);
+  const dock = make('div', 'bul-dock', info); // holds the controls when the diagram has no free place
   const meters = make('ul', 'bul-meters', root);
   meters.setAttribute('aria-label', 'Targets');
   const run = make('button', 'bul-run', root, 'Run');
@@ -49,34 +54,40 @@ export function mount(el, { view, case: c, onSubmit }) {
   live.setAttribute('aria-live', 'polite');
 
   // Every part gets a node, even one the diagram left out.
-  const nodes = [...(view.diagram?.nodes ?? [])];
-  for (const p of parts) {
-    if (!nodes.some((n) => n.part === p.id)) nodes.push({ id: `bul-${p.id}`, label: p.label, part: p.id });
-  }
-  const partOf = {};
-  for (const n of nodes) {
+  let nodes = [...(view.diagram?.nodes ?? [])];
+  const added = parts.filter((p) => !nodes.some((n) => n.part === p.id));
+  // the board takes `at` on every node or on none
+  if (added.length) nodes = nodes.map(({ at, ...n }) => n);
+  nodes.push(...added.map((p) => ({ id: `bul-${p.id}`, label: p.label, part: p.id })));
+  const partOf = new Map();
+  const filled = {}; // node id → the tile standing there while the part is present
+  nodes = nodes.map((n) => {
     const part = parts.find((p) => p.id === n.part);
-    if (part) partOf[n.id] = part;
-  }
+    if (!part) return n;
+    partOf.set(n.id, part);
+    filled[n.id] = { id: n.id, piece: n.piece ?? part.piece, label: n.label };
+    return { ...n, slot: true };
+  });
 
   const stepper = make('div', 'bul-stepper');
   const [minus, plus] = [['−', -1], ['+', 1]].map(([sign, dir]) => {
     const button = make('button', 'bul-step', stepper, sign);
     button.type = 'button';
     button.tabIndex = -1; // keyboard users change the focused part with arrows or + and -
-    button.addEventListener('click', () => change(partOf[selected], dir));
+    button.addEventListener('click', () => change(partOf.get(selected), dir));
     return button;
   });
   stepper.hidden = true;
 
-  const diagram = mountDiagram(area, {
-    diagram: { nodes, links: view.diagram?.links ?? [] },
-    slots: partOf,
-    interactive: true,
-    onPick: select,
-    onLayout(detailed) {
-      info.hidden = detailed;
-      placeStepper();
+  const board = mountBoard(area, {
+    diagram: { ...view.diagram, nodes, links: view.diagram?.links ?? [] },
+    interactive: [...partOf.keys()],
+    label: 'System diagram',
+    onNode(id, event) {
+      select(id);
+      // a click with no pointer is Enter or Space, which switches a toggle
+      const part = partOf.get(id);
+      if (event.detail === 0 && part.kind === 'toggle') change(part, build[part.id] ? -1 : 1);
     },
   });
   area.append(stepper);
@@ -85,11 +96,11 @@ export function mount(el, { view, case: c, onSubmit }) {
   let last = report(c, { ...build });
   for (const check of last.checks) {
     const row = make('li', 'bul-meter', meters);
-    const info = view.checks?.[check.id] ?? {};
+    const meta = view.checks?.[check.id] ?? {};
     make('span', 'bul-mark', row).setAttribute('aria-hidden', 'true');
-    make('span', 'bul-name', row, info.label ?? check.id);
+    make('span', 'bul-name', row, meta.label ?? check.id);
     rows[check.id] = {
-      row, label: info.label ?? check.id, unit: info.unit ?? '',
+      row, label: meta.label ?? check.id, unit: meta.unit ?? '',
       state: make('strong', 'bul-state', row),
       numbers: make('span', 'bul-numbers', row),
     };
@@ -102,80 +113,110 @@ export function mount(el, { view, case: c, onSubmit }) {
       meter.row.classList.toggle('bul-ok', check.ok);
       meter.state.textContent = check.ok ? 'Met' : 'Not met';
       if (check.actual === undefined) continue;
-      const target = `${check.op === '<=' ? 'at most' : 'at least'} ${shorten(check.limit, check.op)} ${meter.unit}`;
-      meter.numbers.textContent = `${shorten(check.actual, check.op)} (${target.trim()})`;
+      const [actual, limit] = compare(check);
+      const target = `${check.op === '<=' ? 'at most' : 'at least'} ${limit} ${meter.unit}`;
+      meter.numbers.textContent = `${actual} (${target.trim()})`;
     }
   }
 
-  // What one of this part does, e.g. "Takes 500 req/s".
-  function statsOf(p) {
-    return (p.stats ?? []).map((s) => `${s.label} ${shorten(read(c, s.path))} ${s.unit ?? ''}`.trim());
+  // What one of this part does, e.g. "Takes 500 req/s · Cost 40".
+  function describe(p) {
+    const stats = (p.stats ?? []).map((s) => `${s.label} ${shorten(read(c, s.path))} ${s.unit ?? ''}`.trim());
+    if (p.cost) stats.push(`Cost ${read(c, p.cost)}`);
+    return stats.join(' · ');
   }
 
-  function paintDiagram() {
-    diagram.setState(Object.fromEntries(Object.entries(partOf).map(([id, p]) => {
-      const toggle = p.kind === 'toggle';
-      const count = toggle ? Number(build[p.id]) : build[p.id];
-      const cost = p.cost ? read(c, p.cost) : undefined;
-      return [id, {
-        count,
-        value: count === 0 ? 'empty' : toggle ? 'in place' : String(count),
-        note: cost === undefined ? '' : toggle ? `cost ${cost}` : `cost ${cost} each`,
-        stats: statsOf(p),
-        empty: count === 0,
-        selected: id === selected && !locked,
-        locked,
-      }];
-    })));
-  }
-
-  function paintInfo() {
-    const p = partOf[selected];
-    if (!p) {
-      info.textContent = 'Select a part to see what one does.';
-      return;
+  // The board keeps one node in the tab order; here every part is one, as up and down change it.
+  function dressNodes() {
+    for (const [id, p] of partOf) {
+      const node = board.nodeEl(id);
+      const count = Number(build[p.id]);
+      node.tabIndex = 0;
+      node.setAttribute('aria-disabled', String(locked));
+      node.setAttribute('aria-description', describe(p));
+      if (p.kind === 'toggle') node.setAttribute('aria-pressed', String(count > 0));
+      else {
+        node.setAttribute('role', 'spinbutton');
+        node.setAttribute('aria-valuemin', p.min);
+        node.setAttribute('aria-valuemax', p.max);
+        node.setAttribute('aria-valuenow', count);
+        node.setAttribute('aria-valuetext', count === 0 ? 'empty' : String(count));
+      }
     }
-    const cost = p.cost ? read(c, p.cost) : undefined;
-    const line = [...statsOf(p), cost === undefined ? '' : `Cost ${cost}`].filter(Boolean).join(' · ');
-    info.textContent = `${p.label}: ${line}`;
   }
 
+  function paint() {
+    const slots = {};
+    const counts = {};
+    for (const [id, p] of partOf) {
+      const count = Number(build[p.id]);
+      slots[id] = count ? filled[id] : null;
+      counts[id] = p.kind === 'toggle' ? 1 : Math.max(1, count); // an empty slot shows no ×0
+    }
+    board.setState({ slots, counts, selected: selected ? [selected] : [] });
+    dressNodes();
+    tidy();
+    const p = partOf.get(selected);
+    const value = p && (p.kind === 'toggle' ? (build[p.id] ? 'in place' : 'empty') : `×${build[p.id]}`);
+    about.textContent = p ? [`${p.label} (${value})`, describe(p)].filter(Boolean).join(': ') : 'Select a part to see what one does.';
+    placeStepper();
+  }
+
+  // A link or zone name with no room between nodes is hidden whole; the board's description still reads it.
+  function tidy() {
+    const boxes = [...area.querySelectorAll('.sm-board-node')].map((n) => n.getBoundingClientRect());
+    for (const name of area.querySelectorAll('.sm-board-link-name, .sm-board-zone-name')) {
+      const r = name.getBoundingClientRect();
+      const covered = boxes.some((o) => o.left < r.right && o.right > r.left && o.top < r.bottom && o.bottom > r.top);
+      name.style.visibility = covered ? 'hidden' : '';
+    }
+  }
+
+  // Beside the selected node where that covers no name or count, else in the info line.
   function placeStepper() {
-    const target = selected && area.querySelector(`[data-node="${CSS.escape(selected)}"]`);
-    stepper.hidden = !target || locked;
-    if (stepper.hidden) return;
+    const target = !locked && selected && board.nodeEl(selected);
+    stepper.hidden = !target;
+    if (!target) return;
+    const part = partOf.get(selected);
+    const value = build[part.id];
+    const toggle = part.kind === 'toggle';
+    minus.setAttribute('aria-label', toggle ? `Remove ${part.label}` : `One step fewer: ${part.label}`);
+    plus.setAttribute('aria-label', toggle ? `Add ${part.label}` : `One step more: ${part.label}`);
+    minus.setAttribute('aria-disabled', String(toggle ? !value : value <= part.min));
+    plus.setAttribute('aria-disabled', String(toggle ? value : value >= part.max));
+
+    stepper.classList.remove('is-docked');
+    if (stepper.parentNode !== area) area.append(stepper);
     const box = area.getBoundingClientRect();
     const node = target.getBoundingClientRect();
     const wide = stepper.offsetWidth;
     const tall = stepper.offsetHeight;
-    const others = [...area.querySelectorAll('[data-node]')].filter((n) => n !== target).map((n) => n.getBoundingClientRect());
-    const inside = (y) => y >= 0 && y + tall <= box.height;
-    const clear = ([x, y]) => inside(y) && !others.some((o) => o.left - box.left < x + wide
-      && o.right - box.left > x && o.top - box.top < y + tall && o.bottom - box.top > y);
-    // Under the node, else over it, centred or lined up with one edge; cover a neighbour only if all are taken.
-    const start = node.left - box.left;
-    const xs = [start + (node.width - wide) / 2, start + node.width - wide, start]
-      .map((x) => Math.max(0, Math.min(x, box.width - wide)));
-    const ys = [node.bottom - box.top + 2, node.top - box.top - tall - 2];
-    const spots = ys.flatMap((y) => xs.map((x) => [x, y]));
-    const [left, top] = spots.find(clear) ?? [xs[0], ys.find(inside) ?? ys[0]];
-    stepper.style.left = `${left}px`;
-    stepper.style.top = `${top}px`;
-    const p = partOf[selected];
-    const value = build[p.id];
-    const toggle = p.kind === 'toggle';
-    minus.setAttribute('aria-label', toggle ? `Remove ${p.label}` : `One step fewer: ${p.label}`);
-    plus.setAttribute('aria-label', toggle ? `Add ${p.label}` : `One step more: ${p.label}`);
-    minus.setAttribute('aria-disabled', String(toggle ? !value : value <= p.min));
-    plus.setAttribute('aria-disabled', String(toggle ? value : value >= p.max));
+    // Margins hold the count, mark and badge that stick out of a node, shown now or not.
+    const taken = [
+      ...[...area.querySelectorAll('.sm-board-node')].map((n) => [n.getBoundingClientRect(), 13, 9, 15]),
+      ...[...area.querySelectorAll('.sm-board-link-name, .sm-board-zone-name')].map((n) => [n.getBoundingClientRect(), 0, 0, 0]),
+    ].map(([r, side, above, below]) => ({ left: r.left - side, right: r.right + side, top: r.top - above, bottom: r.bottom + below }));
+    const free = ([x, y]) => x >= box.left && x + wide <= box.right && y >= box.top && y + tall <= box.bottom
+      && !taken.some((o) => o.left < x + wide && o.right > x && o.top < y + tall && o.bottom > y);
+    const xs = [node.left + (node.width - wide) / 2, node.left, node.right - wide];
+    const middle = node.top + (node.height - tall) / 2;
+    const spot = [
+      ...[node.bottom + 16, node.top - tall - 10].flatMap((y) => xs.map((x) => [x, y])),
+      [node.right + 14, middle], [node.left - wide - 14, middle],
+    ].find(free);
+    if (spot) {
+      stepper.style.left = `${spot[0] - box.left}px`;
+      stepper.style.top = `${spot[1] - box.top}px`;
+    } else {
+      stepper.classList.add('is-docked');
+      dock.append(stepper);
+    }
   }
 
   function select(id) {
     if (locked) return;
     selected = id;
-    paintInfo();
-    paintDiagram();
-    placeStepper();
+    paint();
   }
 
   function change(part, dir) {
@@ -195,9 +236,8 @@ export function mount(el, { view, case: c, onSubmit }) {
 
   function refresh() {
     last = report(c, { ...build });
-    paintDiagram();
+    paint();
     paintMeters();
-    placeStepper();
   }
 
   function lock() {
@@ -205,8 +245,7 @@ export function mount(el, { view, case: c, onSubmit }) {
     selected = null;
     root.classList.add('bul-locked');
     run.setAttribute('aria-disabled', 'true');
-    paintDiagram();
-    placeStepper();
+    paint();
   }
 
   function submit() {
@@ -216,33 +255,48 @@ export function mount(el, { view, case: c, onSubmit }) {
     onSubmit({ ...build });
   }
 
-  area.addEventListener('keydown', (event) => {
-    const id = event.target.closest('[data-node]')?.getAttribute('data-node') ?? selected;
-    const part = partOf[id];
+  // capture: up and down must reach the count before the board moves focus with them
+  root.addEventListener('keydown', (event) => {
+    if (!event.target.closest('.bul-area, .bul-stepper')) return;
+    const id = event.target.closest('.sm-board-node')?.dataset.id ?? selected;
+    const part = partOf.get(id);
     if (!part || event.ctrlKey || event.metaKey || event.altKey) return;
     const dir = { ArrowUp: 1, '+': 1, '=': 1, ArrowDown: -1, '-': -1, _: -1 }[event.key];
-    const press = (event.key === 'Enter' || event.key === ' ') && !event.target.closest('button');
-    if (!dir && !press && event.key !== 'Escape') return;
+    if (!dir && event.key !== 'Escape') return;
     event.preventDefault();
-    if (event.key === 'Escape') return select(null);
+    event.stopPropagation();
+    if (!dir) return select(null);
     if (id !== selected) select(id);
-    if (dir) change(part, dir);
-    else if (part.kind === 'toggle' && !event.repeat) change(part, build[part.id] ? -1 : 1);
+    change(part, dir);
+  }, true);
+
+  area.addEventListener('focusin', (event) => {
+    const id = event.target.closest('.sm-board-node')?.dataset.id;
+    if (!id) return;
+    if (id !== selected) select(id);
+    dressNodes(); // the board has just narrowed the tab order to this node
   });
 
   area.addEventListener('click', (event) => {
-    if (!event.target.closest('[data-node], .bul-stepper')) select(null);
+    if (!event.target.closest('.sm-board-node, .bul-stepper')) select(null);
   });
 
   run.addEventListener('click', submit);
 
-  paintInfo();
-  paintDiagram();
+  paint();
   paintMeters();
+  // made after the board's own observer, so it runs once the board has redrawn
+  const observer = new ResizeObserver(() => {
+    dressNodes();
+    tidy();
+    placeStepper();
+  });
+  observer.observe(area);
 
   return {
     destroy() {
-      diagram.destroy();
+      observer.disconnect();
+      board.destroy();
       host.remove();
     },
     getAnswer: () => ({ ...build }),
