@@ -18,9 +18,10 @@
 - 2026-12-23: contract amendment 2 merged; wave 1 briefs corrected. Red-team done (23 findings, applied in the plan). Concept written; scorer running. Save and SM1 transfer merged, 14 of 14 unit checks pass.
 - 2026-12-23: wave 2 started: a-card, a-screens. Next free slot: a-pwa.
 - 2026-12-23: concept scored 10 of 16 (round 1), revised, second scoring running. Merged: content build tool, loader, case picker, metro map and line view. 36 of 36 unit checks pass. The lead looked at the map's screenshots at 1280×800 and 390×844.
+- 2026-12-23: merged title, card, ruling, line complete, progress, Credits, manifest, service worker and update notice as modules. 44 of 44 unit checks pass. The lead looked at the card, ruling, title, line-complete, progress and Credits screenshots. Not joined into a game yet: that is a-core.
 
 ## Rounds
-- a-save 1, a-redteam 1, a-concept 2, a-score 1, a-build 1, a-map 1.
+- a-save 1, a-redteam 1, a-concept 2, a-score 1, a-build 1, a-map 1, a-card 1, a-screens 1, a-pwa 1.
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -51,6 +52,7 @@ Waiting for the concept gate, no action yet:
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Running: a-score2 (here), a-card, a-screens, a-pwa, a-core (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree. Then a-tidy (brief ready).
+- Running: a-score2 (here), a-core and a-tidy (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree.
+- After a-core: run `node systems-metro/tools/build.mjs`, commit the output, then prepare the style gate.
 - OWNER GATE concept when the score is in.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.
