@@ -1,0 +1,14 @@
+{
+ "family": "key-reach",
+ "answers": [
+  {"id": "kr-delete-a", "answer": {"f1": "shut", "f2": "open", "f3": "open", "f4": "open"}, "rule": "K1126"},
+  {"id": "kr-stolen-a", "answer": {"f1": "open", "f2": "shut", "f3": "open", "f4": "shut"}, "rule": "K1126"},
+  {"id": "kr-two-locks-one-lost", "answer": {"f1": "open", "f2": "shut", "f3": "open", "f4": "open", "f5": "open"}, "rule": "K1126"},
+  {"id": "kr-two-locks-one-stolen", "answer": {"f1": "open", "f2": "shut", "f3": "open", "f4": "shut"}, "rule": "K1126"},
+  {"id": "kr-data-key", "answer": {"f1": "shut", "f2": "open", "f3": "shut", "f4": "shut"}, "rule": "K1126"},
+  {"id": "kr-two-deleted", "answer": {"f1": "shut", "f2": "open", "f3": "open", "f4": "open"}, "rule": "K1126"},
+  {"id": "kr-two-stolen", "answer": {"f1": "open", "f2": "shut", "f3": "open", "f4": "open", "f5": "open"}, "rule": "K1126"},
+  {"id": "kr-data-key-same-locks", "answer": {"f1": "open", "f2": "shut", "f3": "shut", "f4": "shut"}, "rule": "K1126"},
+  {"id": "kr-delete-shared", "answer": {"f1": "shut", "f2": "shut", "f3": "open", "f4": "open"}, "rule": "K1126"}
+ ]
+}

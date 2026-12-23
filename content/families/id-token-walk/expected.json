@@ -1,0 +1,14 @@
+{
+ "family": "id-token-walk",
+ "answers": [
+  {"id": "id-plain-name", "answer": {"parts": [["app", "auth", "app", "info", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "rules": ["K1119", "K1120", "K1121", "K1122"]},
+  {"id": "id-carried", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "rules": ["K1119", "K1120"]},
+  {"id": "id-wrong-nonce", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": false, "shown": false}}, "rules": ["K1119", "K1120"]},
+  {"id": "id-other-user", "answer": {"parts": [["app", "auth", "app", "info", "app", "browser"]], "flags": {"signedIn": true, "shown": false}}, "rules": ["K1119", "K1120", "K1121", "K1122"]},
+  {"id": "id-ends-now", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": false, "shown": false}}, "rules": ["K1119", "K1120"]},
+  {"id": "id-wrong-audience", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": false, "shown": false}}, "rules": ["K1119", "K1120"]},
+  {"id": "id-wrong-issuer", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": false, "shown": false}}, "rules": ["K1119", "K1120"]},
+  {"id": "id-both-carried", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "rules": ["K1119", "K1120"]},
+  {"id": "id-email-missing", "answer": {"parts": [["app", "auth", "app", "info", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "rules": ["K1119", "K1120", "K1121", "K1122"]}
+ ]
+}

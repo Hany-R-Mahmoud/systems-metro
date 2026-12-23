@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "as-mixed", "answer": {"a": "escape", "b": "param", "c": "token", "d": "escape"}, "correct": true},
+  {"case": "as-crafted-link", "answer": {"a": "escape", "b": "token", "c": "param", "d": "escape"}, "correct": true},
+  {"case": "as-crafted-link", "answer": {"a": "token", "b": "token", "c": "param", "d": "escape"}, "correct": false},
+  {"case": "as-mixed", "answer": {"a": "param", "b": "param", "c": "token", "d": "escape"}, "correct": false}
+ ]
+}

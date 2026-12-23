@@ -1,0 +1,105 @@
+{
+ "family": "exposed-spots",
+ "template": "mark",
+ "rules": [
+  "K1123",
+  "K1124",
+  "K1125"
+ ],
+ "replay": "A seed varies the six protections and the name of the value.",
+ "levels": "same",
+ "view": {
+  "facts": [
+   {
+    "label": "User to balancer",
+    "value": {
+     "$pick": "$.tlsUser",
+     "from": {
+      "true": "TLS",
+      "false": "plain"
+     }
+    }
+   },
+   {
+    "label": "Balancer to app",
+    "value": {
+     "$pick": "$.tlsInner",
+     "from": {
+      "true": "TLS",
+      "false": "plain"
+     }
+    }
+   },
+   {
+    "label": "App to database",
+    "value": {
+     "$pick": "$.tlsDb",
+     "from": {
+      "true": "TLS",
+      "false": "plain"
+     }
+    }
+   },
+   {
+    "label": "Database disk",
+    "value": {
+     "$pick": "$.diskEncrypted",
+     "from": {
+      "true": "encrypted",
+      "false": "not encrypted"
+     }
+    }
+   },
+   {
+    "label": "Nightly export file",
+    "value": {
+     "$pick": "$.exportEncrypted",
+     "from": {
+      "true": "encrypted",
+      "false": "not encrypted"
+     }
+    }
+   },
+   {
+    "label": "App encrypts it",
+    "value": {
+     "$pick": "$.field",
+     "from": {
+      "true": "before storing it",
+      "false": "no"
+     }
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "wire-user",
+    "label": "User to balancer"
+   },
+   {
+    "id": "balancer",
+    "label": "Inside balancer"
+   },
+   {
+    "id": "wire-inner",
+    "label": "Balancer to app"
+   },
+   {
+    "id": "wire-db",
+    "label": "App to database"
+   },
+   {
+    "id": "db-login",
+    "label": "Database login"
+   },
+   {
+    "id": "disk",
+    "label": "Database disk"
+   },
+   {
+    "id": "export",
+    "label": "Export file"
+   }
+  ]
+ }
+}
