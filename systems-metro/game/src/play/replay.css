@@ -5,11 +5,11 @@
 
 .sm-replay-shelfbox { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
 .sm-play .sm-replay-label { font-weight: 700; font-size: 17px; }
-.sm-replay-incoming { display: flex; justify-content: flex-end; gap: 6px; width: 100%; height: 78px; padding: 0 9px; }
+.sm-replay-incoming { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; width: 100%; height: 78px; padding: 0 9px; }
 .sm-replay-incoming > .sm-replay-tile { width: 76px; height: 76px; border-style: dashed; box-shadow: none; }
-.sm-replay-shelf { display: flex; justify-content: center; gap: 6px; width: 100%; padding: 6px; border: 3px solid var(--ink); border-top-width: 0; border-bottom-width: 9px; border-radius: 0 0 14px 14px; background: var(--pale); }
+.sm-replay-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--slot), 1fr)); gap: 6px; width: 100%; padding: 6px; border: 3px solid var(--ink); border-top-width: 0; border-bottom-width: 9px; border-radius: 0 0 14px 14px; background: var(--pale); }
 .sm-replay-shelf.is-full { box-shadow: 0 0 0 4px var(--line), 0 0 0 6px var(--ink); }
-.sm-replay-slot { display: flex; flex: 1 1 0; min-width: 0; height: 84px; border: 2px dashed var(--ink); border-radius: 10px; }
+.sm-replay-slot { display: flex; min-width: 0; height: 84px; border: 2px dashed var(--ink); border-radius: 10px; }
 .sm-replay-slot > .sm-replay-tile { flex: 1; margin: -2px; }
 .sm-replay-ends { display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 13px; }
 
@@ -27,6 +27,20 @@
 .sm-replay-side.is-call .sm-replay-tile { background: var(--pale); box-shadow: none; }
 .sm-replay-tile.is-none { font-size: 13px; font-weight: 400; }
 .sm-replay-caption { font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+/* more than five slots: the shelf wraps into rows of low tiles, the leavers share one caption and scroll by themselves */
+.sm-replay.is-many .sm-replay-stage { gap: 8px; }
+.sm-replay.is-many .sm-replay-slot { height: auto; min-height: 44px; }
+.sm-replay.is-many .sm-replay-slot > .sm-replay-tile, .sm-replay.is-many .sm-replay-incoming > .sm-replay-tile { height: auto; min-height: 44px; }
+.sm-replay.is-many .sm-replay-incoming { height: 62px; overflow: auto; }
+.sm-replay.is-many .sm-replay-incoming > .sm-replay-tile { width: var(--slot); }
+.sm-replay.is-many .sm-replay-tile.is-short { font-size: 18px; }
+.sm-replay.is-many .sm-replay-tile > svg { width: 18px; height: 18px; }
+.sm-replay.is-many .sm-replay-out { flex: 0 1 auto; align-content: flex-start; gap: 4px; max-height: 16vh; overflow: auto; }
+.sm-replay.is-many .sm-replay-caption.is-all { width: 100%; text-align: center; }
+.sm-replay.is-many .sm-replay-pair:not(:has(.is-call)) { padding: 0; border-width: 0; }
+.sm-replay.is-many .sm-replay-pair:not(:has(.is-call)) .sm-replay-caption { display: none; }
+.sm-replay.is-many .sm-replay-out .sm-replay-tile, .sm-replay.is-many .sm-replay-out .sm-replay-spot { width: var(--slot); height: auto; min-height: 36px; }
 
 .sm-replay-board { position: relative; flex: 1 1 0; width: 100%; min-height: 220px; }
 
@@ -55,6 +69,7 @@
   .sm-ui-play .sm-play.sm-play.is-replay { height: auto; min-height: 100%; overflow: visible; }
   .sm-replay { flex: 1 0 auto; }
   .sm-replay-stage { flex: 1 0 auto; overflow: visible; }
+  .sm-replay-board { min-height: 250px; } /* at 220 a badge under the lowest node covers its name */
   /* the still table scrolls inside itself, in a window of a few rows at least */
   .sm-replay.is-still .sm-replay-stage { flex: 1 0 220px; overflow: auto; }
   /* five pairs have to fit a phone */
@@ -64,4 +79,13 @@
   .sm-replay-side { gap: 2px; }
   .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { width: 66px; height: 56px; }
   .sm-replay-out .sm-replay-tile.is-short { font-size: 26px; }
+}
+
+/* a short phone: lower tiles, so the shelf, five pairs, the note and the buttons fit together */
+@media (max-width: 700px) and (max-height: 700px) {
+  .sm-replay-slot { height: 56px; }
+  .sm-replay-slot > .sm-replay-tile, .sm-replay-incoming > .sm-replay-tile { height: 56px; }
+  .sm-replay-incoming { height: 58px; }
+  .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { height: 40px; }
+  .sm-replay-stage .sm-replay-tile > svg { width: 18px; height: 18px; }
 }

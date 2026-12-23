@@ -244,7 +244,7 @@ async function play(t, f, size, wrong = false) {
   await context.close();
 }
 
-/** Step and Skip with motion on. */
+/** Step, then Next on the last frame, and Skip, with motion on. */
 async function replayKeys() {
   for (const button of ['step', 'skip']) {
     const { context, page } = await open('mark', 'lru-evict-cause', { viewport: { width: 390, height: 844 } });
@@ -257,7 +257,13 @@ async function replayKeys() {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(60);
     }
+    if (button === 'step') {
+      // the last frame waits: Next has the focus
+      if ((await focused(page)).action !== 'next') faults.push('replay: Next has no focus on the last frame');
+      await page.keyboard.press('Enter');
+    }
     await page.waitForTimeout(150);
+    if (await page.locator('.sm-replay').count()) faults.push(`replay ${button}: does not end`);
     const now = await focused(page);
     if (now.lost) faults.push(`replay ${button}: focus lost at the end`);
     await context.close();
