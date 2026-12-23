@@ -1,0 +1,8 @@
+{ "samples": [
+  {"case": "breaker-state-cause-01", "answer": {"limit": 4}, "correct": true},
+  {"case": "breaker-state-cause-02", "answer": {"limit": 3}, "correct": true},
+  {"case": "breaker-state-cause-04", "answer": {"limit": 6}, "correct": true},
+  {"case": "breaker-state-cause-01", "answer": {"limit": 6}, "correct": false},
+  {"case": "breaker-state-cause-02", "answer": {"limit": 4}, "correct": false},
+  {"case": "breaker-state-cause-01", "answer": {"limit": 3}, "correct": false}
+]}

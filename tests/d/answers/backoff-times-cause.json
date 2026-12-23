@@ -1,0 +1,8 @@
+{ "samples": [
+  {"case": "backoff-times-cause-01", "answer": {"tries": 3, "firstWait": 3}, "correct": true},
+  {"case": "backoff-times-cause-02", "answer": {"tries": 4, "firstWait": 2}, "correct": true},
+  {"case": "backoff-times-cause-07", "answer": {"tries": 6, "firstWait": 8}, "correct": true},
+  {"case": "backoff-times-cause-01", "answer": {"tries": 4, "firstWait": 1}, "correct": false},
+  {"case": "backoff-times-cause-03", "answer": {"tries": 6, "firstWait": 1}, "correct": false},
+  {"case": "backoff-times-cause-01", "answer": {"tries": 5, "firstWait": 2}, "correct": false}
+]}

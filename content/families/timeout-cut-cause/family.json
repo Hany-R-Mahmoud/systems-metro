@@ -1,0 +1,24 @@
+{
+ "family": "timeout-cut-cause",
+ "template": "dial",
+ "rules": ["K904", "K905", "K906"],
+ "replay": "A seed varies the ten call times, the calls that may be cut off, the threads to spare and how often calls start.",
+ "levels": "Only one call may be cut off, and at most 4 timeouts work.",
+ "view": {
+  "facts": [
+   { "label": "May cut off", "value": "at most {$.goal.maxCut} of these calls" },
+   { "label": "Threads to spare", "value": "{$.goal.maxWaiting}; a waiting call holds one" },
+   { "label": "Server hangs", "value": "no replies; a call every {$.gap} ms" },
+   { "label": "Reply at the limit", "value": "still counts" },
+   { "label": "Same moment", "value": "old call gives up, then new starts" },
+   { "label": "Call times", "value": "at the caller, network included" }
+  ],
+  "strips": [{ "label": "Healthy calls took", "items": { "$each": "$.times", "item": { "label": "{$item} ms" } } }],
+  "diagram": {
+   "nodes": [{ "id": "caller", "piece": "service", "label": "Caller" }, { "id": "server", "piece": "service", "label": "Server" }],
+   "links": [{ "from": "caller", "to": "server" }]
+  },
+  "dials": [{ "id": "timeout", "label": "Timeout", "piece": "clock", "min": 50, "max": 3000, "step": 10, "start": 50, "unit": "ms" }],
+  "replay": { "strip": 0 }
+ }
+}
