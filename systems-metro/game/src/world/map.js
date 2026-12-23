@@ -149,8 +149,9 @@ export function mountMap(el, { curriculum, states = {}, suggested = null, onLine
   observer.observe(el);
 
   return {
-    update(next) {
+    update(next, nextSuggested = suggested) {
       current = next;
+      suggested = nextSuggested;
       render();
     },
     destroy() {
