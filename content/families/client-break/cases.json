@@ -1,0 +1,866 @@
+{
+ "family": "client-break",
+ "replay": "A seed varies what each client sends and reads, and which two or three changes the release makes.",
+ "cases": [
+  {
+   "id": "client-break-01-plain",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K216"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    },
+    {
+     "id": "kiosk",
+     "name": "Kiosk",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id",
+      "status"
+     ]
+    },
+    {
+     "id": "bot",
+     "name": "Bot",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "id"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "rename-reply",
+     "field": "total",
+     "to": "amount"
+    },
+    {
+     "kind": "add-reply",
+     "field": "currency"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Web",
+      "value": "also sends note; reads id, total"
+     },
+     {
+      "label": "Kiosk",
+      "value": "also sends nothing; reads id, status"
+     },
+     {
+      "label": "Bot",
+      "value": "also sends note; reads id"
+     }
+    ],
+    "changes": [
+     {
+      "label": "rename total",
+      "sub": "to amount"
+     },
+     {
+      "label": "add currency",
+      "sub": "in reply"
+     }
+    ]
+   }
+  },
+  {
+   "id": "client-break-02-three-changes",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K216",
+    "K217"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    },
+    {
+     "id": "kiosk",
+     "name": "Kiosk",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id",
+      "status"
+     ]
+    },
+    {
+     "id": "bot",
+     "name": "Bot",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "id"
+     ]
+    },
+    {
+     "id": "till",
+     "name": "Till",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "total"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "rename-reply",
+     "field": "total",
+     "to": "amount"
+    },
+    {
+     "kind": "require",
+     "field": "note"
+    },
+    {
+     "kind": "add-reply",
+     "field": "currency"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Web",
+      "value": "also sends note; reads id, total"
+     },
+     {
+      "label": "Kiosk",
+      "value": "also sends nothing; reads id, status"
+     },
+     {
+      "label": "Bot",
+      "value": "also sends note; reads id"
+     },
+     {
+      "label": "Till",
+      "value": "also sends nothing; reads total"
+     }
+    ],
+    "changes": [
+     {
+      "label": "rename total",
+      "sub": "to amount"
+     },
+     {
+      "label": "require note",
+      "sub": "from callers"
+     },
+     {
+      "label": "add currency",
+      "sub": "in reply"
+     }
+    ]
+   }
+  },
+  {
+   "id": "client-break-03-one-client-boundary",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K217"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    },
+    {
+     "id": "app",
+     "name": "App",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id",
+      "status"
+     ]
+    },
+    {
+     "id": "bot",
+     "name": "Bot",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "add-optional",
+     "field": "gift"
+    },
+    {
+     "kind": "retype-reply",
+     "field": "status"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Web",
+      "value": "also sends nothing; reads id, total"
+     },
+     {
+      "label": "App",
+      "value": "also sends coupon; reads id, status"
+     },
+     {
+      "label": "Bot",
+      "value": "also sends nothing; reads id"
+     }
+    ],
+    "changes": [
+     {
+      "label": "add gift",
+      "sub": "optional, sent"
+     },
+     {
+      "label": "retype status",
+      "sub": "new type"
+     }
+    ]
+   },
+   "note": "Boundary: an addition plus a change that reaches one client only."
+  },
+  {
+   "id": "client-break-04-already-sends-mistake",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K217"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    },
+    {
+     "id": "till",
+     "name": "Till",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id"
+     ]
+    },
+    {
+     "id": "app",
+     "name": "App",
+     "sends": [
+      "item",
+      "qty",
+      "note",
+      "coupon"
+     ],
+     "reads": [
+      "status"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "require",
+     "field": "coupon"
+    },
+    {
+     "kind": "add-reply",
+     "field": "tax"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Web",
+      "value": "also sends coupon; reads id, total"
+     },
+     {
+      "label": "Till",
+      "value": "also sends nothing; reads id"
+     },
+     {
+      "label": "App",
+      "value": "also sends note and coupon; reads status"
+     }
+    ],
+    "changes": [
+     {
+      "label": "require coupon",
+      "sub": "from callers"
+     },
+     {
+      "label": "add tax",
+      "sub": "in reply"
+     }
+    ]
+   },
+   "note": "Tempting mistake: marking every client, even those already sending the new required field."
+  },
+  {
+   "id": "client-break-05-remove",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K216"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "watch",
+     "name": "Watch",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "status"
+     ]
+    },
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "total",
+      "status"
+     ]
+    },
+    {
+     "id": "kiosk",
+     "name": "Kiosk",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "remove-reply",
+     "field": "total"
+    },
+    {
+     "kind": "add-optional",
+     "field": "tip"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Watch",
+      "value": "also sends nothing; reads status"
+     },
+     {
+      "label": "Web",
+      "value": "also sends note; reads total, status"
+     },
+     {
+      "label": "Kiosk",
+      "value": "also sends coupon; reads id, total"
+     }
+    ],
+    "changes": [
+     {
+      "label": "remove total",
+      "sub": "from reply"
+     },
+     {
+      "label": "add tip",
+      "sub": "optional, sent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "client-break-06-require-remove",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K216",
+    "K217"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "app",
+     "name": "App",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "id"
+     ]
+    },
+    {
+     "id": "bot",
+     "name": "Bot",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "id",
+      "status"
+     ]
+    },
+    {
+     "id": "till",
+     "name": "Till",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "require",
+     "field": "note"
+    },
+    {
+     "kind": "remove-reply",
+     "field": "status"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "App",
+      "value": "also sends note; reads id"
+     },
+     {
+      "label": "Bot",
+      "value": "also sends note; reads id, status"
+     },
+     {
+      "label": "Till",
+      "value": "also sends coupon; reads id, total"
+     }
+    ],
+    "changes": [
+     {
+      "label": "require note",
+      "sub": "from callers"
+     },
+     {
+      "label": "remove status",
+      "sub": "from reply"
+     }
+    ]
+   }
+  },
+  {
+   "id": "client-break-07-three",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K216",
+    "K217"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id"
+     ]
+    },
+    {
+     "id": "kiosk",
+     "name": "Kiosk",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "total"
+     ]
+    },
+    {
+     "id": "bot",
+     "name": "Bot",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id"
+     ]
+    },
+    {
+     "id": "watch",
+     "name": "Watch",
+     "sends": [
+      "item",
+      "qty",
+      "coupon",
+      "note"
+     ],
+     "reads": [
+      "id",
+      "status"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "retype-reply",
+     "field": "total"
+    },
+    {
+     "kind": "rename-reply",
+     "field": "status",
+     "to": "state"
+    },
+    {
+     "kind": "require",
+     "field": "coupon"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Web",
+      "value": "also sends coupon; reads id"
+     },
+     {
+      "label": "Kiosk",
+      "value": "also sends coupon; reads total"
+     },
+     {
+      "label": "Bot",
+      "value": "also sends nothing; reads id"
+     },
+     {
+      "label": "Watch",
+      "value": "also sends coupon and note; reads id, status"
+     }
+    ],
+    "changes": [
+     {
+      "label": "retype total",
+      "sub": "new type"
+     },
+     {
+      "label": "rename status",
+      "sub": "to state"
+     },
+     {
+      "label": "require coupon",
+      "sub": "from callers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "client-break-08-rename-id",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K216"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "till",
+     "name": "Till",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "total"
+     ]
+    },
+    {
+     "id": "app",
+     "name": "App",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "id"
+     ]
+    },
+    {
+     "id": "web",
+     "name": "Web",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "status"
+     ]
+    },
+    {
+     "id": "kiosk",
+     "name": "Kiosk",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id",
+      "total"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "rename-reply",
+     "field": "id",
+     "to": "key"
+    },
+    {
+     "kind": "add-reply",
+     "field": "eta"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Till",
+      "value": "also sends note; reads total"
+     },
+     {
+      "label": "App",
+      "value": "also sends nothing; reads id"
+     },
+     {
+      "label": "Web",
+      "value": "also sends nothing; reads status"
+     },
+     {
+      "label": "Kiosk",
+      "value": "also sends coupon; reads id, total"
+     }
+    ],
+    "changes": [
+     {
+      "label": "rename id",
+      "sub": "to key"
+     },
+     {
+      "label": "add eta",
+      "sub": "in reply"
+     }
+    ]
+   }
+  },
+  {
+   "id": "client-break-09-require-note",
+   "tag": "client-break",
+   "rules": [
+    "K215",
+    "K217"
+   ],
+   "ask": "Tap each client this release breaks.",
+   "clients": [
+    {
+     "id": "bot",
+     "name": "Bot",
+     "sends": [
+      "item",
+      "qty"
+     ],
+     "reads": [
+      "total"
+     ]
+    },
+    {
+     "id": "watch",
+     "name": "Watch",
+     "sends": [
+      "item",
+      "qty",
+      "note"
+     ],
+     "reads": [
+      "status"
+     ]
+    },
+    {
+     "id": "app",
+     "name": "App",
+     "sends": [
+      "item",
+      "qty",
+      "coupon"
+     ],
+     "reads": [
+      "id"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "kind": "require",
+     "field": "note"
+    },
+    {
+     "kind": "add-reply",
+     "field": "currency"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Every client sends",
+      "value": "item, qty"
+     },
+     {
+      "label": "Bot",
+      "value": "also sends nothing; reads total"
+     },
+     {
+      "label": "Watch",
+      "value": "also sends note; reads status"
+     },
+     {
+      "label": "App",
+      "value": "also sends coupon; reads id"
+     }
+    ],
+    "changes": [
+     {
+      "label": "require note",
+      "sub": "from callers"
+     },
+     {
+      "label": "add currency",
+      "sub": "in reply"
+     }
+    ]
+   }
+  }
+ ]
+}

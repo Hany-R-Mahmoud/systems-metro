@@ -1,0 +1,292 @@
+{
+ "family": "status-class",
+ "replay": "A fixed set of outcomes; a seed picks five to eight of them, at least one per class, and their order.",
+ "cases": [
+  {
+   "id": "status-class-01-plain",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Order is saved"
+    },
+    {
+     "id": "i2",
+     "text": "Page has new home"
+    },
+    {
+     "id": "i3",
+     "text": "Login is missing"
+    },
+    {
+     "id": "i4",
+     "text": "Code crashes"
+    },
+    {
+     "id": "i5",
+     "text": "Too many requests"
+    }
+   ]
+  },
+  {
+   "id": "status-class-02-own-copy-boundary",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Use your own copy"
+    },
+    {
+     "id": "i2",
+     "text": "Profile sent back"
+    },
+    {
+     "id": "i3",
+     "text": "No such item"
+    },
+    {
+     "id": "i4",
+     "text": "Down for repairs"
+    },
+    {
+     "id": "i5",
+     "text": "Deleted, no body"
+    }
+   ],
+   "note": "Boundary: using the stored copy is a 3xx answer, not a failure."
+  },
+  {
+   "id": "status-class-03-crash-mistake",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Code crashes"
+    },
+    {
+     "id": "i2",
+     "text": "Body is not JSON"
+    },
+    {
+     "id": "i3",
+     "text": "Not built yet"
+    },
+    {
+     "id": "i4",
+     "text": "Result is at /r/9"
+    },
+    {
+     "id": "i5",
+     "text": "Job queued, later"
+    },
+    {
+     "id": "i6",
+     "text": "Method not allowed"
+    }
+   ],
+   "note": "Tempting mistake: a crash is the server's fault even though the client asked."
+  },
+  {
+   "id": "status-class-04",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Upstream silent"
+    },
+    {
+     "id": "i2",
+     "text": "Use /tmp this time"
+    },
+    {
+     "id": "i3",
+     "text": "Order is saved"
+    },
+    {
+     "id": "i4",
+     "text": "No such item"
+    },
+    {
+     "id": "i5",
+     "text": "Login is missing"
+    }
+   ]
+  },
+  {
+   "id": "status-class-05",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Job queued, later"
+    },
+    {
+     "id": "i2",
+     "text": "Too many requests"
+    },
+    {
+     "id": "i3",
+     "text": "Use your own copy"
+    },
+    {
+     "id": "i4",
+     "text": "Code crashes"
+    },
+    {
+     "id": "i5",
+     "text": "Body is not JSON"
+    },
+    {
+     "id": "i6",
+     "text": "Down for repairs"
+    },
+    {
+     "id": "i7",
+     "text": "Page has new home"
+    }
+   ]
+  },
+  {
+   "id": "status-class-06",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Not built yet"
+    },
+    {
+     "id": "i2",
+     "text": "Deleted, no body"
+    },
+    {
+     "id": "i3",
+     "text": "Method not allowed"
+    },
+    {
+     "id": "i4",
+     "text": "Result is at /r/9"
+    },
+    {
+     "id": "i5",
+     "text": "Upstream silent"
+    }
+   ]
+  },
+  {
+   "id": "status-class-07",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "Profile sent back"
+    },
+    {
+     "id": "i2",
+     "text": "Order is saved"
+    },
+    {
+     "id": "i3",
+     "text": "Page has new home"
+    },
+    {
+     "id": "i4",
+     "text": "Use /tmp this time"
+    },
+    {
+     "id": "i5",
+     "text": "Too many requests"
+    },
+    {
+     "id": "i6",
+     "text": "Down for repairs"
+    }
+   ]
+  },
+  {
+   "id": "status-class-08",
+   "tag": "status-class",
+   "rules": [
+    "K205",
+    "K206",
+    "K207"
+   ],
+   "ask": "Drop each outcome into its status class.",
+   "items": [
+    {
+     "id": "i1",
+     "text": "No such item"
+    },
+    {
+     "id": "i2",
+     "text": "Login is missing"
+    },
+    {
+     "id": "i3",
+     "text": "Body is not JSON"
+    },
+    {
+     "id": "i4",
+     "text": "Method not allowed"
+    },
+    {
+     "id": "i5",
+     "text": "Job queued, later"
+    },
+    {
+     "id": "i6",
+     "text": "Use your own copy"
+    },
+    {
+     "id": "i7",
+     "text": "Code crashes"
+    },
+    {
+     "id": "i8",
+     "text": "Upstream silent"
+    }
+   ]
+  }
+ ]
+}

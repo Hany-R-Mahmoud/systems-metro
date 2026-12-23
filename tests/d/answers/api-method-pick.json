@@ -1,0 +1,84 @@
+{
+ "samples": [
+  {
+   "case": "api-method-pick-01-plain",
+   "answer": {
+    "parts": [
+     [
+      "get"
+     ],
+     [
+      "post"
+     ],
+     [
+      "put"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "api-method-pick-02-patch",
+   "answer": {
+    "parts": [
+     [
+      "put"
+     ],
+     [
+      "patch"
+     ],
+     [
+      "post"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "api-method-pick-02-patch",
+   "answer": {
+    "parts": [
+     [
+      "put"
+     ],
+     [
+      "put"
+     ],
+     [
+      "post"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "api-method-pick-03-named-boundary",
+   "answer": {
+    "parts": [
+     [
+      "post"
+     ],
+     [
+      "post"
+     ],
+     [
+      "get"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "correct": false
+  }
+ ]
+}

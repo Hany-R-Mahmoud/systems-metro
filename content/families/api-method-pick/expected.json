@@ -1,0 +1,223 @@
+{
+ "family": "api-method-pick",
+ "answers": [
+  {
+   "id": "api-method-pick-01-plain",
+   "answer": {
+    "parts": [
+     [
+      "get"
+     ],
+     [
+      "post"
+     ],
+     [
+      "put"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K202",
+    "K203"
+   ]
+  },
+  {
+   "id": "api-method-pick-02-patch",
+   "answer": {
+    "parts": [
+     [
+      "put"
+     ],
+     [
+      "patch"
+     ],
+     [
+      "post"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K202",
+    "K203",
+    "K204"
+   ]
+  },
+  {
+   "id": "api-method-pick-03-named-boundary",
+   "answer": {
+    "parts": [
+     [
+      "put"
+     ],
+     [
+      "post"
+     ],
+     [
+      "get"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K202",
+    "K203"
+   ]
+  },
+  {
+   "id": "api-method-pick-04-change-mistake",
+   "answer": {
+    "parts": [
+     [
+      "patch"
+     ],
+     [
+      "put"
+     ],
+     [
+      "post"
+     ],
+     [
+      "delete"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K202",
+    "K203",
+    "K204"
+   ]
+  },
+  {
+   "id": "api-method-pick-05-book",
+   "answer": {
+    "parts": [
+     [
+      "patch"
+     ],
+     [
+      "put"
+     ],
+     [
+      "put"
+     ],
+     [
+      "get"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K203",
+    "K204"
+   ]
+  },
+  {
+   "id": "api-method-pick-06-order",
+   "answer": {
+    "parts": [
+     [
+      "post"
+     ],
+     [
+      "put"
+     ],
+     [
+      "patch"
+     ],
+     [
+      "put"
+     ]
+    ]
+   },
+   "rules": [
+    "K202",
+    "K203",
+    "K204"
+   ]
+  },
+  {
+   "id": "api-method-pick-07-photo",
+   "answer": {
+    "parts": [
+     [
+      "patch"
+     ],
+     [
+      "get"
+     ],
+     [
+      "delete"
+     ],
+     [
+      "post"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K202",
+    "K204"
+   ]
+  },
+  {
+   "id": "api-method-pick-08-task",
+   "answer": {
+    "parts": [
+     [
+      "put"
+     ],
+     [
+      "put"
+     ],
+     [
+      "patch"
+     ],
+     [
+      "get"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K203",
+    "K204"
+   ]
+  },
+  {
+   "id": "api-method-pick-09-order",
+   "answer": {
+    "parts": [
+     [
+      "put"
+     ],
+     [
+      "delete"
+     ],
+     [
+      "patch"
+     ],
+     [
+      "put"
+     ]
+    ]
+   },
+   "rules": [
+    "K201",
+    "K203",
+    "K204"
+   ]
+  }
+ ]
+}

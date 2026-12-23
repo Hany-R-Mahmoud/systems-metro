@@ -1,0 +1,16 @@
+{
+ "family": "grpc-shape",
+ "template": "sort",
+ "rules": ["K220"],
+ "replay": "A fixed set of call descriptions; a seed picks five of them, using at least three shapes, and their order.",
+ "view": {
+  "facts": { "$each": "$.calls", "item": { "label": "$item.name", "value": "$item.text" } },
+  "bins": [
+   { "id": "u", "label": "Unary" },
+   { "id": "ss", "label": "Server streaming" },
+   { "id": "cs", "label": "Client streaming" },
+   { "id": "bi", "label": "Bidirectional" }
+  ],
+  "items": { "$each": "$.calls", "item": { "id": "$item.id", "label": "Call {$item.name}" } }
+ }
+}

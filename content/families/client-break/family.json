@@ -1,0 +1,11 @@
+{
+ "family": "client-break",
+ "template": "mark",
+ "rules": ["K215", "K216", "K217"],
+ "replay": "A seed varies what each client sends and reads, and which two or three changes the release makes.",
+ "view": {
+  "facts": "$.board.facts",
+  "strips": [{ "label": "This release", "items": "$.board.changes" }],
+  "items": { "$each": "$.clients", "item": { "id": "$item.id", "label": "$item.name" } }
+ }
+}
