@@ -1,0 +1,23 @@
+{
+ "family": "error-budget-cause",
+ "template": "dial",
+ "rules": ["K1009", "K1010"],
+ "replay": "A seed varies the requests in the window and how many requests each outage fails.",
+ "levels": "Requests are given per day over 28 days, and outage B fails at most 1.5 times as many as A.",
+ "view": {
+  "facts": [
+   { "label": "Window", "value": "{$.days} days" },
+   { "$pick": "$.daily", "from": { "false": { "label": "Requests in window", "value": "{$.requests?}" }, "true": { "label": "Requests a day", "value": "{$.perDay?}" } } },
+   { "label": "Outage A fails", "value": "{$.mustFit} requests" },
+   { "label": "Outage B fails", "value": "{$.mustBreak} requests" },
+   { "label": "Each outage", "value": "judged alone, with no other failures" },
+   { "label": "Objective", "value": "lowest good share; met at it or above" }
+  ],
+  "diagram": {
+   "nodes": [{ "id": "users", "piece": "client", "label": "Users" }, { "id": "app", "piece": "service", "label": "App" }, { "id": "mon", "piece": "monitor", "label": "Good / all" }],
+   "links": [{ "from": "users", "to": "app" }, { "from": "app", "to": "mon" }]
+  },
+  "dials": [{ "id": "target", "label": "Objective", "piece": "monitor", "min": 98, "max": 99.99, "step": 0.01, "decimals": 2, "start": 98, "unit": "%" }],
+  "replay": {}
+ }
+}

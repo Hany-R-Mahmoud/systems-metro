@@ -49,6 +49,11 @@
    "family": "timeout-cut",
    "tag": "timeout-cut",
    "required": true
+  },
+  {
+   "family": "timeout-cut-cause",
+   "tag": "timeout-cut-cause",
+   "required": true
   }
  ]
 }

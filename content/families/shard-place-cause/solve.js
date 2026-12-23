@@ -20,11 +20,17 @@ const inDial = (v) => Number.isInteger(v) && v >= 1 && v <= LAST;
 
 export function judge(c, answer) {
   const { from2, from3 } = answer ?? {};
-  if (!inDial(from2) || !inDial(from3) || from2 >= from3) return { correct: false };
+  if (!inDial(from2) || !inDial(from3)) return { correct: false };
+  if (from2 >= from3) return { correct: false, notes: ['S3 has to start above S2.'] };
   const held = [0, 0, 0];
   for (const key of c.keys) held[shardOf(key, answer)]++;
-  const split = asked(c, answer).length > 1;
-  return { correct: !split && held.every((n) => n <= c.share), held, split };
+  const names = asked(c, answer).map((i) => `S${i + 1}`);
+  const split = names.length > 1;
+  const notes = [
+    `S1, S2 and S3 hold ${held[0]}, ${held[1]} and ${held[2]} keys; at most ${c.share} each.`,
+    split ? `The query asks ${names.length} shards: ${names.join(', ')}.` : `The query asks one shard, ${names[0]}.`,
+  ];
+  return { correct: !split && held.every((n) => n <= c.share), held, split, notes };
 }
 
 function rightPairs(c) {

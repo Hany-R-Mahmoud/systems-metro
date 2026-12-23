@@ -1,0 +1,64 @@
+{
+ "family": "availability-cause",
+ "template": "dial",
+ "rules": [
+  "K7",
+  "K8",
+  "K12",
+  "K923"
+ ],
+ "replay": "A seed varies two or three stages, their availabilities and prices, the target and the budget.",
+ "levels": "Three stages, and a budget equal to the cheapest design that meets the target.",
+ "view": {
+  "facts": [
+   {
+    "label": "Target",
+    "value": "{$.target} or better, unrounded"
+   },
+   {
+    "label": "Budget",
+    "value": "{$.budget} at most"
+   },
+   {
+    "label": "Cost",
+    "value": "copies × price, stages added up"
+   },
+   {
+    "label": "Each box shows",
+    "value": "one copy's availability"
+   },
+   {
+    "label": "System up",
+    "value": "needs a working copy in every stage"
+   },
+   {
+    "label": "Copies fail",
+    "value": "independently, in every stage"
+   }
+  ],
+  "diagram": {
+   "nodes": {
+    "$each": "$.stages",
+    "item": {
+     "id": "stage-{$n}",
+     "piece": "service",
+     "label": "{$item.availability}",
+     "tag": "{$item.price} a copy"
+    }
+   },
+   "chain": true
+  },
+  "dials": {
+   "$each": "$.stages",
+   "item": {
+    "id": "s{$n}",
+    "label": "Copies at {$item.availability}",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "start": 0,
+    "piece": "service"
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "samples": [
+  { "case": "scale-cause-01", "answer": { "target": 45 }, "correct": true },
+  { "case": "scale-cause-01", "answer": { "target": 70 }, "correct": true },
+  { "case": "scale-cause-01", "answer": { "target": 90 }, "correct": false },
+  { "case": "scale-cause-01", "answer": { "target": 75 }, "correct": false },
+  { "case": "scale-cause-01", "answer": { "target": 40 }, "correct": false },
+  { "case": "scale-cause-07", "answer": { "target": 70 }, "correct": true },
+  { "case": "scale-cause-07", "answer": { "target": 65 }, "correct": false }
+ ]
+}
