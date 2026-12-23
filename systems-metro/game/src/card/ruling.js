@@ -14,15 +14,15 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
 
   const scroll = make('div', 'sm-ruling-scroll');
   if (simplified) scroll.append(make('p', 'sm-ruling-model', t('model.label', 'Simplified model')));
-  for (const rule of rules) {
-    const item = make('div', 'sm-ruling-rule');
-    item.append(make('p', '', rule.statement), sourceLink('sm-ruling-link', sources.find(s => s?.id === rule.sourceId)));
-    scroll.append(item);
-  }
   if (outcome.notes?.length) {
     const notes = make('ul', 'sm-ruling-notes');
     notes.append(...outcome.notes.map(note => make('li', '', note)));
     scroll.append(notes);
+  }
+  for (const rule of rules) {
+    const item = make('div', 'sm-ruling-rule');
+    item.append(make('p', '', rule.statement), sourceLink('sm-ruling-link', sources.find(s => s?.id === rule.sourceId)));
+    scroll.append(item);
   }
   if (outcome.ok && last) scroll.append(make('p', '', t('ruling.stationDone', 'This station is done.')));
 
@@ -31,11 +31,13 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
     : button('sm-ruling-btn', 'retry', t('play.retry', 'Retry'), onRetry));
   el.append(root);
 
-  // A list that scrolls must be reachable by keyboard.
+  // A list that scrolls must be reachable by keyboard, and fades at the bottom edge while there is more.
   const reach = () => {
     if (scroll.scrollHeight > scroll.clientHeight + 1) scroll.tabIndex = 0;
     else scroll.removeAttribute('tabindex');
+    scroll.classList.toggle('has-more', scroll.scrollTop + scroll.clientHeight < scroll.scrollHeight - 1);
   };
+  scroll.addEventListener('scroll', reach, { passive: true });
   const observer = new ResizeObserver(reach);
   observer.observe(scroll);
 

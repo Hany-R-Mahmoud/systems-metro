@@ -62,6 +62,11 @@
    "tag": "ring-place",
    "required": true,
    "first": "ring-join-plain"
+  },
+  {
+   "family": "ring-place-cause",
+   "tag": "ring-place-cause",
+   "required": true
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "4895fb10e49992ec",
+ "version": "acd2f52de389a24e",
  "model": {
   "label": "Simplified model"
  },
@@ -1077,6 +1077,11 @@
     "family": "ttl-fresh",
     "tag": "ttl-fresh",
     "required": true
+   },
+   {
+    "family": "ttl-fresh-cause",
+    "tag": "ttl-fresh-cause",
+    "required": true
    }
   ],
   "L04-S05": [
@@ -1096,6 +1101,11 @@
     "family": "evict-compare",
     "tag": "evict-compare",
     "required": true
+   },
+   {
+    "family": "evict-compare-cause",
+    "tag": "evict-compare-cause",
+    "required": true
    }
   ],
   "L04-S07": [
@@ -1109,6 +1119,11 @@
    {
     "family": "stampede-guard",
     "tag": "stampede-guard",
+    "required": true
+   },
+   {
+    "family": "stampede-guard-cause",
+    "tag": "stampede-guard-cause",
     "required": true
    }
   ],
@@ -1581,6 +1596,12 @@
     "evict-compare"
    ]
   },
+  "evict-compare-cause": {
+   "template": "mark",
+   "tags": [
+    "evict-compare-cause"
+   ]
+  },
   "fanout-count": {
    "template": "dial",
    "tags": [
@@ -1929,6 +1950,12 @@
     "stampede-guard"
    ]
   },
+  "stampede-guard-cause": {
+   "template": "dial",
+   "tags": [
+    "stampede-guard-cause"
+   ]
+  },
   "status-class": {
    "template": "sort",
    "tags": [
@@ -1969,6 +1996,12 @@
    "template": "mark",
    "tags": [
     "ttl-fresh"
+   ]
+  },
+  "ttl-fresh-cause": {
+   "template": "dial",
+   "tags": [
+    "ttl-fresh-cause"
    ]
   },
   "update-race": {

@@ -1,0 +1,28 @@
+{
+ "family": "quorum-pick-cause",
+ "template": "dial",
+ "rules": ["K619", "K620", "K621"],
+ "replay": "A seed varies the number of copies, their reply times, how many are down, the reads, the writes and the waiting allowed.",
+ "levels": "Seven copies, and only one choice fits, taking exactly the waiting allowed.",
+ "view": {
+  "facts": [
+   { "label": "Copies", "value": "{$.n}, all asked at once; reply times {$.board.times}" },
+   { "label": "Copies down", "value": "any {$.down} at a time, not always the same ones" },
+   { "label": "Reads see writes", "value": "must be sure, whichever copies answer" },
+   { "label": "To fit", "value": "{$.reads} reads and {$.writes} writes, one after another" },
+   { "label": "Waiting allowed", "value": "{$.maxWait} ms in all, with the worst copies down" }
+  ],
+  "diagram": {
+   "nodes": { "$concat": [
+     [{ "id": "app", "piece": "service", "label": "Coordinator" }],
+     { "$each": "$.copies", "item": { "id": "c{$n}", "piece": "replica", "label": "{$item} ms" } }
+   ] },
+   "links": { "$each": "$.copies", "item": { "from": "app", "to": "c{$n}" } }
+  },
+  "dials": [
+   { "id": "r", "label": "R: read replies", "min": 1, "max": "$.n", "step": 1, "start": 1 },
+   { "id": "w", "label": "W: write replies", "min": 1, "max": "$.n", "step": 1, "start": 1 }
+  ],
+  "replay": { "strip": 0 }
+ }
+}

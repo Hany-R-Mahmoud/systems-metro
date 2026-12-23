@@ -73,6 +73,11 @@
       "family": "offset-resume",
       "tag": "offset-resume",
       "required": true
+    },
+    {
+      "family": "offset-resume-cause",
+      "tag": "offset-resume-cause",
+      "required": true
     }
   ]
 }

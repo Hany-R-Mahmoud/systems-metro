@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "quorum-cause-01", "answer": { "r": 2, "w": 4 }, "correct": true },
+  { "case": "quorum-cause-01", "answer": { "r": 2, "w": 3 }, "correct": false },
+  { "case": "quorum-cause-01", "answer": { "r": 4, "w": 4 }, "correct": false },
+  { "case": "quorum-cause-02", "answer": { "r": 3, "w": 3 }, "correct": true },
+  { "case": "quorum-cause-02", "answer": { "r": 4, "w": 2 }, "correct": true },
+  { "case": "quorum-cause-02", "answer": { "r": 2, "w": 4 }, "correct": false }
+ ]
+}
