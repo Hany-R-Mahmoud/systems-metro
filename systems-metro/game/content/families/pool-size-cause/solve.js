@@ -78,7 +78,7 @@ export function replay(c, answer) {
       : !payHolds ? 'Pay pool is too small for its normal load'
         : !searchHolds ? 'Search pool is too small for its normal load'
           : 'Both pools hold their normal load: it works';
-  const mark = (holds) => (holds && fits ? 'right' : 'wrong');
+  const mark = (holds) => (holds ? 'right' : 'wrong');
   return [
     {
       board: { badges: { pay: slotCount(pay), search: slotCount(search) }, load: { pay: 0, search: 0 } },
@@ -98,7 +98,8 @@ export function replay(c, answer) {
         : !search ? 'Search pool has no slots: every Search call is refused'
           : `Search has only its own ${slotCount(search)}: not enough`,
     },
-    { board: { marks: { pay: mark(payHolds), search: mark(searchHolds) } }, note: last },
+    // Over the total the fault is the split, not a pool: no pool gets a mark, the note says it.
+    { board: { marks: fits ? { pay: mark(payHolds), search: mark(searchHolds) } : {} }, note: last },
   ];
 }
 

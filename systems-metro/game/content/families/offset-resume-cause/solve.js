@@ -103,6 +103,17 @@ export function replay(c, answer) {
       note: `${span(rest[0].n, rest.at(-1).n)} run again${rest.some((r) => r.kind === 'pay') ? ', a pay message too' : ''}` });
   }
 
+  // A right answer: the crash that would rerun each pay message if its commit were missing.
+  if (s.correct) {
+    c.records.slice(0, -1).forEach((r, at) => {
+      if (r.kind !== 'pay') return;
+      const next = r.n + 1;
+      frames.push({ at, board: { token: 'consumer', off: [], badges: badges(`starts ${next}`, next) },
+        note: at + 1 === x ? `So pay ${r.n} is safe: the new consumer starts at ${next}`
+          : `Or a crash just after pay ${r.n}: a new consumer starts at ${next}` });
+    });
+  }
+
   const lost = c.records[s.lostAt]?.n;
   const paid = s.runs[s.payAt]?.paid;
   let verdict = `Nothing lost, no pay rerun, done ones rerun: ${s.redone}`;

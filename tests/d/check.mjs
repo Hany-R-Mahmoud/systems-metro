@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tests/d/check.mjs [--line L04] [--family lru-evict] [--seeds 200]  (docs/plan-d.md section 6)
+// node tests/d/check.mjs [--line L04] [--family lru-evict ...] [--seeds 200]  (docs/plan-d.md section 6)
 import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const { values: args } = parseArgs({
-  options: { line: { type: 'string' }, family: { type: 'string' }, seeds: { type: 'string', default: '200' } },
+  options: { line: { type: 'string' }, family: { type: 'string', multiple: true }, seeds: { type: 'string', default: '200' } },
 });
 const SEEDS = Number(args.seeds);
 if (!Number.isInteger(SEEDS) || SEEDS < 1) throw new Error('--seeds needs a positive whole number');
@@ -376,10 +376,113 @@ function spelling(template, bound) {
   return (a) => JSON.stringify(canon(a?.parts ? { ...a, parts: a.parts.map(core) } : core(a, 0)));
 }
 
+// What each tick or cross of a cause replay stands for. Every one, in whatever frame it shows, has to agree.
+// A value is a field of judge's result, or is worked out here from the case and the answer. A family that
+// draws a mark without a goal here fails.
+const MARK_GOALS = {
+  'availability-cause': (c, a, v) => Object.fromEntries(c.stages.map((_, i) => [`stage-${i + 1}`, v.reaches && v.affordable])),
+  'backoff-times-cause': (c, a, v) => ({ server: v.withinLimit && v.inTime }),
+  'breaker-state-cause': (c, a, v) => ({ breaker: v.calm && v.inTime }),
+  'crack-cost-cause': (c, a, v) => ({ app: v.login, thief: v.thief }),
+  'offset-resume-cause': (c, a, v) => ({ offsets: v.correct }),
+  'pool-size-cause': (c, a, v) => (v.fits ? { pay: v.payHolds, search: v.searchHolds } : {}),
+  'quorum-size-cause': (c, a, v) => ({ a: v.survives, b: v.oneLeader, up: v.fewest }),
+  'revoke-window-cause': (c, a, v) => ({ issuer: v.rare, api: v.out }),
+  'timeout-cut-cause': (c, a, v) => ({ caller: v.fewCut, server: v.freed }),
+  'vector-order-cause': (c, a, v) => {
+    const added = Array.isArray(a) && a.length === 1 ? a : [];
+    if (v.allowed === false) return Object.fromEntries(added[0].map((id) => [id, false]));
+    const messages = [...c.messages.map((m) => [m.from, m.to]), ...added];
+    const at = new Map(c.events.map((e) => [e.id, e.at])); // [tick, gauge]
+    // Happened before, by walking: a later event of the same gauge, or a message.
+    const reaches = (from, to) => {
+      const seen = new Set([from]);
+      for (const id of seen) {
+        const [tick, gauge] = at.get(id);
+        for (const e of c.events) if (e.at[1] === gauge && e.at[0] > tick) seen.add(e.id);
+        for (const [s, r] of messages) if (s === id) seen.add(r);
+      }
+      return seen.has(to);
+    };
+    const linked = (x, y) => reaches(x, y) || reaches(y, x);
+    const { order: [x, y], apart } = c.goal;
+    return { [x]: linked(x, y), [y]: linked(x, y), [apart]: !linked(apart, x) && !linked(apart, y) };
+  },
+  'warm-or-cold-cause': (c, a, v) => ({ platform: v.coldOk, copies: v.costOk }),
+};
+
+// The other things the board draws as bad, a cross on a node or "!" on a full one, tell of an event.
+// Each gets the board as it stands after every frame, and says whether that is what happened.
+const over = (s) => Object.keys(s.load ?? {}).filter((id) => s.load[id] > 1);
+const EVENTS = {
+  // A stage is off only when it has no copy.
+  'availability-cause': (c, a, v, states) => states.every((s, i) => (s.off ?? []).every((id) => a[`s${id.slice(6)}`] === 0)
+    && (i < states.length - 1 || s.off.length === c.stages.filter((_, k) => a[`s${k + 1}`] === 0).length)),
+  // The consumer is down in the one frame of the crash and back by the end.
+  'offset-resume-cause': (c, a, v, states) => states.filter((s) => s.off?.includes('consumer')).length === 1 && !states.at(-1).off.length,
+  // Pay calls may pile up on the slow day (frames 4 and 5); else only a pool under its normal load is full.
+  'pool-size-cause': (c, a, v, states) => states.every((s, i) => over(s).every((id) => (
+    c[id].rate * (i === 3 || i === 4 ? c[id].slowMs : c[id].ms) > a[id] * 1000))),
+  // As many copies are down as the case says, and none of them answers: not the write, not the read.
+  'quorum-pick-cause': (c, a, v, states) => states.every((s, i) => s.off.length === c.down
+    && s.off.every((id) => !s.badges?.[id]?.startsWith('reads') && (i !== 1 || s.badges?.[id] !== 'written'))),
+  // The lost nodes are shown lost, and every node is up again at the end.
+  'quorum-size-cause': (c, a, v, states) => states.some((s) => s.off.includes('gone')) && !states.at(-1).off.length,
+  // A shard is full only if it ends over its share, and at the end every such shard is.
+  'shard-place-cause': (c, a, v, states) => {
+    if (!v.held) return true;
+    const full = v.held.flatMap((n, i) => (n > c.share ? [`s${i + 1}`] : []));
+    return states.every((s) => over(s).every((id) => full.includes(id))) && same(over(states.at(-1)).sort(), full);
+  },
+};
+
+// No frame of a cause step contradicts the verdict.
+function checkReplay(family, mod, c, answers, need) {
+  const rightNotes = new Set();
+  const wrong = [];
+  for (const answer of answers) {
+    const verdict = mod.judge(c, answer);
+    const frames = mod.replay(c, answer);
+    // A board key left out keeps its last value.
+    let board = {};
+    const states = frames.map((f) => (board = { ...board, ...f.board }));
+    const values = Object.values(board.marks ?? {});
+    const bad = values.some((m) => m === 'wrong' || m === 'missed');
+    const { note } = frames.at(-1);
+    if (verdict.correct) {
+      need(!bad, 'last frame marks a right answer wrong', c, answer);
+      need(!/^Wrong/.test(note), 'last note of a right answer starts with "Wrong"', c, answer);
+      rightNotes.add(note);
+    } else {
+      need(!values.length || bad, 'last frame has no wrong mark for a wrong answer', c, answer);
+      need(!/^Right/.test(note), 'last note of a wrong answer starts with "Right"', c, answer);
+      wrong.push({ note, answer });
+    }
+    // A missing answer has no goals to mark.
+    if (!verdict.notes) continue;
+    const goals = MARK_GOALS[family]?.(c, answer, verdict) ?? {};
+    states.forEach((s, i) => {
+      for (const [id, mark] of Object.entries(s.marks ?? {})) {
+        need((mark === 'right' && goals[id] === true) || (mark === 'wrong' && goals[id] === false),
+          `frame ${i + 1}: mark "${id}" disagrees with its goal, or has none`, c, answer);
+      }
+    });
+    const drawn = states.some((s) => s.off?.length || over(s).length || Object.values(s.lost ?? {}).some(Boolean));
+    if (EVENTS[family]) need(EVENTS[family](c, answer, verdict, states), 'a node is shown off or full when it was not', c, answer);
+    else need(!drawn, 'a node is shown off, lost or full, and no test says when that is true', c, answer);
+  }
+  for (const { note, answer } of wrong) need(!rightNotes.has(note), 'a wrong answer ends on the note of a right one', c, answer);
+}
+
 // Oracle and judge agree, accepts is right and complete, the belief is wrong, extremes and share hold.
 function checkCause(family, meta, mod, cases, where, keyed) {
   const bad = new Map(); // kind of failure -> the cases it happens on
-  const need = (ok, what, c) => { if (!ok) bad.set(what, [...(bad.get(what) ?? []), c.id]); };
+  const shown = new Map(); // kind of failure -> one answer it happens on
+  const need = (ok, what, c, answer) => {
+    if (ok) return;
+    bad.set(what, (bad.get(what) ?? new Set()).add(c.id));
+    if (answer !== undefined && !shown.has(what)) shown.set(what, `, answer ${JSON.stringify(answer)}`);
+  };
   const asked = [];
   const plans = [];
   cases.forEach((c, index) => guard(`${where} ${c.id}`, () => {
@@ -415,6 +518,8 @@ function checkCause(family, meta, mod, cases, where, keyed) {
           return isList(notes) && notes.length >= 1 && notes.length <= 2 && notes.every((n) => isText(n) && n.length <= 90);
         }), 'judge notes are not 1 or 2 texts of at most 90 characters', c);
       }
+      // Written cases try every answer; seeds the accepted, tempting and extreme ones.
+      if (family.endsWith('-cause') && mod.replay) checkReplay(family, mod, c, keyed ? answers : answers.slice(0, verdicts.length - rest.length), need);
       if (!all) return;
       const right = all.filter((_, i) => rest[i]); // what is left of the verdicts is all
       need(right.length > 0 && right.length * 3 <= all.length, 'no possible answer is right, or over a third are', c);
@@ -424,7 +529,7 @@ function checkCause(family, meta, mod, cases, where, keyed) {
     });
   }
   if (keyed) alwaysRight.forEach((always, i) => check(!always, where, `extreme ${i + 1} passes every case`));
-  for (const [what, ids] of bad) fail(where, `${what} on ${ids.length} cases, first ${ids[0]}`);
+  for (const [what, ids] of bad) fail(where, `${what} on ${ids.size} cases, first ${[...ids][0]}${shown.get(what) ?? ''}`);
 }
 
 async function checkFamily(family) {
@@ -560,7 +665,7 @@ async function checkFamily(family) {
   }
 }
 
-const families = args.family ? [args.family]
+const families = args.family ? args.family
   : args.line ? [...named.keys()].sort()
     : [...new Set([...list(join(ROOT, 'content/families')), ...named.keys()])].sort();
 for (const family of families) {

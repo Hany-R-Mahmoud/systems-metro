@@ -109,7 +109,7 @@
    "publisher": "etcd documentation, Failure modes",
    "url": "https://etcd.io/docs/v3.5/op-guide/failures/",
    "version": "v3.5 docs, read 2026-12-23",
-   "summary": "What a majority-based cluster does when members or the network fail.",
+   "summary": "What a majority-based cluster does when nodes or the network fail.",
    "scope": "K623"
   }
  ],
@@ -365,7 +365,7 @@
    "id": "K623",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "In a cluster that needs a majority, only a side of a partition holding more than half of the members stays available. A side without a majority does not serve requests. In this game every copy on the majority side answers with the latest value.",
+   "statement": "In a cluster that needs a majority, only a side of a partition holding more than half of the copies stays available. A side without a majority does not serve requests. In this game every copy on the majority side answers with the latest value.",
    "misconception": "Every side of a split keeps serving, or the side with the first leader always wins.",
    "sourceId": "etcd-failures",
    "section": "Network partition",

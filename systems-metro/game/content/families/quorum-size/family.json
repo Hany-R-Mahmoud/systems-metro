@@ -4,12 +4,12 @@
  "rules": [
   "K817"
  ],
- "replay": "A seed varies the cluster size from 3 to 25 and how many members are stopped.",
- "levels": "An even cluster size with at least one member stopped.",
+ "replay": "A seed varies the cluster size from 3 to 25 and how many nodes are stopped.",
+ "levels": "An even cluster size with at least one node stopped.",
  "view": {
   "facts": [
    {
-    "label": "Members",
+    "label": "Nodes",
     "value": "{$.members}"
    },
    {
