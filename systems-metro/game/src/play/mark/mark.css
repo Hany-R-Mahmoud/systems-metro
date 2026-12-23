@@ -13,6 +13,9 @@
 .sm-mark-root .sm-play-strip-items { gap: 2px; counter-reset: sm-mark-read; }
 .sm-mark-root .sm-play-strip-item { counter-increment: sm-mark-read; flex: 1 1 28px; min-width: 28px; max-width: 46px; padding: 6px 3px 0; font-size: 20px; }
 .sm-mark-root .sm-play-strip-item::after { content: counter(sm-mark-read); align-self: stretch; margin: 3px -3px 0; border-top: 2px solid var(--ink); font-size: 13px; font-weight: 400; text-align: center; }
+/* an open place holds the height of a name, so its number stays in line with the others */
+.sm-mark-root .sm-play-strip-item.is-open::before { content: ''; height: 1lh; }
+.sm-mark-root .sm-play-strip-item.is-open::after { border-top-style: dashed; }
 .sm-mark-root .sm-play-fact { font-size: 15px; }
 
 .sm-mark-trays { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; overflow: auto; padding: 2px; }

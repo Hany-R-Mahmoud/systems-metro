@@ -29,6 +29,7 @@
 .sm-play .sm-play-strip-items { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; }
 .sm-play-strip-item { display: flex; flex-direction: column; align-items: center; min-width: 26px; padding: 2px 6px; border: 2px solid var(--ink); border-radius: 4px; font-weight: 700; font-size: 13px; }
 .sm-play-strip-item small { font-weight: 400; font-size: 13px; }
+.sm-play-strip-item.is-open { position: relative; min-width: 34px; min-height: 24px; box-sizing: border-box; border-style: dashed; }
 
 .sm-play-stops { display: flex; align-items: center; gap: 10px; }
 .sm-play-line { display: flex; }
@@ -57,7 +58,7 @@
 .sm-play .sm-play-run { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-play-run[aria-disabled='true'] { background: var(--pale); color: var(--ink); border-style: dashed; }
 
-.sm-play-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sm-play-live, .sm-play-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .sm-play-source { touch-action: none; user-select: none; -webkit-user-select: none; }
 .sm-play .sm-play-picked { box-shadow: 0 0 0 3px var(--tile), 0 0 0 6px var(--ink); }

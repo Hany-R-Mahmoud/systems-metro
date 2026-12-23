@@ -357,6 +357,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   function draw(fresh) {
     if (tiles) drawTrays(fresh);
     else drawBoard();
+    frame.fillPlaces((p, n) => {
+      const id = picks[p]?.[n];
+      return id === undefined ? undefined : (tiles ? nameOf : nodeName)(id);
+    });
     frame.setUndo(history.length && parts.some((p) => p.ordered) ? undo : null);
     mover?.refresh();
   }

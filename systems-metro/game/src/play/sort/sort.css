@@ -15,7 +15,6 @@
 .sm-sort-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; border: 2px dashed var(--ink); border-radius: 8px; }
 .sm-sort-tray[hidden] { display: none; }
 .sm-sort.is-locked .sm-sort-tray { border-color: transparent; }
-.sm-sort-verdict { grid-column: 1 / -1; justify-self: center; }
 .sm-play .sm-sort-home { visibility: hidden; border: 2px dashed var(--ink); border-radius: 6px; background: var(--pale); font-size: 13px; font-weight: 700; }
 .sm-play .sm-sort-home.is-open { visibility: visible; }
 
