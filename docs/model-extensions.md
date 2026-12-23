@@ -21,23 +21,23 @@ Written by lead C. The base model is `data/contract.md` section 6 (rules K7 to K
 | K1301 | When one server fails, the others must still carry the load. Count the capacity left after losing the biggest server. |
 | K1302 | Average connections in use equal requests per second times the seconds each request holds a connection. Add a spare share for bursts. |
 | K1303 | Open connections equal application servers times the pool size of each. The database has one limit for all of them. |
-| K1304 | Every copy of a database applies every write; reads are split between copies. One copy's load is all writes plus its share of reads. |
-| K1305 | Ordinary keys spread evenly over shards; one hot key stays on one shard. Splitting it into parts divides its writes, but each read must visit every part, and each extra part adds merge time. |
+| K1304 | Every copy of a database applies every write; reads are split between copies. One copy's load is all writes plus its share of reads. The model counts a write as much work as a read. |
+| K1305 | Ordinary keys spread evenly over shards; one hot key stays on one shard. Splitting it into parts divides its writes, but each read must visit every part, and each extra part adds merge time. The model places the parts on shards in turn. |
 | K1306 | During a burst the backlog grows by arrivals minus work done, each second. The queue must hold the whole backlog. |
 | K1307 | After the burst, the backlog drains at the workers' rate minus the normal arrivals. Without spare rate it never drains. |
-| K1308 | Copies are spread evenly over zones. Losing the fullest zone leaves the copies in the other zones, and they must carry the load. |
-| K1309 | A server that reports to the shared counter once every N requests cuts the counter's load by N, but can let N minus 1 requests through uncounted. Each user's counter lives on one store node, and users spread evenly over the nodes. |
+| K1308 | Copies are spread evenly over zones. Losing the fullest zone leaves the copies in the other zones, and they must carry the load. The model treats every request to the data as a read. |
+| K1309 | A server that reports to the shared counter once every N requests cuts the counter's load by N, but can let N minus 1 requests through uncounted. Only the reporting request waits, so the average wait is divided by N too. Each user's counter lives on one store node, and users spread evenly over the nodes. |
 | K1310 | Fan-out: deliveries equal events times receivers per event. |
-| K1311 | A partition keeps its order only while one worker reads it. With more workers than partitions, two workers share a partition and can finish out of order. |
+| K1311 | To keep messages in order, each partition is read by one worker at a time. Workers beyond the number of partitions sit idle. |
 | K1312 | Things that must be held (connections, stored messages, an index) need nodes equal to the amount held divided by what one node holds, rounded up. |
-| K1313 | A queue that delivers at least once repeats some deliveries. Checking a record of what was already sent stops those repeats. The model leaves out a crash between sending and recording, which can still send one twice. |
+| K1313 | A queue that delivers at least once repeats some deliveries. Checking a record of what was already sent stops those repeats. The model leaves out two ways a repeat still happens: a crash, or a second delivery, between sending and recording. It counts a check and its record as one request. |
 | K1314 | Data is lost only when every copy is lost: multiply one copy's loss chance by itself once per copy, and take that from 1. Assumes copies fail independently and are not repaired during the year. Storage used is data times copies. |
 | K1315 | Readers are served through the edge, so the edge carries all of the traffic; the origin supplies only the misses. Bandwidth is viewers times bitrate. |
 | K1316 | Mean time to the reader is the hit ratio times the near time plus the miss ratio times the far time. |
-| K1317 | Autocomplete sends one request per keystroke, not one per search. |
+| K1317 | In this model autocomplete sends one request per keystroke, not one per search. Real clients often wait for a pause in typing and send fewer. |
 | K1318 | Merging at read time saves fan-out writes, but each read must fetch more lists and takes longer. |
 | K1319 | A scenario passes only if every target it sets holds. Cost is the sum of each part's count times its unit cost. |
-| K1320 | The index is split by prefix, so each request goes to one shard. Every prefix can be answered only while each shard has a copy up. |
+| K1320 | The index is split by prefix, so each request goes to one shard. Every prefix can be answered only while each shard has a copy up. The model does not check that the copies left can carry the shard's load. |
 
 K9, K10 and K11 are reused where the same rule decides.
 
@@ -94,10 +94,10 @@ Trade-off: copy a star's post to every follower when it is written, or merge it 
 - checks: `workers`: workers × writesPerSecond >= feedWritesPerSecond (K1310); `store`: storeNodes × capacityRps >= storeRps (K10); `latency`: feedMs <= T.feedMs (K1318); `budget` (K1319).
 
 ### chat, family `rush-chat`, station L13-S04
-Trade-off: more workers deliver faster, but each needs its own partition or order breaks, and partitions cost.
+Trade-off: order allows one worker per partition, so more workers help only with more partitions, and both cost.
 - S: `connections`, `messagesPerSecond`, `gateway {connections, unitCost}`, `partition {unitCost}`, `worker {messagesPerSecond, unitCost}`, `offlineShare`, `keepSeconds`, `store {messages, unitCost}`; T: `budget`. B: `gateways` (S.gateway), `partitions` (min 1, S.partition), `workers` (S.worker), `storeNodes` (S.store).
-- values: `deliveryRps` = workers × worker.messagesPerSecond; `heldMessages` = messagesPerSecond × offlineShare × keepSeconds; `cost`.
-- checks: `connections`: gateways × gateway.connections >= S.connections (K1312); `delivery`: deliveryRps >= messagesPerSecond (K10); `ordered`: workers <= partitions (K1311); `offline`: storeNodes × store.messages >= heldMessages (K1312); `budget` (K1319).
+- values: `activeWorkers` = min(workers, partitions); `deliveryRps` = activeWorkers × worker.messagesPerSecond; `heldMessages` = messagesPerSecond × offlineShare × keepSeconds; `cost`.
+- checks: `connections`: gateways × gateway.connections >= S.connections (K1312); `delivery`: deliveryRps >= messagesPerSecond (K1311); `offline`: storeNodes × store.messages >= heldMessages (K1312); `budget` (K1319).
 
 ### notify, family `rush-notify`, station L13-S05
 Trade-off: checking each notice stops repeats and saves sending them, but takes worker time and record nodes.
@@ -124,4 +124,4 @@ Trade-off: a middle cache costs money and saves origin servers.
 - checks: `edge`: edgeSites × edge.gbps >= demandGbps (K1315); `origin`: originServers × origin.gbps >= originGbps (K1315); `latency`: segmentMs <= T.segmentMs (K1316); `budget` (K1319).
 
 ## Base model in `report`
-Checks, in order: `capacity`, split in two for the player: `appCapacity` (appServers >= appServersNeeded, K10) and `dbCapacity` (dbNodes >= dbNodesNeeded, K10); `latency` (K11); `availability` (K7, K8: rule `K8`); `budget` (K12). `pass` equals the gold `pass`.
+Checks, in order: `capacity`, split in two for the player: `appCapacity` (appServers × app.capacityRps >= requestsPerSecond, K10) and `dbCapacity` (dbNodes × db.capacityRps >= dbReadRps, K10); loads, not node counts, so the screen never shows the number of nodes the player must work out; `latency` (K11); `availability` (K7, K8: rule `K8`); `budget` (K12). `pass` equals the gold `pass`.
