@@ -1,0 +1,856 @@
+{
+ "family": "access-verdict",
+ "replay": "A seed varies the roles, the people, their logins and the requests.",
+ "cases": [
+  {
+   "id": "access-01-mixed",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "viewer": [
+     "read"
+    ],
+    "editor": [
+     "read",
+     "edit"
+    ]
+   },
+   "people": [
+    {
+     "name": "Ana",
+     "role": "viewer",
+     "login": "valid"
+    },
+    {
+     "name": "Ben",
+     "role": "editor",
+     "login": "expired"
+    },
+    {
+     "name": "Cy",
+     "role": "viewer",
+     "login": "none"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Ana",
+     "action": "read"
+    },
+    {
+     "id": "r2",
+     "who": "Ana",
+     "action": "edit"
+    },
+    {
+     "id": "r3",
+     "who": "Ben",
+     "action": "edit"
+    },
+    {
+     "id": "r4",
+     "who": "Cy",
+     "action": "read"
+    }
+   ],
+   "note": "Three people with different logins and roles.",
+   "board": {
+    "facts": [
+     {
+      "label": "Viewer may",
+      "value": "read"
+     },
+     {
+      "label": "Editor may",
+      "value": "read, edit"
+     },
+     {
+      "label": "Ana",
+      "value": "viewer, login valid"
+     },
+     {
+      "label": "Ben",
+      "value": "editor, login expired"
+     },
+     {
+      "label": "Cy",
+      "value": "no login sent"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Ana: read"
+     },
+     {
+      "id": "r2",
+      "label": "Ana: edit"
+     },
+     {
+      "id": "r3",
+      "label": "Ben: edit"
+     },
+     {
+      "id": "r4",
+      "label": "Cy: read"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-02-tempting-403",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "viewer": [
+     "read"
+    ],
+    "admin": [
+     "read",
+     "edit",
+     "delete"
+    ]
+   },
+   "people": [
+    {
+     "name": "Dee",
+     "role": "viewer",
+     "login": "valid"
+    },
+    {
+     "name": "Eve",
+     "role": "admin",
+     "login": "valid"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Dee",
+     "action": "delete"
+    },
+    {
+     "id": "r2",
+     "who": "Eve",
+     "action": "delete"
+    },
+    {
+     "id": "r3",
+     "who": "Dee",
+     "action": "read"
+    },
+    {
+     "id": "r4",
+     "who": "Dee",
+     "action": "edit"
+    }
+   ],
+   "note": "Tempting mistake: the answer for a good login that lacks a permission.",
+   "board": {
+    "facts": [
+     {
+      "label": "Viewer may",
+      "value": "read"
+     },
+     {
+      "label": "Admin may",
+      "value": "read, edit, delete"
+     },
+     {
+      "label": "Dee",
+      "value": "viewer, login valid"
+     },
+     {
+      "label": "Eve",
+      "value": "admin, login valid"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Dee: delete"
+     },
+     {
+      "id": "r2",
+      "label": "Eve: delete"
+     },
+     {
+      "id": "r3",
+      "label": "Dee: read"
+     },
+     {
+      "id": "r4",
+      "label": "Dee: edit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-03-boundary-expired",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "viewer": [
+     "read"
+    ],
+    "admin": [
+     "read",
+     "edit",
+     "delete"
+    ]
+   },
+   "people": [
+    {
+     "name": "Max",
+     "role": "admin",
+     "login": "expired"
+    },
+    {
+     "name": "Ana",
+     "role": "viewer",
+     "login": "valid"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Max",
+     "action": "delete"
+    },
+    {
+     "id": "r2",
+     "who": "Max",
+     "action": "read"
+    },
+    {
+     "id": "r3",
+     "who": "Ana",
+     "action": "read"
+    },
+    {
+     "id": "r4",
+     "who": "Ana",
+     "action": "delete"
+    }
+   ],
+   "note": "Boundary: an expired login whose role would allow the action.",
+   "board": {
+    "facts": [
+     {
+      "label": "Viewer may",
+      "value": "read"
+     },
+     {
+      "label": "Admin may",
+      "value": "read, edit, delete"
+     },
+     {
+      "label": "Max",
+      "value": "admin, login expired"
+     },
+     {
+      "label": "Ana",
+      "value": "viewer, login valid"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Max: delete"
+     },
+     {
+      "id": "r2",
+      "label": "Max: read"
+     },
+     {
+      "id": "r3",
+      "label": "Ana: read"
+     },
+     {
+      "id": "r4",
+      "label": "Ana: delete"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-04-no-login",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "editor": [
+     "read",
+     "edit"
+    ],
+    "author": [
+     "read",
+     "edit",
+     "publish"
+    ]
+   },
+   "people": [
+    {
+     "name": "Jo",
+     "role": "editor",
+     "login": "none"
+    },
+    {
+     "name": "Kim",
+     "role": "editor",
+     "login": "valid"
+    },
+    {
+     "name": "Lee",
+     "role": "author",
+     "login": "valid"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Jo",
+     "action": "read"
+    },
+    {
+     "id": "r2",
+     "who": "Kim",
+     "action": "edit"
+    },
+    {
+     "id": "r3",
+     "who": "Jo",
+     "action": "edit"
+    },
+    {
+     "id": "r4",
+     "who": "Kim",
+     "action": "publish"
+    },
+    {
+     "id": "r5",
+     "who": "Lee",
+     "action": "publish"
+    }
+   ],
+   "note": "One caller sends no login at all.",
+   "board": {
+    "facts": [
+     {
+      "label": "Editor may",
+      "value": "read, edit"
+     },
+     {
+      "label": "Author may",
+      "value": "read, edit, publish"
+     },
+     {
+      "label": "Jo",
+      "value": "no login sent"
+     },
+     {
+      "label": "Kim",
+      "value": "editor, login valid"
+     },
+     {
+      "label": "Lee",
+      "value": "author, login valid"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Jo: read"
+     },
+     {
+      "id": "r2",
+      "label": "Kim: edit"
+     },
+     {
+      "id": "r3",
+      "label": "Jo: edit"
+     },
+     {
+      "id": "r4",
+      "label": "Kim: publish"
+     },
+     {
+      "id": "r5",
+      "label": "Lee: publish"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-05-two-problems",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "viewer": [
+     "read"
+    ],
+    "admin": [
+     "read",
+     "edit",
+     "delete"
+    ],
+    "editor": [
+     "read",
+     "edit"
+    ]
+   },
+   "people": [
+    {
+     "name": "Fay",
+     "role": "viewer",
+     "login": "expired"
+    },
+    {
+     "name": "Gus",
+     "role": "admin",
+     "login": "valid"
+    },
+    {
+     "name": "Ian",
+     "role": "viewer",
+     "login": "valid"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Fay",
+     "action": "delete"
+    },
+    {
+     "id": "r2",
+     "who": "Gus",
+     "action": "delete"
+    },
+    {
+     "id": "r3",
+     "who": "Gus",
+     "action": "read"
+    },
+    {
+     "id": "r4",
+     "who": "Fay",
+     "action": "read"
+    },
+    {
+     "id": "r5",
+     "who": "Ian",
+     "action": "edit"
+    }
+   ],
+   "note": "A caller with an old login asks for something the role lacks too.",
+   "board": {
+    "facts": [
+     {
+      "label": "Viewer may",
+      "value": "read"
+     },
+     {
+      "label": "Admin may",
+      "value": "read, edit, delete"
+     },
+     {
+      "label": "Editor may",
+      "value": "read, edit"
+     },
+     {
+      "label": "Fay",
+      "value": "viewer, login expired"
+     },
+     {
+      "label": "Gus",
+      "value": "admin, login valid"
+     },
+     {
+      "label": "Ian",
+      "value": "viewer, login valid"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Fay: delete"
+     },
+     {
+      "id": "r2",
+      "label": "Gus: delete"
+     },
+     {
+      "id": "r3",
+      "label": "Gus: read"
+     },
+     {
+      "id": "r4",
+      "label": "Fay: read"
+     },
+     {
+      "id": "r5",
+      "label": "Ian: edit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-06-side-roles",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "editor": [
+     "read",
+     "edit"
+    ],
+    "auditor": [
+     "read",
+     "export"
+    ]
+   },
+   "people": [
+    {
+     "name": "Ben",
+     "role": "editor",
+     "login": "valid"
+    },
+    {
+     "name": "Cy",
+     "role": "auditor",
+     "login": "valid"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Ben",
+     "action": "export"
+    },
+    {
+     "id": "r2",
+     "who": "Cy",
+     "action": "export"
+    },
+    {
+     "id": "r3",
+     "who": "Cy",
+     "action": "edit"
+    },
+    {
+     "id": "r4",
+     "who": "Ben",
+     "action": "edit"
+    }
+   ],
+   "note": "Two roles where neither contains the other.",
+   "board": {
+    "facts": [
+     {
+      "label": "Editor may",
+      "value": "read, edit"
+     },
+     {
+      "label": "Auditor may",
+      "value": "read, export"
+     },
+     {
+      "label": "Ben",
+      "value": "editor, login valid"
+     },
+     {
+      "label": "Cy",
+      "value": "auditor, login valid"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Ben: export"
+     },
+     {
+      "id": "r2",
+      "label": "Cy: export"
+     },
+     {
+      "id": "r3",
+      "label": "Cy: edit"
+     },
+     {
+      "id": "r4",
+      "label": "Ben: edit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-07-busy",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "viewer": [
+     "read"
+    ],
+    "commenter": [
+     "read",
+     "comment"
+    ],
+    "admin": [
+     "read",
+     "edit",
+     "delete"
+    ]
+   },
+   "people": [
+    {
+     "name": "Ana",
+     "role": "commenter",
+     "login": "valid"
+    },
+    {
+     "name": "Ben",
+     "role": "admin",
+     "login": "none"
+    },
+    {
+     "name": "Dee",
+     "role": "viewer",
+     "login": "expired"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Ana",
+     "action": "comment"
+    },
+    {
+     "id": "r2",
+     "who": "Ana",
+     "action": "edit"
+    },
+    {
+     "id": "r3",
+     "who": "Ben",
+     "action": "delete"
+    },
+    {
+     "id": "r4",
+     "who": "Ben",
+     "action": "read"
+    },
+    {
+     "id": "r5",
+     "who": "Dee",
+     "action": "read"
+    },
+    {
+     "id": "r6",
+     "who": "Ana",
+     "action": "read"
+    },
+    {
+     "id": "r7",
+     "who": "Dee",
+     "action": "comment"
+    },
+    {
+     "id": "r8",
+     "who": "Ana",
+     "action": "delete"
+    }
+   ],
+   "note": "Eight requests across three roles.",
+   "board": {
+    "facts": [
+     {
+      "label": "Viewer may",
+      "value": "read"
+     },
+     {
+      "label": "Commenter may",
+      "value": "read, comment"
+     },
+     {
+      "label": "Admin may",
+      "value": "read, edit, delete"
+     },
+     {
+      "label": "Ana",
+      "value": "commenter, login valid"
+     },
+     {
+      "label": "Ben",
+      "value": "no login sent"
+     },
+     {
+      "label": "Dee",
+      "value": "viewer, login expired"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Ana: comment"
+     },
+     {
+      "id": "r2",
+      "label": "Ana: edit"
+     },
+     {
+      "id": "r3",
+      "label": "Ben: delete"
+     },
+     {
+      "id": "r4",
+      "label": "Ben: read"
+     },
+     {
+      "id": "r5",
+      "label": "Dee: read"
+     },
+     {
+      "id": "r6",
+      "label": "Ana: read"
+     },
+     {
+      "id": "r7",
+      "label": "Dee: comment"
+     },
+     {
+      "id": "r8",
+      "label": "Ana: delete"
+     }
+    ]
+   }
+  },
+  {
+   "id": "access-08-all-signed-in",
+   "tag": "access-verdict",
+   "rules": [
+    "K1101",
+    "K1102",
+    "K1103"
+   ],
+   "ask": "Every action needs a login. Sort each request by the answer it gets.",
+   "roles": {
+    "viewer": [
+     "read"
+    ],
+    "author": [
+     "read",
+     "edit",
+     "publish"
+    ]
+   },
+   "people": [
+    {
+     "name": "Eve",
+     "role": "author",
+     "login": "valid"
+    },
+    {
+     "name": "Max",
+     "role": "viewer",
+     "login": "valid"
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "who": "Eve",
+     "action": "publish"
+    },
+    {
+     "id": "r2",
+     "who": "Max",
+     "action": "publish"
+    },
+    {
+     "id": "r3",
+     "who": "Max",
+     "action": "read"
+    },
+    {
+     "id": "r4",
+     "who": "Eve",
+     "action": "edit"
+    }
+   ],
+   "note": "Every login is good.",
+   "board": {
+    "facts": [
+     {
+      "label": "Viewer may",
+      "value": "read"
+     },
+     {
+      "label": "Author may",
+      "value": "read, edit, publish"
+     },
+     {
+      "label": "Eve",
+      "value": "author, login valid"
+     },
+     {
+      "label": "Max",
+      "value": "viewer, login valid"
+     }
+    ],
+    "items": [
+     {
+      "id": "r1",
+      "label": "Eve: publish"
+     },
+     {
+      "id": "r2",
+      "label": "Max: publish"
+     },
+     {
+      "id": "r3",
+      "label": "Max: read"
+     },
+     {
+      "id": "r4",
+      "label": "Eve: edit"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "family": "token-verdict",
+ "template": "mark",
+ "rules": [
+  "K1111",
+  "K1112",
+  "K1113",
+  "K1114"
+ ],
+ "replay": "A seed varies which checks fail, why the signature fails, the slack and the times.",
+ "levels": "There are 1 to 5 minutes of slack and the end time is within 5 minutes of now.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": [
+   {
+    "id": "signature",
+    "label": "Signature",
+    "piece": "lock"
+   },
+   {
+    "id": "expiry",
+    "label": "End time",
+    "piece": "clock"
+   },
+   {
+    "id": "audience",
+    "label": "Audience",
+    "piece": "service"
+   }
+  ],
+  "flags": [
+   {
+    "id": "accept",
+    "label": "API accepts it"
+   }
+  ]
+ }
+}

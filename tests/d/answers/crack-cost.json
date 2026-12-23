@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "crack-01-own-salts", "answer": {"thousands": 120, "minutes": 20}, "correct": true},
+  {"case": "crack-02-one-salt", "answer": {"thousands": 6, "minutes": 1}, "correct": true},
+  {"case": "crack-01-own-salts", "answer": {"thousands": 6, "minutes": 1}, "correct": false},
+  {"case": "crack-02-one-salt", "answer": {"thousands": 120, "minutes": 20}, "correct": false}
+ ]
+}

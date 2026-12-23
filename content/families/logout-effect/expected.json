@@ -1,0 +1,124 @@
+{
+ "family": "logout-effect",
+ "answers": [
+  {
+   "id": "logout-01-no-list",
+   "answer": {
+    "c1": "out",
+    "c2": "in",
+    "c3": "in",
+    "c4": "out"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-02-block-list",
+   "answer": {
+    "c1": "out",
+    "c2": "out",
+    "c3": "in",
+    "c4": "out"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-03-boundary-now",
+   "answer": {
+    "c1": "out",
+    "c2": "in",
+    "c3": "out",
+    "c4": "in"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-04-two-out",
+   "answer": {
+    "c1": "in",
+    "c2": "in",
+    "c3": "out",
+    "c4": "in",
+    "c5": "out"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-05-two-listed",
+   "answer": {
+    "c1": "out",
+    "c2": "out",
+    "c3": "in",
+    "c4": "out",
+    "c5": "in"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-06-old-tokens",
+   "answer": {
+    "c1": "out",
+    "c2": "out",
+    "c3": "in",
+    "c4": "out"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-07-list-and-time",
+   "answer": {
+    "c1": "out",
+    "c2": "out",
+    "c3": "in",
+    "c4": "out",
+    "c5": "out",
+    "c6": "in"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  },
+  {
+   "id": "logout-08-seven",
+   "answer": {
+    "c1": "out",
+    "c2": "in",
+    "c3": "out",
+    "c4": "out",
+    "c5": "in",
+    "c6": "out",
+    "c7": "in"
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ]
+  }
+ ]
+}

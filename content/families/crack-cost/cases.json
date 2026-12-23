@@ -1,0 +1,384 @@
+{
+ "family": "crack-cost",
+ "replay": "A seed varies the word list, the accounts, the salting and the thief's speed.",
+ "cases": [
+  {
+   "id": "crack-01-own-salts",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 6000,
+   "accounts": 20,
+   "salts": "each",
+   "rate": 100,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "6000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "20"
+     },
+     {
+      "label": "Salts",
+      "value": "one per account"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "100 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "Tempting mistake: each account has its own salt."
+  },
+  {
+   "id": "crack-02-one-salt",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 6000,
+   "accounts": 20,
+   "salts": "one",
+   "rate": 100,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "6000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "20"
+     },
+     {
+      "label": "Salts",
+      "value": "one for all"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "100 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "One salt shared by all accounts."
+  },
+  {
+   "id": "crack-03-no-salt",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 12000,
+   "accounts": 10,
+   "salts": "none",
+   "rate": 20,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "12000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "10"
+     },
+     {
+      "label": "Salts",
+      "value": "none"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "20 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "No salt at all."
+  },
+  {
+   "id": "crack-04-boundary-one-account",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 30000,
+   "accounts": 1,
+   "salts": "each",
+   "rate": 50,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "30000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "1"
+     },
+     {
+      "label": "Salts",
+      "value": "one per account"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "50 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "Boundary: a table of one account."
+  },
+  {
+   "id": "crack-05-slow-thief",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 18000,
+   "accounts": 5,
+   "salts": "each",
+   "rate": 10,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "18000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "5"
+     },
+     {
+      "label": "Salts",
+      "value": "one per account"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "10 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "A slow thief and a few accounts."
+  },
+  {
+   "id": "crack-06-largest",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 60000,
+   "accounts": 20,
+   "salts": "each",
+   "rate": 10,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "60000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "20"
+     },
+     {
+      "label": "Salts",
+      "value": "one per account"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "10 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "The longest list and the most accounts."
+  },
+  {
+   "id": "crack-07-two-shared",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 30000,
+   "accounts": 2,
+   "salts": "one",
+   "rate": 100,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "30000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "2"
+     },
+     {
+      "label": "Salts",
+      "value": "one for all"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "100 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "Two accounts with one salt."
+  },
+  {
+   "id": "crack-08-own-salts-five",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 12000,
+   "accounts": 5,
+   "salts": "each",
+   "rate": 20,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "12000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "5"
+     },
+     {
+      "label": "Salts",
+      "value": "one per account"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "20 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "Five accounts with their own salts."
+  },
+  {
+   "id": "crack-09-none-long",
+   "tag": "crack-cost",
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "ask": "The thief tries the whole word list on every account. Set the hashes needed and the time.",
+   "words": 60000,
+   "accounts": 10,
+   "salts": "none",
+   "rate": 50,
+   "board": {
+    "start": {
+     "thousands": 0,
+     "minutes": 0
+    },
+    "facts": [
+     {
+      "label": "Word list",
+      "value": "60000 guesses"
+     },
+     {
+      "label": "Accounts",
+      "value": "10"
+     },
+     {
+      "label": "Salts",
+      "value": "none"
+     },
+     {
+      "label": "Thief's speed",
+      "value": "50 hashes a second"
+     },
+     {
+      "label": "Ready-made table",
+      "value": "none"
+     }
+    ]
+   },
+   "note": "A long list and no salt."
+  }
+ ]
+}

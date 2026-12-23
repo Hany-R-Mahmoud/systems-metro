@@ -1,0 +1,86 @@
+{
+ "family": "hash-match",
+ "answers": [
+  {
+   "id": "hash-01-mixed",
+   "answer": [
+    "cy"
+   ],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-02-boundary-own-salts",
+   "answer": [],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-03-one-salt",
+   "answer": [
+    "bo",
+    "dee"
+   ],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-04-no-salt",
+   "answer": [
+    "ana",
+    "gus",
+    "pia"
+   ],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-05-salt-only",
+   "answer": [],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-06-unsalted-row",
+   "answer": [
+    "dee"
+   ],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-07-two-salts",
+   "answer": [
+    "ana",
+    "bo"
+   ],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  },
+  {
+   "id": "hash-08-eight-rows",
+   "answer": [
+    "ana",
+    "fay"
+   ],
+   "rules": [
+    "K1105",
+    "K1108"
+   ]
+  }
+ ]
+}

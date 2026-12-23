@@ -1,0 +1,734 @@
+{
+ "family": "logout-effect",
+ "replay": "A seed varies the time, who signed out, the block list and the copies.",
+ "cases": [
+  {
+   "id": "logout-01-no-list",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 30,
+   "denyList": false,
+   "signedOut": [
+    "Ana"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Ana",
+     "kind": "session"
+    },
+    {
+     "id": "c2",
+     "who": "Ana",
+     "kind": "token",
+     "ends": 45
+    },
+    {
+     "id": "c3",
+     "who": "Bo",
+     "kind": "session"
+    },
+    {
+     "id": "c4",
+     "who": "Bo",
+     "kind": "token",
+     "ends": 20
+    }
+   ],
+   "note": "Tempting mistake: a signed-out user's token with no block list.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 30"
+     },
+     {
+      "label": "Signed out",
+      "value": "Ana"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature and end time, no slack"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Ana session ID"
+     },
+     {
+      "id": "c2",
+      "label": "Ana token to 45"
+     },
+     {
+      "id": "c3",
+      "label": "Bo session ID"
+     },
+     {
+      "id": "c4",
+      "label": "Bo token to 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-02-block-list",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 30,
+   "denyList": true,
+   "signedOut": [
+    "Ana"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Ana",
+     "kind": "session"
+    },
+    {
+     "id": "c2",
+     "who": "Ana",
+     "kind": "token",
+     "ends": 45
+    },
+    {
+     "id": "c3",
+     "who": "Bo",
+     "kind": "session"
+    },
+    {
+     "id": "c4",
+     "who": "Bo",
+     "kind": "token",
+     "ends": 20
+    }
+   ],
+   "note": "The API also reads a block list.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 30"
+     },
+     {
+      "label": "Signed out",
+      "value": "Ana"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature, end time (no slack) and a list of signed-out users"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Ana session ID"
+     },
+     {
+      "id": "c2",
+      "label": "Ana token to 45"
+     },
+     {
+      "id": "c3",
+      "label": "Bo session ID"
+     },
+     {
+      "id": "c4",
+      "label": "Bo token to 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-03-boundary-now",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 40,
+   "denyList": false,
+   "signedOut": [
+    "Cy"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Dee",
+     "kind": "token",
+     "ends": 40
+    },
+    {
+     "id": "c2",
+     "who": "Dee",
+     "kind": "token",
+     "ends": 41
+    },
+    {
+     "id": "c3",
+     "who": "Cy",
+     "kind": "session"
+    },
+    {
+     "id": "c4",
+     "who": "Dee",
+     "kind": "session"
+    }
+   ],
+   "note": "Boundary: a token that ends at this very minute.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 40"
+     },
+     {
+      "label": "Signed out",
+      "value": "Cy"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature and end time, no slack"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Dee token to 40"
+     },
+     {
+      "id": "c2",
+      "label": "Dee token to 41"
+     },
+     {
+      "id": "c3",
+      "label": "Cy session ID"
+     },
+     {
+      "id": "c4",
+      "label": "Dee session ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-04-two-out",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 35,
+   "denyList": false,
+   "signedOut": [
+    "Eve",
+    "Fay"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Eve",
+     "kind": "token",
+     "ends": 90
+    },
+    {
+     "id": "c2",
+     "who": "Fay",
+     "kind": "token",
+     "ends": 60
+    },
+    {
+     "id": "c3",
+     "who": "Eve",
+     "kind": "session"
+    },
+    {
+     "id": "c4",
+     "who": "Gus",
+     "kind": "token",
+     "ends": 50
+    },
+    {
+     "id": "c5",
+     "who": "Fay",
+     "kind": "session"
+    }
+   ],
+   "note": "Two users signed out and no block list.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 35"
+     },
+     {
+      "label": "Signed out",
+      "value": "Eve, Fay"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature and end time, no slack"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Eve token to 90"
+     },
+     {
+      "id": "c2",
+      "label": "Fay token to 60"
+     },
+     {
+      "id": "c3",
+      "label": "Eve session ID"
+     },
+     {
+      "id": "c4",
+      "label": "Gus token to 50"
+     },
+     {
+      "id": "c5",
+      "label": "Fay session ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-05-two-listed",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 55,
+   "denyList": true,
+   "signedOut": [
+    "Jo",
+    "Kim"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Jo",
+     "kind": "token",
+     "ends": 70
+    },
+    {
+     "id": "c2",
+     "who": "Kim",
+     "kind": "session"
+    },
+    {
+     "id": "c3",
+     "who": "Lee",
+     "kind": "token",
+     "ends": 70
+    },
+    {
+     "id": "c4",
+     "who": "Lee",
+     "kind": "token",
+     "ends": 55
+    },
+    {
+     "id": "c5",
+     "who": "Lee",
+     "kind": "session"
+    }
+   ],
+   "note": "Two users signed out and a block list.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 55"
+     },
+     {
+      "label": "Signed out",
+      "value": "Jo, Kim"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature, end time (no slack) and a list of signed-out users"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Jo token to 70"
+     },
+     {
+      "id": "c2",
+      "label": "Kim session ID"
+     },
+     {
+      "id": "c3",
+      "label": "Lee token to 70"
+     },
+     {
+      "id": "c4",
+      "label": "Lee token to 55"
+     },
+     {
+      "id": "c5",
+      "label": "Lee session ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-06-old-tokens",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 80,
+   "denyList": false,
+   "signedOut": [
+    "Max"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Max",
+     "kind": "token",
+     "ends": 75
+    },
+    {
+     "id": "c2",
+     "who": "Ian",
+     "kind": "token",
+     "ends": 60
+    },
+    {
+     "id": "c3",
+     "who": "Ian",
+     "kind": "session"
+    },
+    {
+     "id": "c4",
+     "who": "Max",
+     "kind": "session"
+    }
+   ],
+   "note": "Old tokens next to sessions.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 80"
+     },
+     {
+      "label": "Signed out",
+      "value": "Max"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature and end time, no slack"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Max token to 75"
+     },
+     {
+      "id": "c2",
+      "label": "Ian token to 60"
+     },
+     {
+      "id": "c3",
+      "label": "Ian session ID"
+     },
+     {
+      "id": "c4",
+      "label": "Max session ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-07-list-and-time",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 20,
+   "denyList": true,
+   "signedOut": [
+    "Bo"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Bo",
+     "kind": "token",
+     "ends": 15
+    },
+    {
+     "id": "c2",
+     "who": "Bo",
+     "kind": "token",
+     "ends": 95
+    },
+    {
+     "id": "c3",
+     "who": "Ana",
+     "kind": "token",
+     "ends": 95
+    },
+    {
+     "id": "c4",
+     "who": "Ana",
+     "kind": "token",
+     "ends": 15
+    },
+    {
+     "id": "c5",
+     "who": "Bo",
+     "kind": "session"
+    },
+    {
+     "id": "c6",
+     "who": "Ana",
+     "kind": "session"
+    }
+   ],
+   "note": "A block list and end times together.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 20"
+     },
+     {
+      "label": "Signed out",
+      "value": "Bo"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature, end time (no slack) and a list of signed-out users"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Bo token to 15"
+     },
+     {
+      "id": "c2",
+      "label": "Bo token to 95"
+     },
+     {
+      "id": "c3",
+      "label": "Ana token to 95"
+     },
+     {
+      "id": "c4",
+      "label": "Ana token to 15"
+     },
+     {
+      "id": "c5",
+      "label": "Bo session ID"
+     },
+     {
+      "id": "c6",
+      "label": "Ana session ID"
+     }
+    ]
+   }
+  },
+  {
+   "id": "logout-08-seven",
+   "tag": "logout-effect",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1113"
+   ],
+   "ask": "A thief holds these copies, all made before anyone signed out. Sort them.",
+   "now": 50,
+   "denyList": false,
+   "signedOut": [
+    "Ana",
+    "Bo"
+   ],
+   "copies": [
+    {
+     "id": "c1",
+     "who": "Ana",
+     "kind": "session"
+    },
+    {
+     "id": "c2",
+     "who": "Ana",
+     "kind": "token",
+     "ends": 51
+    },
+    {
+     "id": "c3",
+     "who": "Bo",
+     "kind": "session"
+    },
+    {
+     "id": "c4",
+     "who": "Bo",
+     "kind": "token",
+     "ends": 49
+    },
+    {
+     "id": "c5",
+     "who": "Cy",
+     "kind": "session"
+    },
+    {
+     "id": "c6",
+     "who": "Cy",
+     "kind": "token",
+     "ends": 50
+    },
+    {
+     "id": "c7",
+     "who": "Cy",
+     "kind": "token",
+     "ends": 99
+    }
+   ],
+   "note": "Seven copies from three users.",
+   "board": {
+    "facts": [
+     {
+      "label": "Time now",
+      "value": "minute 50"
+     },
+     {
+      "label": "Signed out",
+      "value": "Ana, Bo"
+     },
+     {
+      "label": "Sign-out does",
+      "value": "deletes that user's server sessions"
+     },
+     {
+      "label": "Sessions",
+      "value": "end only when deleted"
+     },
+     {
+      "label": "API checks tokens",
+      "value": "signature and end time, no slack"
+     }
+    ],
+    "items": [
+     {
+      "id": "c1",
+      "label": "Ana session ID"
+     },
+     {
+      "id": "c2",
+      "label": "Ana token to 51"
+     },
+     {
+      "id": "c3",
+      "label": "Bo session ID"
+     },
+     {
+      "id": "c4",
+      "label": "Bo token to 49"
+     },
+     {
+      "id": "c5",
+      "label": "Cy session ID"
+     },
+     {
+      "id": "c6",
+      "label": "Cy token to 50"
+     },
+     {
+      "id": "c7",
+      "label": "Cy token to 99"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "token-01-other-api", "answer": {"parts": [["audience"]], "flags": {"accept": false}}, "correct": true},
+  {"case": "token-02-good", "answer": {"parts": [[]], "flags": {"accept": true}}, "correct": true},
+  {"case": "token-01-other-api", "answer": {"parts": [[]], "flags": {"accept": true}}, "correct": false},
+  {"case": "token-03-boundary-now", "answer": {"parts": [[]], "flags": {"accept": true}}, "correct": false}
+ ]
+}

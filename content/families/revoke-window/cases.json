@@ -1,0 +1,411 @@
+{
+ "family": "revoke-window",
+ "replay": "A seed varies the kind of credential, its lifetime and the minute of the block.",
+ "cases": [
+  {
+   "id": "revoke-01-token",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 15,
+   "blockedAt": 37,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 15 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 37"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A signed token blocked between two renewals."
+  },
+  {
+   "id": "revoke-02-boundary-renewal",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 15,
+   "blockedAt": 45,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 15 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 45"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "Boundary: the block falls on a renewal minute."
+  },
+  {
+   "id": "revoke-03-session",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "session",
+   "life": 15,
+   "blockedAt": 37,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "session ID"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 37"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "server record"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A server session."
+  },
+  {
+   "id": "revoke-04-token-list",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token-list",
+   "life": 30,
+   "blockedAt": 50,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 30 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 50"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature, end time (no slack) and a list of blocked users"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A token with a list of blocked users."
+  },
+  {
+   "id": "revoke-05-early-block",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 60,
+   "blockedAt": 5,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 60 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 5"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "Tempting mistake: a block soon after the first token."
+  },
+  {
+   "id": "revoke-06-just-before",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 10,
+   "blockedAt": 99,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 10 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 99"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A block just before a renewal."
+  },
+  {
+   "id": "revoke-07-just-after",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 30,
+   "blockedAt": 61,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 30 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 61"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A block just after a renewal."
+  },
+  {
+   "id": "revoke-08-halfway",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 20,
+   "blockedAt": 130,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 20 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 130"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A block halfway through a lifetime."
+  },
+  {
+   "id": "revoke-09-short-life",
+   "tag": "revoke-window",
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ],
+   "ask": "A thief copies the newest credential. Set how many minutes after the block it still works.",
+   "kind": "token",
+   "life": 5,
+   "blockedAt": 23,
+   "board": {
+    "start": {
+     "minutes": 60
+    },
+    "facts": [
+     {
+      "label": "Credential",
+      "value": "signed token, lasts 5 min"
+     },
+     {
+      "label": "First one",
+      "value": "minute 0, renewed as it ends"
+     },
+     {
+      "label": "Blocked at",
+      "value": "minute 23"
+     },
+     {
+      "label": "The block",
+      "value": "deletes sessions and stops renewals"
+     },
+     {
+      "label": "API checks",
+      "value": "signature and end time, no slack"
+     },
+     {
+      "label": "Same minute",
+      "value": "a block comes before a renewal"
+     }
+    ]
+   },
+   "note": "A short lifetime."
+  }
+ ]
+}
