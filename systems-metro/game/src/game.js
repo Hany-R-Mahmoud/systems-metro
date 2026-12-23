@@ -58,7 +58,7 @@ export function createGame({ content, save, seed = null }) {
     if (state.screen !== 'play' || !state.case || !result) return false;
     const { station, step, line } = state;
     const family = stepsOf(station)[step].family;
-    const ok = result.ok === true ? true : result.ok === false ? false : null;
+    const ok = result.ok === true;
     let justCompleted = state.justCompleted;
     if (ok) {
       const whole = () => lineDone(lineById.get(line), content.stations, save.read());
@@ -71,7 +71,7 @@ export function createGame({ content, save, seed = null }) {
         best: { ...s.best, [family]: Math.max(s.best[family] ?? 0, Math.min(run, MAX_BEST)) },
       }));
       if (!before && whole()) justCompleted = line;
-    } else if (ok === false) {
+    } else {
       extra.streak[family] = 0;
     }
     const outcome = {
