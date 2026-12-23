@@ -21,6 +21,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: contract amendment 3 at `44bdab0` (optional `first` on a step, `accepts(c)` for `build` families, generated content committed only by the dispatcher). Load average 24 with four leads and about 20 workers.
 - 2026-12-23: for the fact review: lead D's line 1 workers read extracts of some RFCs, so section numbers need checking; K129 holds an interpretation the source does not state.
 - 2026-12-23: for the full verification (lead A): Game-Anything has no 'no characters' option, so one check expects idle motion; `ga.json` says no number meters but Build Under Load shows them. Lead D: root `package.json` has no `"type": "module"`, so Node warns on each `solve.js`; left as is, because that file is Game-Anything's install file.
+- 2026-12-23: OWNER GATE concept raised by lead A at `9582754` (`systems-metro/design/concept.md` on `lead/a-shell`): 13 of 16 after three rounds, scorer's verdict still `revise` on real decisions. Three owner decisions asked: title, card as a sign that becomes the board, second 'cause it' steps. With the owner.
+- 2026-12-23: the `--tile` background finding is raised by a hook on every page; all leads left it. One project-wide ignore to decide after the style gate.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -43,6 +45,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 | 2026-12-23 | `lead/d-content` | `fe68c65` | Gold rules K1 to K12, four gold families with `solve.js` and views, oracles, check tool (41 cases, 800 seeds, 0 failures by lead D) |
 | 2026-12-23 | `lead/b-board` | `4e27006` | B1: diagram board and 17 pieces; 21 checks pass by lead B; not yet seen on full screens |
 | 2026-12-23 | `lead/c-sim` | `1ce6cd2` | `build` template on a test page, extension oracle, model work to date |
+| 2026-12-23 | `lead/b-board` | `a700dc4` | Play core, `answer.js` (the one `judge`), `tests/b/check-view.mjs`; lead B's unit checks pass |
+| 2026-12-23 | `lead/d-content` | `ad95044` | Plan, briefs, check tool changes |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
