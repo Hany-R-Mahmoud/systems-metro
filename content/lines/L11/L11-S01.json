@@ -1,0 +1,60 @@
+{
+ "id": "L11-S01",
+ "card": {
+  "points": [
+   "A protected service answers two questions in order: who is asking, then what that caller may do.",
+   "No valid proof of who you are, such as a missing or expired login, gets the answer 401.",
+   "A caller with a valid login but without the permission gets the answer 403.",
+   "Roles are bundles of permissions. A user may do everything any of their roles grants, and nothing that none of them grants."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "user",
+     "piece": "client",
+     "label": "User"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "User roles"
+    }
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "app",
+     "label": "login + action"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "look up"
+    }
+   ]
+  },
+  "rules": [
+   "K1101",
+   "K1102",
+   "K1103",
+   "K1104"
+  ]
+ },
+ "steps": [
+  {
+   "family": "access-verdict",
+   "tag": "access-verdict",
+   "required": true
+  },
+  {
+   "family": "role-grants",
+   "tag": "role-grants",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "L11-S08",
+ "card": {
+  "points": [
+   "Three common web attacks turn user input or a signed-in browser against the site. Each has its own defence.",
+   "SQL injection: input becomes part of a database command. Send values apart from the command, as bound parameters.",
+   "Cross site scripting: input runs as code in someone else's page. Escape user text when it is put into the page.",
+   "Cross site request forgery: another site makes your browser send a request. Require a token that site cannot read.",
+   "SameSite limits cross-site cookies: Strict never sends them, Lax only on a full-page GET-style navigation, None always.",
+   "GET requests carry no CSRF token check, so they should never change data."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "user",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "other",
+     "piece": "service",
+     "label": "Other site"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "Your app"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "app",
+     "label": "session cookie"
+    },
+    {
+     "from": "other",
+     "to": "user",
+     "label": "hidden request"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "query"
+    }
+   ]
+  },
+  "rules": [
+   "K1127",
+   "K1128",
+   "K1129",
+   "K1130"
+  ]
+ },
+ "steps": [
+  {
+   "family": "attack-stop",
+   "tag": "attack-stop",
+   "required": true
+  },
+  {
+   "family": "csrf-lands",
+   "tag": "csrf-lands",
+   "required": true
+  }
+ ]
+}

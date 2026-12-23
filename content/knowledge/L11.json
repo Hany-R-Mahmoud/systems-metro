@@ -1,0 +1,530 @@
+{
+ "ruleSources": [
+  {
+   "id": "aws-iam-eval-l11",
+   "publisher": "Amazon Web Services, IAM documentation",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+   "version": "read 2026-12-23",
+   "summary": "A request is authenticated, then checked against policies.",
+   "scope": "K1101"
+  },
+  {
+   "id": "rfc9110-l11",
+   "publisher": "IETF, RFC 9110 HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "version": "June 2022",
+   "summary": "Status codes 401 and 403.",
+   "scope": "K1102, K1103"
+  },
+  {
+   "id": "k8s-rbac-l11",
+   "publisher": "Kubernetes documentation",
+   "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+   "version": "read 2026-12-23",
+   "summary": "Roles, bindings and additive permissions.",
+   "scope": "K1104"
+  },
+  {
+   "id": "rfc9106-l11",
+   "publisher": "IETF, RFC 9106 Argon2",
+   "url": "https://www.rfc-editor.org/rfc/rfc9106.html",
+   "version": "September 2021",
+   "summary": "Inputs of a password hash, including the salt.",
+   "scope": "K1105"
+  },
+  {
+   "id": "rfc8018-l11",
+   "publisher": "IETF, RFC 8018 PKCS #5 Password-Based Cryptography 2.1",
+   "url": "https://www.rfc-editor.org/rfc/rfc8018.html",
+   "version": "January 2017",
+   "summary": "Salt, iteration count and PBKDF2.",
+   "scope": "K1106, K1107, K1108"
+  },
+  {
+   "id": "rfc6265-l11",
+   "publisher": "IETF, RFC 6265 HTTP State Management Mechanism",
+   "url": "https://www.rfc-editor.org/rfc/rfc6265.html",
+   "version": "April 2011",
+   "summary": "Cookies that carry a session identifier.",
+   "scope": "K1109"
+  },
+  {
+   "id": "rfc7009-l11",
+   "publisher": "IETF, RFC 7009 OAuth 2.0 Token Revocation",
+   "url": "https://www.rfc-editor.org/rfc/rfc7009.html",
+   "version": "August 2013",
+   "summary": "Revoking self-contained and lookup-based tokens.",
+   "scope": "K1110"
+  },
+  {
+   "id": "rfc7519-l11",
+   "publisher": "IETF, RFC 7519 JSON Web Token",
+   "url": "https://www.rfc-editor.org/rfc/rfc7519.html",
+   "version": "May 2015",
+   "summary": "Claims and how a token is validated.",
+   "scope": "K1111, K1113, K1114"
+  },
+  {
+   "id": "rfc8725-l11",
+   "publisher": "IETF, RFC 8725 JSON Web Token Best Current Practices",
+   "url": "https://www.rfc-editor.org/rfc/rfc8725.html",
+   "version": "February 2020",
+   "summary": "Algorithm and validation practice.",
+   "scope": "K1112"
+  },
+  {
+   "id": "rfc6749-l11",
+   "publisher": "IETF, RFC 6749 OAuth 2.0 Authorization Framework",
+   "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+   "version": "October 2012",
+   "summary": "Authorization code grant and refresh.",
+   "scope": "K1115, K1116, K1117, K1118"
+  },
+  {
+   "id": "oidc-core-l11",
+   "publisher": "OpenID Foundation, OpenID Connect Core 1.0 (errata set 2)",
+   "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+   "version": "read 2026-12-23",
+   "summary": "ID token, its validation and the UserInfo endpoint.",
+   "scope": "K1119, K1120, K1121, K1122"
+  },
+  {
+   "id": "rfc8446-l11",
+   "publisher": "IETF, RFC 8446 TLS 1.3",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+   "version": "August 2018",
+   "summary": "The secure channel between two peers.",
+   "scope": "K1123"
+  },
+  {
+   "id": "aws-alb-https-l11",
+   "publisher": "Amazon Web Services, Elastic Load Balancing documentation",
+   "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+   "version": "read 2026-12-23",
+   "summary": "Where TLS ends at a load balancer.",
+   "scope": "K1124"
+  },
+  {
+   "id": "aws-db-encryption-l11",
+   "publisher": "Amazon Web Services, AWS Database Encryption SDK documentation",
+   "url": "https://docs.aws.amazon.com/database-encryption-sdk/latest/devguide/client-server-side.html",
+   "version": "read 2026-12-23",
+   "summary": "Encryption at rest compared with encrypting before sending.",
+   "scope": "K1125"
+  },
+  {
+   "id": "aws-encryption-sdk-l11",
+   "publisher": "Amazon Web Services, AWS Encryption SDK documentation",
+   "url": "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/concepts.html",
+   "version": "read 2026-12-23",
+   "summary": "Envelope encryption with data keys and wrapping keys.",
+   "scope": "K1126"
+  },
+  {
+   "id": "django-security-l11",
+   "publisher": "Django documentation, Security in Django",
+   "url": "https://docs.djangoproject.com/en/5.2/topics/security/",
+   "version": "read 2026-12-23",
+   "summary": "Protection against SQL injection and cross site scripting.",
+   "scope": "K1127, K1128"
+  },
+  {
+   "id": "django-csrf-l11",
+   "publisher": "Django documentation, Cross Site Request Forgery protection",
+   "url": "https://docs.djangoproject.com/en/5.2/ref/csrf/",
+   "version": "read 2026-12-23",
+   "summary": "How the CSRF token is checked.",
+   "scope": "K1129"
+  },
+  {
+   "id": "mdn-set-cookie-l11",
+   "publisher": "Mozilla, MDN Set-Cookie header",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+   "version": "read 2026-12-23",
+   "summary": "When a browser sends a cookie on cross-site requests.",
+   "scope": "K1130"
+  },
+  {
+   "id": "aws-iam-best-l11",
+   "publisher": "Amazon Web Services, IAM documentation",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "version": "read 2026-12-23",
+   "summary": "Least-privilege permissions.",
+   "scope": "K1131"
+  },
+  {
+   "id": "k8s-secrets-l11",
+   "publisher": "Kubernetes documentation",
+   "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/",
+   "version": "read 2026-12-23",
+   "summary": "Who can see a secret, and how secrets leak.",
+   "scope": "K1132, K1133"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K1101",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A request is handled in two steps: first work out who is asking, then decide whether that identity may do this.",
+   "misconception": "Proving who you are is enough to be allowed in.",
+   "sourceId": "aws-iam-eval-l11",
+   "section": "Policy evaluation logic",
+   "dependsOn": []
+  },
+  {
+   "id": "K1102",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A request with no valid credentials for a protected resource gets 401, and the caller may try again with credentials.",
+   "misconception": "401 means the caller is known but not permitted.",
+   "sourceId": "rfc9110-l11",
+   "section": "15.5.2. 401 Unauthorized",
+   "dependsOn": [
+    "K1101"
+   ]
+  },
+  {
+   "id": "K1103",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A request the server understands but refuses gets 403; a valid login without enough permission is one such case.",
+   "misconception": "Signing in again with the same account will fix a 403.",
+   "sourceId": "rfc9110-l11",
+   "section": "15.5.4. 403 Forbidden",
+   "dependsOn": [
+    "K1101"
+   ]
+  },
+  {
+   "id": "K1104",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "With roles, a user may do whatever any role they hold grants. Permissions add up; a role never takes one away, and nothing ungranted is allowed.",
+   "misconception": "A second, narrower role reduces what the first one allows.",
+   "sourceId": "k8s-rbac-l11",
+   "section": "Role and ClusterRole",
+   "dependsOn": [
+    "K1101"
+   ]
+  },
+  {
+   "id": "K1105",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A password hash takes a salt as an extra input. The salt should be different for every password.",
+   "misconception": "One secret salt for the whole site does the same job.",
+   "sourceId": "rfc9106-l11",
+   "section": "3.1. Argon2 Inputs and Outputs",
+   "dependsOn": []
+  },
+  {
+   "id": "K1106",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "Salt makes tables prepared in advance impractical, and accounts with different salts have to be attacked one by one.",
+   "misconception": "Salt makes a single guess slower to compute.",
+   "sourceId": "rfc8018-l11",
+   "section": "4.1. Salt",
+   "dependsOn": [
+    "K1105"
+   ]
+  },
+  {
+   "id": "K1107",
+   "kind": "formula",
+   "boundary": "simplified",
+   "statement": "Repeating the hash computation many times multiplies the work of every guess by about that count, for the attacker and for each login.",
+   "misconception": "A fast hash is safe as long as it cannot be reversed.",
+   "sourceId": "rfc8018-l11",
+   "section": "4.2. Iteration Count",
+   "dependsOn": []
+  },
+  {
+   "id": "K1108",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The stored value is computed from password, salt and iteration count. A login repeats it with the typed password and compares the results.",
+   "misconception": "The server decrypts the stored password and compares it.",
+   "sourceId": "rfc8018-l11",
+   "section": "5.2. PBKDF2",
+   "dependsOn": [
+    "K1105"
+   ]
+  },
+  {
+   "id": "K1109",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "With a server session the cookie carries only an identifier. The server looks up the record it names; once the record is gone the identifier is useless.",
+   "misconception": "Removing the cookie on one device disables copies taken from it.",
+   "sourceId": "rfc6265-l11",
+   "section": "8.4. Session Identifiers",
+   "dependsOn": []
+  },
+  {
+   "id": "K1110",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "A self-contained token is accepted without asking the issuer. Cancelling it early needs an extra check; otherwise a short lifetime limits how long it lasts.",
+   "misconception": "Signing out cancels every token already handed out.",
+   "sourceId": "rfc7009-l11",
+   "section": "3. Implementation Note",
+   "dependsOn": [
+    "K1109"
+   ]
+  },
+  {
+   "id": "K1111",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A signed token whose signature does not verify with the expected key is rejected as a whole.",
+   "misconception": "Editing a claim only changes that claim; the rest of the token still counts.",
+   "sourceId": "rfc7519-l11",
+   "section": "7.2. Validating a JWT",
+   "dependsOn": []
+  },
+  {
+   "id": "K1112",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "The receiver decides which signing algorithms it accepts and uses no other, whatever the token header says.",
+   "misconception": "The token header says how it must be checked, so trust it.",
+   "sourceId": "rfc8725-l11",
+   "section": "3.1. Perform Algorithm Verification",
+   "dependsOn": [
+    "K1111"
+   ]
+  },
+  {
+   "id": "K1113",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "A token is accepted only while the current time is before its expiry time; a receiver may allow a small leeway for clock differences.",
+   "misconception": "A token is still good at the exact moment it expires.",
+   "sourceId": "rfc7519-l11",
+   "section": "4.1.4. \"exp\" (Expiration Time) Claim",
+   "dependsOn": []
+  },
+  {
+   "id": "K1114",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A receiver that is not named in the token audience rejects the token, even if the signature is good.",
+   "misconception": "A validly signed token works at any service that trusts the signer.",
+   "sourceId": "rfc7519-l11",
+   "section": "4.1.3. \"aud\" (Audience) Claim",
+   "dependsOn": []
+  },
+  {
+   "id": "K1115",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "The app sends the browser to the authorization server, the user decides there, the browser brings a code back, and the app swaps the code for a token.",
+   "misconception": "The user types their password into the app, which passes it on.",
+   "sourceId": "rfc6749-l11",
+   "section": "4.1. Authorization Code Grant",
+   "dependsOn": []
+  },
+  {
+   "id": "K1116",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A refusal is sent back to the app through the browser. If the return address or client id is invalid, the user is told and is not redirected there.",
+   "misconception": "Every error is sent to whatever return address the request named.",
+   "sourceId": "rfc6749-l11",
+   "section": "4.1.2.1. Error Response",
+   "dependsOn": [
+    "K1115"
+   ]
+  },
+  {
+   "id": "K1117",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "An authorization code lasts a short time and works once. The token endpoint refuses a code that is expired or already used.",
+   "misconception": "A code can be kept and swapped again later.",
+   "sourceId": "rfc6749-l11",
+   "section": "4.1.2. Authorization Response",
+   "dependsOn": [
+    "K1115"
+   ]
+  },
+  {
+   "id": "K1118",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "With a refresh token the app can ask the authorization server for a new access token without sending the user back; if refused, it starts over.",
+   "misconception": "Every expired access token means the user must approve again.",
+   "sourceId": "rfc6749-l11",
+   "section": "6. Refreshing an Access Token",
+   "dependsOn": [
+    "K1115"
+   ]
+  },
+  {
+   "id": "K1119",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "In the code flow an OpenID Connect sign-in returns an ID token, which describes the sign-in, next to the access token.",
+   "misconception": "The access token is the proof of who signed in.",
+   "sourceId": "oidc-core-l11",
+   "section": "3.1.3.3. Successful Token Response",
+   "dependsOn": [
+    "K1115"
+   ]
+  },
+  {
+   "id": "K1120",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The app accepts an ID token only if the issuer is its provider, the audience includes the app, it has not expired and the nonce is the one sent.",
+   "misconception": "A token from the right provider is enough, whoever it was made for.",
+   "sourceId": "oidc-core-l11",
+   "section": "3.1.3.7. ID Token Validation",
+   "dependsOn": [
+    "K1119"
+   ]
+  },
+  {
+   "id": "K1121",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Profile and email details asked for in the code flow come from the UserInfo endpoint, called with the access token.",
+   "misconception": "The ID token always holds every detail about the user.",
+   "sourceId": "oidc-core-l11",
+   "section": "5.4. Requesting Claims using Scope Values",
+   "dependsOn": [
+    "K1119"
+   ]
+  },
+  {
+   "id": "K1122",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A UserInfo answer is used only if its user identifier matches the one in the ID token.",
+   "misconception": "Whatever UserInfo returns belongs to the person who signed in.",
+   "sourceId": "oidc-core-l11",
+   "section": "5.3.2. Successful UserInfo Response",
+   "dependsOn": [
+    "K1121"
+   ]
+  },
+  {
+   "id": "K1123",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "TLS protects data on the way between the two ends of one connection: others cannot read it or change it unnoticed.",
+   "misconception": "TLS also protects data after it arrives.",
+   "sourceId": "rfc8446-l11",
+   "section": "1. Introduction",
+   "dependsOn": []
+  },
+  {
+   "id": "K1124",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A load balancer that ends HTTPS decrypts each request, so it sees the plain data; the next hop needs its own protection.",
+   "misconception": "HTTPS from the user covers the whole path to the database.",
+   "sourceId": "aws-alb-https-l11",
+   "section": "Create an HTTPS listener for your Application Load Balancer",
+   "dependsOn": [
+    "K1123"
+   ]
+  },
+  {
+   "id": "K1125",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "Encryption at rest protects stored copies but is undone for whoever may query. Data the app encrypts before sending stays unreadable to the database.",
+   "misconception": "Disk encryption hides values from anyone logged in to the database.",
+   "sourceId": "aws-db-encryption-l11",
+   "section": "Client-side and server-side encryption",
+   "dependsOn": []
+  },
+  {
+   "id": "K1126",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "In envelope encryption a data key locks the data and a wrapping key locks the data key. Any one wrapping key that locked a copy of the data key opens it.",
+   "misconception": "A file locked under two wrapping keys needs both to open.",
+   "sourceId": "aws-encryption-sdk-l11",
+   "section": "Envelope encryption",
+   "dependsOn": []
+  },
+  {
+   "id": "K1127",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "SQL injection is stopped by sending the command and the user values apart, so a value can never become part of the command.",
+   "misconception": "Removing a few dangerous characters by hand is enough.",
+   "sourceId": "django-security-l11",
+   "section": "SQL injection protection",
+   "dependsOn": []
+  },
+  {
+   "id": "K1128",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cross site scripting is stopped by escaping user text when it is put into a page, so the browser shows it instead of running it.",
+   "misconception": "Escaping is only needed for text that was stored in the database.",
+   "sourceId": "django-security-l11",
+   "section": "Cross site scripting (XSS) protection",
+   "dependsOn": []
+  },
+  {
+   "id": "K1129",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Requests that change data must carry a secret token that another site cannot read. GET requests are not checked, so they must change nothing.",
+   "misconception": "The token protects every request, GET included.",
+   "sourceId": "django-csrf-l11",
+   "section": "How it works",
+   "dependsOn": []
+  },
+  {
+   "id": "K1130",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Cross-site, a SameSite Strict cookie is never sent, Lax only when the whole page navigates with a safe method such as GET, and None always.",
+   "misconception": "Lax blocks every request that another site starts.",
+   "sourceId": "mdn-set-cookie-l11",
+   "section": "Attributes",
+   "dependsOn": []
+  },
+  {
+   "id": "K1131",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Give each identity only the permissions its task needs, naming the actions and the resources.",
+   "misconception": "A broad grant is harmless while the code only uses part of it.",
+   "sourceId": "aws-iam-best-l11",
+   "section": "Apply least-privilege permissions",
+   "dependsOn": []
+  },
+  {
+   "id": "K1132",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Whoever can read a secret, or run code that receives it, can use whatever that secret opens.",
+   "misconception": "Only the service a secret was meant for can use it.",
+   "sourceId": "k8s-secrets-l11",
+   "section": "Configure least-privilege access to Secrets",
+   "dependsOn": [
+    "K1131"
+   ]
+  },
+  {
+   "id": "K1133",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A secret saved in a shared file or code repository is open to everyone who can read it; encoding it does not hide it.",
+   "misconception": "A secret encoded as base64 is protected.",
+   "sourceId": "k8s-secrets-l11",
+   "section": "Avoid sharing Secret manifests",
+   "dependsOn": [
+    "K1132"
+   ]
+  }
+ ]
+}
