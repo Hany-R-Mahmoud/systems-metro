@@ -34,7 +34,8 @@
 | w7 place | 1 | 0 |
 | w11 replay | 1 | 0 |
 | w12 cause steps | 1 | 0 |
-| w14 lead A's findings | 1 (running) | 0 |
+| w14 lead A's findings | 1 | 0 |
+| w15 keyboard and phone pass | 1 (running) | 0 |
 | w13 board changes | 1 | 0 |
 
 ## Executor notes
@@ -55,6 +56,5 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- w12 and w13 are merged. Running: w14, lead A's findings on the real screens, brief `docs/briefs/b-w14.md`; the style gate waits for it. When it reports: review, commit on its branch, merge, remove its worktree, MERGE READY at once.
+- w14 (lead A's findings) is merged and sent for the style gate. Running: w15, keyboard and phone pass with lead D's real families, brief `docs/briefs/b-w15.md`. When it reports: review, commit on its branch, merge, remove its worktree, MERGE READY, then DONE: B, and lines of content from the dispatcher.
 - Lead C took the fix for the stepper that covers a name on the build board.
-- Then w15: keyboard and phone pass over all seven with lead D's real families. After it, DONE: B, and lines of content from the dispatcher.

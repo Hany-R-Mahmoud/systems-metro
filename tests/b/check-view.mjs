@@ -121,7 +121,7 @@ function problemsFor(family, c, keys) {
       const whole = (v) => Number.isInteger(v) && v >= 0;
       if ('entry' in item && !whole(item.entry)) say(`strip "${s.label}" entry ${item.entry} is not a whole number from 0`);
       if ('part' in item && !(whole(item.part) && item.part < Math.max(1, bound.parts?.length ?? 0))) say(`strip "${s.label}" part ${item.part} is not a part`);
-      if (Object.values(item).some((v) => typeof v === 'string' && v.startsWith('$'))) say(`strip "${s.label}" item still holds a $ binding`);
+      if (Object.values(item).some((v) => typeof v === 'string' && /^\$[.a-z]/i.test(v))) say(`strip "${s.label}" item still holds a $ binding`);
     }
   }
   count(say, bound.flags, 0, 3, 'flags');
