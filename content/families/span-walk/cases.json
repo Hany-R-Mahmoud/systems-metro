@@ -1,0 +1,86 @@
+{
+ "family": "span-walk",
+ "replay": "A seed varies the call tree, the services, the times and the order of the list.",
+ "cases": [
+  { "id": "span-walk-01", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "spans": [
+     { "id": "s1", "node": "db", "name": "Orders DB", "parent": "s4", "by": "by Orders", "startMs": 80, "ms": 70 },
+     { "id": "s2", "node": "auth", "name": "Auth", "parent": "s3", "by": "by Gateway", "startMs": 10, "ms": 40 },
+     { "id": "s3", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 200 },
+     { "id": "s4", "node": "orders", "name": "Orders", "parent": "s3", "by": "by Gateway", "startMs": 60, "ms": 120 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "auth" }, { "from": "gw", "to": "orders" }, { "from": "orders", "to": "db" }, { "from": "auth", "to": "db" }, { "from": "orders", "to": "stock" }, { "from": "auth", "to": "orders" }] } },
+  { "id": "span-walk-02", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "Boundary: the last call is nested. Tempting mistake: going from one call straight to the next.",
+    "spans": [
+     { "id": "s1", "node": "orders", "name": "Orders", "parent": "s4", "by": "by Gateway", "startMs": 60, "ms": 220 },
+     { "id": "s2", "node": "db", "name": "Orders DB", "parent": "s1", "by": "by Orders", "startMs": 130, "ms": 130 },
+     { "id": "s3", "node": "auth", "name": "Auth", "parent": "s4", "by": "by Gateway", "startMs": 10, "ms": 40 },
+     { "id": "s4", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 300 },
+     { "id": "s5", "node": "stock", "name": "Stock", "parent": "s1", "by": "by Orders", "startMs": 70, "ms": 50 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "auth" }, { "from": "gw", "to": "orders" }, { "from": "orders", "to": "stock" }, { "from": "orders", "to": "db" }, { "from": "auth", "to": "orders" }, { "from": "stock", "to": "db" }, { "from": "gw", "to": "stock" }] } },
+  { "id": "span-walk-03", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "Calls three deep, then one more from the gateway.",
+    "spans": [
+     { "id": "s1", "node": "auth", "name": "Auth", "parent": "s4", "by": "by Gateway", "startMs": 240, "ms": 50 },
+     { "id": "s2", "node": "db", "name": "Orders DB", "parent": "s5", "by": "by Pricing", "startMs": 60, "ms": 100 },
+     { "id": "s3", "node": "orders", "name": "Orders", "parent": "s4", "by": "by Gateway", "startMs": 20, "ms": 200 },
+     { "id": "s4", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 400 },
+     { "id": "s5", "node": "pricing", "name": "Pricing", "parent": "s3", "by": "by Orders", "startMs": 40, "ms": 150 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "orders" }, { "from": "gw", "to": "auth" }, { "from": "orders", "to": "pricing" }, { "from": "pricing", "to": "db" }, { "from": "auth", "to": "db" }, { "from": "orders", "to": "db" }, { "from": "gw", "to": "pricing" }] } },
+  { "id": "span-walk-04", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "Three calls from the gateway, the last with calls of its own.",
+    "spans": [
+     { "id": "s1", "node": "pricing", "name": "Pricing", "parent": "s3", "by": "by Gateway", "startMs": 90, "ms": 60 },
+     { "id": "s2", "node": "db", "name": "Orders DB", "parent": "s4", "by": "by Orders", "startMs": 240, "ms": 200 },
+     { "id": "s3", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 500 },
+     { "id": "s4", "node": "orders", "name": "Orders", "parent": "s3", "by": "by Gateway", "startMs": 170, "ms": 300 },
+     { "id": "s5", "node": "stock", "name": "Stock", "parent": "s3", "by": "by Gateway", "startMs": 10, "ms": 60 },
+     { "id": "s6", "node": "auth", "name": "Auth", "parent": "s4", "by": "by Orders", "startMs": 180, "ms": 40 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "stock" }, { "from": "gw", "to": "pricing" }, { "from": "gw", "to": "orders" }, { "from": "orders", "to": "auth" }, { "from": "orders", "to": "db" }, { "from": "stock", "to": "db" }, { "from": "auth", "to": "gw" }, { "from": "pricing", "to": "orders" }] } },
+  { "id": "span-walk-05", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "A second-level service with two calls of its own.",
+    "spans": [
+     { "id": "s1", "node": "stock", "name": "Stock", "parent": "s3", "by": "by Auth", "startMs": 110, "ms": 80 },
+     { "id": "s2", "node": "orders", "name": "Orders", "parent": "s4", "by": "by Gateway", "startMs": 230, "ms": 40 },
+     { "id": "s3", "node": "auth", "name": "Auth", "parent": "s4", "by": "by Gateway", "startMs": 10, "ms": 200 },
+     { "id": "s4", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 300 },
+     { "id": "s5", "node": "db", "name": "Orders DB", "parent": "s3", "by": "by Auth", "startMs": 30, "ms": 60 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "auth" }, { "from": "gw", "to": "orders" }, { "from": "auth", "to": "db" }, { "from": "auth", "to": "stock" }, { "from": "orders", "to": "db" }, { "from": "orders", "to": "stock" }, { "from": "gw", "to": "pricing" }] } },
+  { "id": "span-walk-06", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "The list is far from the order of the calls.",
+    "spans": [
+     { "id": "s1", "node": "db", "name": "Orders DB", "parent": "s3", "by": "by Orders", "startMs": 140, "ms": 70 },
+     { "id": "s2", "node": "stock", "name": "Stock", "parent": "s5", "by": "by Pricing", "startMs": 30, "ms": 60 },
+     { "id": "s3", "node": "orders", "name": "Orders", "parent": "s4", "by": "by Gateway", "startMs": 130, "ms": 90 },
+     { "id": "s4", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 250 },
+     { "id": "s5", "node": "pricing", "name": "Pricing", "parent": "s4", "by": "by Gateway", "startMs": 10, "ms": 100 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "pricing" }, { "from": "pricing", "to": "stock" }, { "from": "gw", "to": "orders" }, { "from": "orders", "to": "db" }, { "from": "stock", "to": "orders" }, { "from": "pricing", "to": "db" }, { "from": "gw", "to": "auth" }] } },
+  { "id": "span-walk-07", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "One service is called twice by the same parent.",
+    "spans": [
+     { "id": "s1", "node": "db", "name": "Orders DB", "parent": "s4", "by": "by Orders", "startMs": 190, "ms": 50 },
+     { "id": "s2", "node": "stock", "name": "Stock", "parent": "s4", "by": "by Orders", "startMs": 100, "ms": 70 },
+     { "id": "s3", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 300 },
+     { "id": "s4", "node": "orders", "name": "Orders", "parent": "s3", "by": "by Gateway", "startMs": 10, "ms": 250 },
+     { "id": "s5", "node": "db", "name": "Orders DB", "parent": "s4", "by": "by Orders", "startMs": 30, "ms": 60 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "orders" }, { "from": "orders", "to": "db" }, { "from": "orders", "to": "stock" }, { "from": "stock", "to": "db" }, { "from": "gw", "to": "auth" }, { "from": "auth", "to": "orders" }] } },
+  { "id": "span-walk-08", "tag": "span-walk", "rules": ["K1011", "K1012"], "ask": "Move the request through the calls in the order they ran, and back to the gateway.",
+    "note": "Six spans on three levels below the gateway.",
+    "spans": [
+     { "id": "s1", "node": "stock", "name": "Stock", "parent": "s4", "by": "by Pricing", "startMs": 120, "ms": 150 },
+     { "id": "s2", "node": "db", "name": "Orders DB", "parent": "s5", "by": "by Orders", "startMs": 320, "ms": 220 },
+     { "id": "s3", "node": "auth", "name": "Auth", "parent": "s6", "by": "by Gateway", "startMs": 10, "ms": 50 },
+     { "id": "s4", "node": "pricing", "name": "Pricing", "parent": "s5", "by": "by Orders", "startMs": 100, "ms": 200 },
+     { "id": "s5", "node": "orders", "name": "Orders", "parent": "s6", "by": "by Gateway", "startMs": 80, "ms": 480 },
+     { "id": "s6", "node": "gw", "name": "Gateway", "parent": null, "by": "no parent", "startMs": 0, "ms": 600 }
+    ],
+    "board": { "links": [{ "from": "gw", "to": "auth" }, { "from": "gw", "to": "orders" }, { "from": "orders", "to": "pricing" }, { "from": "pricing", "to": "stock" }, { "from": "orders", "to": "db" }, { "from": "auth", "to": "pricing" }, { "from": "stock", "to": "db" }, { "from": "gw", "to": "stock" }] } }
+ ]
+}

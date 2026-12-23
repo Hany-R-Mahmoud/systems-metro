@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "span-walk-01", "answer": ["gw", "auth", "gw", "orders", "db", "orders", "gw"], "correct": true },
+  { "case": "span-walk-02", "answer": ["gw", "auth", "gw", "orders", "stock", "orders", "db", "orders", "gw"], "correct": true },
+  { "case": "span-walk-02", "answer": ["gw", "auth", "orders", "stock", "db", "gw"], "correct": false },
+  { "case": "span-walk-03", "answer": ["gw", "orders", "pricing", "db", "gw", "auth", "gw"], "correct": false }
+ ]
+}
