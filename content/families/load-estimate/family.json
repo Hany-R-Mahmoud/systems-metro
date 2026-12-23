@@ -1,0 +1,17 @@
+{
+ "family": "load-estimate",
+ "template": "dial",
+ "rules": [
+  "K1025",
+  "K1026",
+  "K1027",
+  "K1028"
+ ],
+ "replay": "A seed varies users, requests, the peak factor, reply size, stored size, days and copies.",
+ "levels": "Accounts and a daily active share, three copies, and storage in terabytes to one decimal.",
+ "view": {
+  "facts": "$.board.facts",
+  "dials": "$.board.dials",
+  "expect": "$solved.answer"
+ }
+}

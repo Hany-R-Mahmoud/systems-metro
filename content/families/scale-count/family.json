@@ -1,0 +1,62 @@
+{
+ "family": "scale-count",
+ "template": "dial",
+ "rules": [
+  "K1022",
+  "K1023"
+ ],
+ "replay": "A seed varies the machines running, one or two readings and targets, and the allowed range.",
+ "levels": "Two signals pulling opposite ways, with one exactly a tenth off its target or the maximum cutting the result.",
+ "view": {
+  "facts": "$.board.facts",
+  "diagram": {
+   "nodes": [
+    {
+     "id": "users",
+     "piece": "client",
+     "label": "Users"
+    },
+    {
+     "id": "lb",
+     "piece": "balancer",
+     "label": "Balancer"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App",
+     "count": "$.machines"
+    },
+    {
+     "id": "mon",
+     "piece": "monitor",
+     "label": "Autoscaler"
+    }
+   ],
+   "links": [
+    {
+     "from": "users",
+     "to": "lb"
+    },
+    {
+     "from": "lb",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "mon"
+    }
+   ]
+  },
+  "dials": [
+   {
+    "id": "wanted",
+    "label": "Machines wanted",
+    "min": 1,
+    "max": 30,
+    "start": "$.board.start"
+   }
+  ],
+  "expect": "$solved.answer"
+ }
+}

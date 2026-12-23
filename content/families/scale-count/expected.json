@@ -1,0 +1,15 @@
+{
+ "family": "scale-count",
+ "answers": [
+  {"id":"scale-01","answer":{"wanted":7},"proposals":[7],"rules":["K1022","K1023"]},
+  {"id":"scale-02","answer":{"wanted":7},"proposals":[7,4],"rules":["K1022","K1023"]},
+  {"id":"scale-03-boundary","answer":{"wanted":6},"proposals":[6],"rules":["K1022","K1023"]},
+  {"id":"scale-04-tempting","answer":{"wanted":8},"proposals":[4,8],"rules":["K1022","K1023"]},
+  {"id":"scale-05","answer":{"wanted":5},"proposals":[5],"rules":["K1022","K1023"]},
+  {"id":"scale-06","answer":{"wanted":20},"proposals":[24],"rules":["K1022","K1023"]},
+  {"id":"scale-07","answer":{"wanted":3},"proposals":[1],"rules":["K1022","K1023"]},
+  {"id":"scale-08","answer":{"wanted":5},"proposals":[5],"rules":["K1022","K1023"]},
+  {"id":"scale-09","answer":{"wanted":7},"proposals":[7,3],"rules":["K1022","K1023"]},
+  {"id":"scale-10","answer":{"wanted":9},"proposals":[9],"rules":["K1022","K1023"]}
+ ]
+}

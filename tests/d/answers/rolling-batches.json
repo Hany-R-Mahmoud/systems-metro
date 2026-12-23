@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"roll-01","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready","drop-old"],"correct":true},
+  {"case":"roll-02","answer":["drop-old","add-new","ready","drop-new","add-old","ready"],"correct":true},
+  {"case":"roll-04-tempting","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready","drop-old"],"correct":false},
+  {"case":"roll-02","answer":["drop-old","add-new","ready","drop-old","add-new","ready"],"correct":false},
+  {"case":"roll-02","answer":["drop-old","add-new","ready","add-old","ready","drop-new"],"correct":false}
+ ]
+}
