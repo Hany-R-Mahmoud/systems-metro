@@ -1,0 +1,16 @@
+.sm-connect .sm-play-work > .sm-board { position: absolute; inset: 0; }
+/* .sm-play button inherits its font: give the nodes the board's own size back */
+.sm-connect .sm-board { font-size: 13px; line-height: 1.1; }
+.sm-connect .sm-play-tray .sm-connect-hint { min-height: 2.6em; font-size: 13px; }
+
+/* a link is a line that follows the finger, not a copy of the node */
+.sm-connect .sm-play-ghost { display: none; }
+.sm-connect.sm-play .sm-play-dragging { opacity: 1; }
+.sm-connect .sm-board-node { transition: transform 150ms; }
+.sm-connect .sm-board-node.sm-connect-target { transform: scale(1.08); background: var(--pale); }
+
+.sm-connect-over { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sm-connect-edge { stroke: var(--ink); stroke-width: 7; }
+.sm-connect-track { stroke: var(--line); stroke-width: 3; }
+.sm-connect-over .is-dashed { stroke-dasharray: 5 12; }
+.sm-connect-over circle { fill: var(--tile); stroke: var(--ink); stroke-width: 2; }

@@ -1,0 +1,172 @@
+{
+ "family": "order-seed",
+ "template": "order",
+ "view": {
+  "facts": [
+   {
+    "label": "Strategy",
+    "value": {
+     "$pick": "$.strategy",
+     "from": {
+      "cache-aside": "Cache-aside",
+      "write-through": "Write-through"
+     }
+    }
+   },
+   {
+    "label": "Cached at start",
+    "value": {
+     "$pick": "$.cachedAtStart",
+     "from": {
+      "true": "Yes",
+      "false": "No"
+     }
+    }
+   }
+  ],
+  "tiles": [
+   {
+    "id": "read-cache",
+    "label": "Read cache",
+    "piece": "cache"
+   },
+   {
+    "id": "read-store",
+    "label": "Read store",
+    "piece": "database"
+   },
+   {
+    "id": "add-to-cache",
+    "label": "Add to cache",
+    "piece": "cache"
+   },
+   {
+    "id": "write-store",
+    "label": "Write store",
+    "piece": "database"
+   },
+   {
+    "id": "invalidate-cache",
+    "label": "Drop from cache",
+    "piece": "cache"
+   },
+   {
+    "id": "write-cache",
+    "label": "Write cache",
+    "piece": "cache"
+   },
+   {
+    "id": "return",
+    "label": "Return item",
+    "piece": "client"
+   }
+  ],
+  "parts": {
+   "$each": "$.ops",
+   "item": {
+    "label": {
+     "$pick": "$item",
+     "from": {
+      "read": "Read",
+      "update": "Update"
+     }
+    }
+   }
+  },
+  "flags": [
+   {
+    "id": "cachedAtEnd",
+    "label": "Cached at the end",
+    "piece": "cache"
+   }
+  ],
+  "expect": {
+   "parts": {
+    "$each": "$solved.ops",
+    "item": {
+     "list": "$item.steps",
+     "orderMatters": "$item.orderMatters?"
+    }
+   },
+   "flags": {
+    "cachedAtEnd": "$solved.cachedAtEnd"
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "cache-aside-seed-7",
+   "tag": "cache-aside",
+   "rules": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "ask": "Put the steps of each operation in order. Is the item in the cache at the end?",
+   "strategy": "cache-aside",
+   "cachedAtStart": true,
+   "ops": [
+    "update",
+    "read",
+    "read",
+    "read",
+    "read"
+   ]
+  }
+ ],
+ "expected": [
+  {
+   "id": "cache-aside-seed-7",
+   "ops": [
+    {
+     "op": "update",
+     "steps": [
+      "write-store",
+      "invalidate-cache"
+     ],
+     "orderMatters": true,
+     "rule": "K3"
+    },
+    {
+     "op": "read",
+     "result": "miss",
+     "steps": [
+      "read-cache",
+      "read-store",
+      "add-to-cache",
+      "return"
+     ],
+     "rule": "K2"
+    },
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    },
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    },
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    }
+   ],
+   "cachedAtEnd": true
+  }
+ ]
+}
