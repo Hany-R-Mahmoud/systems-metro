@@ -64,7 +64,7 @@ export function replay(c, answer) {
   const limit = answer?.limit ?? LIMITS;
   const wait = answer?.wait ?? 0;
   let pages = 0;
-  return play(c, limit, wait).map((s, at) => {
+  const frames = play(c, limit, wait).map((s, at) => {
     if (s.firing) pages++;
     const state = s.firing ? 'firing' : s.run ? 'waiting' : 'quiet';
     const said = s.firing ? 'page' : s.run ? 'bad, waiting' : 'good';
@@ -74,6 +74,12 @@ export function replay(c, answer) {
       note: `${time(s.check)}: ${s.reading}%, ${said}${within(c, s.check) ? ' (outage)' : ''}`,
     };
   });
+  // Both goals in one line: when the outage paged, and the pages outside it.
+  const fired = play(c, limit, wait).filter((s) => s.firing).map((s) => s.check);
+  const first = fired.find((check) => within(c, check));
+  const outside = fired.filter((check) => !within(c, check)).length;
+  const inside = first === undefined ? 'Outage never paged' : `Outage paged ${time(first)}, asked by ${time(c.by)}`;
+  return [...frames, { board: { badges: { mon: 'done', oncall: `pages ${pages}` } }, note: `${inside}; outside: ${outside}` }];
 }
 
 const askOf = (c) => `Set limit and wait: page by ${time(c.by)} for the outage, and never outside it.`;

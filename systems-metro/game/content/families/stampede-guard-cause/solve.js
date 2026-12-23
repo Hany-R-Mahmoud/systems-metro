@@ -57,7 +57,10 @@ export function solve(c) {
 export const accepts = (c) => solve(c).accepts;
 
 export function replay(c, answer) {
-  return play(c, answer?.waitLimitMs ?? 0).map((s, at) => ({
+  const steps = play(c, answer?.waitLimitMs ?? 0);
+  const { reads } = steps.at(-1);
+  const late = lateOnes(c, steps).length;
+  const frames = steps.map((s, at) => ({
     at,
     board: {
       token: s.did === 'first' || s.did === 'gave-up' ? 'db' : s.did === 'hit' ? 'cache' : 'lock',
@@ -70,6 +73,10 @@ export function replay(c, answer) {
       hit: `${s.atMs} ms: finds the new copy`,
     }[s.did],
   }));
+  return [...frames, {
+    board: { badges: { db: `reads ${reads}` } },
+    note: `Reads: ${reads}, ${c.maxReads} allowed. Callers over ${c.maxCallerMs} ms: ${late}`,
+  }];
 }
 
 const askOf = (c) => `Set the lock's wait limit: at most ${c.maxReads} database reads, no later caller over ${c.maxCallerMs} ms.`;

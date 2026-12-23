@@ -7,7 +7,7 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 5,
    "stopped": 0
   },
@@ -17,7 +17,7 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 6,
    "stopped": 1,
    "note": "Tempting mistake: taking half for a majority."
@@ -28,10 +28,10 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 4,
    "stopped": 1,
-   "note": "Boundary: an even cluster with a member already stopped."
+   "note": "Boundary: an even cluster with a node already stopped."
   },
   {
    "id": "quorum-size-04",
@@ -39,10 +39,10 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 7,
    "stopped": 2,
-   "note": "Members already stopped."
+   "note": "Nodes already stopped."
   },
   {
    "id": "quorum-size-05",
@@ -50,7 +50,7 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 3,
    "stopped": 0,
    "note": "The smallest cluster here."
@@ -61,7 +61,7 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 12,
    "stopped": 0,
    "note": "An even cluster."
@@ -72,10 +72,10 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 9,
    "stopped": 4,
-   "note": "Many members stopped."
+   "note": "Many nodes stopped."
   },
   {
    "id": "quorum-size-08",
@@ -83,7 +83,7 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 10,
    "stopped": 4,
    "note": "An even cluster with many stopped."
@@ -94,7 +94,7 @@
    "rules": [
     "K817"
    ],
-   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "ask": "Set the majority, and how many more nodes the cluster can lose and still work.",
    "members": 25,
    "stopped": 3,
    "note": "A large cluster."

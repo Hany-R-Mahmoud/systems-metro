@@ -60,15 +60,23 @@ export function solve(c) {
 
 export const accepts = (c) => solve(c).accepts;
 
+// Where the named row is once the changes are made.
+function place(c, marks) {
+  const { kind, row } = c.goal;
+  const at = listAfter(c, marks).indexOf(row);
+  if (at < 0) return `Row ${row} is deleted`;
+  if (at >= 2 * c.pageSize) return `Row ${row} is below page 2`;
+  if (at >= c.pageSize) return `Row ${row} is on page 2${kind === 'repeat' ? ' again' : ''}`;
+  return `Row ${row} is ${kind === 'skip' ? 'now on page 1, which you already read' : 'still on page 1'}`;
+}
+
 export function judge(c, answer) {
   if (!valid(c, answer)) return { correct: false };
   const correct = reached(c, answer);
   const page = page2(c, listAfter(c, answer));
   const { kind, row } = c.goal;
   const [verb, verbs] = kind === 'skip' ? ['miss', 'misses'] : ['repeat', 'repeats'];
-  let goal = `Page 2 does not ${verb} row ${row}.`;
-  if (correct) goal = `Page 2 ${verbs} row ${row}, as asked.`;
-  else if (answer.includes(`r${row}`)) goal = `Row ${row} is deleted, so page 2 does not ${verb} it.`;
+  const goal = `${place(c, answer)}: page 2 ${correct ? `${verbs} it, as asked` : `does not ${verb} it`}.`;
   const shown = page.length ? `Page 2 shows ${page.length === 1 ? 'row' : 'rows'} ${page.join(', ')}.` : 'Page 2 is empty.';
   return { correct, page, notes: [goal, shown] };
 }
@@ -80,6 +88,7 @@ export function replay(c, answer) {
     frame([], 'Page 2 if nothing changes'),
     ...marks.map((mark, i) => frame(marks.slice(0, i + 1),
       mark.startsWith('new') ? 'A row is added on top' : `Row ${mark.slice(1)} is deleted`)),
+    frame(marks, place(c, marks)),
   ];
 }
 

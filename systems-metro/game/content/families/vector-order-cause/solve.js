@@ -109,15 +109,16 @@ export function replay(c, answer) {
     return linked(v, x, y) ? `${name(first)} ${show(v[first])} happened before ${name(second)} ${show(v[second])}`
       : `${name(x)} ${show(v[x])} and ${name(y)} ${show(v[y])}: concurrent`;
   };
-  const add = (note, x, y) => frames.push({ board: { token: null, badges: { ...badges }, marks: { ...marks, [x]: marks[x], [y]: marks[y] } }, note });
+  const add = (note) => frames.push({ board: { token: null, badges: { ...badges }, marks: { ...marks } }, note });
   let note = compare(a, b);
   marks[a] = marks[b] = linked(v, a, b) ? 'right' : 'wrong';
-  add(note, a, b);
-  marks[apart] = 'right';
+  add(note);
+  // The third event gets its tick only once it has been held against both.
   for (const other of [a, b]) {
     note = compare(apart, other);
     if (linked(v, apart, other)) marks[apart] = 'wrong';
-    add(note, apart, other);
+    else if (other === b) marks[apart] ??= 'right';
+    add(note);
   }
   let verdict = `${name(a)}, ${name(b)} linked; ${name(apart)} concurrent`;
   if (!linked(v, a, b)) verdict = `${name(a)} and ${name(b)} are still concurrent`;
