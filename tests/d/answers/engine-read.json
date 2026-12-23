@@ -1,0 +1,57 @@
+{
+ "samples": [
+  {
+   "case": "engine-read-01",
+   "answer": {
+    "parts": [
+     [
+      "root",
+      "in2",
+      "lf3"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "engine-read-er-read-everything",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f2",
+      "f1"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "engine-read-er-read-everything",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f3",
+      "f2",
+      "f1"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "engine-read-er-deleted-on-top",
+   "answer": {
+    "parts": [
+     [
+      "mem",
+      "f3",
+      "f1"
+     ]
+    ]
+   },
+   "correct": false
+  }
+ ]
+}

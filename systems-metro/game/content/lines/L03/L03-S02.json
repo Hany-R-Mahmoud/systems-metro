@@ -3,10 +3,9 @@
   "card": {
     "points": [
       "A balancer needs a rule for who gets the next request. Round robin is the simplest: servers take turns in list order.",
-      "After the last server the turn goes back to the first, however busy any of them is.",
+      "After the last server the turn goes back to the first.",
       "Weights give stronger servers more turns. A server's share is its weight divided by the total of all weights.",
-      "Set a server's weight to 0 and it is never given a turn.",
-      "Turns count requests, not work, so a server stuck on slow ones still gets its next turn."
+      "Set a server's weight to 0 and it is never given a turn."
     ],
     "diagram": {
       "nodes": [

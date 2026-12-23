@@ -1,0 +1,113 @@
+{
+ "family": "engine-write",
+ "answers": [
+  {
+   "id": "engine-write-01",
+   "answer": {
+    "pages": 17,
+    "files": 3,
+    "left": 2
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-ew-exact-fill",
+   "answer": {
+    "pages": 20,
+    "files": 4,
+    "left": 0
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-ew-round-up",
+   "answer": {
+    "pages": 23,
+    "files": 3,
+    "left": 5
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-04",
+   "answer": {
+    "pages": 9,
+    "files": 2,
+    "left": 1
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-05",
+   "answer": {
+    "pages": 31,
+    "files": 3,
+    "left": 7
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-06",
+   "answer": {
+    "pages": 40,
+    "files": 4,
+    "left": 0
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-07",
+   "answer": {
+    "pages": 7,
+    "files": 0,
+    "left": 7
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-08",
+   "answer": {
+    "pages": 29,
+    "files": 4,
+    "left": 1
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  },
+  {
+   "id": "engine-write-09",
+   "answer": {
+    "pages": 12,
+    "files": 4,
+    "left": 0
+   },
+   "rules": [
+    "K518",
+    "K519"
+   ]
+  }
+ ]
+}

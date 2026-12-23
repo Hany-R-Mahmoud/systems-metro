@@ -1,0 +1,46 @@
+{
+ "samples": [
+  {
+   "case": "store-match-01",
+   "answer": {
+    "t1": "kv",
+    "t2": "doc",
+    "t3": "col",
+    "t4": "graph"
+   },
+   "correct": true
+  },
+  {
+   "case": "store-match-sm-relation-so-graph",
+   "answer": {
+    "t1": "doc",
+    "t2": "kv",
+    "t3": "graph",
+    "t4": "doc",
+    "t5": "col"
+   },
+   "correct": true
+  },
+  {
+   "case": "store-match-sm-relation-so-graph",
+   "answer": {
+    "t1": "graph",
+    "t2": "doc",
+    "t3": "graph",
+    "t4": "doc",
+    "t5": "col"
+   },
+   "correct": false
+  },
+  {
+   "case": "store-match-01",
+   "answer": {
+    "t1": "doc",
+    "t2": "doc",
+    "t3": "col",
+    "t4": "graph"
+   },
+   "correct": false
+  }
+ ]
+}

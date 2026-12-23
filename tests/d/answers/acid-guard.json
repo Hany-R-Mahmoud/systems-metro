@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"ag-01","answer":{"t1":"c","t2":"a","t3":"d","t4":"i"},"correct":true},
+  {"case":"ag-crash-either-side","answer":{"t1":"a","t2":"d","t3":"a","t4":"d","t5":"c"},"correct":true},
+  {"case":"ag-rule-refusal","answer":{"t1":"a","t2":"a","t3":"a","t4":"i","t5":"a"},"correct":false},
+  {"case":"ag-crash-either-side","answer":{"t1":"d","t2":"d","t3":"d","t4":"d","t5":"c"},"correct":false}
+ ]
+}
