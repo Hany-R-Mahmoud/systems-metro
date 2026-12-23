@@ -6,8 +6,7 @@
    "Key-value: a known key leads to one value, usually handled as a whole.",
    "Document: records with nested fields that can differ, searchable by those fields.",
    "Column-family: large, sparse rows, read one group of columns at a time.",
-   "Graph: things and the links between them, for questions that follow links step after step.",
-   "Similar-sounding data can need different stores. Judge the question asked of it, not its name."
+   "Graph: things and the links between them, for questions that follow links step after step."
   ],
   "diagram": {
    "nodes": [

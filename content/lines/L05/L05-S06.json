@@ -6,8 +6,7 @@
    "A B-tree walks down to the leaf page for a key and changes that page where it is.",
    "An LSM-tree logs a write, keeps it in memory in key order, and later writes a new file.",
    "An LSM read may look in several places. The newest entry for a key decides, deletions too.",
-   "A Bloom filter lets a read skip a file that lacks the key. A possible match still needs a look.",
-   "Don't assume a write edits an old file, or that a read has to open every file."
+   "A Bloom filter lets a read skip a file that lacks the key. A possible match still needs a look."
   ],
   "diagram": {
    "nodes": [

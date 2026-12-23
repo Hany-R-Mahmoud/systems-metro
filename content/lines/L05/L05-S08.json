@@ -6,8 +6,7 @@
    "The log record reaches disk before the changed data may be written to the data files.",
    "A normal commit reports success only once its log records are safely on disk.",
    "After a crash, recovery redoes the logged changes, starting from the last checkpoint.",
-   "Asynchronous commit answers sooner, but a crash can lose transactions already reported.",
-   "To know what survives, follow what reached disk before the crash, not what the client heard."
+   "An asynchronous commit reports success before its log records reach the disk."
   ],
   "diagram": {
    "nodes": [

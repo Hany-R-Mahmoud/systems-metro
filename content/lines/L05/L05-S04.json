@@ -6,8 +6,7 @@
    "A dirty read sees uncommitted data. By the SQL standard, Read Committed and above forbid it.",
    "A nonrepeatable read finds a row changed on a second look. Repeatable Read and above forbid it.",
    "A phantom changes which rows a search returns. By the standard only Serializable is sure to stop it.",
-   "In PostgreSQL, Read Committed takes a new view per query; Repeatable Read keeps its first one.",
-   "Look at when each view was taken, not only at when the other change was made."
+   "In PostgreSQL, Read Committed takes a new view per query; Repeatable Read keeps its first one."
   ],
   "diagram": {
    "nodes": [
