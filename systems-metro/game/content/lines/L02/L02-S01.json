@@ -6,8 +6,7 @@
    "GET reads the thing at the path and DELETE removes it. The path needs no action word.",
    "POST hands data to the target to handle. To add an item when the server is to pick the address, POST to the collection.",
    "PUT stores what you send at the exact address you name, replacing whatever was there.",
-   "PATCH sends changes to an item that already exists. In this game, what you leave out stays as it was.",
-   "A common mistake is to pick a method without asking who chooses the address, or whether all of the item is sent or a part."
+   "PATCH sends changes to an item that already exists. In this game, what you leave out stays as it was."
   ],
   "diagram": {
    "nodes": [

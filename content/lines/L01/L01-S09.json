@@ -7,7 +7,7 @@
    "A CDN node uses the same test on its own copy before it asks the web server.",
    "To reach a server the browser needs its address, from a record still within its TTL or from a resolver.",
    "A new HTTPS connection needs TCP and TLS setup (QUIC does both together). An open one is reused.",
-   "The page names more files, such as style sheets. A copy whose age just reached its limit is no longer fresh."
+   "The page names more files, such as style sheets, and the browser needs those too."
   ],
   "diagram": {
    "nodes": [
