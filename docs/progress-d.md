@@ -17,8 +17,13 @@
 - 2026-12-23: line 1 rules (K101 to K132), nine cards and designs committed on `d/L01`. `answer.js` isn't built yet: the `judge` part of the check comes last (dispatcher).
 - 2026-12-23: check tool and gold families done: `node tests/d/check.mjs` 4 families, 41 cases, 800 seeds, 0 failures (re-run by the lead). `judge` and `check-view` parts print SKIPPED until lead B's files are on `main`.
 - 2026-12-23: line 2 rules (K201 to K231), nine cards and eleven family designs committed on `d/L02`.
+- 2026-12-23: line 3 rules (K301 to K323), eight cards and twelve designs committed on `d/L03`; goals of L03-S04 and L03-S08 corrected in `titles.json`.
+- 2026-12-23: line 4 families written (8 families, 77 cases, 1600 seeds), views judged with lead B's `answer.js`. Line 1 families a written (5).
 
 ## Rounds
+- L04: rules 1, families 1.
+- L01: rules 1, families 1.
+- L02, L03: rules 1.
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -36,9 +41,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Running: L04 families a and b; L01 families a and b; rules and cards for L03.
-- Waiting for slots: L02 families a (design sections 1 to 6, `d-content-L02`) and b (7 to 11, `d-content-L02b`); L04 reviewers as soon as both L04 family sets are in.
+- Running: L04 fact and originality reviews (`d-content-L04`), L02 families a and b, L01 families b.
+- Waiting for slots, in this order: L04 fix, L03 families a (S01 to S03 and `sticky-cookie`, `d-content-L03`) and b (`hash-route`, S05 to S08, `d-content-L03b`), L01 reviews, L02 reviews, then rules for lines 5, 6, 7.
 - Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`. Line 4 goes first at every step.
-- Views are tested with `judge` when lead B's `game/src/play/answer.js` is on `main`.
+- Not run yet: `tests/b/check-view.mjs` (lead B hasn't merged it).
 - Amendment 2: lead C writes the `rush-hour` stations, cards included.
-- Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: none.
+- Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: gold families.
