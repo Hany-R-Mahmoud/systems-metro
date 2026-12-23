@@ -334,3 +334,84 @@ test('a name of up to 12 characters is whole in its node, with 3 to 7 nodes', as
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+const hub = () => JSON.parse(readFileSync(new URL('./views/quorum-copies.diagram.json', import.meta.url), 'utf8'));
+// node ids in reading order, by the rows and columns they stand in
+const picture = (page) => page.evaluate(() => {
+  const nodes = [...window.host.querySelectorAll('.sm-board-node')].map((n) => [n.dataset.id, parseFloat(n.style.left), parseFloat(n.style.top)]);
+  const rank = (i) => { const all = [...new Set(nodes.map((n) => Math.round(n[i])))].sort((a, b) => a - b); return (v) => all.indexOf(Math.round(v)); };
+  const [col, row] = [rank(1), rank(2)];
+  return nodes.map(([id, x, y]) => `${id}:${col(x)},${row(y)}`).sort().join(' ');
+});
+const resize = (page, width, height) => page.evaluate(async ([width, height]) => {
+  window.host.style.width = `${width}px`;
+  window.host.style.height = `${height}px`;
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+}, [width, height]);
+
+test('a mounted board keeps its arrangement while it fits, and picks another when it does not', async () => {
+  const { page, errors } = await open({ width: 800, height: 700 });
+  await mount(page, hub(), { interactive: true }, [358, 360]);
+  const first = await picture(page);
+  for (const [width, height] of [[358, 340], [358, 420], [390, 400], [358, 360]]) {
+    await resize(page, width, height);
+    assert.equal(await picture(page), first, `${width}x${height}`);
+  }
+  await resize(page, 640, 150);
+  assert.notEqual(await picture(page), first, 'too low for the rows it had');
+  // another diagram is arranged afresh
+  await resize(page, 358, 420);
+  await page.evaluate((d) => window.board.setState({ diagram: d }), DIAGRAMS.chain3);
+  assert.equal(await picture(page), 'app:0,1 cache:0,2 lb:0,0');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('a link name stays, a selection ring covers no name, a walk badge stays off the nodes', async () => {
+  const { page, errors } = await open();
+  // the board of line 4 on a small phone
+  const rush = {
+    nodes: [{ id: 'client', piece: 'client', label: 'Users' }, { id: 'app', piece: 'service', label: 'App servers' },
+      { id: 'cache', piece: 'cache', label: 'Cache' }, { id: 'db', piece: 'database', label: 'Database' }],
+    links: [{ from: 'client', to: 'app', label: 'request' }, { from: 'app', to: 'cache', label: 'read' }, { from: 'app', to: 'db', label: 'miss' }],
+  };
+  // boxes of `what` that lie over a node, or over the ring of a selected one
+  const covered = (what) => page.evaluate((what) => {
+    const nodes = [...window.host.querySelectorAll('.sm-board-node')];
+    return [...window.host.querySelectorAll(what)].flatMap((el) => {
+      const a = el.getBoundingClientRect();
+      return nodes.filter((n) => {
+        const r = n.getBoundingClientRect();
+        const ring = n.classList.contains('is-selected') ? 7 : 0;
+        return a.right > r.left - ring + 0.5 && a.left < r.right + ring - 0.5 && a.bottom > r.top - ring + 0.5 && a.top < r.bottom + ring - 0.5;
+      }).map((n) => `${el.textContent} on ${n.dataset.id}`);
+    });
+  }, what);
+  // build/ lets its board be lower than 220 px
+  await page.addStyleTag({ content: '.sm-board { min-height: 0 }' });
+  await mount(page, rush, { interactive: true }, [310, 181]);
+  assert.deepEqual(await page.locator('.sm-board-link-name').allTextContents(), ['request', 'read', 'miss']);
+  assert.deepEqual(await covered('.sm-board-link-name'), []);
+  await page.evaluate(() => window.board.destroy());
+
+  const zoned = {
+    nodes: ['shop', 'bill', 'stock', 'search'].map((id) => ({ id, piece: 'service', label: id })),
+    zones: [{ id: 'one', label: 'App 1', nodes: ['shop', 'bill', 'stock'] }, { id: 'two', label: 'App 2', nodes: ['search'] }],
+  };
+  for (const size of [[358, 616], [326, 392]]) {
+    await mount(page, zoned, { interactive: true }, size);
+    await page.evaluate(() => window.board.setState({ selected: ['shop', 'search'] }));
+    assert.deepEqual(await covered('.sm-board-zone-name'), [], size.join('x'));
+    await page.evaluate(() => { window.board.destroy(); window.host.remove(); });
+  }
+
+  const json = (path) => JSON.parse(readFileSync(new URL(`../../content/families/${path}`, import.meta.url), 'utf8'));
+  const { bindView } = await import('../../systems-metro/game/src/play/answer.js');
+  const fan = bindView(json('event-fanout/family.json'), json('event-fanout/cases.json').cases[0]).diagram;
+  await mount(page, fan, { interactive: true }, [326, 340]);
+  await page.evaluate(() => window.board.setState({ path: ['pub', 'topic', 'q-mail', 'mail'] }));
+  assert.equal(await page.locator('.sm-board-step').count(), 3);
+  assert.deepEqual(await covered('.sm-board-step'), []);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
