@@ -1,0 +1,36 @@
+{
+ "samples": [
+  {
+   "case": "quorum-size-02",
+   "answer": {
+    "need": 4,
+    "more": 1
+   },
+   "correct": true
+  },
+  {
+   "case": "quorum-size-03",
+   "answer": {
+    "need": 3,
+    "more": 0
+   },
+   "correct": true
+  },
+  {
+   "case": "quorum-size-02",
+   "answer": {
+    "need": 3,
+    "more": 2
+   },
+   "correct": false
+  },
+  {
+   "case": "quorum-size-04",
+   "answer": {
+    "need": 3,
+    "more": 2
+   },
+   "correct": false
+  }
+ ]
+}

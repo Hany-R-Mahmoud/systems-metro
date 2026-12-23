@@ -1,0 +1,125 @@
+{
+ "family": "split-sides",
+ "answers": [
+  {
+   "id": "split-sides-01",
+   "answer": {
+    "i1": "a",
+    "i2": "b",
+    "i3": "a",
+    "i4": "b",
+    "i5": "b",
+    "i6": "neither"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-02",
+   "answer": {
+    "i1": "neither",
+    "i2": "a",
+    "i3": "b",
+    "i4": "neither",
+    "i5": "neither",
+    "i6": "neither"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-03",
+   "answer": {
+    "i1": "neither",
+    "i2": "a",
+    "i3": "neither",
+    "i4": "b",
+    "i5": "neither",
+    "i6": "a"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-04",
+   "answer": {
+    "i1": "a",
+    "i2": "b",
+    "i3": "neither",
+    "i4": "neither",
+    "i5": "a",
+    "i6": "neither"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-05",
+   "answer": {
+    "i1": "neither",
+    "i2": "a",
+    "i3": "b",
+    "i4": "neither",
+    "i5": "b",
+    "i6": "a"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-06",
+   "answer": {
+    "i1": "a",
+    "i2": "neither",
+    "i3": "b",
+    "i4": "a",
+    "i5": "neither",
+    "i6": "neither"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-07",
+   "answer": {
+    "i1": "b",
+    "i2": "a",
+    "i3": "neither",
+    "i4": "b",
+    "i5": "neither",
+    "i6": "neither"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  },
+  {
+   "id": "split-sides-08",
+   "answer": {
+    "i1": "neither",
+    "i2": "b",
+    "i3": "neither",
+    "i4": "a",
+    "i5": "neither",
+    "i6": "b"
+   },
+   "rules": [
+    "K818",
+    "K817"
+   ]
+  }
+ ]
+}
