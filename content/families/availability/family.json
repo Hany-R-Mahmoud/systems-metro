@@ -3,6 +3,7 @@
  "template": "dial",
  "rules": ["K7", "K8"],
  "replay": "A seed varies 1 to 4 stages, 1 to 3 copies per stage, availabilities from 0.9 to 0.9999 and the target, including a target equal to the result.",
+ "levels": "3 or 4 stages, single and copied, and a result within 0.005 of the target.",
  "view": {
   "ask": "Set the availability of the whole system to 4 places. Does it meet the target?",
   "facts": [{ "label": "Target", "value": "$.target" }],

@@ -10,7 +10,6 @@
   "strips": [{ "label": "Reads, first to last", "items": { "$each": "$.accesses", "item": { "label": "$item" } } }],
   "items": { "$each": { "$unique": "$.accesses" }, "item": { "id": "$item", "label": "$item" } },
   "parts": [{ "label": "Leaves", "ordered": true, "repeat": true }],
-  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"] },
   "expect": { "parts": ["$solved.evicted"] }
  }
 }
