@@ -48,3 +48,25 @@ The owner approved the concept at `9582754` with the words "اعتمد الثل�
 3. **Harder cases on a revisit.** `generate(seed, tag, level)` takes an optional `level`: 0 or missing for a retry, 1 when the player reopens a finished station. At level 1 the case is harder than the station's first case: a limit changes as well as the values, and for `build` families one target is tighter or the load is higher. A family that has nothing to tighten may ignore `level`. The shell passes it.
 4. **Card into board.** The card draws its diagram with `mountBoard` and `interactive: false`; on Start the same diagram becomes the play board. Leads A and B agree the hand-over in `docs/template-views.md`.
 5. **Scope note.** Lead D lists the stations that get a cause step in `docs/plan-d.md` and reports the count. Cause steps come after a line's call steps pass review, never before.
+
+## Amendment 5, 2026-12-23, second image batch
+
+The owner found the first 19 images too few and shown in too few places, and chose a second batch of 154 images ("الكبيرة 154 صورة"). The prompts and the full file list are in the package: `visual-assets-prompt-2.md`, beside `visual-assets-prompt.md`. Lead A wires them; no other lead has work from this amendment.
+
+| Files | Count | Shown |
+|---|---|---|
+| `station-L<nn>-S<nn>` | 114 | On the station's sign (the card) and beside the station's name in the line's station list |
+| `line-banner-<nn>` | 13 | A 3:1 strip at the top of the line's page |
+| `line-end-<nn>` | 13 | The line complete card of that line |
+| `conductor-wave`, `-point`, `-cheer`, `-oops`, `-think`, `-rest` | 6 | Welcome; how-to panels; ruling when right; ruling when wrong; empty and loading states; offline screen and install prompt |
+| `play-workshop`, `play-journey` | 2 | Opening card of a Diagram Workshop or Request Journey challenge |
+| `howto-1`, `howto-2`, `howto-3` | 3 | Three how-to-play panels on the first visit, reachable again from the menu |
+| `network-complete` | 1 | Card shown when all thirteen lines are finished |
+| `offline`, `empty` | 2 | First open without a connection; empty states |
+
+1. **Missing pictures never show a grey shape here.** A batch 2 picture that has not arrived leaves no slot at all, and the screen lays out as if the slot did not exist. Fallbacks: `line-end-<nn>` falls back to `line-end`; `play-workshop` and `play-journey` fall back to the line's picture. Grey shapes stay only for the first 19. Batch 2 is never a blocker for a gate or for the full verification.
+2. **Where pictures may not go.** Nothing sits behind the work board, and nothing is drawn over a picture. The Conductor appears beside a ruling only after the replay has ended, never during an attempt, and never gives a hint.
+3. **Sizes.** The dispatcher converts and commits: station pictures 512×512, poses 768×768, cards 1200×900, banners cropped from the middle to 1536×512, all WebP in `systems-metro/game/art/` under the same names. Originals go to `assets/owner/`. The dispatcher then runs the build tool, which writes the picture list.
+4. **Words for pictures.** Every picture here is decoration: empty `alt`. The station's name and the ruling's words carry the meaning.
+5. **Offline.** The first 19 pictures, the poses and the how-to panels are saved at install. Station pictures, banners and line-end cards are saved when their line is first opened, so the install stays small.
+6. **Data-driven.** Pictures are found by file name from the picture list; a station's picture is `station-<station id>`. No station file names a picture.
