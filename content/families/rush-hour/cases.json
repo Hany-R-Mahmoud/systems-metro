@@ -1,0 +1,403 @@
+{
+ "family": "rush-hour",
+ "replay": "Vary requests per second, part capacities, latencies, unit costs, the hit ratio, the targets and the build.",
+ "model": "See data/contract.md, Build Under Load model. Read traffic only, steady state.",
+ "cases": [
+  {
+   "id": "rush-no-cache-under",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 40,
+     "budget": 520,
+     "availability": "0.999"
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "dbNodes": 2,
+    "cache": false
+   }
+  },
+  {
+   "id": "rush-no-cache-sized",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 40,
+     "budget": 520,
+     "availability": "0.999"
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "dbNodes": 5,
+    "cache": false
+   }
+  },
+  {
+   "id": "rush-cache-pass",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 40,
+     "budget": 520,
+     "availability": "0.999"
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "dbNodes": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "rush-cache-one-db",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 40,
+     "budget": 520,
+     "availability": "0.999"
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "dbNodes": 1,
+    "cache": true
+   }
+  },
+  {
+   "id": "rush-too-few-app",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 40,
+     "budget": 520,
+     "availability": "0.999"
+    }
+   },
+   "build": {
+    "appServers": 3,
+    "dbNodes": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "rush-over-budget",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 40,
+     "budget": 520,
+     "availability": "0.999"
+    }
+   },
+   "build": {
+    "appServers": 6,
+    "dbNodes": 3,
+    "cache": true
+   }
+  },
+  {
+   "id": "rush-spike-pass",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 6000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 35,
+     "budget": 1100,
+     "availability": "0.9999"
+    }
+   },
+   "build": {
+    "appServers": 12,
+    "dbNodes": 3,
+    "cache": true
+   }
+  },
+  {
+   "id": "rush-spike-two-db",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 6000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 35,
+     "budget": 1100,
+     "availability": "0.9999"
+    }
+   },
+   "build": {
+    "appServers": 12,
+    "dbNodes": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "rush-spike-no-cache",
+   "tag": "rush-hour",
+   "rules": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12"
+   ],
+   "synthetic": true,
+   "ask": "Does this build carry the load within the latency, availability and budget targets?",
+   "scenario": {
+    "requestsPerSecond": 6000,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 20,
+     "unitCost": 40,
+     "availability": "0.99"
+    },
+    "db": {
+     "capacityRps": 400,
+     "latencyMs": 50,
+     "unitCost": 120,
+     "availability": "0.99"
+    },
+    "cache": {
+     "hitRatio": "0.8",
+     "latencyMs": 2,
+     "unitCost": 60
+    },
+    "targets": {
+     "meanLatencyMs": 35,
+     "budget": 1100,
+     "availability": "0.9999"
+    }
+   },
+   "build": {
+    "appServers": 12,
+    "dbNodes": 5,
+    "cache": false
+   }
+  }
+ ]
+}
