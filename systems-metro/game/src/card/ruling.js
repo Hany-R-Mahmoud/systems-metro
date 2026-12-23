@@ -1,13 +1,19 @@
 import { make, button, heading, sourceLink } from './card.js';
+import { markIcon } from '../play/frame.js';
 
 export function mountRuling(el, { t, outcome, rules = [], sources = [], simplified, last, pose, onRetry, onNext }) {
   const root = make('section', 'sm-ruling');
   const head = make('div', 'sm-ruling-head');
   if (pose) head.append(pose);
-  head.append(heading('h2', 'sm-ruling-verdict', outcome.ok ? t('ruling.ok', 'That holds.') : t('ruling.no', 'Not this time.')));
+  const verdict = heading('h2', 'sm-ruling-verdict', outcome.ok ? t('ruling.ok', 'That holds.') : t('ruling.no', 'Not this time.'));
+  const mark = markIcon(Boolean(outcome.ok));
+  mark.setAttribute('aria-hidden', 'true'); // the words already say it
+  verdict.prepend(mark);
+  head.append(verdict);
   root.append(head);
 
   const scroll = make('div', 'sm-ruling-scroll');
+  if (simplified) scroll.append(make('p', 'sm-ruling-model', t('model.label', 'Simplified model')));
   for (const rule of rules) {
     const item = make('div', 'sm-ruling-rule');
     item.append(make('p', '', rule.statement), sourceLink('sm-ruling-link', sources.find(s => s?.id === rule.sourceId)));
@@ -18,7 +24,6 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
     notes.append(...outcome.notes.map(note => make('li', '', note)));
     scroll.append(notes);
   }
-  if (simplified) scroll.append(make('p', 'sm-ruling-model', t('model.label', 'Simplified model')));
   if (outcome.ok && last) scroll.append(make('p', '', t('ruling.stationDone', 'This station is done.')));
 
   root.append(scroll, outcome.ok
