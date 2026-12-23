@@ -1,0 +1,678 @@
+{
+ "family": "vector-stamp",
+ "replay": "A seed varies all nine counts, the sender and the receiver.",
+ "cases": [
+  {
+   "id": "vector-stamp-01",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     3,
+     1,
+     0
+    ],
+    "Q": [
+     1,
+     4,
+     2
+    ],
+    "R": [
+     0,
+     0,
+     5
+    ]
+   },
+   "from": "P",
+   "to": "Q",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[3,1,0]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[1,4,2]"
+     },
+     {
+      "label": "R holds",
+      "value": "[0,0,5]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "P sends to Q"
+     },
+     {
+      "label": "Q receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 0
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 1
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "Tempting mistake: copying the message's vector, or leaving out the receiver's own step."
+  },
+  {
+   "id": "vector-stamp-02",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     5,
+     2,
+     1
+    ],
+    "Q": [
+     2,
+     6,
+     4
+    ],
+    "R": [
+     3,
+     3,
+     7
+    ]
+   },
+   "from": "Q",
+   "to": "P",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[5,2,1]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[2,6,4]"
+     },
+     {
+      "label": "R holds",
+      "value": "[3,3,7]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Q sends to P"
+     },
+     {
+      "label": "P receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 0
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 0
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "Each side is ahead somewhere."
+  },
+  {
+   "id": "vector-stamp-03",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     2,
+     0,
+     1
+    ],
+    "Q": [
+     0,
+     3,
+     6
+    ],
+    "R": [
+     0,
+     0,
+     6
+    ]
+   },
+   "from": "P",
+   "to": "Q",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[2,0,1]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[0,3,6]"
+     },
+     {
+      "label": "R holds",
+      "value": "[0,0,6]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "P sends to Q"
+     },
+     {
+      "label": "Q receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 1
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 0
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "Boundary: the receiver already holds the larger third count."
+  },
+  {
+   "id": "vector-stamp-04",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     1,
+     0,
+     0
+    ],
+    "Q": [
+     0,
+     0,
+     0
+    ],
+    "R": [
+     0,
+     0,
+     2
+    ]
+   },
+   "from": "P",
+   "to": "Q",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[1,0,0]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[0,0,0]"
+     },
+     {
+      "label": "R holds",
+      "value": "[0,0,2]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "P sends to Q"
+     },
+     {
+      "label": "Q receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 1
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 1
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 1
+     }
+    ]
+   },
+   "note": "Some counts stay at zero."
+  },
+  {
+   "id": "vector-stamp-05",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     7,
+     2,
+     3
+    ],
+    "Q": [
+     1,
+     5,
+     0
+    ],
+    "R": [
+     4,
+     1,
+     4
+    ]
+   },
+   "from": "R",
+   "to": "Q",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[7,2,3]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[1,5,0]"
+     },
+     {
+      "label": "R holds",
+      "value": "[4,1,4]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "R sends to Q"
+     },
+     {
+      "label": "Q receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 0
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 0
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "The third process sends."
+  },
+  {
+   "id": "vector-stamp-06",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     6,
+     6,
+     2
+    ],
+    "Q": [
+     2,
+     8,
+     2
+    ],
+    "R": [
+     1,
+     4,
+     9
+    ]
+   },
+   "from": "R",
+   "to": "P",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[6,6,2]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[2,8,2]"
+     },
+     {
+      "label": "R holds",
+      "value": "[1,4,9]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "R sends to P"
+     },
+     {
+      "label": "P receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 0
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 0
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "A count with two digits."
+  },
+  {
+   "id": "vector-stamp-07",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     4,
+     0,
+     0
+    ],
+    "Q": [
+     3,
+     9,
+     5
+    ],
+    "R": [
+     2,
+     2,
+     8
+    ]
+   },
+   "from": "P",
+   "to": "Q",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[4,0,0]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[3,9,5]"
+     },
+     {
+      "label": "R holds",
+      "value": "[2,2,8]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "P sends to Q"
+     },
+     {
+      "label": "Q receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 1
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 1
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "The receiver is ahead in every place but the sender's."
+  },
+  {
+   "id": "vector-stamp-08",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "P": [
+     9,
+     1,
+     0
+    ],
+    "Q": [
+     5,
+     4,
+     3
+    ],
+    "R": [
+     0,
+     1,
+     6
+    ]
+   },
+   "from": "Q",
+   "to": "R",
+   "board": {
+    "facts": [
+     {
+      "label": "P holds",
+      "value": "[9,1,0]"
+     },
+     {
+      "label": "Q holds",
+      "value": "[5,4,3]"
+     },
+     {
+      "label": "R holds",
+      "value": "[0,1,6]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Q sends to R"
+     },
+     {
+      "label": "R receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-P",
+      "label": "Send: P count",
+      "start": 0
+     },
+     {
+      "id": "s-Q",
+      "label": "Send: Q count",
+      "start": 0
+     },
+     {
+      "id": "s-R",
+      "label": "Send: R count",
+      "start": 0
+     },
+     {
+      "id": "r-P",
+      "label": "Receive: P count",
+      "start": 0
+     },
+     {
+      "id": "r-Q",
+      "label": "Receive: Q count",
+      "start": 0
+     },
+     {
+      "id": "r-R",
+      "label": "Receive: R count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "The message is ahead in two places."
+  }
+ ]
+}

@@ -1,0 +1,596 @@
+{
+ "family": "lamport-order",
+ "replay": "A seed varies the ranking of the processes and the number of every event.",
+ "cases": [
+  {
+   "id": "lamport-order-01",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Q",
+    "R",
+    "P"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "P",
+     "stamp": 3
+    },
+    {
+     "id": "b",
+     "proc": "Q",
+     "stamp": 1
+    },
+    {
+     "id": "c",
+     "proc": "R",
+     "stamp": 5
+    },
+    {
+     "id": "d",
+     "proc": "Q",
+     "stamp": 3
+    },
+    {
+     "id": "e",
+     "proc": "P",
+     "stamp": 7
+    }
+   ],
+   "board": {
+    "ties": "Q, then R, then P",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: P number 3"
+     },
+     {
+      "id": "b",
+      "label": "b: Q number 1"
+     },
+     {
+      "id": "c",
+      "label": "c: R number 5"
+     },
+     {
+      "id": "d",
+      "label": "d: Q number 3"
+     },
+     {
+      "id": "e",
+      "label": "e: P number 7"
+     }
+    ]
+   },
+   "note": "One pair of equal numbers."
+  },
+  {
+   "id": "lamport-order-02",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "R",
+    "P",
+    "Q"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "P",
+     "stamp": 4
+    },
+    {
+     "id": "b",
+     "proc": "Q",
+     "stamp": 2
+    },
+    {
+     "id": "c",
+     "proc": "R",
+     "stamp": 4
+    },
+    {
+     "id": "d",
+     "proc": "P",
+     "stamp": 1
+    },
+    {
+     "id": "e",
+     "proc": "Q",
+     "stamp": 4
+    },
+    {
+     "id": "f",
+     "proc": "R",
+     "stamp": 6
+    }
+   ],
+   "board": {
+    "ties": "R, then P, then Q",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: P number 4"
+     },
+     {
+      "id": "b",
+      "label": "b: Q number 2"
+     },
+     {
+      "id": "c",
+      "label": "c: R number 4"
+     },
+     {
+      "id": "d",
+      "label": "d: P number 1"
+     },
+     {
+      "id": "e",
+      "label": "e: Q number 4"
+     },
+     {
+      "id": "f",
+      "label": "f: R number 6"
+     }
+    ]
+   },
+   "note": "Boundary: three events share a number."
+  },
+  {
+   "id": "lamport-order-03",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "P",
+    "R",
+    "Q"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Q",
+     "stamp": 2
+    },
+    {
+     "id": "b",
+     "proc": "R",
+     "stamp": 2
+    },
+    {
+     "id": "c",
+     "proc": "P",
+     "stamp": 5
+    },
+    {
+     "id": "d",
+     "proc": "Q",
+     "stamp": 5
+    },
+    {
+     "id": "e",
+     "proc": "R",
+     "stamp": 9
+    },
+    {
+     "id": "f",
+     "proc": "P",
+     "stamp": 1
+    }
+   ],
+   "board": {
+    "ties": "P, then R, then Q",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Q number 2"
+     },
+     {
+      "id": "b",
+      "label": "b: R number 2"
+     },
+     {
+      "id": "c",
+      "label": "c: P number 5"
+     },
+     {
+      "id": "d",
+      "label": "d: Q number 5"
+     },
+     {
+      "id": "e",
+      "label": "e: R number 9"
+     },
+     {
+      "id": "f",
+      "label": "f: P number 1"
+     }
+    ]
+   },
+   "note": "Two pairs of equal numbers."
+  },
+  {
+   "id": "lamport-order-04",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Q",
+    "P",
+    "R"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "R",
+     "stamp": 8
+    },
+    {
+     "id": "b",
+     "proc": "P",
+     "stamp": 8
+    },
+    {
+     "id": "c",
+     "proc": "Q",
+     "stamp": 8
+    },
+    {
+     "id": "d",
+     "proc": "R",
+     "stamp": 3
+    },
+    {
+     "id": "e",
+     "proc": "P",
+     "stamp": 6
+    },
+    {
+     "id": "f",
+     "proc": "Q",
+     "stamp": 12
+    }
+   ],
+   "board": {
+    "ties": "Q, then P, then R",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: R number 8"
+     },
+     {
+      "id": "b",
+      "label": "b: P number 8"
+     },
+     {
+      "id": "c",
+      "label": "c: Q number 8"
+     },
+     {
+      "id": "d",
+      "label": "d: R number 3"
+     },
+     {
+      "id": "e",
+      "label": "e: P number 6"
+     },
+     {
+      "id": "f",
+      "label": "f: Q number 12"
+     }
+    ]
+   },
+   "note": "Tempting mistake: settling equal numbers by name or by place in the list."
+  },
+  {
+   "id": "lamport-order-05",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "R",
+    "Q",
+    "P"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "R",
+     "stamp": 7
+    },
+    {
+     "id": "b",
+     "proc": "P",
+     "stamp": 2
+    },
+    {
+     "id": "c",
+     "proc": "Q",
+     "stamp": 4
+    },
+    {
+     "id": "d",
+     "proc": "P",
+     "stamp": 9
+    },
+    {
+     "id": "e",
+     "proc": "R",
+     "stamp": 1
+    }
+   ],
+   "board": {
+    "ties": "R, then Q, then P",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: R number 7"
+     },
+     {
+      "id": "b",
+      "label": "b: P number 2"
+     },
+     {
+      "id": "c",
+      "label": "c: Q number 4"
+     },
+     {
+      "id": "d",
+      "label": "d: P number 9"
+     },
+     {
+      "id": "e",
+      "label": "e: R number 1"
+     }
+    ]
+   },
+   "note": "No two numbers are equal."
+  },
+  {
+   "id": "lamport-order-06",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Q",
+    "R",
+    "P"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "P",
+     "stamp": 1
+    },
+    {
+     "id": "b",
+     "proc": "Q",
+     "stamp": 4
+    },
+    {
+     "id": "c",
+     "proc": "R",
+     "stamp": 1
+    },
+    {
+     "id": "d",
+     "proc": "P",
+     "stamp": 4
+    },
+    {
+     "id": "e",
+     "proc": "Q",
+     "stamp": 2
+    },
+    {
+     "id": "f",
+     "proc": "R",
+     "stamp": 4
+    },
+    {
+     "id": "g",
+     "proc": "P",
+     "stamp": 6
+    }
+   ],
+   "board": {
+    "ties": "Q, then R, then P",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: P number 1"
+     },
+     {
+      "id": "b",
+      "label": "b: Q number 4"
+     },
+     {
+      "id": "c",
+      "label": "c: R number 1"
+     },
+     {
+      "id": "d",
+      "label": "d: P number 4"
+     },
+     {
+      "id": "e",
+      "label": "e: Q number 2"
+     },
+     {
+      "id": "f",
+      "label": "f: R number 4"
+     },
+     {
+      "id": "g",
+      "label": "g: P number 6"
+     }
+    ]
+   },
+   "note": "Seven events with two groups of equal numbers."
+  },
+  {
+   "id": "lamport-order-07",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "P",
+    "Q",
+    "R"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "R",
+     "stamp": 2
+    },
+    {
+     "id": "b",
+     "proc": "Q",
+     "stamp": 6
+    },
+    {
+     "id": "c",
+     "proc": "P",
+     "stamp": 6
+    },
+    {
+     "id": "d",
+     "proc": "R",
+     "stamp": 5
+    },
+    {
+     "id": "e",
+     "proc": "Q",
+     "stamp": 3
+    }
+   ],
+   "board": {
+    "ties": "P, then Q, then R",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: R number 2"
+     },
+     {
+      "id": "b",
+      "label": "b: Q number 6"
+     },
+     {
+      "id": "c",
+      "label": "c: P number 6"
+     },
+     {
+      "id": "d",
+      "label": "d: R number 5"
+     },
+     {
+      "id": "e",
+      "label": "e: Q number 3"
+     }
+    ]
+   },
+   "note": "A ranking that happens to match the names."
+  },
+  {
+   "id": "lamport-order-08",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "R",
+    "P",
+    "Q"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Q",
+     "stamp": 10
+    },
+    {
+     "id": "b",
+     "proc": "P",
+     "stamp": 10
+    },
+    {
+     "id": "c",
+     "proc": "R",
+     "stamp": 11
+    },
+    {
+     "id": "d",
+     "proc": "Q",
+     "stamp": 9
+    },
+    {
+     "id": "e",
+     "proc": "P",
+     "stamp": 12
+    },
+    {
+     "id": "f",
+     "proc": "R",
+     "stamp": 9
+    }
+   ],
+   "board": {
+    "ties": "R, then P, then Q",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Q number 10"
+     },
+     {
+      "id": "b",
+      "label": "b: P number 10"
+     },
+     {
+      "id": "c",
+      "label": "c: R number 11"
+     },
+     {
+      "id": "d",
+      "label": "d: Q number 9"
+     },
+     {
+      "id": "e",
+      "label": "e: P number 12"
+     },
+     {
+      "id": "f",
+      "label": "f: R number 9"
+     }
+    ]
+   },
+   "note": "Numbers with two digits."
+  }
+ ]
+}

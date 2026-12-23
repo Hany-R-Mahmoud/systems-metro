@@ -1,0 +1,664 @@
+{
+ "family": "lamport-stamp",
+ "replay": "A seed varies the three starting numbers, who does each step and where the messages go.",
+ "cases": [
+  {
+   "id": "lamport-stamp-01",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 4,
+    "Q": 1,
+    "R": 9
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "P",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Q"
+    },
+    {
+     "id": "e3",
+     "proc": "Q",
+     "gets": "m1"
+    },
+    {
+     "id": "e4",
+     "proc": "Q",
+     "sends": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "R",
+     "gets": "m2"
+    },
+    {
+     "id": "e6",
+     "proc": "P"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "4"
+     },
+     {
+      "label": "Q last used",
+      "value": "1"
+     },
+     {
+      "label": "R last used",
+      "value": "9"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 P sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Q does a step"
+     },
+     {
+      "id": "e3",
+      "label": "3 Q gets m1"
+     },
+     {
+      "id": "e4",
+      "label": "4 Q sends m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 R gets m2"
+     },
+     {
+      "id": "e6",
+      "label": "6 P does a step"
+     }
+    ]
+   },
+   "note": "Tempting mistake: going by the message alone, or by the receiver alone."
+  },
+  {
+   "id": "lamport-stamp-02",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 2,
+    "Q": 20,
+    "R": 5
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "P",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Q",
+     "gets": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "R",
+     "sends": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "P",
+     "gets": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "Q"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "2"
+     },
+     {
+      "label": "Q last used",
+      "value": "20"
+     },
+     {
+      "label": "R last used",
+      "value": "5"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 P sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Q gets m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 R sends m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 P gets m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 Q does a step"
+     }
+    ]
+   },
+   "note": "Boundary: a receiver already far ahead of the message."
+  },
+  {
+   "id": "lamport-stamp-03",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 15,
+    "Q": 3,
+    "R": 1
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "P",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Q"
+    },
+    {
+     "id": "e3",
+     "proc": "Q",
+     "gets": "m1"
+    },
+    {
+     "id": "e4",
+     "proc": "Q",
+     "sends": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "R",
+     "gets": "m2"
+    },
+    {
+     "id": "e6",
+     "proc": "R"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "15"
+     },
+     {
+      "label": "Q last used",
+      "value": "3"
+     },
+     {
+      "label": "R last used",
+      "value": "1"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 P sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Q does a step"
+     },
+     {
+      "id": "e3",
+      "label": "3 Q gets m1"
+     },
+     {
+      "id": "e4",
+      "label": "4 Q sends m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 R gets m2"
+     },
+     {
+      "id": "e6",
+      "label": "6 R does a step"
+     }
+    ]
+   },
+   "note": "Receivers far behind the message."
+  },
+  {
+   "id": "lamport-stamp-04",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 6,
+    "Q": 7,
+    "R": 0
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "P",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Q",
+     "gets": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "R",
+     "sends": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Q",
+     "gets": "m2"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "6"
+     },
+     {
+      "label": "Q last used",
+      "value": "7"
+     },
+     {
+      "label": "R last used",
+      "value": "0"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 P sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Q gets m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 R sends m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Q gets m2"
+     }
+    ]
+   },
+   "note": "Boundary: a receiver level with the message's number."
+  },
+  {
+   "id": "lamport-stamp-05",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 0,
+    "Q": 0,
+    "R": 0
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "P"
+    },
+    {
+     "id": "e2",
+     "proc": "P",
+     "sends": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "R",
+     "gets": "m1"
+    },
+    {
+     "id": "e4",
+     "proc": "Q"
+    },
+    {
+     "id": "e5",
+     "proc": "R",
+     "sends": "m2"
+    },
+    {
+     "id": "e6",
+     "proc": "Q",
+     "gets": "m2"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "0"
+     },
+     {
+      "label": "Q last used",
+      "value": "0"
+     },
+     {
+      "label": "R last used",
+      "value": "0"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 P does a step"
+     },
+     {
+      "id": "e2",
+      "label": "2 P sends m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 R gets m1"
+     },
+     {
+      "id": "e4",
+      "label": "4 Q does a step"
+     },
+     {
+      "id": "e5",
+      "label": "5 R sends m2"
+     },
+     {
+      "id": "e6",
+      "label": "6 Q gets m2"
+     }
+    ]
+   },
+   "note": "All three start from nothing."
+  },
+  {
+   "id": "lamport-stamp-06",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 8,
+    "Q": 2,
+    "R": 11
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Q",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "R",
+     "gets": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "R",
+     "sends": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "P",
+     "gets": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "P",
+     "sends": "m3"
+    },
+    {
+     "id": "e6",
+     "proc": "Q",
+     "gets": "m3"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "8"
+     },
+     {
+      "label": "Q last used",
+      "value": "2"
+     },
+     {
+      "label": "R last used",
+      "value": "11"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Q sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 R gets m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 R sends m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 P gets m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 P sends m3"
+     },
+     {
+      "id": "e6",
+      "label": "6 Q gets m3"
+     }
+    ]
+   },
+   "note": "A chain of three messages."
+  },
+  {
+   "id": "lamport-stamp-07",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 1,
+    "Q": 1,
+    "R": 1
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "P",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Q",
+     "sends": "m2"
+    },
+    {
+     "id": "e3",
+     "proc": "P",
+     "gets": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Q",
+     "gets": "m1"
+    },
+    {
+     "id": "e5",
+     "proc": "R"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "1"
+     },
+     {
+      "label": "Q last used",
+      "value": "1"
+     },
+     {
+      "label": "R last used",
+      "value": "1"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 P sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Q sends m2"
+     },
+     {
+      "id": "e3",
+      "label": "3 P gets m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Q gets m1"
+     },
+     {
+      "id": "e5",
+      "label": "5 R does a step"
+     }
+    ]
+   },
+   "note": "Two messages that cross."
+  },
+  {
+   "id": "lamport-stamp-08",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "P": 9,
+    "Q": 3,
+    "R": 5
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "R",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "P",
+     "sends": "m2"
+    },
+    {
+     "id": "e3",
+     "proc": "Q",
+     "gets": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Q",
+     "gets": "m1"
+    },
+    {
+     "id": "e5",
+     "proc": "R"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "P last used",
+      "value": "9"
+     },
+     {
+      "label": "Q last used",
+      "value": "3"
+     },
+     {
+      "label": "R last used",
+      "value": "5"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 R sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 P sends m2"
+     },
+     {
+      "id": "e3",
+      "label": "3 Q gets m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Q gets m1"
+     },
+     {
+      "id": "e5",
+      "label": "5 R does a step"
+     }
+    ]
+   },
+   "note": "A message that arrives after a later one."
+  }
+ ]
+}

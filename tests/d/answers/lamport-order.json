@@ -1,0 +1,50 @@
+{
+ "samples": [
+  {
+   "case": "lamport-order-01",
+   "answer": [
+    "b",
+    "d",
+    "a",
+    "c",
+    "e"
+   ],
+   "correct": true
+  },
+  {
+   "case": "lamport-order-02",
+   "answer": [
+    "d",
+    "b",
+    "c",
+    "a",
+    "e",
+    "f"
+   ],
+   "correct": true
+  },
+  {
+   "case": "lamport-order-01",
+   "answer": [
+    "b",
+    "a",
+    "d",
+    "c",
+    "e"
+   ],
+   "correct": false
+  },
+  {
+   "case": "lamport-order-02",
+   "answer": [
+    "d",
+    "b",
+    "a",
+    "e",
+    "c",
+    "f"
+   ],
+   "correct": false
+  }
+ ]
+}

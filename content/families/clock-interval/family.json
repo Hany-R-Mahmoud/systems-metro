@@ -1,0 +1,45 @@
+{
+ "family": "clock-interval",
+ "rules": [
+  "K802"
+ ],
+ "template": "sort",
+ "replay": "A seed varies both readings and both error bounds of six pairs.",
+ "levels": "The two bounds differ in every pair; one pair only touches and one is 1 ms clear.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each tile",
+    "value": "X and Y readings, in ms"
+   },
+   {
+    "label": "± means",
+    "value": "clock off by at most that"
+   }
+  ],
+  "bins": [
+   {
+    "id": "x",
+    "label": "X was first",
+    "piece": "clock"
+   },
+   {
+    "id": "y",
+    "label": "Y was first",
+    "piece": "clock"
+   },
+   {
+    "id": "unsure",
+    "label": "Can't tell"
+   }
+  ],
+  "items": {
+   "$each": "$.pairs",
+   "item": {
+    "id": "$item.id",
+    "label": "X {$item.x.t}±{$item.x.e} Y {$item.y.t}±{$item.y.e}"
+   }
+  },
+  "expect": "$solved.answer"
+ }
+}
