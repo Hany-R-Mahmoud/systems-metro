@@ -33,3 +33,8 @@ see the data; the RFC promises nothing about what they do with it.
 
 Result: rule text unchanged, section stays `1. Introduction`, only the source entry moved
 from RFC 8446 to RFC 9846. No card point or answer is affected.
+
+## Earlier the same day (from that worker's report)
+
+- K1130: RFC 6265 has no SameSite. Its revision does, draft-ietf-httpbis-rfc6265bis-22 (1 December 2025, no RFC number yet): `4.1.2.7. The SameSite Attribute`, `5.6.7.1. "Strict" and "Lax" enforcement`, `5.7. Storage Model`. It says what the rule says. Update the link once the RFC is published.
+- K1232: AWS Lambda pricing page, `Provisioned Concurrency Pricing`: copies stay started and ready, and are paid for by amount and time.
