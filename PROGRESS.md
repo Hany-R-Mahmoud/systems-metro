@@ -35,6 +35,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 |---|---|---|---|
 | 2026-12-23 | `lead/b-board` | `3043ccf` | Board plan and template views (documents) |
 | 2026-12-23 | `lead/a-shell` | `778d9cb` | Clarify files, Game-Anything scaffold, skeleton, colour tokens |
+| 2026-12-23 | `lead/b-board` | `1fa9a6a` | Plan review applied, template views version 2 (documents) |
+| 2026-12-23 | `lead/c-sim` | `5aac6e4` | C1: base model engine, oracle, `rush-hour` family; engine equals oracle on 9 gold cases and 200 seeds |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
