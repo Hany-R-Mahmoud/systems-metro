@@ -12,22 +12,26 @@ function mulberry32(a) {
   };
 }
 
-// Requests that pass when each entry of `arrivals` is a second and how many come then.
-function passed(size, refill, arrivals) {
+// One step per entry of `arrivals`, each a second and how many come then.
+function play(size, refill, arrivals) {
   let tokens = size;
   let last = 0;
-  return arrivals.reduce((sum, [at, count]) => {
+  return arrivals.map(([at, count]) => {
     tokens = Math.min(size, tokens + refill * (at - last));
     last = at;
+    const had = tokens;
     const got = Math.min(count, tokens);
     tokens -= got;
-    return sum + got;
-  }, 0);
+    return { at, count, had, got, left: tokens };
+  });
 }
 
+const passed = (size, refill, arrivals) => play(size, refill, arrivals).reduce((sum, s) => sum + s.got, 0);
 const within = (value, max) => Number.isInteger(value) && value >= 1 && value <= max;
-const bursts = (c, size, refill) => passed(size, refill, [[0, c.burst], [c.gap, c.burst]]);
-const flood = (c, size, refill) => passed(size, refill, Array.from({ length: c.seconds }, (_, at) => [at, c.flood]));
+const burstRun = (c) => [[0, c.burst], [c.gap, c.burst]];
+const floodRun = (c) => Array.from({ length: c.seconds }, (_, at) => [at, c.flood]);
+const bursts = (c, size, refill) => passed(size, refill, burstRun(c));
+const flood = (c, size, refill) => passed(size, refill, floodRun(c));
 
 export function judge(c, answer) {
   const { size, refill } = answer ?? {};
@@ -36,8 +40,8 @@ export function judge(c, answer) {
   const burstsPass = through === 2 * c.burst;
   const floodPassed = flood(c, size, refill);
   const notes = [
-    `Bursts: ${through} of ${2 * c.burst} ${through === 1 ? 'gets' : 'get'} through.`,
-    `Flood: ${floodPassed} ${floodPassed === 1 ? 'gets' : 'get'} through, at most ${c.most} allowed.`,
+    `Bursts: ${through} of ${2 * c.burst} requests ${through === 1 ? 'passes' : 'pass'}.`,
+    `Swamping caller: ${floodPassed} ${floodPassed === 1 ? 'request passes' : 'requests pass'}, at most ${c.most}.`,
   ];
   return { correct: burstsPass && floodPassed <= c.most, burstsPass, floodPassed, notes };
 }
@@ -57,6 +61,40 @@ export function solve(c) {
 
 export const accepts = (c) => solve(c).accepts;
 
+export function replay(c, answer) {
+  const { size = 1, refill = 1 } = answer ?? {};
+  const tick = `+${refill} a second`;
+  const tokens = (n) => `${n} ${n === 1 ? 'token' : 'tokens'}`;
+  const rest = (s) => `${s.count} requests, ${s.got} pass, ${s.count - s.got} ${s.count - s.got === 1 ? 'gets' : 'get'} 429`;
+  const run = (arrivals, noteOf) => {
+    let through = 0;
+    let refused = 0;
+    return play(size, refill, arrivals).map((s) => {
+      through += s.got;
+      refused += s.count - s.got;
+      return {
+        board: { token: 'gate', badges: { app: `${refused} got 429`, gate: `${s.left} left`, tick, api: `${through} passed` } },
+        note: noteOf(s),
+      };
+    });
+  };
+  const through = bursts(c, size, refill);
+  const lost = 2 * c.burst - through;
+  const flooded = flood(c, size, refill);
+  const over = flooded > c.most;
+  const swamped = `swamping caller passes ${flooded}, max ${c.most}`;
+  const end = lost && over ? `Wrong: ${lost} burst 429s, ${swamped}`
+    : lost ? `Wrong: ${lost} burst ${lost === 1 ? 'request gets' : 'requests get'} 429`
+      : over ? `Wrong: ${swamped}`
+        : `Right: bursts pass; ${swamped}`;
+  return [
+    ...run(burstRun(c), (s) => `Burst, ${s.at} s: ${tokens(s.had)}, ${rest(s)}`),
+    ...run(floodRun(c), (s) => (s.at ? `Swamped, ${s.at} s: ${tokens(s.had)}, ${rest(s)}`
+      : `Swamping caller, full bucket: ${s.count} requests, ${s.got} pass`)),
+    { board: { badges: { app: `bursts ${through}/${2 * c.burst}`, gate: `size ${size}`, tick, api: `${flooded} swamping` } }, note: end },
+  ];
+}
+
 export function generate(seed, tag = 'bucket-gate-cause', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
@@ -70,6 +108,6 @@ export function generate(seed, tag = 'bucket-gate-cause', level = 0) {
     .filter(({ size, refill }) => bursts(made, size, refill) === 2 * burst)
     .map(({ size, refill }) => flood(made, size, refill)));
   made.most = least + (level === 1 ? 0 : int(3)); // level 1: no room to spare
-  made.ask = `Set the bucket so both bursts pass in full and at most ${made.most} of the flood get through.`;
+  made.ask = `Set the bucket so both bursts pass in full, and at most ${made.most} requests of a swamping caller pass.`;
   return made;
 }
