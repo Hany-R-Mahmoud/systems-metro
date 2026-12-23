@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "goal": "Design systems the way working engineers do: know what each part is for, how requests and data move between parts, and how a design behaves under load and failure.",
+  "player": "An adult learning system design, comfortable with computers, reading in English on phone and desktop, often in short sessions, replaying to review.",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Cache-aside read, hit: the application reads the cache first. If the item is there, it returns it and does not read the data store.",
+      "misconception": "Every read also checks the data store.",
+      "sourceId": "azure-cache-aside",
+      "section": "Solution",
+      "dependsOn": [],
+      "mechanic": "The player orders the steps of a read or write on the board; the ruling shows the right order and this rule.",
+      "verification": "content/families/cache-aside: cases.json against expected.json; gold in data/expected/cache-aside.json."
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Cache-aside read, miss: read the cache, find nothing, read the data store, add the item to the cache, then return it.",
+      "misconception": "On a miss the item is returned without being added to the cache.",
+      "sourceId": "azure-cache-aside",
+      "section": "Solution",
+      "dependsOn": [],
+      "mechanic": "The player orders the steps of a read or write on the board; the ruling shows the right order and this rule.",
+      "verification": "content/families/cache-aside: cases.json against expected.json; gold in data/expected/cache-aside.json."
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Cache-aside update: write the change to the data store, then invalidate the item in the cache. The next read is a miss.",
+      "misconception": "Invalidate the cache first, or leave the old item until it expires.",
+      "sourceId": "azure-cache-aside",
+      "section": "Solution",
+      "dependsOn": [],
+      "mechanic": "The player orders the steps of a read or write on the board; the ruling shows the right order and this rule.",
+      "verification": "content/families/cache-aside: cases.json against expected.json; gold in data/expected/cache-aside.json."
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Write-through update: whenever data is written to the database, the cache is written too. The next read is a hit.",
+      "misconception": "Write-through and cache-aside leave the cache in the same state after an update.",
+      "sourceId": "aws-elasticache-strategies",
+      "section": "Write-through",
+      "dependsOn": [],
+      "mechanic": "The player orders the steps of a read or write on the board; the ruling shows the right order and this rule.",
+      "verification": "content/families/cache-aside: cases.json against expected.json; gold in data/expected/cache-aside.json."
+    },
+    {
+      "id": "K5",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A stored response is fresh when its freshness lifetime is greater than its current age. When they are equal, it is stale.",
+      "misconception": "A response whose age equals its lifetime is still fresh.",
+      "sourceId": "rfc9111",
+      "section": "4.2 Freshness",
+      "dependsOn": [],
+      "mechanic": "The player marks which stored responses may still be served; the ruling shows lifetime against age.",
+      "verification": "content/families/ttl-fresh: cases.json against expected.json; gold in data/expected/ttl-fresh.json."
+    },
+    {
+      "id": "K6",
+      "kind": "skill",
+      "boundary": "simplified",
+      "statement": "Least recently used: when the cache is full and a new key arrives, the key that was used longest ago leaves. A read counts as a use. This game models exact LRU; Redis approximates it by sampling.",
+      "misconception": "The key that was added first leaves, however recently it was read.",
+      "sourceId": "redis-eviction",
+      "section": "Eviction policies",
+      "dependsOn": [],
+      "mechanic": "The player works through key accesses and picks what leaves a full cache; the ruling shows which key was used least recently.",
+      "verification": "content/families/lru-evict: cases.json against expected.json; gold in data/expected/lru-evict.json."
+    },
+    {
+      "id": "K7",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Parts that all must work: multiply their availabilities.",
+      "misconception": "The chain is as available as its weakest part.",
+      "sourceId": "aws-wa-availability",
+      "section": "Calculating availability with hard dependencies",
+      "dependsOn": [],
+      "mechanic": "The player sets the availability of a design made of parts in series or side by side; the ruling shows the calculation.",
+      "verification": "content/families/availability: cases.json against expected.json; gold in data/expected/availability.json."
+    },
+    {
+      "id": "K8",
+      "kind": "skill",
+      "boundary": "simplified",
+      "statement": "Independent copies where one is enough: availability is 1 minus the product of each copy's chance of being down. Assumes failures are independent.",
+      "misconception": "Two copies at 99% give 198%, or simply 99%.",
+      "sourceId": "aws-wa-availability",
+      "section": "Calculating availability with redundant components",
+      "dependsOn": [],
+      "mechanic": "The player sets the availability of a design made of parts in series or side by side; the ruling shows the calculation.",
+      "verification": "content/families/availability: cases.json against expected.json; gold in data/expected/availability.json."
+    },
+    {
+      "id": "K9",
+      "kind": "skill",
+      "boundary": "simplified",
+      "statement": "Database read load equals requests per second times (1 minus the cache hit ratio). Without a cache the hit ratio is 0.",
+      "misconception": "A cache lowers the load on the application servers.",
+      "sourceId": "systems-metro-model",
+      "section": "Build Under Load model",
+      "dependsOn": [],
+      "mechanic": "The player adds and removes parts while load, latency, cost and availability update; Run judges the build against the targets.",
+      "verification": "content/families/rush-hour: cases.json against expected.json; gold in data/expected/rush-hour.json."
+    },
+    {
+      "id": "K10",
+      "kind": "skill",
+      "boundary": "simplified",
+      "statement": "Nodes needed equals load divided by one node's capacity, rounded up. Application servers carry all requests; database nodes carry the database read load.",
+      "misconception": "Round to the nearest node.",
+      "sourceId": "systems-metro-model",
+      "section": "Build Under Load model",
+      "dependsOn": [],
+      "mechanic": "The player adds and removes parts while load, latency, cost and availability update; Run judges the build against the targets.",
+      "verification": "content/families/rush-hour: cases.json against expected.json; gold in data/expected/rush-hour.json."
+    },
+    {
+      "id": "K11",
+      "kind": "skill",
+      "boundary": "simplified",
+      "statement": "Mean latency equals application time plus hit ratio times cache time plus (1 minus hit ratio) times database time.",
+      "misconception": "With a cache, every request takes the cache time.",
+      "sourceId": "systems-metro-model",
+      "section": "Build Under Load model",
+      "dependsOn": [],
+      "mechanic": "The player adds and removes parts while load, latency, cost and availability update; Run judges the build against the targets.",
+      "verification": "content/families/rush-hour: cases.json against expected.json; gold in data/expected/rush-hour.json."
+    },
+    {
+      "id": "K12",
+      "kind": "skill",
+      "boundary": "simplified",
+      "statement": "Cost is the sum of each part's count times its unit cost. A build passes only if capacity, latency, availability and budget all hold.",
+      "misconception": "A build that meets the load passes even when it is over budget.",
+      "sourceId": "systems-metro-model",
+      "section": "Build Under Load model",
+      "dependsOn": [],
+      "mechanic": "The player adds and removes parts while load, latency, cost and availability update; Run judges the build against the targets.",
+      "verification": "content/families/rush-hour: cases.json against expected.json; gold in data/expected/rush-hour.json."
+    }
+  ]
+}

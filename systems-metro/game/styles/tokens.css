@@ -1,0 +1,60 @@
+/* Systems Metro design tokens. Colours follow data/contract.md section 8. Other stylesheets use var(--...) only. */
+:root {
+  /* ground and ink */
+  --tile: #F7F5EF;
+  --ink: #14213D;
+  --concrete: #8D99AE;
+  --pale: #E5E7EB;
+  --paper: #FFFFFF;
+
+  /* one colour per line, same as data/curriculum.json */
+  --line-01: #2563EB;
+  --line-02: #F97316;
+  --line-03: #16A34A;
+  --line-04: #FACC15;
+  --line-05: #B45309;
+  --line-06: #0D9488;
+  --line-07: #DB2777;
+  --line-08: #7C3AED;
+  --line-09: #DC2626;
+  --line-10: #0EA5E9;
+  --line-11: #4B5563;
+  --line-12: #FB7185;
+  --line-13: #FFFFFF;
+
+  /* The shell sets --line on the station root to the current line's colour.
+     --line-text is the text colour to use on top of it. Lines 4 and 13 always take ink. */
+  --line: var(--line-01);
+  --line-text: var(--ink);
+
+  /* type: replaced by the fonts chosen at the style gate */
+  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sign: var(--font-ui);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 19px;
+  --fs-lg: 24px;
+  --fs-xl: 32px;
+
+  /* space, shape, touch */
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 24px;
+  --gap-6: 32px;
+  --stroke: 2px;
+  --track: 8px;
+  --radius: 10px;
+  --touch: 44px;
+  --focus: 3px solid var(--ink);
+
+  /* motion */
+  --t-fast: 120ms;
+  --t-move: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-move: 0ms; }
+}
