@@ -19,7 +19,7 @@
 .sm-play .sm-sort-home.is-open { visibility: visible; }
 
 /* a bin or the tray opens to receive; its parts don't each get a ring */
-.sm-sort .sm-sort-sign.sm-play-target, .sm-sort .sm-sort-home.sm-play-target, .sm-sort .sm-sort-tray.sm-play-target { outline: 0; }
+.sm-sort .sm-sort-sign.sm-play-target:not(:focus-visible), .sm-sort .sm-sort-home.sm-play-target:not(:focus-visible), .sm-sort .sm-sort-tray.sm-play-target { outline: 0; }
 .sm-sort .sm-sort-bin.sm-play-target { outline: 3px dashed var(--ink); outline-offset: -5px; }
 .sm-sort-bin.sm-play-target .sm-sort-inside { background: var(--pale); }
 .sm-sort-tray.is-open { border-style: solid; background: var(--pale); }

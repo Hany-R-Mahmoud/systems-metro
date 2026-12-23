@@ -14,7 +14,7 @@ addStrings({
   'trace.here': 'The request is at {name}. Choose a linked node.',
   'trace.cannot': "The request can't go from {from} to {to}.",
   'trace.step': 'Step {n}: {name}.',
-  'trace.back': 'Step taken back. The request is at {name}.',
+  'trace.back': 'Took back the step to {gone}. The request is at {name}.',
   'trace.needMove': 'Move the request at least one node first.',
 });
 
@@ -74,9 +74,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
 
   function undo() {
     if (locked || walks[part].length < 2) return;
-    walks[part].pop();
+    const gone = walks[part].pop();
     draw();
-    frame.announce(text('trace.back', { name: name(walks[part].at(-1)) }));
+    frame.announce(text('trace.back', { gone: name(gone), name: name(walks[part].at(-1)) }));
   }
 
   // One row of stops. `mark(i)` adds the tick, cross or dashed ring after a reveal.

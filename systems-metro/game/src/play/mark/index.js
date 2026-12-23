@@ -103,8 +103,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   function back() {
     if (locked || !picks[part].length) return;
     const next = snapshot();
-    next[part].pop();
+    const id = next[part].pop();
     commit(next);
+    frame.announce(tiles ? text('mark.took', { name: nameOf(id), tray: parts[part].label }) : text('mark.unmarked', { name: nodeName(id) }));
   }
 
   // ---- diagram face

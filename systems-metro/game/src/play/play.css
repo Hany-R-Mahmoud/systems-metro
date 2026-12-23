@@ -64,7 +64,7 @@
 .sm-play .sm-play-picked { box-shadow: 0 0 0 3px var(--tile), 0 0 0 6px var(--ink); }
 .sm-play-target { outline: 2px dashed var(--ink); outline-offset: 2px; }
 .sm-play .sm-play-dragging { opacity: 0.35; }
-.sm-play .sm-play-ghost { position: fixed; z-index: 10; margin: 0; pointer-events: none; box-shadow: none; }
+.sm-play .sm-play-ghost { position: fixed !important; z-index: 10; margin: 0; pointer-events: none; box-shadow: none; }
 
 @media (max-width: 700px) {
   /* a short phone scrolls the whole screen instead of squeezing the board: nothing is cut, Run stays at the foot */
@@ -72,8 +72,8 @@
   .sm-play:not(.is-replay) > *, .sm-play:not(.is-replay) > .sm-play-side > * { grid-column: 1 / -1; }
   .sm-play:not(.is-replay) > .sm-play-side { display: contents; }
   .sm-play:not(.is-replay) > .sm-play-work { min-height: 240px; }
-  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo { grid-column: 1; align-self: end; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 4px var(--tile); }
-  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-run { grid-column: 2; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 4px var(--tile); }
+  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo { grid-column: 1; align-self: end; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
+  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-run { grid-column: 2; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo[hidden] ~ .sm-play-run { grid-column: 1 / -1; }
   /* inside the shell the screen grows and the shell's board is the one scroller */
   .sm-ui-play .sm-play.sm-play:not(.is-replay) { height: auto; min-height: 100%; overflow: visible; }

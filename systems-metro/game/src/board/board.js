@@ -385,9 +385,41 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
 
   const buttons = () => [...layer.querySelectorAll('button')];
 
+  /** The button an arrow goes to from `from`: the nearest one that way, by place. */
+  function neighbour(from, way) {
+    const centre = (b) => { const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const [x, y] = centre(from);
+    let best = null;
+    for (const to of buttons()) {
+      const [tx, ty] = centre(to);
+      const ahead = (tx - x) * way[0] + (ty - y) * way[1];
+      if (to === from || ahead < 4) continue;
+      const score = ahead + 2 * Math.abs((tx - x) * way[1] - (ty - y) * way[0]);
+      if (!best || score < best.score) best = { to, score };
+    }
+    return best?.to;
+  }
+
+  // the arrows can pass a link's remove button by; such a one gets a Tab stop of its own
+  let stranded = new Set();
+  function findStranded() {
+    const all = buttons();
+    const nodes = all.filter((b) => !b.classList.contains('sm-board-cut'));
+    if (nodes.length === all.length) return new Set();
+    const seen = new Set(nodes);
+    for (const from of seen) { // a Set also visits what is added on the way
+      for (const way of Object.values(ARROWS)) {
+        const to = neighbour(from, way);
+        if (to) seen.add(to);
+      }
+    }
+    return new Set(all.filter((b) => !seen.has(b)));
+  }
+
   function setCurrent(button) {
+    if (stranded.has(button)) return;
     current = button?.dataset.key ?? null;
-    for (const b of buttons()) b.tabIndex = b === button ? 0 : -1;
+    for (const b of buttons()) b.tabIndex = b === button || stranded.has(b) ? 0 : -1;
   }
 
   // what the layout needs to know about the drawing: copies and the longest word of a name
@@ -462,7 +494,8 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       root.removeAttribute('aria-describedby');
     }
 
-    setCurrent(all.find((b) => b.dataset.key === current) ?? all[0]);
+    stranded = findStranded();
+    setCurrent(all.find((b) => b.dataset.key === current && !stranded.has(b)) ?? all.find((b) => !stranded.has(b)));
     // a removed or rebuilt part must not drop the keyboard user out of the board
     if (hadFocus && !root.contains(document.activeElement)) all.find((b) => b.dataset.key === current)?.focus();
   }
@@ -476,19 +509,10 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     if (!way || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     event.stopPropagation();
-    const centre = (b) => { const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
-    const [x, y] = centre(from);
-    let best = null;
-    for (const to of buttons()) {
-      const [tx, ty] = centre(to);
-      const ahead = (tx - x) * way[0] + (ty - y) * way[1];
-      if (to === from || ahead < 4) continue;
-      const score = ahead + 2 * Math.abs((tx - x) * way[1] - (ty - y) * way[0]);
-      if (!best || score < best.score) best = { to, score };
-    }
-    if (!best) return;
-    setCurrent(best.to);
-    best.to.focus();
+    const to = neighbour(from, way);
+    if (!to) return;
+    setCurrent(to);
+    to.focus();
   }
   const onFocus = (event) => { if (event.target.matches('button')) setCurrent(event.target); };
   root.addEventListener('keydown', onKey);

@@ -27,7 +27,6 @@
 
 @media (max-width: 700px) {
   .sm-play.sm-trace:not(.is-replay) > .sm-play-work { min-height: 340px; }
-  /* Undo keeps its own line here: its place is held while hidden */
-  .sm-trace:not(.is-replay) > .sm-play-side > :is(.sm-play-undo, .sm-play-run) { grid-column: 1 / -1; justify-self: stretch; }
-  .sm-trace:not(.is-replay) > .sm-play-side > .sm-play-undo { justify-self: start; }
+  /* on a phone Undo stands beside the sticky Run, as everywhere: no held place */
+  .sm-play.sm-trace:not(.is-replay) .sm-play-undo[hidden] { display: none; }
 }

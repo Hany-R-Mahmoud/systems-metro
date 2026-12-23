@@ -47,7 +47,8 @@
 .sm-order-home > * { display: none; }
 .sm-order-home > .sm-order-out { display: inline; }
 .sm-play-tray.sm-play-target { outline: none; }
-.sm-play .sm-order-open.sm-play-target { outline: none; background: var(--pale); }
+.sm-play .sm-order-open.sm-play-target { background: var(--pale); }
+.sm-play .sm-order-open.sm-play-target:not(:focus-visible) { outline: none; }
 
 .sm-order-key { display: flex; flex-direction: column; gap: 4px; }
 .sm-order-key-title { font-weight: 700; font-size: 14px; }

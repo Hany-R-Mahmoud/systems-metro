@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 import { startServer } from './server.mjs';
 
 const ALL = [['mark', 'loss-stall'], ['mark', 'lru-evict-cause'], ['order', 'wrap-layers'], ['sort', 'transport-pick'],
-  ['dial', 'repeat-effect'], ['connect', 'hash-route'], ['trace', 'dns-lookup'], ['place', 'cache-place']];
+  ['dial', 'repeat-effect'], ['connect', 'hash-route'], ['mark', 'load-cascade'], ['trace', 'dns-lookup'], ['place', 'cache-place']];
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const families = ALL.filter(([, f]) => !only.length || only.includes(f));
 const log = process.argv.includes('--log');
@@ -55,6 +55,10 @@ const focused = (page) => page.evaluate(() => {
   };
 });
 
+/** Does the sentence hold a word of the control's name, or the name a long word of the sentence? */
+const names = (name, heard) => name.split(/[\s,.:]+/).some((w) => w && !/^(More|Less|Add|one|to|of)$/i.test(w) && heard.toLowerCase().includes(w.toLowerCase()))
+  || heard.split(/[\s,.:]+/).some((w) => w.length > 2 && name.includes(w));
+
 async function play(t, f, size) {
   const tag = `${f} ${size.width}x${size.height}`;
   const { context, page } = await open(t, f, { viewport: size, reducedMotion: 'reduce' });
@@ -99,9 +103,9 @@ async function play(t, f, size) {
     for (let i = 0; i < 40; i += 1) {
       let now = await focused(page);
       if (now.action === id) return see('reached') && true;
-      if (id.startsWith('node:') && now.action?.startsWith('node:')) {
+      if (/^(node|link):/.test(id) && /^(node|link):/.test(now.action)) {
         if (await wander(id)) return true;
-      } else if (now.tag === 'BUTTON' && !/^(part|flag):|^(run|undo)$/.test(now.action)) {
+      } else if (!/^(run|undo)$|^flag:/.test(id) && now.tag === 'BUTTON' && !/^(part|flag):|^(run|undo)$/.test(now.action)) {
         const seen = new Set();
         while (!seen.has(now.action + now.name)) {
           seen.add(now.action + now.name);
@@ -162,9 +166,8 @@ async function play(t, f, size) {
       }
       if (log) console.log(tag, first, second ?? '', '>', heard);
       // the thing changed is named: its own words, or for a dial the value
-      const words = name.split(/[\s,.:]+/).filter((w) => w.length > 0 && !/^(More|Less|Add|one|to|of)$/i.test(w));
       if (!heard) fault(`${first} says nothing`);
-      else if (t !== 'dial' && !words.some((w) => heard.toLowerCase().includes(w.toLowerCase())) && !heard.split(/[\s,.:]+/).some((w) => w.length > 2 && name.includes(w))) fault(`${first} ("${name}") is not named in "${heard}"`);
+      else if (t !== 'dial' && !names(name, heard)) fault(`${first} ("${name}") is not named in "${heard}"`);
       else if (heard.length > 140) fault(`${first} says ${heard.length} characters`);
       if (!tried && await has('undo')) {
         const made = await answer();
@@ -173,6 +176,34 @@ async function play(t, f, size) {
         if (log) console.log(tag, 'undo >', undone);
         if (!undone) fault(`Undo after ${first} says nothing`);
         if (await answer() === made) fault('Undo changed nothing');
+        await press(first, key);
+        if (second) await press(second);
+      }
+      // every way there is to take the piece off again says its name (a dial has nothing to take off)
+      const ways = tried ? [] : { mark: ['take:', 'Backspace'], order: ['Backspace'], sort: ['return', 'Backspace'], place: ['Backspace'], connect: ['link:', 'Backspace'], trace: ['Backspace'], dial: [] }[t];
+      for (let way of ways) {
+        // a diagram `mark` has no tray: pressing the marked node again unmarks it
+        if (way === 'take:' && first.startsWith('node:')) way = 'again';
+        const made = await answer();
+        await said();
+        if (way === 'Backspace') await page.keyboard.press(way);
+        else if (way === 'again') await press(first);
+        else if (way === 'return') {
+          await press(first);
+          await said();
+          await press('return');
+        } else {
+          const id = await page.evaluate((p) => [...document.querySelectorAll('[data-ga-action]')]
+            .find((e) => e.dataset.gaAction.startsWith(p) && e.getClientRects().length)?.dataset.gaAction, way);
+          if (!id) { fault(`nothing to remove by ${way}`); continue; }
+          await press(id);
+        }
+        await see(`after removing by ${way}`);
+        const gone = await said();
+        if (log) console.log(tag, 'remove by', way, '>', gone);
+        if (await answer() === made) fault(`${way} removes nothing`);
+        else if (!names(name, gone)) fault(`removing by ${way} does not name "${name}": "${gone}"`);
+        else if (gone.length > 140) fault(`removing by ${way} says ${gone.length} characters`);
         await press(first, key);
         if (second) await press(second);
       }

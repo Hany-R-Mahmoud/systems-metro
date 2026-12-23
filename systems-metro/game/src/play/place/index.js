@@ -178,7 +178,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     onBack() {
       const last = Object.keys(placed).pop();
-      if (!locked && last) move(`slot:${last}`, null);
+      if (locked || !last) return;
+      const { label } = tiles.get(placed[last]);
+      move(`slot:${last}`, null);
+      frame.announce(text('play.removed', { name: label }));
     },
     announce: frame.announce,
   });
