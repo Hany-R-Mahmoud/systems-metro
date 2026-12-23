@@ -309,7 +309,8 @@ A family whose `solve.js` exports `judge` needs no `expect`. For it the checker 
 | `at` | whole number from 0, or left out | The place in the strip that lights up. Open places count, also when the player left them empty; make no frame for an empty one |
 | `holds` | list of ids, or left out | What is held after this frame, from the end that leaves next to the safe end. An id of `items` shows that item's label and piece; any other id shows as it is |
 | `leaves` | list of ids, or left out | What dropped out in this frame. Left out, it is worked out from `holds` and the frame before |
-| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, as in the board table below. Keys left out keep their last value |
+| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, `links`, as in the board table below. Keys left out keep their last value |
+| `room` | whole number from 1 to `view.replay.room`, first frame only | How many slots the shelf has in this replay, such as the player's own limit. No frame may hold more |
 | `note` | text, at most 60 characters | What happened, such as "C is new: B leaves" |
 
 Every frame has a `note` and at least one of `holds` and `board`.
@@ -320,6 +321,7 @@ Every frame has a `note` and at least one of `holds` and `board`.
 | `room` | number | How many slots the shelf has. Needed with `holds` |
 | `label` | text | The shelf's name, such as "Cache" |
 | `ends` | `[text, text]` | Names of the two ends of the shelf |
+| `out` | text, at most 24 characters | The heading over what left. Default "Taken out" |
 | `named` | id | The item the ask names, for a cause step. What leaves drops out beside it. Without it, the first thing that leaves drops out beside the player's first entry in the first ordered tray, the second beside the second, and so on |
 
 Example frames for `lru-evict`, room for 2, reads A, B, A, C:
@@ -343,11 +345,16 @@ Example frames for `lru-evict`, room for 2, reads A, B, A, C:
 | `lost` | `{ id: number }` | copies that are down |
 | `counts` | `{ id: number }` | copies |
 | `marks` | `{ id: "right" or "wrong" or "missed" }` | tick, cross, dashed ring |
+| `links` | list of `[from, to]` node ids | drawn like the player's own links. In `connect` they replace the player's links from that frame on |
+
+Example: `{ "board": { "token": "d", "links": [["a", "d"], ["d", "b"]], "badges": { "d": "at 29" } }, "note": "D joins at 29, between A and B" }`
 
 What the player sees:
 1. Run locks the answer. The shelf or the board takes the play area; the strip stays above it. The controls are "Step" and "Skip".
 2. The frames play by themselves in about 4 seconds in all, from 280 to 800 ms each, with a short hold before something is pushed out of a full shelf. Step moves on by one and stops the automatic play. Skip goes to the end. The last frame stays until the player moves on: "Step" becomes "Next" in the same place and "Skip" goes away.
 3. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next".
+
+4. When the replay ends by "Next" or "Skip", one line stays above the template while the player reads the ruling: the shelf's label and what it held at the end, then the last note, such as "Buffer at the end: M7, M8. Idle: nothing to work, M9 still waits". Without a shelf it is the last note alone. The live region does not repeat it.
 
 The signal for the shell: `handle.replay(frames)` returns a promise.
 

@@ -9,7 +9,8 @@ addStrings({
   'replay.skip': 'Skip',
   'replay.next': 'Next',
   'replay.shelf': 'Held',
-  'replay.left': 'Left',
+  'replay.left': 'Taken out',
+  'replay.end': '{label} at the end: {items}. {note}',
   'replay.called': 'Your call',
   'replay.named': 'To leave',
   'replay.none': 'none',
@@ -18,10 +19,23 @@ addStrings({
   'replay.held': '{label}: {items}',
 });
 
-const FIELDS = ['at', 'holds', 'leaves', 'board', 'note'];
-const BOARD = ['token', 'path', 'badges', 'load', 'off', 'lost', 'counts', 'marks'];
+const FIELDS = ['at', 'holds', 'leaves', 'board', 'note', 'room'];
+const BOARD = ['token', 'path', 'badges', 'load', 'off', 'lost', 'counts', 'marks', 'links'];
 const isMap = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string' && x !== '');
+
+const namer = (bound) => {
+  const items = new Map((bound.items ?? []).map((item) => [item.id, item]));
+  return (id) => String(items.get(id)?.label ?? id);
+};
+
+/** The line that stays once the drawing has gone: what the shelf held at the end, then the last note. */
+export function endLine(frames, bound) {
+  const { note } = frames.at(-1);
+  const held = frames.findLast((f) => f.holds)?.holds;
+  if (!held) return note;
+  return text('replay.end', { label: bound.replay?.label ?? text('replay.shelf'), items: held.map(namer(bound)).join(', ') || text('replay.none'), note });
+}
 
 /**
  * Throws on a bad frame, naming `name` (family and case) and the frame.
@@ -39,6 +53,7 @@ export function checkFrames(frames, { bound, name = 'replay' }) {
     nodes = new Set([...d.nodes, ...d.zones].map((n) => n.id));
   }
   let held = [];
+  let room = view.room;
   return frames.map((f, i) => {
     if (!isMap(f)) fail(i, 'is not an object');
     for (const key of Object.keys(f)) if (!FIELDS.includes(key)) fail(i, `unknown field "${key}"`);
@@ -49,9 +64,14 @@ export function checkFrames(frames, { bound, name = 'replay' }) {
     for (const key of ['holds', 'leaves']) {
       if (f[key] !== undefined && !isIds(f[key])) fail(i, `${key} must be a list of ids`);
     }
+    if (f.room !== undefined) {
+      if (i) fail(i, 'room goes on the first frame only');
+      if (!(Number.isInteger(f.room) && f.room >= 1 && f.room <= view.room)) fail(i, `room ${f.room} is not a whole number from 1 to view.replay.room (${view.room})`);
+      room = f.room;
+    }
     if (f.holds) {
       if (!Number.isInteger(view.room) || view.room < 1) fail(i, 'holds needs view.replay.room');
-      if (f.holds.length > view.room) fail(i, `holds ${f.holds.length}, room is ${view.room}`);
+      if (f.holds.length > room) fail(i, `holds ${f.holds.length}, room is ${room}`);
       if (new Set(f.holds).size !== f.holds.length) fail(i, 'holds the same id twice');
     }
     if (f.board !== undefined) {
@@ -59,7 +79,8 @@ export function checkFrames(frames, { bound, name = 'replay' }) {
       if (!nodes) fail(i, 'board needs a view with a diagram');
       for (const key of Object.keys(f.board)) if (!BOARD.includes(key)) fail(i, `unknown board key "${key}"`);
       const b = f.board;
-      const ids = [b.token, ...(b.path ?? []), ...(b.off ?? []), ...['badges', 'load', 'lost', 'counts', 'marks'].flatMap((k) => Object.keys(b[k] ?? {}))];
+      if (b.links !== undefined && !(Array.isArray(b.links) && b.links.every((l) => isIds(l) && l.length === 2))) fail(i, 'board.links must be a list of pairs of node ids');
+      const ids = [b.token, ...(b.path ?? []), ...(b.off ?? []), ...(b.links ?? []).flat(), ...['badges', 'load', 'lost', 'counts', 'marks'].flatMap((k) => Object.keys(b[k] ?? {}))];
       for (const id of ids) if (id !== undefined && id !== null && !nodes.has(id)) fail(i, `board names unknown node "${id}"`);
     }
     const leaves = f.leaves ?? (f.holds ? held.filter((id) => !f.holds.includes(id)) : []);
@@ -85,8 +106,10 @@ const make = (tag, className, content) => {
 export function playReplay({ root, bound, frames, called, chosen, board, light, placeName, announce, after }) {
   const view = bound.replay ?? {};
   const label = view.label ?? text('replay.shelf');
+  const out = view.out ?? text('replay.left');
+  const room = frames[0]?.room ?? view.room; // the player's own limit, when the first frame says it
   const items = new Map((bound.items ?? []).map((item) => [item.id, item]));
-  const nameOf = (id) => String(items.get(id)?.label ?? id);
+  const nameOf = namer(bound);
   const hadFocus = root.contains(document.activeElement);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shelfUsed = frames.some((f) => f.holds);
@@ -186,7 +209,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     const pair = make('div', 'sm-replay-pair');
     const spot = make('div', 'sm-replay-spot');
     const left = make('div', 'sm-replay-side');
-    left.append(make('span', 'sm-replay-caption', text('replay.left')), spot);
+    left.append(make('span', 'sm-replay-caption', out), spot);
     pair.append(left);
     if (asked && (view.named === undefined || pairs.length === 0)) {
       const call = make('div', 'sm-replay-side is-call');
@@ -201,14 +224,14 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   let full = 0;
   let before = [];
   const pushes = frames.map((f) => {
-    const push = f.leaves.length > 0 && before.length === view.room;
+    const push = f.leaves.length > 0 && before.length === room;
     before = f.holds ?? before;
     if (push) full += 1;
     return push;
   });
   if (shelfUsed) {
     // a big shelf has lower tiles and leavers without frames, so that all of it fits a phone
-    const many = view.room > 5;
+    const many = room > 5;
     box.classList.toggle('is-many', many);
     const words = frames.flatMap((f) => f.holds ?? []).flatMap((id) => nameOf(id).split(/\s+/));
     const word = Math.max(0, ...words.map((w) => w.length));
@@ -216,20 +239,22 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     const slot = Math.max(48, word > 3 ? word * 7 + 14 : word * (many ? 13 : 22) + 12);
     box.style.setProperty('--slot', `${slot}px`);
     const wrap = make('div', 'sm-replay-shelfbox');
-    const width = `calc(${view.room} * ${Math.max(84, slot)}px + ${view.room - 1} * 6px + 18px)`;
+    const width = `calc(${room} * ${Math.max(84, slot)}px + ${room - 1} * 6px + 18px)`;
+    wrap.style.maxWidth = `calc(${width} + 16px)`;
     incoming = make('div', 'sm-replay-incoming');
     shelf = make('div', 'sm-replay-shelf');
     shelf.setAttribute('role', 'img');
     shelf.setAttribute('aria-label', label);
-    slots = Array.from({ length: view.room }, () => make('span', 'sm-replay-slot'));
+    slots = Array.from({ length: room }, () => make('span', 'sm-replay-slot'));
     shelf.append(...slots);
     const ends = make('div', 'sm-replay-ends');
     ends.append(...(view.ends ?? []).map((name) => make('span', '', name)));
     for (const node of [incoming, shelf, ends]) node.style.maxWidth = width;
+    // the name heads the frame, so it cannot be read as the heading of what left below
     // no row for a newcomer or a leaver when no frame has one: a short phone needs the height
-    wrap.append(...(full ? [incoming] : []), shelf, ends, make('p', 'sm-replay-label', label));
+    wrap.append(make('p', 'sm-replay-label', label), ...(full ? [incoming] : []), shelf, ends);
     outRow = make('div', 'sm-replay-out');
-    if (many) outRow.append(make('span', 'sm-replay-caption is-all', text('replay.left')));
+    if (many) outRow.append(make('span', 'sm-replay-caption is-all', out));
     for (let i = 0; i < Math.max(1, asked?.length ?? 0); i++) addPair(asked?.[i]);
     stage.append(wrap, ...(asked || frames.some((f) => f.leaves.length) ? [outRow] : []));
   }
