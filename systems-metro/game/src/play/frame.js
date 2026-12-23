@@ -5,6 +5,14 @@ import { checkFrames, playReplay } from './replay.js';
 import { addStrings, text } from './strings.js';
 
 addStrings({ 'play.openPlace': 'open place', 'play.ran': 'Running your answer.', 'play.undone': 'Undone.', 'play.undoneName': 'Undone: {name}.' });
+// with several parts: these words depend on which parts are unfinished, never on what is in a filled one
+addStrings({
+  'play.partEmpty': 'Part {n} is still empty.',
+  'play.partNotFull': 'Part {n} still has items to place.',
+  'play.partBack': 'You can go back to part {m} and change it.',
+  'play.partOn': 'You can go to part {m} and change it.',
+  'play.partOthers': 'You can still go to the other parts and change them.',
+});
 
 const el = (tag, className, content) => {
   const node = document.createElement(tag);
@@ -177,6 +185,15 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   undo.addEventListener('click', () => { if (!locked) onUndo?.(); });
 
   let waiting = { ready: true };
+  function noteText() {
+    const { part, message, partial } = waiting;
+    if (part === undefined || parts.length < 2) return message;
+    const first = text(partial ? 'play.partNotFull' : 'play.partEmpty', { n: part + 1 });
+    const other = done.findIndex((d, i) => d && i !== part);
+    if (other < 0) return first;
+    const rest = parts.length > 2 ? 'play.partOthers' : other < part ? 'play.partBack' : 'play.partOn';
+    return `${first} ${text(rest, { m: other + 1 })}`;
+  }
   const run = button('sm-play-run', text('play.run'));
   run.dataset.gaAction = 'run';
   run.addEventListener('click', () => {
@@ -185,11 +202,12 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       announce(text('play.ran')); // first, so what the template or the replay says wins
       return onRun?.();
     }
-    const { part, message } = waiting;
-    if (part !== undefined && parts.length > 1) go(part);
+    if (waiting.part !== undefined && parts.length > 1) go(waiting.part);
+    const message = noteText();
     if (message) {
       note.textContent = message;
       note.hidden = false;
+      note.scrollIntoView({ block: 'nearest' }); // on a short phone it would sit under the sticky Run
       announce(message);
     }
   });
@@ -242,12 +260,16 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     setFlags,
     setPart(i) { current = i; drawStops(); },
     setPartDone(i, value) { done[i] = Boolean(value); drawStops(); },
-    /** @param {{ ready: boolean, part?: number, message?: string }} state what Run does when pressed */
-    setReady({ ready, part, message }) {
+    /**
+     * @param {{ ready: boolean, part?: number, message?: string, partial?: boolean }} state what Run does when pressed;
+     * `partial` says the unfinished part has something in it
+     */
+    setReady({ ready, part, message, partial }) {
       if (locked) return;
-      waiting = { ready, part, message };
+      waiting = { ready, part, message, partial };
       run.setAttribute('aria-disabled', String(!ready));
       if (ready) note.hidden = true;
+      else if (!note.hidden) note.textContent = noteText(); // a note on screen stays true
     },
     /** Shows a 44 px Undo that calls fn; null hides it. */
     setUndo(fn) {
