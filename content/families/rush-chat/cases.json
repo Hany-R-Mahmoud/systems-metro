@@ -1,0 +1,43 @@
+{
+ "family": "rush-chat",
+ "replay": "Vary connections, message rate, part capacities and costs, the offline share, how long messages are kept, the budget and the build.",
+ "model": "See docs/model-extensions.md, chat. Averages only, steady state.",
+ "cases": [
+  {
+   "id": "chat-ordered", "tag": "rush-chat", "rules": ["K10", "K1311", "K1312", "K1319"], "synthetic": true,
+   "ask": "Extra workers were added to deliver faster. Do messages still arrive in order?",
+   "scenario": { "model": "chat", "connections": 200000, "messagesPerSecond": 10000, "gateway": { "connections": 50000, "unitCost": 100 }, "partition": { "unitCost": 10 }, "worker": { "messagesPerSecond": 1000, "unitCost": 40 }, "offlineShare": "0.1", "keepSeconds": 3600, "store": { "messages": 1000000, "unitCost": 80 }, "targets": { "budget": 1300 } },
+   "build": { "gateways": 4, "partitions": 10, "workers": 12, "storeNodes": 4 }
+  },
+  {
+   "id": "chat-matched", "tag": "rush-chat", "rules": ["K10", "K1311", "K1312", "K1319"], "synthetic": true,
+   "ask": "One worker for each partition. Does this build carry the load within the budget?",
+   "scenario": { "model": "chat", "connections": 200000, "messagesPerSecond": 10000, "gateway": { "connections": 50000, "unitCost": 100 }, "partition": { "unitCost": 10 }, "worker": { "messagesPerSecond": 1000, "unitCost": 40 }, "offlineShare": "0.1", "keepSeconds": 3600, "store": { "messages": 1000000, "unitCost": 80 }, "targets": { "budget": 1300 } },
+   "build": { "gateways": 4, "partitions": 10, "workers": 10, "storeNodes": 4 }
+  },
+  {
+   "id": "chat-gateways", "tag": "rush-chat", "rules": ["K10", "K1311", "K1312", "K1319"], "synthetic": true,
+   "ask": "Can these gateways hold every open connection?",
+   "scenario": { "model": "chat", "connections": 200000, "messagesPerSecond": 10000, "gateway": { "connections": 50000, "unitCost": 100 }, "partition": { "unitCost": 10 }, "worker": { "messagesPerSecond": 1000, "unitCost": 40 }, "offlineShare": "0.1", "keepSeconds": 3600, "store": { "messages": 1000000, "unitCost": 80 }, "targets": { "budget": 1300 } },
+   "build": { "gateways": 3, "partitions": 10, "workers": 10, "storeNodes": 4 }
+  },
+  {
+   "id": "chat-delivery", "tag": "rush-chat", "rules": ["K10", "K1311", "K1312", "K1319"], "synthetic": true,
+   "ask": "Can these workers deliver messages as fast as they are sent?",
+   "scenario": { "model": "chat", "connections": 200000, "messagesPerSecond": 10000, "gateway": { "connections": 50000, "unitCost": 100 }, "partition": { "unitCost": 10 }, "worker": { "messagesPerSecond": 1000, "unitCost": 40 }, "offlineShare": "0.1", "keepSeconds": 3600, "store": { "messages": 1000000, "unitCost": 80 }, "targets": { "budget": 1300 } },
+   "build": { "gateways": 4, "partitions": 10, "workers": 9, "storeNodes": 4 }
+  },
+  {
+   "id": "chat-offline", "tag": "rush-chat", "rules": ["K10", "K1311", "K1312", "K1319"], "synthetic": true,
+   "ask": "Some people are away for an hour. Is there room to hold what they miss?",
+   "scenario": { "model": "chat", "connections": 200000, "messagesPerSecond": 10000, "gateway": { "connections": 50000, "unitCost": 100 }, "partition": { "unitCost": 10 }, "worker": { "messagesPerSecond": 1000, "unitCost": 40 }, "offlineShare": "0.1", "keepSeconds": 3600, "store": { "messages": 1000000, "unitCost": 80 }, "targets": { "budget": 1300 } },
+   "build": { "gateways": 4, "partitions": 10, "workers": 10, "storeNodes": 3 }
+  },
+  {
+   "id": "chat-budget", "tag": "rush-chat", "rules": ["K10", "K1311", "K1312", "K1319"], "synthetic": true,
+   "ask": "Partitions were doubled to leave room for later. Does the bill still fit?",
+   "scenario": { "model": "chat", "connections": 200000, "messagesPerSecond": 10000, "gateway": { "connections": 50000, "unitCost": 100 }, "partition": { "unitCost": 10 }, "worker": { "messagesPerSecond": 1000, "unitCost": 40 }, "offlineShare": "0.1", "keepSeconds": 3600, "store": { "messages": 1000000, "unitCost": 80 }, "targets": { "budget": 1300 } },
+   "build": { "gateways": 4, "partitions": 20, "workers": 10, "storeNodes": 4 }
+  }
+ ]
+}

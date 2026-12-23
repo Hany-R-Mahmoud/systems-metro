@@ -1,0 +1,47 @@
+{
+  "family": "rush-chat",
+  "template": "build",
+  "rules": ["K10", "K1311", "K1312", "K1319"],
+  "replay": "A seed changes connections, message rate, capacities, costs, the offline share, how long messages are kept, budget and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      { "label": "Open connections", "path": "scenario.connections", "unit": "" },
+      { "label": "Messages sent", "path": "scenario.messagesPerSecond", "unit": "per s" },
+      { "label": "Share for people away", "path": "scenario.offlineShare", "unit": "" },
+      { "label": "Kept for them", "path": "scenario.keepSeconds", "unit": "s" }
+    ],
+    "parts": [
+      { "id": "gateways", "label": "Gateways", "piece": "gateway", "kind": "count", "min": 1, "max": 8, "step": 1, "cost": "scenario.gateway.unitCost",
+        "stats": [{ "label": "Holds", "path": "scenario.gateway.connections", "unit": "links" }] },
+      { "id": "partitions", "label": "Partitions", "piece": "queue", "kind": "count", "min": 1, "max": 20, "step": 1, "cost": "scenario.partition.unitCost" },
+      { "id": "workers", "label": "Delivery workers", "piece": "worker", "kind": "count", "min": 1, "max": 18, "step": 1, "cost": "scenario.worker.unitCost",
+        "stats": [{ "label": "Delivers", "path": "scenario.worker.messagesPerSecond", "unit": "msg/s" }] },
+      { "id": "storeNodes", "label": "Message store nodes", "piece": "store", "kind": "count", "min": 1, "max": 10, "step": 1, "cost": "scenario.store.unitCost",
+        "stats": [{ "label": "Holds", "path": "scenario.store.messages", "unit": "msgs" }] }
+    ],
+    "checks": {
+      "connections": { "label": "Open connections", "unit": "links", "fail": "People cannot connect: the gateways hold {actual} connections and {limit} are needed." },
+      "delivery": { "label": "Delivery rate", "unit": "msg/s", "fail": "Messages fall behind: workers deliver {actual} a second and {limit} are sent." },
+      "ordered": { "label": "Message order", "unit": "workers", "fail": "Order can break: {actual} workers are reading and only {limit} partitions exist." },
+      "offline": { "label": "Offline storage", "unit": "msgs", "fail": "Messages for people away are lost: room for {actual}, and {limit} must be held." },
+      "budget": { "label": "Cost", "unit": "cost", "fail": "Too expensive: this build costs {actual} and the budget is {limit}." }
+    },
+    "diagram": {
+      "nodes": [
+        { "id": "people", "piece": "client", "label": "People", "at": [0, 0] },
+        { "id": "gateway", "piece": "gateway", "label": "Gateways", "part": "gateways", "at": [1, 0] },
+        { "id": "queue", "piece": "queue", "label": "Partitions", "part": "partitions", "at": [2, 0] },
+        { "id": "worker", "piece": "worker", "label": "Delivery workers", "part": "workers", "at": [2, 1] },
+        { "id": "store", "piece": "store", "label": "Message store", "part": "storeNodes", "at": [3, 1] }
+      ],
+      "links": [
+        { "from": "people", "to": "gateway", "label": "send" },
+        { "from": "gateway", "to": "queue", "label": "message" },
+        { "from": "queue", "to": "worker", "label": "in order" },
+        { "from": "worker", "to": "gateway", "label": "deliver" },
+        { "from": "worker", "to": "store", "label": "if away" }
+      ]
+    }
+  }
+}

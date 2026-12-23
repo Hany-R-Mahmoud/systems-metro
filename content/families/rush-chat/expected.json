@@ -1,0 +1,101 @@
+{
+  "family": "rush-chat",
+  "answers": [
+    {
+      "id": "chat-ordered",
+      "values": {
+        "deliveryRps": "12000",
+        "heldMessages": "3600000",
+        "cost": "1300"
+      },
+      "checks": {
+        "connections": true,
+        "delivery": true,
+        "ordered": false,
+        "offline": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "chat-matched",
+      "values": {
+        "deliveryRps": "10000",
+        "heldMessages": "3600000",
+        "cost": "1220"
+      },
+      "checks": {
+        "connections": true,
+        "delivery": true,
+        "ordered": true,
+        "offline": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "chat-gateways",
+      "values": {
+        "deliveryRps": "10000",
+        "heldMessages": "3600000",
+        "cost": "1120"
+      },
+      "checks": {
+        "connections": false,
+        "delivery": true,
+        "ordered": true,
+        "offline": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "chat-delivery",
+      "values": {
+        "deliveryRps": "9000",
+        "heldMessages": "3600000",
+        "cost": "1180"
+      },
+      "checks": {
+        "connections": true,
+        "delivery": false,
+        "ordered": true,
+        "offline": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "chat-offline",
+      "values": {
+        "deliveryRps": "10000",
+        "heldMessages": "3600000",
+        "cost": "1140"
+      },
+      "checks": {
+        "connections": true,
+        "delivery": true,
+        "ordered": true,
+        "offline": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "chat-budget",
+      "values": {
+        "deliveryRps": "10000",
+        "heldMessages": "3600000",
+        "cost": "1320"
+      },
+      "checks": {
+        "connections": true,
+        "delivery": true,
+        "ordered": true,
+        "offline": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}

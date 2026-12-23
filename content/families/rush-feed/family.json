@@ -1,0 +1,51 @@
+{
+  "family": "rush-feed",
+  "template": "build",
+  "rules": ["K10", "K1310", "K1318", "K1319"],
+  "replay": "A seed changes post rates, follower counts, feed reads, stars followed, capacities, costs, read times, targets and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      { "label": "Ordinary posts", "path": "scenario.ordinary.postsPerSecond", "unit": "per s" },
+      { "label": "Followers each", "path": "scenario.ordinary.followers", "unit": "" },
+      { "label": "Feed reads", "path": "scenario.feedReadsPerSecond", "unit": "per s" },
+      { "label": "Feed read time", "path": "scenario.readMs", "unit": "ms" }
+    ],
+    "parts": [
+      { "id": "workers", "label": "Fan-out workers", "piece": "worker", "kind": "count", "min": 1, "max": 40, "step": 1, "cost": "scenario.worker.unitCost",
+        "stats": [{ "label": "Writes", "path": "scenario.worker.writesPerSecond", "unit": "per s" }] },
+      { "id": "storeNodes", "label": "Feed store nodes", "piece": "database", "kind": "count", "min": 1, "max": 40, "step": 1, "cost": "scenario.store.unitCost",
+        "stats": [{ "label": "Takes", "path": "scenario.store.capacityRps", "unit": "req/s" }] },
+      { "id": "mergeStars", "label": "Merge stars on read", "piece": "service", "kind": "toggle", "min": 0, "max": 1, "step": 1, "cost": null,
+        "stats": [
+          { "label": "Star posts", "path": "scenario.star.postsPerSecond", "unit": "per s" },
+          { "label": "Star followers", "path": "scenario.star.followers", "unit": "" },
+          { "label": "Stars each reader has", "path": "scenario.starsFollowed", "unit": "" },
+          { "label": "Added read time", "path": "scenario.mergeMs", "unit": "ms" }
+        ] }
+    ],
+    "checks": {
+      "workers": { "label": "Fan-out writes", "unit": "per s", "fail": "Copies pile up: workers write {actual} a second and posts create {limit} a second." },
+      "store": { "label": "Feed store load", "unit": "req/s", "fail": "The feed store overflows: it takes {actual} requests a second and {limit} arrive." },
+      "latency": { "label": "Feed load time", "unit": "ms", "fail": "Feeds open too slowly: a read takes {actual} ms and the target is {limit} ms." },
+      "budget": { "label": "Cost", "unit": "cost", "fail": "Too expensive: this build costs {actual} and the budget is {limit}." }
+    },
+    "diagram": {
+      "nodes": [
+        { "id": "author", "piece": "client", "label": "Author", "at": [0, 0] },
+        { "id": "workers", "piece": "worker", "label": "Fan-out workers", "part": "workers", "at": [1, 0] },
+        { "id": "store", "piece": "database", "label": "Feed store", "part": "storeNodes", "at": [2, 0] },
+        { "id": "reader", "piece": "client", "label": "Reader", "at": [0, 1] },
+        { "id": "feed", "piece": "service", "label": "Feed service", "at": [1, 1] },
+        { "id": "merge", "piece": "service", "label": "Star merge", "part": "mergeStars", "at": [2, 1] }
+      ],
+      "links": [
+        { "from": "author", "to": "workers", "label": "post" },
+        { "from": "workers", "to": "store", "label": "copies" },
+        { "from": "reader", "to": "feed", "label": "open" },
+        { "from": "feed", "to": "store", "label": "read" },
+        { "from": "feed", "to": "merge", "label": "stars" }
+      ]
+    }
+  }
+}

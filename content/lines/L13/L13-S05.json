@@ -1,0 +1,29 @@
+{
+  "id": "L13-S05",
+  "card": {
+    "points": [
+      "A notification service must turn one event into a notice for every receiver, without falling behind.",
+      "A queue that delivers at least once hands some notices over again, so people can get them twice.",
+      "Checking a record of sent notices stops those repeats, but costs worker time and record nodes.",
+      "Workers must cover all the sending and checking, and the record must answer one check per delivery attempt.",
+      "This simplified model uses averages, and a crash between sending and recording can still send a notice twice."
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "source", "piece": "service", "label": "Events" },
+        { "id": "queue", "piece": "queue", "label": "Queue" },
+        { "id": "worker", "piece": "worker", "label": "Send workers" },
+        { "id": "record", "piece": "database", "label": "Sent record" },
+        { "id": "people", "piece": "client", "label": "People" }
+      ],
+      "links": [
+        { "from": "source", "to": "queue", "label": "notices" },
+        { "from": "queue", "to": "worker", "label": "deliver" },
+        { "from": "worker", "to": "record", "label": "check" },
+        { "from": "worker", "to": "people", "label": "send" }
+      ]
+    },
+    "rules": ["K10", "K1310", "K1313", "K1319"]
+  },
+  "steps": [{ "family": "rush-notify", "tag": "rush-notify", "required": true, "first": "notify-no-check" }]
+}

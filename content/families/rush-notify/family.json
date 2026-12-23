@@ -1,0 +1,45 @@
+{
+  "family": "rush-notify",
+  "template": "build",
+  "rules": ["K10", "K1310", "K1313", "K1319"],
+  "replay": "A seed changes events, receivers, the repeat share, send and check times, capacities, costs, targets and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      { "label": "Events", "path": "scenario.eventsPerSecond", "unit": "per s" },
+      { "label": "Receivers per event", "path": "scenario.receivers", "unit": "" },
+      { "label": "Share delivered again", "path": "scenario.repeatShare", "unit": "" },
+      { "label": "Time to send one", "path": "scenario.sendMs", "unit": "ms" }
+    ],
+    "parts": [
+      { "id": "workers", "label": "Send workers", "piece": "worker", "kind": "count", "min": 1, "max": 40, "step": 1, "cost": "scenario.worker.unitCost",
+        "stats": [{ "label": "Notices at once", "path": "scenario.worker.slots", "unit": "" }] },
+      { "id": "recordNodes", "label": "Sent record nodes", "piece": "database", "kind": "count", "min": 0, "max": 20, "step": 1, "cost": "scenario.record.unitCost",
+        "stats": [
+          { "label": "Takes", "path": "scenario.record.capacityRps", "unit": "req/s" },
+          { "label": "Time per check", "path": "scenario.checkMs", "unit": "ms" }
+        ] }
+    ],
+    "checks": {
+      "workers": { "label": "Worker time", "unit": "ms", "fail": "Notices pile up: workers give {actual} ms of work each second and {limit} ms arrives." },
+      "record": { "label": "Record load", "unit": "req/s", "fail": "The record is swamped: it takes {actual} checks a second and {limit} arrive." },
+      "repeats": { "label": "Repeated notices", "unit": "per s", "fail": "People get repeats: {actual} a second are sent twice and the limit is {limit}." },
+      "budget": { "label": "Cost", "unit": "cost", "fail": "Too expensive: this build costs {actual} and the budget is {limit}." }
+    },
+    "diagram": {
+      "nodes": [
+        { "id": "source", "piece": "service", "label": "Events", "at": [0, 0] },
+        { "id": "queue", "piece": "queue", "label": "Queue", "at": [1, 0] },
+        { "id": "worker", "piece": "worker", "label": "Send workers", "part": "workers", "at": [2, 0] },
+        { "id": "record", "piece": "database", "label": "Sent record", "part": "recordNodes", "at": [2, 1] },
+        { "id": "people", "piece": "client", "label": "People", "at": [3, 0] }
+      ],
+      "links": [
+        { "from": "source", "to": "queue", "label": "notices" },
+        { "from": "queue", "to": "worker", "label": "deliver" },
+        { "from": "worker", "to": "record", "label": "check" },
+        { "from": "worker", "to": "people", "label": "send" }
+      ]
+    }
+  }
+}
