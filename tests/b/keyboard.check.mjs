@@ -295,6 +295,7 @@ async function drag() {
   const start = from.y + from.height / 2;
   const begin = await top();
   await send('touchStart', x, start);
+  await page.waitForTimeout(350); // this screen scrolls, so the card is held first
   await send('touchMove', x, start - 40);
   await send('touchMove', x, 70);
   await page.waitForTimeout(150);

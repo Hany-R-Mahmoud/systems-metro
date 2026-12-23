@@ -8,6 +8,7 @@ addStrings({ 'play.more': 'More below' });
 
 const SLOP = 6; // px a pointer may wander and still be a tap
 const EDGE = { top: 48, bottom: 96 }; // how near an edge a carried piece scrolls; the foot also holds the sticky Run
+const HOLD = 180; // ms a finger rests on a card to pick it up, where a swipe on the card must scroll
 
 /** The nearest box, from `node` up, that has something to scroll up and down. */
 export function scrollerOf(node) {
@@ -62,7 +63,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     const from = sources();
     const to = targets();
     // one that left the lists loses its classes
-    for (const el of painted) el.classList.remove('sm-play-source', 'sm-play-target', 'sm-play-picked');
+    for (const el of painted) el.classList.remove('sm-play-source', 'sm-play-target', 'sm-play-picked', 'sm-play-holds');
     painted = [...from, ...to].map((x) => x.el);
     for (const { id, el, external } of from) {
       el.classList.add('sm-play-source');
@@ -72,6 +73,13 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       else el.removeAttribute('aria-pressed');
     }
     for (const { el } of to) el.classList.toggle('sm-play-target', held !== null);
+    holds();
+  }
+
+  // Where its box or the screen can scroll, a card leaves a swipe to the browser (play.css) and is carried after a hold.
+  // Set ahead of the touch: the browser reads `touch-action` as the finger lands.
+  function holds() {
+    for (const { el } of sources()) el.classList.toggle('sm-play-holds', Boolean(scrollerOf(el)));
   }
 
   function setHeld(id) {
@@ -123,14 +131,12 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
   }
 
   // Says where cards are cut off: at the foot of their own box, or over Run when the whole screen scrolls.
-  // In a box that scrolls itself, `is-scrolling` also gives a swipe along it to the browser (template CSS).
   function more() {
     const run = root.querySelector('.sm-play-run');
     let below = false;
     for (const box of scrolls) {
       const own = box.scrollHeight - box.clientHeight > 16; // less than that is padding, not a card
       box.dataset.more = text('play.more');
-      box.classList.toggle('is-scrolling', own);
       box.classList.toggle('has-more', own && box.scrollTop + box.clientHeight < box.scrollHeight - 4);
       if (!own && run && scrollerOf(box.parentElement)) {
         const foot = run.getBoundingClientRect().top + 8;
@@ -141,12 +147,14 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     run.dataset.more = text('play.more');
     run.classList.toggle('has-below', below);
   }
-  const sized = new ResizeObserver(more);
-  if (scrolls.length) {
-    for (const el of [root, ...scrolls]) sized.observe(el);
-    // any scroller: the box itself, the screen, or the shell's board around it
-    window.addEventListener('scroll', more, { capture: true, passive: true, signal: abort.signal });
-  }
+  const settle = () => {
+    holds();
+    more();
+  };
+  const sized = new ResizeObserver(settle);
+  for (const el of [root, ...root.children, ...scrolls]) sized.observe(el);
+  // any scroller: the box itself, the screen, or the shell's board around it
+  window.addEventListener('scroll', settle, { capture: true, passive: true, signal: abort.signal });
 
   // runs every frame of a drag, so a piece held still at an edge keeps the scroller moving
   function edgeScroll() {
@@ -165,10 +173,26 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
 
   function endDrag() {
     if (!drag) return;
+    clearTimeout(drag.timer);
     cancelAnimationFrame(drag.frame);
     drag.ghost?.remove();
     drag.el.classList.remove('sm-play-dragging');
     drag = null;
+  }
+
+  function lift() {
+    const box = drag.el.getBoundingClientRect();
+    drag.el.setPointerCapture(drag.pointerId);
+    drag.was = held;
+    setHeld(drag.id);
+    const ghost = drag.el.cloneNode(true);
+    ghost.classList.add('sm-play-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    for (const name of ['id', 'data-test', 'data-ga-action', 'tabindex']) ghost.removeAttribute(name);
+    Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+    root.append(ghost);
+    drag.el.classList.add('sm-play-dragging');
+    drag.ghost = ghost;
   }
 
   on('pointerdown', (e) => {
@@ -176,29 +200,32 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     if (drag || e.button !== 0 || !e.isPrimary) return;
     const source = hit(sources(), e.target);
     if (!source || off(source.el)) return;
-    const swipe = e.pointerType !== 'mouse' && Boolean(source.el.closest('.is-scrolling'));
-    drag = { id: source.id, el: source.el, x: e.clientX, y: e.clientY, pointerId: e.pointerId, ghost: null, swipe };
+    const touch = e.pointerType !== 'mouse';
+    drag = { id: source.id, el: source.el, x: e.clientX, y: e.clientY, pointerId: e.pointerId, ghost: null, moved: false, touch };
+    if (!touch || !source.el.classList.contains('sm-play-holds')) return;
+    drag.waits = true;
+    drag.timer = setTimeout(() => {
+      if (!drag.el.isConnected) return endDrag();
+      lift();
+      drag.ghost.style.transform = 'scale(1.08)'; // it has not moved yet: show that it came up
+    }, HOLD);
   });
+
+  // a held card: the browser must not take the finger for a scroll
+  root.addEventListener('touchmove', (e) => { if (drag?.ghost) e.preventDefault(); }, { passive: false, signal: abort.signal });
+  // a long press opens no menu
+  on('contextmenu', (e) => { if (drag?.touch) e.preventDefault(); });
 
   on('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
-    if (!drag.ghost) {
+    if (!drag.moved) {
       if (Math.hypot(dx, dy) < SLOP) return;
-      // along a box that scrolls, a finger is scrolling it; only a drag across carries the card
-      if (drag.swipe && Math.abs(dy) >= Math.abs(dx)) return endDrag();
-      const box = drag.el.getBoundingClientRect();
-      drag.el.setPointerCapture(e.pointerId);
-      setHeld(drag.id);
-      const ghost = drag.el.cloneNode(true);
-      ghost.classList.add('sm-play-ghost');
-      ghost.setAttribute('aria-hidden', 'true');
-      for (const name of ['id', 'data-test', 'data-ga-action', 'tabindex']) ghost.removeAttribute(name);
-      Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
-      root.append(ghost);
-      drag.el.classList.add('sm-play-dragging');
-      drag.ghost = ghost;
+      // moved before the hold was up: a swipe, not a carry
+      if (drag.waits && !drag.ghost) return endDrag();
+      if (!drag.ghost) lift();
+      drag.moved = true;
       drag.frame = requestAnimationFrame(edgeScroll);
     }
     drag.atY = e.clientY;
@@ -207,9 +234,10 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
 
   on('pointerup', (e) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
-    const { id, ghost } = drag;
+    const { id, ghost, moved, was } = drag;
     endDrag();
     if (!ghost) return; // a tap: the click does it
+    if (!moved) return setHeld(was); // held and let go in place: it goes back down, and a click is a tap as always
     swallowClick = true;
     const under = hit(targets(), document.elementFromPoint(e.clientX, e.clientY));
     drop(id, under?.id ?? null);
@@ -289,7 +317,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       sized.disconnect();
       held = null;
       paint();
-      for (const el of painted) el.classList.remove('sm-play-source');
+      for (const el of painted) el.classList.remove('sm-play-source', 'sm-play-holds');
     },
   };
 }

@@ -78,18 +78,17 @@
   .sm-mark-root .sm-play-side { align-self: stretch; }
 }
 
-/* a phone never scrolls the trays inside the scrolling screen: they take their height, so no pick is cut */
+/* a phone scrolls the screen only: the trays and the box of cards take their height, so nothing is cut */
 @media (max-width: 700px) {
   .sm-play.sm-mark-root:has(.sm-mark-trays):not(.is-replay) { grid-template-rows: auto minmax(min-content, 1fr) max-content; }
   .sm-play.sm-mark-root:has(.sm-mark-trays):not(.is-replay) > .sm-play-work { min-height: min-content; }
   .sm-play.sm-mark-root:not(.is-replay) .sm-mark-trays { flex: 1 0 auto; overflow: visible; }
   .sm-play.sm-mark-root:not(.is-replay) .sm-mark-tray { max-height: none; }
-  .sm-play.sm-mark-root:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 100px; }
+  .sm-play.sm-mark-root:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 100px; max-height: none; overflow: visible; }
   .sm-play.sm-mark-root .sm-mark-row > .sm-mark-card { scroll-margin-bottom: 68px; } /* clear of the sticky Run */
 }
 
 /* cards that don't all fit: a swipe on one scrolls their box, and a line says there is more (drag.js) */
-.sm-play.sm-mark-root .is-scrolling .sm-play-source { touch-action: pan-y; }
 .sm-play.sm-mark-root .has-more::after { content: attr(data-more); position: sticky; bottom: 0; z-index: 1; display: block; flex: none; height: 22px; margin-top: -22px; border-top: 2px solid var(--ink); background: var(--tile); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; pointer-events: none; }
 .sm-play.sm-mark-root .sm-play-run.has-below::before { content: attr(data-more); position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 13px; line-height: 20px; white-space: nowrap; pointer-events: none; }
 .sm-play.sm-mark-root .sm-mark-trays.has-more::after { grid-column: 1 / -1; margin-top: -32px; }
