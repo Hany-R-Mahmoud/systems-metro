@@ -73,7 +73,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       else el.removeAttribute('aria-pressed');
     }
     for (const { el } of to) el.classList.toggle('sm-play-target', held !== null);
-    holds();
+    settle();
   }
 
   // Where its box or the screen can scroll, a card leaves a swipe to the browser (play.css) and is carried after a hold.
@@ -147,10 +147,15 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     run.dataset.more = text('play.more');
     run.classList.toggle('has-below', below);
   }
-  const settle = () => {
-    holds();
-    more();
-  };
+  // once per frame, and never while a template mounts: both measure the page
+  let settling = 0;
+  function settle() {
+    settling ||= requestAnimationFrame(() => {
+      settling = 0;
+      holds();
+      more();
+    });
+  }
   const sized = new ResizeObserver(settle);
   for (const el of [root, ...root.children, ...scrolls]) sized.observe(el);
   // any scroller: the box itself, the screen, or the shell's board around it
@@ -301,7 +306,6 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     if (held !== null && !sources().some((s) => s.id === held)) held = null;
     roving(document.activeElement);
     paint();
-    more();
   }
 
   refresh();
@@ -318,6 +322,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       held = null;
       paint();
       for (const el of painted) el.classList.remove('sm-play-source', 'sm-play-holds');
+      cancelAnimationFrame(settling);
     },
   };
 }
