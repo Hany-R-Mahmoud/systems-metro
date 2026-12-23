@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -33,8 +33,9 @@ function smallest(scenario) {
   return null;
 }
 
-export function generate(seed, tag = 'rush-shards') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-shards', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   let scenario;
   let good = null;
@@ -43,7 +44,7 @@ export function generate(seed, tag = 'rush-shards') {
     const writeHeavy = random() < 0.5;
     scenario = {
       model: 'shards',
-      ordinaryRps: pick([2000, 3000, 4000, 5000, 6000, 8000]),
+      ordinaryRps: pick(loads([2000, 3000, 4000, 5000, 6000, 8000], level)),
       hot: writeHeavy
         ? { readsPerSecond: pick([50, 100, 200]), writesPerSecond: pick([1200, 1500, 1800, 2400, 3000]) }
         : { readsPerSecond: pick([400, 500, 600]), writesPerSecond: pick([50, 100, 200]) },
@@ -69,7 +70,7 @@ export function generate(seed, tag = 'rush-shards') {
   ].filter((b) => b.shards >= 1 && b.shards <= 20 && b.hotParts >= 1 && b.hotParts <= 12);
   const build = pick(broken.filter((b) => !report({ scenario }, b).pass));
 
-  return {
+  const made = {
     id: `rush-shards-seed-${seed}`,
     tag,
     rules: ['K1305', 'K1319'],
@@ -78,4 +79,5 @@ export function generate(seed, tag = 'rush-shards') {
     scenario,
     build,
   };
+  return level ? harden(made, RANGES) : made;
 }

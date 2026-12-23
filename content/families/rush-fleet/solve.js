@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,10 +22,13 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-fleet') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-fleet', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
-  const requestsPerSecond = pick([900, 1000, 1200, 1500, 1800, 2000, 2400, 2500, 3000, 3600, 4000, 4500, 5000, 6000]);
+  const requestsPerSecond = pick(loads([900, 1000, 1200, 1500, 1800, 2000, 2400, 2500, 3000, 3600, 4000, 4500, 5000, 6000], level)) +
+    // With half the loads and no budget slack too few cases differ, so a revisit also steps between list values.
+    (level ? pick([0, 100, 200, 300]) : 0);
   const small = { capacityRps: pick([300, 400, 500]), unitCost: pick([40, 50, 60]) };
   // A large server takes 3 or 4 small loads and costs a little less per request.
   const size = pick([3, 4]);
@@ -50,7 +53,7 @@ export function generate(seed, tag = 'rush-fleet') {
   ].filter((b) => b.small <= 24 && b.large <= 12 && (cost(b) > targets.budget || !survives(b)));
   const build = { ...pick(broken) };
 
-  return {
+  const made = {
     id: `rush-fleet-seed-${seed}`,
     tag,
     rules: ['K10', 'K1301', 'K1319'],
@@ -59,4 +62,5 @@ export function generate(seed, tag = 'rush-fleet') {
     scenario,
     build,
   };
+  return level ? harden(made, RANGES) : made;
 }

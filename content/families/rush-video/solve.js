@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,12 +22,13 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-video') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-video', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   const scenario = {
     model: 'video',
-    viewers: pick([20000, 40000, 50000, 80000, 100000, 200000]),
+    viewers: pick(loads([20000, 40000, 50000, 80000, 100000, 200000], level)),
     bitrateMbps: pick([2, 3, 4, 5, 8]),
     edge: {
       gbps: pick([100, 200]),
@@ -69,7 +70,7 @@ export function generate(seed, tag = 'rush-video') {
     { ...good, edgeSites: edgeSites + 2 },
   ]);
 
-  return {
+  const made = {
     id: `rush-video-seed-${seed}`,
     tag,
     rules: ['K1315', 'K1316', 'K1319'],
@@ -78,4 +79,5 @@ export function generate(seed, tag = 'rush-video') {
     scenario,
     build,
   };
+  return level ? harden(made, RANGES) : made;
 }

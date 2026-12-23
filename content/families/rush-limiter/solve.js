@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,12 +22,13 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-limiter') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-limiter', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   const scenario = {
     model: 'limiter',
-    requestsPerSecond: pick([6000, 10000, 12000, 20000, 30000]),
+    requestsPerSecond: pick(loads([6000, 10000, 12000, 20000, 30000], level)),
     limiter: { capacityRps: pick([2000, 4000, 5000]), latencyMs: pick([1, 2]), unitCost: pick([40, 50, 60]) },
     store: { capacityRps: pick([2000, 4000, 5000]), latencyMs: pick([4, 6, 8]), unitCost: pick([80, 100, 150]) },
     targets: { addedMs: 0, overshoot: 0, budget: 0 },
@@ -57,7 +58,7 @@ export function generate(seed, tag = 'rush-limiter') {
     { ...good, servers: good.servers + 4 },
   ].filter((build) => !report({ scenario }, build).pass);
 
-  return {
+  const made = {
     id: `rush-limiter-seed-${seed}`,
     tag,
     rules: ['K10', 'K1309', 'K1319'],
@@ -66,4 +67,5 @@ export function generate(seed, tag = 'rush-limiter') {
     scenario,
     build: pick(broken),
   };
+  return level ? harden(made, RANGES) : made;
 }

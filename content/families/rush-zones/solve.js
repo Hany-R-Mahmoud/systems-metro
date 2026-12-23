@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,12 +22,13 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-zones') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-zones', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   const scenario = {
     model: 'zones',
-    requestsPerSecond: pick([1200, 2000, 3000, 4000, 6000]),
+    requestsPerSecond: pick(loads([1200, 2000, 3000, 4000, 6000], level)),
     app: { capacityRps: pick([400, 500, 600, 800]), unitCost: pick([30, 40, 50, 60]) },
     db: { capacityRps: pick([800, 1000, 1500, 2000]), unitCost: pick([80, 100, 150]) },
     zone: { unitCost: pick([20, 100, 200, 400, 600]) },
@@ -54,7 +55,7 @@ export function generate(seed, tag = 'rush-zones') {
     { ...good, zones: zones + 2 },
   ].filter((build) => !report({ scenario }, build).pass);
 
-  return {
+  const made = {
     id: `rush-zones-seed-${seed}`,
     tag,
     rules: ['K1308', 'K1319'],
@@ -63,4 +64,5 @@ export function generate(seed, tag = 'rush-zones') {
     scenario,
     build: pick(broken),
   };
+  return level ? harden(made, RANGES) : made;
 }
