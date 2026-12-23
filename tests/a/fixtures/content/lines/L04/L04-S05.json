@@ -1,0 +1,12 @@
+{
+  "id": "L04-S05",
+  "card": {
+    "points": ["Fixture point one.", "Fixture point two.", "Fixture point three."],
+    "diagram": {
+      "nodes": [{ "id": "a", "piece": "client", "label": "A" }, { "id": "b", "piece": "service", "label": "B" }],
+      "links": [{ "from": "a", "to": "b", "label": "send" }]
+    },
+    "rules": ["K499"]
+  },
+  "steps": [{ "family": "demo-sum", "tag": "small", "required": true }]
+}
