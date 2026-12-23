@@ -82,6 +82,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Leads A, B, C, D: contract section 4 gives one answer per template while gold keys hold several facts, and `build` has many right answers. Settled in amendment 2.
 - Lead A: `generate(seed)` could not be told the step's tag. Settled in amendment 2.
 - Lead D: K1 to K4 don't say what a write-through read does on a miss; no gold case has one.
+- Lead C: K7 has `boundary: "exact"`, which holds only when parts fail independently; K11 leaves out the cache lookup time on a miss. Gold text kept during the run; cards and rulings state the condition. Fix in the package after the run.
 - Package: the image table in `visual-assets-prompt.md` has columns File and Shape, not File and Size, so `owf.py assets-scan` and `assets-convert` can't read it. Images were checked by hand (names and ratios all match) and converted with `cwebp`.
 
 ## Next
