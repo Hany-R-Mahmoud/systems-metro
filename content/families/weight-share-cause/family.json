@@ -7,10 +7,21 @@
  "view": {
   "facts": [
    { "label": "Policy", "value": "Weighted turns" },
-   { "label": "Weights add up to", "value": "at most {$.limit}" },
-   { "label": "A share is", "value": "of all requests, over whole cycles" }
+   { "label": "Total weight", "value": "at most {$.limit}" },
+   { "label": "A share is", "value": "of all requests" }
   ],
   "strips": [{ "label": "Share each server must get", "items": { "$each": "$.servers", "item": { "label": "Server {$item.id}", "sub": "{$item.share}" } } }],
+  "diagram": {
+   "nodes": { "$concat": [
+     [{ "id": "users", "piece": "client", "label": "Users" }, { "id": "lb", "piece": "balancer", "label": "Balancer" }],
+     { "$each": "$.servers", "item": { "id": "$item.id", "piece": "service", "label": "Server {$item.id}" } }
+   ] },
+   "links": { "$concat": [
+     [{ "from": "users", "to": "lb" }],
+     { "$each": "$.servers", "item": { "from": "lb", "to": "$item.id" } }
+   ] }
+  },
+  "replay": { "strip": 0 },
   "dials": { "$each": "$.servers", "item": { "id": "$item.id", "label": "Weight of {$item.id}", "min": 0, "max": "$.limit", "step": 1, "piece": "service" } }
  }
 }

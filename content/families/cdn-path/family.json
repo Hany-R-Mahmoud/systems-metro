@@ -26,6 +26,10 @@
     }
    },
    {
+    "label": "Browser",
+    "value": "keeps no copy here"
+   },
+   {
     "label": "Copy at A",
     "value": {
      "$pick": "$.edges.0.age",
