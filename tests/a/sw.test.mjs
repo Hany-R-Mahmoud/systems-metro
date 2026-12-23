@@ -44,17 +44,18 @@ test('same input gives the same bytes; a changed byte or a new name changes the 
 });
 
 // Runs a built worker against fake caches, clients and network. Returns what the events did.
-function worker(t, { files = ['index.html', 'src/a.js'], fail = '', base = 'https://x.test/play/' } = {}) {
-  const root = sample(t, files);
-  const { version } = buildSw({ root });
-  const stores = new Map();
-  const log = { fetched: [], batches: [], claimed: 0, skipped: 0 };
+function worker(t, { files = ['index.html', 'src/a.js'], fail = '', base = 'https://x.test/play/', stores = new Map(), root = sample(t, files) } = {}) {
+  const { version, later } = buildSw({ root });
+  const log = { fetched: [], batches: [], claimed: 0, skipped: 0, offline: false, atOnce: 0, most: 0 };
   const caches = {
     open: async (name) => {
       if (!stores.has(name)) stores.set(name, new Map());
       const store = stores.get(name);
       return {
         match: async (url) => store.get(url),
+        put: async (url, res) => { store.set(url, res); },
+        keys: async () => [...store.keys()].map((url) => ({ url })),
+        delete: async (request) => store.delete(request.url),
         addAll: async (requests) => {
           log.batches.push(requests.map((r) => [r.url, r.cache]));
           if (requests.some((r) => fail && r.url.endsWith(fail))) throw new TypeError('bad response');
@@ -73,7 +74,16 @@ function worker(t, { files = ['index.html', 'src/a.js'], fail = '', base = 'http
     skipWaiting: () => { log.skipped += 1; },
     addEventListener: (type, fn) => { on[type] = fn; },
   };
-  const fetch = async (request) => { log.fetched.push(request.url); return { from: 'network' }; };
+  const fetch = async (request) => {
+    const url = request.url ?? request;
+    log.fetched.push(url);
+    log.most = Math.max(log.most, ++log.atOnce);
+    await null;
+    log.atOnce -= 1;
+    if (log.offline) throw new TypeError('offline');
+    const res = { from: 'network', url, ok: !(fail && url.endsWith(fail)), clone: () => res };
+    return res;
+  };
   vm.runInNewContext(readFileSync(join(root, 'sw.js'), 'utf8'), { self, caches, fetch, URL, Request, Response });
   const fire = async (type, extra = {}) => {
     let done;
@@ -81,7 +91,7 @@ function worker(t, { files = ['index.html', 'src/a.js'], fail = '', base = 'http
     return done;
   };
   const get = (url, mode = 'cors', method = 'GET') => fire('fetch', { request: { url, mode, method } });
-  return { fire, get, log, stores, name: `systems-metro:/play/|${version}` };
+  return { fire, get, log, stores, later, root, name: `systems-metro:/play/|${version}` };
 }
 
 test('install precaches every file with reload, in batches, and fails as a whole', async (t) => {
@@ -113,10 +123,71 @@ test('activate drops only this game\'s older caches; skipWaiting needs the page\
   await sw.fire('install');
   for (const name of ['systems-metro:/play/|old', 'systems-metro:/other/|old', 'another-app']) sw.stores.set(name, new Map());
   await sw.fire('activate');
-  assert.deepEqual([...sw.stores.keys()].sort(), ['another-app', 'systems-metro:/other/|old', sw.name]);
+  assert.deepEqual([...sw.stores.keys()].sort(), ['another-app', 'systems-metro:/other/|old', sw.name, 'systems-metro:/play/|later']);
   assert.equal(sw.log.claimed, 1);
   await sw.fire('message', { data: { type: 'else' } });
   assert.equal(sw.log.skipped, 0);
   await sw.fire('message', { data: { type: 'skip' } });
   assert.equal(sw.log.skipped, 1);
+});
+
+const NOW = ['index.html', 'art/line-01.webp', 'art/line-end.webp', 'art/offline.webp', 'art/conductor-rest.webp', 'art/howto-1.webp'];
+const LINE = ['art/line-banner-04.webp', 'art/line-end-04.webp',
+  ...Array.from({ length: 9 }, (_, i) => `art/station-L04-S0${i + 1}.webp`)];
+const OTHER = ['art/station-L05-S01.webp', 'art/line-banner-05.webp', 'art/line-end-05.webp'];
+const url = (path) => `https://x.test/play/${path}`;
+
+test('two lists: line pictures are saved later, keyed by a hash of their bytes', (t) => {
+  const root = sample(t, [...NOW, ...LINE, ...OTHER]);
+  const { files, later, version } = buildSw({ root });
+  assert.deepEqual(files, [...NOW].sort());
+  assert.deepEqual(Object.keys(later), [...LINE, ...OTHER].sort());
+  assert.ok(Object.values(later).every((hash) => /^[0-9a-f]{12}$/.test(hash)));
+  const bytes = readFileSync(join(root, 'sw.js'), 'utf8');
+  buildSw({ root });
+  assert.equal(readFileSync(join(root, 'sw.js'), 'utf8'), bytes);
+  writeFileSync(join(root, LINE[0]), 'new picture');
+  const changed = buildSw({ root });
+  assert.notEqual(changed.version, version);
+  assert.notEqual(changed.later[LINE[0]], later[LINE[0]]);
+  assert.equal(changed.later[LINE[1]], later[LINE[1]]);
+});
+
+test('install leaves later pictures out; opening a line saves only its own, a few at a time', async (t) => {
+  const sw = worker(t, { files: [...NOW, ...LINE, ...OTHER] });
+  await sw.fire('install');
+  assert.equal(sw.stores.get(sw.name).size, NOW.length);
+  await sw.fire('message', { data: { type: 'line', id: '../x' } });
+  assert.equal(sw.log.fetched.length, 0);
+  await sw.fire('message', { data: { type: 'line', id: 'L04' } });
+  assert.deepEqual(sw.log.fetched.sort(), LINE.map(url).sort());
+  assert.ok(sw.log.most <= 4);
+  sw.log.offline = true;
+  assert.equal((await sw.get(url(LINE[0]))).url, url(LINE[0]), 'saved: answered offline');
+  const missing = await sw.get(url(OTHER[0]));
+  assert.equal(missing.status, 204, 'not saved and offline: an empty answer, no failed request');
+  await sw.fire('message', { data: { type: 'line', id: 'L05' } }); // a failure is silent
+});
+
+test('a shown picture is saved; a missing one is not', async (t) => {
+  const sw = worker(t, { files: [...NOW, ...OTHER], fail: OTHER[1] });
+  await sw.get(url(OTHER[0]));
+  await sw.get(url(OTHER[1]));
+  const saved = [...sw.stores.get('systems-metro:/play/|later').keys()];
+  assert.deepEqual(saved, [`${url(OTHER[0])}?v=${sw.later[OTHER[0]]}`]);
+});
+
+test('an update keeps unchanged pictures, fetches changed ones again and drops unlisted ones', async (t) => {
+  const old = worker(t, { files: [...NOW, ...LINE] });
+  await old.fire('message', { data: { type: 'line', id: 'L04' } });
+  writeFileSync(join(old.root, LINE[0]), 'new picture');
+  rmSync(join(old.root, LINE[1]));
+  const next = worker(t, { root: old.root, stores: old.stores });
+  await next.fire('install');
+  await next.fire('activate');
+  const saved = next.stores.get('systems-metro:/play/|later');
+  assert.equal(saved.size, LINE.length - 2);
+  next.log.fetched.length = 0;
+  await next.fire('message', { data: { type: 'line', id: 'L04' } });
+  assert.deepEqual(next.log.fetched, [url(LINE[0])]);
 });
