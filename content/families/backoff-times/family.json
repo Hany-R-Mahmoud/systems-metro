@@ -1,0 +1,17 @@
+{
+ "family": "backoff-times",
+ "template": "dial",
+ "rules": ["K907", "K908"],
+ "replay": "A seed varies the first wait, the longest wait, the number of retries and the random draws.",
+ "levels": "Five retries, always with jitter, and the longest wait cuts at least two of them.",
+ "view": {
+  "facts": [
+   { "label": "First try fails", "value": "at 0 s" },
+   { "label": "First wait", "value": "{$.base} s" },
+   { "label": "Longest wait", "value": "{$.cap} s" },
+   { "label": "Jitter", "value": "$.board.jitter" }
+  ],
+  "strips": "$.board.strips",
+  "dials": { "$each": { "$range": "$.retries" }, "item": { "id": "r{$n}", "label": "Retry {$n} at (s)", "min": 0, "max": 200, "step": 1, "start": "$.board.start", "piece": "clock" } }
+ }
+}

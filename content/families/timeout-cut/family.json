@@ -1,0 +1,15 @@
+{
+ "family": "timeout-cut",
+ "template": "mark",
+ "rules": ["K904"],
+ "replay": "A seed varies the timeout, the network time and the server's work times.",
+ "levels": "The network always adds time, one call ends exactly on the limit and one is over only because of the network.",
+ "view": {
+  "facts": [
+   { "label": "Timeout", "value": "{$.timeout} ms" },
+   { "label": "Network adds", "value": "{$.network} ms a call" },
+   { "label": "Tiles show", "value": "server work time" }
+  ],
+  "items": { "$each": "$.calls", "item": { "id": "$item.id", "label": "{$n} · {$item.server} ms" } }
+ }
+}

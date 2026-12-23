@@ -1,0 +1,24 @@
+{
+ "family": "breaker-state",
+ "template": "mark",
+ "rules": ["K911", "K912", "K913", "K914"],
+ "replay": "A seed varies the failure limit, the reset interval, the wait, the trial successes needed and the calls.",
+ "levels": "Two or three good trials to close, always with a count reset that matters and a failed trial.",
+ "view": {
+  "facts": [
+   { "label": "Starts", "value": "closed, count 0" },
+   { "label": "Opens at", "value": "{$.limit} failures" },
+   { "label": "Count resets", "value": "every {$.window} s" },
+   { "label": "Stays open", "value": "{$.openFor} s" },
+   { "label": "Closes after", "value": "{$.toClose} good in a row" },
+   { "label": "Each call", "value": "ends at once" }
+  ],
+  "strips": [{ "label": "Service would say", "items": "$.board.seen" }],
+  "items": [
+   { "id": "closed", "label": "Closed" },
+   { "id": "open", "label": "Open" },
+   { "id": "half", "label": "Half-open" }
+  ],
+  "parts": { "$each": "$.calls", "item": { "label": "At {$item.t} s", "max": 1 } }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "fail-sight-01", "answer": { "c1": "done", "c2": "never", "c3": "unknown", "c4": "failed", "c5": "unknown", "c6": "done" }, "correct": true },
+  { "case": "fail-sight-boundary", "answer": { "c1": "never", "c2": "unknown", "c3": "done", "c4": "failed", "c5": "unknown", "c6": "unknown", "c7": "unknown" }, "correct": true },
+  { "case": "fail-sight-boundary", "answer": { "c1": "never", "c2": "never", "c3": "done", "c4": "failed", "c5": "unknown", "c6": "unknown", "c7": "unknown" }, "correct": false },
+  { "case": "fail-sight-tempting", "answer": { "c1": "unknown", "c2": "done", "c3": "never", "c4": "failed", "c5": "unknown", "c6": "done" }, "correct": false }
+ ]
+}
