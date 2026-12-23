@@ -53,6 +53,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
 - a-core and a-core2 are merged: 53 of 53 unit checks. Amendment 4 is in the shell; the replay path has not run in a browser yet.
 - Running: a-pics (`.worktrees/a-shell-core`, `a/core`, port 4315): places for the second picture batch, how to play, the final replay signal. a-offline (`.worktrees/a-shell-off`, `a/off`, port 4316): later pictures offline, update bar and offline checks, button words.
-- Then the style gate. It needs lead B's `mark` template and lead D's L04-S05 on `main`; until then the play screen can only show the stub or `rush-hour`.
+- Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
+- For lead D through the dispatcher: the L04-S05 card says "A read counts as a use" and "Follow every read", which gives away the case. The approved concept (section 4) leaves that to the board and the ruling. No family exports `replay` yet.
 - Tell the dispatcher that `node systems-metro/tools/build.mjs` can join its merge steps.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.
