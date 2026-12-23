@@ -1,0 +1,26 @@
+{
+ "family": "commit-order",
+ "template": "order",
+ "rules": ["K605", "K606", "K608"],
+ "replay": "A seed varies the setting and every time.",
+ "levels": "The apply lands within a few ms of the OK or of the follower read.",
+ "view": {
+  "facts": [
+   { "label": "Setting", "value": { "$pick": "$.setting", "from": { "async": "OK after leader only", "on": "OK after follower saves", "remote_apply": "OK after follower applies" } } },
+   { "label": "Leader save", "value": "{$.leaderSave} ms, then it sends" },
+   { "label": "Network, one way", "value": "{$.oneWay} ms" },
+   { "label": "Follower", "value": "saves {$.followerSave} ms, applies {$.applyDelay} ms later" },
+   { "label": "Reply to client", "value": "{$.replyMs} ms" },
+   { "label": "Read on follower", "value": "{$.readAfter} ms after the OK" }
+  ],
+  "tiles": [
+   { "id": "leader-save", "label": "Leader saves", "piece": "database" },
+   { "id": "f-save", "label": "Follower saves", "piece": "replica" },
+   { "id": "f-apply", "label": "Follower applies", "piece": "replica" },
+   { "id": "ok", "label": "Client gets OK", "piece": "client" },
+   { "id": "read-old", "label": "Then: reads old", "piece": "client" },
+   { "id": "read-new", "label": "Then: reads new", "piece": "client" }
+  ],
+  "expect": "$solved.answer"
+ }
+}

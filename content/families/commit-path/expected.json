@@ -1,0 +1,13 @@
+{
+ "family": "commit-path",
+ "answers": [
+  {"id":"path-first-listed-up","answer":["client","leader","f2","leader","client"],"rules":["K606","K607"],"follower":"f2"},
+  {"id":"path-first-listed-down","answer":["client","leader","f3","leader","client"],"rules":["K606","K607"],"follower":"f3"},
+  {"id":"path-async-no-wait","answer":["client","leader","client"],"rules":["K605"],"follower":null},
+  {"id":"path-two-down","answer":["client","leader","f2","leader","client"],"rules":["K606","K607"],"follower":"f2"},
+  {"id":"path-lower-one-down","answer":["client","leader","f3","leader","client"],"rules":["K606","K607"],"follower":"f3"},
+  {"id":"path-list-not-number","answer":["client","leader","f3","leader","client"],"rules":["K606","K607"],"follower":"f3"},
+  {"id":"path-async-one-down","answer":["client","leader","client"],"rules":["K605"],"follower":null},
+  {"id":"path-next-on-list","answer":["client","leader","f1","leader","client"],"rules":["K606","K607"],"follower":"f1"}
+ ]
+}

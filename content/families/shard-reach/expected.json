@@ -1,0 +1,14 @@
+{
+ "family": "shard-reach",
+ "answers": [
+  {"id": "reach-range-scheme", "answer": {"parts": [["s2"], ["s1", "s2"], ["s3"]]}, "rules": ["K613"]},
+  {"id": "reach-hash-scheme", "answer": {"parts": [["s3"], ["s1", "s2", "s3"]]}, "rules": ["K614", "K615"]},
+  {"id": "reach-span-crosses-end", "answer": {"parts": [["s3"], ["s2", "s3"]]}, "rules": ["K613"]},
+  {"id": "reach-hash-narrow-span", "answer": {"parts": [["s1", "s2", "s3"], ["s1"]]}, "rules": ["K614", "K615"]},
+  {"id": "reach-span-stops-at-end", "answer": {"parts": [["s1"], ["s1"]]}, "rules": ["K613"]},
+  {"id": "reach-four-shards", "answer": {"parts": [["s4"], ["s1", "s2", "s3"]]}, "rules": ["K613"]},
+  {"id": "reach-hash-on-bound", "answer": {"parts": [["s1"], ["s2"], ["s1", "s2", "s3"]]}, "rules": ["K614", "K615"]},
+  {"id": "reach-span-inside", "answer": {"parts": [["s2"], ["s2"]]}, "rules": ["K613"]},
+  {"id": "reach-hash-four-shards", "answer": {"parts": [["s3"], ["s1", "s2", "s3", "s4"]]}, "rules": ["K614", "K615"]}
+ ]
+}

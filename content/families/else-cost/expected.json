@@ -1,0 +1,14 @@
+{
+ "family": "else-cost",
+ "answers": [
+  {"id": "wait-every-copy", "answer": {"parts": [{"ms": 185}], "flags": {"stale": false}}, "rules": ["K621", "K625"]},
+  {"id": "wait-adds-round-trips", "answer": {"parts": [{"ms": 40}], "flags": {"stale": true}}, "rules": ["K621", "K625"]},
+  {"id": "wait-majority-even-copies", "answer": {"parts": [{"ms": 50}], "flags": {"stale": true}}, "rules": ["K621", "K625"]},
+  {"id": "wait-leader-only", "answer": {"parts": [{"ms": 5}], "flags": {"stale": true}}, "rules": ["K621", "K625"]},
+  {"id": "wait-all-three", "answer": {"parts": [{"ms": 80}], "flags": {"stale": false}}, "rules": ["K621", "K625"]},
+  {"id": "wait-majority-close", "answer": {"parts": [{"ms": 70}], "flags": {"stale": true}}, "rules": ["K621", "K625"]},
+  {"id": "wait-slow-leader-disk", "answer": {"parts": [{"ms": 40}], "flags": {"stale": true}}, "rules": ["K621", "K625"]},
+  {"id": "wait-all-one-far", "answer": {"parts": [{"ms": 310}], "flags": {"stale": false}}, "rules": ["K621", "K625"]},
+  {"id": "wait-majority-one-far", "answer": {"parts": [{"ms": 55}], "flags": {"stale": true}}, "rules": ["K621", "K625"]}
+ ]
+}
