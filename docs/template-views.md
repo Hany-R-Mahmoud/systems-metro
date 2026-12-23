@@ -1,6 +1,6 @@
 # Template views
 
-For lead D, who writes the `view` object in each `family.json`, and lead A, who mounts templates and judges answers. Owner: lead B. Version 1, 2026-12-23. Later versions only add fields.
+For lead D, who writes the `view` object in each `family.json`, and lead A, who mounts templates and judges answers. Owner: lead B. Version 2, 2026-12-23, after the red-team and contract amendment 2. Later versions only add fields.
 
 ## 1. How it fits together
 
@@ -8,19 +8,28 @@ For lead D, who writes the `view` object in each `family.json`, and lead A, who 
 2. The template returns the player's answer in one fixed shape (section 3).
 3. `view.expect` turns the output of `solve(c)` into that same shape. The shell judges by comparing the two.
 
-`solve(c)` keeps the shape of `expected.json`. It never has to match a template. For a new family the shortest way is to let `solve` return `{ "answer": <template answer> }`; then `expect` can be left out, because its default is `"$solved.answer"`.
+`solve(c)` returns the case's `expected.json` entry without its `id`. For a new family the entry has `answer` in the template's shape; then `expect` can be left out, because its default is `"$solved.answer"`.
 
 Lead A:
 
 ```js
 import { judge } from './play/answer.js';
-const handle = mount(el, { family, view, case: c, onSubmit(answer) {
-  const { correct, expected } = judge({ view, case: c, solved: solve(c), answer });
-  handle.reveal(expected);   // locks the board and marks what was right and wrong
+// family = the parsed family.json; module = the family's solve.js
+const handle = mount(el, { family, view: family.view, case: c, onSubmit(answer) {
+  const result = judge({ family, module, case: c, answer });   // { correct, expected, parts, flags }
+  handle.reveal(result.expected);   // locks the board and marks what was right and wrong
 } });
 ```
 
-`mount` returns `{ destroy(), getAnswer(), setAnswer(answer), submit(), reveal(expected), lock() }`. `judge` returns `{ correct, expected, parts, flags }`. `family` may be the family name or the whole `family.json`. The template draws its own "Run" control and calls `onSubmit` once per attempt; the shell draws the ruling, "Retry" and "Next". A retry is a new `mount` with a new case.
+`judge` decides in the order of contract amendment 2:
+1. If the module exports `judge(c, answer)`, its result is returned as it is.
+2. Otherwise the answer is right if it equals the bound `expect`, or any entry of the optional export `accepts(c)`. An `accepts` entry is a whole answer in the template's shape, `parts` and `flags` included; its lists may use `{ list, orderMatters }`. When an entry matches, `expected` is that entry.
+
+`family.template` is required; nothing is guessed from the view's fields.
+
+`mount` returns `{ destroy(), getAnswer(), setAnswer(answer), submit(), reveal(expected), lock() }`. `reveal` takes `expected` exactly as `judge` returns it. `setAnswer` takes a player's answer; `plain(expected)` from `play/answer.js` turns one into the other. The template draws its own "Run" control and calls `onSubmit` once per attempt; the shell draws the ruling, "Retry" and "Next". A retry is a new `mount` with a new case.
+
+The page links `src/board/board.css`, `src/play/play.css` and `src/play/<template>/<template>.css` for each template, and sets `--line` on the station root, as `styles/tokens.css` says. A static board on a card sets its own height from its layout, so its container only needs a width.
 
 `el` needs a set height. A template fills it and never scrolls the page. It is designed for 390×844 and 1280×800 screens with the shell's header taken off: at least 358×620 on phone, 1000×600 on desktop.
 
@@ -55,10 +64,13 @@ There is no other logic. If a view needs more, put the derived value in the case
 | `dial` | map dial id to number (decimal string when the dial has `decimals`) | integers exact, decimals within 1e-9 |
 
 - A view with neither `parts` nor `flags` returns the core answer alone.
-- A view with `parts` or `flags` returns `{ "parts": [core, …], "flags": { "<id>": true } }`. With flags but no `parts`, `parts` holds one core answer. `flags` is left out when the view has none.
+- A view with `parts` or `flags` returns `{ "parts": [core, …], "flags": { "<id>": true, "<other>": false } }`. With flags but no `parts`, `parts` holds one core answer. Every flag of the view is always there as true or false, in answers and in `expect`. `flags` is left out only when the view has none.
+- Lists compared without order compare as multisets: the same items, each the same number of times.
 - Inside `expect`, a list may be written `{ "list": "$solved.steps", "orderMatters": false }` to override how it is compared.
 
 ## 4. Fields every template reads
+
+**One right answer.** Without `accepts`, exactly one answer is right, so the ask must pin it: "the smallest", "to the nearest 10". Where several answers are right (any read and write quorum that overlaps, a fan-out in any order), either pin the ask or export `accepts(c)`.
 
 | Field | Shape | Notes |
 |---|---|---|
@@ -67,10 +79,14 @@ There is no other logic. If a view needs more, put the derived value in the case
 | `strips` | `[{ "label", "items": [{ "label", "sub" }] }]` | A sequence shown in order, such as key accesses. Up to 2 strips of 12 |
 | `diagram` | as in contract section 3.2, plus section 6 below | Needed by `trace`, `place`, `connect`; optional elsewhere |
 | `flags` | `[{ "id", "label", "piece", "start" }]` | Up to 3 switches the player turns on or off beside the main move. `start` defaults to false |
-| `parts` | list, see `order`, `trace`, `mark` | Up to 6. The player moves between them on a row of numbered stops |
+| `parts` | list, see `order`, `trace`, `mark`, `sort` | Up to 6. The player moves between them on a row of numbered stops |
 | `expect` | see section 1 | |
 
-Labels: at most 18 characters on nodes and tiles, 24 on bins and dials. Ids: letters, digits and hyphens, unique in their list.
+`piece` is required on every node that is not a slot. On tiles, items, bins, dials and flags it is optional; without it no icon is drawn.
+
+Phone fit: at most two of these three may be long in one view: `facts` over 3, `strips` over one, `parts` over 3. `check-view` enforces it. The tray scrolls inside itself if it must; the page never does.
+
+Labels: at most 18 characters on nodes and tiles, 24 on bins and dials. A label over 12 characters is allowed only on a diagram of 6 nodes or fewer. Ids: letters, digits and hyphens, unique in their list.
 
 ## 5. The templates
 
@@ -163,8 +179,9 @@ A read miss answers `["app", "cache", "app", "store", "app", "cache", "app"]`.
 
 | Field | Shape |
 |---|---|
-| `bins` | `[{ "id", "label", "piece" }]`, 2 to 4 |
+| `bins` | `[{ "id", "label", "piece" }]`, 2 to 5 |
 | `items` | `[{ "id", "label", "piece" }]`, 3 to 8 |
+| `parts` | optional `[{ "label", "items" }]`: the same bins, sorted once per part (before and after a change, for example) |
 
 ```json
 {
@@ -178,7 +195,7 @@ A read miss answers `["app", "cache", "app", "store", "app", "cache", "app"]`.
 
 | Field | Shape |
 |---|---|
-| `items` | `[{ "id", "label", "piece" }]`, 2 to 12, shown as tiles. Leave out to tap nodes of the `diagram` |
+| `items` | `[{ "id", "label", "piece" }]`, 1 to 12, shown as tiles. Leave out to tap nodes of the `diagram` |
 | `pickable` | node ids that can be tapped, when `items` is left out. Default: all |
 | `max` | most marks. With 1, a new tap moves the mark |
 | `parts` | optional `[{ "label", "ordered", "repeat", "max" }]`, each a tray filled from the same `items`. `ordered` keeps and compares the order; `repeat` allows an item twice |
@@ -204,7 +221,7 @@ Gold example, `ttl-fresh`, on a diagram:
 
 ```json
 {
-  "ask": "Tap the part that can answer this request.",
+  "ask": "Tap the first part that may answer without asking further on.",
   "facts": [
     { "label": "Fresh for", "value": "{$.freshnessLifetimeSeconds} s" },
     { "label": "Age now", "value": "{$.currentAgeSeconds} s" }
@@ -223,11 +240,13 @@ Gold example, `ttl-fresh`, on a diagram:
 
 | Field | Shape |
 |---|---|
-| `dials` | `[{ "id", "label", "min", "max", "step", "start", "unit", "decimals", "piece" }]`, 1 to 4 |
+| `dials` | `[{ "id", "label", "min", "max", "step", "start", "unit", "decimals", "piece" }]`, 1 to 6 |
 
 - Without `decimals`: a stepper with a slider over whole numbers from `min` to `max` by `step` (default 1). The answer is an integer.
-- With `decimals` (1 to 6): one wheel per digit. The answer is a decimal string with exactly that many decimals. Round the expected value the same way with `$round`, and say so in the label or the ask.
+- With `decimals` (1 to 6, at most 7 digits in all): one wheel per digit, kept between `min` and `max`. The answer is a decimal string with exactly that many decimals. Round the expected value the same way with `$round`, and say so in the label or the ask.
 - `start` defaults to `min`. It must not equal the answer: a case that would is one to avoid in `generate`.
+
+- Rounding must not cross a limit that a flag asks about: with a target of 0.999, 0.99896 would show as 0.9990 and still miss it. `generate` avoids such cases.
 
 Gold example, `availability`:
 
@@ -270,4 +289,4 @@ Pieces: `client`, `dns`, `cdn`, `balancer`, `gateway`, `service`, `cache`, `data
 
 ## 7. Check a view
 
-`node systems-metro/game/src/play/_checks/check-view.mjs content/families/<family>` binds the view to every case, checks fields, ids, limits and label lengths, and compares the shape of `expect` with what the template can return. It prints one line per problem and exits 1 if there is any.
+`node tests/b/check-view.mjs content/families/<family>` binds the view to every case, checks fields, ids, limits and label lengths, and compares the shape of `expect` with what the template can return. It prints one line per problem and exits 1 if there is any. Given a station file (`content/lines/<line>/<station>.json`), it checks the card's diagram.

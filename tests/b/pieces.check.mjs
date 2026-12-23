@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PIECES, pieceSvg } from './pieces.js';
+import { PIECES, pieceSvg } from '../../systems-metro/game/src/icons/pieces.js';
 
 globalThis.document = {
   createElementNS: (ns, tag) => ({
