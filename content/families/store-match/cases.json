@@ -26,11 +26,11 @@
     {
      "id": "t3",
      "label": "Meter data",
-     "text": "Billions of mostly empty rows, scanned one column group at a time."
+     "text": "Billions of rows with mostly empty columns, scanned one column group at a time."
     },
     {
      "id": "t4",
-     "label": "Fraud rings",
+     "label": "Account checks",
      "text": "Follow shared cards and phones between accounts, any number of steps out."
     }
    ]
@@ -201,7 +201,7 @@
     {
      "id": "t1",
      "label": "Meter data",
-     "text": "Billions of mostly empty rows, scanned one column group at a time."
+     "text": "Billions of rows with mostly empty columns, scanned one column group at a time."
     },
     {
      "id": "t2",
@@ -215,7 +215,7 @@
     },
     {
      "id": "t4",
-     "label": "Fraud rings",
+     "label": "Account checks",
      "text": "Follow shared cards and phones between accounts, any number of steps out."
     },
     {
@@ -291,7 +291,7 @@
     {
      "id": "t4",
      "label": "Meter data",
-     "text": "Billions of mostly empty rows, scanned one column group at a time."
+     "text": "Billions of rows with mostly empty columns, scanned one column group at a time."
     },
     {
      "id": "t5",

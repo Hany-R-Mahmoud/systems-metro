@@ -8,7 +8,7 @@ RULE = {"a": "K506", "c": "K507", "i": "K508", "d": "K509"}
 BIN = {
     # K506: stopped before commit, and nothing half-done is left.
     "The server dies after the debit, before commit. After restart the debit is gone.": "a",
-    "The flight row is in, then the hotel call times out. The flight row is removed.": "a",
+    "A trip transaction adds a flight, then fails before commit. The flight row is gone.": "a",
     "The job stops at row 500 of 900, before commit. No price has changed.": "a",
     "The connection drops between two inserts, before commit. Neither row is kept.": "a",
     # K507: a declared constraint refuses the change.

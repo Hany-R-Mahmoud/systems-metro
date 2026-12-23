@@ -4,7 +4,7 @@ const RULE = { a: 'K506', c: 'K507', i: 'K508', d: 'K509' };
 // [bin, label, text]; the first and fourth are the ones with a crash or a lost connection.
 export const POOL = [
   ['a', 'Bank transfer', 'The server dies after the debit, before commit. After restart the debit is gone.'],
-  ['a', 'Trip booking', 'The flight row is in, then the hotel call times out. The flight row is removed.'],
+  ['a', 'Trip booking', 'A trip transaction adds a flight, then fails before commit. The flight row is gone.'],
   ['a', 'Price update', 'The job stops at row 500 of 900, before commit. No price has changed.'],
   ['a', 'New account', 'The connection drops between two inserts, before commit. Neither row is kept.'],
   ['c', 'Stock count', 'A declared rule bars stock below 0, so a sale leaving -1 is not committed.'],

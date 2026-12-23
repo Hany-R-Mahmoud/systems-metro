@@ -15,7 +15,7 @@ NEEDS = {
     "Lists who is on call, then lists again. No new matching row may appear.": "phantom",
     "Runs one search for overdue bills twice. The set of rows must not change.": "phantom",
     "Searches Monday's bookings twice. No extra booking may turn up.": "phantom",
-    "Two check the rota, then each writes. The result must fit some one-by-one run.": "anomaly",
+    "Two clerks count free berths, then each books one. The result must fit a one-by-one run.": "anomaly",
     "Two buyers check the funds, then spend. It must end as if they took turns.": "anomaly",
 }
 

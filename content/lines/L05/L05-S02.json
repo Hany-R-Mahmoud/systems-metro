@@ -3,9 +3,9 @@
  "card": {
   "points": [
    "An index is a way to reach the rows you want without reading the whole table.",
-   "With no suitable index, the database goes through all of the table to find them.",
-   "A B-tree lookup reads one index page per level, then the table page of each matching row.",
-   "An index has to be kept in step when the table changes, so writes cost more."
+   "If no index suits a search, every row of the table has to be checked.",
+   "In this game, a B-tree lookup reads one index page per level, then one table page per matching row.",
+   "Writes to an indexed table do extra work, because the index must stay up to date."
   ],
   "diagram": {
    "nodes": [

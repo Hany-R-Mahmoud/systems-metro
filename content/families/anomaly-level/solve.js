@@ -8,13 +8,13 @@ export const POOL = [
   ['rc', 'Refund screen', 'Must never act on a balance another session wrote and may still roll back.'],
   ['rc', 'Price tag', 'Must not quote a price that is written but not yet committed.'],
   ['rc', 'Stock alert', 'Must not raise an alert from a quantity its writer has not committed.'],
-  ['rr', 'Invoice totals', 'Reads one account row twice. Both reads must give the same balance.'],
+  ['rr', 'Account balance', 'Reads one account row twice. Both reads must give the same balance.'],
   ['rr', 'Grade slip', "Looks up one student's mark twice. It must not change between the two."],
   ['rr', 'Fee check', 'Reads the same fee row at the start and the end. The values must match.'],
   ['se', 'Shift roster', 'Lists who is on call, then lists again. No new matching row may appear.'],
   ['se', 'Overdue list', 'Runs one search for overdue bills twice. The set of rows must not change.'],
   ['se', 'Room search', "Searches Monday's bookings twice. No extra booking may turn up."],
-  ['se', 'Two doctors', 'Two check the rota, then each writes. The result must fit some one-by-one run.'],
+  ['se', 'Harbour berths', 'Two clerks count free berths, then each books one. The result must fit a one-by-one run.'],
   ['se', 'Shared budget', 'Two buyers check the funds, then spend. It must end as if they took turns.'],
 ];
 

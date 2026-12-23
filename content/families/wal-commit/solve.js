@@ -40,6 +40,8 @@ export function generate(seed, tag = 'wal-commit', level = 0) {
     const t = times(c);
     if (c.flushMs === c.pageMs || t.ok === t.flush || t.ok === c.pageMs) continue;
     if ([c.flushMs, c.pageMs, t.ok].includes(c.crashMs)) continue;
+    // No rule says when an async reply leaves, so never show the flush ahead of it.
+    if (c.mode === 'async' && t.flush < t.ok) continue;
     if (level && c.mode === 'sync' && c.pageMs > c.flushMs) continue;
     if (level && Math.abs(c.crashMs - t.flush) !== 1 && Math.abs(c.crashMs - t.ok) !== 1) continue;
     return { id: `wal-commit-seed-${seed}`, tag, rules: rulesOf(c), ask: ASK, ...c };

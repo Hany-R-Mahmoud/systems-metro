@@ -17,7 +17,7 @@ BIN = {
     # Large, wide, sparse data read a group of columns at a time (K524).
     "Huge sparse rows; a read takes one group of columns for many readings.": "col",
     "Very wide rows per user; a query reads just one group of columns.": "col",
-    "Billions of mostly empty rows, scanned one column group at a time.": "col",
+    "Billions of rows with mostly empty columns, scanned one column group at a time.": "col",
     # Relationships followed for a varying number of steps (K525).
     "Follow shared cards and phones between accounts, any number of steps out.": "graph",
     "Walk from a person to friends of friends and further.": "graph",

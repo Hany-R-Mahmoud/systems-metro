@@ -3,7 +3,7 @@
  "card": {
   "points": [
    "Normal forms keep each fact in one place; a join brings the pieces back together.",
-   "A non-key column belongs in the table whose whole key it describes, and nothing else.",
+   "A non-key column goes in the table whose full key is exactly what it describes.",
    "A fact repeated on many rows must be changed everywhere, and can be lost with its last row.",
    "An inner join makes one row per matching pair and leaves out rows with no partner.",
    "A left join also keeps left rows with no partner, with the right side left empty."

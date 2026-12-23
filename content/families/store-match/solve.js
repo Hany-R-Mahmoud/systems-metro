@@ -15,10 +15,10 @@ const POOL = {
   col: [
     ['Sensor readings', 'Huge sparse rows; a read takes one group of columns for many readings.'],
     ['Click history', 'Very wide rows per user; a query reads just one group of columns.'],
-    ['Meter data', 'Billions of mostly empty rows, scanned one column group at a time.'],
+    ['Meter data', 'Billions of rows with mostly empty columns, scanned one column group at a time.'],
   ],
   graph: [
-    ['Fraud rings', 'Follow shared cards and phones between accounts, any number of steps out.'],
+    ['Account checks', 'Follow shared cards and phones between accounts, any number of steps out.'],
     ['Friend ideas', 'Walk from a person to friends of friends and further.'],
     ['Supplier risk', 'Find every product that depends, directly or not, on one supplier.'],
   ],

@@ -4,7 +4,7 @@
   "points": [
    "Keys give each row a name, so a row in one table can point at a row in another.",
    "A primary key picks out one row. No two rows may share it, and it is never left empty.",
-   "A foreign key must match a key that exists in the table it points at.",
+   "A filled foreign key must match a key that exists in the table it points at.",
    "Many rows may point at the same row. An empty foreign key passes unless the column forbids empty values."
   ],
   "diagram": {
