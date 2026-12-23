@@ -1,0 +1,23 @@
+# Brief a-art
+
+Goal: the app icons, the share image and the picture list, all made from the owner's files.
+Files you own: `systems-metro/tools/{make-icons.py,make-images.mjs,build-art.mjs,build.mjs}`, `systems-metro/tools/share/`, `systems-metro/game/icons/`, `systems-metro/game/share.jpg`, `systems-metro/game/art/index.json`, the `<head>` of `systems-metro/game/index.html` (only icon and share tags), `tests/a/art.test.mjs`. Another worker is editing other parts of the game: touch nothing else.
+Read: `systems-metro/tools/{build,build-sw}.mjs`, `make-icons.py`, `systems-metro/game/src/ui/frame.js`, `systems-metro/game/manifest.webmanifest`, `systems-metro/game/styles/{tokens,fonts}.css`.
+
+1. Icons: `make-images.mjs` replaces `make-icons.py` (delete it) and uses `sips` on `assets/owner/icon.png`: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (the subject inside the middle 80 percent, padded with the art's own edge colour so no seam shows) and `apple-touch-icon.png` at 180. Each file under 100 KB if that costs no visible quality.
+2. Share image: 1200x630 from `assets/owner/social.png`: scale to 1200 wide, crop the height, then the title "Systems Metro" in the sign font in the space the picture leaves for it. Make it as a small HTML page in `tools/share/` that shows the owner's picture and the text with the tokens, and take its screenshot with `agent-browser` at 1200x630. Save as `game/share.jpg`, under 300 KB. The Conductor and the title are never cut or overlapped.
+3. Tags: title, description (plain, one sentence, from `en.json` if one fits), `og:title`, `og:description`, `og:image` with width, height and alt, `og:type`, `twitter:card`. There is no host yet, so `og:image` is a relative path; say in your notes that it needs the full address at publish time.
+4. Picture list: `build-art.mjs` writes `art/index.json`, the sorted names (no extension) of every `.webp` in `game/art/`, deterministic. `build.mjs` runs it first. `build-sw.mjs` must not precache `share.jpg`; if it does, put the needed skip in your notes and make that one change there.
+5. A unit test: the list matches the folder, and the PNG sizes match the manifest.
+You don't commit `game/content/` or `game/sw.js`. If your build changed them, put them back with `git checkout -- systems-metro/game/content systems-metro/game/sw.js`.
+Look at: each icon at its real size, the maskable icon inside a circle, the share image. Then a contact sheet of the 17 pictures in `game/art/` at the 4:3 frame and at a 16:10 middle crop: list in your notes any picture with text, a cut subject, a real transit logo or a clear mismatch with its file name. Change none of them.
+Done when: the build runs twice with the same bytes, the test passes, and you have looked at the results.
+
+Your setup: worktree `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/a-shell-art`, branch `a/art`. Dev port 4316. Work only in that folder. Never touch the `main` checkout two levels up, or another worktree.
+Rules: no git commits; no sub-agents; no test suites, journeys or production builds (test once). Run `node --check` on each JavaScript file you changed and `node --test` on your own test files only, printing the last 20 lines. Read files with Read and search with Grep or `rg`; one simple command at a time, absolute paths, no `cd … &&`, loops or `$(…)`.
+Original work (contract section 9): nobody opens the repository named in `data/owner-words.md` or its site. Every sentence, diagram, title and list is new work. No name, logo or look of a course, publisher or real transit system. From the previous game take code ideas only: no text, figures, art or names.
+Never draw, generate or download a picture. The only cuts allowed are the ones named above, from the owner's files in `assets/owner/`; those originals are never changed.
+After each visible change, look at it: serve the page on your port, take screenshots at 1280×800 and 390×844 with `agent-browser` (session `a-art`, run `agent-browser skills get core` first) into `/private/tmp/claude-502/s/987697445908/scratchpad/codex-debug-screenshots/art/`, open them with Read, and fix what looks wrong. Close the session and stop your server when done.
+Other work shares this machine: never run `pkill`, `killall` or a kill by process name; stop only a process you started, by PID.
+Step cap: after about 60 tool calls stop starting new work, write what is done and what remains to `docs/worker-notes/a-art.md`, and report.
+Report in 12 lines or fewer: done or not, files touched, check results, open issues. Details go to `docs/worker-notes/a-art.md`.

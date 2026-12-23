@@ -1,6 +1,6 @@
 # Systems Metro: concept
 
-Confirmed by the owner on 2026-12-23: "Approve all" (the title Systems Metro, the card as the station's sign, and the second steps).
+Confirmed by the owner on 2026-12-23: "Approve all" and "اعتمد الثلاثة" (the title Systems Metro, the card as the station's sign, and the second steps).
 
 ## 1. Title, premise, hook
 
@@ -131,12 +131,13 @@ The Conductor greets the player from the framed picture on the title and appears
 | The player works the rule by rote | The player commits first and the game plays the steps only afterwards. The cause step asks for an outcome the rule doesn't hand over. The next move is never marked |
 | Colour, motion or pointer not available | Lines always show their number, station states differ by shape, every replay has a still form, and every piece, key and station works by keyboard with a visible focus |
 
-## 9. What this asks of the other leads
+## 9. Accepted follow-ups
 
-- **Replay:** an optional `replay(c)` in a family returns frames `{ at, holds, note }` (position in the strip, slots after it, short line); the template plays them after Run. In a cause step `c` includes the player's reads.
-- **`mark`:** a row of named slots for the player's reads.
-- **Second steps:** judged by the family. The step's `first` field names the first case.
-- **Harder cases:** `generate` deals cases harder than the first one, and a second step's goal always fails for the tempting wrong belief.
+Contract amendment 4 holds the binding text. From the last scoring:
+- A second step's goal fails for the tempting wrong belief and for the largest or smallest setting.
+- The player's own reads go into a tray below the strip; in L04-S05 a single read of A is right too.
+- A reopened station asks for harder cases: `generate(seed, tag, 1)`.
+- The ruling waits until the template says the replay has ended.
 
 ## Scores
 

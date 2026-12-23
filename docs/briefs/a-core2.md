@@ -1,0 +1,24 @@
+# Brief a-core2
+
+Goal: finish the joined game after a-core: contract amendment 4 in the shell, the card diagram, and every screen a-core didn't try.
+Files you own: `systems-metro/game/index.html`, everything in `systems-metro/game/src/` except `board/`, `play/` and `icons/` (lead B's), `systems-metro/game/styles/`, `systems-metro/game/i18n/en.json`, `tests/a/`.
+Read: `docs/worker-notes/a-core.md`; `docs/contract-amendments.md` amendment 4; `docs/plan-a.md` section 6; `systems-metro/design/concept.md` sections 2 to 5; `src/{game,main,content}.js`, `src/seq/pick.js`, `src/ui/play-host.js`, `src/card/card.js`.
+
+1. Level: `pickCase(family, tag, seed, attempt, first, level = 0)` passes it to `family.generate(seed, tag, level)`. The store passes 1 for every attempt of a visit that reopened a finished station, else 0. Test both.
+2. Replay: `content.js` passes a family's optional `replay` export through. In `play-host.js` keep it in one small function: when the family has `replay` and the handle can play it, await `handle.replay(family.replay(c, answer))`, else go straight to the ruling. Remove the fallback to `solve(c).frames`. Lead B will fix the exact signal later in `docs/template-views.md`.
+3. Card into board: on Start, measure the card's diagram panel, mount the template at full size and move the play area from the panel's box to its own with a transform over `--t-move`. At once with reduced motion, and when the play screen is opened by its address. Focus must land in the board either way.
+4. The card diagram doesn't fill its panel (a-core note, open item 1), worst at 1280x800. Fix it from `card/` or `styles/`. If only `src/board/` can fix it, write the exact cause and a proposed change in your notes and leave it.
+5. Try in the browser, and fix: the `build` template (`rush-hour`), a station with two required steps, line complete, Progress (copy and paste a code), Credits and Menu inside the shell, `?hook=1` with `__sm.finish` and `finishAll`, the update bar, offline after one visit, the map at both sizes. Tab through title, map, line and card once: visible focus, no trap.
+6. Words: every string in `docs/leads/a-shell.md`, in Appendix B of the package prompt and in `systems-metro/design/concept.md` that names a button or label must match `en.json`. List mismatches in your notes and correct `en.json`, not the documents.
+
+Content for trying it: copy the sibling worktree folder `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/d-content-L04/content` (read only, never edit there; its worker may still be writing) to `/private/tmp/claude-502/s/987697445908/scratchpad/sample-content/`, then run `systems-metro/tools/build-content.mjs --content` on that copy. Where a template is still missing the stub shows; that is expected. Never leave `game/content/` or `game/sw.js` behind.
+Done when: items 1 to 3 work with tests for 1, item 4 is fixed or explained, and each screen of item 5 has been looked at in both sizes.
+
+Your setup: worktree `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/a-shell-core`, branch `a/core`. Dev port 4315. Work only in that folder. Never touch the `main` checkout two levels up, or another worktree.
+Rules: no git commits; no sub-agents; no test suites, journeys or production builds (test once). Run `node --check` on each JavaScript file you changed and `node --test` on your own test files only, printing the last 20 lines. Read files with Read and search with Grep or `rg`; one simple command at a time, absolute paths, no `cd … &&`, loops or `$(…)`.
+Original work (contract section 9): nobody opens the repository named in `data/owner-words.md` or its site. Every sentence, diagram, title and list is new work. No name, logo or look of a course, publisher or real transit system. From the previous game take code ideas only: no text, figures, art or names.
+Never draw, generate, crop or download a picture. A missing owner image is a plain grey rectangle.
+After each visible change, look at it: serve the page on your port, take screenshots at 1280×800 and 390×844 with `agent-browser` (session `a-core2`, run `agent-browser skills get core` first) into `/private/tmp/claude-502/s/987697445908/scratchpad/codex-debug-screenshots/core2/`, open them with Read, and fix what looks wrong. Close the session and stop your server when done.
+Other work shares this machine: never run `pkill`, `killall` or a kill by process name; stop only a process you started, by PID.
+Step cap: after about 60 tool calls stop starting new work, write what is done and what remains to `docs/worker-notes/a-core2.md`, and report.
+Report in 12 lines or fewer: done or not, files touched, check results, open issues. Details go to `docs/worker-notes/a-core2.md`.
