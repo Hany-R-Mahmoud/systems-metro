@@ -1,0 +1,15 @@
+{
+ "family": "sticky-cookie",
+ "template": "sort",
+ "rules": ["K310", "K311"],
+ "replay": "A seed varies which servers are healthy, which cookies arrive and which have expired.",
+ "levels": "A fourth server, eight requests, and both cookie traps in every case.",
+ "view": {
+  "facts": [
+   { "label": "Stickiness", "value": "By cookie" },
+   { "label": "Healthy servers", "value": "$.board.healthy" }
+  ],
+  "bins": "$.board.bins",
+  "items": "$.board.items"
+ }
+}

@@ -1,0 +1,131 @@
+{
+  "family": "rush-notify",
+  "answers": [
+    {
+      "id": "notify-no-check",
+      "values": {
+        "noticesPerSecond": "2000",
+        "attemptsPerSecond": "2200",
+        "workMs": "110000",
+        "workerMs": "120000",
+        "repeatsPerSecond": "200",
+        "cost": "480"
+      },
+      "checks": {
+        "workers": true,
+        "record": true,
+        "repeats": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "notify-checked",
+      "values": {
+        "noticesPerSecond": "2000",
+        "attemptsPerSecond": "2200",
+        "workMs": "111000",
+        "workerMs": "120000",
+        "repeatsPerSecond": "0",
+        "cost": "780"
+      },
+      "checks": {
+        "workers": true,
+        "record": true,
+        "repeats": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "notify-workers",
+      "values": {
+        "noticesPerSecond": "2000",
+        "attemptsPerSecond": "2200",
+        "workMs": "111000",
+        "workerMs": "110000",
+        "repeatsPerSecond": "0",
+        "cost": "740"
+      },
+      "checks": {
+        "workers": false,
+        "record": true,
+        "repeats": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "notify-record",
+      "values": {
+        "noticesPerSecond": "2000",
+        "attemptsPerSecond": "2200",
+        "workMs": "111000",
+        "workerMs": "120000",
+        "repeatsPerSecond": "0",
+        "cost": "680"
+      },
+      "checks": {
+        "workers": true,
+        "record": false,
+        "repeats": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "notify-budget",
+      "values": {
+        "noticesPerSecond": "2000",
+        "attemptsPerSecond": "2200",
+        "workMs": "111000",
+        "workerMs": "120000",
+        "repeatsPerSecond": "0",
+        "cost": "980"
+      },
+      "checks": {
+        "workers": true,
+        "record": true,
+        "repeats": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "notify-rare-repeats",
+      "values": {
+        "noticesPerSecond": "5000",
+        "attemptsPerSecond": "5050",
+        "workMs": "20200",
+        "workerMs": "30000",
+        "repeatsPerSecond": "50",
+        "cost": "120"
+      },
+      "checks": {
+        "workers": true,
+        "record": true,
+        "repeats": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "notify-rare-checked",
+      "values": {
+        "noticesPerSecond": "5000",
+        "attemptsPerSecond": "5050",
+        "workMs": "45250",
+        "workerMs": "50000",
+        "repeatsPerSecond": "0",
+        "cost": "800"
+      },
+      "checks": {
+        "workers": true,
+        "record": true,
+        "repeats": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}

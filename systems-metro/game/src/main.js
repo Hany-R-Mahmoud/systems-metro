@@ -1,0 +1,340 @@
+// Starts the game: loads content, mounts one screen at a time and keeps the URL hash in step.
+import { loadContent } from './content.js';
+import { createGame } from './game.js';
+import { loadStrings, t } from './i18n.js';
+import { installAdapter } from './ga-adapter.js';
+import { createStore } from './save.js';
+import * as transfer from './seq/transfer.js';
+import { lineDone, states, suggestedLine } from './seq/station.js';
+import { h, optional } from './ui/dom.js';
+import { frame } from './ui/frame.js';
+import { mountNotice } from './ui/notice.js';
+import { mountPlay } from './ui/play-host.js';
+import { mountTopbar } from './ui/topbar.js';
+import { mountLine } from './world/line.js';
+import { mountMap } from './world/map.js';
+
+const app = document.getElementById('app');
+const at = (path) => new URL(path, import.meta.url);
+const load = (path) => optional(at(path)).catch((error) => {
+  console.warn(error);
+  return null;
+});
+
+function licences() {
+  const row = (key, name, text, file) => ({
+    name: t(`${key}.name`, name),
+    text: h('span', {}, `${t(`${key}.text`, text)} `, h('a', {
+      class: 'sm-ui-link', href: `licences/${file}`, target: '_blank', rel: 'noopener noreferrer', 'data-ga-action': 'source',
+    }, t('credits.full', 'Full text'))),
+  });
+  return [
+    row('credits.font', 'Fonts', 'Atkinson Hyperlegible Next, by the Braille Institute of America. SIL Open Font License 1.1.',
+      '../fonts/OFL-atkinson-hyperlegible-next.txt'),
+    row('credits.engine', 'Engine code', "Reused from an earlier game by this game's owner. MIT licence.", 'engine-MIT.txt'),
+    row('credits.tool', 'Game-Anything', 'MIT licence.', 'game-anything-MIT.txt'),
+  ];
+}
+
+async function boot() {
+  await loadStrings();
+  let content;
+  try {
+    content = await loadContent(at('../content/').href);
+  } catch (error) {
+    console.warn(error);
+    mountNotice(app, {
+      title: t('app.failed', "The game couldn't load."),
+      text: t('app.failedHint', 'Check the connection, then try again.'),
+      actions: [{ id: 'retry', label: t('play.retry', 'Retry'), onClick: () => location.reload() }],
+    });
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const hook = params.get('hook') === '1';
+  const store = createStore();
+  if (hook) store.scratch(true);
+  const game = createGame({ content, save: store, seed: params.has('seed') ? Number(params.get('seed')) >>> 0 : null });
+  const { curriculum, stations } = content;
+  const lineOf = (id) => curriculum.lines.find((line) => line.id === id);
+  const statesNow = () => states(curriculum, stations, store.read());
+
+  // --- hash ---
+  const hashOf = (s) => ({
+    title: '#/', map: '#/map', line: `#/${s.line}`, card: `#/${s.station}`, play: `#/${s.station}/${s.step + 1}`,
+    ruling: `#/${s.station}/${s.step + 1}`, lineEnd: `#/${s.line}/done`, credits: '#/credits', progress: '#/progress',
+  }[s.screen]);
+  // Entries this page has made, so that going "up" walks the history instead of growing it.
+  let index = history.state?.at ?? 0;
+  const entries = [];
+  entries[index] = location.hash;
+  let applying = false;
+  let backing = false;
+  let last = null;
+  let going = false; // history.go() lands later; until then the address is left alone
+
+  function writeHash(s) {
+    const hash = hashOf(s);
+    const inPlay = (x) => x === 'play' || x === 'ruling';
+    const replace = (inPlay(last) && inPlay(s.screen)) || s.screen === 'lineEnd';
+    last = s.screen;
+    if (applying || going || hash === location.hash) return;
+    const earlier = entries.slice(0, index).lastIndexOf(hash);
+    if (!replace && earlier >= 0) {
+      const delta = earlier - index;
+      index = earlier;
+      going = true;
+      history.go(delta);
+      return;
+    }
+    if (!replace && !backing) index += 1;
+    entries.length = index;
+    entries[index] = hash;
+    history[replace || backing ? 'replaceState' : 'pushState']({ at: index }, '', hash);
+  }
+
+  function applyHash() {
+    const hash = location.hash;
+    if (hash === hashOf(game.state)) return;
+    applying = true;
+    const [head = '', step] = hash.replace(/^#\/?/, '').split('/');
+    if (head === '') game.act('open:title');
+    else if (head === 'credits' || head === 'progress') game.act(`open:${head}`);
+    else if (lineOf(head) && step === undefined) game.act(`line:${head}`);
+    else if (game.act(`station:${head}`)) {
+      if (stations[head]?.[Number(step) - 1]) game.act('start', { step: Number(step) - 1 });
+    } else game.act('open:map');
+    applying = false;
+    if (location.hash !== hashOf(game.state)) history.replaceState({ at: index }, '', hashOf(game.state));
+    entries[index] = location.hash;
+  }
+  window.addEventListener('popstate', () => {
+    index = history.state?.at ?? index + 1;
+    entries[index] = location.hash;
+    // An address typed by hand has no position yet; without one a later history.go() overshoots.
+    if (history.state?.at === undefined) history.replaceState({ at: index }, '', location.hash);
+    if (!going) return applyHash();
+    // Our own move arrived: the game may have gone further meanwhile, so the address follows it.
+    going = false;
+    writeHash(game.state);
+  });
+
+  // --- screens ---
+  app.replaceChildren();
+  const goBack = () => {
+    backing = true;
+    game.act('back');
+    backing = false;
+  };
+  const bar = mountTopbar(app, { t, onBack: goBack, onAction: (action) => game.act(action) });
+  const screen = h('div', { class: 'sm-ui-screen' });
+  app.append(screen);
+
+  const toMap = { id: 'open:map', label: t('nav.map', 'Map'), onClick: () => game.act('open:map') };
+  const unavailable = (el, title) => mountNotice(el, {
+    title, text: t('app.unavailable', "This screen isn't available yet."), actions: [toMap],
+  });
+
+  const SCREENS = {
+    async title(el) {
+      const module = await load('./world/title.js');
+      const done = Object.values(statesNow()).filter((x) => x === 'done').length;
+      const args = {
+        t,
+        title: t('game.title', 'Systems Metro'),
+        frame: frame('title'),
+        progress: { done, total: curriculum.lines.reduce((n, line) => n + line.stations.length, 0) },
+        onStart: () => game.act('open:map'),
+        onCredits: () => game.act('open:credits'),
+        onProgress: () => game.act('open:progress'),
+      };
+      if (module) return module.mountTitle(el, args);
+      return mountNotice(el, {
+        title: args.title,
+        actions: [
+          { id: 'open:map', label: t('title.start', 'Start'), onClick: args.onStart },
+          { id: 'open:progress', label: t('title.progress', 'Backup'), onClick: args.onProgress },
+          { id: 'open:credits', label: t('credits.title', 'Credits'), onClick: args.onCredits },
+        ],
+      });
+    },
+
+    map(el) {
+      const suggested = suggestedLine(curriculum, stations, store.read());
+      const host = h('div', { class: 'sm-ui-fill' });
+      el.append(h('div', { class: 'sm-ui-map' },
+        h('h1', { class: 'sm-ui-hidden', tabindex: '-1' }, t('map.label', 'Metro map')),
+        h('p', { class: 'sm-ui-hint' }, t('map.hint', 'Suggested: start with line 1')),
+        host));
+      const map = mountMap(host, {
+        curriculum, states: statesNow(), suggested, onLine: (id) => game.act(`line:${id}`), t,
+      });
+      return { update: () => map.update(statesNow()), destroy: () => map.destroy() };
+    },
+
+    line(el, s) {
+      const line = lineOf(s.line);
+      const view = mountLine(el, {
+        line,
+        states: statesNow(),
+        onStation: (id) => game.act(`station:${id}`),
+        frame: frame(`line-${line.id.slice(1)}`),
+        t,
+      });
+      el.querySelector('h1').tabIndex = -1;
+      return { update: () => view.update(statesNow()), destroy: () => view.destroy() };
+    },
+
+    async card(el, s) {
+      const line = lineOf(s.line);
+      const station = line.stations.find((x) => x.id === s.station);
+      const data = stations[s.station] ? await content.station(s.station) : undefined;
+      const rules = data ? await Promise.all(data.card.rules.map((id) => content.rule(id))) : [];
+      const sources = await Promise.all(rules.map((rule) => content.source(rule.sourceId)));
+      const module = await load('./card/card.js');
+      // A build station's card also shows the rush-hour picture.
+      const family = data && await content.family(stations[s.station][0].family).catch(() => null);
+      const picture = family?.meta.template === 'build' ? frame('rush-hour') : null;
+      const onStart = () => game.act('start');
+      let alive = true;
+      let board = null;
+      const drawDiagram = async (panel) => {
+        const found = await load('./board/board.js');
+        if (!found || !alive) return;
+        // `[]` presses nothing, like `false`, but the board then fills the panel instead of sizing itself.
+        board = found.mountBoard(panel, { diagram: data.card.diagram, interactive: [], label: station.title });
+      };
+      let view;
+      if (module) {
+        view = module.mountCard(el, {
+          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', picture, drawDiagram, onStart,
+        });
+      } else {
+        el.append(h('ul', {}, ...(data?.card.points ?? []).map((point) => h('li', {}, point))));
+        view = mountNotice(el, {
+          title: station.title,
+          actions: data ? [{ id: 'start', label: t('card.start', 'Start'), onClick: onStart }] : [toMap],
+        });
+      }
+      return {
+        destroy() {
+          alive = false;
+          board?.destroy();
+          view.destroy();
+        },
+      };
+    },
+
+    play: (el, s, from) => mountPlay(el, { game, content, t, from }),
+
+    async lineEnd(el, s) {
+      const module = await load('./world/line-end.js');
+      const save = store.read();
+      if (!module) return unavailable(el, t('lineend.title', 'Line complete'));
+      return module.mountLineEnd(el, {
+        t,
+        line: lineOf(s.line),
+        frame: frame('line-end'),
+        total: curriculum.lines.length,
+        doneLines: curriculum.lines.filter((line) => lineDone(line, stations, save)).length,
+        onMap: () => game.act('open:map'),
+      });
+    },
+
+    async progress(el) {
+      const module = await load('./ui/progress.js');
+      if (!module) return unavailable(el, t('progress.title', 'Progress'));
+      return module.mountProgress(el, {
+        t,
+        store,
+        transfer,
+        curriculum: {
+          ...curriculum,
+          lines: curriculum.lines.map((line) => ({
+            ...line, stations: line.stations.map((x) => ({ ...x, steps: stations[x.id] ?? [] })),
+          })),
+        },
+        onMerged: () => showBar(game.state),
+      });
+    },
+
+    async credits(el) {
+      const module = await load('./ui/credits.js');
+      if (!module) return unavailable(el, t('credits.title', 'Credits'));
+      return module.mountCredits(el, { t, sources: content.sources(), licences: licences() });
+    },
+  };
+
+  const showBar = (s) => bar.update({ screen: s.screen, unsaved: !store.isSaved() || Boolean(store.issue()) });
+  const keyOf = (s) => {
+    if (s.screen === 'play' || s.screen === 'ruling') return `play:${s.station}:${s.step}:${s.attempt}:${s.seed}`;
+    return `${s.screen}:${s.screen === 'card' ? s.station : s.screen === 'line' ? s.line : ''}`;
+  };
+  let current = null;
+
+  function render(s) {
+    const key = keyOf(s);
+    if (current?.key === key) {
+      current.view?.update?.(s);
+      return;
+    }
+    const first = current === null;
+    // Start pressed on the card (not an address change): the board grows out of the card's diagram.
+    // On a phone a build card may show its picture instead of the diagram.
+    const from = s.screen === 'play' && !applying && current?.key.startsWith('card:')
+      ? [...screen.querySelectorAll('.sm-card-diagram, .sm-card-picture')]
+        .map((node) => node.getBoundingClientRect()).filter((box) => box.height).at(-1) : null;
+    current?.view?.destroy();
+    const el = h('div', { class: 'sm-ui-view' });
+    screen.replaceChildren(el);
+    const mine = current = { key, view: null };
+    showBar(s);
+    for (const prop of ['--line', '--line-accent', '--line-text']) el.style.removeProperty(prop);
+    const line = ['card', 'play', 'ruling', 'lineEnd'].includes(s.screen) && lineOf(s.line);
+    if (line) {
+      el.style.setProperty('--line', line.hex);
+      el.style.setProperty('--line-accent', line.hex);
+      el.style.setProperty('--line-text', ['L04', 'L13'].includes(line.id) ? 'var(--ink)' : 'var(--paper)');
+    }
+    const name = s.screen === 'ruling' ? 'play' : s.screen;
+    Promise.resolve().then(() => SCREENS[name](el, s, from)).then((view) => {
+      if (current !== mine) {
+        view?.destroy();
+        return;
+      }
+      mine.view = view;
+      view?.update?.(game.state);
+      if (first) return;
+      const target = el.querySelector('[tabindex="-1"]') ?? el.querySelector('button, [tabindex="0"]');
+      target?.focus({ preventScroll: true });
+    }).catch((error) => {
+      console.warn(error);
+      if (current !== mine) return;
+      el.replaceChildren();
+      mine.view = mountNotice(el, {
+        title: t('app.screenFailed', "This screen couldn't be opened."),
+        actions: [{ id: 'back', label: t('nav.back', 'Back'), onClick: goBack }],
+      });
+    });
+  }
+
+  game.subscribe((s) => {
+    render(s);
+    writeHash(s);
+  });
+  store.onChange(() => current?.view?.update?.(game.state));
+  installAdapter({ game, content, store, hook });
+
+  if (location.hash) {
+    history.replaceState({ at: index }, '', location.hash);
+    applyHash();
+  }
+  else history.replaceState({ at: index }, '', (entries[index] = '#/'));
+  if (!current) render(game.state);
+
+  const update = await load('./ui/update.js');
+  update?.registerUpdates({ t, mount: document.body });
+}
+
+boot();

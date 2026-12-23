@@ -1,0 +1,14 @@
+{
+ "family": "bucket-gate",
+ "answers": [
+  {"id": "bucket-gate-burst-then-pause", "answer": {"r1": "pass", "r2": "pass", "r3": "no", "r4": "pass", "r5": "no", "r6": "pass", "r7": "pass", "r8": "no"}, "rules": ["K225", "K226"], "tokensLeft": [1, 0, 0, 0, 0, 1, 0, 0]},
+  {"id": "bucket-gate-token-just-landed", "answer": {"r1": "pass", "r2": "no", "r3": "pass", "r4": "pass", "r5": "no"}, "rules": ["K225", "K226"], "tokensLeft": [0, 0, 0, 0, 0]},
+  {"id": "bucket-gate-long-pause", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "pass", "r5": "no"}, "rules": ["K225", "K226"], "tokensLeft": [2, 2, 1, 0, 0]},
+  {"id": "bucket-gate-two-a-second", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "pass", "r5": "no", "r6": "pass", "r7": "pass", "r8": "no"}, "rules": ["K225", "K226"], "tokensLeft": [3, 2, 1, 0, 0, 1, 0, 0]},
+  {"id": "bucket-gate-refill-over-the-top", "answer": {"r1": "pass", "r2": "pass", "r3": "no", "r4": "pass", "r5": "no"}, "rules": ["K225", "K226"], "tokensLeft": [0, 0, 0, 0, 0]},
+  {"id": "bucket-gate-refused-takes-nothing", "answer": {"r1": "pass", "r2": "pass", "r3": "no", "r4": "no", "r5": "pass", "r6": "pass"}, "rules": ["K225", "K226"], "tokensLeft": [1, 0, 0, 0, 0, 0]},
+  {"id": "bucket-gate-slow-drain", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "pass", "r5": "pass", "r6": "pass", "r7": "no"}, "rules": ["K225", "K226"], "tokensLeft": [3, 2, 1, 0, 0, 0, 0]},
+  {"id": "bucket-gate-big-burst", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "pass", "r5": "pass", "r6": "pass", "r7": "no"}, "rules": ["K225", "K226"], "tokensLeft": [3, 2, 1, 0, 1, 0, 0]},
+  {"id": "bucket-gate-two-pauses", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "no", "r5": "pass", "r6": "pass", "r7": "no"}, "rules": ["K225", "K226"], "tokensLeft": [1, 1, 0, 0, 1, 0, 0]}
+ ]
+}

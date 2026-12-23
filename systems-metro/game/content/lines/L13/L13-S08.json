@@ -1,0 +1,67 @@
+{
+  "id": "L13-S08",
+  "card": {
+    "points": [
+      "The system must send video segments to everyone watching at the busiest moment, quickly and on budget.",
+      "Viewers times bitrate gives the bandwidth, and edge sites near viewers must carry all of it.",
+      "The origin only supplies what the caches miss, so a better hit ratio means fewer origin servers.",
+      "A middle cache between edge and origin costs money, and pays off only if it saves enough time or servers.",
+      "The average wait mixes the near time for hits with the far time for misses.",
+      "This simplified model spreads viewers evenly over the edge and ignores start-up delay and quality changes."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "viewer",
+          "piece": "client",
+          "label": "Viewers"
+        },
+        {
+          "id": "edge",
+          "piece": "cdn",
+          "label": "Edge sites"
+        },
+        {
+          "id": "middle",
+          "piece": "cache",
+          "label": "Middle cache"
+        },
+        {
+          "id": "origin",
+          "piece": "service",
+          "label": "Origin"
+        }
+      ],
+      "links": [
+        {
+          "from": "viewer",
+          "to": "edge",
+          "label": "segment"
+        },
+        {
+          "from": "edge",
+          "to": "middle",
+          "label": "miss"
+        },
+        {
+          "from": "middle",
+          "to": "origin",
+          "label": "miss"
+        }
+      ]
+    },
+    "rules": [
+      "K1315",
+      "K1316",
+      "K1319"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-video",
+      "tag": "rush-video",
+      "required": true,
+      "first": "video-three-sites"
+    }
+  ]
+}

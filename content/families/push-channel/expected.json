@@ -1,0 +1,13 @@
+{
+ "family": "push-channel",
+ "answers": [
+  {"id":"push-01","answer":{"chat":"ws","scores":"sse","parcel-status":"poll","build-log":"sse","game":"ws","train-times":"poll"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-02-boundary-holding-proxy","answer":{"scores":"poll","stock-prices":"poll","oven-timer":"poll","news-ticker":"sse","whiteboard":"ws","vote-count":"sse"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-03-live-but-one-way","answer":{"stock-prices":"sse","scores":"sse","flight-status":"sse","server-health":"sse","card-table":"ws","queue-number":"poll"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-04","answer":{"code-editor":"ws","team-notes":"ws","shared-map":"ws","weather-alerts":"sse","sales-totals":"poll","ride-tracker":"poll"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-05","answer":{"build-log":"poll","parcel-status":"sse","support-chat":"ws","auction-bids":"ws","train-times":"sse","news-ticker":"poll"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-06","answer":{"quiz-buzzer":"ws","flight-status":"poll","oven-timer":"sse","chat":"ws","server-health":"poll","sales-totals":"sse"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-07","answer":{"ride-tracker":"sse","game":"ws","weather-alerts":"poll","queue-number":"sse","vote-count":"sse","whiteboard":"ws"},"rules":["K126","K127","K128","K129"]},
+  {"id":"push-08","answer":{"vote-count":"poll","auction-bids":"ws","parcel-status":"poll","train-times":"poll","scores":"poll","build-log":"sse"},"rules":["K126","K127","K128","K129"]}
+ ]
+}

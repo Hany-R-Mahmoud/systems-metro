@@ -159,6 +159,10 @@
   border-radius: var(--radius);
   background: var(--pale);
 }
+/* build stations: the picture above the diagram */
+.sm-card-visual { display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; gap: var(--gap-3); min-height: min(75vw - 24px, 33dvh); overflow: hidden; }
+.sm-card-picture { flex: none; align-self: center; width: min(100%, 44dvh); }
+.sm-card-picture > * { display: block; width: 100%; }
 .sm-card-actions { display: flex; flex: none; justify-content: space-between; gap: var(--gap-3); }
 .sm-card-start { min-width: 140px; }
 .sm-card-closed { font-size: var(--fs-md); }

@@ -1,0 +1,343 @@
+{
+ "family": "rush-complete",
+ "replay": "A seed changes the search rate, keystrokes, index size, node figures, cache, targets and starting build.",
+ "model": "See docs/model-extensions.md, complete. Simplified, steady state.",
+ "cases": [
+  {
+   "id": "complete-one-copy",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 1000,
+    "keystrokes": 6,
+    "indexGB": 200,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 64,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.7",
+     "latencyMs": 2,
+     "unitCost": 300
+    },
+    "targets": {
+     "answerMs": 25,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 1,
+    "cache": true
+   }
+  },
+  {
+   "id": "complete-shop",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 1000,
+    "keystrokes": 6,
+    "indexGB": 200,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 64,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.7",
+     "latencyMs": 2,
+     "unitCost": 300
+    },
+    "targets": {
+     "answerMs": 25,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "complete-three-shards",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 1000,
+    "keystrokes": 6,
+    "indexGB": 200,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 64,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.7",
+     "latencyMs": 2,
+     "unitCost": 300
+    },
+    "targets": {
+     "answerMs": 25,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 3,
+    "copies": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "complete-no-cache",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 1000,
+    "keystrokes": 6,
+    "indexGB": 200,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 64,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.7",
+     "latencyMs": 2,
+     "unitCost": 300
+    },
+    "targets": {
+     "answerMs": 25,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 3,
+    "cache": false
+   }
+  },
+  {
+   "id": "complete-spare-copy",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 1000,
+    "keystrokes": 6,
+    "indexGB": 200,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 64,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.7",
+     "latencyMs": 2,
+     "unitCost": 300
+    },
+    "targets": {
+     "answerMs": 25,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 3,
+    "cache": true
+   }
+  },
+  {
+   "id": "complete-address-busy",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 600,
+    "keystrokes": 8,
+    "indexGB": 100,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 32,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.5",
+     "latencyMs": 2,
+     "unitCost": 600
+    },
+    "targets": {
+     "answerMs": 50,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 2,
+    "cache": false
+   }
+  },
+  {
+   "id": "complete-address-cache",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 600,
+    "keystrokes": 8,
+    "indexGB": 100,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 32,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.5",
+     "latencyMs": 2,
+     "unitCost": 600
+    },
+    "targets": {
+     "answerMs": 50,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "complete-address",
+   "tag": "rush-complete",
+   "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "complete",
+    "searchesPerSecond": 600,
+    "keystrokes": 8,
+    "indexGB": 100,
+    "appMs": 10,
+    "node": {
+     "memoryGB": 32,
+     "capacityRps": 500,
+     "latencyMs": 30,
+     "availability": "0.99",
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.5",
+     "latencyMs": 2,
+     "unitCost": 600
+    },
+    "targets": {
+     "answerMs": 50,
+     "availability": "0.999",
+     "budget": 1200
+    }
+   },
+   "build": {
+    "shards": 4,
+    "copies": 3,
+    "cache": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "L05-S09",
+  "card": {
+    "points": [
+      "App servers borrow database connections from a pool, and each request holds one for a short time.",
+      "Connections needed equal requests per second times the seconds each is held, plus a spare share.",
+      "A small pool makes requests wait, while large pools on many servers can pass the database's limit.",
+      "Open connections are app servers times pool size, and one database limit covers them all.",
+      "This simplified model uses average hold times and leaves out how long a request waits in line."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App servers"
+        },
+        {
+          "id": "pool",
+          "piece": "gateway",
+          "label": "Pool per server"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "request"
+        },
+        {
+          "from": "app",
+          "to": "pool",
+          "label": "borrow"
+        },
+        {
+          "from": "pool",
+          "to": "db",
+          "label": "query"
+        }
+      ]
+    },
+    "rules": [
+      "K10",
+      "K1302",
+      "K1303",
+      "K1319"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-pool",
+      "tag": "rush-pool",
+      "required": true,
+      "first": "pool-too-small"
+    }
+  ]
+}

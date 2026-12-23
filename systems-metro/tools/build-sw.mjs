@@ -8,9 +8,10 @@ import { parseArgs } from 'node:util';
 
 const TEMPLATE = fileURLToPath(new URL('./sw.template.js', import.meta.url));
 
-// Sorted paths under root. Left out: dot files, `_` names (but `_` folders under content/families stay), sw.js, the output.
+// Sorted paths under root. Left out: dot files, `_` names (but `_` folders under content/families stay), sw.js, the output,
+// share.jpg (only link previews fetch it).
 export function listFiles(root, out = join(root, 'sw.js')) {
-  const skip = new Set([resolve(root, 'sw.js'), resolve(out)]);
+  const skip = new Set([resolve(root, 'sw.js'), resolve(out), resolve(root, 'share.jpg')]);
   const files = [];
   const walk = (dir) => {
     for (const name of readdirSync(join(root, dir))) {

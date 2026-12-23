@@ -7,11 +7,11 @@ export function hashSeed(...parts) {
   return h >>> 0;
 }
 
-// `first` is the step's optional case id for attempt 0.
-export function pickCase(family, tag, seed, attempt, first) {
+// `first` is the step's optional case id for attempt 0. `level` 1 asks for a harder case (amendment 4).
+export function pickCase(family, tag, seed, attempt, first, level = 0) {
   if (attempt > 0) {
     for (let i = 0; i < 200; i += 1) {
-      const c = family.generate((seed + i) >>> 0, tag);
+      const c = family.generate((seed + i) >>> 0, tag, level);
       if (c.tag === tag) return c;
     }
   } else {

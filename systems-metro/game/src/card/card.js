@@ -51,7 +51,7 @@ export function lineBand(className, line) {
   return band;
 }
 
-export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, drawDiagram, onStart }) {
+export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, picture, drawDiagram, onStart }) {
   const root = make('section', 'sm-card');
   lineColours(root, line);
   const head = make('header', 'sm-card-head');
@@ -82,7 +82,15 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
   const more = button('sm-card-btn sm-card-more', 'more', '', () => { showPage(1 - page); list.scrollTop = 0; });
   text.append(list, more);
   const panel = make('div', 'sm-card-diagram');
-  body.append(text, panel);
+  let visual = null;
+  let shot = null;
+  if (picture) {
+    visual = make('div', 'sm-card-visual');
+    shot = make('div', 'sm-card-picture');
+    shot.append(picture);
+    visual.append(shot, panel);
+  }
+  body.append(text, visual ?? panel);
 
   const dialog = make('dialog', 'sm-card-sources');
   const dialogTitle = make('h2', 'sm-card-sources-title', t('card.sources', 'Sources'));
@@ -107,6 +115,11 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
 
   // Split the points only when they really don't fit, and hold the taller half's height so the diagram stays put.
   const fit = () => {
+    // The picture takes the diagram's place when the two don't fit together.
+    if (visual) {
+      panel.hidden = false;
+      panel.hidden = shot.offsetHeight + panel.offsetHeight + parseFloat(getComputedStyle(visual).rowGap) > visual.clientHeight + 1;
+    }
     list.style.minHeight = '';
     more.hidden = true;
     items.forEach(item => { item.hidden = false; });

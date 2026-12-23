@@ -1,0 +1,11 @@
+{
+ "family": "tcp-exchange",
+ "template": "order",
+ "rules": ["K107", "K108", "K109", "K110"],
+ "replay": "A seed varies the phase (open, data or close), the sequence numbers, the byte count and who closes first.",
+ "levels": "Always a close, where data still flows after the first FIN.",
+ "view": {
+  "facts": "$.board.facts",
+  "tiles": "$.board.tiles"
+ }
+}

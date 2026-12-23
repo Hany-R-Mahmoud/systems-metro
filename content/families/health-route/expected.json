@@ -1,0 +1,175 @@
+{
+ "family": "health-route",
+ "answers": [
+  {
+   "id": "health-route-01",
+   "inRotation": [
+    "A",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "C"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-02-idle-but-out",
+   "inRotation": [
+    "B",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "C"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-03-boundary-all-out",
+   "inRotation": [],
+   "failOpen": true,
+   "answer": [
+    "client",
+    "lb",
+    "B"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-04",
+   "inRotation": [
+    "B",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "C"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-05",
+   "inRotation": [
+    "A",
+    "B",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "A"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-06",
+   "inRotation": [
+    "B",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "C"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-07",
+   "inRotation": [
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "C"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-08",
+   "inRotation": [
+    "A",
+    "B",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "B"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  },
+  {
+   "id": "health-route-09",
+   "inRotation": [
+    "A",
+    "B",
+    "C"
+   ],
+   "failOpen": false,
+   "answer": [
+    "client",
+    "lb",
+    "B"
+   ],
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ]
+  }
+ ]
+}

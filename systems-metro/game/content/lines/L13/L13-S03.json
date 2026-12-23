@@ -1,0 +1,29 @@
+{
+  "id": "L13-S03",
+  "card": {
+    "points": [
+      "A feed must show each reader the new posts of everyone they follow, quickly and at a price you can pay.",
+      "Copying a post on write makes reads cheap, but one post costs one write for every follower.",
+      "Merging a star's posts at read time saves those writes, but each read fetches more lists and takes longer.",
+      "The workers must cover all the copies, the feed store all reads and writes, and every target must hold.",
+      "This simplified model uses steady averages and leaves out sudden bursts, ranking and readers who never log in."
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "author", "piece": "client", "label": "Author" },
+        { "id": "workers", "piece": "worker", "label": "Fan-out workers" },
+        { "id": "store", "piece": "database", "label": "Feed store" },
+        { "id": "feed", "piece": "service", "label": "Feed service" },
+        { "id": "reader", "piece": "client", "label": "Reader" }
+      ],
+      "links": [
+        { "from": "author", "to": "workers", "label": "post" },
+        { "from": "workers", "to": "store", "label": "copies" },
+        { "from": "reader", "to": "feed", "label": "open" },
+        { "from": "feed", "to": "store", "label": "read" }
+      ]
+    },
+    "rules": ["K10", "K1310", "K1318", "K1319"]
+  },
+  "steps": [{ "family": "rush-feed", "tag": "rush-feed", "required": true, "first": "feed-star-store" }]
+}

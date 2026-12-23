@@ -76,14 +76,14 @@
    "build": {"workers": 52, "storeNodes": 105, "mergeStars": false},
    "answer": {"values": {"feedWritesPerSecond": "520000", "storeRps": "523000", "feedMs": "30", "cost": "11540"}, "checks": {"workers": true, "store": true, "latency": true, "budget": true}, "pass": true}},
 
-  {"id": "chat-exact", "edge": "connections, delivery and order exactly met",
+  {"id": "chat-exact", "edge": "connections and delivery exactly met",
    "scenario": {"model": "chat", "connections": 100000, "messagesPerSecond": 2000, "gateway": {"connections": 50000, "unitCost": 100}, "partition": {"unitCost": 5}, "worker": {"messagesPerSecond": 400, "unitCost": 20}, "offlineShare": "0.1", "keepSeconds": 3600, "store": {"messages": 500000, "unitCost": 80}, "targets": {"budget": 700}},
    "build": {"gateways": 2, "partitions": 5, "workers": 5, "storeNodes": 2},
-   "answer": {"values": {"deliveryRps": "2000", "heldMessages": "720000", "cost": "485"}, "checks": {"connections": true, "delivery": true, "ordered": true, "offline": true, "budget": true}, "pass": true}},
-  {"id": "chat-shared-partition", "edge": "count of 0",
+   "answer": {"values": {"activeWorkers": "5", "deliveryRps": "2000", "heldMessages": "720000", "cost": "485"}, "checks": {"connections": true, "delivery": true, "offline": true, "budget": true}, "pass": true}},
+  {"id": "chat-idle-workers", "edge": "workers beyond the partitions sit idle; count of 0",
    "scenario": {"model": "chat", "connections": 100000, "messagesPerSecond": 2000, "gateway": {"connections": 50000, "unitCost": 100}, "partition": {"unitCost": 5}, "worker": {"messagesPerSecond": 400, "unitCost": 20}, "offlineShare": "0.1", "keepSeconds": 3600, "store": {"messages": 500000, "unitCost": 80}, "targets": {"budget": 700}},
    "build": {"gateways": 2, "partitions": 4, "workers": 6, "storeNodes": 0},
-   "answer": {"values": {"deliveryRps": "2400", "heldMessages": "720000", "cost": "340"}, "checks": {"connections": true, "delivery": true, "ordered": false, "offline": false, "budget": true}, "pass": false}},
+   "answer": {"values": {"activeWorkers": "4", "deliveryRps": "1600", "heldMessages": "720000", "cost": "340"}, "checks": {"connections": true, "delivery": false, "offline": false, "budget": true}, "pass": false}},
 
   {"id": "notify-unchecked", "edge": "count of 0",
    "scenario": {"model": "notify", "eventsPerSecond": 100, "receivers": 5, "repeatShare": "0.02", "sendMs": 40, "checkMs": 3, "worker": {"slots": 10, "unitCost": 50}, "record": {"capacityRps": 400, "unitCost": 60}, "targets": {"repeatsPerSecond": 0, "budget": 300}},

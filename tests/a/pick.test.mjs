@@ -27,3 +27,11 @@ test('later attempts generate with the tag, try the next seed, then fall back', 
   assert.equal(pickCase(never, 'u', 3, 2).id, 'c');
   assert.equal(calls, 200);
 });
+
+test('the level reaches generate, 0 unless given', () => {
+  const seen = [];
+  const spy = { cases, generate: (seed, tag, level) => { seen.push(level); return { tag }; } };
+  pickCase(spy, 't', 1, 1);
+  pickCase(spy, 't', 1, 2, undefined, 1);
+  assert.deepEqual(seen, [0, 1]);
+});

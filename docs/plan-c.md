@@ -36,3 +36,5 @@
 
 ## Red-team decisions
 All findings applied in `docs/model-extensions.md` or by amendment 2, except: `keepsUp` and `capacity` that can't fail alone (accepted; the case checker allows it).
+
+10. Added to `view.checks[<id>]` after the content review: `hideLimit: true` (the meter shows the value and met or not met, and the limit only after Run) and `needs: "<part id>"` (while that part is 0 or off, the meter reads "Not used"). `play/build/ruling.js` exports `rulingLines(family, result)`, `[{ id, text, rule }]`, the filled `fail` sentences for the shell.

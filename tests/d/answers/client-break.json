@@ -1,0 +1,38 @@
+{
+ "samples": [
+  {
+   "case": "client-break-01-plain",
+   "answer": [
+    "web"
+   ],
+   "correct": true
+  },
+  {
+   "case": "client-break-02-three-changes",
+   "answer": [
+    "till",
+    "web",
+    "kiosk"
+   ],
+   "correct": true
+  },
+  {
+   "case": "client-break-04-already-sends-mistake",
+   "answer": [
+    "web",
+    "till",
+    "app"
+   ],
+   "correct": false
+  },
+  {
+   "case": "client-break-01-plain",
+   "answer": [
+    "web",
+    "kiosk",
+    "bot"
+   ],
+   "correct": false
+  }
+ ]
+}

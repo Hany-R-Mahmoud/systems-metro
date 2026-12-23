@@ -1,0 +1,119 @@
+/* The shell: top bar, screen box, notices, framed picture, play host. */
+.sm-ui-bar { flex: none; position: relative; z-index: 2; }
+.sm-ui-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  height: 56px;
+  padding: 0 var(--gap-3);
+  border-bottom: var(--stroke) solid var(--ink);
+}
+.sm-ui-nav-middle { flex: 1; }
+.sm-ui-unsaved {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  pointer-events: none;
+}
+.sm-ui-unsaved:empty { display: none; }
+.sm-ui-bar.is-bare .sm-ui-unsaved { position: static; transform: none; width: auto; height: auto; justify-content: center; }
+.sm-ui-menu {
+  position: absolute;
+  top: 56px;
+  right: var(--gap-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  padding: var(--gap-2);
+  background: var(--tile);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.sm-ui-btn {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--gap-4);
+  background: var(--tile);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--font-sign);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sm-ui-primary { background: var(--ink); color: var(--tile); }
+.sm-ui-btn:disabled { border-color: var(--concrete); cursor: default; }
+.sm-ui-primary:disabled { background: var(--pale); color: var(--ink); }
+.sm-ui-link { display: inline-block; min-height: var(--touch); padding: var(--gap-3) 0; color: var(--ink); }
+
+.sm-ui-screen { flex: 1; min-height: 0; }
+.sm-ui-view { height: 100%; overflow: auto; }
+/* The screen modules size themselves to 100dvh - 56px; inside the shell they fill the box, safe areas taken off. */
+.sm-ui-view > .sm-card, .sm-ui-view > .sm-progress-screen, .sm-ui-view > .sm-credits-screen { height: 100%; }
+.sm-ui-view > .sm-title, .sm-ui-view > .sm-lineend { min-height: 100%; }
+
+.sm-card-diagram { position: relative; }
+.sm-card-diagram > .sm-board { position: absolute; inset: 0; min-height: 0; }
+
+.sm-ui-fill { flex: 1; min-height: 0; }
+.sm-ui-map { display: flex; flex-direction: column; height: 100%; padding: var(--gap-2); }
+.sm-ui-hint { text-align: center; }
+.sm-ui-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.sm-ui-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-2); }
+.sm-ui-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-4);
+  padding: var(--gap-5) var(--gap-4);
+  text-align: center;
+}
+
+.sm-ui-frame { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--concrete); border-radius: var(--radius); }
+.sm-ui-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sm-ui-frame:has(img) { background: none; }
+
+/* Phone: board above, ruling below. Desktop: ruling in a column beside the board. */
+.sm-ui-play { display: flex; flex-direction: column; height: 100%; }
+.sm-ui-play-board { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: auto; }
+.sm-ui-play-work { flex: 1 0 auto; height: 100%; }
+.sm-ui-play-side { flex: none; max-height: 50%; overflow: auto; border-top: var(--stroke) solid var(--ink); }
+.sm-ui-play-side:empty { display: none; }
+@media (min-width: 900px) {
+  .sm-ui-play { flex-direction: row; }
+  .sm-ui-play-side { width: 280px; max-height: none; border-top: 0; border-left: var(--stroke) solid var(--ink); }
+  .sm-ui-play-side > .sm-ruling { max-height: 100%; }
+}
+
+.sm-ui-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-4);
+  padding: var(--gap-4);
+  text-align: center;
+}
+.sm-ui-stub h1 { font-size: var(--fs-lg); }
+.sm-ui-stub-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-2);
+  width: 100%;
+  max-width: 560px;
+  min-height: calc(var(--touch) + 2 * var(--gap-2));
+  margin: 0;
+  padding: var(--gap-2);
+  border: var(--stroke) dashed var(--concrete);
+  border-radius: var(--radius);
+  list-style-position: inside;
+}
+.sm-ui-stub-row li { list-style: none; }

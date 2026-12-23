@@ -1,0 +1,71 @@
+{
+  "id": "L03-S06",
+  "card": {
+    "points": [
+      "Health checks let the balancer stop sending requests to a server that cannot answer them.",
+      "A server leaves rotation after several failed checks in a row. It returns after several passes in a row.",
+      "A single result of the other kind starts the count again, so one odd check changes nothing.",
+      "With nothing left in rotation, some balancers try every server anyway instead of turning requests away.",
+      "While any server is in, one that is out gets nothing, however idle it looks. One good check does not bring it back."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "mon",
+          "piece": "monitor",
+          "label": "Checks"
+        },
+        {
+          "id": "a",
+          "piece": "service",
+          "label": "Healthy"
+        },
+        {
+          "id": "b",
+          "piece": "service",
+          "label": "Failing"
+        }
+      ],
+      "links": [
+        {
+          "from": "mon",
+          "to": "a",
+          "label": "pass"
+        },
+        {
+          "from": "mon",
+          "to": "b",
+          "label": "fail"
+        },
+        {
+          "from": "lb",
+          "to": "a",
+          "label": "requests"
+        }
+      ]
+    },
+    "rules": [
+      "K306",
+      "K315",
+      "K316",
+      "K317"
+    ]
+  },
+  "steps": [
+    {
+      "family": "health-state",
+      "tag": "health-state",
+      "required": true
+    },
+    {
+      "family": "health-route",
+      "tag": "health-route",
+      "required": true
+    }
+  ]
+}

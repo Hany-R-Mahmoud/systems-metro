@@ -11,13 +11,19 @@ function fraction(n, d) {
 }
 
 // Numbers are read through their text, so 0.99 is exactly 99/100.
+// Each is parsed once: the build search reads the same few numbers tens of thousands of times.
+const parsed = new Map();
 function num(value) {
   if (typeof value?.n === 'bigint') return value;
+  let exact = parsed.get(value);
+  if (exact) return exact;
   const match = /^(-?\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(value));
   if (!match) throw new TypeError(`not a decimal number: ${value}`);
   const [, whole, places = '', exponent = '0'] = match;
   const shift = Number(exponent) - places.length;
-  return fraction(BigInt(whole + places) * 10n ** BigInt(Math.max(shift, 0)), 10n ** BigInt(Math.max(-shift, 0)));
+  exact = fraction(BigInt(whole + places) * 10n ** BigInt(Math.max(shift, 0)), 10n ** BigInt(Math.max(-shift, 0)));
+  parsed.set(value, exact);
+  return exact;
 }
 
 const add = (a, b) => ((a = num(a)), (b = num(b)), fraction(a.n * b.d + b.n * a.d, a.d * b.d));
@@ -87,8 +93,9 @@ function base({ requestsPerSecond: rps, app, db, cache, targets }, { appServers 
       availability: up,
     },
     checks: [
-      check('appCapacity', build.appServers, '>=', appNeeded, 'K10'),
-      check('dbCapacity', build.dbNodes, '>=', dbNeeded, 'K10'),
+      // Loads, not node counts: the screen must not show how many nodes the player has to work out.
+      check('appCapacity', mul(build.appServers, app.capacityRps), '>=', rps, 'K10'),
+      check('dbCapacity', mul(build.dbNodes, db.capacityRps), '>=', dbRead, 'K10'),
       check('latency', latency, '<=', targets.meanLatencyMs, 'K11'),
       check('availability', up, '>=', targets.availability, 'K8'),
       check('budget', cost, '<=', targets.budget, 'K12'),
@@ -97,6 +104,7 @@ function base({ requestsPerSecond: rps, app, db, cache, targets }, { appServers 
 }
 
 const max = (a, b) => num(cmp(a, b) >= 0 ? a : b);
+const min = (a, b) => num(cmp(a, b) <= 0 ? a : b);
 const on = (toggle) => (toggle ? 1 : 0);
 // Each line is [count, part]; a toggle counts once when on.
 const total = (...lines) => lines.reduce((sum, [count, part]) => add(sum, mul(count, part.unitCost)), num(0));
@@ -246,15 +254,16 @@ function feed(S, { workers = 0, storeNodes = 0, mergeStars }) {
 
 function chat(S, { gateways = 0, partitions = 0, workers = 0, storeNodes = 0 }) {
   const { connections, messagesPerSecond: messages, gateway, partition, worker, store, targets } = S;
-  const deliveryRps = mul(workers, worker.messagesPerSecond);
+  // Order allows one worker per partition, so workers beyond the partition count sit idle.
+  const activeWorkers = min(workers, partitions);
+  const deliveryRps = mul(activeWorkers, worker.messagesPerSecond);
   const heldMessages = mul(mul(messages, S.offlineShare), S.keepSeconds);
   const cost = total([gateways, gateway], [partitions, partition], [workers, worker], [storeNodes, store]);
   return {
-    values: { deliveryRps, heldMessages, cost },
+    values: { activeWorkers, deliveryRps, heldMessages, cost },
     checks: [
       check('connections', mul(gateways, gateway.connections), '>=', connections, 'K1312'),
-      check('delivery', deliveryRps, '>=', messages, 'K10'),
-      check('ordered', workers, '<=', partitions, 'K1311'),
+      check('delivery', deliveryRps, '>=', messages, 'K1311'),
       check('offline', mul(storeNodes, store.messages), '>=', heldMessages, 'K1312'),
       budget(cost, targets),
     ],
@@ -397,9 +406,10 @@ export function solve(c) {
   };
 }
 
-// The first build inside `ranges` that passes, or null.
+// Walks the builds inside `ranges` in field order. `dear(result)` says a build costs too much;
+// `take(build, result)` sees each complete build that does not, and returns true to end the search.
 // ranges: { field: [min, max, step] } for a count, { field: [false, true] } for a toggle.
-export function findPass(c, ranges) {
+function walk(c, ranges, dear, take) {
   const fields = Object.entries(ranges).map(([field, range]) => {
     if (typeof range[0] === 'boolean') return [field, range];
     const [min, top, step = 1] = range;
@@ -411,19 +421,73 @@ export function findPass(c, ranges) {
     const [field, values] = fields[at];
     for (const value of values) {
       build[field] = value;
-      const { checks } = run(c, build);
-      // Cost never falls as a part grows (unit costs are 0 or more), so higher values are over budget too.
-      if (!checks.find((one) => one.id === 'budget').ok) break;
-      if (at + 1 < fields.length) {
-        const found = search(at + 1);
-        if (found) return found;
-      } else if (checks.every((one) => one.ok)) return { ...build };
+      const result = run(c, build);
+      // Cost never falls as a part grows (unit costs are 0 or more), so higher values cost too much too.
+      if (dear(result)) break;
+      if (at + 1 < fields.length ? search(at + 1) : take(build, result)) return true;
     }
     build[field] = values[0];
-    return null;
+    return false;
   };
-  return search(0);
+  search(0);
 }
+
+const inBudget = ({ checks }) => checks.find((one) => one.id === 'budget').ok;
+
+// The first build inside `ranges` that passes, or null.
+export function findPass(c, ranges) {
+  let found = null;
+  walk(c, ranges, (result) => !inBudget(result), (build, { checks }) => {
+    if (checks.every((one) => one.ok)) found = { ...build };
+    return found !== null;
+  });
+  return found;
+}
+
+// The passing build with the lowest cost inside `ranges`, whatever the case's budget, or null.
+export function cheapestPass(c, ranges) {
+  let best = null;
+  let cost;
+  // Builds within the case's budget go first: that bounds the search early and cannot change the answer.
+  for (const tryFirst of [inBudget, () => true]) {
+    walk(
+      c,
+      ranges,
+      (result) => (best ? cmp(result.values.cost, cost) >= 0 : !tryFirst(result)),
+      (build, { values, checks }) => {
+        if (checks.every((one) => one.id === 'budget' || one.ok)) [best, cost] = [{ ...build }, values.cost];
+        return false;
+      },
+    );
+    if (best) break;
+  }
+  return best;
+}
+
+// The level 1 form of a case: the budget is the cheapest passing cost, so only builds with no waste pass.
+export function harden(c, ranges) {
+  const budget = Number(dec(run(c, cheapestPass(c, ranges)).values.cost));
+  const hard = {
+    ...c,
+    id: `${c.id}-level-1`,
+    ask: 'The budget has no slack now. Change the build until every target is met.',
+    scenario: { ...c.scenario, targets: { ...c.scenario.targets, budget } },
+  };
+  if (report(hard).pass) {
+    hard.build = Object.entries(ranges)
+      .filter(([, range]) => typeof range[0] !== 'boolean')
+      .flatMap(([field, [min, top, step = 1]]) =>
+        [c.build[field] - step, c.build[field] + step]
+          .filter((count) => count >= min && count <= top)
+          .map((count) => ({ ...c.build, [field]: count })),
+      )
+      .find((build) => !report(hard, build).pass);
+  }
+  return hard;
+}
+
+// The load values a generator draws from: the upper half of its list on a revisit.
+export const loads = (list, level) => (level ? list.slice(Math.floor(list.length / 2)) : list);
 
 export function judge(c, answer) {
   const full = report(c, answer);

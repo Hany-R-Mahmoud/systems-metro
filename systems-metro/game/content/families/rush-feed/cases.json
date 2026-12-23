@@ -1,0 +1,49 @@
+{
+ "family": "rush-feed",
+ "replay": "Vary post rates, follower counts, feed reads, stars followed, part capacities and costs, read times, the targets and the build.",
+ "model": "See docs/model-extensions.md, feed. Averages only, steady state.",
+ "cases": [
+  {
+   "id": "feed-star-store", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "One account has two million followers. Make this feed carry its load within both targets.",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 200, "followers": 200 }, "star": { "postsPerSecond": "0.1", "followers": 2000000 }, "feedReadsPerSecond": 20000, "starsFollowed": 3, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 60, "targets": { "feedMs": 150, "budget": 500 } },
+   "build": { "workers": 4, "storeNodes": 5, "mergeStars": true }
+  },
+  {
+   "id": "feed-star-merged", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "The star's posts are merged when a feed is read. Does this build pass?",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 200, "followers": 200 }, "star": { "postsPerSecond": "0.1", "followers": 2000000 }, "feedReadsPerSecond": 20000, "starsFollowed": 3, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 60, "targets": { "feedMs": 150, "budget": 500 } },
+   "build": { "workers": 4, "storeNodes": 6, "mergeStars": true }
+  },
+  {
+   "id": "feed-star-workers", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "Can these workers keep up with the copies that each second of posts creates?",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 200, "followers": 200 }, "star": { "postsPerSecond": "0.1", "followers": 2000000 }, "feedReadsPerSecond": 20000, "starsFollowed": 3, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 60, "targets": { "feedMs": 150, "budget": 500 } },
+   "build": { "workers": 3, "storeNodes": 6, "mergeStars": true }
+  },
+  {
+   "id": "feed-star-pushed", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "Every post is now copied to every follower. Does the same build still cope?",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 200, "followers": 200 }, "star": { "postsPerSecond": "0.1", "followers": 2000000 }, "feedReadsPerSecond": 20000, "starsFollowed": 3, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 60, "targets": { "feedMs": 150, "budget": 500 } },
+   "build": { "workers": 4, "storeNodes": 6, "mergeStars": false }
+  },
+  {
+   "id": "feed-star-push-paid", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "Enough parts were added to copy every post. Does the bill still fit?",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 200, "followers": 200 }, "star": { "postsPerSecond": "0.1", "followers": 2000000 }, "feedReadsPerSecond": 20000, "starsFollowed": 3, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 60, "targets": { "feedMs": 150, "budget": 500 } },
+   "build": { "workers": 24, "storeNodes": 13, "mergeStars": false }
+  },
+  {
+   "id": "feed-quiet-pushed", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "Here the biggest account posts rarely and feeds are read often. Does copying every post pass?",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 500, "followers": 100 }, "star": { "postsPerSecond": "0.01", "followers": 1000000 }, "feedReadsPerSecond": 40000, "starsFollowed": 5, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 80, "targets": { "feedMs": 100, "budget": 900 } },
+   "build": { "workers": 6, "storeNodes": 5, "mergeStars": false }
+  },
+  {
+   "id": "feed-quiet-merged", "tag": "rush-feed", "rules": ["K10", "K1310", "K1318", "K1319"], "synthetic": true,
+   "ask": "The same quiet network now merges big accounts at read time. Is that still a good choice?",
+   "scenario": { "model": "feed", "ordinary": { "postsPerSecond": 500, "followers": 100 }, "star": { "postsPerSecond": "0.01", "followers": 1000000 }, "feedReadsPerSecond": 40000, "starsFollowed": 5, "worker": { "writesPerSecond": 10000, "unitCost": 20 }, "store": { "capacityRps": 20000, "unitCost": 50 }, "readMs": 40, "mergeMs": 80, "targets": { "feedMs": 100, "budget": 900 } },
+   "build": { "workers": 5, "storeNodes": 15, "mergeStars": true }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "family": "transport-pick",
+ "answers": [
+  {"id":"pick-mixed-office","answer":{"m1":"tcp","m2":"udp","m3":"udp","m4":"tcp","m5":"udp","m6":"tcp"},"rules":["K111","K112","K113"]},
+  {"id":"pick-boundary-one-receiver-skip","answer":{"m1":"udp","m2":"tcp","m3":"udp","m4":"tcp","m5":"udp","m6":"udp"},"rules":["K111","K112","K113"]},
+  {"id":"pick-tempting-important-sounding","answer":{"m1":"udp","m2":"tcp","m3":"udp","m4":"tcp","m5":"udp","m6":"tcp"},"rules":["K111","K112"]},
+  {"id":"pick-mostly-needed","answer":{"m1":"tcp","m2":"tcp","m3":"tcp","m4":"udp","m5":"tcp","m6":"tcp"},"rules":["K111","K112"]},
+  {"id":"pick-many-receivers","answer":{"m1":"udp","m2":"udp","m3":"tcp","m4":"udp","m5":"udp","m6":"tcp"},"rules":["K111","K112","K113"]},
+  {"id":"pick-boundary-two-receivers","answer":{"m1":"udp","m2":"udp","m3":"tcp","m4":"udp","m5":"udp","m6":"tcp"},"rules":["K111","K112","K113"]},
+  {"id":"pick-mostly-skip","answer":{"m1":"udp","m2":"udp","m3":"tcp","m4":"udp","m5":"udp","m6":"udp"},"rules":["K111","K112"]},
+  {"id":"pick-mixed-late","answer":{"m1":"udp","m2":"tcp","m3":"udp","m4":"tcp","m5":"tcp","m6":"udp"},"rules":["K111","K112","K113"]}
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "family": "page-next",
+ "replay": "A seed varies the row ids, page size, method, and the rows added or deleted between the two requests.",
+ "cases": [
+  {
+   "id": "page-next-01-plain",
+   "tag": "page-next",
+   "rules": [
+    "K212"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 2,
+   "list": [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   "added": [
+    17
+   ],
+   "removed": [],
+   "method": "offset",
+   "board": {
+    "added": "17",
+    "removed": "none",
+    "tiles": [
+     13,
+     16,
+     12,
+     17,
+     15,
+     14
+    ]
+   }
+  },
+  {
+   "id": "page-next-02-offset-repeats",
+   "tag": "page-next",
+   "rules": [
+    "K212"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 2,
+   "list": [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   "added": [
+    18,
+    17
+   ],
+   "removed": [],
+   "method": "offset",
+   "board": {
+    "added": "18, 17",
+    "removed": "none",
+    "tiles": [
+     14,
+     18,
+     12,
+     16,
+     13,
+     17,
+     15
+    ]
+   },
+   "note": "Tempting mistake: choosing the rows that follow page 1, though offset counts from the new top."
+  },
+  {
+   "id": "page-next-03-cursor-holds",
+   "tag": "page-next",
+   "rules": [
+    "K213"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 2,
+   "list": [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   "added": [
+    18,
+    17
+   ],
+   "removed": [],
+   "method": "cursor",
+   "board": {
+    "added": "18, 17",
+    "removed": "none",
+    "tiles": [
+     17,
+     13,
+     15,
+     18,
+     12,
+     14,
+     16
+    ]
+   }
+  },
+  {
+   "id": "page-next-04-no-change-boundary",
+   "tag": "page-next",
+   "rules": [
+    "K212"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 3,
+   "list": [
+    30,
+    29,
+    28,
+    27,
+    26,
+    25
+   ],
+   "added": [],
+   "removed": [],
+   "method": "offset",
+   "board": {
+    "added": "none",
+    "removed": "none",
+    "tiles": [
+     27,
+     30,
+     25,
+     29,
+     26,
+     28
+    ]
+   },
+   "note": "Boundary: nothing changes between requests, so both methods agree."
+  },
+  {
+   "id": "page-next-05-no-change-cursor",
+   "tag": "page-next",
+   "rules": [
+    "K213"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 3,
+   "list": [
+    30,
+    29,
+    28,
+    27,
+    26,
+    25
+   ],
+   "added": [],
+   "removed": [],
+   "method": "cursor",
+   "board": {
+    "added": "none",
+    "removed": "none",
+    "tiles": [
+     26,
+     28,
+     30,
+     25,
+     27,
+     29
+    ]
+   }
+  },
+  {
+   "id": "page-next-06-offset-delete",
+   "tag": "page-next",
+   "rules": [
+    "K212"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 2,
+   "list": [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   "added": [],
+   "removed": [
+    16
+   ],
+   "method": "offset",
+   "board": {
+    "added": "none",
+    "removed": "16",
+    "tiles": [
+     12,
+     15,
+     13,
+     16,
+     14
+    ]
+   }
+  },
+  {
+   "id": "page-next-07-cursor-delete",
+   "tag": "page-next",
+   "rules": [
+    "K213"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 2,
+   "list": [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   "added": [],
+   "removed": [
+    16
+   ],
+   "method": "cursor",
+   "board": {
+    "added": "none",
+    "removed": "16",
+    "tiles": [
+     15,
+     12,
+     16,
+     14,
+     13
+    ]
+   }
+  },
+  {
+   "id": "page-next-08-cursor-row-gone",
+   "tag": "page-next",
+   "rules": [
+    "K213"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 3,
+   "list": [
+    45,
+    44,
+    43,
+    42,
+    41,
+    40
+   ],
+   "added": [
+    46
+   ],
+   "removed": [
+    43
+   ],
+   "method": "cursor",
+   "board": {
+    "added": "46",
+    "removed": "43",
+    "tiles": [
+     42,
+     46,
+     40,
+     44,
+     41,
+     43,
+     45
+    ]
+   },
+   "note": "The row the cursor marks is deleted; the cursor still works."
+  },
+  {
+   "id": "page-next-09-add-and-delete",
+   "tag": "page-next",
+   "rules": [
+    "K212"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 3,
+   "list": [
+    27,
+    26,
+    25,
+    24,
+    23,
+    22
+   ],
+   "added": [
+    29,
+    28
+   ],
+   "removed": [
+    25
+   ],
+   "method": "offset",
+   "board": {
+    "added": "29, 28",
+    "removed": "25",
+    "tiles": [
+     24,
+     29,
+     22,
+     27,
+     25,
+     28,
+     23,
+     26
+    ]
+   }
+  },
+  {
+   "id": "page-next-10-delete-below",
+   "tag": "page-next",
+   "rules": [
+    "K213"
+   ],
+   "ask": "Put the rows of page 2 in order. Leave the other rows unused.",
+   "pageSize": 2,
+   "list": [
+    58,
+    56,
+    55,
+    53,
+    52
+   ],
+   "added": [
+    60
+   ],
+   "removed": [
+    55
+   ],
+   "method": "cursor",
+   "board": {
+    "added": "60",
+    "removed": "55",
+    "tiles": [
+     53,
+     58,
+     60,
+     55,
+     52,
+     56
+    ]
+   }
+  }
+ ]
+}

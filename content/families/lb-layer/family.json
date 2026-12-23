@@ -1,0 +1,43 @@
+{
+ "family": "lb-layer",
+ "template": "sort",
+ "rules": [
+  "K312",
+  "K313",
+  "K314"
+ ],
+ "replay": "A seed picks 6 to 8 routing rules from a fixed pool of 18, with at least one for each bin.",
+ "levels": "Always 8 rules, at least two for each bin, one of them HTTPS routed by address.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each rule",
+    "value": "Routes by it"
+   }
+  ],
+  "bins": [
+   {
+    "id": "l4",
+    "label": "Layer 4 is enough",
+    "piece": "balancer"
+   },
+   {
+    "id": "l7",
+    "label": "Layer 7",
+    "piece": "balancer"
+   },
+   {
+    "id": "tls",
+    "label": "Layer 7, ends TLS",
+    "piece": "lock"
+   }
+  ],
+  "items": {
+   "$each": "$.items",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  }
+ }
+}

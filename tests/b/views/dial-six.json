@@ -1,0 +1,18 @@
+{
+  "family": "dial-six",
+  "template": "dial",
+  "view": {
+    "ask": "Set all six limits to the values on the ticket.",
+    "facts": [{ "label": "Ticket", "value": "$.id" }],
+    "dials": [
+      { "id": "timeout", "label": "Request timeout", "min": 0, "max": 2000, "step": 50, "unit": "ms", "piece": "gateway" },
+      { "id": "copies", "label": "Service copies", "min": 1, "max": 9, "piece": "service" },
+      { "id": "ttl", "label": "Cache time to live", "min": 0, "max": 600, "step": 10, "unit": "s", "piece": "cache" },
+      { "id": "pool", "label": "Database pool", "min": 5, "max": 100, "step": 5, "piece": "database" },
+      { "id": "retries", "label": "Retries", "min": 0, "max": 10, "piece": "client" },
+      { "id": "depth", "label": "Queue depth limit", "min": 100, "max": 10000, "step": 100, "unit": "msg", "piece": "queue" }
+    ]
+  },
+  "cases": [{ "id": "six-one", "answer": { "timeout": 250, "copies": 3, "ttl": 60, "pool": 20, "retries": 2, "depth": 5000 } }],
+  "expected": [{ "id": "six-one", "answer": { "timeout": 250, "copies": 3, "ttl": 60, "pool": 20, "retries": 2, "depth": 5000 } }]
+}

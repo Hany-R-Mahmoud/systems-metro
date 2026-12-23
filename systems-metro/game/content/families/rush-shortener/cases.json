@@ -1,0 +1,335 @@
+{
+ "family": "rush-shortener",
+ "replay": "A seed changes the redirect and new-link rates, part speeds and costs, the hit ratio, targets and build.",
+ "model": "shortener, see docs/model-extensions.md. Every database copy applies every write.",
+ "cases": [
+  {
+   "id": "short-fits",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 4000,
+    "writesPerSecond": 100,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.9",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 12,
+     "budget": 900
+    }
+   },
+   "build": {
+    "appServers": 9,
+    "dbCopies": 1,
+    "cache": true
+   }
+  },
+  {
+   "id": "short-app-short",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 4000,
+    "writesPerSecond": 100,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.9",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 12,
+     "budget": 900
+    }
+   },
+   "build": {
+    "appServers": 8,
+    "dbCopies": 1,
+    "cache": true
+   }
+  },
+  {
+   "id": "short-no-cache-slow",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 4000,
+    "writesPerSecond": 100,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.9",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 12,
+     "budget": 900
+    }
+   },
+   "build": {
+    "appServers": 9,
+    "dbCopies": 5,
+    "cache": false
+   }
+  },
+  {
+   "id": "short-over-budget",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 4000,
+    "writesPerSecond": 100,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.9",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 12,
+     "budget": 900
+    }
+   },
+   "build": {
+    "appServers": 9,
+    "dbCopies": 4,
+    "cache": true
+   }
+  },
+  {
+   "id": "short-writes-one-copy",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 4000,
+    "writesPerSecond": 800,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.9",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 12,
+     "budget": 900
+    }
+   },
+   "build": {
+    "appServers": 10,
+    "dbCopies": 1,
+    "cache": true
+   }
+  },
+  {
+   "id": "short-writes-two-copies",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 4000,
+    "writesPerSecond": 800,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.9",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 12,
+     "budget": 900
+    }
+   },
+   "build": {
+    "appServers": 10,
+    "dbCopies": 2,
+    "cache": true
+   }
+  },
+  {
+   "id": "short-cold-no-cache",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 3000,
+    "writesPerSecond": 100,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.2",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 30,
+     "budget": 700
+    }
+   },
+   "build": {
+    "appServers": 7,
+    "dbCopies": 4,
+    "cache": false
+   }
+  },
+  {
+   "id": "short-cold-with-cache",
+   "tag": "rush-shortener",
+   "rules": [
+    "K10",
+    "K11",
+    "K1304",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "shortener",
+    "readsPerSecond": 3000,
+    "writesPerSecond": 100,
+    "app": {
+     "capacityRps": 500,
+     "latencyMs": 5,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "latencyMs": 20,
+     "unitCost": 100
+    },
+    "cache": {
+     "hitRatio": "0.2",
+     "latencyMs": 2,
+     "unitCost": 150
+    },
+    "targets": {
+     "redirectMs": 30,
+     "budget": 700
+    }
+   },
+   "build": {
+    "appServers": 7,
+    "dbCopies": 3,
+    "cache": true
+   }
+  }
+ ]
+}

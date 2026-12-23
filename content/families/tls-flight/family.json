@@ -1,0 +1,16 @@
+{
+ "family": "tls-flight",
+ "template": "order",
+ "rules": ["K122", "K124", "K125"],
+ "replay": "A fixed set of facts (full, resumed, early data); a seed varies the visit, the server and the request.",
+ "levels": "Always a resumed visit, with both the early and the late request on offer.",
+ "view": {
+  "facts": [
+   { "label": "Visit", "value": { "$pick": "$.mode", "from": { "full": "first", "resume": "resume, no early data", "early": "resume, early data" } } },
+   { "label": "Server", "value": "$.server" },
+   { "label": "Request", "value": "$.request" }
+  ],
+  "tiles": "$.board.tiles",
+  "expect": "$solved.answer"
+ }
+}

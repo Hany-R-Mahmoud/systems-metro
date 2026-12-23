@@ -1,0 +1,344 @@
+{
+  "ruleSources": [
+    {
+      "id": "sre-cascading-failures",
+      "publisher": "Google, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "version": "read 2026-12-23",
+      "summary": "Overload, queues and how failures spread between servers.",
+      "scope": "K301, K302, K303"
+    },
+    {
+      "id": "haproxy-config-3-0",
+      "publisher": "HAProxy, Configuration Manual 3.0",
+      "url": "https://docs.haproxy.org/3.0/configuration.html",
+      "version": "read 2026-12-23",
+      "summary": "Balancing algorithms, server weights and map-based hashing.",
+      "scope": "K304, K305, K306, K307, K308, K309"
+    },
+    {
+      "id": "aws-alb-sticky",
+      "publisher": "Amazon Web Services, Elastic Load Balancing documentation",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+      "version": "read 2026-12-23",
+      "summary": "Cookie-based sticky sessions and when a new target is chosen.",
+      "scope": "K310, K311"
+    },
+    {
+      "id": "aws-nlb-intro",
+      "publisher": "Amazon Web Services, Elastic Load Balancing documentation",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+      "version": "read 2026-12-23",
+      "summary": "What a layer 4 balancer uses to pick a target.",
+      "scope": "K312"
+    },
+    {
+      "id": "aws-alb-conditions",
+      "publisher": "Amazon Web Services, Elastic Load Balancing documentation",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html",
+      "version": "read 2026-12-23",
+      "summary": "Request properties a layer 7 balancer can route on.",
+      "scope": "K313"
+    },
+    {
+      "id": "aws-alb-https-listener",
+      "publisher": "Amazon Web Services, Elastic Load Balancing documentation",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+      "version": "read 2026-12-23",
+      "summary": "Ending TLS at the balancer versus passing it through.",
+      "scope": "K314"
+    },
+    {
+      "id": "aws-alb-health-checks",
+      "publisher": "Amazon Web Services, Elastic Load Balancing documentation",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+      "version": "read 2026-12-23",
+      "summary": "Health check thresholds, routing to healthy targets and fail-open.",
+      "scope": "K315, K316, K317"
+    },
+    {
+      "id": "azure-gateway-routing",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing",
+      "version": "read 2026-12-23",
+      "summary": "One endpoint that routes each request to the right service.",
+      "scope": "K318 (moving and splitting services)"
+    },
+    {
+      "id": "azure-api-gateway",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+      "version": "read 2026-12-23",
+      "summary": "An API gateway as a reverse proxy between clients and services.",
+      "scope": "K318"
+    },
+    {
+      "id": "azure-gateway-offloading",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading",
+      "version": "read 2026-12-23",
+      "summary": "Shared jobs moved to a gateway; business logic stays out.",
+      "scope": "K319, K320"
+    },
+    {
+      "id": "aws-cloudfront-delivery",
+      "publisher": "Amazon Web Services, CloudFront Developer Guide",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "version": "read 2026-12-23",
+      "summary": "Edge choice, cache hit and miss at the edge.",
+      "scope": "K321, K322"
+    },
+    {
+      "id": "rfc9111-response-directives",
+      "publisher": "IETF, RFC 9111 HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "version": "June 2022",
+      "summary": "What a shared cache may not store.",
+      "scope": "K323"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K301",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "When requests arrive faster than a server finishes them, the waiting line grows each second by arrivals minus capacity. Assumes steady rates, a line that starts empty and nothing dropped or timed out; if arrivals do not exceed capacity the line stays empty.",
+      "misconception": "A server that is a little too slow only makes requests a little slower, and the delay then stays the same.",
+      "sourceId": "sre-cascading-failures",
+      "section": "Queue Management",
+      "dependsOn": []
+    },
+    {
+      "id": "K302",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "A new request waits about the length of the line divided by the server's capacity before its turn. Assumes first come, first served.",
+      "misconception": "Each request takes its usual time however many are ahead of it.",
+      "sourceId": "sre-cascading-failures",
+      "section": "Queue Management",
+      "dependsOn": [
+        "K301"
+      ]
+    },
+    {
+      "id": "K303",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "When a server stops, the others take over its share. Any pushed past its capacity stops too, which raises the share of those left. The game splits load evenly, stops every overloaded server at once and keeps a server whose share equals its capacity.",
+      "misconception": "Losing one server only costs that one server's share of the work.",
+      "sourceId": "sre-cascading-failures",
+      "section": "Server Overload",
+      "dependsOn": []
+    },
+    {
+      "id": "K304",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "Round robin with equal weights hands each new request to the next server in the list and starts again at the top after the last one.",
+      "misconception": "The next request goes to whichever server looks least busy.",
+      "sourceId": "haproxy-config-3-0",
+      "section": "4.2. Alphabetically sorted keywords reference",
+      "dependsOn": []
+    },
+    {
+      "id": "K305",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "With weights, each server's share of requests is its weight divided by the sum of all weights. A server with weight 0 gets none. The counts are exact over whole cycles.",
+      "misconception": "A weight of 3 means 3 percent, or 3 requests, whatever the other weights are.",
+      "sourceId": "haproxy-config-3-0",
+      "section": "5.2. Server and default-server options",
+      "dependsOn": []
+    },
+    {
+      "id": "K306",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Least connections sends a new request to the server with the fewest connections open right now; closing a connection lowers that count. Real balancers take turns between servers that are level; the game's cases never have a tie.",
+      "misconception": "The server that has handled the fewest requests so far gets the next one.",
+      "sourceId": "haproxy-config-3-0",
+      "section": "4.2. Alphabetically sorted keywords reference",
+      "dependsOn": []
+    },
+    {
+      "id": "K307",
+      "kind": "comparison",
+      "boundary": "exact",
+      "statement": "Taking turns suits requests that take about the same time. Counting open connections suits long sessions of uneven length, because turns ignore how long each request stays.",
+      "misconception": "Giving every server the same number of requests gives every server the same amount of work.",
+      "sourceId": "haproxy-config-3-0",
+      "section": "4.2. Alphabetically sorted keywords reference",
+      "dependsOn": []
+    },
+    {
+      "id": "K308",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Hash routing turns a key into a number and uses the remainder after dividing by the number of working servers to pick a position in their list, counting from 0. Assumes equal weights.",
+      "misconception": "The balancer remembers which server each client used last time.",
+      "sourceId": "haproxy-config-3-0",
+      "section": "4.2. Alphabetically sorted keywords reference",
+      "dependsOn": []
+    },
+    {
+      "id": "K309",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "With this remainder method, adding or removing a server changes the positions, so many keys move, including keys on servers that did not change.",
+      "misconception": "Only the keys of the removed server move.",
+      "sourceId": "haproxy-config-3-0",
+      "section": "4.2. Alphabetically sorted keywords reference",
+      "dependsOn": [
+        "K308"
+      ]
+    },
+    {
+      "id": "K310",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "Sticky sessions by cookie: the balancer gives the client a cookie that names its server, and later requests carrying a valid cookie go to that server while it is healthy.",
+      "misconception": "Stickiness keeps a client on its server even when that server has failed.",
+      "sourceId": "aws-alb-sticky",
+      "section": "Sticky sessions",
+      "dependsOn": []
+    },
+    {
+      "id": "K311",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A cookie steers nothing if it is missing, has expired, or names a server that is unhealthy or removed. The request then gets a fresh pick, and the client leaves with a cookie for the server picked.",
+      "misconception": "A cookie, once given, is always obeyed.",
+      "sourceId": "aws-alb-sticky",
+      "section": "Sticky sessions",
+      "dependsOn": [
+        "K310"
+      ]
+    },
+    {
+      "id": "K312",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "A layer 4 balancer chooses a server from the connection alone: protocol, source and destination addresses and ports. It does not read the HTTP request. The game treats every layer 4 balancer this way.",
+      "misconception": "Any load balancer can send /images to one group of servers.",
+      "sourceId": "aws-nlb-intro",
+      "section": "What is a Network Load Balancer?",
+      "dependsOn": []
+    },
+    {
+      "id": "K313",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A layer 7 balancer reads the HTTP request, so it can route on host name, path, method, headers such as Cookie, or query string.",
+      "misconception": "Layer 7 only means the balancer is faster or newer.",
+      "sourceId": "aws-alb-conditions",
+      "section": "Condition types for listener rules",
+      "dependsOn": []
+    },
+    {
+      "id": "K314",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "To read anything inside an HTTPS request, the balancer must end the TLS connection and decrypt it. If it passes TLS through, it cannot see the path, headers or cookies. The game ignores what the TLS handshake itself reveals.",
+      "misconception": "A balancer can route encrypted requests by their path without decrypting them.",
+      "sourceId": "aws-alb-https-listener",
+      "section": "Create an HTTPS listener for your Application Load Balancer",
+      "dependsOn": [
+        "K313"
+      ]
+    },
+    {
+      "id": "K315",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A server in rotation is taken out after a set number of failed health checks in a row. One passing check starts the count again.",
+      "misconception": "Failed checks add up over time even with passes in between.",
+      "sourceId": "aws-alb-health-checks",
+      "section": "Health check settings",
+      "dependsOn": []
+    },
+    {
+      "id": "K316",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A server that is out comes back only after a set number of passing checks in a row. One failed check starts that count again.",
+      "misconception": "The first passing check puts a server straight back.",
+      "sourceId": "aws-alb-health-checks",
+      "section": "Health check settings",
+      "dependsOn": []
+    },
+    {
+      "id": "K317",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "New requests go only to servers in rotation. With nothing left in rotation, the game's balancer tries every server again rather than turn requests away; not every balancer does this.",
+      "misconception": "When all servers fail their checks, the balancer always refuses every request.",
+      "sourceId": "aws-alb-health-checks",
+      "section": "Health checks for Application Load Balancer target groups",
+      "dependsOn": [
+        "K315"
+      ]
+    },
+    {
+      "id": "K318",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A gateway, a kind of reverse proxy, is one address for clients. It reads each request and passes it to the right service. You can relocate or divide the services and leave every client as it is.",
+      "misconception": "Clients must know the address of every service they call.",
+      "sourceId": "azure-api-gateway",
+      "section": "What is an API gateway?",
+      "dependsOn": []
+    },
+    {
+      "id": "K319",
+      "kind": "comparison",
+      "boundary": "exact",
+      "statement": "Jobs that every service needs the same way, such as ending TLS, checking who is calling, limiting request rates and logging, can be done once at the gateway.",
+      "misconception": "Every service has to carry its own copy of the shared checks.",
+      "sourceId": "azure-gateway-offloading",
+      "section": "Solution",
+      "dependsOn": []
+    },
+    {
+      "id": "K320",
+      "kind": "comparison",
+      "boundary": "exact",
+      "statement": "Business logic, meaning decisions that depend on one service's own rules and data, belongs to that service alone; the gateway takes none of it on.",
+      "misconception": "The more work the gateway takes on, the better the design.",
+      "sourceId": "azure-gateway-offloading",
+      "section": "Problems and considerations",
+      "dependsOn": [
+        "K319"
+      ]
+    },
+    {
+      "id": "K321",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A CDN points each user at whichever edge location suits them best. Usually that is simply the one the network reaches with the least delay. The game always picks the lowest delay.",
+      "misconception": "The request goes to the edge that is closest on the map, or to whichever edge already has the file.",
+      "sourceId": "aws-cloudfront-delivery",
+      "section": "How CloudFront delivers content to your users",
+      "dependsOn": []
+    },
+    {
+      "id": "K322",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "If the chosen edge has a fresh copy it answers without the origin. Otherwise it fetches from the origin, answers, and keeps a copy for next time. The game leaves out middle cache tiers.",
+      "misconception": "On a miss the user is sent on to the origin and the edge keeps nothing.",
+      "sourceId": "aws-cloudfront-delivery",
+      "section": "How CloudFront delivers content to your users",
+      "dependsOn": []
+    },
+    {
+      "id": "K323",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Marking a response private bars shared caches, a CDN edge among them, from keeping it, so every request for it reaches the origin.",
+      "misconception": "An edge may keep any response until it goes stale.",
+      "sourceId": "rfc9111-response-directives",
+      "section": "5.2.2.7. private",
+      "dependsOn": []
+    }
+  ]
+}

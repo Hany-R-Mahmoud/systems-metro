@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "least-conn-01", "answer": { "parts": [["a"], ["a"], ["c"]] }, "correct": true },
+  { "case": "least-conn-02", "answer": { "parts": [["b"], ["a"], ["c"], ["c"]] }, "correct": true },
+  { "case": "least-conn-02", "answer": { "parts": [["b"], ["a"], ["c"], ["a"]] }, "correct": false },
+  { "case": "least-conn-01", "answer": { "parts": [["a"], ["b"], ["c"]] }, "correct": false }
+ ]
+}

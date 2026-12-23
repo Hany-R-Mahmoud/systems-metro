@@ -1,0 +1,141 @@
+{
+  "family": "rush-limiter",
+  "answers": [
+    {
+      "id": "limiter-fits",
+      "values": {
+        "storeRps": "4000",
+        "overshoot": "16",
+        "addedMs": "1.8",
+        "cost": "400"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": true,
+        "latency": true,
+        "overshoot": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "limiter-server-short",
+      "values": {
+        "storeRps": "4000",
+        "overshoot": "12",
+        "addedMs": "1.8",
+        "cost": "350"
+      },
+      "checks": {
+        "serverCapacity": false,
+        "storeCapacity": true,
+        "latency": true,
+        "overshoot": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "limiter-counter-short",
+      "values": {
+        "storeRps": "5000",
+        "overshoot": "12",
+        "addedMs": "2",
+        "cost": "300"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": false,
+        "latency": true,
+        "overshoot": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "limiter-every-request",
+      "values": {
+        "storeRps": "20000",
+        "overshoot": "0",
+        "addedMs": "5",
+        "cost": "700"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": true,
+        "latency": false,
+        "overshoot": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "limiter-batch-too-big",
+      "values": {
+        "storeRps": "1000",
+        "overshoot": "76",
+        "addedMs": "1.2",
+        "cost": "400"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": true,
+        "latency": true,
+        "overshoot": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "limiter-over-budget",
+      "values": {
+        "storeRps": "4000",
+        "overshoot": "32",
+        "addedMs": "1.8",
+        "cost": "900"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": true,
+        "latency": true,
+        "overshoot": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "limiter-strict-fits",
+      "values": {
+        "storeRps": "20000",
+        "overshoot": "0",
+        "addedMs": "5",
+        "cost": "700"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": true,
+        "latency": true,
+        "overshoot": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "limiter-strict-batched",
+      "values": {
+        "storeRps": "4000",
+        "overshoot": "16",
+        "addedMs": "1.8",
+        "cost": "400"
+      },
+      "checks": {
+        "serverCapacity": true,
+        "storeCapacity": true,
+        "latency": true,
+        "overshoot": false,
+        "budget": true
+      },
+      "pass": false
+    }
+  ]
+}

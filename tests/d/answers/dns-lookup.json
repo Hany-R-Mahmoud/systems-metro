@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"dns-tempting-root","answer":["dev","res","auth","res","dev"],"correct":true},
+  {"case":"dns-nothing-cached","answer":["dev","res","root","res","tld","res","auth","res","dev"],"correct":true},
+  {"case":"dns-tempting-root","answer":["dev","res","root","res","tld","res","auth","res","dev"],"correct":false},
+  {"case":"dns-boundary-age-is-ttl","answer":["dev","res","dev"],"correct":false}
+ ]
+}

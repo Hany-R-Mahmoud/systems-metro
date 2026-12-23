@@ -1,0 +1,14 @@
+{
+ "family": "event-arrival",
+ "answers": [
+  {"id": "event-arrival-three-events", "answer": ["hook-paid", "poll-paid", "hook-shipped", "hook-refund", "poll-shipped", "poll-refund"], "rules": ["K228"], "seconds": [12, 30, 41, 50, 60, 60]},
+  {"id": "event-arrival-just-after-a-poll", "answer": ["hook-paid", "hook-shipped", "poll-paid", "poll-shipped"], "rules": ["K228"], "seconds": [31, 59, 60, 60]},
+  {"id": "event-arrival-hooks-beat-the-poll", "answer": ["hook-signup", "hook-billed", "hook-refund", "poll-signup", "poll-billed", "poll-refund"], "rules": ["K228"], "seconds": [5, 20, 55, 60, 60, 60]},
+  {"id": "event-arrival-one-per-poll", "answer": ["hook-paid", "poll-paid", "hook-shipped", "poll-shipped"], "rules": ["K228"], "seconds": [7, 20, 33, 40]},
+  {"id": "event-arrival-either-side-of-a-poll", "answer": ["hook-refund", "poll-refund", "hook-billed", "poll-billed"], "rules": ["K228"], "seconds": [29, 30, 31, 60]},
+  {"id": "event-arrival-late-pair", "answer": ["hook-billed", "poll-billed", "hook-signup", "hook-paid", "poll-signup", "poll-paid"], "rules": ["K228"], "seconds": [3, 20, 24, 39, 40, 40]},
+  {"id": "event-arrival-early-pair", "answer": ["hook-shipped", "hook-paid", "poll-shipped", "poll-paid", "hook-signup", "poll-signup"], "rules": ["K228"], "seconds": [4, 8, 30, 30, 75, 90]},
+  {"id": "event-arrival-long-wait", "answer": ["hook-paid", "poll-paid", "hook-refund", "poll-refund"], "rules": ["K228"], "seconds": [1, 60, 119, 120]},
+  {"id": "event-arrival-skipped-poll", "answer": ["hook-signup", "hook-billed", "poll-signup", "poll-billed", "hook-shipped", "poll-shipped"], "rules": ["K228"], "seconds": [41, 59, 60, 60, 61, 80]}
+ ]
+}

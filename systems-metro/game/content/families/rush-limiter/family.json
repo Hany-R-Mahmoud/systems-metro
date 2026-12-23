@@ -1,0 +1,159 @@
+{
+ "family": "rush-limiter",
+ "template": "build",
+ "rules": [
+  "K10",
+  "K1309",
+  "K1319"
+ ],
+ "replay": "A seed changes the request rate, part speeds and costs, how strict the limit is, the targets and the build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Requests",
+    "path": "$.scenario.requestsPerSecond",
+    "unit": "req/s"
+   }
+  ],
+  "parts": [
+   {
+    "id": "servers",
+    "label": "Limiter servers",
+    "piece": "gateway",
+    "kind": "count",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "cost": "$.scenario.limiter.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.limiter.capacityRps",
+      "unit": "req/s"
+     },
+     {
+      "label": "Own time",
+      "path": "$.scenario.limiter.latencyMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "storeNodes",
+    "label": "Counter nodes",
+    "piece": "store",
+    "kind": "count",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "cost": "$.scenario.store.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.store.capacityRps",
+      "unit": "req/s"
+     },
+     {
+      "label": "Round trip",
+      "path": "$.scenario.store.latencyMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "batch",
+    "label": "Requests per report",
+    "piece": "clock",
+    "kind": "count",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "cost": null,
+    "stats": []
+   }
+  ],
+  "checks": {
+   "serverCapacity": {
+    "label": "Server capacity",
+    "unit": "req/s",
+    "fail": "The limiter servers take {actual} req/s and {limit} arrive."
+   },
+   "storeCapacity": {
+    "label": "Counter capacity",
+    "unit": "req/s",
+    "fail": "The counter nodes can take {actual} req/s and {limit} reports arrive."
+   },
+   "latency": {
+    "label": "Added time",
+    "unit": "ms",
+    "fail": "The check adds {actual} ms to each request, and the target is {limit} ms."
+   },
+   "overshoot": {
+    "label": "Slips past limit",
+    "unit": "requests",
+    "fail": "Up to {actual} extra requests from one caller can slip past the limit, and only {limit} are allowed."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Callers",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "limiter",
+     "piece": "gateway",
+     "label": "Limiter servers",
+     "part": "servers",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "batch",
+     "piece": "clock",
+     "label": "Report batch",
+     "part": "batch",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "store",
+     "piece": "store",
+     "label": "Counter nodes",
+     "part": "storeNodes",
+     "at": [
+      2,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "limiter",
+     "label": "request"
+    },
+    {
+     "from": "limiter",
+     "to": "store",
+     "label": "report"
+    }
+   ]
+  }
+ }
+}

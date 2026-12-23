@@ -1,0 +1,49 @@
+{
+ "samples": [
+  {
+   "case": "status-class-01-plain",
+   "answer": {
+    "i1": "s2",
+    "i2": "s3",
+    "i3": "s4",
+    "i4": "s5",
+    "i5": "s4"
+   },
+   "correct": true
+  },
+  {
+   "case": "status-class-02-own-copy-boundary",
+   "answer": {
+    "i1": "s3",
+    "i2": "s2",
+    "i3": "s4",
+    "i4": "s5",
+    "i5": "s2"
+   },
+   "correct": true
+  },
+  {
+   "case": "status-class-03-crash-mistake",
+   "answer": {
+    "i1": "s4",
+    "i2": "s4",
+    "i3": "s5",
+    "i4": "s3",
+    "i5": "s2",
+    "i6": "s4"
+   },
+   "correct": false
+  },
+  {
+   "case": "status-class-02-own-copy-boundary",
+   "answer": {
+    "i1": "s4",
+    "i2": "s2",
+    "i3": "s4",
+    "i4": "s5",
+    "i5": "s2"
+   },
+   "correct": false
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "event-arrival-three-events", "answer": ["hook-paid", "poll-paid", "hook-shipped", "hook-refund", "poll-shipped", "poll-refund"], "correct": true},
+  {"case": "event-arrival-just-after-a-poll", "answer": ["hook-paid", "hook-shipped", "poll-paid", "poll-shipped"], "correct": true},
+  {"case": "event-arrival-hooks-beat-the-poll", "answer": ["hook-signup", "poll-signup", "hook-billed", "poll-billed", "hook-refund", "poll-refund"], "correct": false},
+  {"case": "event-arrival-just-after-a-poll", "answer": ["hook-paid", "poll-paid", "hook-shipped", "poll-shipped"], "correct": false}
+ ]
+}

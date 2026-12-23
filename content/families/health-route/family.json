@@ -1,0 +1,98 @@
+{
+ "family": "health-route",
+ "template": "trace",
+ "rules": [
+  "K306",
+  "K315",
+  "K316",
+  "K317"
+ ],
+ "replay": "A seed varies both thresholds, 4 to 6 checks for each of 3 servers and their open connections.",
+ "levels": "Out after 3 fails and back after 3 passes, 8 checks each, and the server with the fewest open is always out.",
+ "view": {
+  "facts": [
+   {
+    "label": "Policy",
+    "value": "Fewest open"
+   },
+   {
+    "label": "Out after",
+    "value": "{$.fall} fails"
+   },
+   {
+    "label": "Back after",
+    "value": "{$.rise} passes"
+   },
+   {
+    "label": "A checks",
+    "value": "$.servers.0.checks"
+   },
+   {
+    "label": "B checks",
+    "value": "$.servers.1.checks"
+   },
+   {
+    "label": "C checks",
+    "value": "$.servers.2.checks"
+   }
+  ],
+  "diagram": {
+   "nodes": {
+    "$concat": [
+     [
+      {
+       "id": "client",
+       "piece": "client",
+       "label": "Client",
+       "at": [
+        0,
+        1
+       ]
+      },
+      {
+       "id": "lb",
+       "piece": "balancer",
+       "label": "Balancer",
+       "at": [
+        1,
+        1
+       ]
+      }
+     ],
+     {
+      "$each": "$.servers",
+      "item": {
+       "id": "$item.id",
+       "piece": "service",
+       "label": "Server {$item.id}",
+       "tag": "open {$item.open}",
+       "at": [
+        2,
+        "$index"
+       ]
+      }
+     }
+    ]
+   },
+   "links": [
+    {
+     "from": "client",
+     "to": "lb"
+    },
+    {
+     "from": "lb",
+     "to": "A"
+    },
+    {
+     "from": "lb",
+     "to": "B"
+    },
+    {
+     "from": "lb",
+     "to": "C"
+    }
+   ]
+  },
+  "start": "client"
+ }
+}

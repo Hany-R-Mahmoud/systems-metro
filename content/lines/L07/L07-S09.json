@@ -1,0 +1,57 @@
+{
+ "id": "L07-S09",
+ "card": {
+  "points": [
+   "A sudden burst must not lose work: a queue holds what the workers cannot take yet, then they catch up.",
+   "Each second of the burst, the backlog grows by the messages arriving minus the messages the workers finish.",
+   "After the burst, only the worker rate left over after normal arrivals shrinks the backlog. With none left, it never drains.",
+   "Queue room and workers both cost money: a bigger queue takes the burst, but only more workers clear it sooner.",
+   "This simplified model uses steady rates and leaves out failed, repeated and uneven jobs."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "senders",
+     "piece": "client",
+     "label": "Senders"
+    },
+    {
+     "id": "queue",
+     "piece": "queue",
+     "label": "Waiting line"
+    },
+    {
+     "id": "workers",
+     "piece": "worker",
+     "label": "Workers"
+    }
+   ],
+   "links": [
+    {
+     "from": "senders",
+     "to": "queue",
+     "label": "add"
+    },
+    {
+     "from": "queue",
+     "to": "workers",
+     "label": "take"
+    }
+   ]
+  },
+  "rules": [
+   "K10",
+   "K1306",
+   "K1307",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-burst",
+   "tag": "rush-burst",
+   "required": true,
+   "first": "burst-queue-short"
+  }
+ ]
+}

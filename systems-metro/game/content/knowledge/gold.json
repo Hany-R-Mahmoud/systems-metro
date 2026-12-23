@@ -1,0 +1,178 @@
+{
+ "version": 1,
+ "note": "Gold rules for five families. Draft of design/knowledge.json for Game-Anything: copy goal, player and rules; the lead adds mechanic and verification. The content lead writes the rules for every other station in the same shape, each with a source it has read.",
+ "goal": "Design systems the way working engineers do: know what each part is for, how requests and data move between parts, and how a design behaves under load and failure.",
+ "player": "An adult learning system design, comfortable with computers, reading in English on phone and desktop, often in short sessions, replaying to review.",
+ "ruleSources": [
+  {
+   "id": "azure-cache-aside",
+   "publisher": "Microsoft, Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+   "version": "read 2026-12-23",
+   "summary": "Cache-Aside pattern: read steps and the update rule.",
+   "scope": "K1, K2, K3"
+  },
+  {
+   "id": "aws-elasticache-strategies",
+   "publisher": "Amazon Web Services, ElastiCache documentation",
+   "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+   "version": "read 2026-12-23",
+   "summary": "Caching strategies: lazy loading and write-through.",
+   "scope": "K2, K4"
+  },
+  {
+   "id": "rfc9111",
+   "publisher": "IETF, RFC 9111 HTTP Caching",
+   "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+   "version": "June 2022",
+   "summary": "Freshness: response_is_fresh = (freshness_lifetime > current_age).",
+   "scope": "K5"
+  },
+  {
+   "id": "redis-eviction",
+   "publisher": "Redis documentation, Key eviction",
+   "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+   "version": "read 2026-12-23",
+   "summary": "Eviction policies; allkeys-lru evicts the least recently used keys.",
+   "scope": "K6"
+  },
+  {
+   "id": "aws-wa-availability",
+   "publisher": "Amazon Web Services, Well-Architected Reliability Pillar",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html",
+   "version": "read 2026-12-23",
+   "summary": "Availability with hard dependencies (multiply) and with redundant components.",
+   "scope": "K7, K8"
+  },
+  {
+   "id": "systems-metro-model",
+   "publisher": "This package: the Build Under Load model",
+   "url": "data/contract.md#build-under-load-model",
+   "version": "1",
+   "summary": "A simplified steady-state model for read traffic. Not a measurement.",
+   "scope": "K9, K10, K11, K12"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K1",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cache-aside read, hit: the application reads the cache first. If the item is there, it returns it and does not read the data store.",
+   "misconception": "Every read also checks the data store.",
+   "sourceId": "azure-cache-aside",
+   "section": "Solution",
+   "dependsOn": []
+  },
+  {
+   "id": "K2",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cache-aside read, miss: read the cache, find nothing, read the data store, add the item to the cache, then return it.",
+   "misconception": "On a miss the item is returned without being added to the cache.",
+   "sourceId": "azure-cache-aside",
+   "section": "Solution",
+   "dependsOn": []
+  },
+  {
+   "id": "K3",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cache-aside update: write the change to the data store, then invalidate the item in the cache. The next read is a miss.",
+   "misconception": "Invalidate the cache first, or leave the old item until it expires.",
+   "sourceId": "azure-cache-aside",
+   "section": "Solution",
+   "dependsOn": []
+  },
+  {
+   "id": "K4",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Write-through update: whenever data is written to the database, the cache is written too. The next read is a hit.",
+   "misconception": "Write-through and cache-aside leave the cache in the same state after an update.",
+   "sourceId": "aws-elasticache-strategies",
+   "section": "Write-through",
+   "dependsOn": []
+  },
+  {
+   "id": "K5",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "A stored response is fresh when its freshness lifetime is greater than its current age. When they are equal, it is stale.",
+   "misconception": "A response whose age equals its lifetime is still fresh.",
+   "sourceId": "rfc9111",
+   "section": "4.2 Freshness",
+   "dependsOn": []
+  },
+  {
+   "id": "K6",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Least recently used: when the cache is full and a new key arrives, the key that was used longest ago leaves. A read counts as a use. This game models exact LRU; Redis approximates it by sampling.",
+   "misconception": "The key that was added first leaves, however recently it was read.",
+   "sourceId": "redis-eviction",
+   "section": "Eviction policies",
+   "dependsOn": []
+  },
+  {
+   "id": "K7",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "Parts that all must work: multiply their availabilities.",
+   "misconception": "The chain is as available as its weakest part.",
+   "sourceId": "aws-wa-availability",
+   "section": "Calculating availability with hard dependencies",
+   "dependsOn": []
+  },
+  {
+   "id": "K8",
+   "kind": "formula",
+   "boundary": "simplified",
+   "statement": "Independent copies where one is enough: availability is 1 minus the product of each copy's chance of being down. Assumes failures are independent.",
+   "misconception": "Two copies at 99% give 198%, or simply 99%.",
+   "sourceId": "aws-wa-availability",
+   "section": "Calculating availability with redundant components",
+   "dependsOn": []
+  },
+  {
+   "id": "K9",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "Database read load equals requests per second times (1 minus the cache hit ratio). Without a cache the hit ratio is 0.",
+   "misconception": "A cache lowers the load on the application servers.",
+   "sourceId": "systems-metro-model",
+   "section": "Build Under Load model",
+   "dependsOn": []
+  },
+  {
+   "id": "K10",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "Nodes needed equals load divided by one node's capacity, rounded up. Application servers carry all requests; database nodes carry the database read load.",
+   "misconception": "Round to the nearest node.",
+   "sourceId": "systems-metro-model",
+   "section": "Build Under Load model",
+   "dependsOn": []
+  },
+  {
+   "id": "K11",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "Mean latency equals application time plus hit ratio times cache time plus (1 minus hit ratio) times database time.",
+   "misconception": "With a cache, every request takes the cache time.",
+   "sourceId": "systems-metro-model",
+   "section": "Build Under Load model",
+   "dependsOn": []
+  },
+  {
+   "id": "K12",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "Cost is the sum of each part's count times its unit cost. A build passes only if capacity, latency, availability and budget all hold.",
+   "misconception": "A build that meets the load passes even when it is over budget.",
+   "sourceId": "systems-metro-model",
+   "section": "Build Under Load model",
+   "dependsOn": []
+  }
+ ]
+}

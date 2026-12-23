@@ -1,0 +1,31 @@
+{
+ "family": "page-load",
+ "template": "trace",
+ "rules": ["K5", "K101", "K103", "K130"],
+ "replay": "A seed varies the browser's copy, the CDN's address record and the CDN's copy: missing, fresh or out of date.",
+ "levels": "One stored record is exactly on its limit and decides the path.",
+ "view": {
+  "facts": [
+   { "label": "Browser's copy", "value": "$.board.browserCopy" },
+   { "label": "CDN's address", "value": "$.board.address" },
+   { "label": "CDN's copy", "value": "$.board.cdnCopy" }
+  ],
+  "diagram": {
+   "nodes": [
+    { "id": "br", "piece": "client", "label": "Browser" },
+    { "id": "bc", "piece": "cache", "label": "Browser cache" },
+    { "id": "dns", "piece": "dns", "label": "Resolver" },
+    { "id": "cdn", "piece": "cdn", "label": "CDN" },
+    { "id": "web", "piece": "service", "label": "Web server" }
+   ],
+   "links": [
+    { "from": "br", "to": "bc" },
+    { "from": "br", "to": "dns" },
+    { "from": "br", "to": "cdn" },
+    { "from": "cdn", "to": "web" }
+   ]
+  },
+  "start": "br",
+  "expect": "$solved.answer"
+ }
+}

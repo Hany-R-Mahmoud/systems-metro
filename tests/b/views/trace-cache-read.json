@@ -1,0 +1,21 @@
+{
+  "family": "trace-cache-read",
+  "template": "trace",
+  "view": {
+    "facts": [{ "label": "Item in cache", "value": { "$pick": "$.cached", "from": { "true": "Yes", "false": "No" } } }],
+    "diagram": {
+      "nodes": [{ "id": "app", "piece": "service", "label": "App" }, { "id": "cache", "piece": "cache", "label": "Cache" }, { "id": "store", "piece": "database", "label": "Store" }],
+      "links": [{ "from": "app", "to": "cache" }, { "from": "app", "to": "store" }]
+    },
+    "start": "app",
+    "expect": "$solved.path"
+  },
+  "cases": [
+    { "id": "read-hit", "ask": "Walk a cache-aside read from the app and back.", "cached": true },
+    { "id": "read-miss", "ask": "Walk a cache-aside read from the app and back.", "cached": false }
+  ],
+  "expected": [
+    { "id": "read-hit", "path": ["app", "cache", "app"] },
+    { "id": "read-miss", "path": ["app", "cache", "app", "store", "app", "cache", "app"] }
+  ]
+}

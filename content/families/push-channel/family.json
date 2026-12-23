@@ -1,0 +1,21 @@
+{
+ "family": "push-channel",
+ "template": "sort",
+ "rules": ["K126", "K127", "K128", "K129"],
+ "replay": "A seed varies six page names, which pages send and which sit behind a proxy that holds replies.",
+ "levels": "Eight pages instead of six, at least two for each channel.",
+ "view": {
+  "facts": [{ "label": "Try first", "value": "SSE, long poll, WS" }],
+  "strips": [
+   { "label": "Client", "items": "$.board.client" },
+   { "label": "Proxy", "items": "$.board.proxy" }
+  ],
+  "bins": [
+   { "id": "ws", "label": "WebSocket" },
+   { "id": "sse", "label": "Server-sent events" },
+   { "id": "poll", "label": "Long polling" }
+  ],
+  "items": { "$each": "$.pages", "item": { "id": "$item.id", "label": "$item.name" } },
+  "expect": "$solved.answer"
+ }
+}
