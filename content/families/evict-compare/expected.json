@@ -1,0 +1,13 @@
+{
+ "family": "evict-compare",
+ "answers": [
+  {"id": "ec-fifo-just-read", "answer": {"lru": "B", "lfu": "C", "fifo": "A"}, "rules": ["K6", "K409", "K410"], "uses": {"A": 2, "B": 3, "C": 2}},
+  {"id": "ec-lfu-tie", "answer": {"lru": "A", "lfu": "C", "fifo": "A"}, "rules": ["K6", "K409", "K410"], "uses": {"A": 3, "B": 2, "C": 2}},
+  {"id": "ec-all-differ-four", "answer": {"lru": "B", "lfu": "C", "fifo": "A"}, "rules": ["K6", "K409", "K410"], "uses": {"A": 2, "B": 3, "C": 2, "D": 2}},
+  {"id": "ec-two-reads", "answer": {"lru": "B", "lfu": "B", "fifo": "C"}, "rules": ["K6", "K409", "K410"], "uses": {"C": 2, "A": 2, "B": 1}},
+  {"id": "ec-heavy-key-lru", "answer": {"lru": "A", "lfu": "C", "fifo": "B"}, "rules": ["K6", "K409", "K410"], "uses": {"B": 3, "A": 4, "C": 3}},
+  {"id": "ec-fifo-just-read-four", "answer": {"lru": "C", "lfu": "C", "fifo": "D"}, "rules": ["K6", "K409", "K410"], "uses": {"D": 2, "B": 2, "A": 2, "C": 1}},
+  {"id": "ec-every-key-tied", "answer": {"lru": "A", "lfu": "A", "fifo": "C"}, "rules": ["K6", "K409", "K410"], "uses": {"C": 3, "B": 3, "A": 3}},
+  {"id": "ec-full-strip", "answer": {"lru": "B", "lfu": "D", "fifo": "B"}, "rules": ["K6", "K409", "K410"], "uses": {"B": 3, "D": 2, "C": 3, "A": 3}}
+ ]
+}

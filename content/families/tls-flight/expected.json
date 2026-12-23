@@ -1,0 +1,14 @@
+{
+ "family": "tls-flight",
+ "answers": [
+  {"id":"tls-01-first-visit","answer":["ch","sh","ee","cert","cv","sf","cf","req"],"replayable":false,"rules":["K122"]},
+  {"id":"tls-02-no-certificate-again","answer":["ch","sh","ee","sf","cf","req"],"replayable":false,"rules":["K124"]},
+  {"id":"tls-03-boundary-early","answer":["ch","early","sh","ee","sf","cf"],"replayable":true,"rules":["K124","K125"]},
+  {"id":"tls-04","answer":["ch","sh","ee","cert","cv","sf","cf","req"],"replayable":false,"rules":["K122"]},
+  {"id":"tls-05","answer":["ch","sh","ee","sf","cf","req"],"replayable":false,"rules":["K124"]},
+  {"id":"tls-06","answer":["ch","early","sh","ee","sf","cf"],"replayable":true,"rules":["K124","K125"]},
+  {"id":"tls-07","answer":["ch","sh","ee","cert","cv","sf","cf","req"],"replayable":false,"rules":["K122"]},
+  {"id":"tls-08","answer":["ch","sh","ee","sf","cf","req"],"replayable":false,"rules":["K124"]},
+  {"id":"tls-09","answer":["ch","early","sh","ee","sf","cf"],"replayable":true,"rules":["K124","K125"]}
+ ]
+}

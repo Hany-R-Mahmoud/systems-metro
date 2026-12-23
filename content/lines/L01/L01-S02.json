@@ -1,0 +1,66 @@
+{
+ "id": "L01-S02",
+ "card": {
+  "points": [
+   "Layers split the work of moving data: each adds its own header around what the layer above gave it.",
+   "First comes the transport header (TCP or UDP) around the data, then an IP header, then a link header on the outside.",
+   "The IP header names the host the data is finally for.",
+   "The link header names only the next device on the link the data is crossing now.",
+   "A router drops the old link header, lowers the IP time to live and writes a new link header for the next link.",
+   "The two headers often name different places. Check who is next on this link."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "lap",
+     "piece": "client",
+     "label": "Laptop"
+    },
+    {
+     "id": "r1",
+     "piece": "gateway",
+     "label": "Router 1"
+    },
+    {
+     "id": "r2",
+     "piece": "gateway",
+     "label": "Router 2"
+    },
+    {
+     "id": "srv",
+     "piece": "service",
+     "label": "Server"
+    }
+   ],
+   "links": [
+    {
+     "from": "lap",
+     "to": "r1",
+     "label": "link 1"
+    },
+    {
+     "from": "r1",
+     "to": "r2",
+     "label": "link 2"
+    },
+    {
+     "from": "r2",
+     "to": "srv",
+     "label": "link 3"
+    }
+   ]
+  },
+  "rules": [
+   "K104",
+   "K105",
+   "K106"
+  ]
+ },
+ "steps": [
+  {
+   "family": "wrap-layers",
+   "tag": "wrap-layers",
+   "required": true
+  }
+ ]
+}

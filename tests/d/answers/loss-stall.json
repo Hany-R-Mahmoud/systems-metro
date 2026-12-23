@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"loss-07-streams-share-tcp","answer":["menu","app","logo"],"correct":true},
+  {"case":"loss-04-two-connections","answer":["app","font"],"correct":true},
+  {"case":"loss-07-streams-share-tcp","answer":["logo"],"correct":false},
+  {"case":"loss-04-two-connections","answer":["app","font","menu","photo"],"correct":false}
+ ]
+}

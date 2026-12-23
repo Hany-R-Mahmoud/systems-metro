@@ -1,0 +1,51 @@
+{
+ "id": "L01-S04",
+ "card": {
+  "points": [
+   "TCP and UDP both carry data between programs. The choice decides who deals with loss and order.",
+   "TCP delivers a stream of bytes in order. Lost data is sent again, and later bytes wait for it.",
+   "UDP sends separate datagrams. It does not resend them, put them in order or remove duplicates.",
+   "An application on UDP must add whatever it still needs, including care not to flood the network.",
+   "One send that reaches many receivers (multicast or broadcast) normally uses UDP.",
+   "Important traffic is not always TCP traffic. Ask what must happen when one message is lost."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "a",
+     "piece": "client",
+     "label": "Sender"
+    },
+    {
+     "id": "b",
+     "piece": "service",
+     "label": "Receiver"
+    }
+   ],
+   "links": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "TCP: resends"
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "UDP: no resend"
+    }
+   ]
+  },
+  "rules": [
+   "K111",
+   "K112",
+   "K113"
+  ]
+ },
+ "steps": [
+  {
+   "family": "transport-pick",
+   "tag": "transport-pick",
+   "required": true
+  }
+ ]
+}

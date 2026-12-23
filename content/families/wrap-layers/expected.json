@@ -1,0 +1,14 @@
+{
+ "family": "wrap-layers",
+ "answers": [
+  {"id":"wrap-laptop-first-hop","answer":["link-r1","ip-server","tcp","data"],"rules":["K104","K105"]},
+  {"id":"wrap-tempting-ip-next-router","answer":["link-r1","ip-server","tcp","data"],"rules":["K104","K105"]},
+  {"id":"wrap-middle-router","answer":["link-r2","ip-server","tcp","data"],"rules":["K104","K105","K106"]},
+  {"id":"wrap-boundary-last-router","answer":["link-server","ip-server","tcp","data"],"rules":["K104","K105","K106"]},
+  {"id":"wrap-udp-laptop","answer":["link-r1","ip-server","udp","data"],"rules":["K104","K105"]},
+  {"id":"wrap-udp-only-router","answer":["link-server","ip-server","udp","data"],"rules":["K104","K105","K106"]},
+  {"id":"wrap-udp-first-router","answer":["link-r2","ip-server","udp","data"],"rules":["K104","K105","K106"]},
+  {"id":"wrap-boundary-last-of-three","answer":["link-server","ip-server","tcp","data"],"rules":["K104","K105","K106"]},
+  {"id":"wrap-udp-second-router","answer":["link-r3","ip-server","udp","data"],"rules":["K104","K105","K106"]}
+ ]
+}

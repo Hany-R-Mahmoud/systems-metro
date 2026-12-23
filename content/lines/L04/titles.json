@@ -1,0 +1,14 @@
+{
+ "L04-S02": {
+  "title": "Cache-aside and write-through",
+  "goal": "Order the steps of reads, on a hit and on a miss, and of updates."
+ },
+ "L04-S07": {
+  "title": "Invalidation on update",
+  "goal": "Order what happens when a reader overlaps an update."
+ },
+ "L04-S08": {
+  "title": "Stampede and its guards",
+  "goal": "Count the reads, waits and old answers one burst causes under each guard."
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "L01-S06",
+ "card": {
+  "points": [
+   "Newer HTTP versions change how many requests travel together and what one lost packet holds up.",
+   "HTTP/1.1 reuses a connection, but answers come back in request order, so one can hold up those behind it.",
+   "HTTP/2 mixes many streams on one TCP connection. TCP delivers in order, so a gap holds back all later data.",
+   "HTTP/3 uses QUIC. Each request has its own stream, and a loss holds only the streams it carried.",
+   "QUIC sets up transport and encryption together, so a new connection is ready sooner.",
+   "Many streams at once are not always independent. Check what carries them."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "br",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "srv",
+     "piece": "service",
+     "label": "Server"
+    }
+   ],
+   "links": [
+    {
+     "from": "br",
+     "to": "srv",
+     "label": "1.1: in turn"
+    },
+    {
+     "from": "br",
+     "to": "srv",
+     "label": "2: one TCP"
+    },
+    {
+     "from": "br",
+     "to": "srv",
+     "label": "3: QUIC streams"
+    }
+   ]
+  },
+  "rules": [
+   "K118",
+   "K119",
+   "K120",
+   "K121"
+  ]
+ },
+ "steps": [
+  {
+   "family": "loss-stall",
+   "tag": "loss-stall",
+   "required": true
+  }
+ ]
+}

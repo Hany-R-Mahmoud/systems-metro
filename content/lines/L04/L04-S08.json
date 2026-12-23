@@ -1,0 +1,78 @@
+{
+  "id": "L04-S08",
+  "card": {
+    "points": [
+      "A guard stops one missing popular item from becoming a flood of identical database reads.",
+      "With no guard, each request that arrives before the refill misses and reads the database.",
+      "With a lock, one caller fetches while the rest hold back until the new copy is ready.",
+      "A lock wait can have a time limit. A caller that would wait longer goes to the database itself.",
+      "Serving the old copy while one refresh runs avoids waiting, at the price of old answers.",
+      "Count reads, waits and old answers separately, and notice who arrives after the refill."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Requests"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "lock",
+          "piece": "lock",
+          "label": "Lock"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "same key"
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "miss"
+        },
+        {
+          "from": "app",
+          "to": "lock",
+          "label": "take turn"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "load"
+        }
+      ]
+    },
+    "rules": [
+      "K413",
+      "K414",
+      "K415",
+      "K416"
+    ]
+  },
+  "steps": [
+    {
+      "family": "stampede-guard",
+      "tag": "stampede-guard",
+      "required": true,
+      "first": "sg-none-same-burst"
+    }
+  ]
+}
