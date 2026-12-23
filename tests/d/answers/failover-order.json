@@ -1,0 +1,42 @@
+{
+ "samples": [
+  {
+   "case": "failover-order-01",
+   "answer": [
+    "detect",
+    "fence",
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "correct": true
+  },
+  {
+   "case": "failover-order-05",
+   "answer": [
+    "send",
+    "rebuild"
+   ],
+   "correct": true
+  },
+  {
+   "case": "failover-order-03",
+   "answer": [
+    "detect",
+    "promote",
+    "fence",
+    "send",
+    "rebuild"
+   ],
+   "correct": false
+  },
+  {
+   "case": "failover-order-02",
+   "answer": [
+    "restart",
+    "send"
+   ],
+   "correct": false
+  }
+ ]
+}

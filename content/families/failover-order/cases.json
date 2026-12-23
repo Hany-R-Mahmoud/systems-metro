@@ -1,0 +1,423 @@
+{
+ "family": "failover-order",
+ "replay": "A seed varies the node names, how many steps are done, the tiles that do not belong and the tile order.",
+ "cases": [
+  {
+   "id": "failover-order-01",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "East",
+   "next": "West",
+   "state": "not answering",
+   "done": 0,
+   "extras": [
+    "both"
+   ],
+   "doneText": "Nothing yet",
+   "tiles": [
+    {
+     "id": "send",
+     "label": "Writes go to West",
+     "piece": "balancer"
+    },
+    {
+     "id": "fence",
+     "label": "Cut off East",
+     "piece": "lock"
+    },
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "both",
+     "label": "Write to both",
+     "piece": "client"
+    },
+    {
+     "id": "detect",
+     "label": "Checks fail: East",
+     "piece": "monitor"
+    },
+    {
+     "id": "promote",
+     "label": "Promote West",
+     "piece": "database"
+    }
+   ],
+   "note": "The whole failover, nothing done yet."
+  },
+  {
+   "id": "failover-order-02",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "A",
+   "next": "B",
+   "state": "silent",
+   "done": 1,
+   "extras": [
+    "restart"
+   ],
+   "doneText": "Failure found",
+   "tiles": [
+    {
+     "id": "promote",
+     "label": "Promote B",
+     "piece": "database"
+    },
+    {
+     "id": "restart",
+     "label": "A back as main",
+     "piece": "database"
+    },
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "fence",
+     "label": "Cut off A",
+     "piece": "lock"
+    },
+    {
+     "id": "send",
+     "label": "Writes go to B",
+     "piece": "balancer"
+    }
+   ],
+   "note": "Boundary: the old primary is silent, not known to be dead."
+  },
+  {
+   "id": "failover-order-03",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "Oak",
+   "next": "Elm",
+   "state": "silent",
+   "done": 0,
+   "extras": [
+    "restart",
+    "both"
+   ],
+   "doneText": "Nothing yet",
+   "tiles": [
+    {
+     "id": "promote",
+     "label": "Promote Elm",
+     "piece": "database"
+    },
+    {
+     "id": "both",
+     "label": "Write to both",
+     "piece": "client"
+    },
+    {
+     "id": "detect",
+     "label": "Checks fail: Oak",
+     "piece": "monitor"
+    },
+    {
+     "id": "send",
+     "label": "Writes go to Elm",
+     "piece": "balancer"
+    },
+    {
+     "id": "restart",
+     "label": "Oak back as main",
+     "piece": "database"
+    },
+    {
+     "id": "fence",
+     "label": "Cut off Oak",
+     "piece": "lock"
+    },
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    }
+   ],
+   "note": "Tempting mistake: promoting before the old primary is dealt with."
+  },
+  {
+   "id": "failover-order-04",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "Blue",
+   "next": "Green",
+   "state": "not answering",
+   "done": 2,
+   "extras": [
+    "both"
+   ],
+   "doneText": "Found, Blue cut off",
+   "tiles": [
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "both",
+     "label": "Write to both",
+     "piece": "client"
+    },
+    {
+     "id": "promote",
+     "label": "Promote Green",
+     "piece": "database"
+    },
+    {
+     "id": "send",
+     "label": "Writes go to Green",
+     "piece": "balancer"
+    }
+   ],
+   "note": "Picking up after the old primary was cut off."
+  },
+  {
+   "id": "failover-order-05",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "Kite",
+   "next": "Lark",
+   "state": "silent",
+   "done": 3,
+   "extras": [
+    "both"
+   ],
+   "doneText": "Kite cut off, Lark promoted",
+   "tiles": [
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "both",
+     "label": "Write to both",
+     "piece": "client"
+    },
+    {
+     "id": "send",
+     "label": "Writes go to Lark",
+     "piece": "balancer"
+    }
+   ],
+   "note": "Only the last steps are left."
+  },
+  {
+   "id": "failover-order-06",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "Rome",
+   "next": "Oslo",
+   "state": "not answering",
+   "done": 1,
+   "extras": [
+    "restart",
+    "both"
+   ],
+   "doneText": "Failure found",
+   "tiles": [
+    {
+     "id": "send",
+     "label": "Writes go to Oslo",
+     "piece": "balancer"
+    },
+    {
+     "id": "restart",
+     "label": "Rome back as main",
+     "piece": "database"
+    },
+    {
+     "id": "fence",
+     "label": "Cut off Rome",
+     "piece": "lock"
+    },
+    {
+     "id": "both",
+     "label": "Write to both",
+     "piece": "client"
+    },
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "promote",
+     "label": "Promote Oslo",
+     "piece": "database"
+    }
+   ],
+   "note": "A failure already found, two tiles that do not belong."
+  },
+  {
+   "id": "failover-order-07",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "DB1",
+   "next": "DB2",
+   "state": "silent",
+   "done": 0,
+   "extras": [
+    "restart"
+   ],
+   "doneText": "Nothing yet",
+   "tiles": [
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "restart",
+     "label": "DB1 back as main",
+     "piece": "database"
+    },
+    {
+     "id": "send",
+     "label": "Writes go to DB2",
+     "piece": "balancer"
+    },
+    {
+     "id": "detect",
+     "label": "Checks fail: DB1",
+     "piece": "monitor"
+    },
+    {
+     "id": "promote",
+     "label": "Promote DB2",
+     "piece": "database"
+    },
+    {
+     "id": "fence",
+     "label": "Cut off DB1",
+     "piece": "lock"
+    }
+   ],
+   "note": "Putting the old primary back as an offered step."
+  },
+  {
+   "id": "failover-order-08",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "Red",
+   "next": "Gold",
+   "state": "silent",
+   "done": 2,
+   "extras": [
+    "restart",
+    "both"
+   ],
+   "doneText": "Found, Red cut off",
+   "tiles": [
+    {
+     "id": "send",
+     "label": "Writes go to Gold",
+     "piece": "balancer"
+    },
+    {
+     "id": "restart",
+     "label": "Red back as main",
+     "piece": "database"
+    },
+    {
+     "id": "promote",
+     "label": "Promote Gold",
+     "piece": "database"
+    },
+    {
+     "id": "both",
+     "label": "Write to both",
+     "piece": "client"
+    },
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    }
+   ],
+   "note": "Writing to both offered after a cut off."
+  },
+  {
+   "id": "failover-order-09",
+   "tag": "failover-order",
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ],
+   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "old": "Nile",
+   "next": "Volga",
+   "state": "not answering",
+   "done": 3,
+   "extras": [
+    "restart"
+   ],
+   "doneText": "Nile cut off, Volga promoted",
+   "tiles": [
+    {
+     "id": "rebuild",
+     "label": "Build new standby",
+     "piece": "replica"
+    },
+    {
+     "id": "send",
+     "label": "Writes go to Volga",
+     "piece": "balancer"
+    },
+    {
+     "id": "restart",
+     "label": "Nile back as main",
+     "piece": "database"
+    }
+   ],
+   "note": "Writes and the new standby after promotion."
+  }
+ ]
+}
