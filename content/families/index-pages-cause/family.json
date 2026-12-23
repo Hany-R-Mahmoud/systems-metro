@@ -12,7 +12,7 @@
    { "label": "Page reads", "value": "at most {$.maxReads} a minute, all searches together" },
    { "label": "Extra write pages", "value": "at most {$.maxWrites} per write, all indexes together" }
   ],
-  "strips": [{ "label": "Searches a minute", "items": { "$each": "$.searches", "item": { "label": "{$item.col} ×{$item.runs}", "sub": "{$item.matches} rows match" } } }],
+  "strips": [{ "label": "Searches a minute", "items": { "$each": "$.searches", "item": { "label": "{$item.col} ×{$item.runs}", "sub": "matching rows: {$item.matches}" } } }],
   "diagram": {
    "nodes": [{ "id": "app", "piece": "service", "label": "App" }, { "id": "index", "piece": "search", "label": "Index" }, { "id": "table", "piece": "database", "label": "Table" }],
    "links": [{ "from": "app", "to": "index" }, { "from": "index", "to": "table" }, { "from": "app", "to": "table" }]
