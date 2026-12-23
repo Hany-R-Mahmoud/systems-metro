@@ -117,3 +117,73 @@
   list-style-position: inside;
 }
 .sm-ui-stub-row li { list-style: none; }
+
+/* Pictures found by name. Their size comes from here or from their attributes, so nothing jumps. */
+.sm-pic { display: block; flex: none; max-width: 100%; object-fit: cover; border-radius: var(--radius); }
+.sm-pic[hidden] { display: none; }
+
+.sm-howto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-4);
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--gap-4);
+}
+.sm-howto-head { display: flex; align-items: center; gap: var(--gap-3); }
+.sm-howto-head .sm-pic { width: 80px; height: 80px; }
+.sm-howto h1 { margin: 0; font: 600 var(--fs-xl) / 1.2 var(--font-sign); }
+.sm-howto-panels { display: flex; flex-direction: column; gap: var(--gap-3); width: 100%; max-width: 1080px; margin: 0; padding: 0; list-style: none; }
+.sm-howto-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  padding: var(--gap-3);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.sm-howto-panel .sm-pic { width: 112px; height: 84px; }
+.sm-howto-panel h2 { margin: 0 0 var(--gap-1); font: 600 var(--fs-md) / 1.2 var(--font-sign); }
+.sm-howto-panel p { margin: 0; }
+.sm-howto > .sm-ui-btn { min-width: 200px; }
+@media (min-width: 800px) {
+  .sm-howto { gap: var(--gap-5); }
+  .sm-howto-head .sm-pic { width: 128px; height: 128px; }
+  .sm-howto-panels { flex-direction: row; align-items: stretch; }
+  .sm-howto-panel { flex: 1; flex-direction: column; justify-content: flex-start; text-align: center; }
+  .sm-howto-panel .sm-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+}
+
+/* line list: the station's picture right after its name */
+.line-station .sm-pic { border-radius: 6px; }
+
+/* banner: the whole 3:1 strip, in place of the line's framed picture */
+.world-line.has-banner { flex-direction: column; gap: var(--gap-3); }
+.line-banner.sm-pic { align-self: center; width: min(100%, 54dvh); height: auto; aspect-ratio: 3 / 1; }
+
+/* station card: the station's picture and the kind of play, side by side */
+.sm-card-art { display: flex; flex: none; align-self: stretch; justify-content: center; gap: var(--gap-3); }
+.sm-card-art .sm-pic { width: 96px; height: 96px; }
+.sm-card-art .sm-card-art-play { width: 128px; }
+@media (min-width: 800px) {
+  .sm-card-art .sm-pic { width: 160px; height: 160px; }
+  .sm-card-art .sm-card-art-play { width: 213px; }
+}
+
+.sm-ruling-head { display: flex; flex: none; align-items: center; gap: var(--gap-3); }
+.sm-ruling-head .sm-pic { width: 56px; height: 56px; }
+
+.sm-lineend-frame > .sm-pic { height: auto; aspect-ratio: 4 / 3; }
+
+.sm-progress-column > .sm-pic { width: min(100%, 240px); height: auto; aspect-ratio: 4 / 3; margin: 0 auto var(--gap-5); }
+.sm-credits-sources > .sm-pic { width: 96px; height: 96px; }
+
+.world-line.has-banner .line-main { align-self: center; width: min(100%, 720px); }
+/* phone build card: the station's picture takes room, so the rush-hour picture gives some back */
+@media (max-width: 799px) {
+  .sm-card:has(.sm-card-art) .sm-card-visual { min-height: min(50vw, 22dvh); }
+  .sm-card:has(.sm-card-art) .sm-card-picture { width: min(100%, 29dvh); }
+}

@@ -44,6 +44,8 @@ test('first case, wrong then retry, steps, lineEnd once', async () => {
   game.act('next');
   assert.equal(game.state.screen, 'lineEnd');
   game.act('next');
+  assert.equal(game.state.screen, 'network'); // its only line was the last one
+  game.act('next');
   assert.equal(game.state.screen, 'map');
   assert.deepEqual(save.read().done, ['L01-S01#0', 'L01-S01#1']);
   assert.equal(save.read().best.sum, 2);
@@ -114,4 +116,49 @@ test('only a visit that reopened a finished station asks for level 1, on every a
   game.act('submit', { ok: false });
   await game.act('retry');
   assert.deepEqual(levels, [0, 1, 1]);
+});
+
+test('how to play: after Start on an untouched save only, and from the menu', async () => {
+  const { game } = setup();
+  game.act('open:map');
+  assert.equal(game.state.screen, 'map', 'an address or Back does not show it');
+  game.act('open:title');
+  game.act('open:map', { start: true });
+  assert.equal(game.state.screen, 'howto');
+  assert.deepEqual(game.legal().map((a) => a.id), ['next', 'back', 'open:map']);
+  game.act('next');
+  assert.equal(game.state.screen, 'map');
+  game.act('line:L01');
+  game.act('open:howto');
+  game.act('next');
+  assert.equal(game.state.screen, 'line');
+
+  await toPlay(game); // the station is now seen
+  game.act('open:title');
+  game.act('open:map', { start: true });
+  assert.equal(game.state.screen, 'map');
+});
+
+test('the network card follows the last line-complete card, once', async () => {
+  for (const leave of ['next', 'open:map']) {
+    const { game } = setup();
+    await toPlay(game);
+    game.act('submit', { ok: true });
+    await game.act('next');
+    game.act('submit', { ok: true });
+    game.act('next');
+    assert.equal(game.state.screen, 'lineEnd');
+    game.act(leave);
+    assert.equal(game.state.screen, 'network');
+    game.act('next');
+    assert.equal(game.state.screen, 'map');
+
+    // Replaying the finished station completes nothing again.
+    await toPlay(game);
+    game.act('submit', { ok: true });
+    await game.act('next');
+    game.act('submit', { ok: true });
+    game.act('next');
+    assert.equal(game.state.screen, 'line');
+  }
 });
