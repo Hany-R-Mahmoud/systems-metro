@@ -58,6 +58,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
   let handle = null;
   let ruling = null;
   let notice = null;
+  let observer = null;
   let ready = null;
   let shown = false;
 
@@ -115,7 +116,8 @@ export function mountPlay(el, { game, content, t, from = null }) {
 
     const options = { family: family.meta, view: family.meta.view, data: family.data, case: c, onSubmit };
     handle = template.mount(host, options);
-    board.querySelector('[tabindex="-1"], button, [tabindex="0"]')?.focus({ preventScroll: true });
+    // A dial's − and + sit outside the tab order (and one starts spent): land on the slider instead.
+    board.querySelector('[tabindex="-1"]:not(button), button:not([tabindex="-1"], :disabled, [aria-disabled="true"]), input:not(:disabled), [tabindex="0"]')?.focus({ preventScroll: true });
     if (from) grow(from);
     from = null;
   }
@@ -140,6 +142,19 @@ export function mountPlay(el, { game, content, t, from = null }) {
     };
     ruling = mountRuling(side, args);
     side.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
+    board.addEventListener('scroll', reach, { passive: true });
+    observer = new ResizeObserver(reach);
+    observer.observe(board);
+  }
+
+  // The ruling sheet can cover part of the board: cue it while there is more below, and let keys scroll it.
+  function reach() {
+    const scrolls = board.scrollHeight > board.clientHeight + 1;
+    for (const [name, value] of [['tabindex', '0'], ['role', 'region'], ['aria-label', t('play.board', 'Board')]]) {
+      if (scrolls) board.setAttribute(name, value);
+      else board.removeAttribute(name);
+    }
+    board.classList.toggle('has-more', board.scrollTop + board.clientHeight < board.scrollHeight - 1);
   }
 
   function update(state) {
@@ -159,6 +174,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
       alive = false;
       handle?.destroy();
       ruling?.destroy();
+      observer?.disconnect();
       root.remove();
     },
   };
