@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"path-async-no-wait","answer":["client","leader","client"],"correct":true},
+  {"case":"path-first-listed-down","answer":["client","leader","f3","leader","client"],"correct":true},
+  {"case":"path-async-no-wait","answer":["client","leader","f1","leader","client"],"correct":false},
+  {"case":"path-first-listed-down","answer":["client","leader","f2","leader","client"],"correct":false}
+ ]
+}

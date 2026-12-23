@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"own-recent-but-behind","answer":["c","leader"],"correct":true},
+  {"case":"own-exactly-at-write","answer":["leader","b","d"],"correct":true},
+  {"case":"own-recent-but-behind","answer":["leader","b","c"],"correct":false},
+  {"case":"own-exactly-at-write","answer":["leader","d"],"correct":false}
+ ]
+}
