@@ -56,7 +56,9 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - a-polish is merged (111cc69, 61 of 61 unit checks): line sign on the play screen, ruling column and sheet, a failed replay still reaches the ruling, how-to rings, action ids. 16 stills are new and looked at; `play`, `ruling-*` and `rush-play` are old.
 - Template layout is lead B's alone (b-w14); the worker's trial overrides were taken out of `styles/ui.css`.
 - The style gate opens only after two merges on `main` (the dispatcher's call): `view.replay` in `lru-evict` and `evict-compare` (lead D), and b-w14 (lead B). Then retake `play`, `ruling-*`, `rush-play`, add `replay`, look, and run `ga checkpoint systems-metro style`.
-- Running: a-clean (`docs/briefs/a-clean.md`): stub and dev pages out, line 4 played by hand.
+- a-clean is merged: stub and dev pages gone, build rulings name each failed target (`rulingLines`), the phone ruling shows when there is more text. Stations 1, 2 and the failing ruling of 9 were played.
+- Running: a-line4 (`docs/briefs/a-line4.md`): the replay and second step of L04-S05, stations 3 to 9, line complete, reopening a station.
+- For lead B: in `place` on a phone the right-answer chips overlap nodes; in `order`, Run moves to part 2 without a hint that part 1 is short. For lead C: uptime reads 0.9899999.
 - Small, later: `conductor-point` has no place yet (how to play opened from the menu); `mark` buttons carry no `data-ga-action` (lead B), so `__GA__` can't play those stations; a fresh save now passes through how to play, so journeys need that step.
 - Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
 - For lead D through the dispatcher: the L04-S05 card says "A read counts as a use" and "Follow every read", which gives away the case. The approved concept (section 4) leaves that to the board and the ruling. No family exports `replay` yet.
