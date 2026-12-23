@@ -80,7 +80,7 @@ export function replay(c, answer) {
     { at, holds: lru, leaves: [byAge[0]], note: `LRU cache: ${key} comes in, ${byAge[0]} leaves, used longest ago` },
     // Back to the full cache first, so the second policy's shelf doesn't seem to take a key back in.
     { at, holds: byCount, leaves: [], note: `LFU cache, same uses, before ${key} comes in` },
-    { at, holds: lfu, leaves: [byCount[0]], note: `LFU cache: ${key} comes in, ${byCount[0]} leaves, fewest uses (${count[byCount[0]]})` },
+    { at, holds: lfu, leaves: [byCount[0]], note: `LFU: ${byCount[0]} leaves, fewest uses (${count[byCount[0]]}). LRU dropped ${byAge[0]}` },
   ];
 }
 

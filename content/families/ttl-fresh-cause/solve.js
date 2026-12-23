@@ -59,7 +59,9 @@ export function solve(c) {
 export const accepts = (c) => solve(c).accepts;
 
 export function replay(c, answer) {
-  return play(c, answer?.lifetime ?? 1).map((s, at) => ({
+  const lifetime = answer?.lifetime ?? 1;
+  const { trips, tooOld } = outcome(c, lifetime);
+  const frames = play(c, lifetime).map((s, at) => ({
     at,
     board: {
       token: s.trip ? 'origin' : 'cache',
@@ -70,6 +72,10 @@ export function replay(c, answer) {
         : s.late ? `${s.now} s: old data, only ${s.late} s after the change`
           : `${s.now} s: the cache answers, age ${s.age} s`,
   }));
+  return [...frames, {
+    board: { badges: { origin: `trips ${trips}` } },
+    note: `Trips: ${trips}, ${c.maxTrips} allowed. Requests with too old data: ${tooOld.length}`,
+  }];
 }
 
 const askOf = (c) => `Set a lifetime: at most ${c.maxTrips} trips to the origin, and old data at most ${c.oldFor} s after a change.`;
