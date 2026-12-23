@@ -17,6 +17,7 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 
 ## Phase notes
 - 2026-12-23: folder prepared from the package (15 data files). Game-Anything 0.1.1 installed at `7c16186727f937c0a5867d16f800a1b27e39d1a5`; `npx ga doctor`: headless runtime PASS, Playwright Chromium present. Images: 0 of 19.
+- 2026-12-23: all four leads reported. Oracles equal the gold keys with 0 differences (lead C: 18 cases; lead D: 41 cases). Contract amendment 2 committed at `6b35a47`.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -32,6 +33,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 
 | Date | Branch | Commit | Note |
 |---|---|---|---|
+| 2026-12-23 | `lead/b-board` | `3043ccf` | Board plan and template views (documents) |
+| 2026-12-23 | `lead/a-shell` | `778d9cb` | Clarify files, Game-Anything scaffold, skeleton, colour tokens |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -47,6 +50,10 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-1 | 19 owner images missing | `assets/` absent | The owner generates them from `visual-assets-prompt.md` |
 
 ## Prompt findings
+- Lead A: `data/knowledge-rules.json` rule kinds `procedure`, `formula`, `model` are not in the Game-Anything schema (`skill`, `fact`); the model source `url` is relative. Built with `skill` and `design/model.md`.
+- Leads A, B, C, D: contract section 4 gives one answer per template while gold keys hold several facts, and `build` has many right answers. Settled in amendment 2.
+- Lead A: `generate(seed)` could not be told the step's tag. Settled in amendment 2.
+- Lead D: K1 to K4 don't say what a write-through read does on a miss; no gold case has one.
 
 ## Next
 - Wait for lead notes. Merge on `MERGE READY`. Forward owner gate verdicts to lead A.
