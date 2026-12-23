@@ -38,7 +38,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
-| D-1 | 19 owner images missing | `assets/` absent | The owner generates them from `visual-assets-prompt.md` |
+| D-1 (closed 2026-12-23) | 19 owner images missing | All 19 arrived in `main` 9307bf3 | Done |
 
 ## Prompt findings
 1. `data/knowledge-rules.json` uses rule kinds `procedure`, `formula` and `model`; the Game-Anything schema allows only `skill` and `fact`. `design/knowledge.json` uses `skill`.
