@@ -7,6 +7,8 @@ Files you own: `content/families/<your families>/` (`family.json`, `cases.json`,
 
 Read: `docs/model-extensions.md` ("Shapes", "Rules" and your models only), `docs/plan-c.md` sections 5 to 7, `data/contract.md` sections 3.2 and 9, `content/families/rush-hour/family.json` and `solve.js` (your pattern), `content/knowledge/L13.json`, your stations in `data/curriculum.json`.
 
+Also yours: `content/families/rush-hour/family.json`. Its `view` was written before plan section 5 was final: give its paths the `$.` prefix, move part numbers from `facts` to `stats` on the parts, drop targets from `facts`, and give the nodes `at`. Leave its `cases.json` and `expected.json` untouched.
+
 For each family:
 1. `cases.json`: `family`, `replay`, `model`, 6 to 9 `cases`. Realistic, round example numbers. At least one build passes. Every check fails in at least one case, and fails alone wherever the model allows it. Use a second scenario when one can't show this, and to show the other side of the trade-off (a toggle that is right in one scenario and wrong in the next).
 2. `expected.json`: written from the Python oracle's output (`python3 oracle/families/<family>.py` with the cases on standard input), never from the engine and never by hand.

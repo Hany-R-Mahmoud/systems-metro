@@ -13,7 +13,7 @@
 5. `family.json` `view` for template `build`
    - `label`: `"Simplified model"`.
    - `facts`: `[{ label, path, unit }]`, scenario values to show, for example path `scenario.requestsPerSecond`.
-   - `parts`: `[{ id, label, piece, kind: "count"|"toggle", min, max, step, cost }]`; `id` is the build field, `cost` a scenario path or null.
+   - `parts`: `[{ id, label, piece, kind: "count"|"toggle", min, max, step, cost, stats }]`; `id` is the build field, `cost` a scenario path or null. `stats` is `[{ label, path, unit }]`, at most 4: what one of this part does (takes 500 req/s, 40 ms, up 99%). The player reads them on the part. `facts` holds only what belongs to no part, at most 4; targets are shown by the checks and are never facts.
    - `checks`: `{ <check id>: { label, unit, fail } }`; `fail` is one plain sentence with `{actual}` and `{limit}`.
    - `diagram`: `{ nodes: [{ id, piece, label, part }], links }`; `part` ties a node to a build field: its count shows as a number on the node, and at 0 or false the node is an empty slot.
 6. Seeds: `generate(seed)` picks a passing build first, sets the targets from it with a small margin, then changes the build so that it fails. The check script proves a passing build exists in the parts' ranges, that the starting build fails, and that seeds differ.
