@@ -11,6 +11,8 @@
 ## Phase notes
 - 2026-12-23: spec, contract, amendment 1 and lead brief read.
 
+- 2026-12-23: gold oracles equal the gold keys, 0 differences in 41 cases (cache-aside 8, ttl-fresh 12, lru-evict 12, availability 9); re-run by the lead.
+
 ## Rounds
 
 ## Executor notes
@@ -26,6 +28,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-1 | 19 owner images missing (shared) | `assets/` absent | The owner generates them |
 
 ## Prompt findings
+- K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
 - Wave 1 running: gold oracles, check tool with gold `solve.js`, red-team (all in this worktree); rules and cards for L04 (`.worktrees/d-content-L04`) and L01 (`.worktrees/d-content-L01`).
