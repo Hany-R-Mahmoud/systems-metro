@@ -207,12 +207,12 @@ async function boot() {
       const rules = data ? await Promise.all(data.card.rules.map((id) => content.rule(id))) : [];
       const sources = await Promise.all(rules.map((rule) => content.source(rule.sourceId)));
       const module = await load('./card/card.js');
-      // A build station's card also shows the rush-hour picture.
       const family = data && await content.family(stations[s.station][0].family).catch(() => null);
-      const rush = family?.meta.template === 'build' ? frame('rush-hour') : null;
       const onStart = () => game.act('start');
       // The station's own picture, and for Workshop and Journey stations the kind of play.
       const art = [picture(`station-${s.station}`, { width: 512, height: 512 })];
+      // A build station without a picture of its own shows the rush-hour one; one picture is enough.
+      const rush = !art[0] && family?.meta.template === 'build' ? frame('rush-hour') : null;
       // With no picture for the kind of play, the line's picture stands in.
       let stand = null;
       if (station.play === 'workshop' || station.play === 'journey') {
