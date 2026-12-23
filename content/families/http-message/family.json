@@ -1,0 +1,16 @@
+{
+ "family": "http-message",
+ "template": "order",
+ "rules": ["K114", "K115", "K116", "K117"],
+ "replay": "A seed varies the method, the result, the path, the host and the body text.",
+ "view": {
+  "facts": [
+   { "label": "Client wants", "value": "$.board.wants" },
+   { "label": "Server has", "value": "$.board.has" }
+  ],
+  "parts": [
+   { "label": "Request", "tiles": "$.board.request" },
+   { "label": "Reply", "tiles": "$.board.reply" }
+  ]
+ }
+}

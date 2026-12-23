@@ -1,0 +1,14 @@
+{
+ "family": "wrap-layers",
+ "template": "order",
+ "rules": ["K104", "K105", "K106"],
+ "replay": "A seed varies the transport, the number of routers, which node sends and the data.",
+ "view": {
+  "facts": [
+   { "label": "Carried by", "value": "$.transport" },
+   { "label": "Data", "value": "$.data" }
+  ],
+  "strips": [{ "label": "Path", "items": "$.board.path" }],
+  "tiles": "$.board.tiles"
+ }
+}

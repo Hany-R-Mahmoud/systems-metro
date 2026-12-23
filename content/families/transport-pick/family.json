@@ -1,0 +1,14 @@
+{
+ "family": "transport-pick",
+ "template": "sort",
+ "rules": ["K111", "K112", "K113"],
+ "replay": "A seed draws six message names and gives each whether it can be skipped and how many receive it.",
+ "view": {
+  "strips": [
+   { "label": "If one is lost", "items": { "$each": "$.items", "item": { "label": "$item.name", "sub": "$item.lost" } } },
+   { "label": "Receivers", "items": { "$each": "$.items", "item": { "label": "$item.name", "sub": "{$item.receivers}" } } }
+  ],
+  "bins": [{ "id": "tcp", "label": "TCP" }, { "id": "udp", "label": "UDP" }],
+  "items": { "$each": "$.items", "item": { "id": "$item.id", "label": "$item.name" } }
+ }
+}
