@@ -1,0 +1,6 @@
+{
+ "L13-S05": {
+  "title": "Notification service",
+  "goal": "Fan out notices without falling behind, and stop most repeats."
+ }
+}

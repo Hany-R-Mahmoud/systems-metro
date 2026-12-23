@@ -3,8 +3,8 @@
  "card": {
   "points": [
    "Requiring a majority keeps a split cluster from having two leaders that can both commit writes.",
-   "A majority is half of all members, rounded down, plus one. The cluster works while no more than the rest are lost.",
-   "After a network split, only a side holding a majority of all members can go on accepting writes.",
+   "A majority is half of all nodes, rounded down, plus one. The cluster works while no more than the rest are lost.",
+   "After a network split, only a side holding a majority of all nodes can go on accepting writes.",
    "A cut-off old leader may still think it leads, but it cannot get new entries committed."
   ],
   "diagram": {

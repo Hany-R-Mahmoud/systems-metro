@@ -6,5 +6,9 @@
  "L06-S08": {
   "title": "Consistency models",
   "goal": "Mark which results each guarantee lets a reader see."
+ },
+ "L06-S09": {
+  "title": "Rush hour: split the hot shard",
+  "goal": "Split a hot key so that no shard is over its limit and reads stay fast enough."
  }
 }

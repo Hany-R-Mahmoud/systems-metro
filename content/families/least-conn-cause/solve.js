@@ -18,8 +18,9 @@ function play(c, answer) {
   const open = each(c, (s) => s.open - answer[s.id]);
   const others = c.servers.map((s) => s.id).filter((id) => id !== c.target);
   return Array.from({ length: c.requests }, () => {
+    const before = { ...open };
     const low = others.reduce((a, b) => (open[b] < open[a] ? b : a));
-    const step = { low, its: open[low], mine: open[c.target], to: open[low] <= open[c.target] ? low : c.target };
+    const step = { before, low, its: open[low], mine: open[c.target], to: open[low] <= open[c.target] ? low : c.target };
     open[step.to] += 1;
     step.open = { ...open };
     return step;
@@ -37,10 +38,10 @@ export function judge(c, answer) {
   let where = c.requests === 1 ? `The next request goes to Server ${c.target}.`
     : `The next two requests both go to Server ${c.target}.`;
   if (miss) {
-    const which = c.requests === 1 ? 'Next' : miss.n ? 'Second' : 'First';
+    const which = c.requests === 1 ? 'the next' : miss.n ? 'the second' : 'the first';
     where = miss.its < miss.mine
-      ? `${which} request: Server ${miss.low} has ${miss.its} open, Server ${c.target} has ${miss.mine}.`
-      : `${which} request: Servers ${miss.low} and ${c.target} both have ${miss.its} open.`;
+      ? `Before ${which} request: Server ${miss.low} has ${miss.its} open, Server ${c.target} has ${miss.mine}.`
+      : `Before ${which} request: Servers ${miss.low} and ${c.target} both have ${miss.its} open.`;
   }
   const notes = [`${closed} ${closed === 1 ? 'connection' : 'connections'} closed, at most ${c.budget} allowed.`, where];
   return { correct: reaches && closed <= c.budget, closed, reaches, notes };
@@ -65,21 +66,29 @@ export function replay(c, answer) {
   const closes = each(c, (s) => answer?.[s.id] ?? 0);
   const closed = c.servers.reduce((sum, s) => sum + closes[s.id], 0);
   const badges = (open) => Object.fromEntries(Object.entries(open).map(([id, n]) => [id, `${n} open`]));
-  const list = c.servers.filter((s) => closes[s.id]).map((s) => `${closes[s.id]} on ${s.id}`);
+  const list = c.servers.filter((s) => closes[s.id]).map((s) => `${s.id} has ${s.open - closes[s.id]}`);
   const steps = play(c, closes);
   const frames = [
     { board: { badges: badges(each(c, (s) => s.open)) }, note: 'Open connections before any close' },
     {
       board: { badges: badges(each(c, (s) => s.open - closes[s.id])) },
-      note: closed ? `Closed: ${list.join(', ')}` : 'Nothing is closed',
+      note: closed ? `After closing: ${list.join(', ')} open` : 'Nothing is closed',
     },
-    ...steps.map((s, n) => ({
-      at: c.servers.findIndex((server) => server.id === s.to),
-      board: { token: s.to, badges: badges(s.open) },
-      note: s.to === c.target ? `Request ${n + 1} goes to Server ${s.to}: ${s.mine} open, the fewest`
-        : s.its < s.mine ? `Request ${n + 1} goes to Server ${s.to}: ${s.its} open, ${c.target} has ${s.mine}`
-          : `Tie at ${s.its}: ${c.target} is not sure, ${s.to} may take request ${n + 1}`,
-    })),
+    // two frames a request: the choice with the counts before it arrives, then the counts with it
+    ...steps.flatMap((s, n) => [
+      {
+        board: { token: 'lb', badges: badges(s.before) },
+        note: s.to === c.target ? `Before request ${n + 1}: ${s.to} has ${s.mine} open, the fewest`
+          : s.its < s.mine ? `Before request ${n + 1}: ${s.to} has ${s.its} open, ${c.target} has ${s.mine}`
+            : `Before request ${n + 1}: ${s.to} has ${s.its} open, ${c.target} has ${s.mine}: tie`,
+      },
+      {
+        at: c.servers.findIndex((server) => server.id === s.to),
+        board: { token: s.to, badges: badges(s.open) },
+        note: s.to === c.target || s.its < s.mine ? `Request ${n + 1} goes to ${s.to}: now ${s.open[s.to]} open`
+          : `${c.target} is not sure: ${s.to} may take it, now ${s.open[s.to]} open`,
+      },
+    ]),
   ];
   const n = steps.findIndex((s) => s.to !== c.target);
   const over = closed > c.budget;

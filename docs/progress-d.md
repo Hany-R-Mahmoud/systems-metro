@@ -58,14 +58,10 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Lines 1 to 8: call steps reviewed, fixed and merged into `lead/d-content`. Cause steps merged: lines 2 to 10 (24 of 24).
-- Running: play findings of line 9 (`d-content-L09`) and of line 10 plus L06-S06 (`d-content-L10`), from `docs/worker-notes/c-cause-play.md`.
-- Next: merge both, full check, `MERGE READY`. `fcf7e85` (small merge) is sent as ready; its first full check had one ETIMEDOUT in `lb-layer` under load, the second passed. Point 3 (`ring-place-cause`, first frame with links) waits for lead B. Then `DONE: D`.
-- Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
-- Cards: parts and the plain rule only; the tempting case is left to the board (concept, section 4). Done on lines 1 to 5; writers of later lines are told.
-- `lru-evict` and `evict-compare` have `view.replay`. A family that exports `replay` must have the field (amendment 6).
-- Cause steps (amendment 4): plan section 8, 27 stations. The hook's timeout error was fixed at its source, and the plan was then written the normal way, with the hook running. Done: check tool and `lru-evict-cause` (L04-S05), the pattern to copy. Order: `docs/briefs/d-cause.md` for L04-S04, S06, S08, then lines 2 and 3, then later lines after their reviews. Those of lines 11 and 12 come last.
-- Lines 11 and 12 belong to lead C (amendment 6), except the cause steps of L11-S02, L11-S03 and L12-S08.
-- Full checks run only on a committed version in the clean folder `d-content-check` (`.logs/full.sh`), never in a folder where someone is working.
-- The hook failed twice with "Child failed" on 2026-12-23, both on a command that commits and then merges; each retry passed. The earlier timeout error has not come back.
-- Cards or rulings that use K7 (L09-S07) say that the product holds when parts fail independently. The gold text stays.
+
+- `1cf046a` (branch `d/L09`) sent as MERGE READY: `e0b0e7a` plus the oracle input fix. Full check 0 failures.
+- Cause of the ETIMEDOUT stalls: a piped stdin sometimes never reached its end (5 of 5,000 calls; 0 of 5,000 from a file). `tests/d/check.mjs` now gives the input from a file.
+- On `lead/d-content` for the last piece: five phone findings (L02-S04, L03-S03, L07-S05), L08-S06 replay marks, the replay-against-verdict test, goals of L06-S09 and L13-S05.
+- Running: every replay mark of every cause family against its goal (`docs/worker-notes/d-marks.md`, worktree `d-content-L04`).
+- Waiting for the dispatcher to confirm lead B's merges: `room` in `prefetch-window-cause`, `view.replay.out` in `page-next-cause`, first frame of `ring-place-cause`; later `total` in the `mark` view for `offset-resume-cause` (remove both `max`, add `'total': '$.limits.saves'`).
+- Then: merge `main`, one full check (`.logs/full.sh`), MERGE READY, `DONE: D`.
