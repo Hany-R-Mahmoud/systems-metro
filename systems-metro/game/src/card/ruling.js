@@ -1,8 +1,11 @@
 import { make, button, heading, sourceLink } from './card.js';
 
-export function mountRuling(el, { t, outcome, rules = [], sources = [], simplified, last, onRetry, onNext }) {
+export function mountRuling(el, { t, outcome, rules = [], sources = [], simplified, last, pose, onRetry, onNext }) {
   const root = make('section', 'sm-ruling');
-  root.append(heading('h2', 'sm-ruling-verdict', outcome.ok ? t('ruling.ok', 'That holds.') : t('ruling.no', 'Not this time.')));
+  const head = make('div', 'sm-ruling-head');
+  if (pose) head.append(pose);
+  head.append(heading('h2', 'sm-ruling-verdict', outcome.ok ? t('ruling.ok', 'That holds.') : t('ruling.no', 'Not this time.')));
+  root.append(head);
 
   const scroll = make('div', 'sm-ruling-scroll');
   for (const rule of rules) {

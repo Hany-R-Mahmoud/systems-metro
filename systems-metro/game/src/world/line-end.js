@@ -1,5 +1,22 @@
 import { make, button, heading, lineBand, lineColours } from '../card/card.js';
 
+// Shown once, after the line-complete card of the last line.
+export function mountNetwork(el, { t, total, frame, onMap }) {
+  const root = make('section', 'sm-lineend');
+  if (frame) {
+    const picture = make('div', 'sm-lineend-frame');
+    picture.append(frame);
+    root.append(picture);
+  }
+  root.append(
+    heading('h1', 'sm-lineend-title', t('network.title', 'Network complete')),
+    make('p', 'sm-lineend-words', t('network.words', 'All {total} lines are done.').replace('{total}', total)),
+    button('sm-lineend-btn', 'next', t('nav.map', 'Map'), onMap),
+  );
+  el.append(root);
+  return { destroy: () => root.remove() };
+}
+
 // line: a curriculum line. total: lines on the map. doneLines: lines finished (a count or their ids).
 export function mountLineEnd(el, { t, line, frame, total, doneLines, onMap }) {
   const root = make('section', 'sm-lineend');
