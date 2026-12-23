@@ -25,11 +25,12 @@
   /* The shell sets --line on the station root to the current line's colour.
      --line-text is the text colour to use on top of it. Lines 4 and 13 always take ink. */
   --line: var(--line-01);
+  --line-accent: var(--line);
   --line-text: var(--ink);
 
   /* type: replaced by the fonts chosen at the style gate */
   --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sign: var(--font-ui);
+  --font-sign: "Atkinson Hyperlegible Next", var(--font-ui);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --fs-sm: 14px;
   --fs-base: 16px;

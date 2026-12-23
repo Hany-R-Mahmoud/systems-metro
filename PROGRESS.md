@@ -23,6 +23,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: for the full verification (lead A): Game-Anything has no 'no characters' option, so one check expects idle motion; `ga.json` says no number meters but Build Under Load shows them. Lead D: root `package.json` has no `"type": "module"`, so Node warns on each `solve.js`; left as is, because that file is Game-Anything's install file.
 - 2026-12-23: OWNER GATE concept raised by lead A at `9582754` (`systems-metro/design/concept.md` on `lead/a-shell`): 13 of 16 after three rounds, scorer's verdict still `revise` on real decisions. Three owner decisions asked: title, card as a sign that becomes the board, second 'cause it' steps. With the owner.
 - 2026-12-23: the `--tile` background finding is raised by a hook on every page; all leads left it. One project-wide ignore to decide after the style gate.
+- 2026-12-23: OWNER GATE concept passed. Owner's words: "اعتمد الثلاثة" (title final, card as a sign that becomes the board, cause steps added). Contract amendment 4 at `bcec0c6`; verdict sent to lead A, consequences to leads B, C and D.
+- 2026-12-23: lead C checked all 14 `rush-*` families through lead B's `judge`: 176 cases, 0 wrong. Lead B checked lead D's four gold views: pass, 500 seeds per family.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
