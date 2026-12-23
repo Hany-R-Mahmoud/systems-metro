@@ -48,7 +48,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Running: a-looks (`docs/briefs/a-looks.md`) in `../a-shell-core`: phone look at L09-S03, S04, S07, L10-S03, S05, S07, L06-S06 (dispatcher's request; doesn't hold the greybox gate unless something blocks play). L03-S03, L02-S04, L07-S05, L08-S06 wait for a later look.
+- Running: a-looks (`docs/briefs/a-looks.md`) in `../a-shell-core`: phone look at L09-S03, S04, S07, L10-S03, S05, S07, L06-S06 (dispatcher's request; doesn't hold the greybox gate unless something blocks play). Then at once a-looks2 (`docs/briefs/a-looks2.md`, `main` f7d2c64 or later): changed replays and last notes. A mark that contradicts its ruling holds the greybox gate: tell the dispatcher at once.
 - When the dispatcher says lead B's playability merge is on `main`: merge `main`, launch a-grey (`docs/briefs/a-grey.md`), then `npx ga checkpoint systems-metro greybox` in the background, log `.logs/gate-greybox.log`.
 - Greybox gate text: ask the owner to play the path on a real phone and drag at least one card (lead B's swipe change, 6 px within 0.18 s, was only simulated). `ga serve` and `ga checkpoint` answer on this Mac only, so the phone needs a second server for `systems-metro/game` alone on the local network: the owner starts it with one command from the gate note. Plain http on a phone means no install, no offline.
 - After the gate: 6 small points for lead A in `docs/worker-notes/c-cause-play.md`, heading for lines 9 and 10.
