@@ -218,3 +218,32 @@ Real taps and drags, keyboard only, reduced motion, Safari, Firefox, and the fir
 # Lines 11 and 12 (lead C)
 
 L11-S02, L11-S03 and L12-S08 played the same way, wrong and right at both sizes: `docs/worker-notes/c-cause-play-L1112.md`. Nothing blocks play. 11 points, 3 of them confusing: 6 fixed, among them all 3 confusing ones, 2 better, 3 left. For lead B, small: the card diagram of L11-S03 shows no link names at 1280x800, and not "issues token" at 390x844.
+
+# New replay drawings on a phone
+
+Seen 2026-12-23 at 390x844 on `main` 9a8d86c, a wrong and a right answer each. Details per station: `c-look-R1.md`, `c-look-R2.md`, `c-look-R3.md`. The four reworded rules of lines 11 and 12: `c-look-rules.md`, all fine.
+
+**Result:** nothing blocks play. In all six the drawing, the controls and Run can be reached, and nothing is cut or covered.
+
+| Station | Wrong answer: shows the reason | Right answer: shows the reason |
+| --- | --- | --- |
+| L02-S08 | yes | yes |
+| L03-S02 | yes | yes |
+| L03-S03 | yes, but see fault 1 | yes, but see fault 1 |
+| L07-S05 | yes | partly: not why pay message 16 is safe |
+| L08-S06 | yes, but see fault 2 | yes; not why fewer nodes would fail |
+| L09-S05 | yes | yes |
+
+New and confusing:
+
+1. Lead D, L03-S03 (`least-conn-cause-seed-234456976`): the caption says "Request 2 goes to Server A: 1 open" while the badge under A says "2 open". One counts before the request, the other after.
+2. Lead D, L08-S06 (`quorum-size-cause-01`, 2 nodes and 1 vote): the last frame ticks "Still up" though 2 nodes are too few, and the ruling says nothing about the count.
+3. Lead B, every replay: a frame lasts 0.28 to 0.8 s by the code (`src/play/replay.js`), the last one about a second, and then it cannot be seen again. Step helps only for the frames before the last.
+
+Lead D's earlier confusing points in these stations and in L02-S04, L06-S04, L06-S06 and L08-S03: all fixed, except these, which are better:
+
+- L02-S04: the ruling does not say where row 56 ended up.
+- L07-S05: each group still says "0 of 2" (the board now adds "2 in all, both groups"); the rules still say "confirms" and "job".
+- L08-S06: one rule in the ruling still says "members".
+
+Not checked: real taps, keyboard, reduced motion, 1280x800, Safari, Firefox; L08-S06 with racks; a few frames were read as text, not as pictures.

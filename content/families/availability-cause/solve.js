@@ -1,6 +1,6 @@
-// Cause step of rules K7, K8, K12 and K923: set the copies per stage for a target within a budget.
+// Cause step of rules K7, K8, K923 and K928: set the copies per stage for a target within a budget.
 const BELIEF = 'The weakest stage sets the availability, so only that stage needs copies.';
-const RULES = ['K7', 'K8', 'K12', 'K923'];
+const RULES = ['K7', 'K8', 'K928', 'K923'];
 const MOST = 4;
 const VALUES = ['0.9', '0.95', '0.98', '0.99', '0.995', '0.999'];
 const TARGETS = ['0.98', '0.99', '0.995', '0.998', '0.999', '0.9995', '0.9999'];

@@ -28,7 +28,7 @@ export function judge(c, answer) {
   const size = (holds) => (holds ? 'big enough' : 'too small');
   const notes = [
     `Pay pool: ${size(payHolds)} for its normal load. Search pool: ${size(searchHolds)} for its normal load.`,
-    `${pay + search} slots in the two pools, ${c.total} to share.`,
+    `${pay + search} slots given to the two pools, ${c.total} to share.`,
   ];
   return { correct: payHolds && searchHolds && fits, payHolds, searchHolds, fits, notes };
 }
@@ -73,7 +73,7 @@ export function replay(c, answer) {
     return { board: { token: id, ...filled(id, wanted, size) }, note: `${name} normally: ${wanted} busy, ${slotCount(size)}: ${how}` };
   };
   const slow = busy(c.pay.rate, c.pay.slowMs);
-  const last = !fits ? `${pay + search} slots in the pools, only ${c.total} to share`
+  const last = !fits ? `${pay + search} slots given, only ${c.total} to share`
     : !payHolds && !searchHolds ? 'Both pools are too small for their normal load'
       : !payHolds ? 'Pay pool is too small for its normal load'
         : !searchHolds ? 'Search pool is too small for its normal load'

@@ -1,4 +1,4 @@
-"""Oracle for availability-cause, from rules K7, K8, K12 and K923.
+"""Oracle for availability-cause, from rules K7, K8, K923 and K928.
 
 A stage is down only when all its copies are down (independent failures), the system is up only when
 every stage is up, and the cost is copies times price over all stages.

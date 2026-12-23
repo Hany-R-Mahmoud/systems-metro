@@ -18,7 +18,7 @@
     {
      "id": "server",
      "piece": "service",
-     "label": "Server"
+     "label": "Service"
     },
     {
      "id": "timer",

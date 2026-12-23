@@ -61,9 +61,13 @@ export function replay(c, answer) {
     };
   });
   const { waiting } = outcome(c, timeout);
+  const mark = (ok) => (ok ? 'right' : 'wrong');
   return [...frames, {
-    board: { token: 'caller', badges: { server: 'hung', caller: `${waiting} waiting` } },
-    note: `Hung: ${waiting} calls wait at once, ${c.goal.maxWaiting} threads`,
+    board: {
+      token: 'caller', badges: { caller: `cut ${cut}`, server: `${waiting} waiting` },
+      marks: { caller: mark(cut <= c.goal.maxCut), server: mark(waiting <= c.goal.maxWaiting) },
+    },
+    note: `Hung: ${waiting} ${waiting === 1 ? 'call waits' : 'calls wait'}, at most ${c.goal.maxWaiting} may wait`,
   }];
 }
 

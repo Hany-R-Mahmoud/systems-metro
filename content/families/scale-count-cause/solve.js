@@ -1,6 +1,6 @@
-// Cause step of K10, K1022 and K1024: set a target that leaves enough running machines for a sudden jump.
+// Cause step of K1022 and K1024: set a target that leaves enough running machines for a sudden jump.
 const BELIEF = 'A high target wastes less, so each machine can be aimed at nearly full.';
-const RULES = ['K10', 'K1022', 'K1024'];
+const RULES = ['K1022', 'K1024'];
 // The dial's bottom and step, also in family.json; its top is the case's capacity.
 const LOW = 10;
 const STEP = 5;
@@ -28,14 +28,12 @@ function outcome(c, target) {
 export function judge(c, answer) {
   if (!valid(c, answer?.target)) return { correct: false };
   const o = outcome(c, answer.target);
-  return {
-    correct: o.survives && o.withinLimit,
-    ...o,
-    notes: [
-      `${o.running} machines running serve up to ${o.running * c.capacity}; the jump brings ${c.jump}.`,
-      `The autoscaler then wants ${o.wanted} machines; at most ${c.max} allowed.`,
-    ],
-  };
+  const jump = `${o.running} machines running serve up to ${o.running * c.capacity} requests/s; the jump is ${c.jump} requests/s.`;
+  const limit = `Once the jump is in, the autoscaler asks for ${o.wanted} machines; ${c.max} at most.`;
+  // The ruling ends on the last note, so that one says why the answer failed, or that both goals are met.
+  const notes = !o.withinLimit ? [jump, limit] : !o.survives ? [limit, jump]
+    : [jump, `The autoscaler asks for ${o.wanted} machines, ${c.max} at most: both goals met.`];
+  return { correct: o.survives && o.withinLimit, ...o, notes };
 }
 
 export function solve(c) {
@@ -55,10 +53,20 @@ export const accepts = (c) => solve(c).accepts;
 export function replay(c, answer) {
   const target = valid(c, answer?.target) ? answer.target : LOW;
   const o = outcome(c, target);
+  const served = o.running * c.capacity;
+  // A new badges map replaces the old one, so every frame names all three.
+  const show = (users, mon) => ({ badges: { users: `${users}/s`, app: `${o.running} running`, mon } });
+  const aimed = `target ${target}/s`;
+  const wants = `wants ${o.wanted}`;
+  const end = o.survives && o.withinLimit ? `Both met: jump carried, ${o.wanted} machines of ${c.max}`
+    : !o.survives && !o.withinLimit ? `Wrong: jump not carried, ${o.wanted} machines over ${c.max}`
+      : !o.survives ? `Wrong: ${served} requests/s served, jump is ${c.jump} requests/s`
+        : `Wrong: ${o.wanted} machines asked for, ${c.max} at most`;
   return [
-    { board: { badges: { users: `${c.load}/s`, app: `${o.running} running`, mon: `target ${target}` } }, note: `${c.load} requests/s: ${o.running} machines running` },
-    { board: { badges: { users: `${c.jump}/s` } }, note: `Jump to ${c.jump}: they serve up to ${o.running * c.capacity}` },
-    { board: { badges: { mon: `wants ${o.wanted}` } }, note: `Autoscaler wants ${o.wanted}, at most ${c.max} allowed` },
+    { board: show(c.load, aimed), note: `${c.load} requests/s: ${o.running} machines running` },
+    { board: show(c.jump, aimed), note: `${o.running} machines serve ${served} requests/s, jump ${c.jump} requests/s` },
+    { board: show(c.jump, wants), note: `Jump is in: the autoscaler asks for ${o.wanted} machines` },
+    { board: show(c.jump, wants), note: end },
   ];
 }
 
