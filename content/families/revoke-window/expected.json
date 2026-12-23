@@ -1,0 +1,104 @@
+{
+ "family": "revoke-window",
+ "answers": [
+  {
+   "id": "revoke-01-token",
+   "answer": {
+    "minutes": 8
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-02-boundary-renewal",
+   "answer": {
+    "minutes": 0
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-03-session",
+   "answer": {
+    "minutes": 0
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-04-token-list",
+   "answer": {
+    "minutes": 0
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-05-early-block",
+   "answer": {
+    "minutes": 55
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-06-just-before",
+   "answer": {
+    "minutes": 1
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-07-just-after",
+   "answer": {
+    "minutes": 29
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-08-halfway",
+   "answer": {
+    "minutes": 10
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  },
+  {
+   "id": "revoke-09-short-life",
+   "answer": {
+    "minutes": 2
+   },
+   "rules": [
+    "K1109",
+    "K1110",
+    "K1118"
+   ]
+  }
+ ]
+}

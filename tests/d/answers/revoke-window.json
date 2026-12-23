@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "revoke-01-token", "answer": {"minutes": 8}, "correct": true},
+  {"case": "revoke-02-boundary-renewal", "answer": {"minutes": 0}, "correct": true},
+  {"case": "revoke-01-token", "answer": {"minutes": 15}, "correct": false},
+  {"case": "revoke-05-early-block", "answer": {"minutes": 0}, "correct": false}
+ ]
+}
