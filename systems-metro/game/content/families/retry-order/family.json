@@ -1,0 +1,18 @@
+{
+ "family": "retry-order",
+ "template": "order",
+ "rules": ["K720", "K721"],
+ "replay": "A seed varies the receive limit, the hidden time and how often each message fails.",
+ "levels": "A limit of 2, five or six messages, one just under the limit and one at it.",
+ "view": {
+  "facts": [
+   { "label": "One try takes", "value": "1 s" },
+   { "label": "A failed one hides", "value": "{$.hide} s from hand-out" },
+   { "label": "Receive limit", "value": "{$.tries}" },
+   { "label": "Worker takes", "value": "first sent in view" },
+   { "label": "All queued at", "value": "second 0" }
+  ],
+  "strips": [{ "label": "Sent in this order", "items": { "$each": "$.messages", "item": { "label": "$item.id", "sub": "fails {$item.fails}x" } } }],
+  "tiles": { "$each": "$.messages", "item": { "id": "$item.id", "label": "$item.id", "piece": "queue" } }
+ }
+}

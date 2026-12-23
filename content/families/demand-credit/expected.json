@@ -1,0 +1,12 @@
+{"family": "demand-credit", "answers": [
+  {"id": "demand-credit-01", "answer": {"sent": 6, "held": 4}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-02", "answer": {"sent": 5, "held": 0}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-03", "answer": {"sent": 10, "held": 1}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-04", "answer": {"sent": 6, "held": 5}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-05", "answer": {"sent": 5, "held": 0}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-06", "answer": {"sent": 7, "held": 0}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-07", "answer": {"sent": 9, "held": 4}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-08", "answer": {"sent": 10, "held": 1}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-09", "answer": {"sent": 5, "held": 3}, "rules": ["K716", "K717"]},
+  {"id": "demand-credit-10", "answer": {"sent": 8, "held": 0, "owed": 6}, "rules": ["K716", "K717"]}
+]}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "demand-credit-01", "answer": { "sent": 6, "held": 4 }, "correct": true },
+  { "case": "demand-credit-10", "answer": { "sent": 8, "held": 0, "owed": 6 }, "correct": true },
+  { "case": "demand-credit-01", "answer": { "sent": 4, "held": 6 }, "correct": false },
+  { "case": "demand-credit-04", "answer": { "sent": 11, "held": 0 }, "correct": false }
+ ]
+}

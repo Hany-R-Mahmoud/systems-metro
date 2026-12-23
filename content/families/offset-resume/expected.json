@@ -1,0 +1,11 @@
+{"family": "offset-resume", "answers": [
+  {"id": "offset-resume-01", "answer": {"parts": [["r4", "r5", "r6"]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-02", "answer": {"parts": [[]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-03", "answer": {"parts": [["r6", "r7", "r8", "r9"]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-04", "answer": {"parts": [["r2"]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-05", "answer": {"parts": [["r1", "r2", "r3"]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-06", "answer": {"parts": [["r7", "r8", "r9", "r10", "r11"]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-07", "answer": {"parts": [["r3", "r4", "r5"], []]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-08", "answer": {"parts": [[], ["r2", "r3", "r4"]]}, "rules": ["K715", "K727"]},
+  {"id": "offset-resume-09", "answer": {"parts": [["r9", "r10"]]}, "rules": ["K715", "K727"]}
+]}

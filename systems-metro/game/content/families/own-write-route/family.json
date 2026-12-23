@@ -1,0 +1,12 @@
+{
+ "family": "own-write-route",
+ "template": "mark",
+ "rules": ["K610", "K611", "K612"],
+ "replay": "A seed varies every log position and what this user has already seen.",
+ "levels": "What the user saw is newer than their write, with a follower between the two and one exactly at what was seen.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.board.items",
+  "expect": "$solved.answer"
+ }
+}

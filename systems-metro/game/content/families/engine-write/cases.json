@@ -1,0 +1,107 @@
+{
+ "family": "engine-write",
+ "replay": "A seed varies the number of writes and how many the memory table holds.",
+ "cases": [
+  {
+   "id": "engine-write-01",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 17,
+   "memtableHolds": 5
+  },
+  {
+   "id": "engine-write-ew-exact-fill",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 20,
+   "memtableHolds": 5,
+   "note": "Boundary: the writes and the memory table size divide evenly."
+  },
+  {
+   "id": "engine-write-ew-round-up",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 23,
+   "memtableHolds": 6,
+   "note": "Tempting mistake: how a part-full memory table is counted."
+  },
+  {
+   "id": "engine-write-04",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 9,
+   "memtableHolds": 4
+  },
+  {
+   "id": "engine-write-05",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 31,
+   "memtableHolds": 8
+  },
+  {
+   "id": "engine-write-06",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 40,
+   "memtableHolds": 10
+  },
+  {
+   "id": "engine-write-07",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 7,
+   "memtableHolds": 10
+  },
+  {
+   "id": "engine-write-08",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 29,
+   "memtableHolds": 7
+  },
+  {
+   "id": "engine-write-09",
+   "tag": "engine-write",
+   "ask": "After these writes, set the B-tree's page writes and the LSM-tree's files and leftovers.",
+   "rules": [
+    "K518",
+    "K519"
+   ],
+   "writes": 12,
+   "memtableHolds": 3
+  }
+ ]
+}

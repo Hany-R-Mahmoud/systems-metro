@@ -1,0 +1,57 @@
+{
+ "family": "dedup-window",
+ "template": "mark",
+ "rules": [
+  "K708",
+  "K709"
+ ],
+ "replay": "A seed varies how long ids are kept, the message letters and the delivery times.",
+ "levels": "Ids are kept 4 to 6 minutes, with a late copy run again and a skip that does not extend the record.",
+ "view": {
+  "facts": [
+   {
+    "label": "Saved id kept",
+    "value": "{$.keep} min"
+   },
+   {
+    "label": "Timed from",
+    "value": "when it was saved"
+   },
+   {
+    "label": "Copy of a kept id",
+    "value": "is skipped"
+   },
+   {
+    "label": "A skipped copy",
+    "value": "saves nothing"
+   },
+   {
+    "label": "Every run",
+    "value": "succeeds at once"
+   },
+   {
+    "label": "At the start",
+    "value": "no ids saved"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Deliveries",
+    "items": {
+     "$each": "$.deliveries",
+     "item": {
+      "label": "{$item.msg}",
+      "sub": "{$item.at} min"
+     }
+    }
+   }
+  ],
+  "items": {
+   "$each": "$.deliveries",
+   "item": {
+    "id": "$item.id",
+    "label": "{$item.msg} at {$item.at} min"
+   }
+  }
+ }
+}

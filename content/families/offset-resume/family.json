@@ -1,0 +1,17 @@
+{
+ "family": "offset-resume",
+ "template": "mark",
+ "rules": ["K715", "K727"],
+ "replay": "A seed varies the number of records, each group's committed offset and progress, and which group loses a member.",
+ "levels": "A member dies in each group, and one of the two answers is empty.",
+ "view": {
+  "facts": {
+   "$concat": [
+    { "$each": "$.groups", "item": { "label": "{$item.name} committed", "value": "offset {$item.committed}" } },
+    { "$each": "$.groups", "item": { "label": "{$item.name} finished", "value": "up to record {$item.done}" } }
+   ]
+  },
+  "items": { "$each": "$.offsets", "item": { "id": "r{$item}", "label": "{$item}" } },
+  "parts": { "$each": "$.parts", "item": { "label": "$item.label" } }
+ }
+}

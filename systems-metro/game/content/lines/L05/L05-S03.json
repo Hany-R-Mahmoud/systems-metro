@@ -1,0 +1,56 @@
+{
+ "id": "L05-S03",
+ "card": {
+  "points": [
+   "A transaction groups changes so they can be trusted together, even when things go wrong.",
+   "Atomicity: its changes are one package, kept whole or dropped whole, even if the server stops halfway.",
+   "Consistency: a transaction that leaves a declared rule on the data broken is not committed.",
+   "Isolation: its changes stay hidden from other transactions until it commits.",
+   "Durability: a crash cannot undo what was already committed."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "App"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    },
+    {
+     "id": "other",
+     "piece": "client",
+     "label": "Other session"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "db",
+     "label": "transaction"
+    },
+    {
+     "from": "other",
+     "to": "db",
+     "label": "reads"
+    }
+   ]
+  },
+  "rules": [
+   "K506",
+   "K507",
+   "K508",
+   "K509"
+  ]
+ },
+ "steps": [
+  {
+   "family": "acid-guard",
+   "tag": "acid-guard",
+   "required": true
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "e20273d3066e817d",
+ "version": "4895fb10e49992ec",
  "model": {
   "label": "Simplified model"
  },
@@ -289,7 +289,7 @@
       "id": "L05-S02",
       "title": "Indexes",
       "play": "workshop",
-      "goal": "Find a row through an index instead of a full scan."
+      "goal": "Count the pages an index reads against a full scan."
      },
      {
       "id": "L05-S03",
@@ -325,7 +325,7 @@
       "id": "L05-S08",
       "title": "Write-ahead log and recovery",
       "play": "journey",
-      "goal": "Order the steps that make a write survive a crash."
+      "goal": "Order what happens to a write when the power fails."
      },
      {
       "id": "L05-S09",
@@ -371,7 +371,7 @@
       "id": "L06-S05",
       "title": "Consistent hashing",
       "play": "workshop",
-      "goal": "Place keys on a ring and see what moves when a node joins."
+      "goal": "Place keys on a ring and see what moves when a node joins or leaves."
      },
      {
       "id": "L06-S06",
@@ -389,7 +389,7 @@
       "id": "L06-S08",
       "title": "Consistency models",
       "play": "workshop",
-      "goal": "Order models from strongest to weakest by what a reader may see."
+      "goal": "Mark which results each guarantee lets a reader see."
      },
      {
       "id": "L06-S09",
@@ -423,13 +423,13 @@
       "id": "L07-S03",
       "title": "Delivery guarantees",
       "play": "workshop",
-      "goal": "Say how many times a message can arrive under each guarantee."
+      "goal": "Say how often a message's work gets done when a worker crashes."
      },
      {
       "id": "L07-S04",
       "title": "Ordering and partitions",
       "play": "workshop",
-      "goal": "Keep messages for one key in order across partitions."
+      "goal": "Keep one key's messages in order when a topic has several partitions."
      },
      {
       "id": "L07-S05",
@@ -1084,6 +1084,11 @@
     "family": "lru-evict",
     "tag": "lru-evict",
     "required": true
+   },
+   {
+    "family": "lru-evict-cause",
+    "tag": "lru-evict-cause",
+    "required": true
    }
   ],
   "L04-S06": [
@@ -1114,6 +1119,77 @@
     "required": true
    }
   ],
+  "L05-S01": [
+   {
+    "family": "insert-check",
+    "tag": "insert-check",
+    "required": true
+   }
+  ],
+  "L05-S02": [
+   {
+    "family": "index-pages",
+    "tag": "index-pages",
+    "required": true
+   }
+  ],
+  "L05-S03": [
+   {
+    "family": "acid-guard",
+    "tag": "acid-guard",
+    "required": true
+   }
+  ],
+  "L05-S04": [
+   {
+    "family": "anomaly-level",
+    "tag": "anomaly-level",
+    "required": true
+   },
+   {
+    "family": "snapshot-read",
+    "tag": "snapshot-read",
+    "required": true
+   }
+  ],
+  "L05-S05": [
+   {
+    "family": "column-home",
+    "tag": "column-home",
+    "required": true
+   },
+   {
+    "family": "join-rows",
+    "tag": "join-rows",
+    "required": true
+   }
+  ],
+  "L05-S06": [
+   {
+    "family": "engine-read",
+    "tag": "engine-read",
+    "required": true
+   },
+   {
+    "family": "engine-write",
+    "tag": "engine-write",
+    "required": true
+   }
+  ],
+  "L05-S07": [
+   {
+    "family": "store-match",
+    "tag": "store-match",
+    "required": true
+   }
+  ],
+  "L05-S08": [
+   {
+    "family": "wal-commit",
+    "tag": "wal-commit",
+    "required": true
+   }
+  ],
   "L05-S09": [
    {
     "family": "rush-pool",
@@ -1121,10 +1197,177 @@
     "required": true
    }
   ],
+  "L06-S01": [
+   {
+    "family": "scale-plans",
+    "tag": "scale-plans",
+    "required": true
+   }
+  ],
+  "L06-S02": [
+   {
+    "family": "commit-path",
+    "tag": "commit-path",
+    "required": true
+   },
+   {
+    "family": "commit-order",
+    "tag": "commit-order",
+    "required": true
+   }
+  ],
+  "L06-S03": [
+   {
+    "family": "stale-read",
+    "tag": "stale-read",
+    "required": true
+   },
+   {
+    "family": "own-write-route",
+    "tag": "own-write-route",
+    "required": true
+   }
+  ],
+  "L06-S04": [
+   {
+    "family": "shard-place",
+    "tag": "shard-place",
+    "required": true
+   },
+   {
+    "family": "shard-reach",
+    "tag": "shard-reach",
+    "required": true
+   }
+  ],
+  "L06-S05": [
+   {
+    "family": "ring-place",
+    "tag": "ring-place",
+    "required": true
+   }
+  ],
+  "L06-S06": [
+   {
+    "family": "quorum-pick",
+    "tag": "quorum-pick",
+    "required": true
+   }
+  ],
+  "L06-S07": [
+   {
+    "family": "partition-answer",
+    "tag": "partition-answer",
+    "required": true
+   },
+   {
+    "family": "else-cost",
+    "tag": "else-cost",
+    "required": true
+   }
+  ],
+  "L06-S08": [
+   {
+    "family": "read-allowed",
+    "tag": "read-allowed",
+    "required": true
+   }
+  ],
   "L06-S09": [
    {
     "family": "rush-shards",
     "tag": "rush-shards",
+    "required": true
+   }
+  ],
+  "L07-S01": [
+   {
+    "family": "queue-spike",
+    "tag": "queue-spike",
+    "required": true
+   },
+   {
+    "family": "queue-outage",
+    "tag": "queue-outage",
+    "required": true
+   }
+  ],
+  "L07-S02": [
+   {
+    "family": "fanout-count",
+    "tag": "fanout-count",
+    "required": true
+   }
+  ],
+  "L07-S03": [
+   {
+    "family": "ack-crash",
+    "tag": "ack-crash",
+    "required": true
+   },
+   {
+    "family": "dedup-window",
+    "tag": "dedup-window",
+    "required": true
+   }
+  ],
+  "L07-S04": [
+   {
+    "family": "partition-pick",
+    "tag": "partition-pick",
+    "required": true
+   },
+   {
+    "family": "order-kept",
+    "tag": "order-kept",
+    "required": true
+   }
+  ],
+  "L07-S05": [
+   {
+    "family": "group-share",
+    "tag": "group-share",
+    "required": true
+   },
+   {
+    "family": "offset-resume",
+    "tag": "offset-resume",
+    "required": true
+   }
+  ],
+  "L07-S06": [
+   {
+    "family": "demand-credit",
+    "tag": "demand-credit",
+    "required": true
+   },
+   {
+    "family": "prefetch-window",
+    "tag": "prefetch-window",
+    "required": true
+   }
+  ],
+  "L07-S07": [
+   {
+    "family": "dead-letter",
+    "tag": "dead-letter",
+    "required": true
+   },
+   {
+    "family": "retry-order",
+    "tag": "retry-order",
+    "required": true
+   }
+  ],
+  "L07-S08": [
+   {
+    "family": "outbox-order",
+    "tag": "outbox-order",
+    "required": true
+   },
+   {
+    "family": "outbox-reach",
+    "tag": "outbox-reach",
     "required": true
    }
   ],
@@ -1200,6 +1443,24 @@
   ]
  },
  "families": {
+  "acid-guard": {
+   "template": "sort",
+   "tags": [
+    "acid-guard"
+   ]
+  },
+  "ack-crash": {
+   "template": "sort",
+   "tags": [
+    "ack-crash"
+   ]
+  },
+  "anomaly-level": {
+   "template": "sort",
+   "tags": [
+    "anomaly-level"
+   ]
+  },
   "api-method-pick": {
    "template": "mark",
    "tags": [
@@ -1242,6 +1503,42 @@
     "client-break"
    ]
   },
+  "column-home": {
+   "template": "sort",
+   "tags": [
+    "column-home"
+   ]
+  },
+  "commit-order": {
+   "template": "order",
+   "tags": [
+    "commit-order"
+   ]
+  },
+  "commit-path": {
+   "template": "trace",
+   "tags": [
+    "commit-path"
+   ]
+  },
+  "dead-letter": {
+   "template": "trace",
+   "tags": [
+    "dead-letter"
+   ]
+  },
+  "dedup-window": {
+   "template": "mark",
+   "tags": [
+    "dedup-window"
+   ]
+  },
+  "demand-credit": {
+   "template": "dial",
+   "tags": [
+    "demand-credit"
+   ]
+  },
   "dns-lookup": {
    "template": "trace",
    "tags": [
@@ -1252,6 +1549,24 @@
    "template": "sort",
    "tags": [
     "edge-jobs"
+   ]
+  },
+  "else-cost": {
+   "template": "dial",
+   "tags": [
+    "else-cost"
+   ]
+  },
+  "engine-read": {
+   "template": "mark",
+   "tags": [
+    "engine-read"
+   ]
+  },
+  "engine-write": {
+   "template": "dial",
+   "tags": [
+    "engine-write"
    ]
   },
   "event-arrival": {
@@ -1266,10 +1581,22 @@
     "evict-compare"
    ]
   },
+  "fanout-count": {
+   "template": "dial",
+   "tags": [
+    "fanout-count"
+   ]
+  },
   "graphql-fields": {
    "template": "mark",
    "tags": [
     "graphql-fields"
+   ]
+  },
+  "group-share": {
+   "template": "dial",
+   "tags": [
+    "group-share"
    ]
   },
   "grpc-shape": {
@@ -1302,6 +1629,24 @@
     "http-message"
    ]
   },
+  "index-pages": {
+   "template": "dial",
+   "tags": [
+    "index-pages"
+   ]
+  },
+  "insert-check": {
+   "template": "mark",
+   "tags": [
+    "insert-check"
+   ]
+  },
+  "join-rows": {
+   "template": "dial",
+   "tags": [
+    "join-rows"
+   ]
+  },
   "lb-layer": {
    "template": "sort",
    "tags": [
@@ -1332,6 +1677,42 @@
     "lru-evict"
    ]
   },
+  "lru-evict-cause": {
+   "template": "mark",
+   "tags": [
+    "lru-evict-cause"
+   ]
+  },
+  "offset-resume": {
+   "template": "mark",
+   "tags": [
+    "offset-resume"
+   ]
+  },
+  "order-kept": {
+   "template": "mark",
+   "tags": [
+    "order-kept"
+   ]
+  },
+  "outbox-order": {
+   "template": "order",
+   "tags": [
+    "outbox-order"
+   ]
+  },
+  "outbox-reach": {
+   "template": "trace",
+   "tags": [
+    "outbox-reach"
+   ]
+  },
+  "own-write-route": {
+   "template": "mark",
+   "tags": [
+    "own-write-route"
+   ]
+  },
   "page-load": {
    "template": "trace",
    "tags": [
@@ -1342,6 +1723,24 @@
    "template": "order",
    "tags": [
     "page-next"
+   ]
+  },
+  "partition-answer": {
+   "template": "sort",
+   "tags": [
+    "partition-answer"
+   ]
+  },
+  "partition-pick": {
+   "template": "sort",
+   "tags": [
+    "partition-pick"
+   ]
+  },
+  "prefetch-window": {
+   "template": "mark",
+   "tags": [
+    "prefetch-window"
    ]
   },
   "push-channel": {
@@ -1356,10 +1755,46 @@
     "queue-backlog"
    ]
   },
+  "queue-outage": {
+   "template": "mark",
+   "tags": [
+    "queue-outage"
+   ]
+  },
+  "queue-spike": {
+   "template": "dial",
+   "tags": [
+    "queue-spike"
+   ]
+  },
+  "quorum-pick": {
+   "template": "dial",
+   "tags": [
+    "quorum-pick"
+   ]
+  },
+  "read-allowed": {
+   "template": "mark",
+   "tags": [
+    "read-allowed"
+   ]
+  },
   "repeat-effect": {
    "template": "dial",
    "tags": [
     "repeat-effect"
+   ]
+  },
+  "retry-order": {
+   "template": "order",
+   "tags": [
+    "retry-order"
+   ]
+  },
+  "ring-place": {
+   "template": "sort",
+   "tags": [
+    "ring-place"
    ]
   },
   "rr-turns": {
@@ -1452,10 +1887,40 @@
     "rush-zones"
    ]
   },
+  "scale-plans": {
+   "template": "mark",
+   "tags": [
+    "scale-plans"
+   ]
+  },
+  "shard-place": {
+   "template": "sort",
+   "tags": [
+    "shard-place"
+   ]
+  },
+  "shard-reach": {
+   "template": "mark",
+   "tags": [
+    "shard-reach"
+   ]
+  },
   "shared-cache-answer": {
    "template": "mark",
    "tags": [
     "shared-cache-answer"
+   ]
+  },
+  "snapshot-read": {
+   "template": "dial",
+   "tags": [
+    "snapshot-read"
+   ]
+  },
+  "stale-read": {
+   "template": "sort",
+   "tags": [
+    "stale-read"
    ]
   },
   "stampede-guard": {
@@ -1474,6 +1939,12 @@
    "template": "sort",
    "tags": [
     "sticky-cookie"
+   ]
+  },
+  "store-match": {
+   "template": "sort",
+   "tags": [
+    "store-match"
    ]
   },
   "tcp-exchange": {
@@ -1504,6 +1975,12 @@
    "template": "order",
    "tags": [
     "update-race"
+   ]
+  },
+  "wal-commit": {
+   "template": "order",
+   "tags": [
+    "wal-commit"
    ]
   },
   "webhook-retry": {
@@ -1663,12 +2140,97 @@
   "K415": "knowledge/L04.json",
   "K416": "knowledge/L04.json",
   "K5": "knowledge/gold.json",
+  "K501": "knowledge/L05.json",
+  "K502": "knowledge/L05.json",
+  "K503": "knowledge/L05.json",
+  "K504": "knowledge/L05.json",
+  "K505": "knowledge/L05.json",
+  "K506": "knowledge/L05.json",
+  "K507": "knowledge/L05.json",
+  "K508": "knowledge/L05.json",
+  "K509": "knowledge/L05.json",
+  "K510": "knowledge/L05.json",
+  "K511": "knowledge/L05.json",
+  "K512": "knowledge/L05.json",
+  "K513": "knowledge/L05.json",
+  "K514": "knowledge/L05.json",
+  "K515": "knowledge/L05.json",
+  "K516": "knowledge/L05.json",
+  "K517": "knowledge/L05.json",
+  "K518": "knowledge/L05.json",
+  "K519": "knowledge/L05.json",
+  "K520": "knowledge/L05.json",
+  "K521": "knowledge/L05.json",
+  "K522": "knowledge/L05.json",
+  "K523": "knowledge/L05.json",
+  "K524": "knowledge/L05.json",
+  "K525": "knowledge/L05.json",
+  "K526": "knowledge/L05.json",
+  "K527": "knowledge/L05.json",
+  "K528": "knowledge/L05.json",
+  "K529": "knowledge/L05.json",
   "K6": "knowledge/gold.json",
+  "K601": "knowledge/L06.json",
+  "K602": "knowledge/L06.json",
+  "K603": "knowledge/L06.json",
+  "K604": "knowledge/L06.json",
+  "K605": "knowledge/L06.json",
+  "K606": "knowledge/L06.json",
+  "K607": "knowledge/L06.json",
+  "K608": "knowledge/L06.json",
+  "K609": "knowledge/L06.json",
+  "K610": "knowledge/L06.json",
+  "K611": "knowledge/L06.json",
+  "K612": "knowledge/L06.json",
+  "K613": "knowledge/L06.json",
+  "K614": "knowledge/L06.json",
+  "K615": "knowledge/L06.json",
+  "K616": "knowledge/L06.json",
+  "K617": "knowledge/L06.json",
+  "K618": "knowledge/L06.json",
+  "K619": "knowledge/L06.json",
+  "K620": "knowledge/L06.json",
+  "K621": "knowledge/L06.json",
+  "K622": "knowledge/L06.json",
+  "K623": "knowledge/L06.json",
+  "K624": "knowledge/L06.json",
+  "K625": "knowledge/L06.json",
+  "K626": "knowledge/L06.json",
+  "K627": "knowledge/L06.json",
+  "K628": "knowledge/L06.json",
   "K7": "knowledge/gold.json",
+  "K701": "knowledge/L07.json",
+  "K702": "knowledge/L07.json",
+  "K703": "knowledge/L07.json",
+  "K704": "knowledge/L07.json",
+  "K705": "knowledge/L07.json",
+  "K706": "knowledge/L07.json",
+  "K707": "knowledge/L07.json",
+  "K708": "knowledge/L07.json",
+  "K709": "knowledge/L07.json",
+  "K710": "knowledge/L07.json",
+  "K711": "knowledge/L07.json",
+  "K712": "knowledge/L07.json",
+  "K713": "knowledge/L07.json",
+  "K714": "knowledge/L07.json",
+  "K715": "knowledge/L07.json",
+  "K716": "knowledge/L07.json",
+  "K717": "knowledge/L07.json",
+  "K718": "knowledge/L07.json",
+  "K719": "knowledge/L07.json",
+  "K720": "knowledge/L07.json",
+  "K721": "knowledge/L07.json",
+  "K722": "knowledge/L07.json",
+  "K723": "knowledge/L07.json",
+  "K724": "knowledge/L07.json",
+  "K725": "knowledge/L07.json",
+  "K726": "knowledge/L07.json",
+  "K727": "knowledge/L07.json",
   "K8": "knowledge/gold.json",
   "K9": "knowledge/gold.json"
  },
  "sources": {
+  "abadi-pacelc": "knowledge/L06.json",
   "aip-180-l02": "knowledge/L02.json",
   "aip-185-l02": "knowledge/L02.json",
   "aip-203-l02": "knowledge/L02.json",
@@ -1680,22 +2242,61 @@
   "aws-ec2-throttling-l02": "knowledge/L02.json",
   "aws-elasticache-strategies": "knowledge/gold.json",
   "aws-nlb-intro": "knowledge/L03.json",
+  "aws-outbox-pattern": "knowledge/L07.json",
+  "aws-reliability-principles": "knowledge/L06.json",
+  "aws-sqs-dlq": "knowledge/L07.json",
+  "aws-sqs-visibility": "knowledge/L07.json",
   "aws-wa-availability": "knowledge/gold.json",
   "azure-api-gateway": "knowledge/L03.json",
+  "azure-autoscaling": "knowledge/L06.json",
   "azure-cache-aside": "knowledge/L04.json",
+  "azure-data-models": "knowledge/L05.json",
   "azure-gateway-offloading": "knowledge/L03.json",
   "azure-gateway-routing": "knowledge/L03.json",
+  "azure-idempotent-consumer": "knowledge/L07.json",
+  "azure-load-leveling": "knowledge/L07.json",
+  "azure-scale-out": "knowledge/L06.json",
+  "cassandra-dynamo": "knowledge/L06.json",
+  "cassandra-unavailable": "knowledge/L06.json",
   "cloudfront-delivery": "knowledge/L04.json",
   "coherence-caching": "knowledge/L04.json",
+  "dynamo-sosp07": "knowledge/L06.json",
+  "etcd-failures": "knowledge/L06.json",
   "fast24-kosmo": "knowledge/L04.json",
   "flashcache-guide": "knowledge/L04.json",
+  "gcp-pubsub-subscriptions": "knowledge/L07.json",
   "graphql-spec-l02": "knowledge/L02.json",
   "grpc-core-l02": "knowledge/L02.json",
   "grpc-http2-l02": "knowledge/L02.json",
   "haproxy-config-3-0": "knowledge/L03.json",
+  "kafka-consumer-3-9": "knowledge/L07.json",
+  "kafka-design-4-4": "knowledge/L07.json",
+  "kafka-intro": "knowledge/L07.json",
+  "kafka-ops-4-4": "knowledge/L07.json",
+  "kent-normal-forms": "knowledge/L05.json",
+  "mongodb-hashed-sharding": "knowledge/L06.json",
+  "mongodb-ranged-sharding": "knowledge/L06.json",
   "nginx-proxy-cache": "knowledge/L04.json",
   "nsdi13-memcache": "knowledge/L04.json",
+  "oneil-lsm": "knowledge/L05.json",
+  "osdi06-bigtable": "knowledge/L05.json",
   "paystack-webhooks-polling-l02": "knowledge/L02.json",
+  "pg-btree": "knowledge/L05.json",
+  "pg-constraints": "knowledge/L05.json",
+  "pg-glossary": "knowledge/L05.json",
+  "pg-index-usage": "knowledge/L05.json",
+  "pg-indexes-intro": "knowledge/L05.json",
+  "pg-isolation": "knowledge/L05.json",
+  "pg-joins": "knowledge/L05.json",
+  "pg-wal-async": "knowledge/L05.json",
+  "pg-wal-config": "knowledge/L05.json",
+  "pg-wal-readme": "knowledge/L05.json",
+  "postgresql-hot-standby": "knowledge/L06.json",
+  "postgresql-standby": "knowledge/L06.json",
+  "postgresql-wal-config": "knowledge/L06.json",
+  "rabbitmq-confirms": "knowledge/L07.json",
+  "rabbitmq-maxlength": "knowledge/L07.json",
+  "reactive-streams-1-0-4": "knowledge/L07.json",
   "redis-eviction": "knowledge/gold.json",
   "rfc1034": "knowledge/L01.json",
   "rfc1122": "knowledge/L01.json",
@@ -1719,6 +2320,7 @@
   "sre-cascading-failures": "knowledge/L03.json",
   "stripe-webhooks-l02": "knowledge/L02.json",
   "systems-metro-model": "knowledge/L13.json",
+  "terry-baseball": "knowledge/L06.json",
   "whatwg-links": "knowledge/L01.json",
   "whatwg-sse": "knowledge/L01.json"
  }

@@ -127,8 +127,8 @@
      "label": "Report batch",
      "part": "batch",
      "at": [
-      1,
-      1
+      2,
+      0
      ]
     },
     {
@@ -137,7 +137,7 @@
      "label": "Counter nodes",
      "part": "storeNodes",
      "at": [
-      2,
+      3,
       0
      ]
     }
@@ -150,6 +150,11 @@
     },
     {
      "from": "limiter",
+     "to": "batch",
+     "label": "count"
+    },
+    {
+     "from": "batch",
      "to": "store",
      "label": "report"
     }

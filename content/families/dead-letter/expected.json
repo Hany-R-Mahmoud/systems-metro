@@ -1,0 +1,11 @@
+{"family": "dead-letter", "answers": [
+  {"id": "dead-letter-01", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "queue", "worker", "queue", "dlq"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-02", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "worker", "queue", "dlq"], ["queue", "worker", "done"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-03", "answer": {"parts": [["queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "queue", "dlq"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-04", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "done"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-05", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "worker", "queue", "worker", "queue", "dlq"], ["queue", "worker", "done"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-06", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "dlq"], ["queue", "worker", "done"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-07", "answer": {"parts": [["queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "queue", "worker", "queue", "dlq"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-08", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "queue", "worker", "queue", "worker", "queue", "dlq"]]}, "rules": ["K720", "K721"]},
+  {"id": "dead-letter-09", "answer": {"parts": [["queue", "worker", "queue", "worker", "queue", "dlq"], ["queue", "worker", "queue", "worker", "done"], ["queue", "worker", "done"]]}, "rules": ["K720", "K721"]}
+]}

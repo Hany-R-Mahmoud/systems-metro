@@ -54,6 +54,10 @@
 /* 4:3, so the width is capped by the height left for it. */
 .sm-title-frame, .sm-lineend-frame { width: min(100%, 520px, 52dvh); }
 .sm-title-frame > *, .sm-lineend-frame > * { display: block; width: 100%; }
+/* desktop title: the picture at about 45% of the height */
+@media (min-width: 800px) {
+  .sm-title-frame { width: min(100%, 640px, 60dvh); }
+}
 .sm-title-name { font-size: var(--fs-xl); }
 .sm-title-about, .sm-lineend-words { max-width: 34em; }
 .sm-title-start { min-width: 200px; }
@@ -92,13 +96,9 @@
   gap: var(--gap-2);
   max-width: 520px;
 }
-.sm-lineend-ring {
-  width: 20px;
-  height: 20px;
-  border: var(--stroke) solid var(--ink);
-  border-radius: 50%;
-  background: var(--line);
-}
+/* the line view's done mark, one size up */
+.sm-lineend-ring { flex: none; width: 30px; height: 30px; }
+.sm-lineend-ring path { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .sm-lineend-title { font-size: var(--fs-xl); }
 
 /* station card */
@@ -207,11 +207,12 @@
   border-radius: var(--radius);
   background: var(--paper);
 }
-.sm-ruling-verdict { flex: none; font-size: var(--fs-lg); }
+.sm-ruling-verdict { display: flex; flex: none; align-items: center; gap: var(--gap-2); font-size: var(--fs-lg); }
+.sm-ruling-verdict .sm-play-mark { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .sm-ruling-scroll { flex: 0 1 auto; min-height: 48px; overflow-y: auto; padding: 2px; }
 .sm-ruling-scroll > * + * { margin-top: var(--gap-3); }
 .sm-ruling-notes { padding-left: var(--gap-5); }
-.sm-ruling-model { font-weight: 600; }
+.sm-ruling .sm-ruling-model { width: max-content; padding: 1px 8px; border: 2px solid var(--ink); border-radius: 6px; font-size: 12px; font-weight: 700; }
 .sm-ruling-btn { align-self: flex-end; }
 @media (min-width: 800px) {
   .sm-ruling { max-height: min(100%, calc(100dvh - 88px)); }
