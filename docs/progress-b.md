@@ -16,6 +16,8 @@
 
 - 2026-12-23: red-team, 25 findings, applied in plan and views version 2 (`1fa9a6a`). `judge` merged with 41 gold cases (`9022375`); it also matches `rush-hour` on 9 of 9 cases. Board merged: layout and board checks pass, screenshots skipped by default. A zone frame got a negative size in a 0 or 1 px box; fixed in `6832989`.
 
+- 2026-12-23, 20:00: the usage limit stopped w11 half way; its files were kept, read and found sound, and it was resumed with the same scope. Lead D's `lru-evict` replay export matches the key and section 8 on 2,012 cases, for an empty, a right and a wrong answer.
+
 ## Rounds
 
 | Step | Worker rounds | Review rounds |
