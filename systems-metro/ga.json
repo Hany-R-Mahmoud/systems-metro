@@ -38,473 +38,54 @@
   },
   "pipeline": 2,
   "engine": "plain",
-  "genre": "Logic Puzzle",
-  "template": "logic-puzzle",
-  "workflow": "logic-puzzle",
+  "genre": "System design puzzle",
   "entry": "game/index.html",
-  "minutes": 4,
   "viewport": {
     "width": 1280,
     "height": 800
   },
   "art": {
-    "line": "open",
     "staging": {
-      "cases": [
-        {
-          "id": "opening-straight",
-          "seed": 1,
-          "prefix": [],
-          "action": "straight",
-          "actor": "tester"
-        },
-        {
-          "id": "opening-cross-top",
-          "seed": 1,
-          "prefix": [],
-          "action": "cross-top",
-          "actor": "tester"
-        },
-        {
-          "id": "transfer-cross-bottom",
-          "seed": 1,
-          "prefix": [
-            "cross-top",
-            "cross-bottom",
-            "straight",
-            "cross-top",
-            "test"
-          ],
-          "action": "cross-bottom",
-          "actor": "tester"
-        },
-        {
-          "id": "dispatch-test",
-          "seed": 1,
-          "prefix": [
-            "cross-top",
-            "cross-bottom",
-            "straight",
-            "cross-top",
-            "test",
-            "straight",
-            "cross-top",
-            "straight",
-            "cross-bottom",
-            "cross-bottom",
-            "cross-top",
-            "cross-bottom",
-            "test",
-            "straight",
-            "cross-top",
-            "straight",
-            "straight",
-            "straight",
-            "straight",
-            "straight",
-            "straight",
-            "straight"
-          ],
-          "action": "test",
-          "actor": "tester"
-        }
-      ]
+      "grounding": "not-applicable",
+      "reason": "Flat metro map, station signs and diagram boards; no actor stands on a floor."
     }
-  },
-  "templateStyle": {
-    "pack": "flat-vector",
-    "version": 1,
-    "status": "preview"
   },
   "life": {
-    "cast": "solo"
+    "cast": "scene",
+    "dialogue": "none",
+    "depth": "flat"
   },
   "ux": {
+    "consequences": "reaction",
+    "numericMeters": false,
     "turnLimits": false,
-    "loss": "event"
+    "loss": "none"
+  },
+  "notext": {
+    "textDriven": true,
+    "endings": "single"
   },
   "onboarding": {
-    "firstAction": "cross-top"
+    "firstAction": "open:map"
   },
   "firstlook": {
-    "zh-CN": {
-      "about": [
-        "在配线台上交叉插头、给街灯接对信号的接线谜题",
-        "街灯配线台",
-        "给巷口的街灯接线"
-      ],
-      "goal": [
-        "按插口旁的标记，把三路信号接对。"
-      ],
-      "firstAction": [
-        "交叉 1–2"
-      ],
-      "confirmed": [
-        "第一个插口亮了。"
-      ],
-      "nextAction": [
-        "交叉 2–3"
-      ]
-    },
     "en": {
       "about": [
-        "A wiring puzzle where you cross plugs on a patch board so each street lamp gets the right signal.",
         "Systems Metro",
-        "Patch the lane lamps"
+        "A metro map of how systems work."
       ],
       "goal": [
-        "Match each wire to its marks."
+        "Read a station, then try it on a board."
       ],
       "firstAction": [
-        "Cross 1–2"
+        "Start"
       ],
       "confirmed": [
-        "The first socket lights up."
+        "Suggested: start with line 1"
       ],
       "nextAction": [
-        "Cross 2–3"
+        "Network Line"
       ]
     }
-  },
-  "anim": {
-    "cases": [
-      {
-        "id": "opening-straight",
-        "seed": 1,
-        "prefix": [],
-        "action": "straight"
-      },
-      {
-        "id": "opening-cross-top",
-        "seed": 1,
-        "prefix": [],
-        "action": "cross-top"
-      },
-      {
-        "id": "opening-cross-bottom",
-        "seed": 1,
-        "prefix": [
-          "cross-top"
-        ],
-        "action": "cross-bottom"
-      },
-      {
-        "id": "opening-undo",
-        "seed": 1,
-        "prefix": [
-          "cross-top"
-        ],
-        "action": "undo"
-      },
-      {
-        "id": "opening-test",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top"
-        ],
-        "action": "test"
-      },
-      {
-        "id": "transfer-straight",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test"
-        ],
-        "action": "straight"
-      },
-      {
-        "id": "transfer-cross-top",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test"
-        ],
-        "action": "cross-top"
-      },
-      {
-        "id": "transfer-cross-bottom",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test"
-        ],
-        "action": "cross-bottom"
-      },
-      {
-        "id": "transfer-undo",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight"
-        ],
-        "action": "undo"
-      },
-      {
-        "id": "transfer-test",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "cross-bottom",
-          "cross-bottom",
-          "cross-top",
-          "cross-bottom"
-        ],
-        "action": "test"
-      },
-      {
-        "id": "dispatch-straight",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "cross-bottom",
-          "cross-bottom",
-          "cross-top",
-          "cross-bottom",
-          "test"
-        ],
-        "action": "straight"
-      },
-      {
-        "id": "dispatch-cross-bottom",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "cross-bottom",
-          "cross-bottom",
-          "cross-top",
-          "cross-bottom",
-          "test"
-        ],
-        "action": "cross-bottom"
-      },
-      {
-        "id": "dispatch-cross-top",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "cross-bottom",
-          "cross-bottom",
-          "cross-top",
-          "cross-bottom",
-          "test",
-          "straight"
-        ],
-        "action": "cross-top"
-      },
-      {
-        "id": "dispatch-undo",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "cross-bottom",
-          "cross-bottom",
-          "cross-top",
-          "cross-bottom",
-          "test",
-          "straight"
-        ],
-        "action": "undo"
-      },
-      {
-        "id": "dispatch-test",
-        "seed": 1,
-        "prefix": [
-          "cross-top",
-          "cross-bottom",
-          "straight",
-          "cross-top",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "cross-bottom",
-          "cross-bottom",
-          "cross-top",
-          "cross-bottom",
-          "test",
-          "straight",
-          "cross-top",
-          "straight",
-          "straight",
-          "straight",
-          "straight",
-          "straight",
-          "straight",
-          "straight"
-        ],
-        "action": "test"
-      }
-    ]
-  },
-  "perf": {
-    "firstFrameMark": true,
-    "actions": [
-      "cross-top",
-      "cross-bottom"
-    ]
-  },
-  "playtest": {
-    "maxSteps": 100
-  },
-  "baselines": {
-    "informed": "agents/informed.mjs"
-  },
-  "env": {
-    "version": 1,
-    "observationSpace": {
-      "type": "object",
-      "properties": {
-        "board": {
-          "type": "object",
-          "properties": {
-            "source": {
-              "type": "array",
-              "items": {
-                "type": "integer"
-              }
-            },
-            "slots": {
-              "type": "array",
-              "items": {
-                "type": "integer"
-              }
-            },
-            "checks": {
-              "type": "array",
-              "items": {
-                "type": "array",
-                "items": {
-                  "type": "integer"
-                }
-              }
-            },
-            "limit": {
-              "type": "integer"
-            }
-          }
-        },
-        "pieces": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "left": {
-          "type": "integer"
-        },
-        "round": {
-          "type": "integer"
-        },
-        "good": {
-          "type": "integer"
-        },
-        "target": {
-          "type": "integer"
-        }
-      }
-    },
-    "actionSpace": {
-      "straight": {},
-      "cross-top": {},
-      "cross-bottom": {},
-      "undo": {},
-      "wait": {},
-      "test": {}
-    },
-    "tasks": {
-      "difficulties": [
-        0,
-        1,
-        2
-      ],
-      "defaultDifficulty": 2,
-      "scenarios": [
-        "solo"
-      ],
-      "splits": {
-        "train": {
-          "from": 100000,
-          "to": 199999
-        },
-        "heldout": {
-          "from": 400000,
-          "to": 499999
-        },
-        "showcase": {
-          "from": 700000,
-          "to": 709999
-        }
-      }
-    },
-    "capabilities": [
-      {
-        "id": "constraint-composition",
-        "description": "Compose adjacent wire swaps while keeping every visible probe connected to its marked input.",
-        "eval": {
-          "split": "heldout",
-          "scenario": "solo",
-          "metrics": [
-            "verified success",
-            "valid boards"
-          ]
-        },
-        "leakCheck": "Change the signal identity of future boards and the private RNG without modifying the current board."
-      }
-    ]
-  },
-  "style": {
-    "pack": "flat-vector"
   }
 }
