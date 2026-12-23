@@ -1,0 +1,14 @@
+{
+ "family": "index-pages",
+ "answers": [
+  {"id":"ip-01","answer":{"parts":[{"scan":20,"index":7}],"flags":{"fewer":true}},"rules":["K503","K504","K505"]},
+  {"id":"ip-equal","answer":{"parts":[{"scan":20,"index":20}],"flags":{"fewer":false}},"rules":["K503","K504","K505"]},
+  {"id":"ip-index-not-worth-it","answer":{"parts":[{"scan":6,"index":8}],"flags":{"fewer":false}},"rules":["K503","K504","K505"]},
+  {"id":"ip-04","answer":{"parts":[{"scan":11,"index":10}],"flags":{"fewer":true}},"rules":["K503","K504","K505"]},
+  {"id":"ip-05","answer":{"parts":[{"scan":63,"index":44}],"flags":{"fewer":true}},"rules":["K503","K504","K505"]},
+  {"id":"ip-06","answer":{"parts":[{"scan":3,"index":4}],"flags":{"fewer":false}},"rules":["K503","K504","K505"]},
+  {"id":"ip-07","answer":{"parts":[{"scan":100,"index":99}],"flags":{"fewer":true}},"rules":["K503","K504","K505"]},
+  {"id":"ip-08","answer":{"parts":[{"scan":25,"index":26}],"flags":{"fewer":false}},"rules":["K503","K504","K505"]},
+  {"id":"ip-09","answer":{"parts":[{"scan":32,"index":3}],"flags":{"fewer":true}},"rules":["K503","K504","K505"]}
+ ]
+}

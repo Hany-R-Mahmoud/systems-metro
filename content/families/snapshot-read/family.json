@@ -1,0 +1,20 @@
+{
+ "family": "snapshot-read",
+ "template": "dial",
+ "rules": ["K513"],
+ "replay": "A seed varies A's level, the values, when each write ends and whether it is rolled back.",
+ "levels": "A third writer: one commit before A's first read, one between reads, and one rollback.",
+ "view": {
+  "facts": [
+   { "label": "Database", "value": "PostgreSQL" },
+   { "label": "A's level", "value": { "$pick": "$.level", "from": { "read-committed": "Read committed", "repeatable-read": "Repeatable read" } } },
+   { "label": "Value at start", "value": "{$.start}" }
+  ],
+  "strips": [{ "label": "In time order", "items": { "$each": "$.board.labels", "item": { "label": "$item" } } }],
+  "dials": [
+   { "id": "r1", "label": "First read", "min": 0, "max": 99, "start": 0 },
+   { "id": "r2", "label": "Second read", "min": 0, "max": 99, "start": 0 },
+   { "id": "r3", "label": "Third read", "min": 0, "max": 99, "start": 0 }
+  ]
+ }
+}

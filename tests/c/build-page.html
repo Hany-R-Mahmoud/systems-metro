@@ -25,6 +25,9 @@
 <script type="module">
   import { mount } from '../../systems-metro/game/src/play/build/index.js';
   import { judge } from '../../systems-metro/game/src/play/answer.js';
+  import { installAdapter } from '../../systems-metro/game/src/ga-adapter.js';
+
+  installAdapter({ content: { stations: {} } }); // window.__GA__: the check plays by name through it
 
   const base = '../../content/families/';
   const listing = await (await fetch(base)).text();

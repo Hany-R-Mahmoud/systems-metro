@@ -1,0 +1,46 @@
+{
+ "family": "store-match",
+ "template": "sort",
+ "rules": [
+  "K522",
+  "K523",
+  "K524",
+  "K525"
+ ],
+ "replay": "A fixed set of access patterns: a seed picks the items and their order.",
+ "levels": "Six items, with at least one for Key-value and one for Document.",
+ "view": {
+  "facts": {
+   "$each": "$.items",
+   "item": {
+    "label": "$item.label",
+    "value": "$item.text"
+   }
+  },
+  "bins": [
+   {
+    "id": "kv",
+    "label": "Key-value"
+   },
+   {
+    "id": "doc",
+    "label": "Document"
+   },
+   {
+    "id": "col",
+    "label": "Column-family"
+   },
+   {
+    "id": "graph",
+    "label": "Graph"
+   }
+  ],
+  "items": {
+   "$each": "$.items",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  }
+ }
+}

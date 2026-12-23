@@ -1,0 +1,14 @@
+{
+ "family": "order-kept",
+ "answers": [
+  {"id":"ok-01","answer":["M1-M3","M1-M4"],"partitions":{"M1":1,"M2":2,"M3":1,"M4":1,"M5":0},"rules":["K710","K711"]},
+  {"id":"ok-02-grown","answer":["M1-M3","M2-M4"],"partitions":{"M1":1,"M2":2,"M3":1,"M4":2,"M5":4},"rules":["K710","K711","K712"]},
+  {"id":"ok-03-boundary-same-key-stays","answer":["M1-M3","M2-M4"],"partitions":{"M1":0,"M2":1,"M3":0,"M4":1,"M5":2},"rules":["K710","K711","K712"]},
+  {"id":"ok-04-tempting-different-keys","answer":["M1-M2","M2-M4","M3-M5"],"partitions":{"M1":2,"M2":2,"M3":3,"M4":2,"M5":3},"rules":["K710","K711"]},
+  {"id":"ok-05-tempting-same-key-moves","answer":["M1-M4"],"partitions":{"M1":1,"M2":2,"M3":4,"M4":1,"M5":0},"rules":["K710","K711","K712"]},
+  {"id":"ok-06","answer":["M1-M3","M2-M4","M2-M6"],"partitions":{"M1":0,"M2":1,"M3":0,"M4":1,"M5":0,"M6":1},"rules":["K710","K711"]},
+  {"id":"ok-07","answer":["M1-M4","M2-M3","M5-M6"],"partitions":{"M1":0,"M2":2,"M3":2,"M4":0,"M5":1,"M6":1},"rules":["K710","K711","K712"]},
+  {"id":"ok-08","answer":["M4-M5"],"partitions":{"M1":1,"M2":0,"M3":4,"M4":3,"M5":3},"rules":["K710","K711","K712"]},
+  {"id":"ok-09","answer":["M1-M3","M2-M4"],"partitions":{"M1":1,"M2":2,"M3":1,"M4":2},"rules":["K710","K711"]}
+ ]
+}

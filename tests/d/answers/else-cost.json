@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "wait-every-copy", "answer": { "parts": [{ "ms": 185 }], "flags": { "stale": false } }, "correct": true },
+  { "case": "wait-adds-round-trips", "answer": { "parts": [{ "ms": 40 }], "flags": { "stale": true } }, "correct": true },
+  { "case": "wait-adds-round-trips", "answer": { "parts": [{ "ms": 60 }], "flags": { "stale": true } }, "correct": false },
+  { "case": "wait-majority-even-copies", "answer": { "parts": [{ "ms": 35 }], "flags": { "stale": true } }, "correct": false }
+ ]
+}

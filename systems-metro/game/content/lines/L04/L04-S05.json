@@ -47,6 +47,12 @@
       "tag": "lru-evict",
       "required": true,
       "first": "lru-02"
+    },
+    {
+      "family": "lru-evict-cause",
+      "tag": "lru-evict-cause",
+      "required": true,
+      "first": "lru-cause-01"
     }
   ]
 }

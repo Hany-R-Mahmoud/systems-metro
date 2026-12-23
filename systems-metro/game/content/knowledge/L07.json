@@ -1,0 +1,403 @@
+{
+  "ruleSources": [
+    {
+      "id": "azure-load-leveling",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "version": "read 2026-12-23",
+      "summary": "Work waits in a queue until the receiving service, at whatever speed it manages, gets to it.",
+      "scope": "K701, K702"
+    },
+    {
+      "id": "rabbitmq-maxlength",
+      "publisher": "RabbitMQ documentation, Queue Length Limit",
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "version": "read 2026-12-23",
+      "summary": "What a queue with a length limit does when it is full.",
+      "scope": "K703, K726"
+    },
+    {
+      "id": "kafka-consumer-3-9",
+      "publisher": "Apache Kafka 3.9 API documentation, KafkaConsumer",
+      "url": "https://kafka.apache.org/39/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html",
+      "version": "read 2026-12-23",
+      "summary": "Consumer groups, partition assignment and committed offsets.",
+      "scope": "K704, K713, K714, K715"
+    },
+    {
+      "id": "gcp-pubsub-subscriptions",
+      "publisher": "Google Cloud, Pub/Sub documentation",
+      "url": "https://docs.cloud.google.com/pubsub/docs/subscription-overview",
+      "version": "read 2026-12-23",
+      "summary": "Subscriptions to a topic and what a new one receives.",
+      "scope": "K705"
+    },
+    {
+      "id": "kafka-design-4-4",
+      "publisher": "Apache Kafka 4.4 documentation, Design",
+      "url": "https://kafka.apache.org/44/design/design/",
+      "version": "read 2026-12-23",
+      "summary": "Consumer position, at-most-once and at-least-once delivery, from the consumer side.",
+      "scope": "K706, K707, K727"
+    },
+    {
+      "id": "azure-idempotent-consumer",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer",
+      "version": "read 2026-12-23",
+      "summary": "Skipping repeated messages with a record of handled ids.",
+      "scope": "K708, K709"
+    },
+    {
+      "id": "kafka-intro",
+      "publisher": "Apache Kafka, Introduction",
+      "url": "https://kafka.apache.org/intro/",
+      "version": "read 2026-12-23",
+      "summary": "Topics, partitions, keys and ordering.",
+      "scope": "K710, K711"
+    },
+    {
+      "id": "kafka-ops-4-4",
+      "publisher": "Apache Kafka 4.4 documentation, Basic Kafka Operations",
+      "url": "https://kafka.apache.org/44/operations/basic-kafka-operations/",
+      "version": "read 2026-12-23",
+      "summary": "What adding partitions does to key placement.",
+      "scope": "K712"
+    },
+    {
+      "id": "reactive-streams-1-0-4",
+      "publisher": "Reactive Streams, specification for the JVM",
+      "url": "https://github.com/reactive-streams/reactive-streams-jvm/blob/master/README.md",
+      "version": "read 2026-12-23",
+      "summary": "Demand-based backpressure between a publisher and a subscriber.",
+      "scope": "K716, K717"
+    },
+    {
+      "id": "rabbitmq-confirms",
+      "publisher": "RabbitMQ documentation, Consumer Acknowledgements and Publisher Confirms",
+      "url": "https://www.rabbitmq.com/docs/confirms",
+      "version": "read 2026-12-23",
+      "summary": "Acknowledgements and the prefetch limit on unacknowledged deliveries.",
+      "scope": "K718, K719"
+    },
+    {
+      "id": "aws-sqs-visibility",
+      "publisher": "Amazon Web Services, SQS Developer Guide",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "version": "read 2026-12-23",
+      "summary": "Hidden time of a received message and what happens if it is not deleted.",
+      "scope": "K720"
+    },
+    {
+      "id": "aws-sqs-dlq",
+      "publisher": "Amazon Web Services, SQS Developer Guide",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+      "version": "read 2026-12-23",
+      "summary": "Dead-letter queues and the maximum receive count.",
+      "scope": "K721"
+    },
+    {
+      "id": "aws-outbox-pattern",
+      "publisher": "Amazon Web Services, Prescriptive Guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "version": "read 2026-12-23",
+      "summary": "The dual write problem and the transactional outbox.",
+      "scope": "K722, K723, K724, K725"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K701",
+      "kind": "comparison",
+      "boundary": "simplified",
+      "statement": "A stopped worker does not stop a sender that uses a queue; the queue holds each job until the worker takes it. A direct call to a stopped worker fails, and in this game nobody sends it again.",
+      "misconception": "Work sent while a worker is down is lost whether or not there is a queue.",
+      "sourceId": "azure-load-leveling",
+      "section": "Solution",
+      "dependsOn": []
+    },
+    {
+      "id": "K702",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "A worker takes waiting jobs no faster than its own rate. Each second the line grows by what arrives and shrinks by what the worker finishes, and it cannot fall below empty. Assumes equal jobs.",
+      "misconception": "A quiet second saves up spare capacity that clears extra work later.",
+      "sourceId": "azure-load-leveling",
+      "section": "Solution",
+      "dependsOn": []
+    },
+    {
+      "id": "K703",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "A queue can be given a length limit. When full, by default it throws out its oldest message to fit the new one.",
+      "misconception": "A queue has no end, or a full queue always keeps what it already holds.",
+      "sourceId": "rabbitmq-maxlength",
+      "section": "Default Max Queue Length Limit Behaviour",
+      "dependsOn": []
+    },
+    {
+      "id": "K726",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A queue with a length limit can instead be set to turn the new message away when it is full, keeping what it already holds.",
+      "misconception": "A full queue can only behave one way.",
+      "sourceId": "rabbitmq-maxlength",
+      "section": "Queue Overflow Behaviour",
+      "dependsOn": [
+        "K703"
+      ]
+    },
+    {
+      "id": "K704",
+      "kind": "comparison",
+      "boundary": "exact",
+      "statement": "Each consumer group that subscribes to a topic receives every message. Inside a group, one member handles a given message. Workers that should share jobs, as on a queue, join the same group.",
+      "misconception": "Every worker that listens gets its own copy of every message.",
+      "sourceId": "kafka-consumer-3-9",
+      "section": "Consumer Groups and Topic Subscriptions",
+      "dependsOn": []
+    },
+    {
+      "id": "K705",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "Nothing sent before a subscription existed arrives on it, unless history is kept and replayed, which this game leaves out.",
+      "misconception": "Joining a topic gives a service everything ever published on it.",
+      "sourceId": "gcp-pubsub-subscriptions",
+      "section": "Subscription overview",
+      "dependsOn": []
+    },
+    {
+      "id": "K706",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A consumer that marks a message as handled before doing the work is not given it again. If it dies in between, that work never happens. This is at-most-once delivery.",
+      "misconception": "After a crash the message always comes back.",
+      "sourceId": "kafka-design-4-4",
+      "section": "Message Delivery Semantics",
+      "dependsOn": []
+    },
+    {
+      "id": "K707",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A consumer that works first and confirms afterwards is given the message again if it dies before confirming. So no job is lost, and the price is that a finished one may run a second time: at-least-once. The game counts work cut off midway as not done.",
+      "misconception": "A message is done exactly once as long as the worker confirms it.",
+      "sourceId": "kafka-design-4-4",
+      "section": "Message Delivery Semantics",
+      "dependsOn": []
+    },
+    {
+      "id": "K708",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A consumer that saves the message id in the same transaction as the work skips a repeat it finds recorded. A transaction that never committed leaves nothing saved, so running the work on the next delivery is correct.",
+      "misconception": "Stopping repeats means the broker must never send a message twice.",
+      "sourceId": "azure-idempotent-consumer",
+      "section": "Commit the processed key and the side effects atomically",
+      "dependsOn": [
+        "K707"
+      ]
+    },
+    {
+      "id": "K709",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A record of a handled id that has expired protects nothing: a later copy is processed as new. The game times a record from when it was written; a skipped copy does not renew it.",
+      "misconception": "Once an id has been handled it is skipped for ever.",
+      "sourceId": "azure-idempotent-consumer",
+      "section": "Problems and considerations",
+      "dependsOn": [
+        "K708"
+      ]
+    },
+    {
+      "id": "K710",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A topic is split into partitions. While a topic's partition count does not change, one key always lands in one partition.",
+      "misconception": "Messages are dealt to partitions in turn, whatever their key.",
+      "sourceId": "kafka-intro",
+      "section": "Main Concepts and Terminology",
+      "dependsOn": []
+    },
+    {
+      "id": "K711",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Readers of one partition get its messages oldest first. Nothing promises an order between messages held in different partitions.",
+      "misconception": "A topic keeps one order across all its partitions.",
+      "sourceId": "kafka-intro",
+      "section": "Main Concepts and Terminology",
+      "dependsOn": []
+    },
+    {
+      "id": "K712",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Where a topic picks partitions by key modulo count, a bigger count may put a key elsewhere. Stored messages are not moved, so order across the change is not assured. The game uses the key number as the hash.",
+      "misconception": "Adding partitions moves a key and all its old messages together.",
+      "sourceId": "kafka-ops-4-4",
+      "section": "Modifying topics",
+      "dependsOn": [
+        "K710",
+        "K711"
+      ]
+    },
+    {
+      "id": "K713",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "A group gives every partition to a single member, so any members left over after that read nothing. The game shares partitions as evenly as it can; real assignment settings may not.",
+      "misconception": "Adding members always speeds a group up, and two members can share one partition.",
+      "sourceId": "kafka-consumer-3-9",
+      "section": "Consumer Groups and Topic Subscriptions",
+      "dependsOn": []
+    },
+    {
+      "id": "K714",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A failed member's partitions pass to the rest of its group.",
+      "misconception": "A dead member leaves its partitions unread until it returns.",
+      "sourceId": "kafka-consumer-3-9",
+      "section": "Consumer Groups and Topic Subscriptions",
+      "dependsOn": [
+        "K713"
+      ]
+    },
+    {
+      "id": "K715",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A restart begins reading at the record whose number is the committed offset. So a replacement starts there even if some later records were already processed.",
+      "misconception": "The committed offset is the last record finished.",
+      "sourceId": "kafka-consumer-3-9",
+      "section": "Manual Offset Control",
+      "dependsOn": []
+    },
+    {
+      "id": "K727",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Each consumer group keeps its own committed offset for each partition, so one group's progress does not move another's.",
+      "misconception": "Groups share one committed offset.",
+      "sourceId": "kafka-design-4-4",
+      "section": "Consumer Position",
+      "dependsOn": []
+    },
+    {
+      "id": "K716",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Add up a subscriber's requests: the items a publisher sends it never number more than that. The game's source sends an item as soon as it has one that was asked for.",
+      "misconception": "A source sends whatever it has as soon as it has it, and the receiver must cope.",
+      "sourceId": "reactive-streams-1-0-4",
+      "section": "1. Publisher",
+      "dependsOn": []
+    },
+    {
+      "id": "K717",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "Each request adds to what is already asked for and not yet sent; it does not replace it.",
+      "misconception": "The newest request is the only one that counts.",
+      "sourceId": "reactive-streams-1-0-4",
+      "section": "3. Subscription",
+      "dependsOn": [
+        "K716"
+      ]
+    },
+    {
+      "id": "K718",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A prefetch limit caps the pushed messages a consumer may hold unconfirmed; at the cap the broker waits, and each confirmation opens space again. The game refills at once, oldest waiting message first.",
+      "misconception": "The broker waits for the whole batch to be confirmed before sending more, or never stops pushing.",
+      "sourceId": "rabbitmq-confirms",
+      "section": "Channel Prefetch Setting (QoS)",
+      "dependsOn": []
+    },
+    {
+      "id": "K719",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A confirmation flagged as multiple covers the named delivery and every earlier one still unconfirmed.",
+      "misconception": "Every confirmation frees exactly one message.",
+      "sourceId": "rabbitmq-confirms",
+      "section": "Acknowledging Multiple Deliveries at Once",
+      "dependsOn": [
+        "K718"
+      ]
+    },
+    {
+      "id": "K720",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Taking a message does not remove it: the queue keeps it out of sight for a set time counted from delivery. Unless deleted within that time, it may be handed out again. The game has one worker that takes the earliest-sent visible message; real queues need not.",
+      "misconception": "A failed message is retried at once, and everything behind it waits.",
+      "sourceId": "aws-sqs-visibility",
+      "section": "Setting and adjusting the visibility timeout",
+      "dependsOn": []
+    },
+    {
+      "id": "K721",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A maximum receive count limits how often a message is handed out. One that uses up every receive without being deleted moves to the dead-letter queue instead of being handed out again.",
+      "misconception": "The limit counts the retries after the first try.",
+      "sourceId": "aws-sqs-dlq",
+      "section": "Using policies for dead-letter queues",
+      "dependsOn": [
+        "K720"
+      ]
+    },
+    {
+      "id": "K722",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Saving a change and announcing it are two separate writes. Either can succeed while the other fails, leaving a saved change nobody hears of, or news of a change that was never saved.",
+      "misconception": "Code that does one write right after the other is safe enough.",
+      "sourceId": "aws-outbox-pattern",
+      "section": "Motivation",
+      "dependsOn": []
+    },
+    {
+      "id": "K723",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "In an outbox design the change and a row describing the event are written in one transaction, so both are kept or neither is. The broker gets committed rows from a second process that reads them out of the table.",
+      "misconception": "The app saves the change and then publishes the message itself.",
+      "sourceId": "aws-outbox-pattern",
+      "section": "Using an outbox table with a relational database",
+      "dependsOn": [
+        "K722"
+      ]
+    },
+    {
+      "id": "K724",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "The sending process removes an event row only after the broker has accepted the message. A refused row stays in the table, and a later pass reads it and sends it again.",
+      "misconception": "A row is removed as soon as it has been read.",
+      "sourceId": "aws-outbox-pattern",
+      "section": "Using an outbox table",
+      "dependsOn": [
+        "K723"
+      ]
+    },
+    {
+      "id": "K725",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Handling an outbox event a second time should do no harm, since the same one may be sent again.",
+      "misconception": "An outbox gives exactly-once delivery.",
+      "sourceId": "aws-outbox-pattern",
+      "section": "Issues and considerations",
+      "dependsOn": [
+        "K723"
+      ]
+    }
+  ]
+}

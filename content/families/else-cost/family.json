@@ -1,0 +1,18 @@
+{
+ "family": "else-cost",
+ "template": "dial",
+ "rules": ["K621", "K625"],
+ "replay": "A seed varies the save time, the round trips, the number of followers and what the leader waits for.",
+ "levels": "The leader waits for a majority or all, and two round trips are close to the deciding one.",
+ "view": {
+  "facts": [
+   { "label": "Copies", "value": "leader and {$.board.followers} followers" },
+   { "label": "Order", "value": "leader saves, then asks all at once" },
+   { "label": "Leader save", "value": "{$.leaderSave} ms" },
+   { "label": "Round trips", "value": "{$.board.rtts}, save and apply included" },
+   { "label": "OK is sent after", "value": { "$pick": "$.wait", "from": { "none": "the leader alone", "majority": "a majority has saved", "all": "every copy has saved and shows it" } } }
+  ],
+  "dials": [{ "id": "ms", "label": "Time to OK", "min": 0, "max": 400, "step": 5, "start": 0, "unit": "ms" }],
+  "flags": [{ "id": "stale", "label": "A copy may not show it" }]
+ }
+}

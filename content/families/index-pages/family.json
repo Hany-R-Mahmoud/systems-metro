@@ -1,0 +1,20 @@
+{
+ "family": "index-pages",
+ "template": "dial",
+ "rules": ["K503", "K504", "K505"],
+ "replay": "A seed varies the rows, the rows per page, the index levels and the matching rows.",
+ "levels": "The last page is part filled, and the two page counts are at most 2 apart.",
+ "view": {
+  "facts": [
+   { "label": "Rows in table", "value": "{$.rows}" },
+   { "label": "Rows per page", "value": "{$.rowsPerPage}" },
+   { "label": "Index levels", "value": "{$.levels}" },
+   { "label": "Matching rows", "value": "{$.matches}, each on its own page" }
+  ],
+  "dials": [
+   { "id": "scan", "label": "Full scan pages", "min": 0, "max": 200, "start": 0 },
+   { "id": "index", "label": "Index way pages", "min": 0, "max": 200, "start": 0 }
+  ],
+  "flags": [{ "id": "fewer", "label": "Index reads fewer" }]
+ }
+}

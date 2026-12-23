@@ -1,0 +1,13 @@
+{
+ "family": "stale-read",
+ "answers": [
+  {"id":"stale-one-write","answer":{"r1":"new","r2":"new","r3":"old","r4":"new","r5":"old"},"rules":["K605","K609"]},
+  {"id":"stale-just-before-lag","answer":{"r1":"old","r2":"new","r3":"old","r4":"new","r5":"new"},"rules":["K605","K609"]},
+  {"id":"stale-late-read-slow-follower","answer":{"r1":"new","r2":"new","r3":"old","r4":"old","r5":"old"},"rules":["K605","K609"]},
+  {"id":"stale-followers-behind","answer":{"r1":"old","r2":"old","r3":"old","r4":"new","r5":"new"},"rules":["K605","K609"]},
+  {"id":"stale-same-moment","answer":{"r1":"new","r2":"new","r3":"old","r4":"old"},"rules":["K605","K609"]},
+  {"id":"stale-number-not-speed","answer":{"r1":"old","r2":"new","r3":"old","r4":"new","r5":"new"},"rules":["K605","K609"]},
+  {"id":"stale-just-after-lag","answer":{"r1":"new","r2":"new","r3":"old","r4":"new","r5":"old"},"rules":["K605","K609"]},
+  {"id":"stale-caught-up","answer":{"r1":"new","r2":"new","r3":"new","r4":"old","r5":"old"},"rules":["K605","K609"]}
+ ]
+}

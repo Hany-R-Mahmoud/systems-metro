@@ -1,0 +1,15 @@
+{
+ "family": "queue-spike",
+ "answers": [
+  {"id":"qs-01-quiet-then-burst","answer":{"longest":9,"left":2},"rules":["K702"],"line":[0,5,9,6,2]},
+  {"id":"qs-02","answer":{"longest":6,"left":4},"rules":["K702"],"line":[0,4,3,6,4]},
+  {"id":"qs-03-boundary-arrivals-fill-the-rate","answer":{"longest":8,"left":4},"rules":["K702"],"line":[0,2,0,8,4]},
+  {"id":"qs-04-tempting-banked-seconds","answer":{"longest":14,"left":14},"rules":["K702"],"line":[0,0,0,7,14]},
+  {"id":"qs-05-peak-in-the-middle","answer":{"longest":11,"left":2},"rules":["K702"],"line":[0,6,11,7,4,2]},
+  {"id":"qs-06","answer":{"longest":5,"left":5},"rules":["K702"],"line":[0,3,1,4,2,5]},
+  {"id":"qs-07-limit","answer":{"longest":5,"left":2,"lost":4},"rules":["K702","K703"],"line":[0,5,5,4,2]},
+  {"id":"qs-08-limit-exactly-full","answer":{"longest":6,"left":3,"lost":8},"rules":["K702","K703"],"line":[0,6,6,6,3]},
+  {"id":"qs-09-limit-twice","answer":{"longest":8,"left":1,"lost":8},"rules":["K702","K703"],"line":[7,8,3,8,5,1]},
+  {"id":"qs-10","answer":{"longest":11,"left":5},"rules":["K702"],"line":[0,5,11,9,5]}
+ ]
+}

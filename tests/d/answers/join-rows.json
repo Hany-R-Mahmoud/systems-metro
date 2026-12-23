@@ -1,0 +1,36 @@
+{
+ "samples": [
+  {
+   "case": "join-rows-01",
+   "answer": {
+    "inner": 3,
+    "left": 4
+   },
+   "correct": true
+  },
+  {
+   "case": "join-rows-jr-one-row-per-customer",
+   "answer": {
+    "inner": 3,
+    "left": 5
+   },
+   "correct": true
+  },
+  {
+   "case": "join-rows-jr-one-row-per-customer",
+   "answer": {
+    "inner": 3,
+    "left": 4
+   },
+   "correct": false
+  },
+  {
+   "case": "join-rows-01",
+   "answer": {
+    "inner": 3,
+    "left": 3
+   },
+   "correct": false
+  }
+ ]
+}
