@@ -1,0 +1,10 @@
+{"family": "retry-order", "answers": [
+  {"id": "retry-order-01", "answer": ["M2", "M1", "M4", "M5"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-02", "answer": ["M1", "M3", "M4"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-03", "answer": ["M2", "M1", "M3", "M4"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-04", "answer": ["M3", "M4", "M5", "M1", "M2", "M6"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-05", "answer": ["M2", "M3", "M1", "M4"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-06", "answer": ["M3", "M2", "M4", "M5"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-07", "answer": ["M1", "M4", "M3", "M2"], "rules": ["K720", "K721"]},
+  {"id": "retry-order-08", "answer": ["M2", "M1", "M3", "M5"], "rules": ["K720", "K721"]}
+]}

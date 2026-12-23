@@ -1,0 +1,11 @@
+{"family": "outbox-order", "answers": [
+  {"id": "outbox-order-01", "answer": ["write-order", "write-event", "commit", "read", "send", "read", "send", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-02", "answer": ["write-order", "write-event"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-03", "answer": ["write-order", "write-event", "commit", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-04", "answer": ["write-order", "write-event", "commit", "read", "send", "read", "send", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-05", "answer": ["write-order", "write-event", "commit", "read", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-06", "answer": ["write-order", "write-event", "commit", "read", "send", "read", "send", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-07", "answer": ["write-order", "write-event", "commit", "read", "read", "send", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-08", "answer": ["write-order", "write-event", "commit", "read", "read", "send", "read", "send", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]},
+  {"id": "outbox-order-09", "answer": ["write-order", "write-event", "commit", "read", "read", "send", "read", "send", "read", "send", "clear"], "rules": ["K723", "K724", "K725"]}
+]}

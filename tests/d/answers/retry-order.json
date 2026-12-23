@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "retry-order-01", "answer": ["M2", "M1", "M4", "M5"], "correct": true },
+  { "case": "retry-order-02", "answer": ["M1", "M3", "M4"], "correct": true },
+  { "case": "retry-order-01", "answer": ["M1", "M2", "M4", "M5"], "correct": false },
+  { "case": "retry-order-01", "answer": ["M2", "M4", "M5", "M1"], "correct": false }
+ ]
+}

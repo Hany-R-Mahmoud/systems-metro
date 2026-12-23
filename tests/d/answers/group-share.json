@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "group-share-01", "answer": { "search-busiest": 2, "search-idle": 0, "audit-busiest": 1, "audit-idle": 2 }, "correct": true },
+  { "case": "group-share-03", "answer": { "search-busiest": 4, "search-idle": 0, "audit-busiest": 4, "audit-idle": 0 }, "correct": true },
+  { "case": "group-share-03", "answer": { "search-busiest": 2, "search-idle": 0, "audit-busiest": 2, "audit-idle": 0 }, "correct": false },
+  { "case": "group-share-01", "answer": { "search-busiest": 2, "search-idle": 0, "audit-busiest": 1, "audit-idle": 0 }, "correct": false }
+ ]
+}
