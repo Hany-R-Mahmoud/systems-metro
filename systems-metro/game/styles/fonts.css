@@ -1,0 +1,7 @@
+/* Atkinson Hyperlegible Next, OFL 1.1, Braille Institute of America. Licence: fonts/OFL-atkinson-hyperlegible-next.txt */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}

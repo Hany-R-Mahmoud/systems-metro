@@ -1,0 +1,19 @@
+{
+ "family": "evict-compare",
+ "template": "sort",
+ "rules": ["K6", "K409", "K410"],
+ "replay": "A seed varies the capacity, the order keys arrive and the reads before the new key.",
+ "view": {
+  "facts": [
+   { "label": "Room for", "value": "{$.capacity} keys" },
+   { "label": "LFU tie", "value": "the key used longest ago leaves" }
+  ],
+  "strips": [{ "label": "Uses, first to last", "items": { "$each": "$.accesses", "item": { "label": "$item" } } }],
+  "items": [
+   { "id": "lru", "label": "LRU drops" },
+   { "id": "lfu", "label": "LFU drops" },
+   { "id": "fifo", "label": "FIFO drops" }
+  ],
+  "bins": { "$each": "$.keys", "item": { "id": "$item", "label": "Key {$item}" } }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "family": "tcp-exchange",
+ "answers": [
+  {"id":"tcp-open-basic","answer":["syn","synack","ack"],"rules":["K107","K108"]},
+  {"id":"tcp-open-tempting-ack-repeats","answer":["syn","synack","ack"],"rules":["K107","K108"]},
+  {"id":"tcp-open-low-server","answer":["syn","synack","ack"],"rules":["K107","K108"]},
+  {"id":"tcp-data-basic","answer":["syn","synack","ack","data","data-ack"],"rules":["K107","K108"]},
+  {"id":"tcp-data-boundary-one-byte","answer":["syn","synack","ack","data","data-ack"],"rules":["K107","K108"]},
+  {"id":"tcp-data-large","answer":["syn","synack","ack","data","data-ack"],"rules":["K107","K108"]},
+  {"id":"tcp-close-client","answer":["fin-a","ack-fin-a","data","ack-data","fin-b","ack-fin-b","time-wait"],"rules":["K108","K109","K110"]},
+  {"id":"tcp-close-server","answer":["fin-a","ack-fin-a","data","ack-data","fin-b","ack-fin-b","time-wait"],"rules":["K108","K109","K110"]},
+  {"id":"tcp-close-tempting-first-fin","answer":["fin-a","ack-fin-a","data","ack-data","fin-b","ack-fin-b","time-wait"],"rules":["K108","K109","K110"]},
+  {"id":"tcp-close-boundary-fin-number","answer":["fin-a","ack-fin-a","data","ack-data","fin-b","ack-fin-b","time-wait"],"rules":["K108","K109","K110"]}
+ ]
+}

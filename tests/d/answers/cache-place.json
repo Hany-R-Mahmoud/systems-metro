@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "cp-basic", "answer": { "device": "t4", "edge": "t1", "data": "t2" }, "correct": true },
+  { "case": "cp-no-store", "answer": { "device": "t1", "edge": "t3", "data": "t4" }, "correct": true },
+  { "case": "cp-private-at-edge", "answer": { "device": "t2", "edge": "t1", "data": "t3" }, "correct": false },
+  { "case": "cp-no-store", "answer": { "device": "t1", "edge": "t3", "data": "t2" }, "correct": false }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "samples": [
+  { "case": "ur-right-order-still-stale", "answer": ["check", "load", "save", "drop", "fill", "next-old"], "correct": true },
+  { "case": "ur-hit-before-delete", "answer": ["check", "save", "drop", "next-new"], "correct": true },
+  { "case": "ur-delete-first", "answer": ["drop", "check", "load", "fill", "save", "next-new"], "correct": false },
+  { "case": "ur-right-order-still-stale", "answer": ["check", "load", "save", "drop", "fill", "next-new"], "correct": false },
+  { "case": "ur-hit-before-delete", "answer": ["check", "load", "save", "drop", "fill", "next-new"], "correct": false }
+ ]
+}

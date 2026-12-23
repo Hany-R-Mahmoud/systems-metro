@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"push-01","answer":{"chat":"ws","scores":"sse","parcel-status":"poll","build-log":"sse","game":"ws","train-times":"poll"},"correct":true},
+  {"case":"push-03-live-but-one-way","answer":{"stock-prices":"sse","scores":"sse","flight-status":"sse","server-health":"sse","card-table":"ws","queue-number":"poll"},"correct":true},
+  {"case":"push-03-live-but-one-way","answer":{"stock-prices":"ws","scores":"ws","flight-status":"ws","server-health":"ws","card-table":"ws","queue-number":"poll"},"correct":false},
+  {"case":"push-01","answer":{"chat":"ws","scores":"sse","parcel-status":"sse","build-log":"sse","game":"ws","train-times":"poll"},"correct":false}
+ ]
+}

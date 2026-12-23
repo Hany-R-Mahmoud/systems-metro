@@ -1,0 +1,174 @@
+{
+  "format": "SM1-<base64url of canonical JSON, no padding>-<crc32 of the JSON bytes, 8 lowercase hex>",
+  "canonicalJson": "sorted keys, no spaces, UTF-8",
+  "samples": [
+    {
+      "progress": {
+        "v": 1,
+        "done": [],
+        "best": {},
+        "seen": []
+      },
+      "code": "SM1-eyJiZXN0Ijp7fSwiZG9uZSI6W10sInNlZW4iOltdLCJ2IjoxfQ-398e83fe"
+    },
+    {
+      "progress": {
+        "v": 1,
+        "done": [
+          "L01-S01#0"
+        ],
+        "best": {},
+        "seen": [
+          "L01-S01"
+        ]
+      },
+      "code": "SM1-eyJiZXN0Ijp7fSwiZG9uZSI6WyJMMDEtUzAxIzAiXSwic2VlbiI6WyJMMDEtUzAxIl0sInYiOjF9-970d80a7"
+    },
+    {
+      "progress": {
+        "v": 1,
+        "done": [
+          "L01-S01#0",
+          "L04-S05#0",
+          "L04-S05#1",
+          "L13-S08#0"
+        ],
+        "best": {},
+        "seen": [
+          "L01-S01",
+          "L04-S05",
+          "L04-S06",
+          "L13-S08"
+        ]
+      },
+      "code": "SM1-eyJiZXN0Ijp7fSwiZG9uZSI6WyJMMDEtUzAxIzAiLCJMMDQtUzA1IzAiLCJMMDQtUzA1IzEiLCJMMTMtUzA4IzAiXSwic2VlbiI6WyJMMDEtUzAxIiwiTDA0LVMwNSIsIkwwNC1TMDYiLCJMMTMtUzA4Il0sInYiOjF9-dcaf2f46"
+    },
+    {
+      "progress": {
+        "v": 1,
+        "done": [
+          "L04-S05#0",
+          "L07-S02#0"
+        ],
+        "best": {
+          "lru-evict": 3,
+          "cache-aside": 9,
+          "rush-hour": 1
+        },
+        "seen": [
+          "L04-S05",
+          "L07-S02",
+          "L09-S03"
+        ]
+      },
+      "code": "SM1-eyJiZXN0Ijp7ImNhY2hlLWFzaWRlIjo5LCJscnUtZXZpY3QiOjMsInJ1c2gtaG91ciI6MX0sImRvbmUiOlsiTDA0LVMwNSMwIiwiTDA3LVMwMiMwIl0sInNlZW4iOlsiTDA0LVMwNSIsIkwwNy1TMDIiLCJMMDktUzAzIl0sInYiOjF9-384ca4c8"
+    },
+    {
+      "progress": {
+        "v": 1,
+        "done": [
+          "L02-S03#0",
+          "L04-S05#0"
+        ],
+        "best": {
+          "lru-evict": 5,
+          "cache-aside": 2,
+          "ttl-fresh": 4
+        },
+        "seen": [
+          "L02-S03",
+          "L04-S05"
+        ]
+      },
+      "code": "SM1-eyJiZXN0Ijp7ImNhY2hlLWFzaWRlIjoyLCJscnUtZXZpY3QiOjUsInR0bC1mcmVzaCI6NH0sImRvbmUiOlsiTDAyLVMwMyMwIiwiTDA0LVMwNSMwIl0sInNlZW4iOlsiTDAyLVMwMyIsIkwwNC1TMDUiXSwidiI6MX0-5cb764f2"
+    }
+  ],
+  "mergeRule": "union of done steps and of seen stations; highest best per family",
+  "merged": {
+    "v": 1,
+    "done": [
+      "L02-S03#0",
+      "L04-S05#0",
+      "L07-S02#0"
+    ],
+    "best": {
+      "lru-evict": 5,
+      "cache-aside": 9,
+      "rush-hour": 1,
+      "ttl-fresh": 4
+    },
+    "seen": [
+      "L02-S03",
+      "L04-S05",
+      "L07-S02",
+      "L09-S03"
+    ]
+  },
+  "mergedFrom": [
+    3,
+    4
+  ],
+  "mergedCode": "SM1-eyJiZXN0Ijp7ImNhY2hlLWFzaWRlIjo5LCJscnUtZXZpY3QiOjUsInJ1c2gtaG91ciI6MSwidHRsLWZyZXNoIjo0fSwiZG9uZSI6WyJMMDItUzAzIzAiLCJMMDQtUzA1IzAiLCJMMDctUzAyIzAiXSwic2VlbiI6WyJMMDItUzAzIiwiTDA0LVMwNSIsIkwwNy1TMDIiLCJMMDktUzAzIl0sInYiOjF9-6522671f",
+  "rejects": [
+    {
+      "name": "wrong checksum",
+      "code": "SM1-eyJiZXN0Ijp7ImNhY2hlLWFzaWRlIjo5LCJscnUtZXZpY3QiOjMsInJ1c2gtaG91ciI6MX0sImRvbmUiOlsiTDA0LVMwNSMwIiwiTDA3LVMwMiMwIl0sInNlZW4iOlsiTDA0LVMwNSIsIkwwNy1TMDIiLCJMMDktUzAzIl0sInYiOjF9-00000000",
+      "error": "checksum",
+      "reason": "the checksum does not match the bytes"
+    },
+    {
+      "name": "wrong prefix",
+      "code": "SMX-eyJiZXN0Ijp7ImNhY2hlLWFzaWRlIjo5LCJscnUtZXZpY3QiOjMsInJ1c2gtaG91ciI6MX0sImRvbmUiOlsiTDA0LVMwNSMwIiwiTDA3LVMwMiMwIl0sInNlZW4iOlsiTDA0LVMwNSIsIkwwNy1TMDIiLCJMMDktUzAzIl0sInYiOjF9-384ca4c8",
+      "error": "prefix",
+      "reason": "the code does not start with SM1-"
+    },
+    {
+      "name": "another game",
+      "code": "AB1-eyJhbnN3ZXJzIjp7fSwiYmVzdCI6e30sImRvbmUiOlsiUzAwMSJdLCJ2IjoxfQ-c2859804",
+      "error": "prefix",
+      "reason": "a code of a different game"
+    },
+    {
+      "name": "empty",
+      "code": "",
+      "error": "prefix",
+      "reason": "there is nothing to read"
+    },
+    {
+      "name": "truncated",
+      "code": "SM1-eyJiZXN0Ijp7ImNhY2hlLWFzaWRlIjo5LCJscnUtZXZpY3QiOjMsInJ1c2gtaG91ciI6MX0sImRvbmUiOlsiTDA0LVMwNSMwIiwiTDA3LVMwMiMwIl0sInNlZW4iOlsiTDA0LVMwNSIsIkwwNy1TMDIiLCJMMDktUzAzIl0sInYiOjF9-384",
+      "error": "encoding",
+      "reason": "the end is missing, so the checksum is not 8 hex digits"
+    },
+    {
+      "name": "wrong shape",
+      "code": "SM1-eyJiZXN0Ijp7fSwiZG9uZSI6IkwwMS1TMDEjMCIsInNlZW4iOltdLCJ2IjoxfQ-e66f122a",
+      "error": "shape",
+      "reason": "done is not a list, although the checksum is valid"
+    },
+    {
+      "name": "best out of range",
+      "code": "SM1-eyJiZXN0Ijp7ImxydS1ldmljdCI6MTB9LCJkb25lIjpbXSwic2VlbiI6W10sInYiOjF9-12e844b1",
+      "error": "shape",
+      "reason": "best holds integers 1 to 9"
+    },
+    {
+      "name": "__proto__ key",
+      "code": "SM1-eyJfX3Byb3RvX18iOnsiZG9uZSI6W119LCJiZXN0Ijp7fSwiZG9uZSI6W10sInNlZW4iOltdLCJ2IjoxfQ-780d49cc",
+      "error": "shape",
+      "reason": "the payload has a key that is not part of the format"
+    },
+    {
+      "name": "__proto__ in best",
+      "code": "SM1-eyJiZXN0Ijp7Il9fcHJvdG9fXyI6Mn0sImRvbmUiOltdLCJzZWVuIjpbXSwidiI6MX0-4a2f84f2",
+      "error": "shape",
+      "reason": "__proto__ is not a family name"
+    },
+    {
+      "name": "newer version",
+      "code": "SM1-eyJiZXN0Ijp7fSwiZG9uZSI6W10sInNlZW4iOltdLCJ2IjoyfQ-12a3d03d",
+      "error": "future",
+      "reason": "made by a newer version of the game"
+    }
+  ]
+}

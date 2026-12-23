@@ -1,0 +1,9 @@
+{
+ "samples": [
+  { "case": "sg-lock-still-many-reads", "answer": { "reads": 3, "waits": 5, "old": 0 }, "correct": true },
+  { "case": "sg-serve-stale-same-burst", "answer": { "reads": 1, "waits": 0, "old": 5 }, "correct": true },
+  { "case": "sg-lock-still-many-reads", "answer": { "reads": 1, "waits": 5, "old": 0 }, "correct": false },
+  { "case": "sg-arrives-at-refill", "answer": { "reads": 4, "waits": 4, "old": 0 }, "correct": false },
+  { "case": "sg-wait-equals-limit", "answer": { "reads": 2, "waits": 4, "old": 0 }, "correct": false }
+ ]
+}

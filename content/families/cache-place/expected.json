@@ -1,0 +1,13 @@
+{
+ "family": "cache-place",
+ "answers": [
+  {"id": "cp-basic", "answer": {"edge": "t1", "data": "t2", "device": "t4"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t3"},
+  {"id": "cp-no-store", "answer": {"device": "t1", "edge": "t3", "data": "t4"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t2"},
+  {"id": "cp-private-at-edge", "answer": {"device": "t1", "edge": "t2", "data": "t3"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t4"},
+  {"id": "cp-one-time-code", "answer": {"data": "t2", "device": "t3", "edge": "t4"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t1"},
+  {"id": "cp-medical", "answer": {"data": "t1", "edge": "t2", "device": "t4"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t3"},
+  {"id": "cp-row-first", "answer": {"data": "t1", "device": "t2", "edge": "t3"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t4"},
+  {"id": "cp-public-last", "answer": {"device": "t2", "data": "t3", "edge": "t4"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t1"},
+  {"id": "cp-private-last", "answer": {"edge": "t1", "data": "t3", "device": "t4"}, "rules": ["K402", "K403", "K404", "K1"], "notCached": "t2"}
+ ]
+}

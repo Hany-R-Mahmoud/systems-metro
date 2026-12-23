@@ -32,6 +32,7 @@ Worker worktrees `/.worktrees/b-board-<id>` on `b/<id>`, with the four links of 
 7. **Motion.** 120 to 220 ms, transform and opacity only, none under `prefers-reduced-motion: reduce`.
 8. **Colour is never the only signal.** Right and wrong in `reveal` use a tick or a cross as well.
 9. **Case text is data.** Always `textContent`, never `innerHTML`.
+    `mount` draws its first frame at once at the final size, with no entry animation, and measures with `clientWidth` and `offsetWidth`, because the shell scales the area on Start.
 10. **Destroy** removes every listener, observer, timer and node the module added.
 11. **Errors.** A bad view throws an `Error` naming the family, the case id and the path. Never a blank board.
 12. **Answers.** `onSubmit` runs once per attempt: Run locks until the shell mounts again. Nothing on screen says which move is right before Run; an incomplete answer is not a hint either.

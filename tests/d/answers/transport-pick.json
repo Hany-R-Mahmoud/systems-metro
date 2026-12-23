@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"pick-mixed-office","answer":{"m1":"tcp","m2":"udp","m3":"udp","m4":"tcp","m5":"udp","m6":"tcp"},"correct":true},
+  {"case":"pick-boundary-one-receiver-skip","answer":{"m1":"udp","m2":"tcp","m3":"udp","m4":"tcp","m5":"udp","m6":"udp"},"correct":true},
+  {"case":"pick-boundary-one-receiver-skip","answer":{"m1":"tcp","m2":"tcp","m3":"udp","m4":"tcp","m5":"udp","m6":"tcp"},"correct":false},
+  {"case":"pick-tempting-important-sounding","answer":{"m1":"tcp","m2":"tcp","m3":"tcp","m4":"tcp","m5":"tcp","m6":"tcp"},"correct":false}
+ ]
+}

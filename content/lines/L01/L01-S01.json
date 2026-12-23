@@ -1,0 +1,76 @@
+{
+ "id": "L01-S01",
+ "card": {
+  "points": [
+   "DNS turns a name like example.com into the address your device needs before it can connect.",
+   "Your device asks a resolver, which does the legwork and returns the final answer.",
+   "With nothing cached, the resolver asks a root server, then a .com server, then the domain's own server.",
+   "The first two only point onward. The domain's own server holds the address.",
+   "The resolver keeps what it learns until the time to live (TTL) runs out, and starts from the closest server it still knows.",
+   "An old record is no help. A cached entry counts only while it still has time left."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "dev",
+     "piece": "client",
+     "label": "Your device"
+    },
+    {
+     "id": "res",
+     "piece": "dns",
+     "label": "Resolver"
+    },
+    {
+     "id": "root",
+     "piece": "dns",
+     "label": "Root server"
+    },
+    {
+     "id": "tld",
+     "piece": "dns",
+     "label": ".com server"
+    },
+    {
+     "id": "auth",
+     "piece": "dns",
+     "label": "Domain server"
+    }
+   ],
+   "links": [
+    {
+     "from": "dev",
+     "to": "res",
+     "label": "name?"
+    },
+    {
+     "from": "res",
+     "to": "root",
+     "label": "1. ask"
+    },
+    {
+     "from": "res",
+     "to": "tld",
+     "label": "2. ask"
+    },
+    {
+     "from": "res",
+     "to": "auth",
+     "label": "3. ask"
+    }
+   ]
+  },
+  "rules": [
+   "K101",
+   "K102",
+   "K103"
+  ]
+ },
+ "steps": [
+  {
+   "family": "dns-lookup",
+   "tag": "dns-lookup",
+   "required": true
+  }
+ ]
+}

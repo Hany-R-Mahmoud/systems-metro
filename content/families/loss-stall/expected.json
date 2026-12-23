@@ -1,0 +1,16 @@
+{
+ "family": "loss-stall",
+ "answers": [
+  {"id":"loss-01","answer":["app","style"],"free":["logo"],"rule":"K119"},
+  {"id":"loss-02-same-on-h3","answer":["style"],"free":["logo","app"],"rule":"K120"},
+  {"id":"loss-03-boundary-just-before","answer":["app","style"],"free":["logo"],"rule":"K119"},
+  {"id":"loss-04-two-connections","answer":["app","font"],"free":["logo","style","menu","photo"],"rule":"K118"},
+  {"id":"loss-05","answer":["logo","menu"],"free":["app","style"],"rule":"K118"},
+  {"id":"loss-06","answer":["logo","app","style"],"free":["menu","data"],"rule":"K118"},
+  {"id":"loss-07-streams-share-tcp","answer":["app","logo","menu"],"free":["style"],"rule":"K119"},
+  {"id":"loss-08-two-lost","answer":["app","menu"],"free":["logo","style"],"rule":"K120"},
+  {"id":"loss-09","answer":["app"],"free":["logo","style"],"rule":"K120"},
+  {"id":"loss-10-last-packet","answer":["app"],"free":["logo","style","menu"],"rule":"K119"},
+  {"id":"loss-11","answer":["logo"],"free":["app","style","menu"],"rule":"K120"}
+ ]
+}

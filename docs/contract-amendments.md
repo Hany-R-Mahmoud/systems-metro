@@ -33,3 +33,40 @@ All four leads found the same gap: an answer key can hold several facts, a templ
 1. **First case of a step.** A step in a station file may carry an optional `first`: the id of the case in that family's `cases.json` to play first. Without it the first case in the file plays first. Whoever writes the station sets it when the file's first case is a poor opener. L04-S05 carries `"first": "lru-02"`.
 2. **A passing build for every `build` family.** Each `build` family's `solve.js` also exports `accepts(c)`: a list with at least one build that passes `judge(c, answer)`. Judging still goes through the family's `judge`; `accepts` is there so the test hook and the journeys can finish a build station. Lead C's unit checks prove every entry passes.
 3. **Generated game content.** `node systems-metro/tools/build.mjs` (lead A) writes `systems-metro/game/content/` and `systems-metro/game/sw.js`. Only the dispatcher commits these two paths, on `main`, after a merge that changes `/content/` or the tool itself. Leads run the tool freely but never commit its output; no lead branch tracks those paths. The tool is deterministic: the same input gives byte-equal output, with no dates or random values, so a second run changes nothing. This starts when the tool reaches `main`.
+
+## Amendment 4, 2026-12-23, after the owner's concept verdict
+
+The owner approved the concept at `9582754` with the words "اعتمد الثلاثة": the title "Systems Metro" is final, the card is the station's sign and its diagram becomes the board, and some stations get a second step that asks the player to cause an outcome. `systems-metro/design/concept.md` (lead A) is the reference for how these look and feel.
+
+1. **Cause steps.** A station may have a second step that gives an outcome and asks the player to cause it. It is an ordinary entry in the station's `steps`, after the call step, with `"required": true`.
+   1. Only where the rule has something the player can change to move the outcome: eviction, expiry, limits, counts, timeouts and the like. Stations about a plain fact, a name or a fixed order keep one step. `build` stations keep one step.
+   2. Several answers can be right, so the family's `solve.js` exports `judge(c, answer)`, and `accepts(c)` with at least one right answer.
+   3. The goal must fail for the tempting wrong belief: a player who holds it cannot pass. A setting pushed to its largest or smallest allowed value must not always pass either; where it would, the case adds a second limit that makes it fail.
+   4. Oracle: the Python oracle judges too. It reads cases with answers and prints right or wrong for each. The check tool compares it with `judge` on every `accepts(c)` entry, on the answer the tempting belief gives, and on the extreme settings.
+   5. A cause step for a gold family is a family of its own, named `<family>-cause`, so the gold files stay byte-equal to `data/`. For other families lead D chooses a family of its own or a `tag` inside the same family.
+2. **Replay after Run.** A family's `solve.js` may export `replay(c, answer)`: a list of frames `{ at, holds, note }` (position in the strip, what is held after it, one short line). The template plays them after Run and before the ruling, with Step and Skip, and shows a still table when reduced motion is on. The shell shows the ruling only when the template says the replay has ended. Lead B fixes the exact frame fields, the template input for a cause step (a tray or row of slots for the player's own entries) and the replay-ended signal in the next version of `docs/template-views.md`; that file stays the authority. A family without `replay` goes straight to the ruling.
+3. **Harder cases on a revisit.** `generate(seed, tag, level)` takes an optional `level`: 0 or missing for a retry, 1 when the player reopens a finished station. At level 1 the case is harder than the station's first case: a limit changes as well as the values, and for `build` families one target is tighter or the load is higher. A family that has nothing to tighten may ignore `level`. The shell passes it.
+4. **Card into board.** The card draws its diagram with `mountBoard` and `interactive: false`; on Start the same diagram becomes the play board. Leads A and B agree the hand-over in `docs/template-views.md`.
+5. **Scope note.** Lead D lists the stations that get a cause step in `docs/plan-d.md` and reports the count. Cause steps come after a line's call steps pass review, never before.
+
+## Amendment 5, 2026-12-23, second image batch
+
+The owner found the first 19 images too few and shown in too few places, and chose a second batch of 154 images ("الكبيرة 154 صورة"). The prompts and the full file list are in the package: `visual-assets-prompt-2.md`, beside `visual-assets-prompt.md`. Lead A wires them; no other lead has work from this amendment.
+
+| Files | Count | Shown |
+|---|---|---|
+| `station-L<nn>-S<nn>` | 114 | On the station's sign (the card) and beside the station's name in the line's station list |
+| `line-banner-<nn>` | 13 | A 3:1 strip at the top of the line's page |
+| `line-end-<nn>` | 13 | The line complete card of that line |
+| `conductor-wave`, `-point`, `-cheer`, `-oops`, `-think`, `-rest` | 6 | Welcome; how-to panels; ruling when right; ruling when wrong; empty and loading states; offline screen and install prompt |
+| `play-workshop`, `play-journey` | 2 | Opening card of a Diagram Workshop or Request Journey challenge |
+| `howto-1`, `howto-2`, `howto-3` | 3 | Three how-to-play panels on the first visit, reachable again from the menu |
+| `network-complete` | 1 | Card shown when all thirteen lines are finished |
+| `offline`, `empty` | 2 | First open without a connection; empty states |
+
+1. **Missing pictures never show a grey shape here.** A batch 2 picture that has not arrived leaves no slot at all, and the screen lays out as if the slot did not exist. Fallbacks: `line-end-<nn>` falls back to `line-end`; `play-workshop` and `play-journey` fall back to the line's picture. Grey shapes stay only for the first 19. Batch 2 is never a blocker for a gate or for the full verification.
+2. **Where pictures may not go.** Nothing sits behind the work board, and nothing is drawn over a picture. The Conductor appears beside a ruling only after the replay has ended, never during an attempt, and never gives a hint.
+3. **Sizes.** The dispatcher converts and commits: station pictures 512×512, poses 768×768, cards 1200×900, banners cropped from the middle to 1536×512, all WebP in `systems-metro/game/art/` under the same names. Originals go to `assets/owner/`. The dispatcher then runs the build tool, which writes the picture list.
+4. **Words for pictures.** Every picture here is decoration: empty `alt`. The station's name and the ruling's words carry the meaning.
+5. **Offline.** The first 19 pictures, the poses and the how-to panels are saved at install. Station pictures, banners and line-end cards are saved when their line is first opened, so the install stays small.
+6. **Data-driven.** Pictures are found by file name from the picture list; a station's picture is `station-<station id>`. No station file names a picture.
