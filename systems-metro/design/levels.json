@@ -1,60 +1,45 @@
 {
   "version": 1,
-  "sessionMinutes": 4,
   "beats": [
     {
-      "id": "opening",
+      "id": "first-try",
       "kind": "teach",
       "intendedDifficulty": 1,
       "newConcepts": [
-        "Wire identity",
-        "Adjacent crossings"
+        "Reading a station sign",
+        "Calling the outcome before Run"
       ],
       "rules": [
-        "K1"
-      ]
+        "K6"
+      ],
+      "goal": "Open a station card, then call which key leaves a full cache."
     },
     {
-      "id": "transfer",
+      "id": "retry",
       "kind": "practise",
       "intendedDifficulty": 2,
       "newConcepts": [
-        "Marks between bays"
+        "A new case on Retry"
       ],
       "rules": [
-        "K1"
-      ]
+        "K6"
+      ],
+      "goal": "Use the same rule on a case not seen before."
     },
     {
-      "id": "dispatch",
+      "id": "build",
       "kind": "climax",
       "intendedDifficulty": 4,
-      "newConcepts": [],
+      "newConcepts": [
+        "Build Under Load targets"
+      ],
       "rules": [
-        "K1"
-      ]
+        "K9",
+        "K10",
+        "K11",
+        "K12"
+      ],
+      "goal": "Add a cache and database nodes until every target holds, then run."
     }
-  ],
-  "turnPressure": {
-    "turnPath": [
-      "turn"
-    ],
-    "pressurePath": [
-      "pressure"
-    ],
-    "checkpoints": [
-      {
-        "turn": 0,
-        "intendedDifficulty": 1
-      },
-      {
-        "turn": 5,
-        "intendedDifficulty": 2
-      },
-      {
-        "turn": 13,
-        "intendedDifficulty": 4
-      }
-    ]
-  }
+  ]
 }
