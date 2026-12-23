@@ -1,0 +1,14 @@
+{
+ "family": "commit-path",
+ "replay": "A fixed set of facts: a seed varies the mode, the priority order and which followers are down.",
+ "cases": [
+  {"id":"path-first-listed-up","tag":"commit-path","rules":["K606","K607"],"ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"sync","priority":["f2","f3","f1"],"down":[],"board":{"priority":"F2, then F3, then F1","down":"none","tags":{}}},
+  {"id":"path-first-listed-down","tag":"commit-path","rules":["K606","K607"],"note":"Boundary: the first follower on the list is down.","ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"sync","priority":["f2","f3","f1"],"down":["f2"],"board":{"priority":"F2, then F3, then F1","down":"F2","tags":{"f2":"down"}}},
+  {"id":"path-async-no-wait","tag":"commit-path","rules":["K605"],"note":"Tempting mistake: what the mode means for the walk.","ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"async","priority":["f1","f2","f3"],"down":[],"board":{"priority":"F1, then F2, then F3","down":"none","tags":{}}},
+  {"id":"path-two-down","tag":"commit-path","rules":["K606","K607"],"ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"sync","priority":["f3","f1","f2"],"down":["f1","f3"],"board":{"priority":"F3, then F1, then F2","down":"F1 and F3","tags":{"f1":"down","f3":"down"}}},
+  {"id":"path-lower-one-down","tag":"commit-path","rules":["K606","K607"],"ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"sync","priority":["f3","f1","f2"],"down":["f1"],"board":{"priority":"F3, then F1, then F2","down":"F1","tags":{"f1":"down"}}},
+  {"id":"path-list-not-number","tag":"commit-path","rules":["K606","K607"],"ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"sync","priority":["f3","f2","f1"],"down":[],"board":{"priority":"F3, then F2, then F1","down":"none","tags":{}}},
+  {"id":"path-async-one-down","tag":"commit-path","rules":["K605"],"ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"async","priority":["f2","f1","f3"],"down":["f2"],"board":{"priority":"F2, then F1, then F3","down":"F2","tags":{"f2":"down"}}},
+  {"id":"path-next-on-list","tag":"commit-path","rules":["K606","K607"],"ask":"Walk the write until the client hears OK. Visit only what the leader waits for.","mode":"sync","priority":["f2","f1","f3"],"down":["f2"],"board":{"priority":"F2, then F1, then F3","down":"F2","tags":{"f2":"down"}}}
+ ]
+}

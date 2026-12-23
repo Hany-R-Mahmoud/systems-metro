@@ -1,0 +1,152 @@
+{
+ "family": "wal-commit",
+ "replay": "A seed varies the commit mode and the times of the flush, the page write and the crash.",
+ "cases": [
+  {
+   "id": "wal-commit-01",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K527",
+    "K528"
+   ],
+   "mode": "sync",
+   "changeMs": 1,
+   "flushMs": 6,
+   "pageMs": 20,
+   "crashMs": 12
+  },
+  {
+   "id": "wal-commit-wc-saved-but-not-told",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K527",
+    "K528"
+   ],
+   "mode": "sync",
+   "changeMs": 1,
+   "flushMs": 6,
+   "pageMs": 20,
+   "crashMs": 7,
+   "note": "Boundary: the crash comes while the reply is still due."
+  },
+  {
+   "id": "wal-commit-wc-told-so-safe",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K529",
+    "K528"
+   ],
+   "mode": "async",
+   "changeMs": 1,
+   "flushMs": 9,
+   "pageMs": 20,
+   "crashMs": 5,
+   "note": "Tempting mistake: trusting the reply the client got."
+  },
+  {
+   "id": "wal-commit-wc-page-forces-flush",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K529",
+    "K528",
+    "K526"
+   ],
+   "mode": "async",
+   "changeMs": 1,
+   "flushMs": 15,
+   "pageMs": 8,
+   "crashMs": 30,
+   "note": "Boundary: the page writer is due before the log flush."
+  },
+  {
+   "id": "wal-commit-05",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K527",
+    "K528",
+    "K526"
+   ],
+   "mode": "sync",
+   "changeMs": 2,
+   "flushMs": 11,
+   "pageMs": 5,
+   "crashMs": 10
+  },
+  {
+   "id": "wal-commit-06",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K527",
+    "K528"
+   ],
+   "mode": "sync",
+   "changeMs": 1,
+   "flushMs": 9,
+   "pageMs": 18,
+   "crashMs": 6
+  },
+  {
+   "id": "wal-commit-07",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K529",
+    "K528"
+   ],
+   "mode": "async",
+   "changeMs": 2,
+   "flushMs": 7,
+   "pageMs": 16,
+   "crashMs": 25
+  },
+  {
+   "id": "wal-commit-08",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K529",
+    "K528"
+   ],
+   "mode": "async",
+   "changeMs": 3,
+   "flushMs": 12,
+   "pageMs": 19,
+   "crashMs": 4
+  },
+  {
+   "id": "wal-commit-09",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K527",
+    "K528",
+    "K526"
+   ],
+   "mode": "sync",
+   "changeMs": 1,
+   "flushMs": 14,
+   "pageMs": 6,
+   "crashMs": 7
+  },
+  {
+   "id": "wal-commit-10",
+   "tag": "wal-commit",
+   "ask": "Put what happens in order, through the restart, and end with what the row reads.",
+   "rules": [
+    "K529",
+    "K528"
+   ],
+   "mode": "async",
+   "changeMs": 1,
+   "flushMs": 8,
+   "pageMs": 15,
+   "crashMs": 10
+  }
+ ]
+}

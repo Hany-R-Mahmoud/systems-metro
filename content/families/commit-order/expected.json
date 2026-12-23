@@ -1,0 +1,14 @@
+{
+ "family": "commit-order",
+ "answers": [
+  {"id":"order-async","answer":["leader-save","ok","f-save","f-apply","read-old"],"rules":["K605","K608"],"times":{"leaderSave":4,"followerSave":20,"followerApply":50,"ok":6,"read":11}},
+  {"id":"order-on-apply-beats-ok","answer":["leader-save","f-save","f-apply","ok","read-new"],"rules":["K606","K608"],"times":{"leaderSave":4,"followerSave":30,"followerApply":38,"ok":53,"read":58}},
+  {"id":"order-on-still-old","answer":["leader-save","f-save","ok","f-apply","read-old"],"rules":["K606","K608"],"times":{"leaderSave":4,"followerSave":20,"followerApply":50,"ok":32,"read":37}},
+  {"id":"order-remote-apply","answer":["leader-save","f-save","f-apply","ok","read-new"],"rules":["K608"],"times":{"leaderSave":4,"followerSave":20,"followerApply":50,"ok":62,"read":67}},
+  {"id":"order-on-late-read","answer":["leader-save","f-save","ok","f-apply","read-new"],"rules":["K606","K608"],"times":{"leaderSave":4,"followerSave":20,"followerApply":50,"ok":32,"read":72}},
+  {"id":"order-async-late-read","answer":["leader-save","ok","f-save","f-apply","read-new"],"rules":["K605","K608"],"times":{"leaderSave":5,"followerSave":17,"followerApply":27,"ok":7,"read":47}},
+  {"id":"order-async-slow-reply","answer":["leader-save","f-save","ok","f-apply","read-old"],"rules":["K605","K608"],"times":{"leaderSave":4,"followerSave":9,"followerApply":39,"ok":24,"read":29}},
+  {"id":"order-remote-apply-instant-read","answer":["leader-save","f-save","f-apply","ok","read-new"],"rules":["K608"],"times":{"leaderSave":6,"followerSave":27,"followerApply":52,"ok":68,"read":69}},
+  {"id":"order-on-slow-apply","answer":["leader-save","f-save","ok","f-apply","read-old"],"rules":["K606","K608"],"times":{"leaderSave":8,"followerSave":16,"followerApply":56,"ok":23,"read":33}}
+ ]
+}

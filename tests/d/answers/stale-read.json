@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"stale-late-read-slow-follower","answer":{"r1":"new","r2":"new","r3":"old","r4":"old","r5":"old"},"correct":true},
+  {"case":"stale-just-before-lag","answer":{"r1":"old","r2":"new","r3":"old","r4":"new","r5":"new"},"correct":true},
+  {"case":"stale-late-read-slow-follower","answer":{"r1":"new","r2":"new","r3":"new","r4":"new","r5":"old"},"correct":false},
+  {"case":"stale-just-before-lag","answer":{"r1":"new","r2":"new","r3":"old","r4":"new","r5":"new"},"correct":false}
+ ]
+}

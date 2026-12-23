@@ -1,0 +1,13 @@
+{
+ "family": "scale-plans",
+ "answers": [
+  {"id":"plan-plain-failure","answer":["c","d"],"rules":["K601","K603"],"left":{"a":0,"b":200,"c":600,"d":800}},
+  {"id":"plan-exact-after-failure","answer":["c","f"],"rules":["K601","K603"],"left":{"a":0,"b":400,"c":600,"d":0,"e":200,"f":800}},
+  {"id":"plan-counts-every-machine","answer":["b"],"rules":["K601","K603"],"left":{"a":600,"b":900,"c":0,"d":300}},
+  {"id":"plan-short-outage-fine","answer":["a","c"],"rules":["K601","K603"],"left":{"a":600,"b":400,"c":500,"d":400}},
+  {"id":"plan-no-stop","answer":["b","e"],"rules":["K601","K602","K603"],"left":{"a":800,"b":600,"c":400,"d":1600,"e":800}},
+  {"id":"plan-session-one-machine","answer":["a","e"],"rules":["K601","K603","K604"],"left":{"a":1000,"b":750,"c":1000,"d":600,"e":750}},
+  {"id":"plan-failure-and-no-stop","answer":["b","d","e"],"rules":["K601","K602","K603"],"left":{"a":300,"b":450,"c":0,"d":750,"e":600}},
+  {"id":"plan-session-exact","answer":["a","d"],"rules":["K601","K603","K604"],"left":{"a":900,"b":1200,"c":800,"d":1200}}
+ ]
+}

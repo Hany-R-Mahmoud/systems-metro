@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"sr-01","answer":{"r1":35,"r2":35,"r3":50},"correct":true},
+  {"case":"sr-view-at-begin","answer":{"r1":35,"r2":35,"r3":35},"correct":true},
+  {"case":"sr-view-at-begin","answer":{"r1":20,"r2":20,"r3":20},"correct":false},
+  {"case":"sr-01","answer":{"r1":35,"r2":50,"r3":50},"correct":false}
+ ]
+}

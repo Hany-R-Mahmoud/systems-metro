@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"order-on-still-old","answer":["leader-save","f-save","ok","f-apply","read-old"],"correct":true},
+  {"case":"order-remote-apply","answer":["leader-save","f-save","f-apply","ok","read-new"],"correct":true},
+  {"case":"order-on-still-old","answer":["leader-save","f-save","ok","f-apply","read-new"],"correct":false},
+  {"case":"order-async","answer":["leader-save","f-save","ok","f-apply","read-old"],"correct":false}
+ ]
+}

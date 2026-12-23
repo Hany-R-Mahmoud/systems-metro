@@ -1,0 +1,74 @@
+{
+ "id": "L06-S02",
+ "card": {
+  "points": [
+   "Replication keeps copies of the data on follower machines, so it is not held in one place only.",
+   "Writes go to the leader, which passes a running record of its changes to each follower.",
+   "Asynchronous: the leader confirms without waiting, so a follower may be a little behind.",
+   "Synchronous: the confirmation waits until a chosen follower also has the change on disk.",
+   "With a priority list, the leader waits for the highest follower that is connected, and moves down if it drops.",
+   "The leader can be set to wait until a follower has saved a change, or longer, until that follower also shows it to readers."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "leader",
+     "piece": "database",
+     "label": "Leader"
+    },
+    {
+     "id": "f1",
+     "piece": "replica",
+     "label": "Follower 1"
+    },
+    {
+     "id": "f2",
+     "piece": "replica",
+     "label": "Follower 2"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "leader",
+     "label": "write"
+    },
+    {
+     "from": "leader",
+     "to": "f1",
+     "label": "waits"
+    },
+    {
+     "from": "leader",
+     "to": "f2",
+     "label": "later"
+    }
+   ]
+  },
+  "rules": [
+   "K605",
+   "K606",
+   "K607",
+   "K608"
+  ]
+ },
+ "steps": [
+  {
+   "family": "commit-path",
+   "tag": "commit-path",
+   "required": true,
+   "first": "path-first-listed-up"
+  },
+  {
+   "family": "commit-order",
+   "tag": "commit-order",
+   "required": true,
+   "first": "order-async"
+  }
+ ]
+}

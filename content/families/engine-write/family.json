@@ -1,0 +1,49 @@
+{
+ "family": "engine-write",
+ "template": "dial",
+ "rules": [
+  "K518",
+  "K519"
+ ],
+ "replay": "A seed varies the number of writes and how many the memory table holds.",
+ "levels": "The writes end one short of or one over a whole number of memory tables.",
+ "view": {
+  "facts": [
+   {
+    "label": "Writes",
+    "value": "{$.writes}, each to a different key and leaf page"
+   },
+   {
+    "label": "Memory table",
+    "value": "written out when it holds {$.memtableHolds}"
+   },
+   {
+    "label": "Not counted",
+    "value": "log appends"
+   }
+  ],
+  "dials": [
+   {
+    "id": "pages",
+    "label": "B-tree page writes",
+    "min": 0,
+    "max": 60,
+    "start": 50
+   },
+   {
+    "id": "files",
+    "label": "New LSM files",
+    "min": 0,
+    "max": 60,
+    "start": 50
+   },
+   {
+    "id": "left",
+    "label": "Left in memory",
+    "min": 0,
+    "max": 60,
+    "start": 50
+   }
+  ]
+ }
+}
