@@ -47,6 +47,8 @@
 /* Shape carries the state as well as colour: triangle for not met, circle for met. */
 .bul-mark { width: 14px; height: 13px; background: var(--line-09); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .bul-ok .bul-mark { height: 14px; background: var(--line-03); clip-path: circle(50%); }
+.bul-meter.bul-off { border-color: var(--concrete); border-style: dashed; }
+.bul-off .bul-mark { height: 4px; background: var(--concrete); clip-path: none; }
 .bul-name { font-size: 13px; font-weight: 700; }
 .bul-state { order: 1; margin-left: auto; font-size: 13px; }
 .bul-numbers { font-size: 12px; overflow-wrap: anywhere; }
