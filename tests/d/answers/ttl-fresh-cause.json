@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "ttl-cause-01", "answer": { "lifetime": 21 }, "correct": true },
+  { "case": "ttl-cause-01", "answer": { "lifetime": 30 }, "correct": true },
+  { "case": "ttl-cause-01", "answer": { "lifetime": 10 }, "correct": false },
+  { "case": "ttl-cause-01", "answer": { "lifetime": 31 }, "correct": false },
+  { "case": "ttl-cause-02", "answer": { "lifetime": 25 }, "correct": true },
+  { "case": "ttl-cause-02", "answer": { "lifetime": 24 }, "correct": false }
+ ]
+}
