@@ -3,7 +3,7 @@ import { mountBoard } from '../../board/board.js';
 import { normalise } from '../../board/layout.js';
 import { pieceSvg } from '../../icons/pieces.js';
 import { bindView, plain } from '../answer.js';
-import { makeMover } from '../drag.js';
+import { makeMover, scrollerOf } from '../drag.js';
 import { markIcon, mountFrame } from '../frame.js';
 import { addStrings, text } from '../strings.js';
 
@@ -179,7 +179,12 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     const next = snapshot();
     const why = put(next, part, id);
     if (why) return refuse(part, why, id);
+    const top = () => sources.get(id).getBoundingClientRect().top;
+    const was = top();
     commit(next, { part, index: next[part].length - 1 });
+    // a tray above the cards may have grown: the screen keeps the tapped card under the finger
+    const screen = scrollerOf(root);
+    if (screen) screen.scrollTop += top() - was;
     frame.announce(text('mark.added', { name: nameOf(id), tray: parts[part].label }));
   }
 
@@ -371,6 +376,15 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     }
   }
 
+  /** A tray that scrolls inside itself shows its newest card; the screen is not moved. */
+  function show(node) {
+    const box = node && scrollerOf(node);
+    if (!box || box === root || !root.contains(box)) return;
+    const at = node.getBoundingClientRect();
+    const view = box.getBoundingClientRect();
+    box.scrollTop += Math.max(0, at.bottom - view.bottom) || Math.min(0, at.top - view.top);
+  }
+
   function draw(fresh) {
     if (tiles) drawTrays(fresh);
     else drawBoard();
@@ -380,7 +394,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     });
     frame.setUndo(history.length && parts.some((p) => p.ordered) ? undo : null);
     mover?.refresh();
-    if (fresh && tiles) trays[fresh.part].row.children[fresh.index]?.scrollIntoView({ block: 'nearest' });
+    if (fresh && tiles) show(trays[fresh.part].row.children[fresh.index]);
   }
 
   if (tiles) {

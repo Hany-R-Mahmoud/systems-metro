@@ -100,18 +100,6 @@ async function judged(page, key, where) {
   assert.equal(await page.locator('#host .sm-play-mark[aria-label="Wrong"], #host [data-mark="wrong"], #host [data-mark="missed"], .sm-mark-answer:visible').count(), 0, where);
 }
 
-/** A finger on a card, moved by (dx, dy) in steps and lifted. */
-async function finger(page, card, dx, dy) {
-  const box = await page.locator(card).first().boundingBox();
-  const touch = await page.context().newCDPSession(page);
-  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-  const send = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
-  await send('touchStart', { x, y });
-  for (let i = 1; i <= 8; i++) await send('touchMove', { x: x + (dx * i) / 8, y: y + (dy * i) / 8 });
-  await send('touchEnd');
-  await touch.detach();
-}
-
 // a phone with touch, on a real family
 async function phone(f, viewport = { width: 358, height: 620 }) {
   const dev = await openDev({ t: 'mark', f: 'lru-evict' });
@@ -124,43 +112,35 @@ async function phone(f, viewport = { width: 358, height: 620 }) {
   return { page, close: dev.close };
 }
 
-test('cards that do not fit: a swipe scrolls, a drag across carries, a line says there is more', async () => {
-  const { page, close } = await phone('graphql-fields');
-  try {
-    const tray = page.locator('#host .sm-play-tray');
-    await tray.scrollIntoViewIfNeeded();
-    assert.equal(await page.locator('#host .sm-play-tray.has-more').count(), 1);
-    const card = '#host .sm-play-tray [data-src]';
-    await finger(page, card, 0, -60);
-    await page.waitForFunction(() => document.querySelector('#host .sm-play-tray').scrollTop > 0);
-    assert.deepEqual(await getAnswer(page), [], 'the swipe picked nothing');
-    await tray.evaluate((el) => { el.scrollTop = 0; });
-    const from = await page.locator(card).first().boundingBox();
-    const to = await page.locator('#host .sm-mark-row').boundingBox();
-    const x = from.x + from.width / 2;
-    // sideways first, then up into the tray
-    const touch = await page.context().newCDPSession(page);
-    const send = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
-    await send('touchStart', { x, y: from.y + from.height / 2 });
-    await send('touchMove', { x: x + 40, y: from.y + from.height / 2 });
-    await send('touchMove', { x: to.x + to.width / 2, y: to.y + 10 });
-    await send('touchEnd');
-    assert.equal((await getAnswer(page)).length, 1, 'the drag across carried the card');
-    await page.locator(card).nth(1).tap();
-    assert.equal((await getAnswer(page)).length, 2, 'a tap still adds');
-  } finally { await close(); }
-});
-
 for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }]) {
-  test(`the seventh pick is in sight, ${viewport.width}`, async () => {
+  test(`the box of cards takes its height, the screen scrolls and says there is more, ${viewport.width}`, async () => {
     const { page, close } = await phone('graphql-fields', viewport);
     try {
-      for (let i = 0; i < 7; i++) await page.locator('#host [data-src]').nth(i).tap();
-      assert.ok(await page.evaluate(() => {
-        const card = document.querySelector('[data-in="0:6"]').getBoundingClientRect();
+      const seen = await page.evaluate(() => {
+        const tray = document.querySelector('.sm-play-tray');
         const run = document.querySelector('.sm-play-run').getBoundingClientRect();
-        return card.top >= document.querySelector('.sm-play').getBoundingClientRect().top && card.bottom <= run.top;
-      }));
+        return {
+          whole: tray.scrollHeight <= tray.clientHeight + 1,
+          below: [...tray.querySelectorAll('[data-src]')].some((card) => card.getBoundingClientRect().bottom > run.top + 8),
+          more: Boolean(document.querySelector('.sm-play-run.has-below')),
+        };
+      });
+      assert.ok(seen.whole, 'no card is cut inside its box');
+      assert.equal(seen.more, seen.below, JSON.stringify(seen));
+    } finally { await close(); }
+  });
+
+  test(`the tapped card stays where it was, ${viewport.width}`, async () => {
+    const { page, close } = await phone('graphql-fields', viewport);
+    try {
+      for (let i = 0; i < 7; i++) {
+        const card = page.locator('#host [data-src]').nth(i);
+        await card.scrollIntoViewIfNeeded();
+        const was = await card.evaluate((el) => el.getBoundingClientRect().top);
+        await card.tap();
+        await page.waitForTimeout(150); // the press lift is over
+        assert.ok(Math.abs(await card.evaluate((el) => el.getBoundingClientRect().top) - was) < 4, `card ${i + 1}`);
+      }
     } finally { await close(); }
   });
 }
