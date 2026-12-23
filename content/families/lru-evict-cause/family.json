@@ -1,0 +1,21 @@
+{
+ "family": "lru-evict-cause",
+ "template": "mark",
+ "rules": ["K6"],
+ "replay": "A seed varies the room (3 or 4), the key letters, the reads that fill the cache and the key that must leave.",
+ "levels": "Room for 4 or 5, the first key read is not next to leave, and every added read is needed.",
+ "view": {
+  "facts": [{ "label": "Room for", "value": "{$.capacity} keys" }],
+  "strips": [{
+   "label": "Reads, first to last",
+   "items": { "$concat": [
+    { "$each": "$.before", "item": { "label": "$item" } },
+    { "$each": { "$range": "$.add" }, "item": { "entry": "$index" } },
+    { "$each": "$.after", "item": { "label": "$item" } }
+   ] }
+  }],
+  "items": { "$each": { "$unique": "$.before" }, "item": { "id": "$item", "label": "$item" } },
+  "parts": [{ "label": "Your reads", "ordered": true, "repeat": true, "max": "$.add" }],
+  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"], "named": "$.target" }
+ }
+}

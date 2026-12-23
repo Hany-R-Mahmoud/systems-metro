@@ -1,0 +1,14 @@
+{
+ "family": "snapshot-read",
+ "answers": [
+  {"id":"sr-01","answer":{"r1":35,"r2":35,"r3":50},"rules":["K513"]},
+  {"id":"sr-view-at-begin","answer":{"r1":35,"r2":35,"r3":35},"rules":["K513"]},
+  {"id":"sr-commit-before-first-read","answer":{"r1":55,"r2":55,"r3":55},"rules":["K513"]},
+  {"id":"sr-04","answer":{"r1":10,"r2":10,"r3":25},"rules":["K513"]},
+  {"id":"sr-05","answer":{"r1":60,"r2":60,"r3":60},"rules":["K513"]},
+  {"id":"sr-06","answer":{"r1":60,"r2":15,"r3":90},"rules":["K513"]},
+  {"id":"sr-07","answer":{"r1":33,"r2":44,"r3":44},"rules":["K513"]},
+  {"id":"sr-08","answer":{"r1":64,"r2":64,"r3":64},"rules":["K513"]},
+  {"id":"sr-09","answer":{"r1":25,"r2":25,"r3":25},"rules":["K513"]}
+ ]
+}

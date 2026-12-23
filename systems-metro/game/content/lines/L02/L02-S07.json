@@ -5,8 +5,7 @@
    "GraphQL lets the client say which fields it wants, so one request can fit one screen.",
    "The reply holds the fields the query names, nested the same way, and no others.",
    "A field that holds an object must say which of its own fields you want.",
-   "Plain values such as text and numbers end a branch: nothing is picked inside them.",
-   "Naming only a deep value's own name will not reach it, and values the screen never shows do not belong."
+   "Plain values such as text and numbers end a branch: nothing is picked inside them."
   ],
   "diagram": {
    "nodes": [

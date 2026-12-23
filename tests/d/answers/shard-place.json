@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"place-hash-by-key","answer":{"parts":[{"k1":"s2","k2":"s2","k3":"s2","k4":"s2"},{"k1":"s3","k2":"s1","k3":"s3","k4":"s1"}]},"correct":true},
+  {"case":"place-on-range-end","answer":{"parts":[{"k1":"s1","k2":"s2","k3":"s3","k4":"s3","k5":"s3"},{"k1":"s3","k2":"s1","k3":"s2","k4":"s1","k5":"s3"}]},"correct":true},
+  {"case":"place-hash-by-key","answer":{"parts":[{"k1":"s2","k2":"s2","k3":"s2","k4":"s2"},{"k1":"s2","k2":"s2","k3":"s2","k4":"s2"}]},"correct":false},
+  {"case":"place-on-range-end","answer":{"parts":[{"k1":"s2","k2":"s2","k3":"s3","k4":"s3","k5":"s3"},{"k1":"s3","k2":"s1","k3":"s2","k4":"s1","k5":"s3"}]},"correct":false}
+ ]
+}

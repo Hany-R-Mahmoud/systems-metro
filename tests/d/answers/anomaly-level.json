@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"al-01","answer":{"t1":"ru","t2":"rc","t3":"rr","t4":"se"},"correct":true},
+  {"case":"al-phantom-at-rr","answer":{"t1":"se","t2":"rr","t3":"ru","t4":"se","t5":"se"},"correct":true},
+  {"case":"al-phantom-at-rr","answer":{"t1":"rr","t2":"rr","t3":"ru","t4":"rr","t5":"se"},"correct":false},
+  {"case":"al-same-row-or-set","answer":{"t1":"rr","t2":"rr","t3":"rr","t4":"rr","t5":"rc"},"correct":false}
+ ]
+}

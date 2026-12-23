@@ -1,0 +1,15 @@
+{
+ "family": "index-pages",
+ "replay": "Vary the rows, the rows per page, the index levels and the matching rows.",
+ "cases": [
+  {"id":"ip-01","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":1000,"rowsPerPage":50,"levels":3,"matches":4},
+  {"id":"ip-equal","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":990,"rowsPerPage":50,"levels":3,"matches":17,"note":"Boundary: the two ways against each other at the edge of \"fewer\"."},
+  {"id":"ip-index-not-worth-it","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":300,"rowsPerPage":50,"levels":3,"matches":5,"note":"Tempting mistake: taking it that an index always reads less."},
+  {"id":"ip-04","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":1010,"rowsPerPage":100,"levels":2,"matches":8,"note":"A part-filled last page."},
+  {"id":"ip-05","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":5000,"rowsPerPage":80,"levels":4,"matches":40},
+  {"id":"ip-06","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":120,"rowsPerPage":50,"levels":2,"matches":2,"note":"A very small table."},
+  {"id":"ip-07","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":4000,"rowsPerPage":40,"levels":3,"matches":96},
+  {"id":"ip-08","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":2450,"rowsPerPage":100,"levels":3,"matches":23},
+  {"id":"ip-09","tag":"index-pages","rules":["K503","K504","K505"],"ask":"Set the pages each way reads. Is the index way the smaller one?","rows":800,"rowsPerPage":25,"levels":2,"matches":1}
+ ]
+}

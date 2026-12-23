@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"ic-01","answer":["n5","n3","n2"],"correct":true},
+  {"case":"ic-empty-customer","answer":["n2","n3","n4","n5"],"correct":true},
+  {"case":"ic-repeat-customer","answer":["n1","n2","n3","n4","n5","n6"],"correct":false},
+  {"case":"ic-empty-customer","answer":["n2","n3","n5"],"correct":false},
+  {"case":"ic-01","answer":["n2","n3","n4","n5"],"correct":false}
+ ]
+}

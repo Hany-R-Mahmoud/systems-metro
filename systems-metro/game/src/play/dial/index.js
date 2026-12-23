@@ -312,6 +312,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
+    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
     reveal(expected, result) {
       lock();
       const key = expected === undefined ? undefined : plain(expected);

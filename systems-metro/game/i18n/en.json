@@ -10,6 +10,7 @@
   "nav.map": "Map",
   "nav.menu": "Menu",
   "nav.install": "Install",
+  "nav.howto": "How to play",
 
   "title.about": "A metro map of how systems work. Read a station, then try it on a board.",
   "title.start": "Start",
@@ -63,6 +64,17 @@
   "ruling.no": "Not this time.",
   "ruling.unjudged": "Not judged yet.",
   "ruling.stationDone": "This station is done.",
+
+  "howto.read.title": "Read the sign",
+  "howto.read.text": "Each station opens with a short sign that states the rule.",
+  "howto.run.title": "Make your call, then press Run",
+  "howto.run.text": "Set your answer on the board and press Run when you are ready.",
+  "howto.watch.title": "Watch it play back",
+  "howto.watch.text": "The board shows what your call does and whether it holds.",
+  "howto.go": "Got it",
+
+  "network.title": "Network complete",
+  "network.words": "All {total} lines are done.",
 
   "lineend.title": "Line complete",
   "lineend.stations": "All {count} stations are done.",
