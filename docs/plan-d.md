@@ -32,7 +32,7 @@ Every worker of lead D follows this file. The contract (`data/contract.md`, `doc
 
 A family tests one decision. The player works it out from the case; never a memory quiz of worded options. Prefer cases with numbers, sequences, paths or states that a rule computes over fixed-fact sorting. Where a station is about classification, each item is a concrete situation and the rule decides its bin from a property the item states.
 
-**Views are lead B's language.** `docs/template-views.md` says how a `view` shows a case and how `view.expect` turns the output of `solve(c)` into the template's answer. Its limits are binding: 18 characters on nodes and tiles, 24 on bins and dials, `ask` at most 110, 3 to 8 order tiles, 3 to 8 sort items, 2 to 4 bins, 2 to 12 marks, 1 to 4 dials, at most 9 nodes, 6 facts, 2 strips of 12. Everything the player needs to decide is on the screen, through `facts`, `strips` or the diagram.
+**Views are lead B's language.** `docs/template-views.md` says how a `view` shows a case and how `view.expect` turns the output of `solve(c)` into the template's answer. Its limits are binding; read the latest version, on `main` or on `lead/b-board`. Everything the player needs to decide is on the screen, through `facts`, `strips` or the diagram.
 
 `cases.json`: `{ "family", "replay", "cases": [ { "id", "tag", "rules", "ask", ...inputs } ] }`. One tag per family, equal to the family name: a station that needs a different part of a topic gets its own family. `ask` is one short sentence that says what to do on the board. At least 8 cases, including the boundary and the tempting mistake; name those two in the case `id` or a `note`.
 
