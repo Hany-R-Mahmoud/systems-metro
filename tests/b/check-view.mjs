@@ -259,8 +259,10 @@ function problemsFor(family, c, keys) {
             : Number.isInteger(v);
           if (!good) say(`${where}.${dial.id} must be ${dial.decimals ? `a string with ${dial.decimals} decimals ($round)` : 'a whole number'}, got ${JSON.stringify(v)}`);
           else if (Number(v) < dial.min || Number(v) > dial.max) say(`${where}.${dial.id} ${v} is outside ${dial.min} to ${dial.max}`);
-          else if (Number(v) === Number(dial.start)) say(`${where}.${dial.id}: the start value is already the answer`);
+          else if (family.view.expect !== undefined && Number(v) === Number(dial.start)) say(`${where}.${dial.id}: the start value is already the answer`);
         }
+        // a cause step may leave one dial where it is, not all of them
+        if (family.view.expect === undefined && dials.length && dials.every((x) => Number(core[x.id]) === Number(x.start))) say(`${where}: the start values are already an answer`);
       }
       return undefined;
     });
