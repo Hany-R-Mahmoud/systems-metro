@@ -191,7 +191,8 @@ for (const size of Object.keys(SIZES)) {
       await submit(page);
       assert.equal((await readResult(page)).correct, false);
       const n = Object.keys(partsOf(spec.want)[0]).length;
-      assert.equal(await count(page, '.sm-play-mark[aria-label="Wrong"]'), n);
+      assert.equal(await count(page, '.sm-sort-item .sm-play-mark[aria-label="Wrong"]'), n);
+      assert.equal(await count(page, '.sm-play-stop .sm-play-mark[aria-label="Wrong"]'), Object.keys(spec.want.parts ?? []).length, 'every part stop is judged');
       assert.equal(await count(page, '.sm-sort-item small'), n, 'every wrong item names its bin');
       await shot('reveal');
       await clean(page, 'revealed');
@@ -224,3 +225,33 @@ test('the smallest phone area: every bin stays above the tray', () => withPage(C
   assert.deepEqual(bad, []);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/sort-five-short.png` });
 }));
+
+/** A finger on a card, moved by (dx, dy) in steps and lifted. */
+async function finger(page, card, dx, dy) {
+  const box = await page.locator(card).first().boundingBox();
+  const touch = await page.context().newCDPSession(page);
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const send = (type, at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] });
+  await send('touchStart', { x, y });
+  for (let i = 1; i <= 8; i++) await send('touchMove', { x: x + (dx * i) / 8, y: y + (dy * i) / 8 });
+  await send('touchEnd');
+  await touch.detach();
+}
+
+test('a sort tray with more cards than fit says so and scrolls by a swipe', async () => {
+  const dev = await openDev({ t: 'sort', f: 'sort-two' });
+  try {
+    const context = await dev.page.context().browser().newContext({ viewport: { width: 358, height: 620 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    const url = new URL(dev.page.url());
+    url.search = new URLSearchParams({ t: 'sort', f: 'bucket-gate', real: '1' });
+    await page.goto(url.href);
+    await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+    const tray = page.locator('#host .sm-play-tray');
+    await tray.scrollIntoViewIfNeeded();
+    assert.equal(await page.locator('#host .sm-play-tray.has-more').count(), 1);
+    await finger(page, '#host .sm-play-tray [data-ga-action^="item:"]', 0, -60);
+    await page.waitForFunction(() => document.querySelector('#host .sm-play-tray').scrollTop > 0);
+    assert.equal(await page.locator('.sm-play-picked').count(), 0, 'the swipe picked nothing');
+  } finally { await dev.close(); }
+});

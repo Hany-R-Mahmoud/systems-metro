@@ -7,6 +7,7 @@
 .sm-trace-stop + .sm-trace-stop::before { content: ''; position: absolute; left: -12px; width: 10px; height: 3px; background: var(--ink); }
 .sm-trace-num { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 3px; border: 2px solid var(--ink); border-radius: 10px; }
 .sm-trace-stop.is-missed { border: 2px dashed var(--ink); }
+.sm-trace .sm-play-stop > .sm-play-mark { position: absolute; top: 0; right: 0; padding: 1px; border-radius: 50%; background: var(--paper); }
 
 /* the Undo keeps its place while hidden, so the board does not jump after the first move */
 .sm-play.sm-trace .sm-play-undo[hidden] { display: block; visibility: hidden; }
@@ -21,12 +22,17 @@
 .sm-trace .sm-play-ghost::after { content: ''; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; box-sizing: border-box; margin: -14px 0 0 -14px; border: 3px solid var(--ink); border-radius: 50%; background: var(--line); box-shadow: 0 0 0 3px var(--tile); }
 
 @media (max-width: 700px) {
-  /* two lines of stops: a longer walk scrolls here and the board keeps its size */
-  .sm-trace:not(.is-revealed) .sm-trace-walks { height: 76px; overflow: auto; }
+  /* four lines of stops: a longer walk scrolls here and the board keeps its size */
+  .sm-trace:not(.is-revealed) .sm-trace-walks { height: 124px; overflow: auto; }
 }
 
 @media (max-width: 700px) {
   .sm-play.sm-trace:not(.is-replay) > .sm-play-work { min-height: 340px; }
   /* on a phone Undo stands beside the sticky Run, as everywhere: no held place */
   .sm-play.sm-trace:not(.is-replay) .sm-play-undo[hidden] { display: none; }
+}
+
+/* the screen scrolls on a phone, so the walk keeps its own height: a short phone must not squeeze it to nothing */
+@media (max-width: 700px) {
+  .sm-play.sm-trace:not(.is-replay) { grid-template-rows: auto minmax(min-content, 1fr) max-content; }
 }

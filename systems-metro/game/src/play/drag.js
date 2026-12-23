@@ -2,7 +2,9 @@
 // Sources and targets should be <button>s, so Enter and Space arrive as clicks.
 // Ids are per element ('tray:cdn', 'slot:s1', 'seq:2'). An `external` element is a board node: the mover
 // only drags from it or drops on it; its taps and keys are the board's, passed on with press(id).
-import { text } from './strings.js';
+import { addStrings, text } from './strings.js';
+
+addStrings({ 'play.more': 'More below' });
 
 const SLOP = 6; // px a pointer may wander and still be a tap
 const EDGE = { top: 48, bottom: 96 }; // how near an edge a carried piece scrolls; the foot also holds the sticky Run
@@ -21,11 +23,12 @@ export function scrollerOf(node) {
  *   onDrop: (sourceId: string, targetId: string | null) => void,
  *   onPick?: (sourceId: string | null) => void,
  *   onBack?: () => void,
- *   announce?: (message: string) => void }} options
+ *   announce?: (message: string) => void,
+ *   scrolls?: HTMLElement[] }} options `scrolls`: boxes of cards that may hold more than fit
  *   A null target means put back. Arrows move inside a group: the nearest `[data-group]`, else the parent element.
  *   `onBack` answers Backspace (remove the last item).
  */
-export function makeMover({ root, sources, targets, onDrop, onPick, onBack, announce }) {
+export function makeMover({ root, sources, targets, onDrop, onPick, onBack, announce, scrolls = [] }) {
   let held = null;
   let drag = null;
   let swallowClick = false;
@@ -119,6 +122,32 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     announce?.(text('play.picked', { name: nameOf(source.el) }));
   }
 
+  // Says where cards are cut off: at the foot of their own box, or over Run when the whole screen scrolls.
+  // In a box that scrolls itself, `is-scrolling` also gives a swipe along it to the browser (template CSS).
+  function more() {
+    const run = root.querySelector('.sm-play-run');
+    let below = false;
+    for (const box of scrolls) {
+      const own = box.scrollHeight - box.clientHeight > 16; // less than that is padding, not a card
+      box.dataset.more = text('play.more');
+      box.classList.toggle('is-scrolling', own);
+      box.classList.toggle('has-more', own && box.scrollTop + box.clientHeight < box.scrollHeight - 4);
+      if (!own && run && scrollerOf(box.parentElement)) {
+        const foot = run.getBoundingClientRect().top + 8;
+        below ||= [...box.querySelectorAll('button')].some((card) => card.getBoundingClientRect().bottom > foot);
+      }
+    }
+    if (!run || !scrolls.length) return;
+    run.dataset.more = text('play.more');
+    run.classList.toggle('has-below', below);
+  }
+  const sized = new ResizeObserver(more);
+  if (scrolls.length) {
+    for (const el of [root, ...scrolls]) sized.observe(el);
+    // any scroller: the box itself, the screen, or the shell's board around it
+    window.addEventListener('scroll', more, { capture: true, passive: true, signal: abort.signal });
+  }
+
   // runs every frame of a drag, so a piece held still at an edge keeps the scroller moving
   function edgeScroll() {
     if (!drag?.ghost) return;
@@ -147,7 +176,8 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     if (drag || e.button !== 0 || !e.isPrimary) return;
     const source = hit(sources(), e.target);
     if (!source || off(source.el)) return;
-    drag = { id: source.id, el: source.el, x: e.clientX, y: e.clientY, pointerId: e.pointerId, ghost: null };
+    const swipe = e.pointerType !== 'mouse' && Boolean(source.el.closest('.is-scrolling'));
+    drag = { id: source.id, el: source.el, x: e.clientX, y: e.clientY, pointerId: e.pointerId, ghost: null, swipe };
   });
 
   on('pointermove', (e) => {
@@ -156,6 +186,8 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     const dy = e.clientY - drag.y;
     if (!drag.ghost) {
       if (Math.hypot(dx, dy) < SLOP) return;
+      // along a box that scrolls, a finger is scrolling it; only a drag across carries the card
+      if (drag.swipe && Math.abs(dy) >= Math.abs(dx)) return endDrag();
       const box = drag.el.getBoundingClientRect();
       drag.el.setPointerCapture(e.pointerId);
       setHeld(drag.id);
@@ -241,6 +273,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     if (held !== null && !sources().some((s) => s.id === held)) held = null;
     roving(document.activeElement);
     paint();
+    more();
   }
 
   refresh();
@@ -253,6 +286,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     destroy() {
       endDrag();
       abort.abort();
+      sized.disconnect();
       held = null;
       paint();
       for (const el of painted) el.classList.remove('sm-play-source');
