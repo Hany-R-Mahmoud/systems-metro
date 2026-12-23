@@ -1,0 +1,176 @@
+{
+ "family": "rush-shortener",
+ "template": "build",
+ "rules": [
+  "K10",
+  "K11",
+  "K1304",
+  "K1319"
+ ],
+ "replay": "A seed changes the redirect and new-link rates, part speeds and costs, the hit ratio, targets and build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Redirects",
+    "path": "$.scenario.readsPerSecond",
+    "unit": "req/s"
+   },
+   {
+    "label": "New links",
+    "path": "$.scenario.writesPerSecond",
+    "unit": "req/s"
+   }
+  ],
+  "parts": [
+   {
+    "id": "appServers",
+    "label": "App servers",
+    "piece": "service",
+    "kind": "count",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "cost": "$.scenario.app.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.app.capacityRps",
+      "unit": "req/s"
+     },
+     {
+      "label": "App time",
+      "path": "$.scenario.app.latencyMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "dbCopies",
+    "label": "Database copies",
+    "piece": "database",
+    "kind": "count",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "cost": "$.scenario.db.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.db.capacityRps",
+      "unit": "req/s"
+     },
+     {
+      "label": "Read time",
+      "path": "$.scenario.db.latencyMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "cache",
+    "label": "Cache",
+    "piece": "cache",
+    "kind": "toggle",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "cost": "$.scenario.cache.unitCost",
+    "stats": [
+     {
+      "label": "Hit ratio",
+      "path": "$.scenario.cache.hitRatio",
+      "unit": ""
+     },
+     {
+      "label": "Read time",
+      "path": "$.scenario.cache.latencyMs",
+      "unit": "ms"
+     }
+    ]
+   }
+  ],
+  "checks": {
+   "appCapacity": {
+    "label": "App capacity",
+    "unit": "req/s",
+    "fail": "The app servers are swamped: they take {actual} req/s and {limit} arrive."
+   },
+   "dbLoad": {
+    "label": "Load on one copy",
+    "unit": "req/s",
+    "fail": "Each database copy gets {actual} req/s and can take {limit}."
+   },
+   "latency": {
+    "label": "Redirect time",
+    "unit": "ms",
+    "fail": "Redirects are slow: {actual} ms on average, and the target is {limit} ms."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Visitors",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App servers",
+     "part": "appServers",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Cache",
+     "part": "cache",
+     "at": [
+      2,
+      0
+     ]
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database copies",
+     "part": "dbCopies",
+     "at": [
+      2,
+      1
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "app",
+     "label": "short link"
+    },
+    {
+     "from": "app",
+     "to": "cache",
+     "label": "look up"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "miss, save"
+    }
+   ]
+  }
+ }
+}

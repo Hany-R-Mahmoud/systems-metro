@@ -1,0 +1,15 @@
+{
+ "family": "weight-share",
+ "template": "dial",
+ "rules": ["K305"],
+ "replay": "A seed varies the number of servers, their weights and the number of requests.",
+ "levels": "Four or five servers, one of them with weight 0, and more requests.",
+ "view": {
+  "facts": [
+   { "label": "Policy", "value": "Weighted turns" },
+   { "label": "Requests", "value": "{$.requests}" }
+  ],
+  "strips": [{ "label": "Server weights", "items": { "$each": "$.servers", "item": { "label": "Server {$item.id}", "sub": "weight {$item.weight}" } } }],
+  "dials": { "$each": "$.servers", "item": { "id": "$item.id", "label": "Server {$item.id}", "min": 0, "max": "$.requests", "step": 1, "start": "$.board.start", "piece": "service" } }
+ }
+}

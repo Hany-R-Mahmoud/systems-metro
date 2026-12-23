@@ -1,0 +1,56 @@
+{
+ "id": "L04-S02",
+ "card": {
+  "points": [
+   "Cache-aside lets an app answer repeat reads without asking the database every time.",
+   "Every read looks in the cache first. Found, a hit: the app returns the item and leaves the database alone.",
+   "Not found, a miss: the app fetches from the database and saves a copy in the cache before it replies.",
+   "Cache-aside update: the database gets the new value first, and only then is the old cached copy removed.",
+   "Write-through is another way to update: the database and the cache both take the new value."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Cache"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "cache",
+     "label": "look, then fill"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "on a miss"
+    }
+   ]
+  },
+  "rules": [
+   "K1",
+   "K2",
+   "K3",
+   "K4"
+  ]
+ },
+ "steps": [
+  {
+   "family": "cache-aside",
+   "tag": "cache-aside",
+   "required": true
+  }
+ ]
+}

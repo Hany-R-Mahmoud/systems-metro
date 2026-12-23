@@ -47,10 +47,13 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Owner images arrived (main 9307bf3): D-1 closed. Running: a-art (`.worktrees/a-shell-art`, branch `a/art`, port 4316): icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
+- Owner images arrived (main 9307bf3), D-1 closed; a-art is merged: icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
+- For the owner: `line-13.png` has a drawing defect at the upper left of the ring (one track missing, ragged stubs, broken outline). It needs a new picture; the game uses it as it is until then.
+- At publish time `og:image` needs the full address.
 - `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
-- a-core is merged (921adf4): 49 of 49 unit checks, spec-check lint and the assets check pass, no retired-theme words left.
-- Running: a-core2 (`.worktrees/a-shell-core`, branch `a/core`): amendment 4 in the shell, the card diagram, and the screens not yet tried.
-- Then the style gate. It needs lead B's `mark` template and lead D's L04-S05 on `main`; until then the play screen can only show the stub or `rush-hour`.
+- a-core and a-core2 are merged: 53 of 53 unit checks. Amendment 4 is in the shell; the replay path has not run in a browser yet.
+- Running: a-pics (`.worktrees/a-shell-core`, `a/core`, port 4315): places for the second picture batch, how to play, the final replay signal. a-offline is merged: offline play of a station, the one-tap update and the button words were checked in the browser; a real phone and a deployed host were not.
+- Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
+- For lead D through the dispatcher: the L04-S05 card says "A read counts as a use" and "Follow every read", which gives away the case. The approved concept (section 4) leaves that to the board and the ruling. No family exports `replay` yet.
 - Tell the dispatcher that `node systems-metro/tools/build.mjs` can join its merge steps.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.

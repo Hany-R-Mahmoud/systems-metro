@@ -1,0 +1,287 @@
+{
+ "family": "rush-limiter",
+ "replay": "A seed changes the request rate, part speeds and costs, how strict the limit is, the targets and the build.",
+ "model": "limiter, see docs/model-extensions.md. Users spread evenly over the counter nodes.",
+ "cases": [
+  {
+   "id": "limiter-fits",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 2,
+     "overshoot": 40,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 4,
+    "storeNodes": 2,
+    "batch": 5
+   }
+  },
+  {
+   "id": "limiter-server-short",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 2,
+     "overshoot": 40,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 3,
+    "storeNodes": 2,
+    "batch": 5
+   }
+  },
+  {
+   "id": "limiter-counter-short",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 2,
+     "overshoot": 40,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 4,
+    "storeNodes": 1,
+    "batch": 4
+   }
+  },
+  {
+   "id": "limiter-every-request",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 2,
+     "overshoot": 40,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 4,
+    "storeNodes": 5,
+    "batch": 1
+   }
+  },
+  {
+   "id": "limiter-batch-too-big",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 2,
+     "overshoot": 40,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 4,
+    "storeNodes": 2,
+    "batch": 20
+   }
+  },
+  {
+   "id": "limiter-over-budget",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 2,
+     "overshoot": 40,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 8,
+    "storeNodes": 5,
+    "batch": 5
+   }
+  },
+  {
+   "id": "limiter-strict-fits",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 6,
+     "overshoot": 0,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 4,
+    "storeNodes": 5,
+    "batch": 1
+   }
+  },
+  {
+   "id": "limiter-strict-batched",
+   "tag": "rush-limiter",
+   "rules": [
+    "K10",
+    "K1309",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "limiter",
+    "requestsPerSecond": 20000,
+    "limiter": {
+     "capacityRps": 5000,
+     "latencyMs": 1,
+     "unitCost": 50
+    },
+    "store": {
+     "capacityRps": 4000,
+     "latencyMs": 4,
+     "unitCost": 100
+    },
+    "targets": {
+     "addedMs": 6,
+     "overshoot": 0,
+     "budget": 800
+    }
+   },
+   "build": {
+    "servers": 4,
+    "storeNodes": 2,
+    "batch": 5
+   }
+  }
+ ]
+}

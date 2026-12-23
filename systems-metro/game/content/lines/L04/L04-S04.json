@@ -1,0 +1,54 @@
+{
+ "id": "L04-S04",
+ "card": {
+  "points": [
+   "A freshness lifetime says how long a cache may reuse a reply without asking the origin.",
+   "It usually comes from max-age. A shared cache uses s-maxage instead when the reply has one.",
+   "The reply is fresh only while that lifetime is greater than the reply's current age.",
+   "A stale reply need not be thrown away: the cache can ask the origin if it is still good."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Cache"
+    },
+    {
+     "id": "origin",
+     "piece": "service",
+     "label": "Origin"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "cache",
+     "label": "request"
+    },
+    {
+     "from": "cache",
+     "to": "origin",
+     "label": "when stale"
+    }
+   ]
+  },
+  "rules": [
+   "K5",
+   "K407",
+   "K408"
+  ]
+ },
+ "steps": [
+  {
+   "family": "ttl-fresh",
+   "tag": "ttl-fresh",
+   "required": true
+  }
+ ]
+}

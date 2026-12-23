@@ -3,8 +3,8 @@
 ## Tasks
 - [x] Plan, view language and red-team
 - [x] B1: board and the 17 pieces
-- [ ] B2 first half: play core, `order`, `mark`, `docs/template-views.md`; first MERGE READY
-- [ ] B2 second half: `trace`, `place`, `connect`
+- [x] B2 first half: play core, `order`, `mark`, `docs/template-views.md`; first MERGE READY
+- [x] B2 second half: `trace`, `place`, `connect`
 - [ ] B3: `sort`, `dial`, keyboard and phone passes for all seven
 - [ ] Amendment 4: replay, cause entries, card into board (views version 3 written)
 - [ ] Last MERGE READY
@@ -23,6 +23,13 @@
 | w1 pieces | 1 | 0 |
 | w2 board | 1 | 0 |
 | w3 play core | 1 | 0 |
+| w4 order | 1 | 0 |
+| w5 mark | 1 | 0 |
+| w6 trace | 1 | 0 |
+| w8 connect | 1 | 0 |
+| w9 sort | 1 | 0 |
+| w10 dial | 1 | 0 |
+| w11 replay | 1 (running) | 0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -42,7 +49,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- w7 `place` is finished and uncommitted in `.worktrees/b-board-w7`. The owner's safety hook refused the merge command twice (`timeout` out of range). Waiting for the owner's word or for them to run it. Then make `b-board-w10` for `dial`.
-- Running: w4 `order`, w5 `mark`, w6 `trace`, w7 `place`, w8 `connect`, each in `.worktrees/b-board-<id>`. When one reports: review, commit on its branch, merge, remove its worktree. MERGE READY once `order` and `mark` are in.
-- Then w9 `sort` and w10 `dial` (briefs written), and w11 for amendment 4, brief to write from `docs/template-views.md` sections 8 to 10: `play/replay.js`, `handle.replay` in every template through the frame, `entry` in strips, a check that no template animates or uses `getBoundingClientRect` inside `mount`, `reveal(expected, result)`, and `check-view` for `accepts`, `replay` and views without `expect`.
+- All seven templates are merged; `place` after the owner approved one retry ("موافق للاتنين", 2026-12-23). Running: w11, the replay in `mark` first for the style gate, brief `docs/briefs/b-w11.md`, in `.worktrees/b-board-w11`.
+- When w11 reports: merge, MERGE READY, then a fresh worker (w13) for the rest of the brief, `place` included, from `docs/worker-notes/b-w11.md`.
+- Lead C took the fix for the stepper that covers a name on the build board.
 - Then w12: keyboard and phone pass over all seven, and the board's own words moved out of `board.js` so the shell can replace them.

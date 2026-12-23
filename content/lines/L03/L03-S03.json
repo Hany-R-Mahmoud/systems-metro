@@ -1,0 +1,52 @@
+{
+  "id": "L03-S03",
+  "card": {
+    "points": [
+      "Least connections aims new work at the server that has the least in hand right now.",
+      "The balancer counts the connections open on each server and gives the new one to the lowest count.",
+      "The count rises when a connection is opened and falls when one closes.",
+      "It suits long sessions of uneven length, where simple turns can leave one server loaded and another idle."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "a",
+          "piece": "service",
+          "label": "7 open"
+        },
+        {
+          "id": "b",
+          "piece": "service",
+          "label": "2 open"
+        }
+      ],
+      "links": [
+        {
+          "from": "lb",
+          "to": "a"
+        },
+        {
+          "from": "lb",
+          "to": "b",
+          "label": "next one"
+        }
+      ]
+    },
+    "rules": [
+      "K306",
+      "K307"
+    ]
+  },
+  "steps": [
+    {
+      "family": "least-conn",
+      "tag": "least-conn",
+      "required": true
+    }
+  ]
+}

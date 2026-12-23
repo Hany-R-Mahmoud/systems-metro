@@ -2,13 +2,11 @@
   "family": "lru-evict",
   "template": "mark",
   "view": {
+    "ask": "Which keys leave, in order?",
     "facts": [{ "label": "Room for", "value": "{$.capacity} keys" }],
     "strips": [{ "label": "Reads, first to last", "items": { "$each": "$.accesses", "item": { "label": "$item" } } }],
     "items": { "$each": { "$unique": "$.accesses" }, "item": { "id": "$item", "label": "$item" } },
-    "parts": [
-      { "label": "Leaves, in order", "ordered": true, "repeat": true },
-      { "label": "Stays" }
-    ],
-    "expect": { "parts": ["$solved.evicted", "$solved.leastToMostRecent"] }
+    "parts": [{ "label": "Leaves", "ordered": true, "repeat": true }],
+    "expect": { "parts": ["$solved.evicted"] }
   }
 }

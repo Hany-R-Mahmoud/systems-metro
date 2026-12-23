@@ -3,14 +3,13 @@
  "template": "mark",
  "rules": ["K6"],
  "replay": "A seed varies the capacity (1 to 4) and a sequence of 3 to 10 key accesses; at least one key always leaves.",
+ "levels": "Room for 3 or 4, 10 to 12 reads, 3 or more keys leave, and reading a held key matters.",
  "view": {
+  "ask": "Which keys leave, in order?",
   "facts": [{ "label": "Room for", "value": "{$.capacity} keys" }],
   "strips": [{ "label": "Reads, first to last", "items": { "$each": "$.accesses", "item": { "label": "$item" } } }],
   "items": { "$each": { "$unique": "$.accesses" }, "item": { "id": "$item", "label": "$item" } },
-  "parts": [
-   { "label": "Leaves, in order", "ordered": true, "repeat": true },
-   { "label": "Stays" }
-  ],
-  "expect": { "parts": ["$solved.evicted", "$solved.leastToMostRecent"] }
+  "parts": [{ "label": "Leaves", "ordered": true, "repeat": true }],
+  "expect": { "parts": ["$solved.evicted"] }
  }
 }

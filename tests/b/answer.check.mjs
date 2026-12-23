@@ -139,6 +139,7 @@ function changed(family, key, expected, bound) {
     });
     edit('missing', (a) => (a.parts[i].length ? void a.parts[i].pop() : false));
     edit('extra', (a) => { a.parts[i].push(a.parts[i][0] ?? 'A'); });
+    edit('two extra', (a) => { a.parts[i].push('A', 'C'); }); // also spoils an empty key, such as lru-10
   });
   for (const id of Object.keys(key.flags ?? {})) edit('flag', (a) => { a.flags[id] = !a.flags[id]; });
   return out;

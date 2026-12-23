@@ -1,0 +1,21 @@
+{
+ "family": "stampede-guard",
+ "template": "dial",
+ "rules": ["K413", "K414", "K415", "K416"],
+ "replay": "A seed varies the guard, the load time, the wait limit and when the callers arrive.",
+ "levels": "10 to 12 callers, always a guard, one caller at the refill; a lock has waits at and over the limit.",
+ "view": {
+  "facts": [
+   { "label": "Guard", "value": { "$pick": "$.guard", "from": { "none": "None", "lock": "Lock", "serve-stale": "Serve old copy" } } },
+   { "label": "Item", "value": "expires at 0 ms" },
+   { "label": "New value cached", "value": "from {$.loadMs} ms on" },
+   { "label": "Also", "value": "$.board.guardNote" }
+  ],
+  "strips": [{ "label": "Callers arrive", "items": { "$each": "$.arrivalsMs", "item": { "label": "{$item} ms" } } }],
+  "dials": [
+   { "id": "reads", "label": "Database reads", "piece": "database", "min": 0, "max": 12, "step": 1, "start": 12 },
+   { "id": "waits", "label": "Callers that wait", "piece": "client", "min": 0, "max": 12, "step": 1, "start": 12 },
+   { "id": "old", "label": "Old answers", "piece": "cache", "min": 0, "max": 12, "step": 1, "start": 12 }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+  "family": "rush-shards",
+  "answers": [
+    {
+      "id": "shards-four-parts",
+      "values": {
+        "hottestShardRps": "1050",
+        "hotReadMs": "16",
+        "cost": "800"
+      },
+      "checks": {
+        "shardLoad": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "shards-whole-key",
+      "values": {
+        "hottestShardRps": "2400",
+        "hotReadMs": "10",
+        "cost": "800"
+      },
+      "checks": {
+        "shardLoad": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "shards-five-parts",
+      "values": {
+        "hottestShardRps": "960",
+        "hotReadMs": "18",
+        "cost": "800"
+      },
+      "checks": {
+        "shardLoad": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "shards-eight-parts",
+      "values": {
+        "hottestShardRps": "825",
+        "hotReadMs": "24",
+        "cost": "800"
+      },
+      "checks": {
+        "shardLoad": true,
+        "latency": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "shards-two-more",
+      "values": {
+        "hottestShardRps": "860",
+        "hotReadMs": "18",
+        "cost": "1000"
+      },
+      "checks": {
+        "shardLoad": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "shards-reads-split",
+      "values": {
+        "hottestShardRps": "1020",
+        "hotReadMs": "18",
+        "cost": "800"
+      },
+      "checks": {
+        "shardLoad": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "shards-reads-whole",
+      "values": {
+        "hottestShardRps": "1000",
+        "hotReadMs": "10",
+        "cost": "1000"
+      },
+      "checks": {
+        "shardLoad": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}

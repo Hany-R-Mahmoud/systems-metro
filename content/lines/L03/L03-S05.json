@@ -1,0 +1,64 @@
+{
+  "id": "L03-S05",
+  "card": {
+    "points": [
+      "The layer a balancer works at sets what it can see, and so what it can base a choice on.",
+      "Layer 4 sees the connection: protocol, addresses and port numbers. It does not read the request inside.",
+      "Layer 7 reads the HTTP request: host, path, method, query string, and headers such as Cookie.",
+      "With HTTPS, a balancer must end TLS and decrypt before it can read any of those."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Client"
+        },
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "api",
+          "piece": "service",
+          "label": "API pool"
+        },
+        {
+          "id": "img",
+          "piece": "service",
+          "label": "Image pool"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "HTTPS"
+        },
+        {
+          "from": "lb",
+          "to": "api",
+          "label": "/api"
+        },
+        {
+          "from": "lb",
+          "to": "img",
+          "label": "/images"
+        }
+      ]
+    },
+    "rules": [
+      "K312",
+      "K313",
+      "K314"
+    ]
+  },
+  "steps": [
+    {
+      "family": "lb-layer",
+      "tag": "lb-layer",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "L02-S03",
+ "card": {
+  "points": [
+   "Replies get lost on networks. Knowing what a repeat does tells you which requests may be sent again.",
+   "A safe method asks for no change on the server. GET is safe; POST, PUT, PATCH and DELETE are not.",
+   "Idempotent: after the first copy, exact repeats are meant to change nothing more. PUT, DELETE and GET work this way.",
+   "A client may resend an idempotent request after a lost reply. POST gives no such promise.",
+   "PATCH gives no promise either: it depends on the change it carries."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "App"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "Orders API"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Orders"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "api",
+     "label": "sent twice"
+    },
+    {
+     "from": "api",
+     "to": "db",
+     "label": "what changes?"
+    }
+   ]
+  },
+  "rules": [
+   "K208",
+   "K209",
+   "K210",
+   "K211"
+  ]
+ },
+ "steps": [
+  {
+   "family": "repeat-effect",
+   "tag": "repeat-effect",
+   "required": true
+  }
+ ]
+}

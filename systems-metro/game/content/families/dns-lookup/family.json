@@ -1,0 +1,31 @@
+{
+ "family": "dns-lookup",
+ "template": "trace",
+ "rules": ["K101", "K102", "K103"],
+ "replay": "A seed varies the name, and which of the three records are cached, their ages and their TTLs.",
+ "levels": "One cached record is exactly at its TTL, every closer one is unusable, so the boundary decides the path.",
+ "view": {
+  "facts": [
+   { "label": "Name", "value": "$.name" },
+   { "label": "Address record", "value": "$.board.address" },
+   { "label": "Domain server's NS", "value": "$.board.domainNs" },
+   { "label": ".com server's NS", "value": "$.board.tldNs" }
+  ],
+  "diagram": {
+   "nodes": [
+    { "id": "dev", "piece": "client", "label": "Your device" },
+    { "id": "res", "piece": "dns", "label": "Resolver" },
+    { "id": "root", "piece": "dns", "label": "Root server" },
+    { "id": "tld", "piece": "dns", "label": ".com server" },
+    { "id": "auth", "piece": "dns", "label": "Domain server" }
+   ],
+   "links": [
+    { "from": "dev", "to": "res" },
+    { "from": "res", "to": "root" },
+    { "from": "res", "to": "tld" },
+    { "from": "res", "to": "auth" }
+   ]
+  },
+  "start": "dev"
+ }
+}

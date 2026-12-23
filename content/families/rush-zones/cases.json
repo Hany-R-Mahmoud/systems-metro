@@ -1,0 +1,238 @@
+{
+ "family": "rush-zones",
+ "replay": "A seed changes the request rate, part capacities, the cost of parts and zones, the budget and the build.",
+ "model": "zones, see docs/model-extensions.md. One whole zone fails; every database copy serves reads.",
+ "cases": [
+  {
+   "id": "zones-three-pass",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 100
+    },
+    "targets": {
+     "budget": 1200
+    }
+   },
+   "build": {
+    "zones": 3,
+    "appServers": 9,
+    "dbCopies": 5
+   }
+  },
+  {
+   "id": "zones-app-short",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 100
+    },
+    "targets": {
+     "budget": 1200
+    }
+   },
+   "build": {
+    "zones": 3,
+    "appServers": 8,
+    "dbCopies": 5
+   }
+  },
+  {
+   "id": "zones-db-short",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 100
+    },
+    "targets": {
+     "budget": 1200
+    }
+   },
+   "build": {
+    "zones": 3,
+    "appServers": 9,
+    "dbCopies": 4
+   }
+  },
+  {
+   "id": "zones-two-too-dear",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 100
+    },
+    "targets": {
+     "budget": 1200
+    }
+   },
+   "build": {
+    "zones": 2,
+    "appServers": 12,
+    "dbCopies": 6
+   }
+  },
+  {
+   "id": "zones-one-zone",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 100
+    },
+    "targets": {
+     "budget": 1200
+    }
+   },
+   "build": {
+    "zones": 1,
+    "appServers": 12,
+    "dbCopies": 6
+   }
+  },
+  {
+   "id": "zones-dear-two-pass",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 400
+    },
+    "targets": {
+     "budget": 2000
+    }
+   },
+   "build": {
+    "zones": 2,
+    "appServers": 12,
+    "dbCopies": 6
+   }
+  },
+  {
+   "id": "zones-dear-three",
+   "tag": "rush-zones",
+   "rules": [
+    "K1308",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "zones",
+    "requestsPerSecond": 3000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 40
+    },
+    "db": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "zone": {
+     "unitCost": 400
+    },
+    "targets": {
+     "budget": 2000
+    }
+   },
+   "build": {
+    "zones": 3,
+    "appServers": 9,
+    "dbCopies": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "L03-S01",
+  "card": {
+    "points": [
+      "Spreading load over several servers keeps each one within what it can finish, and leaves others working if one stops.",
+      "Each server takes a set number of requests a second. Divide the load by that number and round up to get the servers you need.",
+      "If requests arrive faster than one server finishes them, a line forms and grows by the difference every second.",
+      "A newcomer waits for everyone ahead: roughly the length of the line divided by what the server finishes per second.",
+      "When a server stops, the others share the load evenly. In this game, a server given more than it can take stops too."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "a",
+          "piece": "service",
+          "label": "Server A"
+        },
+        {
+          "id": "b",
+          "piece": "service",
+          "label": "Server B"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "lb",
+          "label": "requests"
+        },
+        {
+          "from": "lb",
+          "to": "a",
+          "label": "a share"
+        },
+        {
+          "from": "lb",
+          "to": "b",
+          "label": "a share"
+        }
+      ]
+    },
+    "rules": [
+      "K10",
+      "K301",
+      "K302",
+      "K303"
+    ]
+  },
+  "steps": [
+    {
+      "family": "queue-backlog",
+      "tag": "queue-backlog",
+      "required": true
+    },
+    {
+      "family": "load-cascade",
+      "tag": "load-cascade",
+      "required": true
+    }
+  ]
+}

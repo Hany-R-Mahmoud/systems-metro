@@ -1,0 +1,43 @@
+{
+ "family": "bucket-gate",
+ "template": "sort",
+ "rules": [
+  "K225",
+  "K226"
+ ],
+ "replay": "A seed varies the bucket size (1 to 4), the refill (1 or 2 per second) and the times of 5 to 8 requests.",
+ "levels": "Eight requests, with a pause long enough to overfill the bucket and then one more request than it holds.",
+ "view": {
+  "facts": [
+   {
+    "label": "Bucket size",
+    "value": "{$.capacity}"
+   },
+   {
+    "label": "Refill",
+    "value": "{$.refill} per second, on the second"
+   },
+   {
+    "label": "At 0 s",
+    "value": "full"
+   }
+  ],
+  "bins": [
+   {
+    "id": "pass",
+    "label": "Passes"
+   },
+   {
+    "id": "no",
+    "label": "429"
+   }
+  ],
+  "items": {
+   "$each": "$.times",
+   "item": {
+    "id": "r{$n}",
+    "label": "#{$n} at {$item} s"
+   }
+  }
+ }
+}

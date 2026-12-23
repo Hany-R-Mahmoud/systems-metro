@@ -1,0 +1,77 @@
+{
+ "id": "L04-S01",
+ "card": {
+  "points": [
+   "A cache keeps a copy closer to whoever asks, so the same work is not repeated further away.",
+   "A browser cache serves one user. A shared cache, such as a CDN, reuses one copy for many users.",
+   "A CDN answers from an edge location near the user and asks your servers only when it has no fresh copy.",
+   "A service can keep database results in its own cache and skip the database when it finds one.",
+   "A reply can carry a label: private lets only the user's own cache keep it, and no-store lets no cache keep it."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "cdn",
+     "piece": "cdn",
+     "label": "CDN"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Data cache"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "cdn",
+     "label": "request"
+    },
+    {
+     "from": "cdn",
+     "to": "app",
+     "label": "on a miss"
+    },
+    {
+     "from": "app",
+     "to": "cache",
+     "label": "look first"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "on a miss"
+    }
+   ]
+  },
+  "rules": [
+   "K401",
+   "K402",
+   "K403",
+   "K404",
+   "K1"
+  ]
+ },
+ "steps": [
+  {
+   "family": "cache-place",
+   "tag": "cache-place",
+   "required": true
+  }
+ ]
+}

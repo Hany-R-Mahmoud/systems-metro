@@ -1,0 +1,22 @@
+{
+ "family": "write-outcome",
+ "template": "sort",
+ "rules": ["K4", "K405", "K406", "K1", "K2"],
+ "replay": "A seed varies the strategy, the keys and 3 to 12 events.",
+ "levels": "Write-behind, 4 or 5 keys, 10 to 12 events, a lost write among three outcomes.",
+ "view": {
+  "facts": [
+   { "label": "Strategy", "value": { "$pick": "$.strategy", "from": { "write-through": "Write-through", "write-behind": "Write-behind", "write-around": "Write-around" } } },
+   { "label": "At start", "value": "cache empty, database has old values" },
+   { "label": "A read miss", "value": "loads the database value into the cache" }
+  ],
+  "strips": [{ "label": "What happens", "items": { "$each": "$.events", "item": { "label": "$item.label" } } }],
+  "items": { "$each": "$.keys", "item": { "id": "$item", "label": "Key {$item}" } },
+  "bins": [
+   { "id": "both", "label": "Cache and database" },
+   { "id": "db", "label": "Database only" },
+   { "id": "cache", "label": "Cache only" },
+   { "id": "lost", "label": "Lost" }
+  ]
+ }
+}

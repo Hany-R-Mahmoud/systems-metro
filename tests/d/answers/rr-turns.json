@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "rr-turns-01", "answer": { "R1": "A", "R2": "B", "R3": "C", "R4": "A", "R5": "B" }, "correct": true },
+  { "case": "rr-turns-02", "answer": { "R1": "B", "R2": "C", "R3": "A", "R4": "B", "R5": "C" }, "correct": true },
+  { "case": "rr-turns-01", "answer": { "R1": "A", "R2": "B", "R3": "C", "R4": "B", "R5": "C" }, "correct": false },
+  { "case": "rr-turns-02", "answer": { "R1": "A", "R2": "B", "R3": "C", "R4": "A", "R5": "B" }, "correct": false }
+ ]
+}

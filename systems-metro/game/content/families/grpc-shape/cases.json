@@ -1,0 +1,288 @@
+{
+ "family": "grpc-shape",
+ "replay": "A fixed set of call descriptions; a seed picks five of them, using at least three shapes, and their order.",
+ "cases": [
+  {
+   "id": "grpc-shape-01-plain",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "One user id in, one profile back"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "One subscribe in, prices keep coming"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "Readings sent one at a time, one average back"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "Both people keep sending chat lines"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "One cart in, one total back"
+    }
+   ]
+  },
+  {
+   "id": "grpc-shape-02-big-message-boundary",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "One huge file in one message, one receipt back"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "A file sent in parts, one receipt back"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "One search in, results arrive one by one"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "Audio parts go up as captions come down"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "One question in, one yes or no back"
+    }
+   ],
+   "note": "Boundary: one very large message each way is still unary."
+  },
+  {
+   "id": "grpc-shape-03-direction-mistake",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "One city in, weather updates keep coming"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "Log lines sent one by one, one count back"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "One job id in, many progress notes back"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "Map points sent one by one, one distance back"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "Each player keeps sending and receiving moves"
+    }
+   ],
+   "note": "Tempting mistake: swapping server streaming and client streaming."
+  },
+  {
+   "id": "grpc-shape-04",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "Edits keep flowing both ways"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "One photo in, one caption back"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "Readings sent one at a time, one average back"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "One search in, results arrive one by one"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "Both people keep sending chat lines"
+    }
+   ]
+  },
+  {
+   "id": "grpc-shape-05",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "A file sent in parts, one receipt back"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "One subscribe in, prices keep coming"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "One cart in, one total back"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "One job id in, many progress notes back"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "One user id in, one profile back"
+    }
+   ]
+  },
+  {
+   "id": "grpc-shape-06",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "Audio parts go up as captions come down"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "Map points sent one by one, one distance back"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "Each player keeps sending and receiving moves"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "Log lines sent one by one, one count back"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "One question in, one yes or no back"
+    }
+   ]
+  },
+  {
+   "id": "grpc-shape-07",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "One city in, weather updates keep coming"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "One huge file in one message, one receipt back"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "Edits keep flowing both ways"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "One subscribe in, prices keep coming"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "One photo in, one caption back"
+    }
+   ]
+  },
+  {
+   "id": "grpc-shape-08",
+   "tag": "grpc-shape",
+   "rules": [
+    "K220"
+   ],
+   "ask": "Sort each call into its shape.",
+   "calls": [
+    {
+     "id": "a",
+     "name": "A",
+     "text": "Readings sent one at a time, one average back"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "text": "Both people keep sending chat lines"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "text": "One user id in, one profile back"
+    },
+    {
+     "id": "d",
+     "name": "D",
+     "text": "A file sent in parts, one receipt back"
+    },
+    {
+     "id": "e",
+     "name": "E",
+     "text": "One search in, results arrive one by one"
+    }
+   ]
+  }
+ ]
+}

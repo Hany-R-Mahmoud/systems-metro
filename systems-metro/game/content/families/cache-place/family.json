@@ -1,0 +1,28 @@
+{
+ "family": "cache-place",
+ "template": "place",
+ "rules": ["K401", "K402", "K403", "K404", "K1"],
+ "replay": "A seed varies which item of each sort is drawn from a fixed pool of 20, and the tile order.",
+ "levels": "same",
+ "view": {
+  "facts": { "$each": "$.items", "item": { "label": "$item.name", "value": "$item.note" } },
+  "diagram": {
+   "nodes": [
+    { "id": "user", "piece": "client", "label": "User" },
+    { "id": "device", "slot": true, "label": "In the browser" },
+    { "id": "edge", "slot": true, "label": "Near the user" },
+    { "id": "app", "piece": "service", "label": "App" },
+    { "id": "data", "slot": true, "label": "Beside the app" },
+    { "id": "db", "piece": "database", "label": "Database" }
+   ],
+   "links": [
+    { "from": "user", "to": "device" },
+    { "from": "device", "to": "edge" },
+    { "from": "edge", "to": "app" },
+    { "from": "app", "to": "db" },
+    { "from": "app", "to": "data" }
+   ]
+  },
+  "tiles": { "$each": "$.items", "item": { "id": "$item.id", "piece": "cache", "label": "$item.name" } }
+ }
+}

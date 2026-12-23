@@ -32,7 +32,7 @@ export function createGame({ content, save, seed = null }) {
     const key = `${id}#${step}`;
     const deal = ({ family, first }) => {
       try {
-        return { case: pickCase(family, def.tag, caseSeed, attempt, first) };
+        return { case: pickCase(family, def.tag, caseSeed, attempt, first, extra.replay ? 1 : 0) };
       } catch (error) {
         return { error: error.message };
       }

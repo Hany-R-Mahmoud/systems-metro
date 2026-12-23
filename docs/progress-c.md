@@ -3,8 +3,8 @@
 ## Tasks
 - [x] Oracle: `oracle/sim/model.py` equals the rush-hour and availability keys
 - [x] C1: model engine in `systems-metro/game/src/sim/`
-- [ ] C2: `build` template in `systems-metro/game/src/play/build/`
-- [ ] C3: model extensions, line 13 scenarios, last station of lines 3, 4, 5, 6, 7 and 9
+- [x] C2: `build` template in `systems-metro/game/src/play/build/`
+- [x] C3: model extensions, line 13 scenarios, last station of lines 3, 4, 5, 6, 7 and 9
 - [ ] Merged into `main` by the dispatcher
 
 ## Phase notes
@@ -12,9 +12,11 @@
 - 2026-12-23: oracle equals the gold keys (9 of 9, 9 of 9). Engine equals the oracle on the 9 gold cases and 200 seeds. Red-team: 21 findings, applied or accepted (`docs/plan-c.md`).
 - 2026-12-23: 13 extension kinds: engine equals the oracle on 100 to 200 random scenarios per kind, `solve` and `report`, 0 differences. Hand-worked cases: 26, 0 differences.
 - 2026-12-23: `build` template first version (own SVG diagram) merged; seen by its worker at 390x844, 358x620, 1000x600 and 1280x800.
+- 2026-12-23: 14 families and 14 stations written, 0 problems in the family, seed, station and judge-handover checks. Content review: 2 high, 10 medium, 14 low (`docs/worker-notes/c-review.md`); originality clean as far as checked.
+- 2026-12-23: content review applied (chat model corrected: idle workers; base meters show loads). Level 1 cases for all 14 families: budget equals the cheapest passing cost. All checks in `tests/c/` and `oracle/sim/` pass (`.logs/c-checks.log`). `build` template on lead B's board: 134 case screens at 358x620, 390x844 and 1280x800, 0 faults (worker run, before the chat change).
 
 ## Rounds
-- c-oracle 1, c-redteam 1, c-engine 2 (second: amendment 2 shapes), c-oracle-ext 1, c-engine-ext 1, c-build 1
+- c-oracle 1, c-redteam 1, c-engine 2 (second: amendment 2 shapes), c-oracle-ext 1, c-engine-ext 1, c-build 1, c-fam-1 to 4: 1 each, c-review 1, c-fix 1, c-level 1, c-board 1
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -26,10 +28,13 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
-| D-1 | Owner images missing (rush-hour opening card) | `assets/` absent | The owner generates them from `visual-assets-prompt.md` |
+| - | None. D-1 (rush-hour image) closed: `systems-metro/game/art/rush-hour.webp` arrived with `main` `9307bf3` | | |
 
 ## Prompt findings
+- K7 (`data/knowledge-rules.json`) is marked exact, but multiplying is exact only when parts fail independently. Built as given; dispatcher to decide.
+- K11 leaves out the cache lookup time on a miss and does not say so. Built to the key; dispatcher to decide.
+- `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- Running: c-fam-1 to c-fam-4 in `../c-sim-fam1..4`.
-- Then c-board (`docs/briefs/c-board.md`), once lead B's board is on `main`; then fact and originality reviews; then remove `systems-metro/game/src/sim/_dev/`.
+- Running: c-screen (`../c-sim-build`): `hideLimit`, `needs`, `ruling.js`, limiter and zones diagrams, test page out of the game folder.
+- Then the last MERGE READY and `DONE: C`; ask the dispatcher for lines of content.

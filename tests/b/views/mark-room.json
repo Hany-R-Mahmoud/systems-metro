@@ -1,0 +1,15 @@
+{
+  "family": "mark-room",
+  "template": "mark",
+  "view": {
+    "facts": [{ "label": "Room for", "value": "{$.capacity} keys" }],
+    "strips": [{ "label": "Reads, first to last", "items": { "$each": "$.accesses", "item": { "label": "$item" } } }],
+    "items": { "$each": { "$unique": "$.accesses" }, "item": { "id": "$item", "label": "$item" } },
+    "parts": [
+      { "label": "Leaves, in order", "ordered": true, "repeat": true },
+      { "label": "Stays", "max": "$.capacity" }
+    ]
+  },
+  "cases": [{ "id": "room-2", "ask": "Which keys leave the cache, in what order, and which keys remain?", "capacity": 2, "accesses": ["A", "B", "A", "C"] }],
+  "expected": [{ "id": "room-2", "answer": { "parts": [["B"], ["A", "C"]] } }]
+}

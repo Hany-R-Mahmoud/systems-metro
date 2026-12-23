@@ -1,0 +1,245 @@
+{
+ "family": "rush-burst",
+ "replay": "A seed changes the normal and burst rates, the burst length, worker speed, block size, costs and targets.",
+ "model": "burst, see docs/model-extensions.md. Steady rates, no lost or repeated messages.",
+ "cases": [
+  {
+   "id": "burst-fits",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 1000,
+    "burstSeconds": 60,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 120,
+     "budget": 300
+    }
+   },
+   "build": {
+    "workers": 10,
+    "queueBlocks": 6
+   }
+  },
+  {
+   "id": "burst-queue-short",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 1000,
+    "burstSeconds": 60,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 120,
+     "budget": 300
+    }
+   },
+   "build": {
+    "workers": 10,
+    "queueBlocks": 5
+   }
+  },
+  {
+   "id": "burst-slow-drain",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 1000,
+    "burstSeconds": 60,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 120,
+     "budget": 300
+    }
+   },
+   "build": {
+    "workers": 8,
+    "queueBlocks": 8
+   }
+  },
+  {
+   "id": "burst-over-budget",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 1000,
+    "burstSeconds": 60,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 120,
+     "budget": 300
+    }
+   },
+   "build": {
+    "workers": 14,
+    "queueBlocks": 4
+   }
+  },
+  {
+   "id": "burst-falls-behind",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 1000,
+    "burstSeconds": 60,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 120,
+     "budget": 300
+    }
+   },
+   "build": {
+    "workers": 3,
+    "queueBlocks": 11
+   }
+  },
+  {
+   "id": "burst-short-big-queue",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 2000,
+    "burstSeconds": 30,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 600,
+     "budget": 240
+    }
+   },
+   "build": {
+    "workers": 6,
+    "queueBlocks": 11
+   }
+  },
+  {
+   "id": "burst-short-many-workers",
+   "tag": "rush-burst",
+   "rules": [
+    "K10",
+    "K1306",
+    "K1307",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "burst",
+    "normalRps": 200,
+    "burstRps": 2000,
+    "burstSeconds": 30,
+    "worker": {
+     "rps": 50,
+     "unitCost": 20
+    },
+    "queue": {
+     "blockSize": 5000,
+     "unitCost": 10
+    },
+    "targets": {
+     "drainSeconds": 600,
+     "budget": 240
+    }
+   },
+   "build": {
+    "workers": 12,
+    "queueBlocks": 9
+   }
+  }
+ ]
+}

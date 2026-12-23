@@ -1,0 +1,52 @@
+{
+ "id": "L01-S05",
+ "card": {
+  "points": [
+   "HTTP is how a client asks a server for something and how the server says what happened.",
+   "The start line comes first. Headers follow, and a blank line closes them before any body begins.",
+   "A request line holds method, target and version. HTTP/1.1 requests must also carry a Host header.",
+   "The status code says what happened: 200 OK, 201 created, 204 nothing to send, 404 not found.",
+   "Content-Length counts the body in bytes. A 204 or 304 reply, and any reply to HEAD, has no body.",
+   "A message can look complete and still carry a wrong count or a part that should not be there."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "cli",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "srv",
+     "piece": "service",
+     "label": "Server"
+    }
+   ],
+   "links": [
+    {
+     "from": "cli",
+     "to": "srv",
+     "label": "request"
+    },
+    {
+     "from": "srv",
+     "to": "cli",
+     "label": "response"
+    }
+   ]
+  },
+  "rules": [
+   "K114",
+   "K115",
+   "K116",
+   "K117"
+  ]
+ },
+ "steps": [
+  {
+   "family": "http-message",
+   "tag": "http-message",
+   "required": true
+  }
+ ]
+}

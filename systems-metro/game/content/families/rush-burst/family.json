@@ -1,0 +1,134 @@
+{
+ "family": "rush-burst",
+ "template": "build",
+ "rules": [
+  "K10",
+  "K1306",
+  "K1307",
+  "K1319"
+ ],
+ "replay": "A seed changes the normal and burst rates, the burst length, worker speed, block size, costs and targets.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Normal arrivals",
+    "path": "$.scenario.normalRps",
+    "unit": "msg/s"
+   },
+   {
+    "label": "Burst arrivals",
+    "path": "$.scenario.burstRps",
+    "unit": "msg/s"
+   },
+   {
+    "label": "Burst length",
+    "path": "$.scenario.burstSeconds",
+    "unit": "s"
+   }
+  ],
+  "parts": [
+   {
+    "id": "workers",
+    "label": "Workers",
+    "piece": "worker",
+    "kind": "count",
+    "min": 1,
+    "max": 50,
+    "step": 1,
+    "cost": "$.scenario.worker.unitCost",
+    "stats": [
+     {
+      "label": "One handles",
+      "path": "$.scenario.worker.rps",
+      "unit": "msg/s"
+     }
+    ]
+   },
+   {
+    "id": "queueBlocks",
+    "label": "Queue blocks",
+    "piece": "queue",
+    "kind": "count",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "cost": "$.scenario.queue.unitCost",
+    "stats": [
+     {
+      "label": "One holds",
+      "path": "$.scenario.queue.blockSize",
+      "unit": "msg"
+     }
+    ]
+   }
+  ],
+  "checks": {
+   "keepsUp": {
+    "label": "Keeps up",
+    "unit": "msg/s",
+    "fail": "Workers fall behind even on a normal day: they handle {actual} msg/s of {limit}."
+   },
+   "queueFits": {
+    "label": "Queue room",
+    "unit": "msg",
+    "fail": "The queue overflowed: {actual} messages waited and it holds {limit}."
+   },
+   "drain": {
+    "label": "Drain time",
+    "unit": "s",
+    "fail": "The backlog cleared too slowly. Drain time: {actual}; target: {limit} seconds."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "senders",
+     "piece": "client",
+     "label": "Senders",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "queue",
+     "piece": "queue",
+     "label": "Queue",
+     "part": "queueBlocks",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "workers",
+     "piece": "worker",
+     "label": "Workers",
+     "part": "workers",
+     "at": [
+      2,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "senders",
+     "to": "queue",
+     "label": "messages"
+    },
+    {
+     "from": "queue",
+     "to": "workers",
+     "label": "next job"
+    }
+   ]
+  }
+ }
+}

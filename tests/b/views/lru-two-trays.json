@@ -1,0 +1,146 @@
+{
+ "family": "lru-two-trays",
+ "template": "mark",
+ "view": {
+  "facts": [
+   {
+    "label": "Room for",
+    "value": "{$.capacity} keys"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Reads, first to last",
+    "items": {
+     "$each": "$.accesses",
+     "item": {
+      "label": "$item"
+     }
+    }
+   }
+  ],
+  "items": {
+   "$each": {
+    "$unique": "$.accesses"
+   },
+   "item": {
+    "id": "$item",
+    "label": "$item"
+   }
+  },
+  "parts": [
+   {
+    "label": "Leaves, in order",
+    "ordered": true,
+    "repeat": true
+   },
+   {
+    "label": "Stays"
+   }
+  ],
+  "expect": {
+   "parts": [
+    "$solved.evicted",
+    "$solved.leastToMostRecent"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "lru-02",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 2,
+   "accesses": [
+    "A",
+    "B",
+    "A",
+    "C"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-06",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 3,
+   "accesses": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-10",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 4,
+   "accesses": [
+    "D",
+    "C",
+    "A",
+    "C",
+    "D",
+    "C"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  }
+ ],
+ "expected": [
+  {
+   "hits": 1,
+   "misses": 3,
+   "evicted": [
+    "B"
+   ],
+   "leastToMostRecent": [
+    "A",
+    "C"
+   ],
+   "id": "lru-02"
+  },
+  {
+   "hits": 0,
+   "misses": 8,
+   "evicted": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "leastToMostRecent": [
+    "B",
+    "C",
+    "D"
+   ],
+   "id": "lru-06"
+  },
+  {
+   "hits": 3,
+   "misses": 3,
+   "evicted": [],
+   "leastToMostRecent": [
+    "A",
+    "D",
+    "C"
+   ],
+   "id": "lru-10"
+  }
+ ]
+}

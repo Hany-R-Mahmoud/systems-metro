@@ -1,0 +1,69 @@
+{
+  "id": "L04-S07",
+  "card": {
+    "points": [
+      "When data changes, the old cached copy has to go, or readers keep seeing it.",
+      "Cache-aside update: save to the database, then delete the cached item.",
+      "A reader that misses takes the value from the database first, and puts it in the cache in a later step."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "writer",
+          "piece": "service",
+          "label": "Writer"
+        },
+        {
+          "id": "reader",
+          "piece": "service",
+          "label": "Reader"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "writer",
+          "to": "db",
+          "label": "1. save"
+        },
+        {
+          "from": "writer",
+          "to": "cache",
+          "label": "2. delete"
+        },
+        {
+          "from": "reader",
+          "to": "cache",
+          "label": "look, fill"
+        },
+        {
+          "from": "reader",
+          "to": "db",
+          "label": "on a miss"
+        }
+      ]
+    },
+    "rules": [
+      "K3",
+      "K411",
+      "K412"
+    ]
+  },
+  "steps": [
+    {
+      "family": "update-race",
+      "tag": "update-race",
+      "required": true,
+      "first": "ur-fill-before-delete"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+ "family": "rush-pool",
+ "replay": "A seed changes the request rate, app capacity and cost, hold time, spare share, database limit, budget and starting build.",
+ "model": "See docs/model-extensions.md, pool. Averages only, no queueing delay.",
+ "cases": [
+  {
+   "id": "pool-fits",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 40,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 120
+    },
+    "targets": {
+     "budget": 250
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "poolSize": 25
+   }
+  },
+  {
+   "id": "pool-too-small",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 40,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 120
+    },
+    "targets": {
+     "budget": 250
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "poolSize": 20
+   }
+  },
+  {
+   "id": "pool-too-big",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 40,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 120
+    },
+    "targets": {
+     "budget": 250
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "poolSize": 40
+   }
+  },
+  {
+   "id": "pool-few-servers",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 40,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 120
+    },
+    "targets": {
+     "budget": 250
+    }
+   },
+   "build": {
+    "appServers": 3,
+    "poolSize": 40
+   }
+  },
+  {
+   "id": "pool-many-servers",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 40,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 120
+    },
+    "targets": {
+     "budget": 250
+    }
+   },
+   "build": {
+    "appServers": 6,
+    "poolSize": 20
+   }
+  },
+  {
+   "id": "pool-slow-queries",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 100,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 300
+    },
+    "targets": {
+     "budget": 400
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "poolSize": 25
+   }
+  },
+  {
+   "id": "pool-slow-fits",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 100,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 300
+    },
+    "targets": {
+     "budget": 400
+    }
+   },
+   "build": {
+    "appServers": 4,
+    "poolSize": 70
+   }
+  },
+  {
+   "id": "pool-slow-scaled-out",
+   "tag": "rush-pool",
+   "rules": [
+    "K10",
+    "K1302",
+    "K1303",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "pool",
+    "requestsPerSecond": 2000,
+    "app": {
+     "capacityRps": 500,
+     "unitCost": 50
+    },
+    "holdMs": 100,
+    "spareShare": "0.25",
+    "db": {
+     "maxConnections": 300
+    },
+    "targets": {
+     "budget": 400
+    }
+   },
+   "build": {
+    "appServers": 8,
+    "poolSize": 40
+   }
+  }
+ ]
+}
