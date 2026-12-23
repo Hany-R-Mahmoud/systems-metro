@@ -1,0 +1,26 @@
+{
+ "family": "revoke-window-cause",
+ "template": "dial",
+ "rules": ["K1110", "K1113", "K1118"],
+ "replay": "A seed varies the period, the clock margin, the time to be out and the renewals allowed.",
+ "levels": "A clock margin of 2 to 5 minutes every time, and at most 5 lifetimes work.",
+ "view": {
+  "facts": [
+   { "label": "Counted over", "value": "{$.hours} h ({$.board.minutes} min) of steady use" },
+   { "label": "Renewals", "value": "as each token ends; none at minute {$.board.minutes}" },
+   { "label": "A block", "value": "stops renewals; no list of cancelled tokens" },
+   { "label": "Block time", "value": "any moment, even as a token is issued" },
+   { "label": "Token refused", "value": "$.board.refused" }
+  ],
+  "diagram": {
+   "nodes": [
+    { "id": "app", "piece": "client", "label": "App" },
+    { "id": "issuer", "piece": "gateway", "label": "Token issuer" },
+    { "id": "api", "piece": "service", "label": "API" }
+   ],
+   "links": [{ "from": "app", "to": "issuer" }, { "from": "app", "to": "api" }]
+  },
+  "dials": [{ "id": "lifetime", "label": "Token lifetime", "min": 1, "max": 120, "step": 1, "start": 1, "unit": "min" }],
+  "replay": {}
+ }
+}

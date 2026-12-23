@@ -1,0 +1,13 @@
+{
+ "family": "revoke-window-cause",
+ "replay": "Vary the period, the clock margin, the time to be out and the renewals allowed.",
+ "cases": [
+  {"id":"revoke-cause-01","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 20 min, with at most 40 renewals.","hours":8,"margin":0,"outWithin":20,"maxRenewals":40,"board":{"minutes":480,"refused":"at its end time; no clock margin"},"note":"The first case: the tempting belief is that a long lifetime does no harm."},
+  {"id":"revoke-cause-02","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 17 min, with at most 31 renewals.","hours":8,"margin":2,"outWithin":17,"maxRenewals":31,"board":{"minutes":480,"refused":"2 min after its end time (clock margin)"},"note":"Boundary: a renewal falls due at the last minute, and both limits are exact."},
+  {"id":"revoke-cause-03","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 30 min, with at most 35 renewals.","hours":12,"margin":5,"outWithin":30,"maxRenewals":35,"board":{"minutes":720,"refused":"5 min after its end time (clock margin)"},"note":"A wide clock margin."},
+  {"id":"revoke-cause-04","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 10 min, with at most 30 renewals.","hours":4,"margin":1,"outWithin":10,"maxRenewals":30,"board":{"minutes":240,"refused":"1 min after its end time (clock margin)"},"note":"A short time to be out."},
+  {"id":"revoke-cause-05","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 60 min, with at most 10 renewals.","hours":8,"margin":0,"outWithin":60,"maxRenewals":10,"board":{"minutes":480,"refused":"at its end time; no clock margin"},"note":"Few renewals allowed, and no clock margin."},
+  {"id":"revoke-cause-06","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 45 min, with at most 47 renewals.","hours":24,"margin":3,"outWithin":45,"maxRenewals":47,"board":{"minutes":1440,"refused":"3 min after its end time (clock margin)"},"note":"A whole day of use."},
+  {"id":"revoke-cause-07","tag":"revoke-window-cause","rules":["K1110","K1113","K1118"],"ask":"Set the token lifetime: a blocked user is out within 15 min, with at most 50 renewals.","hours":10,"margin":2,"outWithin":15,"maxRenewals":50,"board":{"minutes":600,"refused":"2 min after its end time (clock margin)"},"note":"Both limits leave little room."}
+ ]
+}

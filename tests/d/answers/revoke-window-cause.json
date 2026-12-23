@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {"case":"revoke-cause-01","answer":{"lifetime":12},"correct":true},
+  {"case":"revoke-cause-01","answer":{"lifetime":20},"correct":true},
+  {"case":"revoke-cause-01","answer":{"lifetime":120},"correct":false},
+  {"case":"revoke-cause-01","answer":{"lifetime":11},"correct":false},
+  {"case":"revoke-cause-01","answer":{"lifetime":21},"correct":false},
+  {"case":"revoke-cause-02","answer":{"lifetime":15},"correct":true},
+  {"case":"revoke-cause-02","answer":{"lifetime":16},"correct":false}
+ ]
+}
