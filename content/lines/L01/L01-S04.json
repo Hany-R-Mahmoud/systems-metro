@@ -6,8 +6,7 @@
    "TCP delivers a stream of bytes in order. Lost data is sent again, and later bytes wait for it.",
    "UDP sends separate datagrams. It does not resend them, put them in order or remove duplicates.",
    "An application on UDP must add whatever it still needs, including care not to flood the network.",
-   "One send that reaches many receivers (multicast or broadcast) normally uses UDP.",
-   "Important traffic is not always TCP traffic. Ask what must happen when one message is lost."
+   "One send that reaches many receivers (multicast or broadcast) normally uses UDP."
   ],
   "diagram": {
    "nodes": [

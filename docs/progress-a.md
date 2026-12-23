@@ -52,7 +52,10 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - At publish time `og:image` needs the full address.
 - `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
 - a-core and a-core2 are merged: 53 of 53 unit checks. Amendment 4 is in the shell; the replay path has not run in a browser yet.
-- Running: a-pics (`.worktrees/a-shell-core`, `a/core`, port 4315): places for the second picture batch, how to play, the final replay signal. a-offline (`.worktrees/a-shell-off`, `a/off`, port 4316): later pictures offline, update bar and offline checks, button words.
-- Then the style gate. It needs lead B's `mark` template and lead D's L04-S05 on `main`; until then the play screen can only show the stub or `rush-hour`.
+- a-pics and a-offline are merged (ea62807): 59 of 59 unit checks. Places for batch 2, how to play, network-complete card, final replay order, offline pictures. Offline play of a station and the one-tap update were checked in the browser; a real phone and a deployed host were not.
+- Running: a-gate (`.worktrees/a-shell-core`, `a/core`, port 4315), relaunched on 388a7f7: style stills. Then look at every still, fix, `ga checkpoint systems-metro style`, gate note. `lru-evict` has `replay` now; the templates can't play it until lead B's next merge.
+- Small, later: `conductor-point` has no place yet (how to play opened from the menu); `mark` buttons carry no `data-ga-action` (lead B), so `__GA__` can't play those stations; a fresh save now passes through how to play, so journeys need that step.
+- Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
+- For lead D through the dispatcher: the L04-S05 card says "A read counts as a use" and "Follow every read", which gives away the case. The approved concept (section 4) leaves that to the board and the ruling. No family exports `replay` yet.
 - Tell the dispatcher that `node systems-metro/tools/build.mjs` can join its merge steps.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.

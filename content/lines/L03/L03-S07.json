@@ -5,7 +5,7 @@
       "A gateway, a kind of reverse proxy, gives clients one address and passes each request on to the right service.",
       "Clients only ever see the gateway, so you can relocate or divide the services without touching a single client.",
       "Jobs every service needs alike can be done there once: ending TLS, checking the caller, limiting rates, logging.",
-      "Some jobs sound like shared checks but need one service's own data. Those stay inside that service."
+      "Work that depends on one service's own rules and data belongs inside that service."
     ],
     "diagram": {
       "nodes": [

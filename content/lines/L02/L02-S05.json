@@ -6,8 +6,7 @@
    "A new reply field or a new optional request field is safe for clients that ignore what they do not know.",
    "Removing or renaming something breaks whoever uses it. A rename takes the old name away.",
    "Changing a field's type, or requiring what callers could leave out, breaks old callers too.",
-   "A breaking change goes into a new major version that runs beside the old one while clients move.",
-   "Calling a release safe or breaking as a whole misleads: one client can fail while another carries on."
+   "A breaking change goes into a new major version that runs beside the old one while clients move."
   ],
   "diagram": {
    "nodes": [

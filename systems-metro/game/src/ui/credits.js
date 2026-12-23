@@ -1,5 +1,6 @@
 // Credits screen: the originality statement, the sources by publisher and the licences.
 import { h } from './progress.js';
+import { picture } from './frame.js';
 
 const LICENCES = [
   ['credits.font', 'Fonts', 'Atkinson Hyperlegible Next, by the Braille Institute of America. SIL Open Font License 1.1.'],
@@ -30,6 +31,7 @@ export function groupSources(list) {
 export function mountCredits(el, { t, sources, licences }) {
   const heading = h('h1', { class: 'sm-credits-title', tabindex: '-1' }, t('credits.title', 'Credits'));
   const list = h('div', { class: 'sm-credits-sources', 'aria-live': 'polite' },
+    picture('conductor-think', { width: 96, height: 96 }) ?? '',
     h('p', {}, t('credits.loading', 'Loading the sources…')));
   const rows = licences ?? LICENCES.map(([key, name, text]) => ({
     name: t(`${key}.name`, name),

@@ -7,8 +7,10 @@ import { createStore } from './save.js';
 import * as transfer from './seq/transfer.js';
 import { lineDone, states, suggestedLine } from './seq/station.js';
 import { h, optional } from './ui/dom.js';
-import { frame } from './ui/frame.js';
+import { frame, loadPictures, picture } from './ui/frame.js';
+import { mountHowto } from './ui/howto.js';
 import { mountNotice } from './ui/notice.js';
+import { mountOffline, offerInstall } from './ui/offline.js';
 import { mountPlay } from './ui/play-host.js';
 import { mountTopbar } from './ui/topbar.js';
 import { mountLine } from './world/line.js';
@@ -37,12 +39,13 @@ function licences() {
 }
 
 async function boot() {
-  await loadStrings();
+  await Promise.all([loadStrings(), loadPictures()]);
   let content;
   try {
     content = await loadContent(at('../content/').href);
   } catch (error) {
     console.warn(error);
+    if (!navigator.onLine) return mountOffline(app, t);
     mountNotice(app, {
       title: t('app.failed', "The game couldn't load."),
       text: t('app.failedHint', 'Check the connection, then try again.'),
@@ -64,6 +67,7 @@ async function boot() {
   const hashOf = (s) => ({
     title: '#/', map: '#/map', line: `#/${s.line}`, card: `#/${s.station}`, play: `#/${s.station}/${s.step + 1}`,
     ruling: `#/${s.station}/${s.step + 1}`, lineEnd: `#/${s.line}/done`, credits: '#/credits', progress: '#/progress',
+    howto: '#/howto', network: '#/done',
   }[s.screen]);
   // Entries this page has made, so that going "up" walks the history instead of growing it.
   let index = history.state?.at ?? 0;
@@ -77,10 +81,12 @@ async function boot() {
   function writeHash(s) {
     const hash = hashOf(s);
     const inPlay = (x) => x === 'play' || x === 'ruling';
-    const replace = (inPlay(last) && inPlay(s.screen)) || s.screen === 'lineEnd';
+    const earlier = entries.slice(0, index).lastIndexOf(hash);
+    // How to play leaves no entry behind when it leads somewhere new.
+    const replace = (inPlay(last) && inPlay(s.screen)) || s.screen === 'lineEnd' || s.screen === 'network'
+      || (last === 'howto' && earlier < 0);
     last = s.screen;
     if (applying || going || hash === location.hash) return;
-    const earlier = entries.slice(0, index).lastIndexOf(hash);
     if (!replace && earlier >= 0) {
       const delta = earlier - index;
       index = earlier;
@@ -100,7 +106,7 @@ async function boot() {
     applying = true;
     const [head = '', step] = hash.replace(/^#\/?/, '').split('/');
     if (head === '') game.act('open:title');
-    else if (head === 'credits' || head === 'progress') game.act(`open:${head}`);
+    else if (['credits', 'progress', 'howto'].includes(head)) game.act(`open:${head}`);
     else if (lineOf(head) && step === undefined) game.act(`line:${head}`);
     else if (game.act(`station:${head}`)) {
       if (stations[head]?.[Number(step) - 1]) game.act('start', { step: Number(step) - 1 });
@@ -128,6 +134,7 @@ async function boot() {
     backing = false;
   };
   const bar = mountTopbar(app, { t, onBack: goBack, onAction: (action) => game.act(action) });
+  offerInstall(app.querySelector('#sm-ui-menu'), t);
   const screen = h('div', { class: 'sm-ui-screen' });
   app.append(screen);
 
@@ -145,7 +152,7 @@ async function boot() {
         title: t('game.title', 'Systems Metro'),
         frame: frame('title'),
         progress: { done, total: curriculum.lines.reduce((n, line) => n + line.stations.length, 0) },
-        onStart: () => game.act('open:map'),
+        onStart: () => game.act('open:map', { start: true }),
         onCredits: () => game.act('open:credits'),
         onProgress: () => game.act('open:progress'),
       };
@@ -180,9 +187,16 @@ async function boot() {
         states: statesNow(),
         onStation: (id) => game.act(`station:${id}`),
         frame: frame(`line-${line.id.slice(1)}`),
+        banner: picture(`line-banner-${line.id.slice(1)}`, { width: 1536, height: 512 }),
+        thumbs: Object.fromEntries(line.stations.map(({ id }) => {
+          const img = picture(`station-${id}`, { width: 40, height: 40 });
+          if (img) img.loading = 'lazy';
+          return [id, img];
+        })),
         t,
       });
       el.querySelector('h1').tabIndex = -1;
+      load('./ui/update.js').then((m) => m?.saveLine(line.id));
       return { update: () => view.update(statesNow()), destroy: () => view.destroy() };
     },
 
@@ -195,8 +209,15 @@ async function boot() {
       const module = await load('./card/card.js');
       // A build station's card also shows the rush-hour picture.
       const family = data && await content.family(stations[s.station][0].family).catch(() => null);
-      const picture = family?.meta.template === 'build' ? frame('rush-hour') : null;
+      const rush = family?.meta.template === 'build' ? frame('rush-hour') : null;
       const onStart = () => game.act('start');
+      // The station's own picture, and for Workshop and Journey stations the kind of play.
+      const art = [picture(`station-${s.station}`, { width: 512, height: 512 })];
+      if (station.play === 'workshop' || station.play === 'journey') {
+        const play = picture(`play-${station.play}`, { fallback: `line-${line.id.slice(1)}`, width: 1200, height: 900 });
+        play?.classList.add('sm-card-art-play');
+        art.push(play);
+      }
       let alive = true;
       let board = null;
       const drawDiagram = async (panel) => {
@@ -208,7 +229,7 @@ async function boot() {
       let view;
       if (module) {
         view = module.mountCard(el, {
-          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', picture, drawDiagram, onStart,
+          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', art, picture: rush, drawDiagram, onStart,
         });
       } else {
         el.append(h('ul', {}, ...(data?.card.points ?? []).map((point) => h('li', {}, point))));
@@ -235,10 +256,23 @@ async function boot() {
       return module.mountLineEnd(el, {
         t,
         line: lineOf(s.line),
-        frame: frame('line-end'),
+        frame: picture(`line-end-${s.line.slice(1)}`, { width: 1200, height: 900 }) ?? frame('line-end'),
         total: curriculum.lines.length,
         doneLines: curriculum.lines.filter((line) => lineDone(line, stations, save)).length,
         onMap: () => game.act('open:map'),
+      });
+    },
+
+    howto: (el) => mountHowto(el, { t, onDone: () => game.act('next') }),
+
+    async network(el) {
+      const module = await load('./world/line-end.js');
+      if (!module) return unavailable(el, t('network.title', 'Network complete'));
+      return module.mountNetwork(el, {
+        t,
+        total: curriculum.lines.length,
+        frame: picture('network-complete', { width: 1200, height: 900 }),
+        onMap: () => game.act('next'),
       });
     },
 

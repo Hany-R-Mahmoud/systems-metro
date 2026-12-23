@@ -22,12 +22,18 @@
 - 2026-12-23: `judge` and `check-view` are on (`02d4de5`). Line 4: 8 families, 77 cases, 1600 seeds, 8 stations, 0 failures, both parts included; a label made too long on purpose was caught.
 - 2026-12-23: line 1 (9 families, 85 cases, 1800 seeds) and line 2 (11 families, 97 cases, 2200 seeds) written, 0 failures each.
 - 2026-12-23: line 4 reviews done. Facts: 15 rules OK, 1 wrong (K404, an expired edge copy still asks the origin). Originality: 156 sentences, 13 flags, 4 of them on gold rules. Fix round running.
+- 2026-12-23: lines 1 to 4 reviewed and fixed. Fact reviews: line 1, 29 OK and 3 only partly backed; line 2, 29 OK, 1 partly backed, 1 wrong heading; line 3, 22 OK and 1 partly backed. All fixed. Originality flags fixed: 7, 25 and 10.
+- 2026-12-23: harder repeat visits (`level`, `levels`) in every family of lines 1 to 4. Few different harder cases in 100 seeds: `webhook-retry` 18, `ttl-fresh` 23.
+- 2026-12-23: `lru-evict` has one tray; it and `evict-compare` export `replay`.
+- 2026-12-23: line 5 rules (K501 to K529), eight cards and eleven families written: 97 cases, 2200 seeds. Line 6 rules (K601 to K628), eight cards and twelve designs written.
+- 2026-12-23: usage limit stopped three workers at about 19:00; resumed at 20:00, nothing lost.
 
 ## Rounds
-- L04: rules 1, families 1, reviews 1, fix 1 (running).
-- L01: rules 1, families 1, reviews 1 (running).
-- L02: rules 1, families 1.
-- L03: rules 1, families 1 (running).
+- L04: rules 1, families 1, reviews 1, fix 1, levels and replay 1.
+- L01, L02, L03: rules 1, families 1, reviews 1, fix 1.
+- L05: rules 1, families 1, reviews 1 (running).
+- L06: rules 1, families 1 (running).
+- L07, L08: rules 1 (running).
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -49,9 +55,12 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Running: L04 fix (`d-content-L04`), L01 fact and originality reviews (`d-content-L01`), L03 families a (`d-content-L03`) and b (`d-content-L03b`).
-- When the L04 fix is in: check tool, commit, merge into `lead/d-content`, `MERGE READY`.
-- Waiting for slots, in this order: L01 fix, L02 fact and originality reviews (`d-content-L02`), L03 reviews, then rules for lines 5, 6, 7.
+- Lines 1 to 4: call steps reviewed, fixed and merged into `lead/d-content`.
+- Running: L05 fact review (`d-content-L05`), L06 families a (`d-content-L06`) and b (`d-content-L06b`), L07 rules (`d-content-L07`), L08 rules (`d-content-L08`).
+- Waiting for slots, in this order: L05 originality review, then its fix; L06 reviews; families for L07 and L08; rules for lines 9 and 10, then 11 and 12.
 - Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
-- Concept gate is with the owner; it may add second steps to some stations. Don't start on that before the dispatcher sends it.
-- Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: gold families.
+- Cards: parts and the plain rule only; the tempting case is left to the board (concept, section 4). Done on lines 1 to 5; writers of later lines are told.
+- `view.replay` stays out of `lru-evict` and `evict-compare` until lead B's `check-view.mjs` accepts it; their `solve.js` already exports `replay`.
+- Cause steps (amendment 4) not started: the edit that writes their plan and briefs was stopped twice by the hook error below. The owner decides in lead D's own session whether to write them with the file editor.
+- Lines not started: 9 to 12. Lines 11 and 12 are offered to lead C as whole lines (rules, cards, call families, reviews, fixes); lead D keeps 9 and 10, the briefs, the source rules and the check tool.
+- Cards or rulings that use K7 (L09-S07) say that the product holds when parts fail independently. The gold text stays.

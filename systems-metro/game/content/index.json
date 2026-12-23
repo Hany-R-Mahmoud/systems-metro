@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "1150f077221a46b2",
+ "version": "257883ea9bd8d7c9",
  "model": {
   "label": "Simplified model"
  },
@@ -161,7 +161,7 @@
       "id": "L03-S02",
       "title": "Round robin and weights",
       "play": "workshop",
-      "goal": "Assign each request by turn, with and without weights."
+      "goal": "Hand out requests by turn, then share them by weight."
      },
      {
       "id": "L03-S03",
@@ -173,7 +173,7 @@
       "id": "L03-S04",
       "title": "Hashing and sticky sessions",
       "play": "workshop",
-      "goal": "Keep one client on one server by hashing a key."
+      "goal": "Keep a client on one server with a cookie or a hash, and see when that breaks."
      },
      {
       "id": "L03-S05",
@@ -191,13 +191,13 @@
       "id": "L03-S07",
       "title": "Reverse proxy and API gateway",
       "play": "workshop",
-      "goal": "Place the jobs done at the edge before a request reaches a service."
+      "goal": "Sort jobs between the gateway and the services behind it."
      },
      {
       "id": "L03-S08",
       "title": "CDN edge",
       "play": "journey",
-      "goal": "Follow a request to the nearest edge and back to the origin on a miss."
+      "goal": "Follow a request to the lowest-delay edge and back, via the origin on a miss."
      },
      {
       "id": "L03-S09",
@@ -895,6 +895,155 @@
     "required": true
    }
   ],
+  "L02-S01": [
+   {
+    "family": "api-method-pick",
+    "tag": "api-method-pick",
+    "required": true
+   }
+  ],
+  "L02-S02": [
+   {
+    "family": "status-class",
+    "tag": "status-class",
+    "required": true
+   }
+  ],
+  "L02-S03": [
+   {
+    "family": "repeat-effect",
+    "tag": "repeat-effect",
+    "required": true
+   }
+  ],
+  "L02-S04": [
+   {
+    "family": "page-next",
+    "tag": "page-next",
+    "required": true
+   }
+  ],
+  "L02-S05": [
+   {
+    "family": "client-break",
+    "tag": "client-break",
+    "required": true
+   }
+  ],
+  "L02-S06": [
+   {
+    "family": "grpc-shape",
+    "tag": "grpc-shape",
+    "required": true
+   },
+   {
+    "family": "shared-cache-answer",
+    "tag": "shared-cache-answer",
+    "required": true
+   }
+  ],
+  "L02-S07": [
+   {
+    "family": "graphql-fields",
+    "tag": "graphql-fields",
+    "required": true
+   }
+  ],
+  "L02-S08": [
+   {
+    "family": "bucket-gate",
+    "tag": "bucket-gate",
+    "required": true
+   }
+  ],
+  "L02-S09": [
+   {
+    "family": "event-arrival",
+    "tag": "event-arrival",
+    "required": true
+   },
+   {
+    "family": "webhook-retry",
+    "tag": "webhook-retry",
+    "required": true
+   }
+  ],
+  "L03-S01": [
+   {
+    "family": "queue-backlog",
+    "tag": "queue-backlog",
+    "required": true
+   },
+   {
+    "family": "load-cascade",
+    "tag": "load-cascade",
+    "required": true
+   }
+  ],
+  "L03-S02": [
+   {
+    "family": "rr-turns",
+    "tag": "rr-turns",
+    "required": true
+   },
+   {
+    "family": "weight-share",
+    "tag": "weight-share",
+    "required": true
+   }
+  ],
+  "L03-S03": [
+   {
+    "family": "least-conn",
+    "tag": "least-conn",
+    "required": true
+   }
+  ],
+  "L03-S04": [
+   {
+    "family": "sticky-cookie",
+    "tag": "sticky-cookie",
+    "required": true
+   },
+   {
+    "family": "hash-route",
+    "tag": "hash-route",
+    "required": true
+   }
+  ],
+  "L03-S05": [
+   {
+    "family": "lb-layer",
+    "tag": "lb-layer",
+    "required": true
+   }
+  ],
+  "L03-S06": [
+   {
+    "family": "health-state",
+    "tag": "health-state",
+    "required": true
+   },
+   {
+    "family": "health-route",
+    "tag": "health-route",
+    "required": true
+   }
+  ],
+  "L03-S07": [
+   {
+    "family": "edge-jobs",
+    "tag": "edge-jobs",
+    "required": true
+   }
+  ],
+  "L03-S08": [
+   {
+    "family": "cdn-path",
+    "tag": "cdn-path",
+    "required": true
+   }
+  ],
   "L03-S09": [
    {
     "family": "rush-fleet",
@@ -1051,10 +1200,22 @@
   ]
  },
  "families": {
+  "api-method-pick": {
+   "template": "mark",
+   "tags": [
+    "api-method-pick"
+   ]
+  },
   "availability": {
    "template": "dial",
    "tags": [
     "availability"
+   ]
+  },
+  "bucket-gate": {
+   "template": "sort",
+   "tags": [
+    "bucket-gate"
    ]
   },
   "cache-aside": {
@@ -1069,10 +1230,34 @@
     "cache-place"
    ]
   },
+  "cdn-path": {
+   "template": "trace",
+   "tags": [
+    "cdn-path"
+   ]
+  },
+  "client-break": {
+   "template": "mark",
+   "tags": [
+    "client-break"
+   ]
+  },
   "dns-lookup": {
    "template": "trace",
    "tags": [
     "dns-lookup"
+   ]
+  },
+  "edge-jobs": {
+   "template": "sort",
+   "tags": [
+    "edge-jobs"
+   ]
+  },
+  "event-arrival": {
+   "template": "order",
+   "tags": [
+    "event-arrival"
    ]
   },
   "evict-compare": {
@@ -1081,10 +1266,58 @@
     "evict-compare"
    ]
   },
+  "graphql-fields": {
+   "template": "mark",
+   "tags": [
+    "graphql-fields"
+   ]
+  },
+  "grpc-shape": {
+   "template": "sort",
+   "tags": [
+    "grpc-shape"
+   ]
+  },
+  "hash-route": {
+   "template": "connect",
+   "tags": [
+    "hash-route"
+   ]
+  },
+  "health-route": {
+   "template": "trace",
+   "tags": [
+    "health-route"
+   ]
+  },
+  "health-state": {
+   "template": "order",
+   "tags": [
+    "health-state"
+   ]
+  },
   "http-message": {
    "template": "order",
    "tags": [
     "http-message"
+   ]
+  },
+  "lb-layer": {
+   "template": "sort",
+   "tags": [
+    "lb-layer"
+   ]
+  },
+  "least-conn": {
+   "template": "mark",
+   "tags": [
+    "least-conn"
+   ]
+  },
+  "load-cascade": {
+   "template": "mark",
+   "tags": [
+    "load-cascade"
    ]
   },
   "loss-stall": {
@@ -1105,10 +1338,34 @@
     "page-load"
    ]
   },
+  "page-next": {
+   "template": "order",
+   "tags": [
+    "page-next"
+   ]
+  },
   "push-channel": {
    "template": "sort",
    "tags": [
     "push-channel"
+   ]
+  },
+  "queue-backlog": {
+   "template": "dial",
+   "tags": [
+    "queue-backlog"
+   ]
+  },
+  "repeat-effect": {
+   "template": "dial",
+   "tags": [
+    "repeat-effect"
+   ]
+  },
+  "rr-turns": {
+   "template": "sort",
+   "tags": [
+    "rr-turns"
    ]
   },
   "rush-burst": {
@@ -1195,10 +1452,28 @@
     "rush-zones"
    ]
   },
+  "shared-cache-answer": {
+   "template": "mark",
+   "tags": [
+    "shared-cache-answer"
+   ]
+  },
   "stampede-guard": {
    "template": "dial",
    "tags": [
     "stampede-guard"
+   ]
+  },
+  "status-class": {
+   "template": "sort",
+   "tags": [
+    "status-class"
+   ]
+  },
+  "sticky-cookie": {
+   "template": "sort",
+   "tags": [
+    "sticky-cookie"
    ]
   },
   "tcp-exchange": {
@@ -1229,6 +1504,18 @@
    "template": "order",
    "tags": [
     "update-race"
+   ]
+  },
+  "webhook-retry": {
+   "template": "trace",
+   "tags": [
+    "webhook-retry"
+   ]
+  },
+  "weight-share": {
+   "template": "dial",
+   "tags": [
+    "weight-share"
    ]
   },
   "wrap-layers": {
@@ -1302,7 +1589,62 @@
   "K132": "knowledge/L01.json",
   "K1320": "knowledge/L13.json",
   "K2": "knowledge/gold.json",
+  "K201": "knowledge/L02.json",
+  "K202": "knowledge/L02.json",
+  "K203": "knowledge/L02.json",
+  "K204": "knowledge/L02.json",
+  "K205": "knowledge/L02.json",
+  "K206": "knowledge/L02.json",
+  "K207": "knowledge/L02.json",
+  "K208": "knowledge/L02.json",
+  "K209": "knowledge/L02.json",
+  "K210": "knowledge/L02.json",
+  "K211": "knowledge/L02.json",
+  "K212": "knowledge/L02.json",
+  "K213": "knowledge/L02.json",
+  "K214": "knowledge/L02.json",
+  "K215": "knowledge/L02.json",
+  "K216": "knowledge/L02.json",
+  "K217": "knowledge/L02.json",
+  "K218": "knowledge/L02.json",
+  "K219": "knowledge/L02.json",
+  "K220": "knowledge/L02.json",
+  "K221": "knowledge/L02.json",
+  "K222": "knowledge/L02.json",
+  "K223": "knowledge/L02.json",
+  "K224": "knowledge/L02.json",
+  "K225": "knowledge/L02.json",
+  "K226": "knowledge/L02.json",
+  "K227": "knowledge/L02.json",
+  "K228": "knowledge/L02.json",
+  "K229": "knowledge/L02.json",
+  "K230": "knowledge/L02.json",
+  "K231": "knowledge/L02.json",
+  "K232": "knowledge/L02.json",
   "K3": "knowledge/gold.json",
+  "K301": "knowledge/L03.json",
+  "K302": "knowledge/L03.json",
+  "K303": "knowledge/L03.json",
+  "K304": "knowledge/L03.json",
+  "K305": "knowledge/L03.json",
+  "K306": "knowledge/L03.json",
+  "K307": "knowledge/L03.json",
+  "K308": "knowledge/L03.json",
+  "K309": "knowledge/L03.json",
+  "K310": "knowledge/L03.json",
+  "K311": "knowledge/L03.json",
+  "K312": "knowledge/L03.json",
+  "K313": "knowledge/L03.json",
+  "K314": "knowledge/L03.json",
+  "K315": "knowledge/L03.json",
+  "K316": "knowledge/L03.json",
+  "K317": "knowledge/L03.json",
+  "K318": "knowledge/L03.json",
+  "K319": "knowledge/L03.json",
+  "K320": "knowledge/L03.json",
+  "K321": "knowledge/L03.json",
+  "K322": "knowledge/L03.json",
+  "K323": "knowledge/L03.json",
   "K4": "knowledge/gold.json",
   "K401": "knowledge/L04.json",
   "K402": "knowledge/L04.json",
@@ -1327,30 +1669,55 @@
   "K9": "knowledge/gold.json"
  },
  "sources": {
+  "aip-180-l02": "knowledge/L02.json",
+  "aip-185-l02": "knowledge/L02.json",
+  "aip-203-l02": "knowledge/L02.json",
+  "aws-alb-conditions": "knowledge/L03.json",
+  "aws-alb-health-checks": "knowledge/L03.json",
+  "aws-alb-https-listener": "knowledge/L03.json",
+  "aws-alb-sticky": "knowledge/L03.json",
+  "aws-cloudfront-delivery": "knowledge/L03.json",
+  "aws-ec2-throttling-l02": "knowledge/L02.json",
   "aws-elasticache-strategies": "knowledge/gold.json",
+  "aws-nlb-intro": "knowledge/L03.json",
   "aws-wa-availability": "knowledge/gold.json",
+  "azure-api-gateway": "knowledge/L03.json",
   "azure-cache-aside": "knowledge/L04.json",
+  "azure-gateway-offloading": "knowledge/L03.json",
+  "azure-gateway-routing": "knowledge/L03.json",
   "cloudfront-delivery": "knowledge/L04.json",
   "coherence-caching": "knowledge/L04.json",
   "fast24-kosmo": "knowledge/L04.json",
   "flashcache-guide": "knowledge/L04.json",
+  "graphql-spec-l02": "knowledge/L02.json",
+  "grpc-core-l02": "knowledge/L02.json",
+  "grpc-http2-l02": "knowledge/L02.json",
+  "haproxy-config-3-0": "knowledge/L03.json",
   "nginx-proxy-cache": "knowledge/L04.json",
   "nsdi13-memcache": "knowledge/L04.json",
+  "paystack-webhooks-polling-l02": "knowledge/L02.json",
   "redis-eviction": "knowledge/gold.json",
   "rfc1034": "knowledge/L01.json",
   "rfc1122": "knowledge/L01.json",
+  "rfc5789-l02": "knowledge/L02.json",
   "rfc5861": "knowledge/L04.json",
   "rfc6202": "knowledge/L01.json",
   "rfc6455": "knowledge/L01.json",
+  "rfc6585-l02": "knowledge/L02.json",
   "rfc791": "knowledge/L01.json",
   "rfc8085": "knowledge/L01.json",
   "rfc8446": "knowledge/L01.json",
   "rfc9110": "knowledge/L01.json",
+  "rfc9110-l02": "knowledge/L02.json",
   "rfc9111": "knowledge/L04.json",
+  "rfc9111-response-directives": "knowledge/L03.json",
   "rfc9111-serving": "knowledge/L01.json",
   "rfc9112": "knowledge/L01.json",
   "rfc9114": "knowledge/L01.json",
   "rfc9293": "knowledge/L01.json",
+  "slack-pagination-l02": "knowledge/L02.json",
+  "sre-cascading-failures": "knowledge/L03.json",
+  "stripe-webhooks-l02": "knowledge/L02.json",
   "systems-metro-model": "knowledge/L13.json",
   "whatwg-links": "knowledge/L01.json",
   "whatwg-sse": "knowledge/L01.json"

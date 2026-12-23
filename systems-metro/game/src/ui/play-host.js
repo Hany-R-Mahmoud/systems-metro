@@ -3,6 +3,7 @@ import { button, h, linkStyle, optional } from './dom.js';
 import { mountNotice } from './notice.js';
 import { mountStub, stubJudge } from './stub-play.js';
 import { allStrings } from '../i18n.js';
+import { picture } from './frame.js';
 
 const at = (path) => new URL(path, import.meta.url);
 
@@ -54,12 +55,6 @@ export function mountPlay(el, { game, content, t, from = null }) {
     });
   }
 
-  // Amendment 4: the ruling waits for the template's replay, when there is one.
-  // shortcut: the "replay ended" signal is this promise until docs/template-views.md names another.
-  async function playReplay(family, c, answer) {
-    if (family.replay && handle.replay) await handle.replay(family.replay(c, answer));
-  }
-
   // The play area starts at the card diagram's box and moves to its own. --t-move is 0 with reduced motion.
   function grow(box) {
     const to = board.getBoundingClientRect();
@@ -84,9 +79,10 @@ export function mountPlay(el, { game, content, t, from = null }) {
       try {
         const input = { family: family.meta, module: family, case: c, answer };
         const result = template ? answering.judge(input) : stubJudge(answering, input);
-        if (result.correct !== null) handle.reveal(result.expected);
-        await playReplay(family, c, answer);
-        if (!alive || game.state.case?.id !== c.id) return;
+        // template-views section 8: the ruling waits until the replay has ended.
+        const { ended } = handle.replay ? await handle.replay(family.replay?.(c, answer)) : { ended: true };
+        if (!ended || !alive || game.state.case?.id !== c.id) return;
+        if (result.correct !== null) handle.reveal(result.expected, result);
         game.act('submit', {
           ok: result.correct,
           solution: result.expected,
@@ -119,6 +115,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
       sources,
       simplified: family.meta.template === 'build' || rules.some((r) => r.boundary === 'simplified'),
       last: step + 1 >= content.stations[station].length,
+      pose: picture(outcome.ok ? 'conductor-cheer' : 'conductor-oops', { width: 768, height: 768 }),
       onRetry: () => game.act('retry'),
       onNext: () => game.act('next'),
     };

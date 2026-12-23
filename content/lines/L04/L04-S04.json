@@ -5,8 +5,7 @@
    "A freshness lifetime says how long a cache may reuse a reply without asking the origin.",
    "It usually comes from max-age. A shared cache uses s-maxage instead when the reply has one.",
    "The reply is fresh only while that lifetime is greater than the reply's current age.",
-   "A stale reply need not be thrown away: the cache can ask the origin if it is still good.",
-   "Look closely at the moment the age catches up with the lifetime."
+   "A stale reply need not be thrown away: the cache can ask the origin if it is still good."
   ],
   "diagram": {
    "nodes": [

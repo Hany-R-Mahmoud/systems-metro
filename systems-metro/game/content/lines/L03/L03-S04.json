@@ -1,0 +1,78 @@
+{
+  "id": "L03-S04",
+  "card": {
+    "points": [
+      "Some apps work best when a client keeps reaching the same server, for example while that server holds its session.",
+      "A cookie can name the client's server. The balancer follows it while that server is healthy and the cookie still valid.",
+      "If no cookie can be used, the request is balanced from scratch, and the client leaves with a cookie for that server.",
+      "Hashing needs no cookie: divide the key's number by the count of working servers. The remainder is the place in their list, from 0.",
+      "Changing the number of servers moves many clients under hashing, even ones whose own server is fine."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Client"
+        },
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "a",
+          "piece": "service",
+          "label": "Slot 0"
+        },
+        {
+          "id": "b",
+          "piece": "service",
+          "label": "Slot 1"
+        },
+        {
+          "id": "c",
+          "piece": "service",
+          "label": "Slot 2"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "lb",
+          "label": "key or cookie"
+        },
+        {
+          "from": "lb",
+          "to": "a"
+        },
+        {
+          "from": "lb",
+          "to": "b"
+        },
+        {
+          "from": "lb",
+          "to": "c"
+        }
+      ]
+    },
+    "rules": [
+      "K308",
+      "K309",
+      "K310",
+      "K311"
+    ]
+  },
+  "steps": [
+    {
+      "family": "sticky-cookie",
+      "tag": "sticky-cookie",
+      "required": true
+    },
+    {
+      "family": "hash-route",
+      "tag": "hash-route",
+      "required": true
+    }
+  ]
+}

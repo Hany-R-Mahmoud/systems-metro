@@ -72,14 +72,19 @@ function draw(strategy, keys, length, int) {
   return events.length === length && written.size === keys.length ? events : null;
 }
 
-export function generate(seed, tag = 'write-outcome') {
+export function generate(seed, tag = 'write-outcome', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
-  const strategy = Object.keys(RULE)[int(3)];
-  const keys = [...'ABCDE'.slice(0, 3 + int(3))];
+  // Level 1: write-behind only, more keys and events, and at least one write is lost among three outcomes.
+  const hard = level === 1;
+  const strategy = hard ? 'write-behind' : Object.keys(RULE)[int(3)];
+  const keys = [...'ABCDE'.slice(0, hard ? 4 + int(2) : 3 + int(3))];
   for (;;) {
-    const events = draw(strategy, keys, keys.length + 2 + int(11 - keys.length), int);
-    if (!events || new Set(Object.values(solve({ strategy, keys, events }).answer)).size < 2) continue;
+    const events = draw(strategy, keys, hard ? 10 + int(3) : keys.length + 2 + int(11 - keys.length), int);
+    if (!events) continue;
+    const outcomes = Object.values(solve({ strategy, keys, events }).answer);
+    if (new Set(outcomes).size < (hard ? 3 : 2)) continue;
+    if (hard && !(outcomes.includes('lost') && events.some((e) => e.do === 'flush'))) continue;
     return { id: `write-outcome-seed-${seed}`, tag, rules: [RULE[strategy], 'K1', 'K2'], ask: ASK, strategy, keys, events };
   }
 }

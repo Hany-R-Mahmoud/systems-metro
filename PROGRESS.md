@@ -30,6 +30,14 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: the central PreToolUse hook failed closed twice on a shell call (`The value of "timeout" is out of range. It must be an unsigned integer`). This file was edited with the editor tool; the commit of these lines is pending.
 - 2026-12-23: owner chose the large second image batch ("الكبيرة 154 صورة"). Prompts written in the package as `visual-assets-prompt-2.md` (154 prompts, names unique, no clash with batch 1). Contract amendment 5 says where they show; a missing batch 2 picture leaves no slot, so it is never a blocker. Images: batch 1 19 of 19, batch 2 0 of 154.
 - 2026-12-23: merged `lead/a-shell` `c7441ed` and `lead/b-board` `ca237f8`. Lead B waits for the owner's word to retry a merge that a safety hook refused twice.
+- 2026-12-23: merged `lead/d-content` `931d055`, `lead/b-board` `1559a3b` (`mark` template), `lead/c-sim` `05e872d`, `lead/a-shell` `3a2eab3` (joined game with batch 1 pictures; 53 unit checks pass by lead A). Build tool on `main`: exit 0, 31 stations, 32 families, 80 rules, 17 pictures; output committed at `1ed0a12`. Style gate inputs (`mark`, L04-S05) are on `main`.
+- 2026-12-23: hook failures: the central PreToolUse hook passes a fractional `timeoutMs` to its child (`central-hook.cjs` line 633, `Math.max(1,deadline-Date.now())`), which Node rejects as not an unsigned integer, so the hook fails closed on some shell calls. Seen by the dispatcher and by leads B and D. Not edited; reported to the owner.
+- 2026-12-23: open with the owner: lead B's `place` merge retry; lead D writing the cause-step plan and briefs with the file editor. Lead D counts 27 cause steps.
+- 2026-12-23: owner's word "موافق للاتنين": lead B retries its `place` merge once; lead D writes the cause-step plan and briefs with the file editor. Sent to both. Merged `lead/a-shell` `b42c990` (records). For the style gate, lead D is asked to take the answer off the L04-S05 card and add `replay` to `lru-evict`; lead C takes the plus and minus control fix.
+- 2026-12-23: merged `lead/b-board` `e49553a` (all seven play templates; the approved `place` retry worked), `lead/d-content` `9bedf49` (line 4 cards fixed, `lru-evict` replay export), `lead/a-shell` `f443b8b` (offline saving; 57 unit checks pass by lead A; not tried on a real phone or live host). Build tool: exit 0, 48 stations, 55 families, 135 rules; output at `7a078c6`.
+- 2026-12-23: hook diagnosis corrected: the fractional timeout comes from `claude-runtime.cjs` (`timeLeft`, line 608, with `performance.timeOrigin` at line 1452), not `central-hook.cjs` line 633. Reproduced in Node (`ERR_OUT_OF_RANGE`). Not edited; waits for the owner's confirmation of the corrected file.
+- 2026-12-23: lead D will not start the cause steps on an approval relayed by the dispatcher; it waits for the owner's answer in its own session.
+- 2026-12-23, 20:01 Cairo: all four leads stopped on the 5-hour usage limit (reset 20:00). Resume message sent to each lead after the reset. Usage to that point (`owf.py usage`): 4 lead sessions, 80 workers, 110.5M lead tokens, 127.0M worker tokens, 92.9% cached re-reads, $120 at API prices (a-shell $28, b-board $23, c-sim $23, d-content $45). Lead average context 233k to 277k.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -74,6 +82,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Leads A, B, C, D: contract section 4 gives one answer per template while gold keys hold several facts, and `build` has many right answers. Settled in amendment 2.
 - Lead A: `generate(seed)` could not be told the step's tag. Settled in amendment 2.
 - Lead D: K1 to K4 don't say what a write-through read does on a miss; no gold case has one.
+- Lead C: K7 has `boundary: "exact"`, which holds only when parts fail independently; K11 leaves out the cache lookup time on a miss. Gold text kept during the run; cards and rulings state the condition. Fix in the package after the run.
 - Package: the image table in `visual-assets-prompt.md` has columns File and Shape, not File and Size, so `owf.py assets-scan` and `assets-convert` can't read it. Images were checked by hand (names and ratios all match) and converted with `cwebp`.
 
 ## Next
