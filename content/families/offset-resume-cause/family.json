@@ -1,0 +1,68 @@
+{
+ "family": "offset-resume-cause",
+ "template": "mark",
+ "rules": [
+  "K706",
+  "K707",
+  "K715"
+ ],
+ "replay": "A seed varies the first record, the number of records, the pay records and the reruns allowed.",
+ "levels": "Nine to eleven records, two pay records and no spare save.",
+ "view": {
+  "facts": [
+   {
+    "label": "Offset saved now",
+    "value": "{$.saved}"
+   },
+   {
+    "label": "A save at record n",
+    "value": "stores offset n + 1, taking no time"
+   },
+   {
+    "label": "The crash",
+    "value": "once, during the work on any one record"
+   },
+   {
+    "label": "After it",
+    "value": "a new member restarts at the saved offset"
+   },
+   {
+    "label": "Done record",
+    "value": "one whose work ended before the crash"
+   },
+   {
+    "label": "Pay records",
+    "value": "{$.payText}"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Records, oldest first",
+    "items": {
+     "$each": "$.records",
+     "item": {
+      "label": "{$item.n}",
+      "sub": "$item.kind"
+     }
+    }
+   }
+  ],
+  "items": {
+   "$each": "$.records",
+   "item": {
+    "id": "r{$item.n}",
+    "label": "{$item.n} {$item.kind}"
+   }
+  },
+  "parts": [
+   {
+    "label": "Save before its work",
+    "max": "$.limits.saves"
+   },
+   {
+    "label": "Save after its work",
+    "max": "$.limits.saves"
+   }
+  ]
+ }
+}
