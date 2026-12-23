@@ -1,11 +1,11 @@
-"""Oracle for which clients a release breaks, from rules K215 to K217."""
+"""Oracle for which clients a release breaks, from rules K215 to K217 and K232."""
 import json
 import sys
 
 RULE = {
     "add-reply": "K215", "add-optional": "K215",
     "remove-reply": "K216", "rename-reply": "K216",
-    "retype-reply": "K217", "require": "K217",
+    "retype-reply": "K217", "require": "K232",
 }
 
 

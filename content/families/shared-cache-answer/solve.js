@@ -28,14 +28,14 @@ export function solve(c) {
   };
 }
 
-export function generate(seed, tag = 'shared-cache-answer') {
+export function generate(seed, tag = 'shared-cache-answer', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   let calls;
   let marked;
   do {
     const pool = [...CALLS];
-    calls = Array.from({ length: 5 + int(2) }, () => {
+    calls = Array.from({ length: (level === 1 ? 6 : 5) + int(2) }, () => {
       const [id, method, path] = pool.splice(int(pool.length), 1)[0];
       const lifetime = [30, 60, 300][int(3)];
       // no copy, exactly as old as its life, or anywhere up to half as old again
@@ -43,6 +43,13 @@ export function generate(seed, tag = 'shared-cache-answer') {
       const age = roll === 0 ? null : roll < 3 ? lifetime : int(lifetime * 1.5);
       return { id, method, path, age, lifetime };
     });
+    if (level === 1) {
+      // both traps every time: a GET copy exactly at its life, and a POST whose copy looks young
+      const get = calls.find((call) => call.method === 'GET');
+      const post = calls.find((call) => call.method === 'POST');
+      get.age = get.lifetime;
+      post.age = int(post.lifetime);
+    }
     marked = calls.filter((call) => why(call) === 'fresh').length;
   } while (marked === 0 || marked === calls.length);
   const board = {

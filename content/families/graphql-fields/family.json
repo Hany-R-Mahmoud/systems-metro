@@ -6,6 +6,7 @@
   "K224"
  ],
  "replay": "A seed picks one of three schemas and 1 to 4 values that the screen shows.",
+ "levels": "Four or five values, with at least one from inside each nested object.",
  "view": {
   "facts": "$.board.facts",
   "items": "$.board.items"

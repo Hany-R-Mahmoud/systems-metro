@@ -7,6 +7,7 @@
   "K231"
  ],
  "replay": "A seed varies the try limit (2 to 4), what happens on each try and whether the event id is already stored.",
+ "levels": "Four tries allowed, at least three made, and a lost reply before a later delivery that must not queue again.",
  "view": {
   "facts": [
    {
@@ -29,7 +30,7 @@
    },
    {
     "label": "Reply leaves",
-    "value": "after the receiver is done"
+    "value": "after the id check and queueing"
    },
    {
     "label": "Every try",

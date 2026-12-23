@@ -39,13 +39,23 @@ export function solve(c) {
   return { answer: pathsOf(c.schema).filter((p) => named.has(p)).map((p) => p.replaceAll('.', '-')), rules: RULES };
 }
 
-export function generate(seed, tag = 'graphql-fields') {
+export function generate(seed, tag = 'graphql-fields', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const schema = Object.keys(SCHEMAS)[int(3)];
   const { facts, paths } = SCHEMAS[schema];
   const pool = paths.filter(([, words]) => words);
-  const picked = new Set(Array.from({ length: 1 + int(4) }, () => pool.splice(int(pool.length), 1)[0]));
+  const take = () => pool.splice(int(pool.length), 1)[0];
+  const picked = new Set();
+  if (level === 1) {
+    // a value from inside each nested object, so both parents have to be named
+    for (const [parent] of paths.filter(([, words]) => !words)) {
+      const inner = pool.filter(([path]) => path.startsWith(`${parent}.`));
+      picked.add(pool.splice(pool.indexOf(inner[int(inner.length)]), 1)[0]);
+    }
+  }
+  const more = level === 1 ? 2 + int(2) : 1 + int(4);
+  for (let i = 0; i < more; i++) picked.add(take());
   const shown = paths.filter((p) => picked.has(p));
   const board = {
     facts: [...facts, ['Screen shows', shown.map(([, words]) => words).join(', ')]].map(([label, value]) => ({ label, value })),

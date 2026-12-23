@@ -4,7 +4,7 @@ import sys
 
 CODE = {
     "Order is saved": 201, "Profile sent back": 200, "Deleted, no body": 204, "Job queued, later": 202,
-    "Page has new home": 301, "Use your own copy": 304, "Result is at /r/9": 303, "Use /tmp this time": 307,
+    "Page has new home": 301, "Use your own copy": 304, "Go get it at /r/9": 303, "Use /tmp this time": 307,
     "Body is not JSON": 400, "Login is missing": 401, "No such item": 404, "Too many requests": 429,
     "Method not allowed": 405,
     "Code crashes": 500, "Down for repairs": 503, "Upstream silent": 504, "Not built yet": 501,

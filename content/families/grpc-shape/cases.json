@@ -23,7 +23,7 @@
     {
      "id": "c",
      "name": "C",
-     "text": "Many readings sent, one average back"
+     "text": "Readings sent one at a time, one average back"
     },
     {
      "id": "d",
@@ -99,7 +99,7 @@
     {
      "id": "d",
      "name": "D",
-     "text": "Many map points sent, one distance back"
+     "text": "Map points sent one by one, one distance back"
     },
     {
      "id": "e",
@@ -130,7 +130,7 @@
     {
      "id": "c",
      "name": "C",
-     "text": "Many readings sent, one average back"
+     "text": "Readings sent one at a time, one average back"
     },
     {
      "id": "d",
@@ -195,7 +195,7 @@
     {
      "id": "b",
      "name": "B",
-     "text": "Many map points sent, one distance back"
+     "text": "Map points sent one by one, one distance back"
     },
     {
      "id": "c",
@@ -260,7 +260,7 @@
     {
      "id": "a",
      "name": "A",
-     "text": "Many readings sent, one average back"
+     "text": "Readings sent one at a time, one average back"
     },
     {
      "id": "b",

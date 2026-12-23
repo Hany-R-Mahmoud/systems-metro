@@ -2,7 +2,7 @@ const ASK = 'Drop each outcome into its status class.';
 
 const POOL = {
   s2: ['Order is saved', 'Profile sent back', 'Deleted, no body', 'Job queued, later'],
-  s3: ['Page has new home', 'Use your own copy', 'Result is at /r/9', 'Use /tmp this time'],
+  s3: ['Page has new home', 'Use your own copy', 'Go get it at /r/9', 'Use /tmp this time'],
   s4: ['Body is not JSON', 'Login is missing', 'No such item', 'Too many requests', 'Method not allowed'],
   s5: ['Code crashes', 'Down for repairs', 'Upstream silent', 'Not built yet'],
 };
@@ -26,7 +26,7 @@ export function solve(c) {
   return { answer, rules };
 }
 
-export function generate(seed, tag = 'status-class') {
+export function generate(seed, tag = 'status-class', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const shuffle = (list) => {
@@ -38,8 +38,11 @@ export function generate(seed, tag = 'status-class') {
     return out;
   };
 
-  const one = Object.values(POOL).map((texts) => texts[int(texts.length)]);
-  const rest = shuffle([...CLASS.keys()].filter((t) => !one.includes(t))).slice(0, 1 + int(4));
+  // level 1: the three easy-to-misplace outcomes, a 2xx one, and four more
+  const one = level === 1
+    ? ['Use your own copy', 'Too many requests', 'Not built yet', POOL.s2[int(POOL.s2.length)]]
+    : Object.values(POOL).map((texts) => texts[int(texts.length)]);
+  const rest = shuffle([...CLASS.keys()].filter((t) => !one.includes(t))).slice(0, level === 1 ? 4 : 1 + int(4));
   const items = shuffle([...one, ...rest]).map((text, i) => ({ id: `i${i + 1}`, text }));
   const c = { id: `status-class-seed-${seed}`, tag, ask: ASK, items };
   return { ...c, rules: solve(c).rules };

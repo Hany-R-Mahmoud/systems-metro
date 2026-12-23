@@ -47,7 +47,7 @@ export function solve(c) {
   };
 }
 
-export function generate(seed, tag = 'api-method-pick') {
+export function generate(seed, tag = 'api-method-pick', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const pick = (list) => list[int(list.length)];
@@ -63,7 +63,9 @@ export function generate(seed, tag = 'api-method-pick') {
   const resource = pick(Object.keys(FIELDS));
   // One of the two kinds that invite a mistake is always there.
   const first = pick(['change', 'create-named']);
-  const kinds = shuffle([first, ...shuffle(Object.keys(METHODS).filter((k) => k !== first)).slice(0, 3)]);
+  const kinds = level === 1
+    ? shuffle(['change', 'create-named', 'create-server', pick(['read', 'replace', 'remove'])])
+    : shuffle([first, ...shuffle(Object.keys(METHODS).filter((k) => k !== first)).slice(0, 3)]);
   const numbers = shuffle([2, 3, 4, 5, 6, 7, 8, 9]);
   const words = { field: FIELDS[resource], slug: pick(SLUGS) };
   const situations = kinds.map((kind, i) => ({

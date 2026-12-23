@@ -6,7 +6,7 @@ const RULES = {
   'remove-reply': ['K216'],
   'rename-reply': ['K216'],
   'retype-reply': ['K217'],
-  require: ['K215', 'K217'],
+  require: ['K215', 'K232'],
 };
 const NAMES = ['Web', 'Kiosk', 'Bot', 'Till', 'App', 'Watch'];
 const RENAMES = { id: 'key', total: 'amount', status: 'state' };
@@ -38,12 +38,12 @@ const onStrip = ({ kind, field, to }) => {
     'retype-reply': ['retype', 'new type'],
     require: ['require', 'from callers'],
     'add-reply': ['add', 'in reply'],
-    'add-optional': ['add', 'optional, sent'],
+    'add-optional': ['add', 'optional, in request'],
   }[kind];
   return { label: `${word} ${field}`, sub };
 };
 
-export function generate(seed, tag = 'client-break') {
+export function generate(seed, tag = 'client-break', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const pick = (list) => list[int(list.length)];
@@ -57,7 +57,7 @@ export function generate(seed, tag = 'client-break') {
   };
 
   for (;;) {
-    const clients = shuffle(NAMES).slice(0, 3 + int(2)).map((name) => ({
+    const clients = shuffle(NAMES).slice(0, (level === 1 ? 4 : 3) + int(2)).map((name) => ({
       id: name.toLowerCase(),
       name,
       sends: ['item', 'qty', ...['note', 'coupon'].filter(() => !int(3))],
@@ -65,8 +65,14 @@ export function generate(seed, tag = 'client-break') {
     }));
     // Each change takes a field no other change in the release touches.
     const free = { reply: shuffle(['id', 'total', 'status']), ask: shuffle(['note', 'coupon']) };
-    const wanted = 2 + int(2);
-    const changes = [];
+    const wanted = level === 1 ? 3 : 2 + int(2);
+    // level 1 always requires a field that some clients already send and some do not
+    const must = level === 1 ? free.ask.pop() : null;
+    if (must) {
+      const have = clients.filter((client) => client.sends.includes(must)).length;
+      if (!have || have === clients.length) continue;
+    }
+    const changes = must ? [{ kind: 'require', field: must }] : [];
     while (changes.length < wanted) {
       const kind = pick(Object.keys(RULES));
       if (changes.some((c) => c.kind === kind)) continue;
@@ -77,6 +83,7 @@ export function generate(seed, tag = 'client-break') {
       else field = free.reply.pop();
       changes.push(kind === 'rename-reply' ? { kind, field, to: RENAMES[field] } : { kind, field });
     }
+    if (level === 1) changes.splice(0, 3, ...shuffle(changes));
     const c = { id: `client-break-seed-${seed}`, tag, ask: ASK, clients, changes };
     const { answer, rules } = solve(c);
     if (!answer.length || answer.length === clients.length) continue;

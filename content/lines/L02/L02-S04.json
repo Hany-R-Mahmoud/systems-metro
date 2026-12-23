@@ -5,7 +5,7 @@
    "Long lists are sent a page at a time, so the client has to say where the next page starts.",
    "Offset paging says: skip this many rows of the list as it is now, then send the next ones.",
    "Cursor paging says: send the rows that come after this one, the last that I received.",
-   "A cursor needs a unique, ordered column, and it cannot jump straight to page 40.",
+   "Cursors need a sort value that no two rows share, and they give up leaping straight to page 40.",
    "People often assume page 2 starts where page 1 ended, even after rows were added or removed."
   ],
   "diagram": {

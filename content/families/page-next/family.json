@@ -3,6 +3,7 @@
  "template": "order",
  "rules": ["K212", "K213"],
  "replay": "A seed varies the row ids, page size, method, and the rows added or deleted between the two requests.",
+ "levels": "Three rows a page, rows both added and deleted, and page 2 is never the original second page.",
  "view": {
   "facts": [
    { "label": "Method", "value": { "$pick": "$.method", "from": { "offset": "Offset", "cursor": "Cursor" } } },

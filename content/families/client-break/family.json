@@ -1,8 +1,9 @@
 {
  "family": "client-break",
  "template": "mark",
- "rules": ["K215", "K216", "K217"],
+ "rules": ["K215", "K216", "K217", "K232"],
  "replay": "A seed varies what each client sends and reads, and which two or three changes the release makes.",
+ "levels": "Four or five clients and three changes, always with a newly required field only some clients send.",
  "view": {
   "facts": "$.board.facts",
   "strips": [{ "label": "This release", "items": "$.board.changes" }],

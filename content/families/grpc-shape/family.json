@@ -3,6 +3,7 @@
  "template": "sort",
  "rules": ["K220"],
  "replay": "A fixed set of call descriptions; a seed picks five of them, using at least three shapes, and their order.",
+ "levels": "Six calls covering all four shapes, always with the single huge message.",
  "view": {
   "facts": { "$each": "$.calls", "item": { "label": "$item.name", "value": "$item.text" } },
   "bins": [

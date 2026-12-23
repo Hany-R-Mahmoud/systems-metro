@@ -3,6 +3,7 @@
  "template": "dial",
  "rules": ["K208", "K209", "K210"],
  "replay": "A seed varies the starting notes and stock, the requests, how often each arrives and their order.",
+ "levels": "Six or seven requests, always with a repeated POST, PATCH and DELETE, and a PUT.",
  "view": {
   "facts": [
    { "label": "Notes at start", "value": "{$.notesStart}, numbered from 1" },

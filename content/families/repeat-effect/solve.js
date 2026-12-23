@@ -38,7 +38,7 @@ const shown = (line) => ({
   sub: `×${line.times}`,
 });
 
-export function generate(seed, tag = 'repeat-effect') {
+export function generate(seed, tag = 'repeat-effect', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const pick = (list) => list[int(list.length)];
@@ -46,15 +46,16 @@ export function generate(seed, tag = 'repeat-effect') {
   for (;;) {
     const notesStart = 2 + int(5);
     const stockStart = 3 + int(10);
-    const ops = ['post', 'patch'];
-    const length = 4 + int(3);
+    const ops = level === 1 ? ['post', 'patch', 'delete', 'put'] : ['post', 'patch'];
+    const length = level === 1 ? 6 + int(2) : 4 + int(3);
     while (ops.length < length) ops.push(pick(['post', 'delete', 'get', 'put', 'patch']));
     for (let i = ops.length - 1; i > 0; i--) {
       const j = int(i + 1);
       [ops[i], ops[j]] = [ops[j], ops[i]];
     }
     const log = ops.map((op) => {
-      const line = { op, times: 1 + int(4) };
+      const again = level === 1 && ['post', 'patch', 'delete'].includes(op);
+      const line = { op, times: again ? 2 + int(3) : 1 + int(4) };
       if (op === 'delete') line.note = 1 + int(notesStart);
       if (op === 'put') line.value = 2 + int(12);
       if (op === 'patch') line.add = pick([-2, -1, 1, 2, 3]);

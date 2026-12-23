@@ -6,7 +6,7 @@
    "Polling asks again and again, so news waits for the next ask. A webhook is sent when the change happens.",
    "If a webhook delivery does not succeed, the sender retries with growing waits and in the end gives up.",
    "Answer 2xx fast and leave slow work for later, for example on a queue.",
-   "The same event may arrive more than once, so keep the ids of the events you have handled.",
+   "One event can show up more than once. Check each id against your list of handled ones before you act.",
    "No reply does not mean no work was done, so a retry may bring an event that you already handled."
   ],
   "diagram": {

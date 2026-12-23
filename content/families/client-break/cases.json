@@ -97,7 +97,7 @@
    "rules": [
     "K215",
     "K216",
-    "K217"
+    "K232"
    ],
    "ask": "Tap each client this release breaks.",
    "clients": [
@@ -282,7 +282,7 @@
     "changes": [
      {
       "label": "add gift",
-      "sub": "optional, sent"
+      "sub": "optional, in request"
      },
      {
       "label": "retype status",
@@ -297,7 +297,7 @@
    "tag": "client-break",
    "rules": [
     "K215",
-    "K217"
+    "K232"
    ],
    "ask": "Tap each client this release breaks.",
    "clients": [
@@ -464,7 +464,7 @@
      },
      {
       "label": "add tip",
-      "sub": "optional, sent"
+      "sub": "optional, in request"
      }
     ]
    }
@@ -475,7 +475,7 @@
    "rules": [
     "K215",
     "K216",
-    "K217"
+    "K232"
    ],
    "ask": "Tap each client this release breaks.",
    "clients": [
@@ -565,7 +565,8 @@
    "rules": [
     "K215",
     "K216",
-    "K217"
+    "K217",
+    "K232"
    ],
    "ask": "Tap each client this release breaks.",
    "clients": [
@@ -781,7 +782,7 @@
    "tag": "client-break",
    "rules": [
     "K215",
-    "K217"
+    "K232"
    ],
    "ask": "Tap each client this release breaks.",
    "clients": [

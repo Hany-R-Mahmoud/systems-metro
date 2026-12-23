@@ -19,11 +19,12 @@ export function solve(c) {
   return { answer: arrivals.map((a) => a.tile), rules: RULES, seconds: arrivals.map((a) => a.second) };
 }
 
-export function generate(seed, tag = 'event-arrival') {
+export function generate(seed, tag = 'event-arrival', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const pollEvery = [20, 30, 60][int(3)];
-  const count = 2 + int(2);
+  // four events over three poll windows: at least two share a poll
+  const count = level === 1 ? 4 : 2 + int(2);
   const names = [...NAMES];
   const times = new Set();
   while (times.size < count) {

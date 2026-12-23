@@ -6,7 +6,7 @@
    "The reply holds the fields the query names, nested the same way, and no others.",
    "A field that holds an object must say which of its own fields you want.",
    "Plain values such as text and numbers end a branch: nothing is picked inside them.",
-   "Naming only a deep value's own name will not reach it, and fields the screen never shows do not belong."
+   "Naming only a deep value's own name will not reach it, and values the screen never shows do not belong."
   ],
   "diagram": {
    "nodes": [

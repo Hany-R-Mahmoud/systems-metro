@@ -33,6 +33,14 @@
    "scope": "K215, K216, K217"
   },
   {
+   "id": "aip-203-l02",
+   "publisher": "Google, AIP-203 Field behavior documentation",
+   "url": "https://google.aip.dev/203",
+   "version": "read 2026-12-23",
+   "summary": "Field behaviour markers and which changes to them break clients.",
+   "scope": "K232"
+  },
+  {
    "id": "aip-185-l02",
    "publisher": "Google, AIP-185 API Versioning",
    "url": "https://google.aip.dev/185",
@@ -112,7 +120,7 @@
    "id": "K202",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "POST hands data to the target to handle by the target's own rules. To add an item when the server is to choose its address, POST to the collection. POST has other uses too.",
+   "statement": "What a POST does with your data is up to whatever lives at that address. To add an item when the server is to choose its address, POST to the collection. POST has other uses too.",
    "misconception": "PUT on the collection is how you add one item.",
    "sourceId": "rfc9110-l02",
    "section": "9.3.3. POST",
@@ -121,8 +129,8 @@
   {
    "id": "K203",
    "kind": "procedure",
-   "boundary": "exact",
-   "statement": "PUT asks the server to create or replace the state at the address the client names, using what the request carries. It is a whole replacement, not an edit of some parts.",
+   "boundary": "simplified",
+   "statement": "With PUT the client picks the address and sends the full item. Afterwards that address should hold exactly that, whether or not anything was there before. It is a whole replacement, not an edit of some parts.",
    "misconception": "PUT with one field changes that field and leaves the others alone.",
    "sourceId": "rfc9110-l02",
    "section": "9.3.4. PUT",
@@ -142,7 +150,7 @@
    "id": "K205",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "The first digit of a status code gives its class. A client that does not know a particular code still handles it according to its class.",
+   "statement": "To learn which class a status code belongs to, look at its leading digit. A client that does not know a particular code still handles it according to its class.",
    "misconception": "A client can only react to codes it has been written to recognise one by one.",
    "sourceId": "rfc9110-l02",
    "section": "15. Status Codes",
@@ -152,20 +160,20 @@
    "id": "K206",
    "kind": "comparison",
    "boundary": "simplified",
-   "statement": "2xx means the request was received, understood and accepted. 3xx means the client has something more to do to finish it, such as going to another address or using the copy it already holds.",
+   "statement": "A 2xx answer says the server got your request, could make sense of it and took it on. A 3xx answer leaves a step for the client, such as fetching from a new address or reusing its stored copy.",
    "misconception": "A 3xx answer is a kind of failure.",
    "sourceId": "rfc9110-l02",
-   "section": "15.4. Redirection 3xx",
+   "section": "15. Status Codes",
    "dependsOn": []
   },
   {
    "id": "K207",
    "kind": "comparison",
    "boundary": "exact",
-   "statement": "4xx means the client appears to be at fault. 5xx means the server knows it failed or is unable to carry out the request.",
+   "statement": "Read 4xx as a likely problem with what the client sent. With 5xx the server owns up: something went wrong on its side, or it cannot do this job.",
    "misconception": "Anything that goes wrong after the client sent a request is a client error.",
    "sourceId": "rfc9110-l02",
-   "section": "15.5. Client Error 4xx",
+   "section": "15. Status Codes",
    "dependsOn": []
   },
   {
@@ -182,7 +190,7 @@
    "id": "K209",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "A method is idempotent when several identical requests are meant to have the same effect on the server as one. PUT, DELETE and the safe methods are; POST is not. The replies may differ between copies.",
+   "statement": "Call a method idempotent when sending a request again is meant to change nothing beyond what the first copy changed. That holds for PUT, DELETE and every safe method, but not for POST. The replies may differ between copies.",
    "misconception": "Idempotent means every copy of the request gets the same reply.",
    "sourceId": "rfc9110-l02",
    "section": "9.2.2. Idempotent Methods",
@@ -194,7 +202,7 @@
    "id": "K210",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "PATCH is not idempotent by definition. A particular patch can be written so that repeating it is harmless, but the method alone does not promise that.",
+   "statement": "PATCH is not idempotent by definition. Some patches do no harm the second time, such as one that sets a title to a given value, yet nothing about PATCH itself guarantees it.",
    "misconception": "PATCH is an update, so like PUT it is always safe to repeat.",
    "sourceId": "rfc5789-l02",
    "section": "2. The PATCH Method",
@@ -206,7 +214,7 @@
    "id": "K211",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "If the connection fails before a reply is read, a client may resend an idempotent request on its own. It should not do that with other requests unless it knows a repeat does no harm.",
+   "statement": "Say the line drops and no answer arrives: the client may fire an idempotent request again without asking anyone. For anything else, it needs to know that a second copy is harmless before sending one.",
    "misconception": "Any request that got no reply can simply be sent again.",
    "sourceId": "rfc9110-l02",
    "section": "9.2.2. Idempotent Methods",
@@ -227,8 +235,8 @@
   {
    "id": "K213",
    "kind": "procedure",
-   "boundary": "exact",
-   "statement": "Cursor pagination marks the last row received, and the next page holds the rows after that mark in the sort order. New rows elsewhere in the list do not shift it.",
+   "boundary": "simplified",
+   "statement": "Cursor pagination marks the last row received, and the next page holds the rows after that mark in the sort order. New rows before the mark do not shift it.",
    "misconception": "A cursor is just another way of writing the page number.",
    "sourceId": "slack-pagination-l02",
    "section": "Cursors",
@@ -238,7 +246,7 @@
    "id": "K214",
    "kind": "comparison",
    "boundary": "exact",
-   "statement": "A cursor must be built on a column that is unique and ordered. With cursors a client cannot jump straight to an arbitrary page number.",
+   "statement": "Cursors only work if the sort column gives each row its own value and a fixed place in line. The price is that a client cannot leap to, say, the ninth page.",
    "misconception": "Cursor pagination does everything offset pagination does, only better.",
    "sourceId": "slack-pagination-l02",
    "section": "Cursors",
@@ -260,7 +268,7 @@
    "id": "K216",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "Removing or renaming a field or method breaks the clients that use it. A rename counts as taking the old name away and adding a new one.",
+   "statement": "Removing or renaming a field or method breaks the clients that use it. To a client, a new name means the old one vanished and a stranger appeared.",
    "misconception": "Renaming is harmless because the data is still there.",
    "sourceId": "aip-180-l02",
    "section": "Removing or renaming components",
@@ -270,10 +278,10 @@
    "id": "K217",
    "kind": "fact",
    "boundary": "simplified",
-   "statement": "A change in meaning that callers rely on breaks them too: a field that gets another type, or one they could leave out before and now must send.",
-   "misconception": "Making a request stricter is safe because no field disappears.",
+   "statement": "Giving an existing field another type breaks the clients that use it.",
+   "misconception": "A new type is harmless as long as the name stays the same.",
    "sourceId": "aip-180-l02",
-   "section": "Semantic changes",
+   "section": "Changing the type of fields",
    "dependsOn": []
   },
   {
@@ -286,14 +294,15 @@
    "section": "API Versioning",
    "dependsOn": [
     "K216",
-    "K217"
+    "K217",
+    "K232"
    ]
   },
   {
    "id": "K219",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "A gRPC service is defined as a set of methods, each with its inputs and its return type, that another program can call remotely.",
+   "statement": "In gRPC you first write down a service: the procedures programs elsewhere may run on it, what each one is given and what it hands back.",
    "misconception": "gRPC is resource style with a different data format.",
    "sourceId": "grpc-core-l02",
    "section": "Service definition",
@@ -355,7 +364,7 @@
    "id": "K225",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "A token bucket holds no more than its maximum and is refilled at a set rate; tokens beyond the maximum are discarded. In this game it starts full and the refill lands at each whole second.",
+   "statement": "Picture a token bucket with a ceiling and a steady top-up: anything poured in past the ceiling is lost. In this game it starts full and the refill lands at each whole second.",
    "misconception": "Tokens keep piling up while the caller is quiet.",
    "sourceId": "aws-ec2-throttling-l02",
    "section": "Request rate limiting",
@@ -365,7 +374,7 @@
    "id": "K226",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "Each request takes one token from the bucket. When there is no token, the request is throttled.",
+   "statement": "The price of one request is a single token. When there is no token, the request is throttled.",
    "misconception": "A refused request still uses up a token.",
    "sourceId": "aws-ec2-throttling-l02",
    "section": "Request rate limiting",
@@ -377,7 +386,7 @@
    "id": "K227",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "Status 429 says the caller has sent too many requests in a period of time. The reply may carry Retry-After to say how long to wait.",
+   "statement": "A 429 answer means you have called too often lately. It may add a Retry-After header naming the pause before your next try.",
    "misconception": "A rate limit is reported as a server error.",
    "sourceId": "rfc6585-l02",
    "section": "4. 429 Too Many Requests",
@@ -387,10 +396,10 @@
    "id": "K228",
    "kind": "comparison",
    "boundary": "simplified",
-   "statement": "With polling your side asks again and again, so news waits for the next ask. With a webhook the other side sends a request when the state changes. This game ignores network delay.",
+   "statement": "Polling is your side checking over and over, so it hears news only at its next check. A webhook turns this round: the side with the news calls you when something changes. This game ignores network delay.",
    "misconception": "Polling learns of a change the moment it happens.",
    "sourceId": "paystack-webhooks-polling-l02",
-   "section": "How polling works",
+   "section": "Webhooks vs polling",
    "dependsOn": []
   },
   {
@@ -407,7 +416,7 @@
    "id": "K230",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "The receiver should answer 2xx quickly, before any slow work that could make the sender time out.",
+   "statement": "Say 2xx first and do the heavy lifting afterwards, because a sender kept waiting may give up on the delivery.",
    "misconception": "Finish all the work first, then reply, so the reply proves the job is done.",
    "sourceId": "stripe-webhooks-l02",
    "section": "Quickly return a 2xx response",
@@ -417,13 +426,23 @@
    "id": "K231",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "The same event can arrive more than once. The receiver records the ids of events it has handled and does not handle a recorded one again.",
+   "statement": "The same event can arrive more than once. To stay safe, the receiver keeps a list of handled event ids and checks it before acting, skipping anything already on it.",
    "misconception": "Each event arrives exactly once, so no check is needed.",
    "sourceId": "stripe-webhooks-l02",
    "section": "Handle duplicate events",
    "dependsOn": [
     "K229"
    ]
+  },
+  {
+   "id": "K232",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "A request field that callers could leave out before and now must send breaks those that leave it out.",
+   "misconception": "Making a request stricter is safe because no field disappears.",
+   "sourceId": "aip-203-l02",
+   "section": "Backwards compatibility",
+   "dependsOn": []
   }
  ]
 }

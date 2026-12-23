@@ -25,9 +25,21 @@ export function solve(c) {
   return { answer, rules: RULES, tokensLeft };
 }
 
-export function generate(seed, tag = 'bucket-gate') {
+export function generate(seed, tag = 'bucket-gate', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
+  if (level === 1) {
+    const capacity = 2 + int(2);
+    const refill = 1 + int(2);
+    let at = 0;
+    const times = Array.from({ length: 7 - capacity }, (_, i) => {
+      if (i) at += [0, 0, 0, 1][int(4)];
+      return at;
+    });
+    // a pause that would overfill the bucket, then one request more than it holds
+    times.push(...Array(capacity + 1).fill(at + 3 + int(6)));
+    return { id: `bucket-gate-seed-${seed}`, tag, rules: RULES, ask: ASK, capacity, refill, times };
+  }
   let made;
   do {
     const capacity = 1 + int(4);

@@ -5,6 +5,7 @@
   "K228"
  ],
  "replay": "A seed varies the poll period (20, 30 or 60 s) and the names and times of 2 or 3 events.",
+ "levels": "Four events, so at least two wait for the same poll.",
  "view": {
   "facts": [
    {

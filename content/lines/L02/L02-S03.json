@@ -4,7 +4,7 @@
   "points": [
    "Replies get lost on networks. Knowing what a repeat does tells you which requests may be sent again.",
    "A safe method asks for no change on the server. GET is safe; POST, PUT, PATCH and DELETE are not.",
-   "Idempotent: many identical requests are meant to leave the same effect as one. PUT, DELETE and GET are.",
+   "Idempotent: after the first copy, exact repeats are meant to change nothing more. PUT, DELETE and GET work this way.",
    "A client may resend an idempotent request after a lost reply. POST gives no such promise.",
    "PATCH gives no promise either. A change like \"add 1\" piles up each time it is applied.",
    "Matching replies do not prove a repeat was harmless, and differing replies do not prove it did harm."
