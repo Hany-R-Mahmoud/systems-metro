@@ -1,0 +1,55 @@
+{
+ "id": "L09-S01",
+ "card": {
+  "points": [
+   "When a call over a network goes wrong, what the caller should do next depends on what it can know about the server.",
+   "A refused connection, or no network to send on, means the server never received the request.",
+   "A readable reply that arrives in time tells the caller whether the server says it worked or failed.",
+   "With no reply before the caller stops waiting, it cannot know whether the work was done.",
+   "A reply the caller cannot read also leaves it not knowing whether the work was done."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "caller",
+     "piece": "client",
+     "label": "Caller"
+    },
+    {
+     "id": "server",
+     "piece": "service",
+     "label": "Server"
+    },
+    {
+     "id": "data",
+     "piece": "database",
+     "label": "Its data"
+    }
+   ],
+   "links": [
+    {
+     "from": "caller",
+     "to": "server",
+     "label": "request, reply"
+    },
+    {
+     "from": "server",
+     "to": "data",
+     "label": "change"
+    }
+   ]
+  },
+  "rules": [
+   "K901",
+   "K902",
+   "K903"
+  ]
+ },
+ "steps": [
+  {
+   "family": "fail-sight",
+   "tag": "fail-sight",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "family": "name-to-instance",
+ "answers": [
+  {
+   "id": "nti-01",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "svc",
+    "pod-b"
+   ],
+   "rule": "K1214"
+  },
+  {
+   "id": "trap-not-ready",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "svc",
+    "pod-c"
+   ],
+   "rule": "K1213"
+  },
+  {
+   "id": "boundary-empty-list",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "svc"
+   ],
+   "rule": "K1213"
+  },
+  {
+   "id": "nti-04",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "pod-a"
+   ],
+   "rule": "K1215"
+  },
+  {
+   "id": "nti-05",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "pod-b"
+   ],
+   "rule": "K1213"
+  },
+  {
+   "id": "nti-06",
+   "answer": [
+    "app",
+    "dns",
+    "app"
+   ],
+   "rule": "K1213"
+  },
+  {
+   "id": "nti-07",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "svc"
+   ],
+   "rule": "K1212"
+  },
+  {
+   "id": "nti-08",
+   "answer": [
+    "app",
+    "dns",
+    "app",
+    "svc",
+    "pod-a"
+   ],
+   "rule": "K1214"
+  }
+ ]
+}

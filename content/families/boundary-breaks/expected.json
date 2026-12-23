@@ -1,0 +1,121 @@
+{
+ "family": "boundary-breaks",
+ "answers": [
+  {
+   "id": "bb-01",
+   "answer": {
+    "u1": "keeps",
+    "u2": "keeps",
+    "u3": "breaks",
+    "u4": "breaks",
+    "u5": "breaks"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "boundary-read-only",
+   "answer": {
+    "u1": "breaks",
+    "u2": "keeps",
+    "u3": "keeps",
+    "u4": "breaks",
+    "u5": "keeps"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "trap-shared-db",
+   "answer": {
+    "u1": "breaks",
+    "u2": "breaks",
+    "u3": "keeps",
+    "u4": "keeps",
+    "u5": "breaks"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "bb-04",
+   "answer": {
+    "u1": "keeps",
+    "u2": "keeps",
+    "u3": "breaks",
+    "u4": "breaks",
+    "u5": "keeps",
+    "u6": "breaks"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "bb-05",
+   "answer": {
+    "u1": "keeps",
+    "u2": "keeps",
+    "u3": "breaks",
+    "u4": "keeps",
+    "u5": "breaks"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "bb-06",
+   "answer": {
+    "u1": "keeps",
+    "u2": "breaks",
+    "u3": "keeps",
+    "u4": "breaks",
+    "u5": "keeps"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "bb-07",
+   "answer": {
+    "u1": "breaks",
+    "u2": "keeps",
+    "u3": "keeps",
+    "u4": "breaks",
+    "u5": "keeps",
+    "u6": "breaks"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  },
+  {
+   "id": "bb-08",
+   "answer": {
+    "u1": "keeps",
+    "u2": "keeps",
+    "u3": "breaks",
+    "u4": "breaks",
+    "u5": "keeps",
+    "u6": "breaks",
+    "u7": "keeps"
+   },
+   "rules": [
+    "K1202",
+    "K1203"
+   ]
+  }
+ ]
+}

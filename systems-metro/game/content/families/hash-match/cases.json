@@ -1,0 +1,666 @@
+{
+ "family": "hash-match",
+ "replay": "A seed varies names, passwords and which rows share a salt, have none or have their own.",
+ "cases": [
+  {
+   "id": "hash-01-mixed",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Ana's.",
+   "target": {
+    "name": "Ana",
+    "password": "tea42",
+    "salt": "q7"
+   },
+   "rows": [
+    {
+     "id": "bo",
+     "name": "Bo",
+     "password": "tea42",
+     "salt": "k2"
+    },
+    {
+     "id": "cy",
+     "name": "Cy",
+     "password": "tea42",
+     "salt": "q7"
+    },
+    {
+     "id": "dee",
+     "name": "Dee",
+     "password": "moss9",
+     "salt": "q7"
+    },
+    {
+     "id": "eve",
+     "name": "Eve",
+     "password": "tea42",
+     "salt": "none"
+    }
+   ],
+   "note": "Tempting mistake: the password",
+   "board": {
+    "facts": [
+     {
+      "label": "Ana's row",
+      "value": "password tea42, salt q7"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "bo",
+      "label": "Bo: tea42, k2"
+     },
+     {
+      "id": "cy",
+      "label": "Cy: tea42, q7"
+     },
+     {
+      "id": "dee",
+      "label": "Dee: moss9, q7"
+     },
+     {
+      "id": "eve",
+      "label": "Eve: tea42, none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-02-boundary-own-salts",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Max's.",
+   "target": {
+    "name": "Max",
+    "password": "sun7",
+    "salt": "m4"
+   },
+   "rows": [
+    {
+     "id": "jo",
+     "name": "Jo",
+     "password": "sun7",
+     "salt": "z9"
+    },
+    {
+     "id": "kim",
+     "name": "Kim",
+     "password": "sun7",
+     "salt": "t3"
+    },
+    {
+     "id": "lee",
+     "name": "Lee",
+     "password": "sun7",
+     "salt": "w8"
+    },
+    {
+     "id": "ned",
+     "name": "Ned",
+     "password": "pear5",
+     "salt": "k2"
+    }
+   ],
+   "note": "Boundary: every row has its own salt.",
+   "board": {
+    "facts": [
+     {
+      "label": "Max's row",
+      "value": "password sun7, salt m4"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "jo",
+      "label": "Jo: sun7, z9"
+     },
+     {
+      "id": "kim",
+      "label": "Kim: sun7, t3"
+     },
+     {
+      "id": "lee",
+      "label": "Lee: sun7, w8"
+     },
+     {
+      "id": "ned",
+      "label": "Ned: pear5, k2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-03-one-salt",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Ivy's.",
+   "target": {
+    "name": "Ivy",
+    "password": "kite3",
+    "salt": "q7"
+   },
+   "rows": [
+    {
+     "id": "cy",
+     "name": "Cy",
+     "password": "moss9",
+     "salt": "q7"
+    },
+    {
+     "id": "bo",
+     "name": "Bo",
+     "password": "kite3",
+     "salt": "q7"
+    },
+    {
+     "id": "dee",
+     "name": "Dee",
+     "password": "kite3",
+     "salt": "q7"
+    },
+    {
+     "id": "eve",
+     "name": "Eve",
+     "password": "lamp8",
+     "salt": "q7"
+    }
+   ],
+   "note": "One salt used for every row.",
+   "board": {
+    "facts": [
+     {
+      "label": "Ivy's row",
+      "value": "password kite3, salt q7"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "cy",
+      "label": "Cy: moss9, q7"
+     },
+     {
+      "id": "bo",
+      "label": "Bo: kite3, q7"
+     },
+     {
+      "id": "dee",
+      "label": "Dee: kite3, q7"
+     },
+     {
+      "id": "eve",
+      "label": "Eve: lamp8, q7"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-04-no-salt",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Raj's.",
+   "target": {
+    "name": "Raj",
+    "password": "blue1",
+    "salt": "none"
+   },
+   "rows": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "password": "blue1",
+     "salt": "none"
+    },
+    {
+     "id": "gus",
+     "name": "Gus",
+     "password": "blue1",
+     "salt": "none"
+    },
+    {
+     "id": "hal",
+     "name": "Hal",
+     "password": "fox22",
+     "salt": "none"
+    },
+    {
+     "id": "pia",
+     "name": "Pia",
+     "password": "blue1",
+     "salt": "none"
+    }
+   ],
+   "note": "A table with no salt.",
+   "board": {
+    "facts": [
+     {
+      "label": "Raj's row",
+      "value": "password blue1, no salt"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "ana",
+      "label": "Ana: blue1, none"
+     },
+     {
+      "id": "gus",
+      "label": "Gus: blue1, none"
+     },
+     {
+      "id": "hal",
+      "label": "Hal: fox22, none"
+     },
+     {
+      "id": "pia",
+      "label": "Pia: blue1, none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-05-salt-only",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Fay's.",
+   "target": {
+    "name": "Fay",
+    "password": "lamp8",
+    "salt": "k2"
+   },
+   "rows": [
+    {
+     "id": "jo",
+     "name": "Jo",
+     "password": "pear5",
+     "salt": "k2"
+    },
+    {
+     "id": "kim",
+     "name": "Kim",
+     "password": "moss9",
+     "salt": "k2"
+    },
+    {
+     "id": "lee",
+     "name": "Lee",
+     "password": "sun7",
+     "salt": "k2"
+    },
+    {
+     "id": "max",
+     "name": "Max",
+     "password": "kite3",
+     "salt": "k2"
+    }
+   ],
+   "note": "Rows that share the salt and nothing else.",
+   "board": {
+    "facts": [
+     {
+      "label": "Fay's row",
+      "value": "password lamp8, salt k2"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "jo",
+      "label": "Jo: pear5, k2"
+     },
+     {
+      "id": "kim",
+      "label": "Kim: moss9, k2"
+     },
+     {
+      "id": "lee",
+      "label": "Lee: sun7, k2"
+     },
+     {
+      "id": "max",
+      "label": "Max: kite3, k2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-06-unsalted-row",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Cy's.",
+   "target": {
+    "name": "Cy",
+    "password": "moss9",
+    "salt": "none"
+   },
+   "rows": [
+    {
+     "id": "bo",
+     "name": "Bo",
+     "password": "moss9",
+     "salt": "q7"
+    },
+    {
+     "id": "dee",
+     "name": "Dee",
+     "password": "moss9",
+     "salt": "none"
+    },
+    {
+     "id": "eve",
+     "name": "Eve",
+     "password": "moss9",
+     "salt": "k2"
+    },
+    {
+     "id": "fay",
+     "name": "Fay",
+     "password": "tea42",
+     "salt": "none"
+    }
+   ],
+   "note": "The chosen row has no salt and the others mostly do.",
+   "board": {
+    "facts": [
+     {
+      "label": "Cy's row",
+      "value": "password moss9, no salt"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "bo",
+      "label": "Bo: moss9, q7"
+     },
+     {
+      "id": "dee",
+      "label": "Dee: moss9, none"
+     },
+     {
+      "id": "eve",
+      "label": "Eve: moss9, k2"
+     },
+     {
+      "id": "fay",
+      "label": "Fay: tea42, none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-07-two-salts",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Hal's.",
+   "target": {
+    "name": "Hal",
+    "password": "pear5",
+    "salt": "z9"
+   },
+   "rows": [
+    {
+     "id": "cy",
+     "name": "Cy",
+     "password": "pear5",
+     "salt": "m4"
+    },
+    {
+     "id": "bo",
+     "name": "Bo",
+     "password": "pear5",
+     "salt": "z9"
+    },
+    {
+     "id": "ana",
+     "name": "Ana",
+     "password": "pear5",
+     "salt": "z9"
+    },
+    {
+     "id": "dee",
+     "name": "Dee",
+     "password": "fox22",
+     "salt": "z9"
+    },
+    {
+     "id": "eve",
+     "name": "Eve",
+     "password": "pear5",
+     "salt": "none"
+    },
+    {
+     "id": "fay",
+     "name": "Fay",
+     "password": "sun7",
+     "salt": "t3"
+    }
+   ],
+   "note": "Six rows over a few salts.",
+   "board": {
+    "facts": [
+     {
+      "label": "Hal's row",
+      "value": "password pear5, salt z9"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "cy",
+      "label": "Cy: pear5, m4"
+     },
+     {
+      "id": "bo",
+      "label": "Bo: pear5, z9"
+     },
+     {
+      "id": "ana",
+      "label": "Ana: pear5, z9"
+     },
+     {
+      "id": "dee",
+      "label": "Dee: fox22, z9"
+     },
+     {
+      "id": "eve",
+      "label": "Eve: pear5, none"
+     },
+     {
+      "id": "fay",
+      "label": "Fay: sun7, t3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hash-08-eight-rows",
+   "tag": "hash-match",
+   "rules": [
+    "K1105",
+    "K1108"
+   ],
+   "ask": "Tap every account whose stored hash is the same as Ned's.",
+   "target": {
+    "name": "Ned",
+    "password": "sun7",
+    "salt": "t3"
+   },
+   "rows": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "password": "sun7",
+     "salt": "t3"
+    },
+    {
+     "id": "bo",
+     "name": "Bo",
+     "password": "sun7",
+     "salt": "w8"
+    },
+    {
+     "id": "cy",
+     "name": "Cy",
+     "password": "tea42",
+     "salt": "t3"
+    },
+    {
+     "id": "dee",
+     "name": "Dee",
+     "password": "sun7",
+     "salt": "none"
+    },
+    {
+     "id": "eve",
+     "name": "Eve",
+     "password": "moss9",
+     "salt": "t3"
+    },
+    {
+     "id": "fay",
+     "name": "Fay",
+     "password": "sun7",
+     "salt": "t3"
+    },
+    {
+     "id": "gus",
+     "name": "Gus",
+     "password": "blue1",
+     "salt": "t3"
+    },
+    {
+     "id": "hal",
+     "name": "Hal",
+     "password": "sun7",
+     "salt": "q7"
+    }
+   ],
+   "note": "Eight rows that each share something.",
+   "board": {
+    "facts": [
+     {
+      "label": "Ned's row",
+      "value": "password sun7, salt t3"
+     },
+     {
+      "label": "Stored value",
+      "value": "a hash of password and salt, same cost in every row"
+     },
+     {
+      "label": "Passwords",
+      "value": "shown for this game; a real table has none"
+     }
+    ],
+    "items": [
+     {
+      "id": "ana",
+      "label": "Ana: sun7, t3"
+     },
+     {
+      "id": "bo",
+      "label": "Bo: sun7, w8"
+     },
+     {
+      "id": "cy",
+      "label": "Cy: tea42, t3"
+     },
+     {
+      "id": "dee",
+      "label": "Dee: sun7, none"
+     },
+     {
+      "id": "eve",
+      "label": "Eve: moss9, t3"
+     },
+     {
+      "id": "fay",
+      "label": "Fay: sun7, t3"
+     },
+     {
+      "id": "gus",
+      "label": "Gus: blue1, t3"
+     },
+     {
+      "id": "hal",
+      "label": "Hal: sun7, q7"
+     }
+    ]
+   }
+  }
+ ]
+}

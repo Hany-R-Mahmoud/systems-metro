@@ -110,9 +110,14 @@
 .sm-ui-play .sm-play, .sm-ui-play .bul-root { overflow: visible; }
 .sm-ui-play .bul-root { padding: 0; }
 .sm-ui-play.is-ruled :is(.sm-play-run, .bul-run) { display: none; }
+/* the sheet takes height from the board: the board area is then the one thing that scrolls, with the ruling text's cue */
+.sm-ui-play.is-ruled .sm-dial-list { flex: none; overflow: visible; }
+.sm-ui-play.is-ruled .sm-ui-play-board { border-bottom: var(--stroke) solid transparent; }
+.sm-ui-play.is-ruled .sm-ui-play-board.has-more { border-bottom-color: var(--ink); box-shadow: inset 0 -16px 12px -12px var(--concrete); }
+.sm-ui-play-board:focus-visible { outline: var(--stroke) solid var(--ink); outline-offset: calc(-1 * var(--stroke)); }
 /* under the sheet, the spent pieces give their room to the board and its marks */
 @media (max-width: 899px) {
-  .sm-ui-play.is-ruled :is(.sm-place .sm-play-tray, .sm-order-tray) { display: none; }
+  .sm-ui-play.is-ruled :is(.sm-place .sm-play-tray, .sm-order-tray, .sm-play-tray:has(> .sm-mark-sources)) { display: none; }
 }
 
 @media (min-width: 900px) {

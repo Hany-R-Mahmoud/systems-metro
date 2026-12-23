@@ -1,0 +1,15 @@
+{
+ "family": "lease-handover",
+ "template": "dial",
+ "rules": [
+  "K820",
+  "K821"
+ ],
+ "replay": "A seed varies the lease length, the times A renews, when A pauses and when B asks.",
+ "levels": "A second client C waits behind B, so a third time is set.",
+ "view": {
+  "facts": "$.board.facts",
+  "dials": "$.board.dials",
+  "expect": "$solved.answer"
+ }
+}

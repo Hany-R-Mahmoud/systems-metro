@@ -1,0 +1,28 @@
+{
+ "family": "failover-order",
+ "template": "order",
+ "rules": [
+  "K920",
+  "K921",
+  "K922"
+ ],
+ "replay": "A seed varies the node names, how many steps are done, the tiles that do not belong and the tile order.",
+ "levels": "Two tiles that do not belong, at most the failure check done, and the old primary always silent.",
+ "view": {
+  "facts": [
+   {
+    "label": "{$.old}",
+    "value": "{$.state}"
+   },
+   {
+    "label": "Takes over",
+    "value": "{$.next}"
+   },
+   {
+    "label": "Already done",
+    "value": "$.doneText"
+   }
+  ],
+  "tiles": "$.tiles"
+ }
+}

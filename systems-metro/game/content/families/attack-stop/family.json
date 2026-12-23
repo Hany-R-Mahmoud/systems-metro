@@ -1,0 +1,61 @@
+{
+ "family": "attack-stop",
+ "template": "sort",
+ "rules": [
+  "K1127",
+  "K1128",
+  "K1129"
+ ],
+ "replay": "A seed picks 4 or 5 attacks from a fixed pool of 18, at least one for each defence.",
+ "levels": "Always five attacks, with the crafted search link among them.",
+ "view": {
+  "facts": {
+   "$each": "$.attacks",
+   "item": {
+    "label": {
+     "$pick": "$item.id",
+     "from": {
+      "a": "Attack A",
+      "b": "Attack B",
+      "c": "Attack C",
+      "d": "Attack D",
+      "e": "Attack E",
+      "f": "Attack F"
+     }
+    },
+    "value": "$item.text"
+   }
+  },
+  "items": {
+   "$each": "$.attacks",
+   "item": {
+    "id": "$item.id",
+    "label": {
+     "$pick": "$item.id",
+     "from": {
+      "a": "Attack A",
+      "b": "Attack B",
+      "c": "Attack C",
+      "d": "Attack D",
+      "e": "Attack E",
+      "f": "Attack F"
+     }
+    }
+   }
+  },
+  "bins": [
+   {
+    "id": "param",
+    "label": "Bound parameter"
+   },
+   {
+    "id": "escape",
+    "label": "Escape on output"
+   },
+   {
+    "id": "token",
+    "label": "CSRF token"
+   }
+  ]
+ }
+}

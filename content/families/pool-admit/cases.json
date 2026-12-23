@@ -1,0 +1,821 @@
+{
+ "family": "pool-admit",
+ "replay": "A seed varies the pools, their sizes and busy slots, the calls and their order, and shared or split.",
+ "cases": [
+  {
+   "id": "pool-admit-01",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Pay",
+     "slots": 4,
+     "busy": 2
+    },
+    {
+     "name": "Search",
+     "slots": 3,
+     "busy": 1
+    }
+   ],
+   "events": [
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Search"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Pay pool",
+     "value": "4 slots, 2 busy"
+    },
+    {
+     "label": "Search pool",
+     "value": "3 slots, 1 busy"
+    },
+    {
+     "label": "Calls ending",
+     "value": "none"
+    }
+   ],
+   "strips": [],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Pay"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Search"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Pay"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Pay"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Search"
+    },
+    {
+     "id": "c6",
+     "label": "6 · Search"
+    }
+   ],
+   "note": "Two pools, one of which gets more calls than it can take."
+  },
+  {
+   "id": "pool-admit-02",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Mail",
+     "slots": 5,
+     "busy": 4
+    },
+    {
+     "name": "Maps",
+     "slots": 6,
+     "busy": 2
+    }
+   ],
+   "events": [
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Maps"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Mail pool",
+     "value": "5 slots, 4 busy"
+    },
+    {
+     "label": "Maps pool",
+     "value": "6 slots, 2 busy"
+    },
+    {
+     "label": "Calls ending",
+     "value": "none"
+    }
+   ],
+   "strips": [],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Mail"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Mail"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Maps"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Maps"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Maps"
+    },
+    {
+     "id": "c6",
+     "label": "6 · Maps"
+    },
+    {
+     "id": "c7",
+     "label": "7 · Maps"
+    }
+   ],
+   "note": "Boundary: the last free slot."
+  },
+  {
+   "id": "pool-admit-03",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Pay",
+     "slots": 2,
+     "busy": 2
+    },
+    {
+     "name": "Search",
+     "slots": 8,
+     "busy": 1
+    }
+   ],
+   "events": [
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Search"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Pay pool",
+     "value": "2 slots, 2 busy"
+    },
+    {
+     "label": "Search pool",
+     "value": "8 slots, 1 busy"
+    },
+    {
+     "label": "Calls ending",
+     "value": "none"
+    }
+   ],
+   "strips": [],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Pay"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Search"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Pay"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Search"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Search"
+    }
+   ],
+   "note": "Tempting mistake: lending a free slot from the other pool."
+  },
+  {
+   "id": "pool-admit-04",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "shared": {
+    "slots": 7,
+    "busy": 3
+   },
+   "events": [
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Mail"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Shared pool",
+     "value": "7 slots, 3 busy"
+    },
+    {
+     "label": "Calls ending",
+     "value": "none"
+    }
+   ],
+   "strips": [],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Search"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Search"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Pay"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Search"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Search"
+    },
+    {
+     "id": "c6",
+     "label": "6 · Pay"
+    },
+    {
+     "id": "c7",
+     "label": "7 · Mail"
+    }
+   ],
+   "note": "One shared pool for three kinds of call."
+  },
+  {
+   "id": "pool-admit-05",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Pay",
+     "slots": 3,
+     "busy": 0
+    },
+    {
+     "name": "Search",
+     "slots": 5,
+     "busy": 4
+    },
+    {
+     "name": "Mail",
+     "slots": 2,
+     "busy": 1
+    }
+   ],
+   "events": [
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Pay"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Pay pool",
+     "value": "3 slots, 0 busy"
+    },
+    {
+     "label": "Search pool",
+     "value": "5 slots, 4 busy"
+    },
+    {
+     "label": "Mail pool",
+     "value": "2 slots, 1 busy"
+    },
+    {
+     "label": "Calls ending",
+     "value": "none"
+    }
+   ],
+   "strips": [],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Search"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Search"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Mail"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Pay"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Pay"
+    },
+    {
+     "id": "c6",
+     "label": "6 · Mail"
+    },
+    {
+     "id": "c7",
+     "label": "7 · Pay"
+    },
+    {
+     "id": "c8",
+     "label": "8 · Pay"
+    }
+   ],
+   "note": "Three pools with different room."
+  },
+  {
+   "id": "pool-admit-06",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Pay",
+     "slots": 4,
+     "busy": 1
+    },
+    {
+     "name": "Search",
+     "slots": 4,
+     "busy": 2
+    }
+   ],
+   "events": [
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Search"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Pay"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Pay pool",
+     "value": "4 slots, 1 busy"
+    },
+    {
+     "label": "Search pool",
+     "value": "4 slots, 2 busy"
+    },
+    {
+     "label": "Calls ending",
+     "value": "none"
+    }
+   ],
+   "strips": [],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Pay"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Search"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Search"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Pay"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Pay"
+    }
+   ],
+   "note": "Each pool gets exactly as many calls as it has free slots."
+  },
+  {
+   "id": "pool-admit-07",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Pay",
+     "slots": 2,
+     "busy": 2
+    },
+    {
+     "name": "Search",
+     "slots": 4,
+     "busy": 1
+    }
+   ],
+   "events": [
+    {
+     "call": "Pay"
+    },
+    {
+     "end": "Pay"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Pay pool",
+     "value": "2 slots, 2 busy"
+    },
+    {
+     "label": "Search pool",
+     "value": "4 slots, 1 busy"
+    },
+    {
+     "label": "An ending call",
+     "value": "frees its slot"
+    }
+   ],
+   "strips": [
+    {
+     "label": "In order",
+     "items": [
+      {
+       "label": "1 · Pay"
+      },
+      {
+       "label": "Pay ends"
+      },
+      {
+       "label": "2 · Pay"
+      },
+      {
+       "label": "3 · Pay"
+      },
+      {
+       "label": "4 · Search"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Pay"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Pay"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Pay"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Search"
+    }
+   ],
+   "note": "A call ends between two arrivals."
+  },
+  {
+   "id": "pool-admit-08",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "shared": {
+    "slots": 5,
+    "busy": 4
+   },
+   "events": [
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "end": "Search"
+    },
+    {
+     "call": "Pay"
+    },
+    {
+     "call": "Search"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Shared pool",
+     "value": "5 slots, 4 busy"
+    },
+    {
+     "label": "An ending call",
+     "value": "frees its slot"
+    }
+   ],
+   "strips": [
+    {
+     "label": "In order",
+     "items": [
+      {
+       "label": "1 · Mail"
+      },
+      {
+       "label": "2 · Pay"
+      },
+      {
+       "label": "Search ends"
+      },
+      {
+       "label": "3 · Pay"
+      },
+      {
+       "label": "4 · Search"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Mail"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Pay"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Pay"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Search"
+    }
+   ],
+   "note": "A shared pool where another kind of call ends."
+  },
+  {
+   "id": "pool-admit-09",
+   "tag": "pool-admit",
+   "rules": [
+    "K916",
+    "K917",
+    "K918"
+   ],
+   "ask": "Sort each call: does it get a slot, or is it refused?",
+   "pools": [
+    {
+     "name": "Maps",
+     "slots": 3,
+     "busy": 3
+    },
+    {
+     "name": "Mail",
+     "slots": 3,
+     "busy": 0
+    }
+   ],
+   "events": [
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Mail"
+    },
+    {
+     "end": "Maps"
+    },
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Maps"
+    },
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Mail"
+    },
+    {
+     "call": "Mail"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Maps pool",
+     "value": "3 slots, 3 busy"
+    },
+    {
+     "label": "Mail pool",
+     "value": "3 slots, 0 busy"
+    },
+    {
+     "label": "An ending call",
+     "value": "frees its slot"
+    }
+   ],
+   "strips": [
+    {
+     "label": "In order",
+     "items": [
+      {
+       "label": "1 · Maps"
+      },
+      {
+       "label": "2 · Mail"
+      },
+      {
+       "label": "Maps ends"
+      },
+      {
+       "label": "3 · Maps"
+      },
+      {
+       "label": "4 · Maps"
+      },
+      {
+       "label": "5 · Mail"
+      },
+      {
+       "label": "6 · Mail"
+      },
+      {
+       "label": "7 · Mail"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "c1",
+     "label": "1 · Maps"
+    },
+    {
+     "id": "c2",
+     "label": "2 · Mail"
+    },
+    {
+     "id": "c3",
+     "label": "3 · Maps"
+    },
+    {
+     "id": "c4",
+     "label": "4 · Maps"
+    },
+    {
+     "id": "c5",
+     "label": "5 · Mail"
+    },
+    {
+     "id": "c6",
+     "label": "6 · Mail"
+    },
+    {
+     "id": "c7",
+     "label": "7 · Mail"
+    }
+   ],
+   "note": "A refused call, then an ending one, with a second pool filling up."
+  }
+ ]
+}

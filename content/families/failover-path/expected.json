@@ -1,0 +1,314 @@
+{
+ "family": "failover-path",
+ "answers": [
+  {
+   "id": "failover-path-01",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-02",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-03",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-04",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-05",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-06",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-07",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-08",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  },
+  {
+   "id": "failover-path-09",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main"
+     ]
+    ]
+   },
+   "rules": [
+    "K919",
+    "K920"
+   ]
+  }
+ ]
+}

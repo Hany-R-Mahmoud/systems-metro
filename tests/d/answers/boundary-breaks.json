@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case": "bb-01", "answer": {"u1": "keeps", "u2": "keeps", "u3": "breaks", "u4": "breaks", "u5": "breaks"}, "correct": true},
+  {"case": "boundary-read-only", "answer": {"u1": "breaks", "u2": "keeps", "u3": "keeps", "u4": "breaks", "u5": "keeps"}, "correct": true},
+  {"case": "trap-shared-db", "answer": {"u1": "keeps", "u2": "keeps", "u3": "keeps", "u4": "keeps", "u5": "keeps"}, "correct": false},
+  {"case": "boundary-read-only", "answer": {"u1": "keeps", "u2": "keeps", "u3": "keeps", "u4": "keeps", "u5": "keeps"}, "correct": false},
+  {"case": "bb-01", "answer": {"u1": "keeps", "u2": "keeps", "u3": "breaks", "u4": "keeps", "u5": "breaks"}, "correct": false}
+ ]
+}

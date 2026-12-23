@@ -1,0 +1,31 @@
+{
+ "family": "data-owner",
+ "template": "sort",
+ "rules": [
+  "K1205",
+  "K1207"
+ ],
+ "replay": "A seed varies the services, the tables, who writes each one and who reads it how often.",
+ "levels": "Three services, six tables, and two tables whose busiest reader is not the writer.",
+ "view": {
+  "strips": [
+   {
+    "label": "Writes",
+    "items": "$.board.writes"
+   },
+   {
+    "label": "Reads per minute",
+    "items": "$.board.reads"
+   }
+  ],
+  "bins": "$.board.bins",
+  "items": {
+   "$each": "$.tables",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.name",
+    "piece": "database"
+   }
+  }
+ }
+}

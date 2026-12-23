@@ -42,9 +42,7 @@ const overlaps = (page) => page.evaluate(() => {
   return all.flatMap((a, i) => all.slice(i + 1).flatMap((b) => {
     const depth = Math.min(Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top));
     const name = (x) => x.el.getAttribute('aria-label') || x.el.textContent;
-    // known board limit: its 44 px Remove button is wider than the 32 px gap between neighbours
-    const cut = [a, b].filter((x) => x.el.classList.contains('sm-board-cut')).length;
-    return depth > (cut === 1 ? 8 : 0.5) ? [[name(a), name(b), Math.round(depth)]] : [];
+    return depth > 0.5 ? [[name(a), name(b), Math.round(depth)]] : [];
   }));
 });
 
@@ -164,6 +162,21 @@ for (const f of VIEWS) {
   }
 }
 
+for (const size of Object.keys(SIZES)) {
+  test(`Remove buttons between three nodes side by side stay clear, ${size}`, async () => {
+    const dev = await open('connect-nine', size);
+    try {
+      const { page } = dev;
+      await setAnswer(page, [['client', 'cdn'], ['cdn', 'dns'], ['client', 'dns'], ['service', 'cache'], ['client', 'service'], ['gateway', 'cache']]);
+      assert.equal(await page.locator('.sm-board-cut:not([hidden])').count(), 6);
+      assert.deepEqual(await overlaps(page), []);
+      assert.deepEqual(await smallTargets(page), []);
+      await shot(page, `connect-nine-${size}-links`);
+      assert.deepEqual(dev.errors, []);
+    } finally { await dev.close(); }
+  });
+}
+
 test('refusals and taking back', async () => {
   let dev = await open('connect-small', 'phone');
   try {
@@ -216,5 +229,8 @@ test('refusals and taking back', async () => {
     assert.deepEqual(await getAnswer(page), [['cdn', 'client']]);
     const heads = await page.evaluate(() => [...document.querySelectorAll('.sm-board-link.is-drawn')].filter((p) => p.getAttribute('d').lastIndexOf('M') > 0).length);
     assert.equal(heads, 0, 'no arrowhead without direction');
+    await page.evaluate(() => window.__dev.handle.reveal(undefined, { correct: false }));
+    assert.equal(await page.locator('.sm-play-verdict').textContent(), 'Wrong');
+    assert.equal(await page.locator('.sm-board-cut, button.sm-board-node').count(), 0, 'locked');
   } finally { await dev.close(); }
 });

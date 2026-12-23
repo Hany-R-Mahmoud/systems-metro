@@ -1,0 +1,242 @@
+{
+ "family": "append-check",
+ "cases": [
+  {
+   "id": "plain",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 4,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 4
+    },
+    {
+     "writer": "B",
+     "read": 4
+    },
+    {
+     "writer": "C",
+     "read": 5
+    }
+   ],
+   "note": "Three writers on one stream."
+  },
+  {
+   "id": "trap-last-write",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 7,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 7
+    },
+    {
+     "writer": "B",
+     "read": 7
+    },
+    {
+     "writer": "C",
+     "read": 7
+    }
+   ],
+   "note": "The tempting mistake: a later write of the same version."
+  },
+  {
+   "id": "boundary-fresh-read",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 2,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 2
+    },
+    {
+     "writer": "B",
+     "read": 3
+    },
+    {
+     "writer": "C",
+     "read": 4
+    }
+   ],
+   "note": "The boundary: each writer read after the append before it."
+  },
+  {
+   "id": "stale-first",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 9,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 8
+    },
+    {
+     "writer": "B",
+     "read": 9
+    },
+    {
+     "writer": "C",
+     "read": 9
+    }
+   ],
+   "note": "The first writer to arrive read a while ago."
+  },
+  {
+   "id": "late-reader",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 12,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 12
+    },
+    {
+     "writer": "B",
+     "read": 13
+    },
+    {
+     "writer": "C",
+     "read": 13
+    },
+    {
+     "writer": "D",
+     "read": 14
+    }
+   ],
+   "note": "Four writers, some up to date."
+  },
+  {
+   "id": "five-writers",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 1,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 1
+    },
+    {
+     "writer": "B",
+     "read": 1
+    },
+    {
+     "writer": "C",
+     "read": 2
+    },
+    {
+     "writer": "D",
+     "read": 1
+    },
+    {
+     "writer": "E",
+     "read": 3
+    }
+   ],
+   "note": "A longer queue of writers."
+  },
+  {
+   "id": "two-stale",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 20,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 19
+    },
+    {
+     "writer": "B",
+     "read": 19
+    },
+    {
+     "writer": "C",
+     "read": 20
+    }
+   ],
+   "note": "Two writers hold an old version."
+  },
+  {
+   "id": "one-then-pile",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 5,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 5
+    },
+    {
+     "writer": "B",
+     "read": 5
+    },
+    {
+     "writer": "C",
+     "read": 5
+    },
+    {
+     "writer": "D",
+     "read": 6
+    }
+   ],
+   "note": "A crowd on one version."
+  },
+  {
+   "id": "mixed",
+   "tag": "append-check",
+   "rules": [
+    "K1226"
+   ],
+   "ask": "One tile per append, in order: what does the store do?",
+   "version": 33,
+   "appends": [
+    {
+     "writer": "A",
+     "read": 33
+    },
+    {
+     "writer": "B",
+     "read": 34
+    },
+    {
+     "writer": "C",
+     "read": 33
+    },
+    {
+     "writer": "D",
+     "read": 35
+    }
+   ],
+   "note": "Old and new reads mixed."
+  }
+ ],
+ "replay": "A seed varies the stream's version, three to five appends and the version each writer read."
+}

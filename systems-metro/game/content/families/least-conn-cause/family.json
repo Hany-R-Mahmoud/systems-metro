@@ -1,0 +1,18 @@
+{
+ "family": "least-conn-cause",
+ "template": "dial",
+ "rules": ["K306"],
+ "replay": "A seed varies the open counts, the server asked for, one or two requests and the limit on closes.",
+ "levels": "Four servers, two requests for the same one, and not one close to spare.",
+ "view": {
+  "facts": [
+   { "label": "Policy", "value": "Least connections" },
+   { "label": "Close in all", "value": "at most {$.budget}" },
+   { "label": "When", "value": "all closes come before the next request" },
+   { "label": "A new request", "value": "stays open" },
+   { "label": "Ties", "value": "don't count: the server must be lowest" }
+  ],
+  "strips": [{ "label": "Open now", "items": { "$each": "$.servers", "item": { "label": "Server {$item.id}", "sub": "{$item.open} open" } } }],
+  "dials": { "$each": "$.servers", "item": { "id": "$item.id", "label": "Close on {$item.id}", "min": 0, "max": "$item.open", "step": 1, "piece": "service" } }
+ }
+}

@@ -1,7 +1,10 @@
 // The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
 import { pieceSvg } from '../icons/pieces.js';
+import { scrollerOf } from './drag.js';
 import { checkFrames, playReplay } from './replay.js';
-import { text } from './strings.js';
+import { addStrings, text } from './strings.js';
+
+addStrings({ 'play.openPlace': 'open place', 'play.ran': 'Running your answer.', 'play.undone': 'Undone.', 'play.undoneName': 'Undone: {name}.' });
 
 const el = (tag, className, content) => {
   const node = document.createElement(tag);
@@ -52,6 +55,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   }
 
   const stripItems = []; // per strip, its items in order
+  const places = []; // open places: they show what stands n-th in a tray
   for (const strip of bound.strips ?? []) {
     const box = el('div', 'sm-play-strip');
     const list = el('ol', 'sm-play-strip-items');
@@ -59,12 +63,23 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     for (const entry of strip.items) {
       const item = el('li', 'sm-play-strip-item', entry.label);
       if (entry.sub !== undefined) item.append(el('small', '', entry.sub));
+      if (entry.entry !== undefined) places.push({ item, part: entry.part ?? 0, n: entry.entry, rest: [...item.childNodes].filter((x) => x.nodeName === 'SMALL') });
       list.append(item);
     }
     stripItems.push([...list.children]);
     box.append(el('span', 'sm-play-strip-label', strip.label), list);
     head.append(box);
   }
+
+  /** @param {(part: number, n: number) => string | undefined} nameAt what stands n-th in a tray */
+  function fillPlaces(nameAt) {
+    for (const { item, part, n, rest } of places) {
+      const name = nameAt(part, n);
+      item.classList.toggle('is-open', name === undefined);
+      item.replaceChildren(name === undefined ? el('span', 'sm-play-sr', text('play.openPlace')) : String(name), ...rest);
+    }
+  }
+  fillPlaces(() => undefined);
 
   const parts = bound.parts ?? [];
   const stops = [];
@@ -87,7 +102,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       if (i === current) stop.setAttribute('aria-current', 'step');
       else stop.removeAttribute('aria-current');
       stop.tabIndex = i === current ? 0 : -1;
-      stop.firstChild.textContent = done[i] ? '✓' : String(i + 1);
+      stop.firstChild.textContent = done[i] && !(i in judgedParts) ? '✓' : String(i + 1);
     });
     if (stops.length) partName.textContent = parts[current].label ?? '';
   }
@@ -105,6 +120,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     line.setAttribute('aria-label', text('play.stops'));
     parts.forEach((part, i) => {
       const stop = button('sm-play-stop');
+      stop.dataset.gaAction = `part:${i}`;
       stop.append(el('span', 'sm-play-ring'));
       stop.addEventListener('click', () => go(i));
       stops.push(stop);
@@ -131,6 +147,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   for (const flag of bound.flags ?? []) {
     const toggle = button('sm-play-flag');
     toggle.dataset.flag = flag.id;
+    toggle.dataset.gaAction = `flag:${flag.id}`;
     toggle.setAttribute('role', 'switch');
     toggle.setAttribute('aria-checked', String(Boolean(flag.start)));
     const knob = el('span', 'sm-play-switch');
@@ -155,14 +172,19 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   note.hidden = true;
   const undo = button('sm-play-undo', text('play.undo'));
   undo.hidden = true;
+  undo.dataset.gaAction = 'undo';
   let onUndo = null;
   undo.addEventListener('click', () => { if (!locked) onUndo?.(); });
 
   let waiting = { ready: true };
   const run = button('sm-play-run', text('play.run'));
+  run.dataset.gaAction = 'run';
   run.addEventListener('click', () => {
     if (locked) return;
-    if (waiting.ready) return onRun?.();
+    if (waiting.ready) {
+      announce(text('play.ran')); // first, so what the template or the replay says wins
+      return onRun?.();
+    }
     const { part, message } = waiting;
     if (part !== undefined && parts.length > 1) go(part);
     if (message) {
@@ -172,11 +194,19 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     }
   });
 
-  side.append(trayEl, note, undo);
+  side.append(trayEl, note);
   if (flagButtons.size) side.append(flagBox);
-  side.append(run);
+  side.append(undo, run); // Undo stands beside Run on a phone
   root.append(head, work, side, live);
   host.append(root);
+
+  // a ruling beside or below takes room from the board: keep the answer in sight, not the question
+  const sized = new ResizeObserver(() => {
+    if (!locked || root.classList.contains('is-replay')) return;
+    const box = scrollerOf(root);
+    if (box) box.scrollTop += work.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  });
+  sized.observe(host);
 
   const setFlags = (values = {}) => {
     for (const [id, toggle] of flagButtons) if (id in values) toggle.setAttribute('aria-checked', String(Boolean(values[id])));
@@ -227,6 +257,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     },
     lock,
     markParts,
+    fillPlaces,
     /** For a result without `expected`: marks `result.parts` and `result.flags`, else one tick or cross on the whole answer. */
     judged(result = {}) {
       lock();
@@ -237,7 +268,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         toggle.querySelector('.sm-play-mark')?.remove();
         if (result.flags && id in result.flags) toggle.append(markIcon(result.flags[id]));
       }
-      if (onStops || onFlags) return;
+      if (onStops || (onFlags && !result.parts)) return;
       side.querySelector('.sm-play-verdict')?.remove();
       const verdict = el('p', 'sm-play-verdict');
       verdict.append(markIcon(Boolean(result.correct)), el('span', '', text(result.correct ? 'play.right' : 'play.wrong')));
@@ -266,6 +297,6 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         if (id in expected) toggle.append(markIcon(now[id] === expected[id]));
       }
     },
-    destroy() { player?.stop(); clearTimeout(timer); root.remove(); },
+    destroy() { player?.stop(); clearTimeout(timer); sized.disconnect(); root.remove(); },
   };
 }

@@ -1,0 +1,50 @@
+{
+ "samples": [
+  {
+   "case": "plain-mix",
+   "answer": {
+    "hold-a-seat": "write",
+    "pay-the-invoice": "write",
+    "cancel-booking": "write",
+    "show-my-bookings": "read",
+    "count-free-seats": "read",
+    "search-the-menu": "read"
+   },
+   "correct": true
+  },
+  {
+   "case": "words-mislead",
+   "answer": {
+    "mark-all-as-read": "write",
+    "leave-a-review": "write",
+    "use-a-voucher": "write",
+    "read-the-reviews": "read",
+    "find-a-playlist": "read"
+   },
+   "correct": true
+  },
+  {
+   "case": "boundary-returns-and-changes",
+   "answer": {
+    "take-next-ticket": "read",
+    "draw-next-number": "read",
+    "show-queue-length": "read",
+    "check-the-price": "read",
+    "view-the-voucher": "read"
+   },
+   "correct": false
+  },
+  {
+   "case": "trap-first-word",
+   "answer": {
+    "rename-playlist": "write",
+    "check-in-a-guest": "read",
+    "check-out-cart": "read",
+    "check-the-price": "read",
+    "count-free-seats": "read",
+    "see-order-status": "read"
+   },
+   "correct": false
+  }
+ ]
+}

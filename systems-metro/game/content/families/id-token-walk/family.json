@@ -1,0 +1,92 @@
+{
+ "family": "id-token-walk",
+ "template": "trace",
+ "rules": [
+  "K1119",
+  "K1120",
+  "K1121",
+  "K1122"
+ ],
+ "replay": "A seed varies which ID token check fails, what the token carries, what the page wants and the UserInfo user.",
+ "levels": "Near misses only: audience with an added ending, end time equal to now, nonce off by one.",
+ "view": {
+  "facts": [
+   {
+    "label": "The app",
+    "value": "client ID {$.clientId}, sent nonce {$.nonce}, has the code"
+   },
+   {
+    "label": "Provider",
+    "value": "{$.issuer}, time now {$.board.now}, no slack"
+   },
+   {
+    "label": "ID token from",
+    "value": "{$.idToken.iss}, for {$.idToken.aud}"
+   },
+   {
+    "label": "ID token",
+    "value": "ends {$.board.ends}, nonce {$.idToken.nonce}, signature good"
+   },
+   {
+    "label": "ID token holds",
+    "value": "{$.board.holds}"
+   },
+   {
+    "label": "UserInfo returns",
+    "value": "user {$.infoSub}"
+   }
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "browser",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "auth",
+     "piece": "gateway",
+     "label": "Provider"
+    },
+    {
+     "id": "info",
+     "piece": "service",
+     "label": "UserInfo"
+    }
+   ],
+   "links": [
+    {
+     "from": "browser",
+     "to": "app",
+     "both": true
+    },
+    {
+     "from": "app",
+     "to": "auth",
+     "both": true
+    },
+    {
+     "from": "app",
+     "to": "info",
+     "both": true
+    }
+   ]
+  },
+  "start": "app",
+  "flags": [
+   {
+    "id": "signedIn",
+    "label": "Signed in"
+   },
+   {
+    "id": "shown",
+    "label": "Detail is shown"
+   }
+  ]
+ }
+}

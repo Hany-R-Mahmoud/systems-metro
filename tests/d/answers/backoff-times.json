@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "backoff-times-01", "answer": { "r1": 2, "r2": 6, "r3": 14 }, "correct": true },
+  { "case": "backoff-times-04", "answer": { "r1": 4, "r2": 8, "r3": 12, "r4": 32 }, "correct": true },
+  { "case": "backoff-times-boundary", "answer": { "r1": 2, "r2": 6, "r3": 14, "r4": 30 }, "correct": false },
+  { "case": "backoff-times-tempting", "answer": { "r1": 3, "r2": 6, "r3": 12, "r4": 12, "r5": 12 }, "correct": false }
+ ]
+}

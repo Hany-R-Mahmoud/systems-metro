@@ -1,0 +1,44 @@
+{
+ "samples": [
+  {
+   "case": "plain",
+   "answer": {
+    "writeSeats": 6,
+    "readSeats": 5
+   },
+   "correct": true
+  },
+  {
+   "case": "refused-change",
+   "answer": {
+    "writeSeats": 2,
+    "readSeats": 3
+   },
+   "correct": true
+  },
+  {
+   "case": "trap-read-latest",
+   "answer": {
+    "writeSeats": 10,
+    "readSeats": 10
+   },
+   "correct": false
+  },
+  {
+   "case": "boundary-lands-now",
+   "answer": {
+    "writeSeats": 6,
+    "readSeats": 8
+   },
+   "correct": false
+  },
+  {
+   "case": "refused-change",
+   "answer": {
+    "writeSeats": 0,
+    "readSeats": 3
+   },
+   "correct": false
+  }
+ ]
+}

@@ -77,3 +77,9 @@ The owner found the first 19 images too few and shown in too few places, and cho
 2. **Cause steps stay with lead D.** The cause steps of `L11-S02`, `L11-S03` and `L12-S08` are lead D's and come last, after lead C's call steps for those stations are on `main`.
 3. **Names for controls.** Every control a player can use carries `data-ga-action`. Lead B adds it in its templates and on the board, with a check that plays all seven templates by those names only. Lead C adds it to the controls in `play/build/`. Lead A keeps it on the shell's controls.
 4. **Replay field.** A family that exports `replay(c, answer)` also has the `replay` field in its `view`, as `docs/template-views.md` gives it. A family with the export and without the field is a failure in the view check.
+
+## Amendment 7, 2026-12-23, three cause steps move to lead C, and two source rulings
+
+1. **Cause steps of lines 11 and 12.** The cause steps of `L11-S02`, `L11-S03` and `L12-S08` move from lead D to lead C, replacing point 2 of amendment 6. Lead C builds them with lead D's pattern: `docs/plan-d.md` section 8, lead D's cause-step briefs and its check tool, unchanged. Lead D keeps every other cause step.
+2. **Standards from their own body are allowed sources.** A specification published by the standards body that owns it counts with "RFCs and W3C or WHATWG standards" in `docs/plan-d.md`. OpenID Connect Core from the OpenID Foundation is allowed.
+3. **A reference page that restates a standard is not a source for the standard's rule.** Where a rule cites such a page (MDN's `Set-Cookie` page in `content/knowledge/L11.json`), a worker opens and reads the standard itself (RFC 6265 or its current revision) and the rule cites that, with a section heading that exists there. If the standard does not say it, the rule is rewritten to what it does say.

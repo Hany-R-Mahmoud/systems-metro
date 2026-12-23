@@ -1,0 +1,36 @@
+{
+ "family": "secret-reach",
+ "template": "mark",
+ "rules": [
+  "K1132"
+ ],
+ "replay": "A seed varies the parts, who holds a secret to what and which part is taken.",
+ "levels": "The longest chain from the taken part is at least three arrows.",
+ "view": {
+  "facts": [
+   {
+    "label": "An arrow means",
+    "value": "holds a secret that opens"
+   },
+   {
+    "label": "Once inside",
+    "value": "the thief can use every secret held there"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": {
+    "$each": "$.holds",
+    "item": {
+     "from": "$item.0",
+     "to": "$item.1",
+     "oneWay": true
+    }
+   }
+  },
+  "pickable": {
+   "$each": "$.board.others",
+   "item": "$item.id"
+  }
+ }
+}

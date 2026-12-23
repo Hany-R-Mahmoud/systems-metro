@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "cf-still-works", "answer": ["browser", "app", "api", "app", "browser"], "correct": true},
+  {"case": "cf-unknown-address", "answer": ["browser", "app", "browser", "auth", "browser"], "correct": true},
+  {"case": "cf-unknown-address", "answer": ["browser", "app", "browser", "auth", "browser", "app", "browser"], "correct": false},
+  {"case": "cf-refresh", "answer": ["browser", "app", "browser", "auth", "browser", "app", "auth", "app", "api", "app", "browser"], "correct": false}
+ ]
+}

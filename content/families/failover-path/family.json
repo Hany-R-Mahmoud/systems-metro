@@ -1,0 +1,76 @@
+{
+ "family": "failover-path",
+ "template": "trace",
+ "rules": [
+  "K919",
+  "K920"
+ ],
+ "replay": "A seed varies the group size, how many servers are down, whether the checks have noticed and the order.",
+ "levels": "Three or four servers, always with all but one marked down and with a whole group that died unmarked.",
+ "view": {
+  "facts": [
+   {
+    "label": "Main group",
+    "value": "{$.size} servers"
+   },
+   {
+    "label": "Standby",
+    "value": "healthy"
+   },
+   {
+    "label": "Other servers",
+    "value": "up"
+   },
+   {
+    "label": "A walk ends",
+    "value": "back at client, or at a dead server"
+   }
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "router",
+     "piece": "balancer",
+     "label": "Router"
+    },
+    {
+     "id": "main",
+     "piece": "service",
+     "label": "Main group",
+     "count": "$.size"
+    },
+    {
+     "id": "stby",
+     "piece": "service",
+     "label": "Standby"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "router"
+    },
+    {
+     "from": "router",
+     "to": "main"
+    },
+    {
+     "from": "router",
+     "to": "stby"
+    }
+   ]
+  },
+  "start": "client",
+  "parts": {
+   "$each": "$.requests",
+   "item": {
+    "label": "$item.label"
+   }
+  }
+ }
+}

@@ -1,0 +1,538 @@
+{
+ "family": "must-wait",
+ "replay": "Vary the calls and which of their results the reply shows.",
+ "cases": [
+  {
+   "id": "mw-01",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "approval",
+    "seat"
+   ],
+   "calls": [
+    {
+     "id": "pay",
+     "service": "Pay",
+     "gives": "approval"
+    },
+    {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
+    },
+    {
+     "id": "seats",
+     "service": "Seats",
+     "gives": "seat"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "approval, seat"
+     }
+    ],
+    "items": [
+     {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "pay",
+      "label": "Pay: approval"
+     },
+     {
+      "id": "seats",
+      "label": "Seats: seat"
+     },
+     {
+      "id": "stats",
+      "label": "Stats: count"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-slow-needed",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "approval"
+   ],
+   "calls": [
+    {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
+    },
+    {
+     "id": "pay",
+     "service": "Pay",
+     "gives": "approval"
+    },
+    {
+     "id": "audit",
+     "service": "Audit",
+     "gives": "record"
+    }
+   ],
+   "slow": "Pay takes 2 s",
+   "note": "Tests a slow call.",
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "approval"
+     },
+     {
+      "label": "Slow call",
+      "value": "Pay takes 2 s"
+     }
+    ],
+    "items": [
+     {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "stats",
+      "label": "Stats: count"
+     },
+     {
+      "id": "pay",
+      "label": "Pay: approval"
+     },
+     {
+      "id": "audit",
+      "label": "Audit: record"
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-important",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "seat"
+   ],
+   "calls": [
+    {
+     "id": "seats",
+     "service": "Seats",
+     "gives": "seat"
+    },
+    {
+     "id": "tax",
+     "service": "Tax",
+     "gives": "record"
+    },
+    {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
+    }
+   ],
+   "note": "Tests a weighty job.",
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "seat"
+     }
+    ],
+    "items": [
+     {
+      "id": "tax",
+      "label": "Tax: record"
+     },
+     {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "seats",
+      "label": "Seats: seat"
+     },
+     {
+      "id": "stats",
+      "label": "Stats: count"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mw-04",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "quote",
+    "total",
+    "date"
+   ],
+   "calls": [
+    {
+     "id": "price",
+     "service": "Price",
+     "gives": "quote"
+    },
+    {
+     "id": "tax",
+     "service": "Tax",
+     "gives": "total"
+    },
+    {
+     "id": "audit",
+     "service": "Audit",
+     "gives": "record"
+    },
+    {
+     "id": "search",
+     "service": "Search",
+     "gives": "index"
+    },
+    {
+     "id": "ship",
+     "service": "Ship",
+     "gives": "date"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "quote, total, date"
+     }
+    ],
+    "items": [
+     {
+      "id": "audit",
+      "label": "Audit: record"
+     },
+     {
+      "id": "price",
+      "label": "Price: quote"
+     },
+     {
+      "id": "tax",
+      "label": "Tax: total"
+     },
+     {
+      "id": "search",
+      "label": "Search: index"
+     },
+     {
+      "id": "ship",
+      "label": "Ship: date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mw-05",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "code"
+   ],
+   "calls": [
+    {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "club",
+     "service": "Club",
+     "gives": "points"
+    },
+    {
+     "id": "door",
+     "service": "Door",
+     "gives": "code"
+    },
+    {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
+    },
+    {
+     "id": "search",
+     "service": "Search",
+     "gives": "index"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "code"
+     }
+    ],
+    "items": [
+     {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "club",
+      "label": "Club: points"
+     },
+     {
+      "id": "door",
+      "label": "Door: code"
+     },
+     {
+      "id": "stats",
+      "label": "Stats: count"
+     },
+     {
+      "id": "search",
+      "label": "Search: index"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mw-06",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "approval",
+    "receipt"
+   ],
+   "calls": [
+    {
+     "id": "audit",
+     "service": "Audit",
+     "gives": "record"
+    },
+    {
+     "id": "pay",
+     "service": "Pay",
+     "gives": "approval"
+    },
+    {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "club",
+     "service": "Club",
+     "gives": "points"
+    }
+   ],
+   "note": "Tests a reply that shows a receipt.",
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "approval, receipt"
+     }
+    ],
+    "items": [
+     {
+      "id": "audit",
+      "label": "Audit: record"
+     },
+     {
+      "id": "pay",
+      "label": "Pay: approval"
+     },
+     {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "club",
+      "label": "Club: points"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mw-07",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "date",
+    "total"
+   ],
+   "calls": [
+    {
+     "id": "ship",
+     "service": "Ship",
+     "gives": "date"
+    },
+    {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "search",
+     "service": "Search",
+     "gives": "index"
+    },
+    {
+     "id": "tax",
+     "service": "Tax",
+     "gives": "total"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "date, total"
+     }
+    ],
+    "items": [
+     {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "ship",
+      "label": "Ship: date"
+     },
+     {
+      "id": "tax",
+      "label": "Tax: total"
+     },
+     {
+      "id": "search",
+      "label": "Search: index"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mw-08",
+   "tag": "must-wait",
+   "rules": [
+    "K1209",
+    "K1210"
+   ],
+   "ask": "Sort each call: wait for it, or send a message.",
+   "shows": [
+    "quote",
+    "total",
+    "approval",
+    "seat"
+   ],
+   "calls": [
+    {
+     "id": "price",
+     "service": "Price",
+     "gives": "quote"
+    },
+    {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
+    },
+    {
+     "id": "tax",
+     "service": "Tax",
+     "gives": "total"
+    },
+    {
+     "id": "club",
+     "service": "Club",
+     "gives": "points"
+    },
+    {
+     "id": "pay",
+     "service": "Pay",
+     "gives": "approval"
+    },
+    {
+     "id": "seats",
+     "service": "Seats",
+     "gives": "seat"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "The reply shows",
+      "value": "quote, total, approval, seat"
+     }
+    ],
+    "items": [
+     {
+      "id": "stats",
+      "label": "Stats: count"
+     },
+     {
+      "id": "price",
+      "label": "Price: quote"
+     },
+     {
+      "id": "tax",
+      "label": "Tax: total"
+     },
+     {
+      "id": "club",
+      "label": "Club: points"
+     },
+     {
+      "id": "pay",
+      "label": "Pay: approval"
+     },
+     {
+      "id": "seats",
+      "label": "Seats: seat"
+     }
+    ]
+   }
+  }
+ ]
+}

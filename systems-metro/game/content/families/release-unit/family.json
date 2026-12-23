@@ -1,0 +1,22 @@
+{
+ "family": "release-unit",
+ "template": "mark",
+ "rules": [
+  "K1201"
+ ],
+ "replay": "A seed varies the module names, how they are grouped into apps, and which modules changed.",
+ "levels": "Three apps and two changed modules.",
+ "view": {
+  "facts": [
+   {
+    "label": "Changed",
+    "value": "$.board.changed"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": [],
+   "zones": "$.board.zones"
+  }
+ }
+}

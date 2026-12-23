@@ -1,0 +1,16 @@
+{
+ "family": "code-flow",
+ "replay": "A seed varies what the app holds, the return address, the user's choice, the age of the code and the API.",
+ "cases": [
+  {"id": "cf-first-visit", "tag": "code-flow", "rules": ["K1115"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "photos", "holds": "nothing", "address": "known", "user": "allows", "code": "fresh", "note": "A first visit"},
+  {"id": "cf-still-works", "tag": "code-flow", "rules": ["K1115"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "calendar", "holds": "token", "address": "known", "user": "allows", "code": "fresh", "note": "Boundary: the app's token still works"},
+  {"id": "cf-refresh", "tag": "code-flow", "rules": ["K1115", "K1118"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "contacts", "holds": "ended-refresh", "address": "known", "user": "allows", "code": "fresh", "note": "An ended token with a refresh token"},
+  {"id": "cf-refuses", "tag": "code-flow", "rules": ["K1115", "K1116"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "photos", "holds": "nothing", "address": "known", "user": "refuses", "code": "fresh", "note": "The user says no"},
+  {"id": "cf-unknown-address", "tag": "code-flow", "rules": ["K1115", "K1116"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "calendar", "holds": "nothing", "address": "unknown", "user": "allows", "code": "fresh", "note": "Tempting mistake: where the error for a bad address goes"},
+  {"id": "cf-code-used", "tag": "code-flow", "rules": ["K1115", "K1117"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "contacts", "holds": "nothing", "address": "known", "user": "allows", "code": "used", "note": "A code that arrives a second time"},
+  {"id": "cf-code-late", "tag": "code-flow", "rules": ["K1115", "K1117"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "photos", "holds": "ended", "address": "known", "user": "allows", "code": "expired", "note": "A code that arrives late"},
+  {"id": "cf-ended-only", "tag": "code-flow", "rules": ["K1115"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "calendar", "holds": "ended", "address": "known", "user": "allows", "code": "fresh", "note": "An ended token and nothing else"},
+  {"id": "cf-refresh-refused", "tag": "code-flow", "rules": ["K1115", "K1118"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "contacts", "holds": "ended-refused", "address": "known", "user": "allows", "code": "fresh", "note": "The refresh token is no longer good"},
+  {"id": "cf-token-rest-bad", "tag": "code-flow", "rules": ["K1115"], "ask": "Move the request hop by hop until the user gets an answer on screen.", "what": "photos", "holds": "token", "address": "unknown", "user": "refuses", "code": "used", "note": "A working token while the other settings look bad"}
+ ]
+}

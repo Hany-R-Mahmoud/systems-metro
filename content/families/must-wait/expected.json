@@ -1,0 +1,113 @@
+{
+ "family": "must-wait",
+ "answers": [
+  {
+   "id": "mw-01",
+   "answer": {
+    "pay": "wait",
+    "seats": "wait",
+    "mail": "send",
+    "stats": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "boundary-slow-needed",
+   "answer": {
+    "pay": "wait",
+    "mail": "send",
+    "stats": "send",
+    "audit": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "trap-important",
+   "answer": {
+    "seats": "wait",
+    "tax": "send",
+    "mail": "send",
+    "stats": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "mw-04",
+   "answer": {
+    "price": "wait",
+    "tax": "wait",
+    "ship": "wait",
+    "audit": "send",
+    "search": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "mw-05",
+   "answer": {
+    "door": "wait",
+    "mail": "send",
+    "club": "send",
+    "stats": "send",
+    "search": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "mw-06",
+   "answer": {
+    "pay": "wait",
+    "mail": "wait",
+    "audit": "send",
+    "club": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "mw-07",
+   "answer": {
+    "ship": "wait",
+    "tax": "wait",
+    "mail": "send",
+    "search": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  },
+  {
+   "id": "mw-08",
+   "answer": {
+    "price": "wait",
+    "tax": "wait",
+    "pay": "wait",
+    "seats": "wait",
+    "stats": "send",
+    "club": "send"
+   },
+   "rules": [
+    "K1209",
+    "K1210"
+   ]
+  }
+ ]
+}

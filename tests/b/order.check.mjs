@@ -220,3 +220,24 @@ test('reveal marks the wrong and the missed, by place or by membership', async (
     });
   }
 });
+
+test('verdicts land on the real part stops, and a used tile is no longer a source', async () => {
+  for (const size of Object.keys(SIZES)) {
+    await withDev({ c: LONG, size }, async (page) => {
+      await page.click(tile('read-cache'));
+      assert.equal(await count(page, '.sm-order-used.sm-play-source'), 0);
+      const stops = () => page.locator('.sm-play-stop').evaluateAll((els) => els.map((el) => [el.querySelector('.sm-play-ring').textContent, el.querySelector('.sm-play-mark')?.getAttribute('aria-label'), el.getAttribute('aria-label').split(', ').at(-1)]));
+      await page.evaluate(() => window.__dev.handle.reveal(undefined, { correct: false, parts: [true, false, true, false] }));
+      assert.deepEqual(await stops(), [['1', 'Right', 'Right'], ['2', 'Wrong', 'Wrong'], ['3', 'Right', 'Right'], ['4', 'Wrong', 'Wrong']]);
+      assert.equal(await count(page, '.sm-order-key-list'), 0);
+      await smallTargets(page);
+      assert.deepEqual(await pageScroll(page), []);
+    });
+    await withDev({ c: LONG, size }, async (page) => {
+      await setAnswer(page, await expectedAnswer(page));
+      await submit(page);
+      assert.equal(await count(page, '.sm-play-stop .sm-play-mark[aria-label="Right"]'), 4);
+      assert.match(await page.locator('.sm-play-stop >> nth=0').getAttribute('aria-label'), /Right$/);
+    });
+  }
+});

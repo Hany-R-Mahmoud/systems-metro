@@ -91,15 +91,21 @@ export function mount(el, { family, view, case: c, onSubmit }) {
 
   function undo() {
     if (locked || !history.length) return;
+    const was = picks.flat();
     picks = history.pop();
     draw();
+    const now = picks.flat();
+    const count = (list, id) => list.filter((x) => x === id).length;
+    const id = [...was, ...now].find((x) => count(was, x) !== count(now, x));
+    frame.announce(id === undefined ? text('play.undone') : text('play.undoneName', { name: tiles ? nameOf(id) : nodeName(id) }));
   }
 
   function back() {
     if (locked || !picks[part].length) return;
     const next = snapshot();
-    next[part].pop();
+    const id = next[part].pop();
     commit(next);
+    frame.announce(tiles ? text('mark.took', { name: nameOf(id), tray: parts[part].label }) : text('mark.unmarked', { name: nodeName(id) }));
   }
 
   // ---- diagram face
@@ -232,6 +238,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const several = parts.length > 1;
       const head = make(several ? 'button' : 'div', 'sm-mark-head');
       head.dataset.part = p;
+      if (several) head.dataset.gaAction = `place:${p}`;
       if (several) head.append(make('span', 'sm-play-ring', p + 1));
       const count = make('span', 'sm-mark-count');
       head.append(make('span', 'sm-mark-title', info.label), count);
@@ -254,6 +261,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     for (const item of bound.items) {
       const node = card('button', item.id);
       node.dataset.src = item.id;
+      node.dataset.gaAction = `item:${item.id}`;
       // a tap sends the card; the mover keeps drag and arrows
       node.addEventListener('click', (e) => { e.stopPropagation(); tapSource(item.id); });
       sources.set(item.id, node);
@@ -305,6 +313,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const cards = picks[p].map((id, i) => {
         const node = card('button', id, fresh?.part === p && fresh.index === i ? ' is-new' : '');
         node.dataset.in = `${p}:${i}`;
+        node.dataset.gaAction = `take:${p}:${i}`;
         node.setAttribute('aria-label', text('mark.card', { name: nameOf(id), tray: info.label, n: i + 1 }));
         if (info.ordered) node.append(make('span', 'sm-mark-no', i + 1));
         if (result) {
@@ -321,7 +330,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const max = limit(p);
       const free = max !== undefined ? Math.max(0, max - cards.length) : info.ordered && !locked ? 1 : 0;
       const slots = Array.from({ length: free }, (_, i) => {
-        const slot = make('span', 'sm-mark-slot', info.ordered ? cards.length + i + 1 : undefined);
+        // without a limit the open place carries no number: it must not read as a missing answer
+        const slot = make('span', `sm-mark-slot${max === undefined ? ' is-spare' : ''}`, info.ordered && max !== undefined ? cards.length + i + 1 : undefined);
         slot.setAttribute('aria-hidden', 'true');
         return slot;
       });
@@ -338,11 +348,11 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         const list = make('ol', 'sm-mark-answer-row');
         list.setAttribute('aria-label', `${result.title}, ${info.label}`);
         result.show.forEach((id, i) => {
-          const item = make('li', 'sm-mark-key', nameOf(id));
+          const item = card('li', id, ' sm-mark-key');
           if (key[p].ordered) item.append(make('span', 'sm-mark-no', i + 1));
           list.append(item);
         });
-        if (!result.show.length) list.append(make('li', 'sm-mark-key', text('mark.nothing')));
+        if (!result.show.length) list.append(make('li', 'sm-mark-card sm-mark-key', text('mark.nothing')));
         answer.append(list);
       }
     });
@@ -357,6 +367,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   function draw(fresh) {
     if (tiles) drawTrays(fresh);
     else drawBoard();
+    frame.fillPlaces((p, n) => {
+      const id = picks[p]?.[n];
+      return id === undefined ? undefined : (tiles ? nameOf : nodeName)(id);
+    });
     frame.setUndo(history.length && parts.some((p) => p.ordered) ? undo : null);
     mover?.refresh();
   }

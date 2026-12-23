@@ -1,0 +1,24 @@
+{
+ "family": "lamport-order",
+ "rules": [
+  "K805",
+  "K806"
+ ],
+ "template": "order",
+ "replay": "A seed varies the ranking of the processes and the number of every event.",
+ "levels": "Two groups of equal numbers, one of three events, and a ranking that is never in name order.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each event",
+    "value": "its process and Lamport number"
+   },
+   {
+    "label": "Equal numbers",
+    "value": "$.board.ties"
+   }
+  ],
+  "tiles": "$.board.tiles",
+  "expect": "$solved.answer"
+ }
+}
