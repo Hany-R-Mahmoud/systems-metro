@@ -58,16 +58,14 @@
 
 @media (max-width: 700px) {
   .sm-order-stop { container-type: inline-size; }
-  .sm-play.sm-order .sm-play-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'tray tray' 'note note' 'flags undo' 'run run'; }
-  .sm-order .sm-play-tray { grid-area: tray; }
-  .sm-order .sm-play-note { grid-area: note; }
-  .sm-order .sm-play-flags { grid-area: flags; }
-  .sm-play.sm-order .sm-play-undo { grid-area: undo; align-self: center; }
-  .sm-order .sm-play-run { grid-area: run; }
+  /* the track wraps inside its own height, so its row does not grow with it */
+  .sm-play.sm-order:not(.is-replay) { grid-template-rows: auto minmax(auto, 1fr) auto; }
+  .sm-play.sm-order:not(.is-replay) > .sm-play-work { min-height: 96px; }
 }
 /* three columns of stops leave no room for the icon */
 @container (max-width: 150px) {
   .sm-order-stop .sm-order-tile > svg:not(.sm-play-mark) { display: none; }
+  .sm-play .sm-order-stop > .sm-order-tile { padding-inline: 3px; }
 }
 
 /* desktop: stops left to right, tiles below, everything from one left edge */
@@ -89,4 +87,10 @@
   .sm-play .sm-order-key-list { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 200px); gap: 0 10px; padding-right: 6px; }
   .sm-order-chip { flex-direction: column; justify-content: center; min-width: 0; min-height: 96px; padding: 3px 8px; font-size: 15px; text-align: center; overflow-wrap: anywhere; }
   .sm-order-chip > svg { width: 36px; height: 36px; }
+}
+
+/* a very short phone scrolls: six stops one above another (two columns for twelve), three rows of the tray */
+@media (max-width: 700px) and (max-height: 660px) {
+  .sm-play.sm-order:not(.is-replay) > .sm-play-work { min-height: 296px; }
+  .sm-play.sm-order:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }
 }

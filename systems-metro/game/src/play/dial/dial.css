@@ -43,6 +43,14 @@
 .sm-dial-point { align-self: center; width: 10px; font-size: 30px; font-weight: 700; text-align: center; }
 .sm-dial-locked .sm-dial-slider, .sm-dial-locked .sm-dial-digit { cursor: default; pointer-events: none; }
 
+@media (max-width: 700px) {
+  /* every dial stands at full height and the screen scrolls */
+  .sm-play-work:has(> .sm-dial) { display: flex; flex-direction: column; }
+  .sm-play-work > .sm-dial { position: static; flex: 1 0 auto; }
+  .sm-dial-board { min-height: 180px; }
+  .sm-dial-list { flex: none; }
+}
+
 @media (min-width: 701px) {
   .sm-dial-list.sm-dial-many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
   .sm-dial-list:not(.sm-dial-many) { width: min(100%, 560px); align-self: center; }

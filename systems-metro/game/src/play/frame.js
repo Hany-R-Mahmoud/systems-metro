@@ -190,9 +190,9 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     }
   });
 
-  side.append(trayEl, note, undo);
+  side.append(trayEl, note);
   if (flagButtons.size) side.append(flagBox);
-  side.append(run);
+  side.append(undo, run); // Undo stands beside Run on a phone
   root.append(head, work, side, live);
   host.append(root);
 

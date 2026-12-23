@@ -20,3 +20,8 @@
 .sm-place-hint { position: absolute; box-sizing: border-box; width: max-content; max-width: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 1px; border: 2px dashed var(--ink); border-radius: 10px; background: var(--tile); font-size: 13px; font-weight: 700; line-height: 1.1; text-align: center; pointer-events: none; }
 .sm-place-hint > svg { width: 30px; height: 30px; flex: none; }
 .sm-place-hint > .sm-play-mark { position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; }
+
+@media (max-width: 700px) {
+  .sm-play.sm-place:not(.is-replay) > .sm-play-work { min-height: 300px; }
+  .sm-play.sm-place:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }
+}

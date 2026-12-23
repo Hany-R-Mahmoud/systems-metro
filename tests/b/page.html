@@ -38,14 +38,19 @@
 
   try {
     if (!name.test(t) || !name.test(f)) throw new Error('bad t or f');
-    const file = await json(`/tests/b/views/${f}.json`);
-    if (!file) throw new Error(`no tests/b/views/${f}.json`);
+    // real=1 reads content/families/<f> (its own solve.js judges and replays); else a test view
+    const real = query.has('real') ? `/content/families/${f}` : null;
+    const file = await json(real ? `${real}/family.json` : `/tests/b/views/${f}.json`);
+    if (!file) throw new Error(`no family ${f}`);
     // a gold family reads the package data; a made one carries `cases` and `expected` in its view file
-    const cases = file.cases ?? (await json(`/data/cases/${f}.json`)).cases;
-    const answers = file.expected ?? (await json(`/data/expected/${f}.json`)).answers;
+    const cases = real ? (await json(`${real}/cases.json`)).cases : file.cases ?? (await json(`/data/cases/${f}.json`)).cases;
+    const solver = real && (await fetch(`${real}/solve.js`, { method: 'HEAD' })).ok ? await import(`${real}/solve.js`) : null;
+    const answers = solver ? [] : real ? (await json(`${real}/expected.json`)).answers : file.expected ?? (await json(`/data/expected/${f}.json`)).answers;
     const c = query.has('c') ? cases.find((x) => x.id === query.get('c')) : cases[0];
     if (!c) throw new Error(`no case ${query.get('c')}`);
-    const module = { solve: (x) => { const { id, ...rest } = answers.find((a) => a.id === x.id); return rest; } };
+    const module = solver ?? { solve: (x) => { const { id, ...rest } = answers.find((a) => a.id === x.id); return rest; } };
+    // a cause step has many right answers and no `expect`; the first it accepts is the one the checks give
+    const key = () => (solver?.judge ? solver.accepts(c)[0] : plain(expectedFor(family, c, module.solve(c))));
     const src = '/systems-metro/game/src';
     const dir = t === 'dummy' ? '/tests/b/dummy' : `${src}/play/${t}`;
     for (const href of [`${src}/board/board.css`, `${src}/play/play.css`, `${dir}/${t}.css`]) await css(href);
@@ -53,14 +58,14 @@
     const host = document.getElementById('host');
     const family = { family: f, template: file.template, view: file.view };
     // only when asked, so the other checks still get their ruling at once
-    const extra = query.has('replay') ? await import(`/tests/b/views/${f}.replay.js`) : null;
+    const extra = !query.has('replay') ? null : real ? (file.view.replay ? solver : null) : await import(`/tests/b/views/${f}.replay.js`);
     const dev = {
       submits: [],
       verdict: null,
       ended: null,
       frames: extra?.replay(c) ?? [],
       shell: [...document.body.children],
-      expected: plain(expectedFor(family, c, module.solve(c))),
+      expected: key(),
     };
     dev.handle = mount(host, {
       family,

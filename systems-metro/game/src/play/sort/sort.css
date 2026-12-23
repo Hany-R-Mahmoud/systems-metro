@@ -35,9 +35,10 @@
 
 @media (max-width: 700px) {
   /* platforms one under another: the sign on the left, what arrived beside it */
-  /* five bins always fit; on a short screen the tray scrolls instead */
-  .sm-play.sm-sort .sm-play-work { min-height: 274px; }
-  .sm-sort-bins { flex-direction: column; gap: 6px; }
+  /* a bin is as tall as what stands in it; a short screen scrolls */
+  .sm-play.sm-sort .sm-play-work { display: flex; flex-direction: column; min-height: 274px; }
+  .sm-play.sm-sort:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }
+  .sm-sort-bins { position: static; flex: 1 0 auto; flex-direction: column; gap: 6px; }
   .sm-sort-bin { flex: 1 1 auto; flex-direction: row; min-height: 50px; }
   .sm-play .sm-sort-sign { flex-direction: row; gap: 3px; width: 138px; min-height: 0; padding: 2px 3px; border-bottom: 0; border-right: 5px solid var(--ink); }
   .sm-sort-sign .sm-sort-icon { width: 16px; height: 16px; }
