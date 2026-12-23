@@ -13,7 +13,7 @@ addStrings({
   'replay.called': 'Your call',
   'replay.named': 'To leave',
   'replay.none': 'none',
-  'replay.place': 'Read',
+  'replay.place': 'At',
   'replay.what': 'What happened',
   'replay.held': '{label}: {items}',
 });
