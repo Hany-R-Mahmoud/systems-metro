@@ -1,0 +1,13 @@
+{
+ "family": "insert-check",
+ "answers": [
+  {"id":"ic-01","answer":["n2","n3","n5"],"rules":["K501","K502"],"why":{"n2":"key taken","n3":"no such customer","n5":"key empty"}},
+  {"id":"ic-empty-customer","answer":["n2","n3","n4","n5"],"rules":["K501","K502"],"why":{"n2":"key taken","n3":"no such customer","n4":"customer empty","n5":"key empty"}},
+  {"id":"ic-repeat-customer","answer":["n3","n5","n6"],"rules":["K501","K502"],"why":{"n3":"key taken","n5":"no such customer","n6":"key empty"}},
+  {"id":"ic-04","answer":["n2","n4","n6"],"rules":["K501","K502"],"why":{"n2":"key taken","n4":"no such customer","n6":"key empty"}},
+  {"id":"ic-05","answer":["n2","n4","n5"],"rules":["K501","K502"],"why":{"n2":"key taken","n4":"customer empty","n5":"no such customer"}},
+  {"id":"ic-06","answer":["n1","n3","n5","n7"],"rules":["K501","K502"],"why":{"n1":"key empty","n3":"key taken","n5":"no such customer","n7":"key taken"}},
+  {"id":"ic-07","answer":["n2","n3","n5"],"rules":["K501","K502"],"why":{"n2":"no such customer","n3":"key taken","n5":"customer empty"}},
+  {"id":"ic-08","answer":["n3","n4","n7","n8"],"rules":["K501","K502"],"why":{"n3":"key taken","n4":"no such customer","n7":"no such customer","n8":"key taken"}}
+ ]
+}

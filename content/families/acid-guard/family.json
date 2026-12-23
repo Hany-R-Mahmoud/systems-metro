@@ -1,0 +1,17 @@
+{
+ "family": "acid-guard",
+ "template": "sort",
+ "rules": ["K506", "K507", "K508", "K509"],
+ "replay": "A seed draws from a fixed set of situations and varies their order.",
+ "levels": "Six situations, among them a crash or lost connection, a declared rule and a committed change.",
+ "view": {
+  "facts": { "$each": "$.items", "item": { "label": "$item.label", "value": "$item.text" } },
+  "bins": [
+   { "id": "a", "label": "Atomicity" },
+   { "id": "c", "label": "Consistency" },
+   { "id": "i", "label": "Isolation" },
+   { "id": "d", "label": "Durability" }
+  ],
+  "items": { "$each": "$.items", "item": { "id": "$item.id", "label": "$item.label" } }
+ }
+}
