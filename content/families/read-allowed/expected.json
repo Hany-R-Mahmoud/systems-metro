@@ -1,0 +1,14 @@
+{
+ "family": "read-allowed",
+ "answers": [
+  {"id": "allowed-four-models", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5", "r6"], ["r1", "r2", "r3", "r6"], ["r1", "r3", "r4", "r6"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-ladder", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5", "r6"], ["r1", "r2", "r3", "r4"], ["r1", "r3", "r4", "r5"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-prefix-not-bounded", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5"], ["r1", "r2", "r5"], ["r1", "r3", "r5"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-two-scores", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5", "r6"], ["r1", "r2", "r5", "r6"], ["r1", "r3", "r5"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-one-old-write", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5"], ["r1", "r2", "r5"], ["r1", "r3", "r5"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-same-key-twice", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5"], ["r1", "r2", "r5"], ["r1", "r3", "r5"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-just-over-bound", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5"], ["r1", "r2", "r5"], ["r1", "r3", "r5"]]}, "rules": ["K626", "K627", "K628"]},
+  {"id": "allowed-reader-own", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5", "r6"], ["r1", "r2", "r6"], ["r1", "r3", "r6"], ["r1", "r3", "r5", "r6"], ["r1", "r5", "r6"]]}, "rules": ["K626", "K627", "K628", "K610", "K612"]},
+  {"id": "allowed-reader-saw-newer", "answer": {"parts": [["r1"], ["r1", "r2", "r3", "r4", "r5", "r6"], ["r1", "r2"], ["r1", "r3"], ["r1", "r2", "r3", "r5"], ["r1", "r3", "r4"]]}, "rules": ["K626", "K627", "K628", "K610", "K612"]}
+ ]
+}

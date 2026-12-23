@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "reach-range-scheme", "answer": { "parts": [["s2"], ["s2", "s1"], ["s3"]] }, "correct": true },
+  { "case": "reach-hash-narrow-span", "answer": { "parts": [["s1", "s2", "s3"], ["s1"]] }, "correct": true },
+  { "case": "reach-hash-narrow-span", "answer": { "parts": [["s2"], ["s1"]] }, "correct": false },
+  { "case": "reach-span-crosses-end", "answer": { "parts": [["s3"], ["s2"]] }, "correct": false }
+ ]
+}

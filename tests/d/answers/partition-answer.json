@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "cut-majority-store", "answer": { "r1": "latest", "r3": "latest", "r4": "refused", "r5": "refused" }, "correct": true },
+  { "case": "cut-small-side-has-latest", "answer": { "r1": "old", "r2": "old", "r4": "latest", "r5": "latest" }, "correct": true },
+  { "case": "cut-small-side-has-latest", "answer": { "r1": "latest", "r2": "latest", "r4": "old", "r5": "old" }, "correct": false },
+  { "case": "cut-no-majority", "answer": { "r1": "latest", "r3": "latest", "r4": "latest", "r5": "refused" }, "correct": false }
+ ]
+}
