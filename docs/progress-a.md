@@ -3,7 +3,7 @@
 ## Tasks
 - [x] A0 clarify files, frozen, spec-check lint
 - [x] A0 early scaffold (`ga init --adopt`), skeleton, colour tokens
-- [ ] A0 plan, red-team
+- [x] A0 plan, red-team
 - [ ] OWNER GATE concept
 - [ ] OWNER GATE style
 - [ ] OWNER GATE greybox
@@ -15,8 +15,11 @@
 - 2026-12-23: read the brief, spec, contract and amendment 1.
 - 2026-12-23: clarify files written and frozen; `npx ga spec-check systems-metro --lint` passes. Scaffold adopted (`logic-puzzle`, `flat-vector`), skeleton and `game/styles/tokens.css` committed at 4742429.
 - 2026-12-23: plan in `docs/plan-a.md`; wave 1 started (red-team, concept, save, build, map).
+- 2026-12-23: contract amendment 2 merged; wave 1 briefs corrected. Red-team done (23 findings, applied in the plan). Concept written; scorer running. Save and SM1 transfer merged, 14 of 14 unit checks pass.
+- 2026-12-23: wave 2 started: a-card, a-screens. Next free slot: a-pwa.
 
 ## Rounds
+- a-save 1, a-redteam 1, a-concept 1.
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -36,5 +39,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Wave 1 workers run in `.worktrees/a-shell-{concept,save,build,map}` (branches `a/*`); red-team writes `docs/red-team-a.md` here. As each ends: review, commit on its branch, merge.
-- Then: apply the red-team, score the concept, OWNER GATE concept.
+- Running: a-score (here), a-build, a-map, a-card, a-screens (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree.
+- Then a-pwa (brief and worktree ready), then a-core (brief to write once a-map and a-build are merged).
+- OWNER GATE concept when the score is in.
+- At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.
