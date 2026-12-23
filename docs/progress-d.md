@@ -14,6 +14,7 @@
 - 2026-12-23: gold oracles equal the gold keys, 0 differences in 41 cases (cache-aside 8, ttl-fresh 12, lru-evict 12, availability 9); re-run by the lead.
 - 2026-12-23: red-team done (`docs/red-team-d.md`); findings applied in `docs/plan-d.md` section 7. Views follow lead B's `docs/template-views.md` (f3f7479 on `lead/b-board`); the `play(c)` proposal is withdrawn.
 - 2026-12-23: line 4 rules (K401 to K416), cards S01 to S08 and designs committed on `d/L04` (`042280b`).
+- 2026-12-23: line 1 rules (K101 to K132), nine cards and designs committed on `d/L01`. `answer.js` isn't built yet: the `judge` part of the check comes last (dispatcher).
 
 ## Rounds
 
@@ -33,9 +34,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Running: check tool with gold `solve.js` and views (this worktree); L04 families set a (`cache-place`, `write-outcome`, `evict-compare`); rules and cards for L01, L02, L03, each in `.worktrees/d-content-<line>` on `d/<line>`.
-- Waiting for a slot: L04 families set b (`update-race`, `stampede-guard`) in `.worktrees/d-content-L04b`.
+- Running: check tool with the gold families (this worktree); L04 families a (`d-content-L04`) and b (`d-content-L04b`); rules and cards for L02 and L03.
+- Waiting for slots: L01 families a (S01 to S05, `d-content-L01`) and b (S06 to S09, `d-content-L01b`).
 - Then per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`. Line 4 goes first at every step.
-- Views can only be tested when lead B's `game/src/play/answer.js` is on `main`.
-- Amendment 2: lead C writes the `rush-hour` stations, cards included; exports are `solve`, `generate(seed, tag)` and optional `accepts`; checks live in `tests/d/`.
+- Views are tested with `judge` when lead B's `game/src/play/answer.js` is on `main`.
+- Amendment 2: lead C writes the `rush-hour` stations, cards included.
 - Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: none.
