@@ -129,7 +129,7 @@ function cropHeight(result) {
   const half = result.nodeHeight / 2;
   const ys = [
     ...Object.values(result.nodes).flatMap((n) => [n.y - half, n.y + half]),
-    ...result.links.flatMap((l) => [...l.points.map((p) => p[1]), ...(l.label ? [l.label.y - 9, l.label.y + 9] : [])]),
+    ...result.links.flatMap((l) => [...l.points.map((p) => p[1]), ...(l.label ? [l.label.y - l.label.h / 2 - 1, l.label.y + l.label.h / 2 + 1] : [])]),
     ...result.zones.flatMap((z) => [z.y, z.y + z.height]),
   ];
   const top = Math.floor(Math.min(...ys)) - 12;
@@ -329,7 +329,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       }
       if (link.label) {
         const text = html('span', 'sm-board-link-name', texts);
-        text.textContent = spec.label;
+        text.textContent = link.label.text;
         place(text, link.label.x, link.label.y);
       }
     });
@@ -352,7 +352,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
         return box(n.x, n.y, result.nodeSize + ring, result.nodeHeight + ring);
       }),
       ...result.zones.map((z, i) => box(z.x + 6 + data.zones[i].label.length * 4, z.y + 10, data.zones[i].label.length * 8 + 40, 16)),
-      ...result.links.flatMap((l, i) => (l.label ? [box(l.label.x, l.label.y, String(wired()[i].label).length * 6.8 + 8, 16)] : [])),
+      ...result.links.flatMap((l) => (l.label ? [box(l.label.x, l.label.y, l.label.w, l.label.h)] : [])),
       ...result.links.flatMap((l, i) => {
         if (l.drawn || !wired()[i].oneWay) return [];
         const tip = l.points.at(-1);
@@ -498,6 +498,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     return {
       diagram: { ...data, nodes: data.nodes.map((n) => ({ ...n, count: state.counts[n.id] ?? n.count })) },
       word: Math.ceil(Math.max(...words.map((w) => ruler.measureText(w).width))) + 6,
+      measure: (text) => ruler.measureText(text).width,
     };
   }
 
@@ -508,9 +509,9 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     const walked = state.path.slice(1).map((b, i) => [state.path[i], b])
       .filter(([a, b]) => !known.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     let height = selfSized ? (width < 480 ? Math.max(width + 1, 360) : 479) : root.clientHeight || 360;
-    const { diagram, word } = shaped();
+    const { diagram, word, measure } = shaped();
     const made = JSON.stringify([data.nodes.map((n) => [n.id, n.at]), data.links.map((l) => [l.from, l.to]), data.zones.map((z) => z.nodes)]);
-    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected], badges: { ...state.badges }, drop: [...state.drop], keep: kept?.made === made ? kept : undefined };
+    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, measure, ringed: [...state.selected], badges: { ...state.badges }, drop: [...state.drop], keep: kept?.made === made ? kept : undefined };
     const result = layout(diagram, { ...drawnAt, extra: [...state.links, ...walked] });
     drawnAt.orientation = root.dataset.orientation = result.orientation;
     // a box not laid out yet says nothing about the shape

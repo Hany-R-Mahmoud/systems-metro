@@ -27,7 +27,7 @@
 
 .sm-board-zone-name, .sm-board-link-name, .sm-board-step { position: absolute; white-space: nowrap; font-size: 12px; line-height: 15px; }
 .sm-board-zone-name { padding: 0 2px; background: var(--tile); font-weight: 600; }
-.sm-board-link-name { transform: translate(-50%, -50%); padding: 0 3px; border-radius: 3px; background: var(--tile); }
+.sm-board-link-name { transform: translate(-50%, -50%); padding: 0 3px; border-radius: 3px; background: var(--tile); text-align: center; white-space: pre; }
 .sm-board-step {
   transform: translate(-50%, -50%);
   min-width: 15px;
