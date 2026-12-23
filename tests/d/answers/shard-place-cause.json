@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "shard-cause-01", "answer": { "from2": 5, "from3": 20 }, "correct": true },
+  { "case": "shard-cause-01", "answer": { "from2": 13, "from3": 27 }, "correct": false },
+  { "case": "shard-cause-01", "answer": { "from2": 8, "from3": 20 }, "correct": false },
+  { "case": "shard-cause-02", "answer": { "from2": 6, "from3": 17 }, "correct": true },
+  { "case": "shard-cause-02", "answer": { "from2": 6, "from3": 18 }, "correct": false },
+  { "case": "shard-cause-03", "answer": { "from2": 24, "from3": 29 }, "correct": true }
+ ]
+}

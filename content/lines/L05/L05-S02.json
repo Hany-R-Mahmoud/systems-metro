@@ -54,6 +54,11 @@
    "family": "index-pages",
    "tag": "index-pages",
    "required": true
+  },
+  {
+   "family": "index-pages-cause",
+   "tag": "index-pages-cause",
+   "required": true
   }
  ]
 }
