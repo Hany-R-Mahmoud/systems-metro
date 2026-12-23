@@ -1,0 +1,72 @@
+{
+ "family": "hash-route",
+ "template": "connect",
+ "rules": [
+  "K308",
+  "K309"
+ ],
+ "replay": "A seed varies the number of servers (2 to 4), which one is down, and the hashes of 3 to 5 clients.",
+ "levels": "Always 4 servers with one down and 5 clients, one hash dividing exactly and a healthy server's client moving.",
+ "view": {
+  "facts": [
+   {
+    "label": "Policy",
+    "value": "Key hash"
+   },
+   {
+    "label": "Down",
+    "value": {
+     "$pick": "$.down",
+     "from": {
+      "null": "none",
+      "else": "Server {$.down}"
+     }
+    }
+   }
+  ],
+  "strips": [
+   {
+    "label": "Server list",
+    "items": {
+     "$each": "$.servers",
+     "item": {
+      "label": "$item"
+     }
+    }
+   }
+  ],
+  "diagram": {
+   "nodes": {
+    "$concat": [
+     {
+      "$each": "$.clients",
+      "item": {
+       "id": "$item.id",
+       "piece": "client",
+       "label": "Client {$n}",
+       "tag": "hash {$item.hash}",
+       "at": [
+        0,
+        "$index"
+       ]
+      }
+     },
+     {
+      "$each": "$.servers",
+      "item": {
+       "id": "$item",
+       "piece": "service",
+       "label": "Server {$item}",
+       "at": [
+        1,
+        "$index"
+       ]
+      }
+     }
+    ]
+   },
+   "links": []
+  },
+  "directed": false
+ }
+}

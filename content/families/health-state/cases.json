@@ -1,0 +1,196 @@
+{
+ "family": "health-state",
+ "replay": "A seed varies both thresholds and a string of 6 to 10 checks that takes the server out at least once.",
+ "cases": [
+  {
+   "id": "health-state-01",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 2,
+   "rise": 2,
+   "checks": [
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ]
+  },
+  {
+   "id": "health-state-02-run-broken",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 3,
+   "rise": 2,
+   "checks": [
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "note": "Tempting mistake: adding up failures across a pass."
+  },
+  {
+   "id": "health-state-03-boundary",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 3,
+   "rise": 2,
+   "checks": [
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "note": "Boundary: the third failure in a row is the one that takes it out."
+  },
+  {
+   "id": "health-state-04",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 4,
+   "rise": 2,
+   "checks": [
+    "fail",
+    "fail",
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "health-state-05",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 2,
+   "rise": 3,
+   "checks": [
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "pass"
+   ]
+  },
+  {
+   "id": "health-state-06",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 3,
+   "rise": 3,
+   "checks": [
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "pass",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "health-state-07",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 2,
+   "rise": 2,
+   "checks": [
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "health-state-08",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 2,
+   "rise": 3,
+   "checks": [
+    "pass",
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "fail",
+    "pass",
+    "pass"
+   ]
+  },
+  {
+   "id": "health-state-09",
+   "tag": "health-state",
+   "rules": [
+    "K315",
+    "K316"
+   ],
+   "ask": "For each check, say what happens to the server.",
+   "fall": 3,
+   "rise": 2,
+   "checks": [
+    "fail",
+    "pass",
+    "fail",
+    "pass",
+    "fail",
+    "fail",
+    "fail",
+    "pass"
+   ]
+  }
+ ]
+}
