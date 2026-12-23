@@ -1,0 +1,14 @@
+{
+ "family": "attack-stop",
+ "answers": [
+  {"id": "as-mixed", "answer": {"a": "escape", "b": "param", "c": "token", "d": "escape"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-crafted-link", "answer": {"a": "escape", "b": "token", "c": "param", "d": "escape"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-four", "answer": {"a": "param", "b": "token", "c": "escape", "d": "token"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-six", "answer": {"a": "token", "b": "param", "c": "escape", "d": "param", "e": "token", "f": "escape"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-stored-text", "answer": {"a": "escape", "b": "param", "c": "token", "d": "param"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-forms", "answer": {"a": "token", "b": "token", "c": "param", "d": "escape", "e": "token"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-error-page", "answer": {"a": "escape", "b": "param", "c": "token", "d": "param", "e": "escape"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-from-outside", "answer": {"a": "escape", "b": "token", "c": "token", "d": "param", "e": "escape"}, "rules": ["K1127", "K1128", "K1129"]},
+  {"id": "as-inputs", "answer": {"a": "param", "b": "token", "c": "escape", "d": "param", "e": "token", "f": "escape"}, "rules": ["K1127", "K1128", "K1129"]}
+ ]
+}

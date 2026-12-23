@@ -1,0 +1,67 @@
+{
+ "family": "csrf-lands",
+ "template": "mark",
+ "rules": [
+  "K1129",
+  "K1130"
+ ],
+ "replay": "A seed varies the cookie setting, the token check, what GET does and which requests are shown.",
+ "levels": "All six requests, cookie Lax or None.",
+ "view": {
+  "facts": [
+   {
+    "label": "Session cookie",
+    "value": "SameSite={$.cookie}; Secure"
+   },
+   {
+    "label": "CSRF token",
+    "value": {
+     "$pick": "$.token",
+     "from": {
+      "true": "checked on POST",
+      "false": "not checked"
+     }
+    }
+   },
+   {
+    "label": "GET /pay",
+    "value": {
+     "$pick": "$.getPays",
+     "from": {
+      "true": "also moves money",
+      "false": "only shows a page"
+     }
+    }
+   },
+   {
+    "label": "POST /pay",
+    "value": "moves money"
+   },
+   {
+    "label": "Background POST",
+    "value": "a script that asks to send your cookie"
+   },
+   {
+    "label": "Browser",
+    "value": "sends None cookies across sites"
+   }
+  ],
+  "items": {
+   "$each": "$.requests",
+   "item": {
+    "id": "$item",
+    "label": {
+     "$pick": "$item",
+     "from": {
+      "link": "Link to /pay",
+      "get-form": "GET form to /pay",
+      "image": "Hidden image",
+      "frame": "Hidden iframe",
+      "post-form": "Auto-sent POST",
+      "script": "Background POST"
+     }
+    }
+   }
+  }
+ }
+}

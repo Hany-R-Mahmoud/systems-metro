@@ -1,0 +1,14 @@
+{
+ "family": "exposed-spots",
+ "answers": [
+  {"id": "ex-inner-plain", "answer": ["balancer", "wire-inner", "db-login", "export"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-all-on", "answer": ["balancer"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-disk-only", "answer": ["balancer", "db-login"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-field-only", "answer": ["wire-user", "balancer", "wire-inner"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-nothing", "answer": ["wire-user", "balancer", "wire-inner", "wire-db", "db-login", "disk", "export"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-user-plain", "answer": ["wire-user", "balancer", "db-login"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-db-plain", "answer": ["balancer", "wire-db", "db-login", "disk"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-field-db-open", "answer": ["balancer"], "rules": ["K1123", "K1124", "K1125"]},
+  {"id": "ex-export-forgotten", "answer": ["balancer", "db-login", "export"], "rules": ["K1123", "K1124", "K1125"]}
+ ]
+}
