@@ -5,7 +5,10 @@ import { pieceSvg } from '../icons/pieces.js';
 import { addStrings, text } from './strings.js';
 
 addStrings({
-  'replay.step': 'Step',
+  'replay.step': 'Next picture',
+  'replay.again': 'See it again',
+  'replay.count': '{n} of {total}',
+  'replay.said': '{count}. {note}',
   'replay.skip': 'Skip',
   'replay.next': 'Next',
   'replay.shelf': 'Held',
@@ -20,9 +23,12 @@ addStrings({
 });
 
 const FIELDS = ['at', 'holds', 'leaves', 'board', 'note', 'room'];
-const BOARD = ['token', 'path', 'badges', 'load', 'off', 'lost', 'counts', 'marks', 'links'];
+const BOARD = ['token', 'path', 'badges', 'load', 'off', 'lost', 'counts', 'marks', 'links', 'drop'];
+// a press this soon after a picture came up is the second of a double press
+const DOUBLE = 350;
 const isMap = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string' && x !== '');
+const isPairs = (v) => Array.isArray(v) && v.every((l) => isIds(l) && l.length === 2);
 
 const namer = (bound) => {
   const items = new Map((bound.items ?? []).map((item) => [item.id, item]));
@@ -48,9 +54,11 @@ export function checkFrames(frames, { bound, name = 'replay' }) {
   const view = bound.replay ?? {};
   const places = bound.strips?.[view.strip ?? 0]?.items.length ?? 0;
   let nodes = null;
+  let drawn = null; // the diagram's own links
   if (bound.diagram) {
     const d = normalise(bound.diagram);
     nodes = new Set([...d.nodes, ...d.zones].map((n) => n.id));
+    drawn = new Set(d.links.map((l) => JSON.stringify([l.from, l.to])));
   }
   let held = [];
   let room = view.room;
@@ -79,7 +87,8 @@ export function checkFrames(frames, { bound, name = 'replay' }) {
       if (!nodes) fail(i, 'board needs a view with a diagram');
       for (const key of Object.keys(f.board)) if (!BOARD.includes(key)) fail(i, `unknown board key "${key}"`);
       const b = f.board;
-      if (b.links !== undefined && !(Array.isArray(b.links) && b.links.every((l) => isIds(l) && l.length === 2))) fail(i, 'board.links must be a list of pairs of node ids');
+      for (const key of ['links', 'drop']) if (b[key] !== undefined && !isPairs(b[key])) fail(i, `board.${key} must be a list of pairs of node ids`);
+      for (const [from, to] of b.drop ?? []) if (!drawn.has(JSON.stringify([from, to]))) fail(i, `board.drop: ${from} to ${to} is not a link of the diagram`);
       const ids = [b.token, ...(b.path ?? []), ...(b.off ?? []), ...(b.links ?? []).flat(), ...['badges', 'load', 'lost', 'counts', 'marks'].flatMap((k) => Object.keys(b[k] ?? {}))];
       for (const id of ids) if (id !== undefined && id !== null && !nodes.has(id)) fail(i, `board names unknown node "${id}"`);
     }
@@ -126,8 +135,11 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   const box = make('div', 'sm-replay');
   const stage = make('div', 'sm-replay-stage');
   const note = make('p', 'sm-replay-note');
+  const count = make('span', 'sm-replay-count');
+  const line = make('div', 'sm-replay-line');
+  line.append(note, count);
   const controls = make('div', 'sm-replay-controls');
-  box.append(stage, note, controls);
+  box.append(stage, line, controls);
   // the player's own values, where the template's controls are hidden
   if (chosen) box.prepend(make('p', 'sm-replay-asked', chosen));
   root.append(box);
@@ -191,7 +203,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     scroll.setAttribute('aria-label', label);
     scroll.append(table);
     stage.append(scroll);
-    note.remove();
+    line.remove();
     control('replay.next', 'is-main', () => end(false)).focus();
     show();
     return handle;
@@ -275,11 +287,9 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   let held = [];
   let left = 0;
   let pending = null; // a push still waiting on the full shelf
-  let auto = true;
+  let shownAt = 0; // when the picture on screen came up
 
-  const per = Math.min(800, Math.max(280, 4000 / frames.length));
   const hold = Math.min(550, 1000 / (full || 1));
-  const wait = (ms, then) => { clearTimeout(timer); timer = setTimeout(then, ms); };
 
   function commit() {
     const f = frames[index];
@@ -323,13 +333,14 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     note.textContent = f.note;
     // after a push the key is seen first and the line read second
     if (pushed) note.animate([{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 600 });
-    announce(f.note);
+    announce(text('replay.said', { count: count.textContent, note: f.note }));
+    // a pushed picture is up once its line shows, 70% into the fade
+    shownAt = performance.now() + (pushed ? 420 : 0);
     if (index === frames.length - 1) rest();
-    else if (auto) wait(per, next);
     show();
   }
 
-  // the last picture stays until the player moves on: Step turns into Next, Skip goes but keeps its room
+  // on the last picture "Next picture" turns into "Next", and Skip goes but keeps its room
   function rest() {
     const focused = box.contains(document.activeElement) || (hadFocus && document.activeElement === document.body);
     step.textContent = text('replay.next');
@@ -343,6 +354,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     index += 1;
     const f = frames[index];
     light(f.at ?? null);
+    count.textContent = text('replay.count', { n: index + 1, total: frames.length });
     if (!pushes[index]) return commit();
     // the hold: the shelf is full and the newcomer waits above the safe end
     const fresh = (f.holds ?? []).filter((id) => !held.includes(id));
@@ -350,18 +362,31 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     shelf.classList.add('is-full');
     note.textContent = '';
     pending = commit;
-    wait(hold, commit);
+    timer = setTimeout(commit, hold); // the movement inside this picture, not a move to another one
     show();
     return undefined;
   }
 
-  const step = control('replay.step', 'is-main', () => {
-    auto = false;
-    clearTimeout(timer);
-    if (pending) return pending();
-    if (index >= frames.length - 1) return end(false);
-    return next();
-  });
+  const finishMoves = () => { for (const move of box.getAnimations({ subtree: true })) move.finish(); };
+
+  // only a press moves to another picture, and a double press never passes one unseen
+  function press() {
+    const now = performance.now();
+    const quick = now - shownAt < DOUBLE;
+    if (pending) {
+      clearTimeout(timer);
+      pending();
+      finishMoves();
+      shownAt = now;
+      return;
+    }
+    finishMoves();
+    if (quick) shownAt = Math.min(shownAt, now);
+    else if (index >= frames.length - 1) end(false);
+    else next();
+  }
+
+  const step = control('replay.step', 'is-main', press);
   const skip = control('replay.skip', '', () => end(true));
   step.focus();
   next();
