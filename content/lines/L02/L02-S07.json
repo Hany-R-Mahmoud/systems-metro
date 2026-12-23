@@ -1,0 +1,59 @@
+{
+ "id": "L02-S07",
+ "card": {
+  "points": [
+   "GraphQL lets the client say which fields it wants, so one request can fit one screen.",
+   "The reply holds the fields the query names, nested the same way, and no others.",
+   "A field that holds an object must say which of its own fields you want.",
+   "Plain values such as text and numbers end a branch: nothing is picked inside them.",
+   "Naming only a deep value's own name will not reach it, and values the screen never shows do not belong."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "Screen"
+    },
+    {
+     "id": "api",
+     "piece": "gateway",
+     "label": "GraphQL API"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Data"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "api",
+     "label": "one query"
+    },
+    {
+     "from": "api",
+     "to": "db",
+     "label": "read"
+    },
+    {
+     "from": "api",
+     "to": "app",
+     "label": "same shape"
+    }
+   ]
+  },
+  "rules": [
+   "K223",
+   "K224"
+  ]
+ },
+ "steps": [
+  {
+   "family": "graphql-fields",
+   "tag": "graphql-fields",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "family": "api-method-pick",
+ "replay": "A seed varies the thing, which four situations appear, their order and their wording.",
+ "cases": [
+  {
+   "id": "api-method-pick-01-plain",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K202",
+    "K203"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "note",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "read",
+     "text": "Fetch note 3 to show it on screen"
+    },
+    {
+     "id": "2",
+     "kind": "create-server",
+     "text": "Add a new note; the server picks its number"
+    },
+    {
+     "id": "3",
+     "kind": "replace",
+     "text": "Overwrite note 5 with a complete new copy"
+    },
+    {
+     "id": "4",
+     "kind": "remove",
+     "text": "Remove note 8"
+    }
+   ]
+  },
+  {
+   "id": "api-method-pick-02-patch",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K202",
+    "K203",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "note",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "create-named",
+     "text": "Store a new note under the name plan-b, picked by you"
+    },
+    {
+     "id": "2",
+     "kind": "change",
+     "text": "Change only the title of note 7, sending just that"
+    },
+    {
+     "id": "3",
+     "kind": "create-server",
+     "text": "Add a new note; the server picks its number"
+    },
+    {
+     "id": "4",
+     "kind": "remove",
+     "text": "Remove note 7"
+    }
+   ]
+  },
+  {
+   "id": "api-method-pick-03-named-boundary",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K202",
+    "K203"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "photo",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "create-named",
+     "text": "Store a new photo under the name home-logo, picked by you"
+    },
+    {
+     "id": "2",
+     "kind": "create-server",
+     "text": "Add a new photo; the server picks its number"
+    },
+    {
+     "id": "3",
+     "kind": "read",
+     "text": "Fetch photo 4 to show it on screen"
+    },
+    {
+     "id": "4",
+     "kind": "remove",
+     "text": "Photo 6 is no longer wanted: get rid of it"
+    }
+   ],
+   "note": "Boundary: a new thing at a name the caller picks is PUT, not POST."
+  },
+  {
+   "id": "api-method-pick-04-change-mistake",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K202",
+    "K203",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "task",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "change",
+     "text": "Change only the due date of task 2, sending just that"
+    },
+    {
+     "id": "2",
+     "kind": "replace",
+     "text": "Send all of task 3 again, replacing the old one"
+    },
+    {
+     "id": "3",
+     "kind": "create-server",
+     "text": "Send in a new task and let the server number it"
+    },
+    {
+     "id": "4",
+     "kind": "remove",
+     "text": "Remove task 9"
+    }
+   ],
+   "note": "Tempting mistake: PUT for a change that sends one field."
+  },
+  {
+   "id": "api-method-pick-05-book",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K203",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "book",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "change",
+     "text": "Send just the new price of book 4; keep the rest"
+    },
+    {
+     "id": "2",
+     "kind": "create-named",
+     "text": "Store a new book under the name spring, picked by you"
+    },
+    {
+     "id": "3",
+     "kind": "replace",
+     "text": "Overwrite book 2 with a complete new copy"
+    },
+    {
+     "id": "4",
+     "kind": "read",
+     "text": "Look at book 9 as it is now, changing nothing"
+    }
+   ]
+  },
+  {
+   "id": "api-method-pick-06-order",
+   "tag": "api-method-pick",
+   "rules": [
+    "K202",
+    "K203",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "order",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "create-server",
+     "text": "Send in a new order and let the server number it"
+    },
+    {
+     "id": "2",
+     "kind": "create-named",
+     "text": "Store a new order under the name rush-1, picked by you"
+    },
+    {
+     "id": "3",
+     "kind": "change",
+     "text": "Change only the address of order 5, sending just that"
+    },
+    {
+     "id": "4",
+     "kind": "replace",
+     "text": "Send all of order 6 again, replacing the old one"
+    }
+   ]
+  },
+  {
+   "id": "api-method-pick-07-photo",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K202",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "photo",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "change",
+     "text": "Change only the caption of photo 3, sending just that"
+    },
+    {
+     "id": "2",
+     "kind": "read",
+     "text": "Look at photo 3 as it is now, changing nothing"
+    },
+    {
+     "id": "3",
+     "kind": "remove",
+     "text": "Remove photo 5"
+    },
+    {
+     "id": "4",
+     "kind": "create-server",
+     "text": "Add a new photo; the server picks its number"
+    }
+   ]
+  },
+  {
+   "id": "api-method-pick-08-task",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K203",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "task",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "create-named",
+     "text": "Store a new task under the name draft, picked by you"
+    },
+    {
+     "id": "2",
+     "kind": "replace",
+     "text": "Overwrite task 8 with a complete new copy"
+    },
+    {
+     "id": "3",
+     "kind": "change",
+     "text": "Send just the new due date of task 4; keep the rest"
+    },
+    {
+     "id": "4",
+     "kind": "read",
+     "text": "Fetch task 6 to show it on screen"
+    }
+   ]
+  },
+  {
+   "id": "api-method-pick-09-order",
+   "tag": "api-method-pick",
+   "rules": [
+    "K201",
+    "K203",
+    "K204"
+   ],
+   "ask": "For each situation, tap the method to send.",
+   "resource": "order",
+   "situations": [
+    {
+     "id": "1",
+     "kind": "replace",
+     "text": "Overwrite order 2 with a complete new copy"
+    },
+    {
+     "id": "2",
+     "kind": "remove",
+     "text": "Order 4 is no longer wanted: get rid of it"
+    },
+    {
+     "id": "3",
+     "kind": "change",
+     "text": "Send just the new address of order 7; keep the rest"
+    },
+    {
+     "id": "4",
+     "kind": "create-named",
+     "text": "Store a new order under the name gift, picked by you"
+    }
+   ]
+  }
+ ]
+}

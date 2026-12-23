@@ -1,0 +1,16 @@
+{
+ "family": "status-class",
+ "template": "sort",
+ "rules": ["K205", "K206", "K207"],
+ "replay": "A fixed set of outcomes; a seed picks five to eight of them, at least one per class, and their order.",
+ "levels": "Eight outcomes, always with the stored-copy, rate-limit and not-built ones.",
+ "view": {
+  "bins": [
+   { "id": "s2", "label": "2xx success" },
+   { "id": "s3", "label": "3xx redirect" },
+   { "id": "s4", "label": "4xx caller fault" },
+   { "id": "s5", "label": "5xx server fault" }
+  ],
+  "items": { "$each": "$.items", "item": { "id": "$item.id", "label": "$item.text" } }
+ }
+}
