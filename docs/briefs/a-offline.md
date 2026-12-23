@@ -1,0 +1,24 @@
+# Brief a-offline
+
+Goal: the offline part of contract amendment 5, the two checks nobody has run yet, and the button words.
+Files you own: `systems-metro/tools/{build-sw.mjs,sw.template.js}`, `systems-metro/game/src/ui/update.js`, `systems-metro/game/styles/update.css`, `tests/a/sw*.test.mjs`, a new `systems-metro/game/src/ui/offline.js`. In `src/main.js` and `i18n/en.json` change only the lines you need: worker a-pics is editing both.
+Read: `docs/contract-amendments.md` amendment 5; `docs/worker-notes/a-pwa.md`; `docs/plan-a.md` on the service worker; the files you own; `src/main.js`.
+
+1. Two lists in `sw.js`. Saved at install: everything as now, with the first 19 pictures, the `conductor-*` poses, `howto-*`, `offline`, `empty`, `play-*` and `network-complete`. Saved later: `art/station-*`, `art/line-banner-*`, `art/line-end-<nn>`. Later files live in a cache of their own that survives an update: key each with a short hash of its bytes, so an unchanged picture is kept and a changed one is fetched again; delete entries that are no longer listed.
+2. When a line page opens, the page tells the worker the line id once; the worker saves that line's station pictures, banner and end card quietly, a few at a time, and a failure changes nothing for the player. A later picture that is shown is saved as well. Offline and not saved: the picture leaves no slot and logs no error in the page.
+3. `ui/offline.js`: when the content can't be loaded and the browser is offline, a plain screen with the `offline` picture (or `conductor-rest`) if it can be had, one sentence and Retry. If the browser offers installing (`beforeinstallprompt`), the menu gets "Install"; no pop-up of our own.
+4. Check in the browser, without `?hook=1`: open once, stop your server, reload, play a station: works. Change one file, rebuild, reload: the update bar shows, one tap updates, progress stays. Fix what fails.
+5. Words: every button or label named in `docs/leads/a-shell.md`, in Appendix B of `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/library/collections/system-design-metro-game/main-prompt.md` (exact strings) and in `systems-metro/design/concept.md` matches `en.json`. Correct `en.json`, never the documents; list the differences in your notes.
+6. The build stays deterministic: two runs, same bytes. Tests cover the two lists and the hash keys.
+For trying it, copy files from `game/art/` to a few of the missing names in your own folder and delete them again.
+Done when: items 1 to 6 hold and 4 was seen to work.
+
+Content for trying it: copy the sibling worktree folder `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/d-content-L04/content` (read only, never edit there) to `/private/tmp/claude-502/s/987697445908/scratchpad/offline-content/`, then run `systems-metro/tools/build-content.mjs --content` on that copy. Before you finish, `git status` must show nothing under `systems-metro/game/content/`, `game/sw.js`, `game/art/`: put them back with `git checkout --` and delete only the files you added yourself.
+Your setup: worktree `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/a-shell-off`, branch `a/off`. Dev port 4316. Work only in that folder. Never touch the `main` checkout two levels up, or another worktree.
+Rules: no git commits; no sub-agents; no test suites, journeys or production builds (test once). Run `node --check` on each JavaScript file you changed and `node --test` on your own test files only, printing the last 20 lines. Read files with Read and search with Grep or `rg`; one simple command at a time, absolute paths, no `cd … &&`, loops or `$(…)`.
+Original work (contract section 9): nobody opens the repository named in `data/owner-words.md` or its site. Every sentence, diagram, title and list is new work. No name, logo or look of a course, publisher or real transit system. From the previous game take code ideas only: no text, figures, art or names.
+Never draw, generate, crop or download a picture. A missing owner image is a plain grey rectangle.
+After each visible change, look at it: serve the page on your port, take screenshots at 1280×800 and 390×844 with `agent-browser` (session `a-offline`, run `agent-browser skills get core` first) into `/private/tmp/claude-502/s/987697445908/scratchpad/codex-debug-screenshots/a-offline/`, open them with Read, and fix what looks wrong. Close the session and stop your server when done.
+Other work shares this machine: never run `pkill`, `killall` or a kill by process name; stop only a process you started, by PID.
+Step cap: after about 60 tool calls stop starting new work, write what is done and what remains to `docs/worker-notes/a-offline.md`, and report.
+Report in 12 lines or fewer: done or not, files touched, check results, open issues. Details go to `docs/worker-notes/a-offline.md`.

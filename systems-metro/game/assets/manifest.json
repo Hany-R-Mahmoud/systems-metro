@@ -20,11 +20,19 @@
   ],
   "provenance": [
     {
-      "source": "Own work: plain grey squares written by tools/make-icons.py",
+      "source": "The owner's files assets/owner/icon.png and social.png, cut to size by tools/make-images.mjs",
       "files": [
-        "game/icons/"
+        "game/icons/",
+        "game/share.jpg"
       ],
-      "use": "Install icons until the owner's icon image arrives"
+      "use": "Install icons and the link preview image"
+    },
+    {
+      "source": "The owner's files in assets/owner/, resized to WebP 1200x900",
+      "files": [
+        "game/art/"
+      ],
+      "use": "Title, line, line complete and Build Under Load pictures"
     }
   ]
 }

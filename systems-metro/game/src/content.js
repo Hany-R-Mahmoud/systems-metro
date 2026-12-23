@@ -52,12 +52,12 @@ export async function loadContent(base, { fetchJson = defaults.fetchJson, import
       if (!Object.hasOwn(index.families, name)) throw new Error(`Unknown family "${name}"`);
       const dir = `families/${name}/`;
       const [meta, data, code] = await Promise.all([json(`${dir}family.json`), json(`${dir}cases.json`), module(`${dir}solve.js`)]);
-      const { solve, generate, accepts, judge } = code;
+      const { solve, generate, accepts, judge, replay } = code;
       if (typeof solve !== 'function' || typeof generate !== 'function') {
         throw new Error(`Family "${name}": solve.js must export solve and generate`);
       }
       // `data` is the whole cases.json: some templates need its top-level lists.
-      return { meta, data, cases: data.cases, solve, generate, accepts, judge };
+      return { meta, data, cases: data.cases, solve, generate, accepts, judge, replay };
     },
     rule: async (id) => entry(index.rules, 'rules', id, 'rule'),
     source,
