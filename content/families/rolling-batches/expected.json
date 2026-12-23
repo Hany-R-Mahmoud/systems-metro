@@ -1,0 +1,14 @@
+{
+ "family": "rolling-batches",
+ "answers": [
+  {"id":"roll-01","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready","drop-old"],"rule":"K1017"},
+  {"id":"roll-02","answer":["drop-old","add-new","ready","drop-new","add-old","ready"],"rules":["K1017","K1018"]},
+  {"id":"roll-03-boundary","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready","drop-old"],"rule":"K1017"},
+  {"id":"roll-04-tempting","answer":["drop-old","add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready"],"rule":"K1017"},
+  {"id":"roll-05-tempting-undo","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-old","ready","drop-new","add-old","ready","drop-new"],"rules":["K1017","K1018"]},
+  {"id":"roll-06","answer":["drop-old","add-new","ready","drop-new","add-old","ready"],"rules":["K1017","K1018"]},
+  {"id":"roll-07","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready","drop-old","add-new","ready","drop-old"],"rule":"K1017"},
+  {"id":"roll-08","answer":["drop-old","add-new","ready","drop-old","add-new","ready","drop-new","add-old","ready","drop-new","add-old","ready"],"rules":["K1017","K1018"]},
+  {"id":"roll-09","answer":["add-new","ready","drop-old","add-new","ready","drop-old","add-old","ready","drop-new","add-old","ready","drop-new"],"rules":["K1017","K1018"]}
+ ]
+}

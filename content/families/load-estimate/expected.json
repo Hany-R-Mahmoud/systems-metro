@@ -1,0 +1,13 @@
+{
+ "family": "load-estimate",
+ "answers": [
+  {"id":"load-01","answer":{"peakRate":300,"mbps":120,"storage":864},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-02","answer":{"peakRate":300,"mbps":48,"storage":2592},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-03-boundary","answer":{"peakRate":1000,"mbps":800,"storage":4320},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-04-tempting","answer":{"peakRate":500,"mbps":40,"storage":3240},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-05","answer":{"peakRate":2000,"mbps":32,"storage":648},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-06","answer":{"peakRate":300,"mbps":24,"storage":2592},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-07","answer":{"peakRate":400,"mbps":640,"storage":1296},"rules":["K1025","K1026","K1027","K1028"]},
+  {"id":"load-08","answer":{"peakRate":1200,"mbps":480,"storage":1296},"rules":["K1025","K1026","K1027","K1028"]}
+ ]
+}

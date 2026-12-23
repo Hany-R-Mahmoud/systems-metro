@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"shift-01","answer":{"parts":[["start","test","all","watch","drop-old"]]},"correct":true},
+  {"case":"shift-09-two","answer":{"parts":[["start","some","watch","all","drop-old"],["start","test","drop-new"]]},"correct":true},
+  {"case":"shift-04-tempting","answer":{"parts":[["start","some","all","watch","drop-old"]]},"correct":false},
+  {"case":"shift-02-boundary","answer":{"parts":[["start","test","back","drop-new"]]},"correct":false},
+  {"case":"shift-05","answer":{"parts":[["start","some","watch","all","drop-old"]]},"correct":false}
+ ]
+}

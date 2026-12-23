@@ -1,0 +1,14 @@
+{
+ "family": "alert-timer",
+ "answers": [
+  {"id":"timer-01","answer":["m6"],"rule":"K1016"},
+  {"id":"timer-02","answer":["m9"],"rule":"K1016"},
+  {"id":"timer-03-boundary","answer":["m8"],"rule":"K1016"},
+  {"id":"timer-04-tempting","answer":[],"rule":"K1016"},
+  {"id":"timer-05-count","answer":["m6"],"rule":"K1016"},
+  {"id":"timer-06","answer":["m9"],"rule":"K1016"},
+  {"id":"timer-07","answer":[],"rule":"K1016"},
+  {"id":"timer-08","answer":["m3"],"rule":"K1016"},
+  {"id":"timer-09","answer":["m8"],"rule":"K1016"}
+ ]
+}

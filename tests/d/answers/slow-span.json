@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "slow-span-01", "answer": ["gw", "orders", "db"], "correct": true },
+  { "case": "slow-span-02", "answer": ["gw", "orders", "pricing"], "correct": true },
+  { "case": "slow-span-01", "answer": ["gw", "orders"], "correct": false },
+  { "case": "slow-span-02", "answer": ["gw", "orders"], "correct": false }
+ ]
+}
