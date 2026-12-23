@@ -1,0 +1,23 @@
+{
+ "family": "stampede-guard-cause",
+ "template": "dial",
+ "rules": ["K413", "K414", "K415"],
+ "replay": "A seed varies the arrival times, how long the first and later reads take, the time allowed and the reads allowed.",
+ "levels": "9 to 11 callers, no spare database read, and at most 4 limits work.",
+ "view": {
+  "facts": [
+   { "label": "Item", "value": "expires at 0 ms; the first caller takes the lock" },
+   { "label": "New value cached", "value": "from {$.fetchMs} ms: this first read is slow" },
+   { "label": "A caller that gives up", "value": "reads the database itself: {$.readMs} ms" },
+   { "label": "Database reads allowed", "value": "{$.maxReads}, the first one included" },
+   { "label": "Later callers", "value": "answered within {$.maxCallerMs} ms of arriving" }
+  ],
+  "strips": [{ "label": "Callers arrive", "items": { "$each": "$.arrivalsMs", "item": { "label": "{$item} ms" } } }],
+  "diagram": {
+   "nodes": [{ "id": "client", "piece": "client", "label": "Requests" }, { "id": "app", "piece": "service", "label": "App" }, { "id": "cache", "piece": "cache", "label": "Cache" }, { "id": "lock", "piece": "lock", "label": "Lock" }, { "id": "db", "piece": "database", "label": "Database" }],
+   "links": [{ "from": "client", "to": "app" }, { "from": "app", "to": "cache" }, { "from": "app", "to": "lock" }, { "from": "app", "to": "db" }]
+  },
+  "dials": [{ "id": "waitLimitMs", "label": "Wait limit", "piece": "lock", "min": 0, "max": 1000, "step": 10, "start": 0, "unit": "ms" }],
+  "replay": { "strip": 0 }
+ }
+}
