@@ -48,7 +48,9 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Running: a-pics2 (`docs/briefs/a-pics2.md`) in `../a-shell-core`: every picture place checked with the real pictures, stills retaken. Then: look at each still, commit, merge, list picture fixes in the next note, open the greybox gate.
+- Running: a-full (`docs/briefs/a-full.md`) in `../a-shell-core`: map, 13 line pages, 114 cards, line and network complete on full content.
+- a-pics2 is merged: every place of amendment 5 seen with the real pictures at both sizes; card, list, how-to, empty and ruling pictures are bigger where there is room; a build card shows one picture, not two; the resting conductor stands beside Install. The `place` fault is gone (L04-S01, phone, wrong answer). 36 new stills, all looked at.
+- For the owner, only if they want them redrawn (small drawing in a big empty frame): `station-L13-S01`, `station-L07-S02`, `station-L07-S03`, `station-L09-S01`, `play-journey`, `empty`.
 - Owner images arrived (main 9307bf3), D-1 closed; a-art is merged: icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
 - For the owner: `line-13.png` has a drawing defect at the upper left of the ring (one track missing, ragged stubs, broken outline). It needs a new picture; the game uses it as it is until then.
 - At publish time `og:image` needs the full address.
