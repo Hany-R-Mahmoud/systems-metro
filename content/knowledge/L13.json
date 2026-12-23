@@ -1,0 +1,234 @@
+{
+  "ruleSources": [
+    {
+      "id": "systems-metro-model",
+      "publisher": "This package: the Build Under Load model",
+      "url": "data/contract.md#build-under-load-model",
+      "version": "1",
+      "summary": "A simplified steady-state model for read traffic. Not a measurement.",
+      "scope": "K1301 to K1320"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1301",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "When one server fails, the others must still carry the load. Count the capacity left after losing the biggest server.",
+      "misconception": "If the total capacity covers the load, one failed server does no harm.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1302",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Average connections in use equal requests per second times the seconds each request holds a connection. Add a spare share for bursts.",
+      "misconception": "Every request per second needs a connection of its own, however briefly it holds it.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1303",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Open connections equal application servers times the pool size of each. The database has one limit for all of them.",
+      "misconception": "The database's connection limit applies to each application server separately.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1302"]
+    },
+    {
+      "id": "K1304",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Every copy of a database applies every write; reads are split between copies. One copy's load is all writes plus its share of reads.",
+      "misconception": "Adding database copies spreads the writes as well as the reads.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1305",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Ordinary keys spread evenly over shards, but one hot key stays on one shard. Splitting it into parts divides its writes, but each read must visit every part, and each extra part adds merge time.",
+      "misconception": "Adding shards spreads a hot key's traffic like any other key's.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1306",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "During a burst the backlog grows each second by arrivals minus work done. The queue must hold the whole backlog.",
+      "misconception": "The queue has to hold every message that arrives during the burst.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1307",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "After the burst, the backlog drains at the workers' rate minus the normal arrivals. Without spare rate it never drains.",
+      "misconception": "Once the burst ends, the workers put their whole rate into the backlog.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1306"]
+    },
+    {
+      "id": "K1308",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Copies are spread evenly over zones. Losing the fullest zone leaves the copies in the other zones, and they must carry the load.",
+      "misconception": "With copies in several zones, losing a zone costs no capacity.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1309",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "A server that reports to the shared counter once every N requests cuts the counter's load by N, but can let N minus 1 requests through uncounted. Each user's counter lives on one store node, and users spread evenly over the nodes.",
+      "misconception": "Reporting in batches saves load and the limit stays just as strict.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1310",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Fan-out: deliveries equal events times receivers per event.",
+      "misconception": "One event is one piece of work, however many receive it.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1311",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "A partition keeps its order only while one worker reads it. With more workers than partitions, two workers share a partition and can finish out of order.",
+      "misconception": "Adding workers speeds up delivery and leaves the order as it was.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1312",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Things that must be held (connections, stored messages, an index) need nodes equal to the amount held divided by what one node holds, rounded up.",
+      "misconception": "Only the request rate decides how many nodes are needed.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1313",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "A queue that delivers at least once repeats some deliveries. Checking a record of what was already sent stops those repeats. The model leaves out a crash between sending and recording, which can still send one twice.",
+      "misconception": "A queue hands over each message exactly once, so no check is needed.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1314",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Data is lost only when every copy is lost: multiply one copy's loss chance by itself once per copy, and take that from 1 to get the chance of keeping it. Assumes copies fail independently and are not repaired during the year. Storage used is data times copies.",
+      "misconception": "A second copy halves the chance of losing the data.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1315",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Readers are served through the edge, so the edge carries all of the traffic; the origin supplies only the misses. Bandwidth is viewers times bitrate.",
+      "misconception": "The edge only needs room for the requests it answers from its own cache.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1316",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Mean time to the reader is the hit ratio times the near time plus the miss ratio times the far time.",
+      "misconception": "With a near cache, the average reader waits only the near time.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1315"]
+    },
+    {
+      "id": "K1317",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Autocomplete sends one request per keystroke, not one per search.",
+      "misconception": "The suggestion service gets as many requests as there are searches.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1318",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Merging at read time saves fan-out writes, but each read must fetch more lists and takes longer.",
+      "misconception": "Merging when the feed is read removes work without adding any elsewhere.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1310"]
+    },
+    {
+      "id": "K1319",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "A scenario passes only if every target it sets holds. Cost is the sum of each part's count times its unit cost.",
+      "misconception": "A design that meets the load passes even if it misses the budget.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
+    },
+    {
+      "id": "K1320",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "The index is split by prefix, so each request goes to one shard. Every prefix can be answered only while each shard has a copy up.",
+      "misconception": "More shards always make the service more available.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1305"]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>build template test page</title>
+<style>
+  :root {
+    --tile: #F7F5EF; --ink: #14213D; --concrete: #8D99AE; --pale: #E5E7EB;
+    --line-01: #2563EB; --line-02: #F97316; --line-03: #16A34A; --line-04: #FACC15; --line-05: #B45309;
+    --line-06: #0D9488; --line-07: #DB2777; --line-08: #7C3AED; --line-09: #DC2626; --line-10: #0EA5E9;
+    --line-11: #4B5563; --line-12: #FB7185; --line-13: #FFFFFF;
+  }
+  html, body { margin: 0; font-family: system-ui, sans-serif; background: var(--tile); }
+  #play { height: 100dvh; }
+  /* ?box=1 gives the smallest size the shell promises. */
+  .box #play { width: 358px; height: 620px; }
+  @media (min-width: 800px) { .box #play { width: 1000px; height: 600px; } }
+</style>
+<!-- The finished engine lives in a sibling worktree until the merge: serve the `.worktrees` folder. -->
+<body>
+<div id="play"></div>
+<script type="module">
+  import { mount } from '../../play/build/index.js';
+
+  // ?case=2 shows the sample with four parts and five meters.
+  const gold = (await (await fetch('../../../../../data/cases/rush-hour.json')).json()).cases[0];
+  const count = (id, label, cost, stats, max = 12) => ({ id, label, piece: 'service', kind: 'count', min: 0, max, step: 1, cost, stats });
+  const stat = (label, path, unit) => ({ label, path: `$.scenario.${path}`, unit });
+  const samples = {
+    1: {
+      case: gold,
+      view: {
+        label: 'Simplified model',
+        facts: [
+          { label: 'Requests', path: '$.scenario.requestsPerSecond', unit: 'per second' },
+          { label: 'One app server takes', path: '$.scenario.app.capacityRps', unit: 'per second' },
+          { label: 'One database node takes', path: '$.scenario.db.capacityRps', unit: 'per second' },
+          { label: 'Cache hit ratio', path: '$.scenario.cache.hitRatio', unit: '' },
+        ],
+        parts: [
+          count('appServers', 'App servers', '$.scenario.app.unitCost',
+            [stat('Takes', 'app.capacityRps', 'req/s'), stat('Work time', 'app.latencyMs', 'ms'), stat('Uptime', 'app.availability', '')]),
+          { id: 'cache', label: 'Cache', piece: 'cache', kind: 'toggle', cost: '$.scenario.cache.unitCost',
+            stats: [stat('Hit ratio', 'cache.hitRatio', ''), stat('Read time', 'cache.latencyMs', 'ms')] },
+          count('dbNodes', 'Database nodes', '$.scenario.db.unitCost',
+            [stat('Takes', 'db.capacityRps', 'req/s'), stat('Read time', 'db.latencyMs', 'ms'), stat('Uptime', 'db.availability', '')]),
+        ],
+        checks: {
+          appCapacity: { label: 'App capacity', unit: 'servers' },
+          dbCapacity: { label: 'Database capacity', unit: 'nodes' },
+          latency: { label: 'Mean latency', unit: 'ms' },
+          availability: { label: 'Availability', unit: '' },
+          budget: { label: 'Cost', unit: '' },
+        },
+        diagram: {
+          nodes: [
+            { id: 'client', piece: 'client', label: 'Clients' },
+            { id: 'app', piece: 'service', label: 'App servers', part: 'appServers' },
+            { id: 'cache', piece: 'cache', label: 'Cache', part: 'cache' },
+            { id: 'db', piece: 'database', label: 'Database nodes', part: 'dbNodes' },
+          ],
+          links: [{ from: 'client', to: 'app' }, { from: 'app', to: 'cache' }, { from: 'app', to: 'db' }],
+        },
+      },
+    },
+  };
+  // Sample 2: four parts and five meters. The fourth part is one the base model ignores.
+  // Its diagram also uses authored `at` positions.
+  const at = { client: [0, 0.5], app: [1, 0.5], cache: [2, 0], db: [2, 1] };
+  const { view } = samples[1];
+  samples[2] = {
+    case: { ...gold, build: { ...gold.build, queues: 0 } },
+    view: {
+      ...view,
+      parts: [...view.parts, count('queues', 'Queue blocks', '$.scenario.app.unitCost', [stat('Holds', 'requestsPerSecond', 'jobs')])],
+      diagram: {
+        nodes: [...view.diagram.nodes.map((n) => ({ ...n, at: at[n.id] })),
+          { id: 'q', label: 'Queue blocks', part: 'queues', at: [3, 0.5] }],
+        links: [...view.diagram.links, { from: 'db', to: 'q' }],
+      },
+    },
+  };
+  const sample = samples[new URLSearchParams(location.search).get('case') ?? '1'];
+  window.submitted = [];
+  const query = new URLSearchParams(location.search);
+  document.documentElement.classList.toggle('box', query.has('box'));
+  window.game = mount(document.getElementById('play'), {
+    family: 'rush-hour',
+    ...sample,
+    onSubmit: (build) => window.submitted.push(build),
+  });
+</script>
+</html>
