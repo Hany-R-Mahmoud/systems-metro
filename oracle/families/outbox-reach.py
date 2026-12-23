@@ -4,7 +4,7 @@ import sys
 
 
 def walk(design, fault):
-    seen = ["app"]
+    seen = ["shopper", "app"]  # the shopper always hands the order to the app
     if design == "outbox":
         if fault == "db-rejects":  # change and event row share one transaction, so neither is kept
             return seen

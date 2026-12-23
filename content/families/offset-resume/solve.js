@@ -1,6 +1,6 @@
 const GROUPS = [['mail', 'Mail'], ['audit', 'Audit']];
-const ONE = 'A member of this group dies. Tap the records its replacement handles a second time.';
-const TWO = 'A member dies in each group. Tap the records each replacement handles a second time.';
+const ONE = 'A member of this group dies. Tap any records its replacement handles a second time.';
+const TWO = 'A member dies in each group. Tap any records each replacement handles a second time.';
 
 function mulberry32(a) {
   return () => {
@@ -16,7 +16,7 @@ export function solve(c) {
     const g = c.groups.find((x) => x.id === part.group);
     return Array.from({ length: g.done - g.committed + 1 }, (_, i) => `r${g.committed + i}`);
   });
-  return { answer: { parts }, rules: ['K715'] };
+  return { answer: { parts }, rules: ['K715', 'K727'] };
 }
 
 export function generate(seed, tag = 'offset-resume', level = 0) {
@@ -33,5 +33,5 @@ export function generate(seed, tag = 'offset-resume', level = 0) {
   });
   const lost = level ? groups : [groups[int(0, 1)]];
   const parts = lost.map((g) => ({ group: g.id, label: `${g.name} group` }));
-  return { id: `offset-resume-seed-${seed}`, tag, rules: ['K715'], ask: level ? TWO : ONE, offsets, groups, parts };
+  return { id: `offset-resume-seed-${seed}`, tag, rules: ['K715', 'K727'], ask: level ? TWO : ONE, offsets, groups, parts };
 }

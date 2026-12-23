@@ -4,7 +4,7 @@
     "points": [
       "A queue holds work between the part that sends it and the worker that does it, so the two need not run at the same speed.",
       "A sender can leave a message while the worker is down. A direct call to a stopped worker simply fails.",
-      "Each second the worker takes up to its limit from what is waiting, and the rest stays in line.",
+      "Each second the worker takes up to its rate from what is waiting, and the rest stays in line.",
       "A queue can have a size limit. When full, it drops its oldest message or turns the new one away, as it is set."
     ],
     "diagram": {
@@ -41,7 +41,8 @@
     "rules": [
       "K701",
       "K702",
-      "K703"
+      "K703",
+      "K726"
     ]
   },
   "steps": [

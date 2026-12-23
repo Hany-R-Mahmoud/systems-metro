@@ -3,9 +3,9 @@
   "card": {
     "points": [
       "A consumer group lets several workers share a topic and remember how far they have read.",
-      "In a group each partition has one reader, shared out evenly here. If a member stops, the others take over.",
+      "A group hands each partition to a single member, as evenly as it can here. If a member stops, the rest take over.",
       "Every group gets all the messages and keeps its own place in each partition.",
-      "The committed offset is the number of the next record a restarted or replacement member reads.",
+      "A restarted or replacement member begins reading at the record numbered by the committed offset.",
       "Members here commit a record only after they have finished working on it."
     ],
     "diagram": {
@@ -59,7 +59,8 @@
       "K707",
       "K713",
       "K714",
-      "K715"
+      "K715",
+      "K727"
     ]
   },
   "steps": [

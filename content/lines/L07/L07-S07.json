@@ -3,7 +3,7 @@
   "card": {
     "points": [
       "Retries give a failed message another chance, and a dead-letter queue sets aside one that keeps failing.",
-      "A delivered message is hidden for a set time. If it is not deleted by then, it can be taken again.",
+      "Delivery hides a message for a set time. When that time ends, a message still undeleted may be taken again.",
       "A receive limit caps how often one message is handed out. After the last one fails, it goes to dead letters.",
       "Here one worker takes the earliest-sent message that is not hidden. Real queues may not keep that order."
     ],

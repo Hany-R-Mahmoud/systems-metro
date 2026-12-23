@@ -2,10 +2,10 @@
   "id": "L07-S06",
   "card": {
     "points": [
-      "Backpressure keeps a fast sender from burying a slower receiver.",
-      "A receiver asks for items. The source sends what it has at once, but never more in total than was asked.",
+      "Backpressure means the receiver controls how much may come, however quick the sender is.",
+      "A receiver asks for items. The source here sends what it has at once, but never more in total than was asked.",
       "Each new request adds to what was asked for and not yet sent.",
-      "With a prefetch limit, a queue stops pushing at that many unconfirmed messages, and refills oldest first.",
+      "A prefetch limit caps the unconfirmed messages a queue has pushed out. Here, as space opens, the oldest waiting ones go at once.",
       "A confirmation covers one message, or, if flagged so, that message and all unconfirmed ones before it."
     ],
     "diagram": {

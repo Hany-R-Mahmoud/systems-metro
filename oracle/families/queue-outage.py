@@ -1,4 +1,4 @@
-"""Oracle for which jobs survive a stopped worker, from rules K701 and K703."""
+"""Oracle for which jobs survive a stopped worker, from rules K701, K703 and K726."""
 import json
 import sys
 
@@ -28,7 +28,7 @@ def solve(case):
         "id": case["id"],
         "answer": [j for j in jobs if j in done],
         "never": [j for j in jobs if j not in done],
-        "rule": "K703" if overflowed else "K701",
+        "rule": ("K726" if case["full"] == "refuse-new" else "K703") if overflowed else "K701",
     }
 
 

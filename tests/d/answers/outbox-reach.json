@@ -1,8 +1,8 @@
 {
  "samples": [
-  { "case": "outbox-reach-01", "answer": { "parts": [["app", "db", "relay", "broker"], ["app", "db"]] }, "correct": true },
-  { "case": "outbox-reach-02", "answer": { "parts": [["app"], ["app", "db", "relay", "broker"]] }, "correct": true },
-  { "case": "outbox-reach-01", "answer": { "parts": [["app", "db"], ["app", "db"]] }, "correct": false },
-  { "case": "outbox-reach-02", "answer": { "parts": [["app", "db"], ["app", "db", "relay", "broker"]] }, "correct": false }
+  { "case": "outbox-reach-01", "answer": { "parts": [["shopper", "app", "db", "relay", "broker"], ["shopper", "app", "db"]] }, "correct": true },
+  { "case": "outbox-reach-02", "answer": { "parts": [["shopper", "app"], ["shopper", "app", "db", "relay", "broker"]] }, "correct": true },
+  { "case": "outbox-reach-01", "answer": { "parts": [["shopper", "app", "db"], ["shopper", "app", "db"]] }, "correct": false },
+  { "case": "outbox-reach-02", "answer": { "parts": [["shopper", "app", "db"], ["shopper", "app", "db", "relay", "broker"]] }, "correct": false }
  ]
 }

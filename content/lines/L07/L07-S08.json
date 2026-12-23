@@ -5,8 +5,8 @@
       "A transactional outbox stops a saved change and the message about it from drifting apart.",
       "Saving to a database and sending to a broker are two separate writes, and either can fail alone.",
       "With an outbox, the change and an event row are written in one transaction: both are kept or neither is.",
-      "A relay sends committed event rows to the broker, and removes a row only after the broker accepts it.",
-      "The same event can be sent more than once, so whatever receives it must be safe to repeat."
+      "A relay passes committed event rows to the broker. A row stays until the broker accepts it, and each new try reads it again.",
+      "A receiver must cope with repeats: handling one event a second time must do no harm."
     ],
     "diagram": {
       "nodes": [

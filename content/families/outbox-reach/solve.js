@@ -1,4 +1,4 @@
-const ASK = 'Trace each new order to every place it really reaches, in the order it gets there.';
+const ASK = 'Each order starts at the Shopper. Trace it to every place it really reaches, in the order it gets there.';
 const DESIGNS = { outbox: 'outbox', 'save-send': 'save, then send', 'send-save': 'send, then save' };
 const FAULTS = {
   none: 'no fault',
@@ -22,7 +22,7 @@ function mulberry32(a) {
 }
 
 export function solve(c) {
-  return { answer: { parts: c.parts.map((p) => PATHS[p.design][p.fault].split(' ')) }, rules: ['K722', 'K723', 'K724'] };
+  return { answer: { parts: c.parts.map((p) => ['shopper', ...PATHS[p.design][p.fault].split(' ')]) }, rules: ['K722', 'K723', 'K724'] };
 }
 
 export function generate(seed, tag = 'outbox-reach', level = 0) {

@@ -36,7 +36,7 @@ export function solve(c) {
   return {
     answer: jobsOf(c).filter((j) => !lost.has(j)),
     never: jobsOf(c).filter((j) => lost.has(j)),
-    rule: overflow ? 'K703' : 'K701',
+    rule: overflow ? (c.full === 'refuse-new' ? 'K726' : 'K703') : 'K701',
   };
 }
 
@@ -89,7 +89,7 @@ export function generate(seed, tag = 'queue-outage', level = 0) {
       if (cut >= 0) events.push(cut % 2 === 0 ? 'down' : 'up');
     }
     s = solve({ path, limit, full, events });
-  } while ((level === 1 && s.rule !== 'K703') || (path === 'direct' && (!s.never.length || !s.answer.length)));
+  } while ((level === 1 && s.rule === 'K701') || (path === 'direct' && (!s.never.length || !s.answer.length)));
   const c = { id: `queue-outage-seed-${seed}`, tag, rules: [s.rule], ask: ASK, path, events, limit, full };
   return { ...c, board: board(c) };
 }

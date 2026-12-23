@@ -18,6 +18,10 @@
      {
       "label": "Sharing",
       "value": "as even as can be"
+     },
+     {
+      "label": "Stopped member",
+      "value": "not counted"
      }
     ],
     {

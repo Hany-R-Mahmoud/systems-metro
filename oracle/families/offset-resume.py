@@ -1,4 +1,4 @@
-"""Oracle for records handled twice after a member dies, from rule K715."""
+"""Oracle for records handled twice after a member dies, from rules K715 and K727."""
 import json
 import sys
 
@@ -12,7 +12,7 @@ def solve(case):
         # The replacement starts at the committed offset, the next record to read.
         reread = [o for o in case["offsets"] if o >= group["committed"]]
         parts.append([f"r{o}" for o in reread if o in finished])
-    return {"id": case["id"], "answer": {"parts": parts}, "rules": ["K715"]}
+    return {"id": case["id"], "answer": {"parts": parts}, "rules": ["K715", "K727"]}
 
 
 cases = json.load(sys.stdin)["cases"]

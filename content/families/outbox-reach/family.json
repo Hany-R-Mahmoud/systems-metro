@@ -15,14 +15,15 @@
   ] },
   "diagram": {
    "nodes": [
+    { "id": "shopper", "piece": "client", "label": "Shopper" },
     { "id": "app", "piece": "service", "label": "App" },
     { "id": "db", "piece": "database", "label": "Database" },
     { "id": "relay", "piece": "worker", "label": "Relay" },
     { "id": "broker", "piece": "queue", "label": "Broker" }
    ],
-   "links": [{ "from": "app", "to": "db" }, { "from": "db", "to": "relay" }, { "from": "relay", "to": "broker" }, { "from": "app", "to": "broker" }]
+   "links": [{ "from": "shopper", "to": "app" }, { "from": "app", "to": "db" }, { "from": "db", "to": "relay" }, { "from": "relay", "to": "broker" }, { "from": "app", "to": "broker" }]
   },
-  "start": "app",
-  "parts": { "$each": "$.parts", "item": { "label": "$item.label", "start": "app" } }
+  "start": "shopper",
+  "parts": { "$each": "$.parts", "item": { "label": "$item.label", "start": "shopper" } }
  }
 }

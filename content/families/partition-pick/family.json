@@ -10,7 +10,6 @@
  "view": {
   "facts": "$.board.facts",
   "bins": "$.board.bins",
-  "items": "$.board.items",
   "parts": "$.board.parts"
  }
 }
