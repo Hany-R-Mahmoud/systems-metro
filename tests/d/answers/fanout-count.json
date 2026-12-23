@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"fc-01","answer":{"email":12,"billing":8,"search":12},"correct":true},
+  {"case":"fc-03-boundary-joins-after-last","answer":{"billing":8,"stats":0},"correct":true},
+  {"case":"fc-01","answer":{"email":36,"billing":8,"search":24},"correct":false},
+  {"case":"fc-01","answer":{"email":4,"billing":4,"search":4},"correct":false}
+ ]
+}

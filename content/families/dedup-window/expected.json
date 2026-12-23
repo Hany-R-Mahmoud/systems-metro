@@ -1,0 +1,15 @@
+{
+ "family": "dedup-window",
+ "answers": [
+  {"id":"dd-01","answer":["d1","d2","d4","d5"],"skipped":["d3","d6"],"rules":["K708","K709"]},
+  {"id":"dd-02-boundary-one-inside-one-outside","answer":["d1","d2","d4","d5"],"skipped":["d3"],"rules":["K708","K709"]},
+  {"id":"dd-03","answer":["d1","d2","d3"],"skipped":["d4","d5"],"rules":["K708","K709"]},
+  {"id":"dd-04-tempting-skip-does-not-renew","answer":["d1","d3","d5"],"skipped":["d2","d4"],"rules":["K708","K709"]},
+  {"id":"dd-05","answer":["d1","d2","d3","d5","d6","d7"],"skipped":["d4"],"rules":["K708","K709"]},
+  {"id":"dd-06-mostly-inside","answer":["d1","d2","d6"],"skipped":["d3","d4","d5"],"rules":["K708","K709"]},
+  {"id":"dd-07","answer":["d1","d3","d4","d6"],"skipped":["d2","d5"],"rules":["K708","K709"]},
+  {"id":"dd-08","answer":["d1","d2","d4","d5"],"skipped":["d3","d6","d7"],"rules":["K708","K709"]},
+  {"id":"dd-09","answer":["d1","d3","d4","d6"],"skipped":["d2","d5"],"rules":["K708","K709"]},
+  {"id":"dd-10","answer":["d1","d2","d3","d5","d6"],"skipped":["d4"],"rules":["K708","K709"]}
+ ]
+}

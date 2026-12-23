@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"pp-01","answer":{"parts":[{"M1":"p1","M2":"p0","M3":"p1","M4":"p0","M5":"p1"}]},"correct":true},
+  {"case":"pp-07-grow","answer":{"parts":[{"M1":"p1","M2":"p0","M3":"p1","M4":"p0"},{"M5":"p2","M6":"p4","M7":"p0","M8":"p0"}]},"correct":true},
+  {"case":"pp-01","answer":{"parts":[{"M1":"p0","M2":"p1","M3":"p2","M4":"p0","M5":"p1"}]},"correct":false},
+  {"case":"pp-07-grow","answer":{"parts":[{"M1":"p1","M2":"p0","M3":"p1","M4":"p0"},{"M5":"p1","M6":"p0","M7":"p1","M8":"p0"}]},"correct":false}
+ ]
+}

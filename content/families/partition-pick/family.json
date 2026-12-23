@@ -1,0 +1,16 @@
+{
+ "family": "partition-pick",
+ "template": "sort",
+ "rules": [
+  "K710",
+  "K712"
+ ],
+ "replay": "A seed varies the partition count and the keys.",
+ "levels": "The partition count grows, so the same keys are placed before and after.",
+ "view": {
+  "facts": "$.board.facts",
+  "bins": "$.board.bins",
+  "items": "$.board.items",
+  "parts": "$.board.parts"
+ }
+}

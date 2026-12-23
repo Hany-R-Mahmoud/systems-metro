@@ -1,0 +1,14 @@
+{
+ "family": "fanout-count",
+ "answers": [
+  {"id":"fc-01","answer":{"email":12,"billing":8,"search":12},"rules":["K704","K705"]},
+  {"id":"fc-02","answer":{"email":10,"audit":3},"rules":["K704","K705"]},
+  {"id":"fc-03-boundary-joins-after-last","answer":{"billing":8,"stats":0},"rules":["K704","K705"]},
+  {"id":"fc-04-tempting-copy-per-worker","answer":{"search":20,"email":20},"rules":["K704","K705"]},
+  {"id":"fc-05","answer":{"reports":10,"billing":1,"audit":15},"rules":["K704","K705"]},
+  {"id":"fc-06-same-join-point","answer":{"email":6,"stats":6},"rules":["K704","K705"]},
+  {"id":"fc-07-total","answer":{"email":16,"billing":10,"search":0,"audit":5,"total":31},"rules":["K704","K705"]},
+  {"id":"fc-08-total","answer":{"audit":18,"search":9,"reports":1,"stats":0,"total":28},"rules":["K704","K705"]},
+  {"id":"fc-09","answer":{"billing":6,"email":5,"stats":1},"rules":["K704","K705"]}
+ ]
+}

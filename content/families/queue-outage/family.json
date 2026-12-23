@@ -1,0 +1,15 @@
+{
+ "family": "queue-outage",
+ "template": "mark",
+ "rules": [
+  "K701",
+  "K703"
+ ],
+ "replay": "A seed varies the path, the number of jobs, when the worker stops, the limit and the full policy.",
+ "levels": "Two outages, room for 1 or 2 waiting jobs, and at least one overflow.",
+ "view": {
+  "facts": "$.board.facts",
+  "strips": "$.board.strips",
+  "items": "$.board.jobs"
+ }
+}
