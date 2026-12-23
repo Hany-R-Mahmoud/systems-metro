@@ -119,6 +119,14 @@
    "version": "read 2026-12-23",
    "summary": "Ranking requests by importance so an overloaded server refuses the least important.",
    "scope": "K925"
+  },
+  {
+   "id": "systems-metro-model",
+   "publisher": "This package: the Build Under Load model",
+   "url": "data/contract.md#build-under-load-model",
+   "version": "1",
+   "summary": "A simplified steady-state model for read traffic. Not a measurement.",
+   "scope": "K928"
   }
  ],
  "rules": [
@@ -158,7 +166,7 @@
    "id": "K904",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "A caller gives up once its wait on a call, network time included, goes past the timeout. In the game a reply arriving exactly at the limit is accepted.",
+   "statement": "A caller gives up once its wait on a call, network time included, goes past the timeout. In the game a reply arriving exactly at the limit still counts.",
    "misconception": "The timeout measures only the time the server spends working.",
    "sourceId": "aws-timeouts-retries",
    "section": "Timeouts",
@@ -234,7 +242,7 @@
    "id": "K911",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "While closed, the breaker passes every call on and tallies the failures. Each new time window starts the tally at zero, so stray failures do not pile up.",
+   "statement": "While closed, the breaker passes every call on and counts the failures. The count resets in each new time window, so stray failures do not pile up.",
    "misconception": "The breaker adds up every failure since it started.",
    "sourceId": "azure-circuit-breaker",
    "section": "Solution",
@@ -244,7 +252,7 @@
    "id": "K912",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "The breaker trips as soon as one interval has collected the limit number of failures. In the game the failure that makes up that number trips it.",
+   "statement": "The breaker opens as soon as the count in one time window reaches the limit. In the game the failure that reaches the limit opens it.",
    "misconception": "One failed call is enough to open any breaker.",
    "sourceId": "azure-circuit-breaker",
    "section": "Solution",
@@ -368,8 +376,8 @@
    "id": "K923",
    "kind": "formula",
    "boundary": "simplified",
-   "statement": "Multiplying the availabilities of parts in a chain holds only when the parts fail independently of each other.",
-   "misconception": "The product is right even when one cause can take several parts down at once.",
+   "statement": "Multiplying the availabilities of stages in a chain holds only when the stages fail independently of each other.",
+   "misconception": "The product is right even when one cause can take several stages down at once.",
    "sourceId": "aws-wa-hard-dependencies",
    "section": "Calculating availability with hard dependencies",
    "dependsOn": []
@@ -416,6 +424,16 @@
    "misconception": "Every request still waiting in the queue is worth doing.",
    "sourceId": "sre-cascading-failures",
    "section": "Latency and Deadlines",
+   "dependsOn": []
+  },
+  {
+   "id": "K928",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "In the game, cost is each stage's number of copies times its price, added up. A design passes only if it meets the target within the budget.",
+   "misconception": "A design that meets the target passes even when it is over budget.",
+   "sourceId": "systems-metro-model",
+   "section": "Build Under Load model",
    "dependsOn": []
   }
  ]

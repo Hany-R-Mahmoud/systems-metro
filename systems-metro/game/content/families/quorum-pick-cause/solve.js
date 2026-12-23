@@ -24,7 +24,8 @@ export function judge(c, answer) {
   const wait = works ? total(c, r, w) : null;
   const up = c.n - c.down;
   const stuck = r > up && w > up ? 'reads and writes' : r > up ? 'reads' : 'writes';
-  const seen = overlap ? 'Reads are sure to see writes.' : 'A read can miss a write.';
+  const seen = overlap ? 'Reads are sure to see writes.'
+    : `A read can miss a write: R + W is ${r + w}, not more than the ${c.n} copies.`;
   const time = works ? `Waiting: ${wait} ms in all, ${c.maxWait} ms allowed.`
     : `With ${up} ${up === 1 ? 'copy' : 'copies'} up, ${stuck} can't finish.`;
   // The ruling ends on the last note, so that one says why the answer failed, or that all goals are met.
@@ -74,8 +75,8 @@ export function replay(c, answer) {
   const stuck = r > up && w > up ? 'nothing' : r > up ? 'reads' : 'writes';
   const end = correct ? `All goals met: reads see writes, ${wait} of ${c.maxWait} ms`
     : !works ? `Wrong: with ${up} ${up === 1 ? 'copy' : 'copies'} up, ${stuck} can't finish`
-      : !overlap && late ? 'Wrong: a read can miss a write, and waiting is too long'
-        : !overlap ? 'Wrong: a read can miss a write'
+      : !overlap && late ? `Wrong: too slow, and a read can miss (R + W ${r + w}, copies ${c.n})`
+        : !overlap ? `Wrong: R + W is ${r + w}, not more than ${c.n} copies: a read can miss`
           : `Wrong: waiting ${wait} ms, only ${c.maxWait} ms allowed`;
   return [
     { board: { off: ids.slice(0, c.down) }, note: `Worst for the waiting: the ${c.down === 1 ? 'fastest copy is' : `${c.down} fastest are`} down` },

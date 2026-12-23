@@ -9,7 +9,7 @@
    { "label": "Real outage", "value": "{$.board.outage}" },
    { "label": "Page by", "value": "{$.board.by}" },
    { "label": "Bad check", "value": "errors above the limit" },
-   { "label": "Alert fires", "value": "when bad for the whole wait after the first" },
+   { "label": "Alert fires", "value": "when bad for the whole wait after the first bad check" },
    { "label": "While firing", "value": "it pages at each check, until a good one" },
    { "label": "Checks", "value": "one a minute" }
   ],
