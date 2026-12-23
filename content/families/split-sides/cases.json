@@ -1,0 +1,612 @@
+{
+ "family": "split-sides",
+ "cases": [
+  {
+   "id": "split-sides-01",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 5,
+     "a": 4,
+     "b": 1
+    },
+    {
+     "id": "i2",
+     "members": 5,
+     "a": 2,
+     "b": 3
+    },
+    {
+     "id": "i3",
+     "members": 7,
+     "a": 5,
+     "b": 2
+    },
+    {
+     "id": "i4",
+     "members": 3,
+     "a": 1,
+     "b": 2
+    },
+    {
+     "id": "i5",
+     "members": 7,
+     "a": 1,
+     "b": 6
+    },
+    {
+     "id": "i6",
+     "members": 5,
+     "a": 2,
+     "b": 2
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 5: A4, B1"
+     },
+     {
+      "id": "i2",
+      "label": "of 5: A2, B3"
+     },
+     {
+      "id": "i3",
+      "label": "of 7: A5, B2"
+     },
+     {
+      "id": "i4",
+      "label": "of 3: A1, B2"
+     },
+     {
+      "id": "i5",
+      "label": "of 7: A1, B6"
+     },
+     {
+      "id": "i6",
+      "label": "of 5: A2, B2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split-sides-02",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 7,
+     "a": 3,
+     "b": 3
+    },
+    {
+     "id": "i2",
+     "members": 7,
+     "a": 4,
+     "b": 2
+    },
+    {
+     "id": "i3",
+     "members": 5,
+     "a": 2,
+     "b": 3
+    },
+    {
+     "id": "i4",
+     "members": 5,
+     "a": 2,
+     "b": 2
+    },
+    {
+     "id": "i5",
+     "members": 6,
+     "a": 3,
+     "b": 3
+    },
+    {
+     "id": "i6",
+     "members": 7,
+     "a": 3,
+     "b": 2
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 7: A3, B3"
+     },
+     {
+      "id": "i2",
+      "label": "of 7: A4, B2"
+     },
+     {
+      "id": "i3",
+      "label": "of 5: A2, B3"
+     },
+     {
+      "id": "i4",
+      "label": "of 5: A2, B2"
+     },
+     {
+      "id": "i5",
+      "label": "of 6: A3, B3"
+     },
+     {
+      "id": "i6",
+      "label": "of 7: A3, B2"
+     }
+    ]
+   },
+   "note": "Tempting mistake: giving it to the bigger side."
+  },
+  {
+   "id": "split-sides-03",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 6,
+     "a": 3,
+     "b": 2
+    },
+    {
+     "id": "i2",
+     "members": 6,
+     "a": 4,
+     "b": 2
+    },
+    {
+     "id": "i3",
+     "members": 4,
+     "a": 2,
+     "b": 2
+    },
+    {
+     "id": "i4",
+     "members": 4,
+     "a": 1,
+     "b": 3
+    },
+    {
+     "id": "i5",
+     "members": 8,
+     "a": 4,
+     "b": 3
+    },
+    {
+     "id": "i6",
+     "members": 8,
+     "a": 5,
+     "b": 3
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 6: A3, B2"
+     },
+     {
+      "id": "i2",
+      "label": "of 6: A4, B2"
+     },
+     {
+      "id": "i3",
+      "label": "of 4: A2, B2"
+     },
+     {
+      "id": "i4",
+      "label": "of 4: A1, B3"
+     },
+     {
+      "id": "i5",
+      "label": "of 8: A4, B3"
+     },
+     {
+      "id": "i6",
+      "label": "of 8: A5, B3"
+     }
+    ]
+   },
+   "note": "Boundary: exactly half, and exactly a majority."
+  },
+  {
+   "id": "split-sides-04",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 5,
+     "a": 3,
+     "b": 1
+    },
+    {
+     "id": "i2",
+     "members": 5,
+     "a": 1,
+     "b": 3
+    },
+    {
+     "id": "i3",
+     "members": 5,
+     "a": 2,
+     "b": 2
+    },
+    {
+     "id": "i4",
+     "members": 5,
+     "a": 2,
+     "b": 1
+    },
+    {
+     "id": "i5",
+     "members": 5,
+     "a": 4,
+     "b": 1
+    },
+    {
+     "id": "i6",
+     "members": 5,
+     "a": 1,
+     "b": 1
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 5: A3, B1"
+     },
+     {
+      "id": "i2",
+      "label": "of 5: A1, B3"
+     },
+     {
+      "id": "i3",
+      "label": "of 5: A2, B2"
+     },
+     {
+      "id": "i4",
+      "label": "of 5: A2, B1"
+     },
+     {
+      "id": "i5",
+      "label": "of 5: A4, B1"
+     },
+     {
+      "id": "i6",
+      "label": "of 5: A1, B1"
+     }
+    ]
+   },
+   "note": "One cluster size throughout."
+  },
+  {
+   "id": "split-sides-05",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 9,
+     "a": 4,
+     "b": 4
+    },
+    {
+     "id": "i2",
+     "members": 9,
+     "a": 5,
+     "b": 3
+    },
+    {
+     "id": "i3",
+     "members": 9,
+     "a": 2,
+     "b": 5
+    },
+    {
+     "id": "i4",
+     "members": 9,
+     "a": 3,
+     "b": 2
+    },
+    {
+     "id": "i5",
+     "members": 9,
+     "a": 4,
+     "b": 5
+    },
+    {
+     "id": "i6",
+     "members": 9,
+     "a": 6,
+     "b": 1
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 9: A4, B4"
+     },
+     {
+      "id": "i2",
+      "label": "of 9: A5, B3"
+     },
+     {
+      "id": "i3",
+      "label": "of 9: A2, B5"
+     },
+     {
+      "id": "i4",
+      "label": "of 9: A3, B2"
+     },
+     {
+      "id": "i5",
+      "label": "of 9: A4, B5"
+     },
+     {
+      "id": "i6",
+      "label": "of 9: A6, B1"
+     }
+    ]
+   },
+   "note": "A larger cluster."
+  },
+  {
+   "id": "split-sides-06",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 3,
+     "a": 2,
+     "b": 1
+    },
+    {
+     "id": "i2",
+     "members": 3,
+     "a": 1,
+     "b": 1
+    },
+    {
+     "id": "i3",
+     "members": 3,
+     "a": 1,
+     "b": 2
+    },
+    {
+     "id": "i4",
+     "members": 4,
+     "a": 3,
+     "b": 1
+    },
+    {
+     "id": "i5",
+     "members": 4,
+     "a": 2,
+     "b": 1
+    },
+    {
+     "id": "i6",
+     "members": 4,
+     "a": 1,
+     "b": 1
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 3: A2, B1"
+     },
+     {
+      "id": "i2",
+      "label": "of 3: A1, B1"
+     },
+     {
+      "id": "i3",
+      "label": "of 3: A1, B2"
+     },
+     {
+      "id": "i4",
+      "label": "of 4: A3, B1"
+     },
+     {
+      "id": "i5",
+      "label": "of 4: A2, B1"
+     },
+     {
+      "id": "i6",
+      "label": "of 4: A1, B1"
+     }
+    ]
+   },
+   "note": "Small clusters."
+  },
+  {
+   "id": "split-sides-07",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 7,
+     "a": 2,
+     "b": 4
+    },
+    {
+     "id": "i2",
+     "members": 7,
+     "a": 4,
+     "b": 1
+    },
+    {
+     "id": "i3",
+     "members": 7,
+     "a": 3,
+     "b": 1
+    },
+    {
+     "id": "i4",
+     "members": 6,
+     "a": 2,
+     "b": 4
+    },
+    {
+     "id": "i5",
+     "members": 6,
+     "a": 3,
+     "b": 1
+    },
+    {
+     "id": "i6",
+     "members": 6,
+     "a": 1,
+     "b": 3
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 7: A2, B4"
+     },
+     {
+      "id": "i2",
+      "label": "of 7: A4, B1"
+     },
+     {
+      "id": "i3",
+      "label": "of 7: A3, B1"
+     },
+     {
+      "id": "i4",
+      "label": "of 6: A2, B4"
+     },
+     {
+      "id": "i5",
+      "label": "of 6: A3, B1"
+     },
+     {
+      "id": "i6",
+      "label": "of 6: A1, B3"
+     }
+    ]
+   },
+   "note": "Stopped members on several items."
+  },
+  {
+   "id": "split-sides-08",
+   "tag": "split-sides",
+   "rules": [
+    "K818",
+    "K817"
+   ],
+   "ask": "For each split, say which side, if any, can still commit writes.",
+   "items": [
+    {
+     "id": "i1",
+     "members": 8,
+     "a": 4,
+     "b": 4
+    },
+    {
+     "id": "i2",
+     "members": 8,
+     "a": 3,
+     "b": 5
+    },
+    {
+     "id": "i3",
+     "members": 10,
+     "a": 5,
+     "b": 4
+    },
+    {
+     "id": "i4",
+     "members": 10,
+     "a": 6,
+     "b": 2
+    },
+    {
+     "id": "i5",
+     "members": 10,
+     "a": 3,
+     "b": 3
+    },
+    {
+     "id": "i6",
+     "members": 12,
+     "a": 5,
+     "b": 7
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "i1",
+      "label": "of 8: A4, B4"
+     },
+     {
+      "id": "i2",
+      "label": "of 8: A3, B5"
+     },
+     {
+      "id": "i3",
+      "label": "of 10: A5, B4"
+     },
+     {
+      "id": "i4",
+      "label": "of 10: A6, B2"
+     },
+     {
+      "id": "i5",
+      "label": "of 10: A3, B3"
+     },
+     {
+      "id": "i6",
+      "label": "of 12: A5, B7"
+     }
+    ]
+   },
+   "note": "Even sizes."
+  }
+ ]
+}

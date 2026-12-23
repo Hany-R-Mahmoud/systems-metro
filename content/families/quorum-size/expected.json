@@ -1,0 +1,77 @@
+{
+ "family": "quorum-size",
+ "answers": [
+  {
+   "id": "quorum-size-01",
+   "answer": {
+    "need": 3,
+    "more": 2
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-02",
+   "answer": {
+    "need": 4,
+    "more": 1
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-03",
+   "answer": {
+    "need": 3,
+    "more": 0
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-04",
+   "answer": {
+    "need": 4,
+    "more": 1
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-05",
+   "answer": {
+    "need": 2,
+    "more": 1
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-06",
+   "answer": {
+    "need": 7,
+    "more": 5
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-07",
+   "answer": {
+    "need": 5,
+    "more": 0
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-08",
+   "answer": {
+    "need": 6,
+    "more": 0
+   },
+   "rule": "K817"
+  },
+  {
+   "id": "quorum-size-09",
+   "answer": {
+    "need": 13,
+    "more": 9
+   },
+   "rule": "K817"
+  }
+ ]
+}

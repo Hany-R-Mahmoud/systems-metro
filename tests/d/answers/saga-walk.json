@@ -1,0 +1,76 @@
+{
+ "samples": [
+  {
+   "case": "saga-walk-01",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "correct": true
+  },
+  {
+   "case": "saga-walk-03",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "guard",
+    "saga",
+    "guard",
+    "saga"
+   ],
+   "correct": true
+  },
+  {
+   "case": "saga-walk-03",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "guard",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "correct": false
+  },
+  {
+   "case": "saga-walk-01",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga"
+   ],
+   "correct": false
+  }
+ ]
+}

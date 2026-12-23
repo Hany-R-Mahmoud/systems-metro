@@ -1,0 +1,60 @@
+{
+ "id": "L08-S03",
+ "card": {
+  "points": [
+   "A vector clock keeps one count per process, so it can tell whether two events are linked at all.",
+   "At every event a process adds 1 to its own count. A message carries all the sender's counts.",
+   "The receiver keeps, place by place, the larger of its own count and the message's count.",
+   "Vector A comes before B when no count in A is larger than in B and at least one is smaller.",
+   "A happened before B exactly when A's vector comes before B's. If neither vector comes before the other and they differ, the two are concurrent."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "p",
+     "piece": "service",
+     "label": "Dam gauge"
+    },
+    {
+     "id": "q",
+     "piece": "service",
+     "label": "Mill gauge"
+    },
+    {
+     "id": "r",
+     "piece": "service",
+     "label": "Pier gauge"
+    }
+   ],
+   "links": [
+    {
+     "from": "p",
+     "to": "q",
+     "label": "[2,0,0]"
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "label": "[2,3,0]"
+    }
+   ]
+  },
+  "rules": [
+   "K807",
+   "K808",
+   "K809"
+  ]
+ },
+ "steps": [
+  {
+   "family": "vector-stamp",
+   "tag": "vector-stamp",
+   "required": true
+  },
+  {
+   "family": "vector-order",
+   "tag": "vector-order",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "family": "fence-check",
+ "answers": [
+  {
+   "id": "fence-check-01",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "refused",
+    "w4": "stored",
+    "w5": "refused"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-02",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "stored",
+    "w4": "refused",
+    "w5": "stored",
+    "w6": "stored",
+    "w7": "refused"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-03",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "stored",
+    "w4": "refused",
+    "w5": "refused",
+    "w6": "stored"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-04",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "stored",
+    "w4": "stored",
+    "w5": "refused"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-05",
+   "answer": {
+    "w1": "stored",
+    "w2": "refused",
+    "w3": "refused",
+    "w4": "stored",
+    "w5": "refused"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-06",
+   "answer": {
+    "w1": "stored",
+    "w2": "refused",
+    "w3": "refused",
+    "w4": "stored",
+    "w5": "refused",
+    "w6": "stored"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-07",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "refused",
+    "w4": "stored",
+    "w5": "stored",
+    "w6": "refused",
+    "w7": "refused"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  },
+  {
+   "id": "fence-check-08",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "stored",
+    "w4": "refused",
+    "w5": "stored"
+   },
+   "rules": [
+    "K823",
+    "K822"
+   ]
+  }
+ ]
+}

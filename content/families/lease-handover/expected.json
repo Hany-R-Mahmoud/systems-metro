@@ -1,0 +1,95 @@
+{
+ "family": "lease-handover",
+ "answers": [
+  {
+   "id": "lease-handover-01",
+   "answer": {
+    "end": 16,
+    "b": 16
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-02",
+   "answer": {
+    "end": 23,
+    "b": 23
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-03",
+   "answer": {
+    "end": 8,
+    "b": 20
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-04",
+   "answer": {
+    "end": 15,
+    "b": 15
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-05",
+   "answer": {
+    "end": 41,
+    "b": 41
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-06",
+   "answer": {
+    "end": 19,
+    "b": 25
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-07",
+   "answer": {
+    "end": 17,
+    "b": 17,
+    "c": 27
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  },
+  {
+   "id": "lease-handover-08",
+   "answer": {
+    "end": 14,
+    "b": 14,
+    "c": 30
+   },
+   "rules": [
+    "K820",
+    "K821"
+   ]
+  }
+ ]
+}

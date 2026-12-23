@@ -1,0 +1,622 @@
+{
+ "family": "clock-interval",
+ "replay": "A seed varies both readings and both error bounds of six pairs.",
+ "cases": [
+  {
+   "id": "clock-interval-01",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 100,
+      "e": 7
+     },
+     "y": {
+      "t": 118,
+      "e": 7
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 100,
+      "e": 7
+     },
+     "y": {
+      "t": 110,
+      "e": 7
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 130,
+      "e": 4
+     },
+     "y": {
+      "t": 118,
+      "e": 4
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 200,
+      "e": 5
+     },
+     "y": {
+      "t": 210,
+      "e": 5
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 300,
+      "e": 2
+     },
+     "y": {
+      "t": 306,
+      "e": 2
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 400,
+      "e": 10
+     },
+     "y": {
+      "t": 385,
+      "e": 4
+     }
+    }
+   ],
+   "note": "Tempting mistake: going by the two readings and leaving out the bounds."
+  },
+  {
+   "id": "clock-interval-02",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 150,
+      "e": 10
+     },
+     "y": {
+      "t": 170,
+      "e": 10
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 150,
+      "e": 10
+     },
+     "y": {
+      "t": 171,
+      "e": 10
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 220,
+      "e": 3
+     },
+     "y": {
+      "t": 214,
+      "e": 3
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 220,
+      "e": 3
+     },
+     "y": {
+      "t": 213,
+      "e": 3
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 300,
+      "e": 8
+     },
+     "y": {
+      "t": 300,
+      "e": 2
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 410,
+      "e": 1
+     },
+     "y": {
+      "t": 413,
+      "e": 1
+     }
+    }
+   ],
+   "note": "Boundary: spans that only touch, next to spans 1 ms apart."
+  },
+  {
+   "id": "clock-interval-03",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 100,
+      "e": 20
+     },
+     "y": {
+      "t": 125,
+      "e": 8
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 200,
+      "e": 1
+     },
+     "y": {
+      "t": 204,
+      "e": 1
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 340,
+      "e": 15
+     },
+     "y": {
+      "t": 310,
+      "e": 12
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 500,
+      "e": 6
+     },
+     "y": {
+      "t": 505,
+      "e": 30
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 620,
+      "e": 2
+     },
+     "y": {
+      "t": 590,
+      "e": 2
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 700,
+      "e": 9
+     },
+     "y": {
+      "t": 730,
+      "e": 9
+     }
+    }
+   ],
+   "note": "Gaps between readings that look larger or smaller than they are."
+  },
+  {
+   "id": "clock-interval-04",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 100,
+      "e": 2
+     },
+     "y": {
+      "t": 110,
+      "e": 2
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 100,
+      "e": 6
+     },
+     "y": {
+      "t": 110,
+      "e": 6
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 250,
+      "e": 4
+     },
+     "y": {
+      "t": 240,
+      "e": 4
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 250,
+      "e": 6
+     },
+     "y": {
+      "t": 240,
+      "e": 6
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 360,
+      "e": 1
+     },
+     "y": {
+      "t": 380,
+      "e": 25
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 480,
+      "e": 3
+     },
+     "y": {
+      "t": 470,
+      "e": 5
+     }
+    }
+   ],
+   "note": "The same readings with other bounds."
+  },
+  {
+   "id": "clock-interval-05",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 200,
+      "e": 50
+     },
+     "y": {
+      "t": 230,
+      "e": 2
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 200,
+      "e": 2
+     },
+     "y": {
+      "t": 230,
+      "e": 50
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 300,
+      "e": 5
+     },
+     "y": {
+      "t": 320,
+      "e": 5
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 420,
+      "e": 12
+     },
+     "y": {
+      "t": 395,
+      "e": 12
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 500,
+      "e": 10
+     },
+     "y": {
+      "t": 521,
+      "e": 10
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 600,
+      "e": 10
+     },
+     "y": {
+      "t": 620,
+      "e": 10
+     }
+    }
+   ],
+   "note": "One clock much less sure than the other."
+  },
+  {
+   "id": "clock-interval-06",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 90,
+      "e": 4
+     },
+     "y": {
+      "t": 80,
+      "e": 4
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 150,
+      "e": 9
+     },
+     "y": {
+      "t": 168,
+      "e": 9
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 260,
+      "e": 1
+     },
+     "y": {
+      "t": 263,
+      "e": 1
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 340,
+      "e": 14
+     },
+     "y": {
+      "t": 300,
+      "e": 25
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 450,
+      "e": 7
+     },
+     "y": {
+      "t": 449,
+      "e": 1
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 600,
+      "e": 30
+     },
+     "y": {
+      "t": 660,
+      "e": 30
+     }
+    }
+   ],
+   "note": "Small and large bounds side by side."
+  },
+  {
+   "id": "clock-interval-07",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 110,
+      "e": 8
+     },
+     "y": {
+      "t": 140,
+      "e": 8
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 215,
+      "e": 8
+     },
+     "y": {
+      "t": 200,
+      "e": 8
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 325,
+      "e": 8
+     },
+     "y": {
+      "t": 300,
+      "e": 8
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 400,
+      "e": 25
+     },
+     "y": {
+      "t": 440,
+      "e": 14
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 500,
+      "e": 25
+     },
+     "y": {
+      "t": 540,
+      "e": 16
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 700,
+      "e": 2
+     },
+     "y": {
+      "t": 695,
+      "e": 2
+     }
+    }
+   ],
+   "note": "Readings on both sides of the line."
+  },
+  {
+   "id": "clock-interval-08",
+   "tag": "clock-interval",
+   "rules": [
+    "K802"
+   ],
+   "ask": "For each pair of readings, say which event was first, if you can.",
+   "pairs": [
+    {
+     "id": "P1",
+     "x": {
+      "t": 120,
+      "e": 5
+     },
+     "y": {
+      "t": 120,
+      "e": 5
+     }
+    },
+    {
+     "id": "P2",
+     "x": {
+      "t": 200,
+      "e": 3
+     },
+     "y": {
+      "t": 207,
+      "e": 3
+     }
+    },
+    {
+     "id": "P3",
+     "x": {
+      "t": 310,
+      "e": 6
+     },
+     "y": {
+      "t": 298,
+      "e": 5
+     }
+    },
+    {
+     "id": "P4",
+     "x": {
+      "t": 400,
+      "e": 20
+     },
+     "y": {
+      "t": 430,
+      "e": 9
+     }
+    },
+    {
+     "id": "P5",
+     "x": {
+      "t": 520,
+      "e": 9
+     },
+     "y": {
+      "t": 501,
+      "e": 10
+     }
+    },
+    {
+     "id": "P6",
+     "x": {
+      "t": 610,
+      "e": 4
+     },
+     "y": {
+      "t": 622,
+      "e": 8
+     }
+    }
+   ],
+   "note": "Includes two equal readings."
+  }
+ ]
+}
