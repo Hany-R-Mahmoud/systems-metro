@@ -1,0 +1,8 @@
+.sm-play-dummy-bins { display: flex; gap: 8px; height: 100%; }
+.sm-play-dummy-bin { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 6px; border: 3px solid var(--ink); border-radius: 8px; }
+.sm-play .sm-play-dummy-drop { border: 0; border-bottom: 3px solid var(--ink); background: none; font-weight: 700; }
+.sm-play-dummy-inside, .sm-play-dummy-tray { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.sm-play-dummy-tray { min-height: 104px; padding: 6px; }
+.sm-play .sm-play-dummy-item, .sm-play .sm-play-dummy-home { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--tile); }
+.sm-play .sm-play-dummy-home { border-style: dashed; }
+.sm-play .sm-play-dummy-home[hidden] { display: none; }

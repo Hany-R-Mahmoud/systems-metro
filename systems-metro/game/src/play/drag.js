@@ -1,0 +1,222 @@
+// One mover for every template: drag, tap-then-tap and keyboard all end in onDrop(sourceId, targetId | null).
+// Sources and targets should be <button>s, so Enter and Space arrive as clicks.
+// Ids are per element ('tray:cdn', 'slot:s1', 'seq:2'). An `external` element is a board node: the mover
+// only drags from it or drops on it; its taps and keys are the board's, passed on with press(id).
+import { text } from './strings.js';
+
+const SLOP = 6; // px a pointer may wander and still be a tap
+
+/**
+ * @typedef {{ id: string, el: HTMLElement, external?: boolean }} Spot
+ * @param {{ root: HTMLElement, sources: () => Spot[], targets: () => Spot[],
+ *   onDrop: (sourceId: string, targetId: string | null) => void,
+ *   onPick?: (sourceId: string | null) => void,
+ *   onBack?: () => void,
+ *   announce?: (message: string) => void }} options
+ *   A null target means put back. Arrows move inside a group: the nearest `[data-group]`, else the parent element.
+ *   `onBack` answers Backspace (remove the last item).
+ */
+export function makeMover({ root, sources, targets, onDrop, onPick, onBack, announce }) {
+  let held = null;
+  let drag = null;
+  let swallowClick = false;
+  const abort = new AbortController();
+  const on = (type, fn, capture = false) => root.addEventListener(type, fn, { signal: abort.signal, capture });
+
+  // the innermost entry holding the node
+  const hit = (list, node) => list
+    .filter((x) => node && x.el.contains(node))
+    .reduce((best, x) => (!best || best.el.contains(x.el) ? x : best), null);
+  const mine = () => [...new Set([...sources(), ...targets()].filter((x) => !x.external).map((x) => x.el))];
+  const nameOf = (node) => node?.getAttribute('aria-label') || node?.textContent.trim() || '';
+  const groupOf = (node) => node.closest('[data-group]') ?? node.parentElement;
+  const off = (node) => node.getAttribute('aria-disabled') === 'true';
+
+  function roving(keep) {
+    const groups = new Map();
+    for (const node of mine()) {
+      const group = groupOf(node);
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(node);
+    }
+    for (const nodes of groups.values()) {
+      const first = nodes.find((n) => n === keep) ?? nodes.find((n) => n.tabIndex === 0) ?? nodes[0];
+      for (const node of nodes) node.tabIndex = node === first ? 0 : -1;
+    }
+  }
+
+  function paint() {
+    for (const { id, el, external } of sources()) {
+      el.classList.add('sm-play-source');
+      el.classList.toggle('sm-play-picked', id === held);
+      if (external) continue;
+      if (id === held) el.setAttribute('aria-pressed', 'true');
+      else el.removeAttribute('aria-pressed');
+    }
+    for (const { el } of targets()) el.classList.toggle('sm-play-target', held !== null);
+  }
+
+  function setHeld(id) {
+    held = id;
+    paint();
+    onPick?.(id);
+  }
+
+  function cancel() {
+    if (held === null) return;
+    const node = sources().find((s) => s.id === held)?.el;
+    setHeld(null);
+    announce?.(text('play.putBack', { name: nameOf(node) }));
+  }
+
+  function drop(sourceId, targetId) {
+    const name = nameOf(sources().find((s) => s.id === sourceId)?.el);
+    const target = nameOf(targets().find((t) => t.id === targetId)?.el);
+    const hadFocus = root.contains(document.activeElement);
+    setHeld(null);
+    onDrop(sourceId, targetId);
+    const said = targetId === null ? 'play.putBack' : /^tray(:|$)/.test(targetId) ? 'play.removed' : 'play.moved';
+    announce?.(text(said, { name, target }));
+    // the template may have redrawn: never leave focus lost
+    let next = document.activeElement;
+    if (hadFocus && !(next && next !== document.body && root.contains(next))) {
+      next = (targets().find((t) => t.id === targetId) ?? sources().find((s) => s.id === sourceId) ?? sources()[0] ?? targets()[0])?.el;
+      next?.focus();
+    }
+    roving(next);
+    paint();
+  }
+
+  // what a tap means, from the mover's own click or from press()
+  function act(source, target) {
+    if (held !== null) {
+      if (source?.id === held) return cancel();
+      if (target) return drop(held, target.id);
+    }
+    if (!source || off(source.el)) return;
+    setHeld(source.id);
+    announce?.(text('play.picked', { name: nameOf(source.el) }));
+  }
+
+  function endDrag() {
+    if (!drag) return;
+    drag.ghost?.remove();
+    drag.el.classList.remove('sm-play-dragging');
+    drag = null;
+  }
+
+  on('pointerdown', (e) => {
+    swallowClick = false;
+    if (drag || e.button !== 0 || !e.isPrimary) return;
+    const source = hit(sources(), e.target);
+    if (!source || off(source.el)) return;
+    drag = { id: source.id, el: source.el, x: e.clientX, y: e.clientY, pointerId: e.pointerId, ghost: null };
+  });
+
+  on('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!drag.ghost) {
+      if (Math.hypot(dx, dy) < SLOP) return;
+      const box = drag.el.getBoundingClientRect();
+      drag.el.setPointerCapture(e.pointerId);
+      setHeld(drag.id);
+      const ghost = drag.el.cloneNode(true);
+      ghost.classList.add('sm-play-ghost');
+      ghost.setAttribute('aria-hidden', 'true');
+      for (const name of ['id', 'data-test', 'tabindex']) ghost.removeAttribute(name);
+      Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+      root.append(ghost);
+      drag.el.classList.add('sm-play-dragging');
+      drag.ghost = ghost;
+    }
+    drag.ghost.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+
+  on('pointerup', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const { id, ghost } = drag;
+    endDrag();
+    if (!ghost) return; // a tap: the click does it
+    swallowClick = true;
+    const under = hit(targets(), document.elementFromPoint(e.clientX, e.clientY));
+    drop(id, under?.id ?? null);
+  });
+
+  // cancelled by the system: the piece goes back
+  on('pointercancel', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const moved = drag.ghost;
+    endDrag();
+    if (moved) cancel();
+  });
+
+  // capture: the click that ends a drag must not reach a board node either
+  on('click', (e) => {
+    if (!swallowClick) return;
+    swallowClick = false;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+
+  on('click', (e) => {
+    const source = hit(sources(), e.target);
+    const target = hit(targets(), e.target);
+    // whose tap is it: the innermost one's. A button standing inside a board node stays the mover's.
+    const inner = source && target ? (target.el.contains(source.el) ? source : target) : source ?? target;
+    if (inner?.external) return;
+    act(source, target);
+  });
+
+  on('keydown', (e) => {
+    swallowClick = false;
+    if (e.key === 'Escape') {
+      if (held === null) return;
+      e.preventDefault();
+      e.stopPropagation();
+      endDrag();
+      cancel();
+      return;
+    }
+    if (e.key === 'Backspace' && onBack) {
+      e.preventDefault();
+      onBack();
+      refresh();
+      return;
+    }
+    const nodes = mine();
+    const at = hit(nodes.map((el) => ({ el })), e.target)?.el;
+    if (!at) return;
+    const group = nodes.filter((n) => groupOf(n) === groupOf(at));
+    const i = group.indexOf(at);
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: group.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const next = group[(to + group.length) % group.length];
+    roving(next);
+    next.focus();
+  });
+
+  function refresh() {
+    if (held !== null && !sources().some((s) => s.id === held)) held = null;
+    roving(document.activeElement);
+    paint();
+  }
+
+  refresh();
+
+  return {
+    refresh,
+    press: (id) => act(sources().find((s) => s.id === id) ?? null, targets().find((t) => t.id === id) ?? null),
+    picked: () => held,
+    cancel,
+    destroy() {
+      endDrag();
+      abort.abort();
+      held = null;
+      paint();
+      for (const { el } of sources()) el.classList.remove('sm-play-source');
+    },
+  };
+}
