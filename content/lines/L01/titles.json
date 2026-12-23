@@ -2,5 +2,9 @@
  "L01-S06": {
   "title": "HTTP/1.1, HTTP/2, HTTP/3",
   "goal": "Find which files one lost packet holds back under each HTTP version."
+ },
+ "L01-S09": {
+  "title": "Opening a URL, end to end",
+  "goal": "Walk one request from the address bar until the browser has the page."
  }
 }

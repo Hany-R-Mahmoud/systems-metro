@@ -14,7 +14,7 @@ function mulberry32(a) {
 const byLabel = (a, b) => (a.label < b.label ? -1 : 1);
 const nodeName = (i, routers) => (i === 0 ? 'Laptop' : i > routers ? 'Server' : `Router ${i}`);
 
-export function board(c) {
+export function board(c, arriving = false) {
   const next = c.sender + 1;
   const toServer = next > c.routers;
   const link = (k) => ({ id: `link-r${k}`, label: `Link: to Router ${k}` });
@@ -31,6 +31,8 @@ export function board(c) {
       { id: 'tcp', label: 'TCP header' },
       { id: 'udp', label: 'UDP header' },
       { id: 'data', label: 'Data' },
+      // The header the frame arrived with; on the last router it is already in the tray.
+      ...(arriving && !toServer && c.sender > 0 ? [link(c.sender)] : []),
     ].sort(byLabel),
   };
 }
@@ -44,11 +46,13 @@ export function solve(c) {
   };
 }
 
-export function generate(seed, tag = 'wrap-layers') {
+export function generate(seed, tag = 'wrap-layers', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const transport = ['TCP', 'UDP'][int(2)];
-  const routers = 1 + int(3);
-  const inputs = { transport, routers, sender: int(routers + 1), data: DATA[int(DATA.length)] };
-  return { id: `wrap-layers-seed-${seed}`, tag, rules: ['K104', 'K105', 'K106'], ask: ASK, ...inputs, board: board(inputs) };
+  const hard = level === 1; // longest path, a router sends, and the arriving header is on offer
+  const routers = hard ? 3 : 1 + int(3);
+  const sender = hard ? 1 + int(routers) : int(routers + 1);
+  const inputs = { transport, routers, sender, data: DATA[int(DATA.length)] };
+  return { id: `wrap-layers-seed-${seed}`, tag, rules: ['K104', 'K105', 'K106'], ask: ASK, ...inputs, board: board(inputs, hard) };
 }

@@ -5,7 +5,7 @@
    "These three channels let a page get news from a server without the user reloading.",
    "WebSocket starts as an HTTP request. Then either side can send at any time on the same connection.",
    "Server-sent events keep one response open, server to client only. The browser reconnects by itself.",
-   "Long polling: the server holds a request until there is news, answers in full, and the client asks again.",
+   "Long polling: a question waits at the server. When news arrives, a whole reply goes back and the client asks again.",
    "Some proxies hold a response until it is complete. That stalls a stream but not a finished answer.",
    "The most capable channel is not always the right one. Ask who must speak and what sits between them."
   ],
@@ -40,6 +40,11 @@
     },
     {
      "from": "srv",
+     "to": "px",
+     "label": "news"
+    },
+    {
+     "from": "px",
      "to": "br",
      "label": "news"
     }

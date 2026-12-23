@@ -3,6 +3,7 @@
  "template": "order",
  "rules": ["K104", "K105", "K106"],
  "replay": "A seed varies the transport, the number of routers, which node sends and the data.",
+ "levels": "Always three routers with a router sending, and the tray also holds the header the frame arrived with.",
  "view": {
   "facts": [
    { "label": "Carried by", "value": "$.transport" },

@@ -33,18 +33,20 @@ export function solve(c) {
   return { answer: [...FLIGHT[c.mode]], replayable: c.mode === 'early', rules: [...RULES[c.mode]] };
 }
 
-export function board(c) {
-  // The board keeps tile order, so it is mixed here; a request is offered either early or late, never both.
-  const ids = ['cert', 'sh', c.mode === 'early' ? 'early' : 'req', 'ch', 'cf', 'ee', 'sf', 'cv'];
+export function board(c, both = false) {
+  // The board keeps tile order, so it is mixed here. With `both`, early and late request are offered and
+  // CertVerify is dropped to stay within 8 tiles; otherwise only the request that fits is offered.
+  const ids = both ? ['cert', 'sh', 'early', 'req', 'ch', 'cf', 'ee', 'sf']
+    : ['cert', 'sh', c.mode === 'early' ? 'early' : 'req', 'ch', 'cf', 'ee', 'sf', 'cv'];
   return { tiles: ids.map((id) => ({ id, label: LABEL[id] })) };
 }
 
-export function generate(seed, tag = 'tls-flight') {
+export function generate(seed, tag = 'tls-flight', level = 0) {
   const random = mulberry32(seed >>> 0);
   const pick = (list) => list[Math.floor(random() * list.length)];
-  const mode = pick(['full', 'resume', 'early']);
+  const mode = pick(level === 1 ? ['resume', 'early'] : ['full', 'resume', 'early']);
   const c = {
     id: `tls-flight-seed-${seed}`, tag, rules: [...RULES[mode]], ask: ASK, mode, server: pick(SERVERS), request: pick(REQUESTS),
   };
-  return { ...c, board: board(c) };
+  return { ...c, board: board(c, level === 1) };
 }

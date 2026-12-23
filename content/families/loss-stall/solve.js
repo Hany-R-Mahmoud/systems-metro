@@ -41,7 +41,7 @@ export function board(c) {
   };
 }
 
-export function generate(seed, tag = 'loss-stall') {
+export function generate(seed, tag = 'loss-stall', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const shuffle = (list) => {
@@ -52,7 +52,7 @@ export function generate(seed, tag = 'loss-stall') {
     return list;
   };
   const version = ['1.1', '2', '3'][int(3)];
-  const files = shuffle([...POOL]).slice(0, 3 + int(4));
+  const files = shuffle([...POOL]).slice(0, level === 1 ? 5 + int(2) : 3 + int(4));
   const chunks = files.map((f) => Array(1 + int(2)).fill(f));
   let connections;
   let lost;
@@ -77,6 +77,14 @@ export function generate(seed, tag = 'loss-stall') {
       const numbers = shuffle(packets.map((p) => p.n));
       lost = numbers.slice(0, 1 + int(2)).sort((a, b) => a - b);
     }
+  }
+  if (level === 1) {
+    // Two lost packets, with at least one file held and at least one that still finishes.
+    let s;
+    do {
+      lost = shuffle(connections.flat().map((p) => p.n)).slice(0, 2).sort((a, b) => a - b);
+      s = solve({ version, connections, lost });
+    } while (!s.answer.length || !s.free.length);
   }
   const c = { id: `loss-stall-seed-${seed}`, tag, rules: [RULE[version]], ask: ASK, version, connections, lost };
   return { ...c, board: board(c) };

@@ -4,7 +4,7 @@
   "points": [
    "TLS gives both sides shared keys and lets the client check who the server is before private data moves.",
    "The client's hello and the server's hello each carry a key share. Both sides work out the same keys.",
-   "The server then sends its extensions, certificate, proof that it owns it, and Finished, all encrypted.",
+   "The server then sends its extensions, certificate, CertificateVerify and Finished, all encrypted.",
    "The client checks these, sends its own Finished, and then sends its request.",
    "A returning client can resume with a pre-shared key. The server then skips the certificate messages.",
    "Early data sent with the first message saves time, but a copy of it can be replayed."

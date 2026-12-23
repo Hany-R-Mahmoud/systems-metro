@@ -79,12 +79,12 @@ export function solve(c) {
   return { answer, rules: ['K107', 'K108'] };
 }
 
-export function generate(seed, tag = 'tcp-exchange') {
+export function generate(seed, tag = 'tcp-exchange', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const start = () => 100 + int(800); // ack=x+1 must still fit the 18 character tile
   const bytes = () => [1, 10, 20, 50, 80, 100, 200, 300][int(8)];
-  const phase = ['open', 'data', 'close'][int(3)];
+  const phase = level === 1 ? 'close' : ['open', 'data', 'close'][int(3)];
   let inputs;
   if (phase === 'close') {
     inputs = { phase, closer: ['client', 'server'][int(2)], closerNext: start(), otherNext: start(), bytes: bytes() };

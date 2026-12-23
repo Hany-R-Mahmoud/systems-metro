@@ -3,6 +3,7 @@
  "template": "trace",
  "rules": ["K101", "K102", "K103"],
  "replay": "A seed varies the name, and which of the three records are cached, their ages and their TTLs.",
+ "levels": "One cached record is exactly at its TTL, every closer one is unusable, so the boundary decides the path.",
  "view": {
   "facts": [
    { "label": "Name", "value": "$.name" },

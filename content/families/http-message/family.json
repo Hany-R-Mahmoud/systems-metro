@@ -3,6 +3,7 @@
  "template": "order",
  "rules": ["K114", "K115", "K116", "K117"],
  "replay": "A seed varies the method, the result, the path, the host and the body text.",
+ "levels": "Always HEAD or a 204: something is there, yet the reply has no body.",
  "view": {
   "facts": [
    { "label": "Client wants", "value": "$.board.wants" },

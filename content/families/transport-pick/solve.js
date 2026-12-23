@@ -1,8 +1,7 @@
 const ASK = 'Sort each message to the transport that gives what it needs and no more.';
-const NAMES = ['Invoice', 'Room sensor', 'Lobby alert', 'Emoji reaction', 'Fire reading', 'Contract',
-  'Chess move', 'Cursor position', 'Bank transfer', 'Weather tick', 'Game score', 'Door log',
-  'Typing notice', 'Lab result', 'Stock price', 'Doctor note', 'Step count', 'Voice frame',
-  'Gas alarm', 'Password change', 'Map pin', 'Poll vote', 'Heart rate', 'Menu update'];
+// Two pools, so that a name never contradicts whether a lost one can be skipped.
+const SKIPPABLE = ['Room sensor', 'Cursor position', 'Weather tick', 'Voice frame', 'Step count', 'Heart rate', 'Typing notice', 'Gas reading'];
+const NEEDED = ['Invoice', 'Contract', 'Bank transfer', 'Password change', 'Lab result', 'Doctor note', 'Chess move', 'Door log', 'Poll vote'];
 
 function mulberry32(a) {
   return () => {
@@ -25,19 +24,23 @@ export function solve(c) {
   return { answer, rules: [...used].sort() };
 }
 
-export function generate(seed, tag = 'transport-pick') {
+export function generate(seed, tag = 'transport-pick', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   let items;
   // Both bins are used, and at least one message to a single receiver can be skipped.
+  // Level 1: eight messages, and one goes to exactly two receivers, the smallest "many".
   do {
-    const pool = [...NAMES];
-    items = Array.from({ length: 6 }, (_, i) => {
-      const name = pool.splice(int(pool.length), 1)[0];
+    const skips = [...SKIPPABLE];
+    const needs = [...NEEDED];
+    items = Array.from({ length: level === 1 ? 8 : 6 }, (_, i) => {
       const many = random() < 0.25;
       const lost = many || random() < 0.45 ? 'skip' : 'needed';
+      const pool = lost === 'skip' ? skips : needs;
+      const name = pool.splice(int(pool.length), 1)[0];
       return { id: `m${i + 1}`, name, lost, receivers: many ? [2, 5, 12, 40, 200][int(5)] : 1 };
     });
-  } while (!items.some((x) => x.lost === 'needed') || !items.some((x) => x.lost === 'skip' && x.receivers === 1));
+  } while (!items.some((x) => x.lost === 'needed') || !items.some((x) => x.lost === 'skip' && x.receivers === 1)
+    || (level === 1 && !items.some((x) => x.receivers === 2)));
   return { id: `transport-pick-seed-${seed}`, tag, rules: ['K111', 'K112', 'K113'], ask: ASK, items };
 }

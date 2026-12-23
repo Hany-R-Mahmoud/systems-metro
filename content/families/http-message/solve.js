@@ -52,11 +52,12 @@ export function solve(c) {
   return { answer: { parts: [['start', 'host', 'blank'], reply] }, rules: ['K114', 'K115', 'K116', 'K117'] };
 }
 
-export function generate(seed, tag = 'http-message') {
+export function generate(seed, tag = 'http-message', level = 0) {
   const random = mulberry32(seed >>> 0);
   const pick = (list) => list[Math.floor(random() * list.length)];
-  const method = pick(['GET', 'HEAD', 'DELETE']);
-  const result = pick([method === 'DELETE' ? 'deleted' : 'found', 'missing']);
+  // Level 1: every reply has no body although there is something there (HEAD, or a 204).
+  const method = pick(level === 1 ? ['HEAD', 'DELETE'] : ['GET', 'HEAD', 'DELETE']);
+  const result = level === 1 && method === 'DELETE' ? 'deleted' : pick([method === 'DELETE' ? 'deleted' : 'found', 'missing']);
   const inputs = { method, path: pick(PATHS[method]), host: pick(HOSTS), result, body: pick(result === 'missing' ? ERRORS : FOUND) };
   return { id: `http-message-seed-${seed}`, tag, rules: ['K114', 'K115', 'K116', 'K117'], ask: ASK, ...inputs, board: board(inputs) };
 }

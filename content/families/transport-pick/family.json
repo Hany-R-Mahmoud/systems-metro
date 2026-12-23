@@ -3,6 +3,7 @@
  "template": "sort",
  "rules": ["K111", "K112", "K113"],
  "replay": "A seed draws six message names and gives each whether it can be skipped and how many receive it.",
+ "levels": "Eight messages instead of six, always with one for exactly two receivers.",
  "view": {
   "strips": [
    { "label": "If one is lost", "items": { "$each": "$.items", "item": { "label": "$item.name", "sub": "$item.lost" } } },

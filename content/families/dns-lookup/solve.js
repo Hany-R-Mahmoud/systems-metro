@@ -11,6 +11,8 @@ function mulberry32(a) {
   };
 }
 
+const TTLS = { address: [60, 300, 600], domainNs: [3600, 7200], tldNs: [86400, 172800] };
+
 const usable = (record) => record !== null && record.age < record.ttl;
 const shown = (record) => (record ? `${record.age} s old, TTL ${record.ttl} s` : 'not cached');
 
@@ -29,7 +31,7 @@ export function solve(c) {
   return { answer, rule: cold ? 'K102' : 'K103' };
 }
 
-export function generate(seed, tag = 'dns-lookup') {
+export function generate(seed, tag = 'dns-lookup', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const record = (ttls, fresh) => {
@@ -41,9 +43,17 @@ export function generate(seed, tag = 'dns-lookup') {
   };
   const inputs = {
     name: NAMES[int(NAMES.length)],
-    address: record([60, 300, 600], 0.25),
-    domainNs: record([3600, 7200], 0.5),
-    tldNs: record([86400, 172800], 0.6),
+    address: record(TTLS.address, 0.25),
+    domainNs: record(TTLS.domainNs, 0.5),
+    tldNs: record(TTLS.tldNs, 0.6),
   };
+  if (level === 1) {
+    // One record is exactly at its TTL and every closer one is unusable, so that boundary decides.
+    const keys = Object.keys(TTLS);
+    const edge = int(keys.length);
+    for (const key of keys.slice(0, edge)) if (usable(inputs[key])) inputs[key].age += inputs[key].ttl;
+    const ttl = TTLS[keys[edge]][int(TTLS[keys[edge]].length)];
+    inputs[keys[edge]] = { age: ttl, ttl };
+  }
   return { id: `dns-lookup-seed-${seed}`, tag, rules: ['K101', 'K102', 'K103'], ask: ASK, ...inputs, board: board(inputs) };
 }

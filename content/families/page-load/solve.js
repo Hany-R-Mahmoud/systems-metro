@@ -32,7 +32,7 @@ export function board(c) {
   };
 }
 
-export function generate(seed, tag = 'page-load') {
+export function generate(seed, tag = 'page-load', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const pick = (list) => list[int(list.length)];
@@ -54,5 +54,14 @@ export function generate(seed, tag = 'page-load') {
     address: record(pick(['fresh', 'fresh', 'stale', 'none']), 'ttl', [60, 300, 3600]),
     cdnCopy: record(pick(['fresh', 'fresh', 'stale', 'none']), 'life', [60, 300, 600, 3600]),
   };
+  if (level === 1) {
+    // One record sits exactly on its limit and the browser's copy never short-cuts it, so that boundary decides.
+    const key = pick(['browserCopy', 'address', 'cdnCopy']);
+    const limit = key === 'address' ? 'ttl' : 'life';
+    const copy = c.browserCopy;
+    if (key !== 'browserCopy' && copy && copy.age < copy.life) copy.age += copy.life;
+    const max = c[key]?.[limit] ?? 600;
+    c[key] = { age: max, [limit]: max };
+  }
   return { ...c, board: board(c) };
 }

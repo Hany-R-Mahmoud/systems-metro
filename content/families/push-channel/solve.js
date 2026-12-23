@@ -1,4 +1,4 @@
-const ASK = 'Give each page the first channel on the list that works for it.';
+const ASK = 'All a page sends and receives must share one channel. Give each page the first on the list that can.';
 const RULES = ['K126', 'K127', 'K128', 'K129'];
 // Two pools, so that a name never contradicts whether the page sends.
 const SENDERS = ['Chat', 'Game', 'Whiteboard', 'Code editor', 'Team notes', 'Shared map', 'Card table',
@@ -29,7 +29,7 @@ export function board(c) {
   };
 }
 
-export function generate(seed, tag = 'push-channel') {
+export function generate(seed, tag = 'push-channel', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const shuffle = (list) => {
@@ -39,9 +39,9 @@ export function generate(seed, tag = 'push-channel') {
     }
     return list;
   };
-  // At least one page of each kind, so every bin is used.
-  const kinds = ['ws', 'sse', 'poll'];
-  while (kinds.length < 6) kinds.push(['ws', 'sse', 'poll'][int(3)]);
+  // At least one page of each kind, so every bin is used. Level 1: eight pages, at least two of each.
+  const kinds = level === 1 ? ['ws', 'ws', 'sse', 'sse', 'poll', 'poll'] : ['ws', 'sse', 'poll'];
+  while (kinds.length < (level === 1 ? 8 : 6)) kinds.push(['ws', 'sse', 'poll'][int(3)]);
   const senders = shuffle([...SENDERS]);
   const listeners = shuffle([...LISTENERS]);
   const pages = shuffle(kinds).map((kind) => {

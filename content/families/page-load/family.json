@@ -3,6 +3,7 @@
  "template": "trace",
  "rules": ["K5", "K101", "K103", "K130"],
  "replay": "A seed varies the browser's copy, the CDN's address record and the CDN's copy: missing, fresh or out of date.",
+ "levels": "One stored record is exactly on its limit and decides the path.",
  "view": {
   "facts": [
    { "label": "Browser's copy", "value": "$.board.browserCopy" },
