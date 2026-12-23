@@ -58,6 +58,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23, `--tile` finding settled: the look is approved with the tile-white page colour, so lead A adds one project-wide ignore for that single finding (game page, `tools/share/index.html`, `tests/c/build-page.html`).
 - 2026-12-23: merged `lead/c-sim` `a7d1009` (cause steps `L11-S02`, `L11-S03`, `L12-S08`; K1130 cites `draft-ietf-httpbis-rfc6265bis-22`, link to update when it gets an RFC number; new rule K1232 from the AWS Lambda pricing page). Build tool exit 0: 98 stations, 148 families, 314 rules; `main` at `1b718e7`. Cause steps on `main`: 11 of 27. Lead C's browser checks not rerun since lead B's update; asked for.
 - 2026-12-23, owner's knowledge only: `line-banner-09` (train cut off at the right edge) and `line-banner-11` (a station ring over the train), with `line-13`, `line-end`, `rush-hour` from batch 1.
+- 2026-12-23: merged `lead/a-shell` `1f3066b` (style verdict recorded against revision `17afd55b…1766`; `.impeccable/config.json` ignores rule `cream-palette` for three files; `tests/b/page.html` to be added). No game code, no build run; `main` at `cd47d3d`.
+- 2026-12-23: `lead/d-content` `69ef9d1` (cause steps for lines 5 to 8) not merged: its readiness reached me through lead C only. Lead D asked for a direct `MERGE READY`. Lead D reports 18 of its 24 cause steps done on its branch; lead C has none left to take and is free after its browser reruns.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads

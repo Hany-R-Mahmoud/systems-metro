@@ -1,0 +1,39 @@
+{
+ "family": "pool-size",
+ "template": "dial",
+ "rules": [
+  "K915"
+ ],
+ "replay": "A seed varies the number of kinds, their names, call rates, call times and the spare share.",
+ "levels": "Three or four kinds, a spare share of 20, 25 or 50 percent, and at least one result that must be rounded.",
+ "view": {
+  "facts": {
+   "$concat": [
+    {
+     "$each": "$.kinds",
+     "item": {
+      "label": "{$item.name}",
+      "value": "{$item.rate}/s, {$item.ms} ms each"
+     }
+    },
+    [
+     {
+      "label": "Spare on top",
+      "value": "{$.spare}%"
+     }
+    ]
+   ]
+  },
+  "dials": {
+   "$each": "$.kinds",
+   "item": {
+    "id": "$item.id",
+    "label": "{$item.name}",
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "start": 0
+   }
+  }
+ }
+}

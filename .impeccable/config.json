@@ -1,0 +1,19 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "systems-metro/game/index.html",
+          "systems-metro/tools/share/index.html",
+          "tests/c/build-page.html"
+        ],
+        "createdAt": "2026-12-23T21:00:34.536Z",
+        "reason": "owner approved the look at the style gate, 2026-12-23"
+      }
+    ]
+  }
+}

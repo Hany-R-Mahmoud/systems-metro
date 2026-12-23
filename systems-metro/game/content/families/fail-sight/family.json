@@ -1,0 +1,17 @@
+{
+ "family": "fail-sight",
+ "template": "sort",
+ "rules": ["K901", "K902", "K903"],
+ "replay": "A seed varies how long the caller waits, which calls appear and when the replies arrive.",
+ "levels": "Eight calls, always with a late reply, a lost request and a crash after saving.",
+ "view": {
+  "facts": [{ "label": "Caller waits", "value": "{$.wait} s" }],
+  "bins": [
+   { "id": "never", "label": "Server never got it" },
+   { "id": "failed", "label": "Server says: failed" },
+   { "id": "done", "label": "Server says: done" },
+   { "id": "unknown", "label": "Can't tell" }
+  ],
+  "items": { "$each": "$.calls", "item": { "id": "$item.id", "label": "$item.label" } }
+ }
+}
