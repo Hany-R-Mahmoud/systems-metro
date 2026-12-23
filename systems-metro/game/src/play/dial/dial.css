@@ -1,0 +1,48 @@
+.sm-dial { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; }
+.sm-dial-board { flex: 1 1 0; min-height: 120px; }
+.sm-dial-board .sm-board { min-height: 0; }
+
+/* scrolls inside itself only when many wheel dials cannot fit; the page never does */
+.sm-dial-list { flex: 0 1 auto; min-height: 0; margin: auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow: auto; padding: 4px 0; }
+.sm-dial-board + .sm-dial-list { margin: 0; }
+.sm-dial-item { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.sm-dial-head { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.sm-dial-head > svg:not(.sm-play-mark) { width: 26px; height: 26px; flex: none; }
+.sm-dial-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sm-dial-label { font-weight: 700; }
+.sm-dial-answer { font-size: 13px; font-weight: 700; }
+.sm-dial-answer:empty { display: none; }
+.sm-dial-verdict { display: flex; flex: none; }
+.sm-dial-verdict .sm-play-mark { width: 22px; height: 22px; }
+.sm-dial-value { display: flex; align-items: baseline; gap: 4px; flex: none; white-space: nowrap; }
+.sm-dial-value strong { display: inline-block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sm-dial-value .sm-dial-unit { font-size: 15px; }
+
+.sm-dial-row { display: flex; align-items: center; gap: 8px; }
+.sm-play .sm-dial-step { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--tile); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 120ms; }
+.sm-play .sm-dial-step:active { transform: scale(0.92); }
+.sm-play .sm-dial-step[aria-disabled='true'] { border-style: dashed; background: var(--pale); cursor: default; }
+.sm-play .sm-dial-step[aria-disabled='true'] svg { opacity: 0.35; }
+.sm-dial-step svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.sm-dial-slider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; touch-action: none; cursor: pointer; }
+.sm-dial-slider::-webkit-slider-runnable-track { height: 10px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 5px; background: var(--pale); }
+.sm-dial-slider::-moz-range-track { height: 10px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 5px; background: var(--pale); }
+.sm-dial-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; box-sizing: border-box; margin-top: -12px; border: 3px solid var(--ink); border-radius: 50%; background: var(--line); }
+.sm-dial-slider::-moz-range-thumb { width: 30px; height: 30px; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 50%; background: var(--line); }
+.sm-dial-slider:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+
+.sm-dial-digits .sm-dial-head { justify-content: center; }
+.sm-dial-digits .sm-dial-name { flex: 0 1 auto; text-align: center; }
+.sm-dial-wheels { display: flex; justify-content: center; align-items: center; gap: 3px; }
+.sm-dial-wheel { display: flex; flex-direction: column; gap: 4px; }
+.sm-dial-digit { width: 44px; height: 56px; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ns-resize; }
+.sm-dial-digit:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--line); }
+.sm-dial-point { align-self: center; width: 10px; font-size: 30px; font-weight: 700; text-align: center; }
+.sm-dial-locked .sm-dial-slider, .sm-dial-locked .sm-dial-digit { cursor: default; pointer-events: none; }
+
+@media (min-width: 701px) {
+  .sm-dial-list.sm-dial-many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+  .sm-dial-list:not(.sm-dial-many) { width: min(100%, 560px); align-self: center; }
+}
