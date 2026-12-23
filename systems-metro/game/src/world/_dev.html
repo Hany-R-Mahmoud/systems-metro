@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World views, dev page</title>
+<link rel="stylesheet" href="../../styles/tokens.css">
+<link rel="stylesheet" href="../../styles/world.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--tile); font-family: var(--font-ui); }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  nav { display: flex; gap: var(--gap-2); padding: var(--gap-1) var(--gap-2); }
+  nav button, nav select { min-height: var(--touch); }
+  main { flex: 1; min-height: 0; }
+</style>
+<!-- Serve the repository root so data/curriculum.json is reachable. -->
+<nav>
+  <button type="button" id="toMap">Map</button>
+  <select id="pick" aria-label="Line"></select>
+  <output id="log"></output>
+</nav>
+<main id="app"></main>
+<script type="module">
+  import { mountMap } from './map.js';
+  import { mountLine } from './line.js';
+
+  const curriculum = await (await fetch('/data/curriculum.json')).json();
+  const states = {};
+  curriculum.lines.forEach((line, l) => line.stations.forEach((s, i) => {
+    if (i < (l * 2) % 5) states[s.id] = 'done';
+    else if (i < ((l * 2) % 5) + 2) states[s.id] = 'seen';
+  }));
+  const app = document.querySelector('#app');
+  const pick = document.querySelector('#pick');
+  const log = document.querySelector('#log');
+  pick.append(...curriculum.lines.map((l) => new Option(l.name, l.id)));
+  let view = null;
+
+  function show(id) {
+    view?.destroy();
+    const line = curriculum.lines.find((l) => l.id === id);
+    if (!line) {
+      view = mountMap(app, { curriculum, states, suggested: 'L01', onLine: (next) => { location.hash = next; } });
+      return;
+    }
+    pick.value = id;
+    const frame = document.createElement('div');
+    frame.style.background = 'var(--concrete)';
+    view = mountLine(app, { line, states, frame, onStation: (s) => { log.value = s; } });
+  }
+  document.querySelector('#toMap').onclick = () => { location.hash = 'map'; };
+  pick.onchange = () => { location.hash = pick.value; };
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+</script>
+</html>
