@@ -1,0 +1,77 @@
+{
+ "id": "L02-S05",
+ "card": {
+  "points": [
+   "Versioning lets an API change while programs written for the old shape keep working.",
+   "A new reply field or a new optional request field is safe for clients that ignore what they do not know.",
+   "Removing or renaming something breaks whoever uses it. A rename takes the old name away.",
+   "Changing a field's type, or requiring what callers could leave out, breaks old callers too.",
+   "A breaking change goes into a new major version that runs beside the old one while clients move.",
+   "Calling a release safe or breaking as a whole misleads: one client can fail while another carries on."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "old",
+     "piece": "client",
+     "label": "Old app"
+    },
+    {
+     "id": "new",
+     "piece": "client",
+     "label": "New app"
+    },
+    {
+     "id": "gw",
+     "piece": "gateway",
+     "label": "API"
+    },
+    {
+     "id": "v1",
+     "piece": "service",
+     "label": "Orders v1"
+    },
+    {
+     "id": "v2",
+     "piece": "service",
+     "label": "Orders v2"
+    }
+   ],
+   "links": [
+    {
+     "from": "old",
+     "to": "gw",
+     "label": "/v1"
+    },
+    {
+     "from": "new",
+     "to": "gw",
+     "label": "/v2"
+    },
+    {
+     "from": "gw",
+     "to": "v1",
+     "label": "old shape"
+    },
+    {
+     "from": "gw",
+     "to": "v2",
+     "label": "new shape"
+    }
+   ]
+  },
+  "rules": [
+   "K215",
+   "K216",
+   "K217",
+   "K218"
+  ]
+ },
+ "steps": [
+  {
+   "family": "client-break",
+   "tag": "client-break",
+   "required": true
+  }
+ ]
+}

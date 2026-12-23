@@ -1,0 +1,61 @@
+{
+ "id": "L02-S02",
+ "card": {
+  "points": [
+   "Each HTTP answer carries a three-digit status code, so a program can react without reading the text.",
+   "The first digit is the class. A client that meets an unfamiliar code can still act on that digit.",
+   "2xx: the request got through and was accepted. 3xx: there is something more to do to finish it.",
+   "4xx: the server sees the fault on the caller's side.",
+   "5xx: the server knows it failed, or that it cannot do what was asked.",
+   "It is easy to sort by how bad an outcome sounds. Ask instead where the fault lies or what happens next."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "Shop API"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Stock"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "api",
+     "label": "request"
+    },
+    {
+     "from": "api",
+     "to": "db",
+     "label": "look up"
+    },
+    {
+     "from": "api",
+     "to": "app",
+     "label": "status code"
+    }
+   ]
+  },
+  "rules": [
+   "K205",
+   "K206",
+   "K207"
+  ]
+ },
+ "steps": [
+  {
+   "family": "status-class",
+   "tag": "status-class",
+   "required": true
+  }
+ ]
+}

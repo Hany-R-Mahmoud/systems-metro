@@ -1,0 +1,429 @@
+{
+ "ruleSources": [
+  {
+   "id": "rfc9110-l02",
+   "publisher": "IETF, RFC 9110 HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "version": "June 2022",
+   "summary": "Method meanings, safe and idempotent methods, status code classes, caching of POST.",
+   "scope": "K201, K202, K203, K205, K206, K207, K208, K209, K211, K222"
+  },
+  {
+   "id": "rfc5789-l02",
+   "publisher": "IETF, RFC 5789 PATCH Method for HTTP",
+   "url": "https://www.rfc-editor.org/rfc/rfc5789.html",
+   "version": "March 2010",
+   "summary": "PATCH applies a set of changes; it is neither safe nor idempotent by definition.",
+   "scope": "K204, K210"
+  },
+  {
+   "id": "slack-pagination-l02",
+   "publisher": "Slack Engineering, Evolving API Pagination at Slack",
+   "url": "https://slack.engineering/evolving-api-pagination-at-slack/",
+   "version": "read 2026-12-23",
+   "summary": "How offset and cursor pagination behave when rows change, and what a cursor costs.",
+   "scope": "K212, K213, K214"
+  },
+  {
+   "id": "aip-180-l02",
+   "publisher": "Google, AIP-180 Backwards compatibility",
+   "url": "https://google.aip.dev/180",
+   "version": "read 2026-12-23",
+   "summary": "Which API changes are compatible and which break clients.",
+   "scope": "K215, K216, K217"
+  },
+  {
+   "id": "aip-185-l02",
+   "publisher": "Google, AIP-185 API Versioning",
+   "url": "https://google.aip.dev/185",
+   "version": "read 2026-12-23",
+   "summary": "Incompatible changes, major versions and the transition period.",
+   "scope": "K218"
+  },
+  {
+   "id": "grpc-core-l02",
+   "publisher": "gRPC documentation, Core concepts",
+   "url": "https://grpc.io/docs/what-is-grpc/core-concepts/",
+   "version": "read 2026-12-23",
+   "summary": "Service definitions and the four kinds of call.",
+   "scope": "K219, K220"
+  },
+  {
+   "id": "grpc-http2-l02",
+   "publisher": "gRPC project, gRPC over HTTP2 protocol",
+   "url": "https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md",
+   "version": "read 2026-12-23",
+   "summary": "How a call is carried on HTTP/2.",
+   "scope": "K221"
+  },
+  {
+   "id": "graphql-spec-l02",
+   "publisher": "GraphQL Foundation, GraphQL specification",
+   "url": "https://spec.graphql.org/October2021/",
+   "version": "October 2021",
+   "summary": "Selection sets and leaf field rules.",
+   "scope": "K223, K224"
+  },
+  {
+   "id": "aws-ec2-throttling-l02",
+   "publisher": "Amazon Web Services, EC2 request throttling",
+   "url": "https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-throttling.html",
+   "version": "read 2026-12-23",
+   "summary": "Token buckets: maximum size, refill rate, one token per request.",
+   "scope": "K225, K226"
+  },
+  {
+   "id": "rfc6585-l02",
+   "publisher": "IETF, RFC 6585 Additional HTTP Status Codes",
+   "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+   "version": "April 2012",
+   "summary": "Status 429 and Retry-After.",
+   "scope": "K227"
+  },
+  {
+   "id": "paystack-webhooks-polling-l02",
+   "publisher": "Paystack documentation, Webhooks vs polling",
+   "url": "https://paystack.com/docs/v2/payments/concepts/webhooks-vs-polling",
+   "version": "read 2026-12-23",
+   "summary": "Polling asks repeatedly; a webhook is pushed when state changes.",
+   "scope": "K228"
+  },
+  {
+   "id": "stripe-webhooks-l02",
+   "publisher": "Stripe documentation, Receive events in a webhook endpoint",
+   "url": "https://docs.stripe.com/webhooks",
+   "version": "read 2026-12-23",
+   "summary": "Retries, quick 2xx replies and duplicate events.",
+   "scope": "K229, K230, K231"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K201",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "In resource style the path names the thing and the method names the action: GET asks for the thing as it is now, DELETE asks for it to be removed. This game does not put action words in the path.",
+   "misconception": "Any method will do as long as the path says what you want, such as a GET on a path ending in delete.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.3. Method Definitions",
+   "dependsOn": []
+  },
+  {
+   "id": "K202",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "POST hands data to the target to handle by the target's own rules. To add an item when the server is to choose its address, POST to the collection. POST has other uses too.",
+   "misconception": "PUT on the collection is how you add one item.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.3.3. POST",
+   "dependsOn": []
+  },
+  {
+   "id": "K203",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "PUT asks the server to create or replace the state at the address the client names, using what the request carries. It is a whole replacement, not an edit of some parts.",
+   "misconception": "PUT with one field changes that field and leaves the others alone.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.3.4. PUT",
+   "dependsOn": []
+  },
+  {
+   "id": "K204",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "PATCH carries instructions for changing an existing resource, while PUT carries its new version. In this game a patch lists only the fields to change, and the rest stay.",
+   "misconception": "PATCH and PUT are two names for the same update.",
+   "sourceId": "rfc5789-l02",
+   "section": "2. The PATCH Method",
+   "dependsOn": []
+  },
+  {
+   "id": "K205",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "The first digit of a status code gives its class. A client that does not know a particular code still handles it according to its class.",
+   "misconception": "A client can only react to codes it has been written to recognise one by one.",
+   "sourceId": "rfc9110-l02",
+   "section": "15. Status Codes",
+   "dependsOn": []
+  },
+  {
+   "id": "K206",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "2xx means the request was received, understood and accepted. 3xx means the client has something more to do to finish it, such as going to another address or using the copy it already holds.",
+   "misconception": "A 3xx answer is a kind of failure.",
+   "sourceId": "rfc9110-l02",
+   "section": "15.4. Redirection 3xx",
+   "dependsOn": []
+  },
+  {
+   "id": "K207",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "4xx means the client appears to be at fault. 5xx means the server knows it failed or is unable to carry out the request.",
+   "misconception": "Anything that goes wrong after the client sent a request is a client error.",
+   "sourceId": "rfc9110-l02",
+   "section": "15.5. Client Error 4xx",
+   "dependsOn": []
+  },
+  {
+   "id": "K208",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A safe method only reads: the client asks for no change on the server. GET is safe. POST, PUT, PATCH and DELETE are not.",
+   "misconception": "Safe means the request cannot fail or cannot be misused.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.2.1. Safe Methods",
+   "dependsOn": []
+  },
+  {
+   "id": "K209",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A method is idempotent when several identical requests are meant to have the same effect on the server as one. PUT, DELETE and the safe methods are; POST is not. The replies may differ between copies.",
+   "misconception": "Idempotent means every copy of the request gets the same reply.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.2.2. Idempotent Methods",
+   "dependsOn": [
+    "K208"
+   ]
+  },
+  {
+   "id": "K210",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "PATCH is not idempotent by definition. A particular patch can be written so that repeating it is harmless, but the method alone does not promise that.",
+   "misconception": "PATCH is an update, so like PUT it is always safe to repeat.",
+   "sourceId": "rfc5789-l02",
+   "section": "2. The PATCH Method",
+   "dependsOn": [
+    "K209"
+   ]
+  },
+  {
+   "id": "K211",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "If the connection fails before a reply is read, a client may resend an idempotent request on its own. It should not do that with other requests unless it knows a repeat does no harm.",
+   "misconception": "Any request that got no reply can simply be sent again.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.2.2. Idempotent Methods",
+   "dependsOn": [
+    "K209"
+   ]
+  },
+  {
+   "id": "K212",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Offset pagination skips a number of rows of the list as it stands when the request arrives, then returns the next ones. Rows added or removed earlier in the list shift the window, so rows can repeat or be missed.",
+   "misconception": "Page 2 by offset always starts right after the last row of the page 1 you received.",
+   "sourceId": "slack-pagination-l02",
+   "section": "Offsets",
+   "dependsOn": []
+  },
+  {
+   "id": "K213",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cursor pagination marks the last row received, and the next page holds the rows after that mark in the sort order. New rows elsewhere in the list do not shift it.",
+   "misconception": "A cursor is just another way of writing the page number.",
+   "sourceId": "slack-pagination-l02",
+   "section": "Cursors",
+   "dependsOn": []
+  },
+  {
+   "id": "K214",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "A cursor must be built on a column that is unique and ordered. With cursors a client cannot jump straight to an arbitrary page number.",
+   "misconception": "Cursor pagination does everything offset pagination does, only better.",
+   "sourceId": "slack-pagination-l02",
+   "section": "Cursors",
+   "dependsOn": [
+    "K213"
+   ]
+  },
+  {
+   "id": "K215",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Adding a reply field or an optional request field is a compatible change. Adding a request field that callers must send breaks those that do not. This game assumes clients ignore unknown reply fields.",
+   "misconception": "Any change to an API needs a new version.",
+   "sourceId": "aip-180-l02",
+   "section": "Adding components",
+   "dependsOn": []
+  },
+  {
+   "id": "K216",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Removing or renaming a field or method breaks the clients that use it. A rename counts as taking the old name away and adding a new one.",
+   "misconception": "Renaming is harmless because the data is still there.",
+   "sourceId": "aip-180-l02",
+   "section": "Removing or renaming components",
+   "dependsOn": []
+  },
+  {
+   "id": "K217",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "A change in meaning that callers rely on breaks them too: a field that gets another type, or one they could leave out before and now must send.",
+   "misconception": "Making a request stricter is safe because no field disappears.",
+   "sourceId": "aip-180-l02",
+   "section": "Semantic changes",
+   "dependsOn": []
+  },
+  {
+   "id": "K218",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A change that would break clients goes into a new major version. The old and new versions work side by side for a transition period before the old one is retired.",
+   "misconception": "Ship the new version and switch the old one off the same day.",
+   "sourceId": "aip-185-l02",
+   "section": "API Versioning",
+   "dependsOn": [
+    "K216",
+    "K217"
+   ]
+  },
+  {
+   "id": "K219",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A gRPC service is defined as a set of methods, each with its inputs and its return type, that another program can call remotely.",
+   "misconception": "gRPC is resource style with a different data format.",
+   "sourceId": "grpc-core-l02",
+   "section": "Service definition",
+   "dependsOn": []
+  },
+  {
+   "id": "K220",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "A call is unary when each side sends one message. It is server streaming when only the server sends a series, client streaming when only the client does, and bidirectional when both do.",
+   "misconception": "Any call that moves a lot of data is a bidirectional stream.",
+   "sourceId": "grpc-core-l02",
+   "section": "Service definition",
+   "dependsOn": []
+  },
+  {
+   "id": "K221",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Over HTTP/2, a gRPC request uses the POST method, and its path is made of the service name and the method name.",
+   "misconception": "A gRPC call that only reads travels as a GET.",
+   "sourceId": "grpc-http2-l02",
+   "section": "Requests",
+   "dependsOn": []
+  },
+  {
+   "id": "K222",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A stored reply to a POST cannot be used to answer a later POST. A fresh stored reply to a GET can answer a later GET for the same address without asking the server.",
+   "misconception": "A cache can answer any call that only reads, whatever its method.",
+   "sourceId": "rfc9110-l02",
+   "section": "9.3.3. POST",
+   "dependsOn": []
+  },
+  {
+   "id": "K223",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A GraphQL query lists the fields it wants, and the reply carries those fields and no others, nested the way they were asked for.",
+   "misconception": "The server sends the whole object and the client throws away what it does not need.",
+   "sourceId": "graphql-spec-l02",
+   "section": "2.4 Selection Sets",
+   "dependsOn": []
+  },
+  {
+   "id": "K224",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A field whose value is an object must list which of its fields are wanted. A field whose value is a plain scalar or enum lists nothing under it.",
+   "misconception": "Naming an object field on its own returns everything inside it.",
+   "sourceId": "graphql-spec-l02",
+   "section": "5.3.3 Leaf Field Selections",
+   "dependsOn": [
+    "K223"
+   ]
+  },
+  {
+   "id": "K225",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A token bucket holds no more than its maximum and is refilled at a set rate; tokens beyond the maximum are discarded. In this game it starts full and the refill lands at each whole second.",
+   "misconception": "Tokens keep piling up while the caller is quiet.",
+   "sourceId": "aws-ec2-throttling-l02",
+   "section": "Request rate limiting",
+   "dependsOn": []
+  },
+  {
+   "id": "K226",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Each request takes one token from the bucket. When there is no token, the request is throttled.",
+   "misconception": "A refused request still uses up a token.",
+   "sourceId": "aws-ec2-throttling-l02",
+   "section": "Request rate limiting",
+   "dependsOn": [
+    "K225"
+   ]
+  },
+  {
+   "id": "K227",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Status 429 says the caller has sent too many requests in a period of time. The reply may carry Retry-After to say how long to wait.",
+   "misconception": "A rate limit is reported as a server error.",
+   "sourceId": "rfc6585-l02",
+   "section": "4. 429 Too Many Requests",
+   "dependsOn": []
+  },
+  {
+   "id": "K228",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "With polling your side asks again and again, so news waits for the next ask. With a webhook the other side sends a request when the state changes. This game ignores network delay.",
+   "misconception": "Polling learns of a change the moment it happens.",
+   "sourceId": "paystack-webhooks-polling-l02",
+   "section": "How polling works",
+   "dependsOn": []
+  },
+  {
+   "id": "K229",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A delivery that does not succeed is tried again later, with waits that grow, and the sender stops after a limit. In this game success means a 2xx reply received by the sender.",
+   "misconception": "A webhook is sent once, and if the receiver is down the event is simply lost.",
+   "sourceId": "stripe-webhooks-l02",
+   "section": "Automatic retries",
+   "dependsOn": []
+  },
+  {
+   "id": "K230",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "The receiver should answer 2xx quickly, before any slow work that could make the sender time out.",
+   "misconception": "Finish all the work first, then reply, so the reply proves the job is done.",
+   "sourceId": "stripe-webhooks-l02",
+   "section": "Quickly return a 2xx response",
+   "dependsOn": []
+  },
+  {
+   "id": "K231",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "The same event can arrive more than once. The receiver records the ids of events it has handled and does not handle a recorded one again.",
+   "misconception": "Each event arrives exactly once, so no check is needed.",
+   "sourceId": "stripe-webhooks-l02",
+   "section": "Handle duplicate events",
+   "dependsOn": [
+    "K229"
+   ]
+  }
+ ]
+}

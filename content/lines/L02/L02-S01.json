@@ -1,0 +1,57 @@
+{
+ "id": "L02-S01",
+ "card": {
+  "points": [
+   "An API lets a program act on things by name: the path says which thing, the method says what to do with it.",
+   "GET reads the thing at the path and DELETE removes it. The path needs no action word.",
+   "POST hands data to a collection. Use it to add an item when the server is to pick the new address.",
+   "PUT stores what you send at the exact address you name, replacing whatever was there.",
+   "PATCH sends changes to an item that already exists. In this game, what you leave out stays as it was.",
+   "A common mistake is to pick a method without asking who chooses the address, or whether all of the item is sent or a part."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "App"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "Notes API"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Notes"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "api",
+     "label": "POST /notes"
+    },
+    {
+     "from": "api",
+     "to": "db",
+     "label": "save"
+    }
+   ]
+  },
+  "rules": [
+   "K201",
+   "K202",
+   "K203",
+   "K204"
+  ]
+ },
+ "steps": [
+  {
+   "family": "api-method-pick",
+   "tag": "api-method-pick",
+   "required": true
+  }
+ ]
+}
