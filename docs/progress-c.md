@@ -37,4 +37,5 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 - Running: c-screen (`../c-sim-build`): `hideLimit`, `needs`, `ruling.js`, limiter and zones diagrams, test page out of the game folder.
+- Lead A to call `rulingLines` in `ui/play-host.js` (asked in the shared note `c-sim-interfaces.md`).
 - Then the last MERGE READY and `DONE: C`; ask the dispatcher for lines of content.
