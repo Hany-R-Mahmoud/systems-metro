@@ -1,0 +1,28 @@
+/* `trace`: the walk as a row of stops, and the token as the thing that is dragged. */
+.sm-trace-walks { display: flex; flex-direction: column; gap: 4px; }
+.sm-trace-walk { display: flex; flex-direction: column; gap: 2px; }
+.sm-trace-walk-name { font-size: 13px; }
+.sm-play .sm-trace-stops { display: flex; flex-wrap: wrap; gap: 2px 10px; list-style: none; }
+.sm-trace-stop { position: relative; display: flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 3px; border: 2px solid transparent; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.sm-trace-stop + .sm-trace-stop::before { content: ''; position: absolute; left: -12px; width: 10px; height: 3px; background: var(--ink); }
+.sm-trace-num { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 3px; border: 2px solid var(--ink); border-radius: 10px; }
+.sm-trace-stop.is-missed { border: 2px dashed var(--ink); }
+
+/* the Undo keeps its place while hidden, so the board does not jump after the first move */
+.sm-play.sm-trace .sm-play-undo[hidden] { display: block; visibility: hidden; }
+.sm-play.sm-trace.is-revealed .sm-play-undo[hidden] { display: none; }
+
+/* only the token lifts: the node under it stays where it is */
+.sm-trace .sm-board-node.sm-play-source { cursor: grab; }
+.sm-trace .sm-board-node.sm-play-dragging { opacity: 1; }
+.sm-trace .sm-board:has(.sm-play-dragging) .sm-board-token { opacity: 0; }
+.sm-play.sm-trace .sm-play-ghost { border: 0; background: transparent; box-shadow: none; outline: 0; }
+.sm-trace .sm-play-ghost > * { display: none; }
+.sm-trace .sm-play-ghost::after { content: ''; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; box-sizing: border-box; margin: -14px 0 0 -14px; border: 3px solid var(--ink); border-radius: 50%; background: var(--line); box-shadow: 0 0 0 3px var(--tile); }
+
+@media (max-width: 700px) {
+  /* two lines of stops: a longer walk scrolls here and the board keeps its size */
+  .sm-trace:not(.is-revealed) .sm-trace-walks { height: 76px; overflow: auto; }
+  /* any taller and the board gets wider than tall and lays the diagram out again */
+  .sm-trace.is-revealed .sm-trace-walks { max-height: 196px; overflow: auto; }
+}

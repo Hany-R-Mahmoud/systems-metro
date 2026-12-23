@@ -1,0 +1,35 @@
+{
+  "family": "trace-lookup",
+  "template": "trace",
+  "view": {
+    "diagram": {
+      "nodes": [
+        { "id": "site", "piece": "service", "label": "Website", "at": [0, 0] },
+        { "id": "browser", "piece": "client", "label": "Browser", "at": [0, 1] },
+        { "id": "resolver", "piece": "dns", "label": "Resolver", "at": [1, 1] },
+        { "id": "root", "piece": "dns", "label": "Root server", "at": [2, 0] },
+        { "id": "tld", "piece": "dns", "label": ".com server", "at": [2, 1] },
+        { "id": "auth", "piece": "dns", "label": "Name server", "at": [2, 2] }
+      ],
+      "links": [
+        { "from": "browser", "to": "resolver" },
+        { "from": "resolver", "to": "root" },
+        { "from": "resolver", "to": "tld" },
+        { "from": "resolver", "to": "auth" },
+        { "from": "browser", "to": "site", "oneWay": true }
+      ]
+    },
+    "parts": [{ "label": "First visit", "start": "browser" }, { "label": "Soon after", "start": "browser" }],
+    "expect": { "parts": "$solved.paths" }
+  },
+  "cases": [{ "id": "new-name", "ask": "Walk both visits, from the browser to the website." }],
+  "expected": [
+    {
+      "id": "new-name",
+      "paths": [
+        ["browser", "resolver", "root", "resolver", "tld", "resolver", "auth", "resolver", "browser", "site"],
+        ["browser", "resolver", "browser", "site"]
+      ]
+    }
+  ]
+}
