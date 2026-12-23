@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "clock-interval-01",
+   "answer": {
+    "P1": "x",
+    "P2": "unsure",
+    "P3": "y",
+    "P4": "unsure",
+    "P5": "x",
+    "P6": "y"
+   },
+   "correct": true
+  },
+  {
+   "case": "clock-interval-02",
+   "answer": {
+    "P1": "unsure",
+    "P2": "x",
+    "P3": "unsure",
+    "P4": "y",
+    "P5": "unsure",
+    "P6": "x"
+   },
+   "correct": true
+  },
+  {
+   "case": "clock-interval-01",
+   "answer": {
+    "P1": "x",
+    "P2": "x",
+    "P3": "y",
+    "P4": "unsure",
+    "P5": "x",
+    "P6": "y"
+   },
+   "correct": false
+  },
+  {
+   "case": "clock-interval-01",
+   "answer": {
+    "P1": "x",
+    "P2": "unsure",
+    "P3": "y",
+    "P4": "x",
+    "P5": "x",
+    "P6": "y"
+   },
+   "correct": false
+  }
+ ]
+}

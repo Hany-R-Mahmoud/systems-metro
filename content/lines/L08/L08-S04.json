@@ -1,0 +1,59 @@
+{
+ "id": "L08-S04",
+ "card": {
+  "points": [
+   "An election gives a cluster one node to lead it again after the old leader is lost.",
+   "A follower that hears no leader for its whole timeout starts a new term, votes for itself and asks the rest.",
+   "A node gives one vote per term, and winning takes votes from more than half of all nodes in the cluster.",
+   "A node says no to a candidate whose log is behind its own: compare the last term first, then the length."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "old",
+     "piece": "service",
+     "label": "Old leader"
+    },
+    {
+     "id": "c",
+     "piece": "service",
+     "label": "Candidate"
+    },
+    {
+     "id": "v1",
+     "piece": "service",
+     "label": "Voter"
+    },
+    {
+     "id": "v2",
+     "piece": "service",
+     "label": "Voter"
+    }
+   ],
+   "links": [
+    {
+     "from": "c",
+     "to": "v1",
+     "label": "vote for me"
+    },
+    {
+     "from": "c",
+     "to": "v2",
+     "label": "vote for me"
+    }
+   ]
+  },
+  "rules": [
+   "K810",
+   "K811",
+   "K812"
+  ]
+ },
+ "steps": [
+  {
+   "family": "election-order",
+   "tag": "election-order",
+   "required": true
+  }
+ ]
+}

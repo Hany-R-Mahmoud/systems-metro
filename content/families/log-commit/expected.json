@@ -1,0 +1,188 @@
+{
+ "family": "log-commit",
+ "answers": [
+  {
+   "id": "log-commit-01",
+   "answer": [
+    "client",
+    "leader",
+    "f2",
+    "leader",
+    "f4",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f1": 40,
+    "f2": 15,
+    "f3": 60,
+    "f4": 25
+   },
+   "rules": [
+    "K814"
+   ]
+  },
+  {
+   "id": "log-commit-02",
+   "answer": [
+    "client",
+    "leader",
+    "f3",
+    "leader",
+    "f2",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f1": 40,
+    "f2": 30,
+    "f3": 20,
+    "f4": 50
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  },
+  {
+   "id": "log-commit-03",
+   "answer": [
+    "client",
+    "leader",
+    "f4",
+    "leader",
+    "f3",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f3": 140,
+    "f4": 30
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  },
+  {
+   "id": "log-commit-04",
+   "answer": [
+    "client",
+    "leader",
+    "f3",
+    "leader",
+    "f2",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f2": 60,
+    "f3": 45,
+    "f4": 80
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  },
+  {
+   "id": "log-commit-05",
+   "answer": [
+    "client",
+    "leader",
+    "f1",
+    "leader",
+    "f3",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f1": 10,
+    "f2": 30,
+    "f3": 25,
+    "f4": 60
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  },
+  {
+   "id": "log-commit-06",
+   "answer": [
+    "client",
+    "leader",
+    "f3",
+    "leader",
+    "f1",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f1": 40,
+    "f2": 48,
+    "f3": 35,
+    "f4": 45
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  },
+  {
+   "id": "log-commit-07",
+   "answer": [
+    "client",
+    "leader",
+    "f2",
+    "leader",
+    "f4",
+    "leader",
+    "client"
+   ],
+   "need": 2,
+   "yesAt": {
+    "f1": 90,
+    "f2": 60,
+    "f3": 100,
+    "f4": 70
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  },
+  {
+   "id": "log-commit-08",
+   "answer": [
+    "client",
+    "leader",
+    "f1",
+    "leader",
+    "f5",
+    "leader",
+    "f2",
+    "leader",
+    "client"
+   ],
+   "need": 3,
+   "yesAt": {
+    "f1": 30,
+    "f2": 40,
+    "f4": 50,
+    "f5": 35,
+    "f6": 80
+   },
+   "rules": [
+    "K814",
+    "K816"
+   ]
+  }
+ ]
+}

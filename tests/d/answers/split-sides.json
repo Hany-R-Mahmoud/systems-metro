@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "split-sides-02",
+   "answer": {
+    "i1": "neither",
+    "i2": "a",
+    "i3": "b",
+    "i4": "neither",
+    "i5": "neither",
+    "i6": "neither"
+   },
+   "correct": true
+  },
+  {
+   "case": "split-sides-03",
+   "answer": {
+    "i1": "neither",
+    "i2": "a",
+    "i3": "neither",
+    "i4": "b",
+    "i5": "neither",
+    "i6": "a"
+   },
+   "correct": true
+  },
+  {
+   "case": "split-sides-02",
+   "answer": {
+    "i1": "neither",
+    "i2": "a",
+    "i3": "b",
+    "i4": "a",
+    "i5": "neither",
+    "i6": "a"
+   },
+   "correct": false
+  },
+  {
+   "case": "split-sides-03",
+   "answer": {
+    "i1": "a",
+    "i2": "a",
+    "i3": "a",
+    "i4": "b",
+    "i5": "a",
+    "i6": "a"
+   },
+   "correct": false
+  }
+ ]
+}

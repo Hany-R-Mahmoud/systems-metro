@@ -1,0 +1,36 @@
+{
+ "family": "skew-order",
+ "rules": [
+  "K801"
+ ],
+ "template": "mark",
+ "replay": "A seed varies the number of machines, their clock errors, who sends to whom and the travel times.",
+ "levels": "Three machines and six messages, with one clock gap 5 ms over its travel time and one 5 ms under.",
+ "view": {
+  "facts": {
+   "$concat": [
+    "$.board.clocks",
+    [
+     {
+      "label": "Log stamps",
+      "value": "from own clock"
+     }
+    ]
+   ]
+  },
+  "strips": [
+   {
+    "label": "Messages, true ms",
+    "items": "$.board.messages"
+   }
+  ],
+  "items": {
+   "$each": "$.board.messages",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  },
+  "expect": "$solved.answer"
+ }
+}

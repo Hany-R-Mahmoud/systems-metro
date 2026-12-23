@@ -1,0 +1,45 @@
+{
+ "family": "log-commit",
+ "template": "trace",
+ "rules": [
+  "K814",
+  "K815",
+  "K816"
+ ],
+ "replay": "A seed varies the round trip times, how far each follower is behind and which followers are down.",
+ "levels": "Seven nodes, three yeses needed, at least one follower down and a quick one that is behind.",
+ "view": {
+  "facts": [
+   {
+    "label": "Cluster",
+    "value": "{$.board.size} nodes"
+   },
+   {
+    "label": "Leader",
+    "value": "just elected, sends to all at once"
+   },
+   {
+    "label": "Lacks",
+    "value": "older entries missing at the end"
+   },
+   {
+    "label": "Change",
+    "value": "new, in the leader's term"
+   },
+   {
+    "label": "Each try",
+    "value": "takes the ms shown, there and back"
+   },
+   {
+    "label": "After a refusal",
+    "value": "leader goes back one entry"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": "$.board.links"
+  },
+  "start": "client",
+  "expect": "$solved.answer"
+ }
+}

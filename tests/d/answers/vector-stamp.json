@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "vector-stamp-01",
+   "answer": {
+    "s-Dam": 4,
+    "s-Mill": 1,
+    "s-Pier": 0,
+    "r-Dam": 4,
+    "r-Mill": 5,
+    "r-Pier": 2
+   },
+   "correct": true
+  },
+  {
+   "case": "vector-stamp-04",
+   "answer": {
+    "s-Dam": 2,
+    "s-Mill": 0,
+    "s-Pier": 0,
+    "r-Dam": 2,
+    "r-Mill": 1,
+    "r-Pier": 0
+   },
+   "correct": true
+  },
+  {
+   "case": "vector-stamp-01",
+   "answer": {
+    "s-Dam": 4,
+    "s-Mill": 1,
+    "s-Pier": 0,
+    "r-Dam": 4,
+    "r-Mill": 4,
+    "r-Pier": 2
+   },
+   "correct": false
+  },
+  {
+   "case": "vector-stamp-01",
+   "answer": {
+    "s-Dam": 4,
+    "s-Mill": 1,
+    "s-Pier": 0,
+    "r-Dam": 4,
+    "r-Mill": 1,
+    "r-Pier": 0
+   },
+   "correct": false
+  }
+ ]
+}

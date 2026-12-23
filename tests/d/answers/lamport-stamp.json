@@ -1,0 +1,50 @@
+{
+ "samples": [
+  {
+   "case": "lamport-stamp-01",
+   "answer": {
+    "e1": 5,
+    "e2": 2,
+    "e3": 6,
+    "e4": 7,
+    "e5": 10,
+    "e6": 6
+   },
+   "correct": true
+  },
+  {
+   "case": "lamport-stamp-04",
+   "answer": {
+    "e1": 7,
+    "e2": 8,
+    "e3": 1,
+    "e4": 9
+   },
+   "correct": true
+  },
+  {
+   "case": "lamport-stamp-01",
+   "answer": {
+    "e1": 5,
+    "e2": 2,
+    "e3": 6,
+    "e4": 7,
+    "e5": 8,
+    "e6": 6
+   },
+   "correct": false
+  },
+  {
+   "case": "lamport-stamp-01",
+   "answer": {
+    "e1": 5,
+    "e2": 2,
+    "e3": 3,
+    "e4": 4,
+    "e5": 10,
+    "e6": 6
+   },
+   "correct": false
+  }
+ ]
+}

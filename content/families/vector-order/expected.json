@@ -1,0 +1,125 @@
+{
+ "family": "vector-order",
+ "answers": [
+  {
+   "id": "vector-order-01",
+   "answer": {
+    "P1": "a-first",
+    "P2": "concurrent",
+    "P3": "a-first",
+    "P4": "b-first",
+    "P5": "concurrent",
+    "P6": "concurrent"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-02",
+   "answer": {
+    "P1": "a-first",
+    "P2": "b-first",
+    "P3": "a-first",
+    "P4": "b-first",
+    "P5": "concurrent",
+    "P6": "concurrent"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-03",
+   "answer": {
+    "P1": "concurrent",
+    "P2": "a-first",
+    "P3": "concurrent",
+    "P4": "b-first",
+    "P5": "a-first",
+    "P6": "concurrent"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-04",
+   "answer": {
+    "P1": "concurrent",
+    "P2": "a-first",
+    "P3": "b-first",
+    "P4": "concurrent",
+    "P5": "b-first",
+    "P6": "a-first"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-05",
+   "answer": {
+    "P1": "a-first",
+    "P2": "concurrent",
+    "P3": "concurrent",
+    "P4": "b-first",
+    "P5": "a-first",
+    "P6": "b-first"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-06",
+   "answer": {
+    "P1": "a-first",
+    "P2": "concurrent",
+    "P3": "concurrent",
+    "P4": "a-first",
+    "P5": "concurrent",
+    "P6": "b-first"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-07",
+   "answer": {
+    "P1": "concurrent",
+    "P2": "a-first",
+    "P3": "b-first",
+    "P4": "concurrent",
+    "P5": "a-first",
+    "P6": "b-first"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  },
+  {
+   "id": "vector-order-08",
+   "answer": {
+    "P1": "a-first",
+    "P2": "b-first",
+    "P3": "a-first",
+    "P4": "concurrent",
+    "P5": "concurrent",
+    "P6": "b-first"
+   },
+   "rules": [
+    "K808",
+    "K809"
+   ]
+  }
+ ]
+}
