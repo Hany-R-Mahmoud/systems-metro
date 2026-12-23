@@ -130,7 +130,15 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     list.style.minHeight = '';
     more.hidden = true;
     items.forEach(item => { item.hidden = false; });
-    if (list.scrollHeight <= list.clientHeight + 1) return;
+    const overflows = () => list.scrollHeight > list.clientHeight + 1;
+    // Bigger pictures only where they take nothing from the text, and leave the diagram its size.
+    const row = text.querySelector('.sm-card-art');
+    if (row) {
+      root.classList.add('is-roomy');
+      const wraps = row.lastElementChild.offsetTop > row.firstElementChild.offsetTop;
+      if (wraps || overflows() || panel.offsetHeight < 240) root.classList.remove('is-roomy');
+    }
+    if (!overflows()) return;
     const keep = page;
     more.hidden = false;
     let tallest = 0;

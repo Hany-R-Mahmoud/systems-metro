@@ -15,3 +15,5 @@
 ## Open
 
 - Board code (lead B): with reduced motion, a replay without a strip still shows a first column headed "Read", left empty.
+
+Later (lead C): `judge` returns `notes`, two outcome sentences for the ruling, as lead D's brief asks. The thief's time reads as minutes and seconds in the ruling and in the replay.

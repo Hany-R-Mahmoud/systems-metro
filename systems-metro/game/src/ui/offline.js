@@ -1,5 +1,6 @@
 // The screen for a first open without a connection, and "Install" in the menu when the browser offers it.
 import { button } from './dom.js';
+import { picture as named } from './frame.js';
 import { mountNotice } from './notice.js';
 
 const ART = new URL('../../art/', import.meta.url);
@@ -41,7 +42,7 @@ function showInstall() {
   const { menu, t } = place;
   menu.querySelector('[data-ga-action="install"]')?.remove();
   if (!offer) return;
-  menu.append(button('install', t('nav.install', 'Install'), () => {
+  const install = button('install', t('nav.install', 'Install'), () => {
     const now = offer;
     offer = null; // a prompt can be used once
     showInstall();
@@ -49,7 +50,9 @@ function showInstall() {
     toggle?.click(); // closes the menu
     toggle?.focus();
     now.prompt();
-  }));
+  });
+  install.prepend(named('conductor-rest', { width: 40, height: 40 }) ?? '');
+  menu.append(install);
 }
 
 // Listens from the first import: the event can come before the menu exists.
