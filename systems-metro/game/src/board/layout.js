@@ -1,0 +1,460 @@
+// Pure layout: diagram + size in, node positions and link routes out. No DOM.
+
+const MIN = 56; // narrowest and lowest node
+const MAX_W = 96;
+const MAX_H = 88;
+const STEP = 6; // router grid
+const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const round = (v) => Math.round(v * 10) / 10;
+
+/**
+ * Fills defaults, applies `chain`, checks ids. Throws on a bad diagram.
+ * @returns {{nodes: object[], links: object[], zones: object[]}}
+ */
+export function normalise(diagram) {
+  const fail = (message) => { throw new Error(`diagram${message}`); };
+  if (!Array.isArray(diagram?.nodes) || !diagram.nodes.length) fail('.nodes: expected a non-empty list');
+  const ids = new Set();
+  const cells = new Set();
+  const nodes = diagram.nodes.map((n, i) => {
+    if (typeof n?.id !== 'string' || !n.id) fail(`.nodes[${i}].id: missing`);
+    if (ids.has(n.id)) fail(`.nodes[${i}].id: "${n.id}" is used twice`);
+    ids.add(n.id);
+    if (n.at) {
+      if (!Array.isArray(n.at) || n.at.length !== 2 || !n.at.every((v) => Number.isInteger(v) && v >= 0)) {
+        fail(`.nodes[${i}].at: expected [column, row]`);
+      }
+      if (cells.has(`${n.at}`)) fail(`.nodes[${i}].at: [${n.at}] is taken`);
+      cells.add(`${n.at}`);
+    }
+    return { ...n, label: String(n.label ?? n.id) };
+  });
+  const placed = nodes.filter((n) => n.at).length;
+  if (placed && placed < nodes.length) fail('.nodes: give `at` to every node or to none');
+
+  const known = (id, path) => { if (!ids.has(id)) fail(`${path}: no node "${id}"`); };
+  const links = (diagram.links ?? []).map((l, i) => {
+    known(l?.from, `.links[${i}].from`);
+    known(l.to, `.links[${i}].to`);
+    if (l.from === l.to) fail(`.links[${i}]: a node can't link to itself`);
+    return { ...l };
+  });
+  if (diagram.chain) {
+    for (let i = 1; i < nodes.length; i++) {
+      const [a, b] = [nodes[i - 1].id, nodes[i].id];
+      if (!links.some((l) => (l.from === a && l.to === b) || (l.from === b && l.to === a))) links.push({ from: a, to: b });
+    }
+  }
+  const zones = (diagram.zones ?? []).map((z, i) => {
+    if (!z?.id || !Array.isArray(z.nodes) || !z.nodes.length) fail(`.zones[${i}]: needs an id and nodes`);
+    z.nodes.forEach((id) => known(id, `.zones[${i}].nodes`));
+    return { ...z, label: String(z.label ?? ''), nodes: [...z.nodes] };
+  });
+  return { nodes, links, zones };
+}
+
+// Columns by longest path (links that close a cycle are ignored), rows ordered by neighbours.
+function ranks({ nodes, links }) {
+  const ids = nodes.map((n) => n.id);
+  const out = new Map(ids.map((id) => [id, []]));
+  const near = new Map(ids.map((id) => [id, []]));
+  const incoming = new Set();
+  for (const { from, to } of links) {
+    out.get(from).push(to);
+    near.get(from).push(to);
+    near.get(to).push(from);
+    incoming.add(to);
+  }
+  const seen = new Map();
+  const forward = [];
+  const post = [];
+  const visit = (id) => {
+    seen.set(id, 'open');
+    for (const next of out.get(id)) {
+      if (seen.get(next) === 'open') continue;
+      forward.push([id, next]);
+      if (!seen.has(next)) visit(next);
+    }
+    seen.set(id, 'done');
+    post.push(id);
+  };
+  for (const id of [...ids.filter((i) => !incoming.has(i)), ...ids]) if (!seen.has(id)) visit(id);
+
+  const u = new Map(ids.map((id) => [id, 0]));
+  for (const id of post.reverse()) {
+    for (const [a, b] of forward) if (a === id) u.set(b, Math.max(u.get(b), u.get(a) + 1));
+  }
+  const layers = [];
+  for (const id of ids) (layers[u.get(id)] ??= []).push(id);
+  const R = Math.max(...layers.map((l) => l.length));
+  const v = new Map();
+  const spread = (layer) => layer.forEach((id, i) => v.set(id, i + (R - layer.length) / 2));
+  layers.forEach(spread);
+  for (let sweep = 0; sweep < 4; sweep++) {
+    for (const layer of sweep % 2 ? [...layers].reverse() : layers) {
+      const mean = new Map(layer.map((id) => {
+        const others = near.get(id).filter((o) => u.get(o) !== u.get(id));
+        return [id, others.length ? others.reduce((sum, o) => sum + v.get(o), 0) / others.length : v.get(id)];
+      }));
+      layer.sort((a, b) => mean.get(a) - mean.get(b) || ids.indexOf(a) - ids.indexOf(b));
+      spread(layer);
+    }
+  }
+  return { u, v, layers, L: layers.length, R };
+}
+
+// Cell and node sizes for one arrangement of nodes on a grid.
+function fit(cells, orientation, width, height, gap, extra) {
+  const at = Object.values(cells);
+  const nx = Math.max(...at.map((c) => c[0])) + 1;
+  const ny = Math.max(...at.map((c) => c[1])) + 1;
+  const cw = Math.min(width / nx, 200);
+  const ch = Math.min(height / ny, 170);
+  const w = Math.floor(clamp(cw - gap, MIN, MAX_W));
+  const h = Math.floor(clamp(ch - 32, MIN, MAX_H)) + extra;
+  return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 12 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
+}
+
+function arrange(d, width, height) {
+  const tall = width <= height;
+  const order = tall ? ['column', 'row'] : ['row', 'column'];
+  const gap = d.links.some((l) => l.label) ? 44 : 32;
+  const extra = d.nodes.some((n) => n.tag) ? 12 : 0;
+  const make = (orientation, along) => {
+    const cells = {};
+    for (const n of d.nodes) {
+      const [u, v] = along(n);
+      cells[n.id] = orientation === 'row' ? [u, v] : [v, u];
+    }
+    return fit(cells, orientation, width, height, gap, extra);
+  };
+
+  const options = [];
+  let rank;
+  if (d.nodes[0].at) {
+    for (const o of order) options.push(make(o, (n) => n.at));
+  } else {
+    rank = ranks(d);
+    // Long chains fold back and forth like a snake when one line does not fit.
+    for (let bands = 1; d.links.length && bands <= 3; bands++) {
+      const per = Math.ceil(rank.L / bands);
+      if (bands > 1 && per < 2) break;
+      for (const o of order) {
+        options.push(make(o, (n) => {
+          const k = Math.floor(rank.u.get(n.id) / per);
+          const p = rank.u.get(n.id) % per;
+          return [k % 2 ? per - 1 - p : p, k * rank.R + rank.v.get(n.id)];
+        }));
+      }
+    }
+  }
+  // Rows that snake back and forth, keeping neighbours in `list` next to each other.
+  const snake = (orientation, list) => {
+    const cols = Math.ceil(Math.sqrt(list.length));
+    return make(orientation, (n) => {
+      const i = list.indexOf(n.id);
+      const row = Math.floor(i / cols);
+      const col = row % 2 ? cols - 1 - (i % cols) : i % cols;
+      return orientation === 'row' ? [col, row] : [row, col];
+    });
+  };
+  const sorted = rank ? rank.layers.flat() : d.nodes.map((n) => n.id);
+  if (rank && d.zones.length) {
+    let list = sorted;
+    for (const z of d.zones) {
+      const first = list.findIndex((id) => z.nodes.includes(id));
+      list = [...list.slice(0, first), ...list.filter((id) => z.nodes.includes(id)), ...list.slice(first).filter((id) => !z.nodes.includes(id))];
+    }
+    for (const o of order) options.push(snake(o, list));
+  }
+
+  // a zone frame must not take in nodes that are not its own
+  const intruders = (o) => d.zones.reduce((sum, z) => {
+    const xs = z.nodes.map((id) => o.cells[id][0]);
+    const ys = z.nodes.map((id) => o.cells[id][1]);
+    return sum + Object.entries(o.cells).filter(([id, [x, y]]) => !z.nodes.includes(id)
+      && x > Math.min(...xs) - 0.6 && x < Math.max(...xs) + 0.6 && y > Math.min(...ys) - 0.6 && y < Math.max(...ys) + 0.6).length;
+  }, 0);
+  // turning against the shape of the space has to buy clearly bigger nodes
+  const score = (o) => 2 * o.w + o.h + (o.orientation === order[0] ? 40 : 0);
+  const least = Math.min(...options.filter((o) => o.fits).map(intruders));
+  const fitting = options.filter((o) => o.fits && intruders(o) === least);
+  const best = fitting.find((o) => o.roomy) ?? fitting.sort((a, b) => score(b) - score(a))[0];
+  if (best) return best;
+
+  // Nothing else fits (or no links yet): a compact grid.
+  const grid = d.nodes[0].at ? options[0] : snake(tall ? 'column' : 'row', sorted);
+  // shortcut: a box too small for MIN nodes shrinks them to 44 px, give the board more room if that shows.
+  grid.w = Math.min(grid.w, Math.max(44, Math.floor(grid.cw - 6)));
+  grid.h = Math.min(grid.h, Math.max(44, Math.floor(grid.ch - 6)));
+  return grid;
+}
+
+const rect = (c, w, h, pad = 0) => ({ x0: c.x - w / 2 - pad, y0: c.y - h / 2 - pad, x1: c.x + w / 2 + pad, y1: c.y + h / 2 + pad });
+const inside = (r, [x, y]) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
+const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+
+function hits([ax, ay], [bx, by], r) {
+  let t0 = 0;
+  let t1 = 1;
+  for (const [p, q] of [[ax - bx, ax - r.x0], [bx - ax, r.x1 - ax], [ay - by, ay - r.y0], [by - ay, r.y1 - ay]]) {
+    if (p === 0) { if (q < 0) return false; continue; }
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t);
+    else t1 = Math.min(t1, t);
+  }
+  return t0 < t1;
+}
+
+const lengths = (points) => points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1]));
+
+/** Point at fraction `t` of a polyline, with the unit direction there. */
+export function along(points, t) {
+  const len = lengths(points);
+  let left = len.reduce((a, b) => a + b, 0) * t;
+  let i = 0;
+  while (i < len.length - 1 && left > len[i]) left -= len[i++];
+  const [a, b] = [points[i], points[i + 1]];
+  const k = len[i] ? left / len[i] : 0;
+  return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, dx: len[i] ? (b[0] - a[0]) / len[i] : 1, dy: len[i] ? (b[1] - a[1]) / len[i] : 0 };
+}
+
+const samples = (points) => {
+  const total = lengths(points).reduce((a, b) => a + b, 0);
+  const n = Math.max(2, Math.ceil(total / STEP));
+  return Array.from({ length: n + 1 }, (_, i) => along(points, i / n));
+};
+
+// Straight and one or two 45-degree bends, centre to centre.
+function simpleRoutes(a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const flip = Math.abs(dy) > Math.abs(dx);
+  const [main, cross] = flip ? [dy, dx] : [dx, dy];
+  const A = [a.x, a.y];
+  const B = [b.x, b.y];
+  if (Math.abs(cross) < 1 || Math.abs(Math.abs(main) - Math.abs(cross)) < 1) return [[A, B]];
+  const d = Math.abs(cross) * Math.sign(main);
+  const point = (m, from) => (flip ? [from[0], from[1] + m] : [from[0] + m, from[1]]);
+  const lead = (main - d) / 2;
+  return [
+    [A, point(lead, A), point(-lead, B), B],
+    [A, point(-d, B), B],
+    [A, point(d, A), B],
+  ];
+}
+
+// Grid search with 8 directions and turns of 45 degrees only, for links the simple shapes can't make.
+function search(a, goal, blocked, used, width, height) {
+  const i0 = Math.ceil((2 - a.x) / STEP);
+  const j0 = Math.ceil((2 - a.y) / STEP);
+  const cols = Math.floor((width - 2 - a.x) / STEP) - i0 + 1;
+  const rows = Math.floor((height - 2 - a.y) / STEP) - j0 + 1;
+  if (cols < 1 || rows < 1) return null;
+  const pos = (cell) => [a.x + (i0 + (cell % cols)) * STEP, a.y + (j0 + Math.floor(cell / cols)) * STEP];
+  const cost = new Float64Array(cols * rows * 8).fill(Infinity);
+  const prev = new Int32Array(cols * rows * 8).fill(-1);
+  const heap = [];
+  const push = (f, g, state) => {
+    let i = heap.push([f, g, state]) - 1;
+    for (let up = (i - 1) >> 1; i > 0 && heap[up][0] > f; i = up, up = (i - 1) >> 1) [heap[i], heap[up]] = [heap[up], heap[i]];
+  };
+  const pop = () => {
+    const top = heap[0];
+    const last = heap.pop();
+    if (!heap.length) return top;
+    heap[0] = last;
+    for (let i = 0; ;) {
+      let low = 2 * i + 1;
+      if (low >= heap.length) return top;
+      if (low + 1 < heap.length && heap[low + 1][0] < heap[low][0]) low++;
+      if (heap[low][0] >= heap[i][0]) return top;
+      [heap[i], heap[low]] = [heap[low], heap[i]];
+      i = low;
+    }
+  };
+  const start = -j0 * cols - i0;
+  for (let d = 0; d < 8; d++) { cost[start * 8 + d] = 0; push(0, 0, start * 8 + d); }
+  const gx = (goal.x0 + goal.x1) / 2;
+  const gy = (goal.y0 + goal.y1) / 2;
+  while (heap.length) {
+    const [, g, state] = pop();
+    if (g > cost[state]) continue;
+    const cell = Math.floor(state / 8);
+    const dir = state % 8;
+    if (inside(goal, pos(cell))) {
+      const path = [];
+      for (let s = state; s >= 0; s = prev[s]) path.unshift(pos(Math.floor(s / 8)));
+      // keep only the bends
+      return path.filter((p, i) => i === 0 || i === path.length - 1
+        || Math.abs((p[0] - path[i - 1][0]) - (path[i + 1][0] - p[0])) > 0.1
+        || Math.abs((p[1] - path[i - 1][1]) - (path[i + 1][1] - p[1])) > 0.1);
+    }
+    for (const turn of [0, -1, 1]) {
+      const d = (dir + turn + 8) % 8;
+      const [sx, sy] = DIRS[d];
+      const i = (cell % cols) + sx;
+      const j = Math.floor(cell / cols) + sy;
+      if (i < 0 || j < 0 || i >= cols || j >= rows) continue;
+      const next = j * cols + i;
+      const [x, y] = pos(next);
+      if (blocked.some((r) => inside(r, [x, y]))) continue;
+      const crowded = used.some((q) => Math.abs(q.x - x) < 4 && Math.abs(q.y - y) < 4);
+      const c = g + (sx && sy ? Math.SQRT2 : 1) + (turn ? 2 : 0) + (crowded ? 1.5 : 0);
+      if (c >= cost[next * 8 + d]) continue;
+      cost[next * 8 + d] = c;
+      prev[next * 8 + d] = state;
+      const hx = Math.abs(gx - x) / STEP;
+      const hy = Math.abs(gy - y) / STEP;
+      push(c + Math.max(hx, hy) + 0.41 * Math.min(hx, hy), c, next * 8 + d);
+    }
+  }
+  return null;
+}
+
+// Moves a polyline sideways by `o`, keeping the corners mitred.
+function shift(points, o) {
+  if (!o) return points;
+  const normals = points.slice(1).map((p, i) => {
+    const dx = p[0] - points[i][0];
+    const dy = p[1] - points[i][1];
+    const len = Math.hypot(dx, dy) || 1;
+    return [-dy / len, dx / len];
+  });
+  return points.map((p, i) => {
+    const a = normals[Math.max(0, i - 1)];
+    const b = normals[Math.min(i, normals.length - 1)];
+    const k = o / Math.max(0.3, 1 + a[0] * b[0] + a[1] * b[1]);
+    return [p[0] + (a[0] + b[0]) * k, p[1] + (a[1] + b[1]) * k];
+  });
+}
+
+// Cuts off the part of a polyline that starts inside `r`.
+function trim(points, r) {
+  for (let i = 0; i < points.length - 1; i++) {
+    const [a, b] = [points[i], points[i + 1]];
+    if (inside(r, b)) continue;
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const t = Math.min(
+      dx > 0 ? (r.x1 - a[0]) / dx : dx < 0 ? (r.x0 - a[0]) / dx : 1,
+      dy > 0 ? (r.y1 - a[1]) / dy : dy < 0 ? (r.y0 - a[1]) / dy : 1,
+    );
+    return [[a[0] + dx * t, a[1] + dy * t], ...points.slice(i + 1)];
+  }
+  return points;
+}
+
+function route(link, nodes, w, h, used, width, height) {
+  const a = nodes[link.from];
+  const b = nodes[link.to];
+  const blocked = Object.keys(nodes).filter((id) => id !== link.from && id !== link.to).map((id) => rect(nodes[id], w, h, 5));
+  const foreign = used.filter((q) => q.from !== link.from && q.to !== link.to && q.from !== link.to && q.to !== link.from);
+  const cost = (points) => {
+    const crowded = samples(points).filter((p) => foreign.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 5
+      && Math.abs(q.dx * p.dy - q.dy * p.dx) < 0.2)).length;
+    return crowded * 10 + points.length;
+  };
+  const clear = simpleRoutes(a, b)
+    .filter((pts) => !blocked.some((r) => pts.slice(1).some((p, i) => hits(pts[i], p, r))))
+    .sort((p, q) => cost(p) - cost(q));
+  if (clear.length && cost(clear[0]) < 30) return clear[0];
+  const goal = rect(b, w / 2, h / 2);
+  // shortcut: with no way round (boxes touching) the link goes straight, only in a box too small for the diagram.
+  return search(a, goal, blocked, used, width, height) ?? clear[0] ?? [[a.x, a.y], [b.x, b.y]];
+}
+
+// A free spot on the link for its label: off nodes and other labels, then off other links.
+function labelSpot(link, text, boxes, taken, used, width, height) {
+  const w = Math.min(text.length * 6.8 + 8, 110);
+  const h = 17;
+  let best = null;
+  for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
+    const p = along(link.points, t);
+    for (const off of [0, 1, -1, 2, -2]) {
+      // beside the line: far enough that the box clears it
+      const reach = off * (Math.abs(p.dy) * (w / 2 + 3) + Math.abs(p.dx) * (h / 2 + 3));
+      const x = clamp(p.x - p.dy * reach / (off ? 1 : Infinity), w / 2, width - w / 2);
+      const y = clamp(p.y + p.dx * reach / (off ? 1 : Infinity), h / 2, height - h / 2);
+      const box = { x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 };
+      if (boxes.some((r) => overlaps(box, r)) || taken.some((r) => overlaps(box, r))) continue;
+      const crossed = used.some((q) => q.link !== link && inside(box, [q.x, q.y]));
+      const cost = (crossed ? 3 : 0) + Math.abs(off) + Math.abs(t - 0.5) * 2;
+      if (!best || cost < best.cost) best = { cost, box, x: round(x), y: round(y) };
+    }
+  }
+  if (!best) return null;
+  taken.push(best.box);
+  return { x: best.x, y: best.y };
+}
+
+/**
+ * @param {object} diagram
+ * @param {{width: number, height: number, extra?: string[][]}} size `extra` links are routed but never move nodes.
+ * @returns {{orientation: 'row'|'column', nodeSize: number, nodeHeight: number,
+ *   nodes: Object<string, {x: number, y: number}>,
+ *   links: {from: string, to: string, points: number[][], label: {x: number, y: number}|null, drawn?: boolean}[],
+ *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
+ */
+export function layout(diagram, { width, height, extra = [] }) {
+  const d = normalise(diagram);
+  // zone frames need room for their name above the nodes
+  const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
+  const inW = width - 2 * inset.x;
+  const inH = height - inset.top - inset.bottom;
+  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH);
+  const nodes = {};
+  for (const [id, [gx, gy]] of Object.entries(cells)) {
+    nodes[id] = {
+      x: Math.round(inset.x + (inW - nx * cw) / 2 + (gx + 0.5) * cw),
+      y: Math.round(inset.top + (inH - ny * ch) / 2 + (gy + 0.5) * ch),
+    };
+  }
+
+  const wanted = [
+    ...d.links,
+    ...extra.filter(([a, b]) => a !== b && nodes[a] && nodes[b]).map(([from, to]) => ({ from, to, drawn: true })),
+  ];
+  const pair = (l) => JSON.stringify([l.from, l.to].sort());
+  const routed = new Map(); // one route per pair of nodes, shared by its side-by-side links
+  const used = [];
+  const links = wanted.map((l) => {
+    const key = pair(l);
+    const twins = wanted.filter((o) => pair(o) === key);
+    let base = routed.get(key);
+    if (!base) {
+      base = { from: l.from, points: route(l, nodes, w, h, used, width, height) };
+      routed.set(key, base);
+    }
+    const line = base.from === l.from ? base.points : [...base.points].reverse();
+    const offset = (twins.indexOf(l) - (twins.length - 1) / 2) * 10 * (base.from === l.from ? 1 : -1);
+    let points = trim(shift(line, offset), rect(nodes[l.from], w, h, 1));
+    points = trim([...points].reverse(), rect(nodes[l.to], w, h, 1)).reverse();
+    const out = { from: l.from, to: l.to, points: points.map(([x, y]) => [round(clamp(x, 0, width)), round(clamp(y, 0, height))]), label: null };
+    if (l.drawn) out.drawn = true;
+    used.push(...samples(out.points).map((p) => ({ ...p, from: l.from, to: l.to, link: out })));
+    return out;
+  });
+
+  const boxes = Object.values(nodes).map((n) => rect(n, w, h, 1));
+  const taken = [];
+  const zones = d.zones.map((z) => {
+    const member = z.nodes.map((id) => rect(nodes[id], w, h));
+    const x = Math.max(1, Math.min(...member.map((r) => r.x0)) - 7);
+    const y = Math.max(1, Math.min(...member.map((r) => r.y0)) - 19);
+    if (z.label) taken.push({ x0: x, y0: y, x1: x + z.label.length * 7 + 14, y1: y + 17 });
+    return {
+      id: z.id,
+      x,
+      y,
+      width: Math.min(width - 1, Math.max(...member.map((r) => r.x1)) + 7) - x,
+      height: Math.min(height - 1, Math.max(...member.map((r) => r.y1)) + 6) - y,
+    };
+  });
+  wanted.forEach((l, i) => {
+    if (l.label) links[i].label = labelSpot(links[i], String(l.label), boxes, taken, used, width, height);
+  });
+  return { orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
+}
