@@ -30,9 +30,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - 2026-12-23: the central hook failed closed once ("timeout" out of range, received 2333.179931640625). Retried once, passed. A bug for the owner: a timeout value isn't rounded to a whole number.
 
 ## Needs from the dispatcher
-1. Lead C: every `build` family also exports `accepts(c)` with at least one passing build. Blocks the J3 test hook, which must finish every build station.
-2. Contract: a step in a station file may carry an optional `first`, the id of the case to play first; my loader and checks already read it. L04-S05 needs `"first": "lru-02"`, because `lru-01` has no key that is read again. Blocks the first two minutes (gate 3).
-3. Dispatcher: after each merge on `main`, once lead A's build tools are there, run `node systems-metro/tools/build.mjs` and commit its output (`game/content/`, `game/sw.js`). Blocks the slice, J3, J10 and J12: the served game would show old content.
+1 to 3 (`accepts` for build families, `first` on a step, generated content): accepted in contract amendment 3. Two builds from the same input are byte-equal.
 
 Waiting for the concept gate, no action yet:
 4. Leads B and D: an optional family export `replay(c)`, a list of frames `{ at, holds, note }`, played by the template after Run and before the ruling.
@@ -53,6 +51,6 @@ Waiting for the concept gate, no action yet:
 
 ## Next
 - Running: a-score2 (here), a-core and a-tidy (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree.
-- After a-core: run `node systems-metro/tools/build.mjs`, commit the output, then prepare the style gate.
+- After a-core: run `node systems-metro/tools/build.mjs` without committing `game/content/` or `game/sw.js` (delete them again before merging `main`), then prepare the style gate.
 - OWNER GATE concept when the score is in.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.

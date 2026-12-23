@@ -95,7 +95,7 @@ mountX(el, { game, content, t }) -> { update(state), destroy() }
 ## 8. Phone and offline
 - `manifest.webmanifest`, icons cut from `icon.png`; until it arrives, plain grey squares.
 - `sw.js` is generated: `build-sw.mjs` walks all of `game/` except `_dev*`, `_checks`, `.gitkeep` and `sw.js`, and hashes every listed file into the version. Precache with `cache: 'reload'`; answer only from the current version's cache; remove old caches on activate; a waiting version shows `update.ready` and takes over only on tap, then every open tab reloads once. No notice and no reload on the first install.
-- Generated files (`game/content/`, `game/sw.js`) are committed, because the host runs no build. After each merge on `main` the dispatcher runs `node systems-metro/tools/build.mjs`, which runs both tools. No lead edits or resolves conflicts in them by hand: run the tool again.
+- Generated files (`game/content/`, `game/sw.js`) are committed, because the host runs no build. After each merge on `main` the dispatcher runs `node systems-metro/tools/build.mjs`, which runs both tools. Only the dispatcher commits them, on `main` (amendment 3); no lead branch adds or changes them. The output is byte-equal for the same input.
 
 ## 9. Order of work
 
