@@ -36,11 +36,11 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- Specs C1 to C3 and lines 11 and 12 are on `main`. Amendment 7 is done on `lead/c-sim`, `MERGE READY` sent: cause steps `crack-cost-cause` (L11-S02), `revoke-window-cause` (L11-S03) and `warm-or-cold-cause` (L12-S08); K1130 cites the cookie standard (draft-ietf-httpbis-rfc6265bis-22, link to update once the RFC is published); new rule K1232 on copies kept started.
-- Build boards after lead B's names and the rounding: 536 case screens at 4 sizes, 12 plays by name, 0 faults; `L04-S09` played by name in the real game. A step button at its limit, and every control after Run, carries no `data-ga-action`.
-- Readouts have the places of their target, cut toward missing it: `tests/c/format-check.mjs`, 72324 readouts, 0 faults.
-- Recheck of lines 11 and 12: 608 screens, nothing blocks play (`docs/reviews/recheck-L11-L12.md`).
-- Known, not lead C's files: 11 points for lead B in the shared note `c-sim-interfaces.md`; the game's ruling sheet covers the Cost row and Run at 390x844.
-- Known, not fixed: a long meter wraps "Met" to a second line.
+- On `main`: specs C1 to C3, lines 11 and 12, their three cause steps, and `judge` notes (what the answer caused) in all three.
+- Ready on `lead/c-sim`: K1123 cites RFC 9846; browser reruns after lead B's update (`docs/reviews/rerun-L11-L12.md`: 664 screens, nothing blocks play; `docs/worker-notes/c-play.md`: 536 case screens, 0 faults); the 12 cause steps of lines 2, 3, 5, 6, 7 and 8 played (`docs/worker-notes/c-cause-play.md`: nothing blocks play).
+- Running: L11-S02, L11-S03 and L12-S08 played in the real game, with the new ruling sentences and the longest thief time on a phone (branch `c/play-L1112`).
+- Then: the 8 cause steps of lines 9 and 10, when the dispatcher says they are on `main` (brief `docs/briefs/c-cause-play.md`).
+- Known, not lead C's files: the points for lead B in the shared note `c-sim-interfaces.md`.
+- Update the K1130 link when draft-ietf-httpbis-rfc6265bis is published as an RFC.
 - Not checked: real finger drags, a screen reader, Safari, Firefox.
-- When the dispatcher has merged: send the final note, ending `DONE: C`.
+- Last: the final note, ending `DONE: C`.
