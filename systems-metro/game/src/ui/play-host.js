@@ -28,7 +28,7 @@ export async function solutionFor(family, c) {
   return judge({ family: family.meta, module: family, case: c, answer: null }).expected;
 }
 
-export function mountPlay(el, { game, content, t }) {
+export function mountPlay(el, { game, content, t, from = null }) {
   const board = h('div', { class: 'sm-ui-play-board' });
   const side = h('div', { class: 'sm-ui-play-side' });
   const root = h('div', { class: 'sm-ui-play' }, board, side);
@@ -54,13 +54,29 @@ export function mountPlay(el, { game, content, t }) {
     });
   }
 
+  // Amendment 4: the ruling waits for the template's replay, when there is one.
+  // shortcut: the "replay ended" signal is this promise until docs/template-views.md names another.
+  async function playReplay(family, c, answer) {
+    if (family.replay && handle.replay) await handle.replay(family.replay(c, answer));
+  }
+
+  // The play area starts at the card diagram's box and moves to its own. --t-move is 0 with reduced motion.
+  function grow(box) {
+    const to = board.getBoundingClientRect();
+    const duration = parseFloat(getComputedStyle(board).getPropertyValue('--t-move')) || 0;
+    if (!duration || !to.width || !to.height) return;
+    board.animate([
+      { transformOrigin: '0 0', transform: `translate(${box.x - to.x}px, ${box.y - to.y}px) scale(${box.width / to.width}, ${box.height / to.height})` },
+      { transformOrigin: '0 0', transform: 'none' },
+    ], { duration, easing: 'ease' });
+  }
+
   async function open(c) {
     const family = await content.family(def.family);
     const name = family.meta.template;
     root.dataset.template = name;
     const [answering, template] = await Promise.all([answerModule(), loadTemplate(name)]);
     if (!alive) return;
-    if (name === 'build') board.append(h('p', { class: 'sm-ui-model' }, t('model.label', 'Simplified model')));
     const host = h('div', { class: 'sm-ui-play-work' });
     board.append(host);
 
@@ -69,9 +85,7 @@ export function mountPlay(el, { game, content, t }) {
         const input = { family: family.meta, module: family, case: c, answer };
         const result = template ? answering.judge(input) : stubJudge(answering, input);
         if (result.correct !== null) handle.reveal(result.expected);
-        // content.js passes no replay export through; frames come with the solved case.
-        const frames = family.replay?.(c, answer) ?? family.solve(c).frames;
-        if (frames && handle.replay) await handle.replay(frames);
+        await playReplay(family, c, answer);
         if (!alive || game.state.case?.id !== c.id) return;
         game.act('submit', {
           ok: result.correct,
@@ -86,7 +100,9 @@ export function mountPlay(el, { game, content, t }) {
 
     const options = { family: family.meta, view: family.meta.view, data: family.data, case: c, onSubmit };
     handle = template ? template.mount(host, options) : mountStub(host, { t, case: c, onSubmit });
-    root.querySelector('[tabindex="-1"], button')?.focus({ preventScroll: true });
+    board.querySelector('[tabindex="-1"], button, [tabindex="0"]')?.focus({ preventScroll: true });
+    if (from) grow(from);
+    from = null;
   }
 
   async function rule(outcome) {

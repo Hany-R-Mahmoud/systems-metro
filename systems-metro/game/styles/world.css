@@ -90,7 +90,9 @@
 
 /* line view */
 .world-line { display: flex; flex-direction: column; gap: var(--gap-2); padding: var(--gap-2) var(--gap-3); overflow: hidden; }
-.line-frame { flex: none; height: 80px; }
+.line-frame { flex: none; height: 128px; }
+/* the whole picture, never a cropped strip */
+.line-frame .sm-ui-frame img { object-fit: contain; }
 .line-frame > * { width: 100%; height: 100%; object-fit: cover; }
 .line-main { display: flex; flex-direction: column; gap: var(--gap-2); flex: 1; min-height: 0; min-width: 0; }
 .line-head { display: flex; align-items: center; gap: var(--gap-2); margin: 0; font: 700 var(--fs-md) var(--font-sign); }

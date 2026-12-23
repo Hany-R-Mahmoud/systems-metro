@@ -84,3 +84,34 @@ test('the stub judges a gold case through answer.js, on its first tray', async (
   assert.deepEqual(judge(['B']), { correct: true, expected: ['B'] });
   assert.equal(judge(['A']).correct, false);
 });
+
+test('only a visit that reopened a finished station asks for level 1, on every attempt', async () => {
+  const levels = [];
+  const save = createStore();
+  save.scratch(true);
+  const game = createGame({
+    save,
+    seed: 3,
+    content: {
+      curriculum: { lines: [{ id: 'L01', stations: [{ id: 'L01-S01', title: 'A' }] }] },
+      stations: { 'L01-S01': [{ family: 'sum', tag: 't', required: true }] },
+      station: async () => ({ steps: [{}] }),
+      family: async () => ({
+        cases: [{ id: 'one', tag: 't' }],
+        generate: (s, tag, level) => { levels.push(level); return { id: `g${s}`, tag }; },
+      }),
+    },
+  });
+  await toPlay(game);
+  game.act('submit', { ok: false });
+  await game.act('retry');
+  game.act('submit', { ok: true });
+  game.act('next');
+  assert.deepEqual(levels, [0]);
+  game.act('back');
+  game.act('station:L01-S01');
+  await game.act('start');
+  game.act('submit', { ok: false });
+  await game.act('retry');
+  assert.deepEqual(levels, [0, 1, 1]);
+});
