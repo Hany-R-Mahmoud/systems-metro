@@ -106,21 +106,21 @@ function ranks({ nodes, links }) {
 }
 
 // Cell and node sizes for one arrangement of nodes on a grid.
-function fit(cells, orientation, width, height, gap, extra) {
+function fit(cells, orientation, width, height, gap, extra, clear) {
   const at = Object.values(cells);
   const nx = Math.max(...at.map((c) => c[0])) + 1;
   const ny = Math.max(...at.map((c) => c[1])) + 1;
   const cw = Math.min(width / nx, 200);
   const ch = Math.min(height / ny, 170);
   const w = Math.floor(clamp(cw - gap, MIN, MAX_W));
-  const h = Math.floor(clamp(ch - 32, MIN, MAX_H)) + extra;
+  const h = Math.floor(clamp(ch - Math.max(32, clear), MIN, MAX_H)) + extra;
   return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 12 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
 }
 
-function arrange(d, width, height) {
+function arrange(d, width, height, only, clear) {
   const tall = width <= height;
-  const order = tall ? ['column', 'row'] : ['row', 'column'];
-  const gap = d.links.some((l) => l.label) ? 44 : 32;
+  const order = only ? [only] : tall ? ['column', 'row'] : ['row', 'column'];
+  const gap = Math.max(d.links.some((l) => l.label) ? 44 : 32, clear);
   const extra = d.nodes.some((n) => n.tag) ? 12 : 0;
   const make = (orientation, along) => {
     const cells = {};
@@ -128,7 +128,7 @@ function arrange(d, width, height) {
       const [u, v] = along(n);
       cells[n.id] = orientation === 'row' ? [u, v] : [v, u];
     }
-    return fit(cells, orientation, width, height, gap, extra);
+    return fit(cells, orientation, width, height, gap, extra, clear);
   };
 
   const options = [];
@@ -185,7 +185,7 @@ function arrange(d, width, height) {
   if (best) return best;
 
   // Nothing else fits (or no links yet): a compact grid.
-  const grid = d.nodes[0].at ? options[0] : snake(tall ? 'column' : 'row', sorted);
+  const grid = d.nodes[0].at ? options[0] : snake(only ?? (tall ? 'column' : 'row'), sorted);
   // shortcut: a box too small for MIN nodes shrinks them to 44 px, give the board more room if that shows.
   grid.w = Math.min(grid.w, Math.max(44, Math.floor(grid.cw - 6)));
   grid.h = Math.min(grid.h, Math.max(44, Math.floor(grid.ch - 6)));
@@ -392,19 +392,20 @@ function labelSpot(link, text, boxes, taken, used, width, height) {
 
 /**
  * @param {object} diagram
- * @param {{width: number, height: number, extra?: string[][]}} size `extra` links are routed but never move nodes.
+ * @param {{width: number, height: number, extra?: string[][], orientation?: 'row'|'column', clear?: number}} size
+ *   `extra` links are routed but never move nodes; `orientation` is otherwise chosen from the box; `clear` is the least gap between nodes.
  * @returns {{orientation: 'row'|'column', nodeSize: number, nodeHeight: number,
  *   nodes: Object<string, {x: number, y: number}>,
  *   links: {from: string, to: string, points: number[][], label: {x: number, y: number}|null, drawn?: boolean}[],
  *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
  */
-export function layout(diagram, { width, height, extra = [] }) {
+export function layout(diagram, { width, height, extra = [], orientation: only, clear = 0 }) {
   const d = normalise(diagram);
   // zone frames need room for their name above the nodes
   const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
   const inW = width - 2 * inset.x;
   const inH = height - inset.top - inset.bottom;
-  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH);
+  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH, only, clear);
   const nodes = {};
   for (const [id, [gx, gy]] of Object.entries(cells)) {
     nodes[id] = {

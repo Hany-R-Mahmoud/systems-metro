@@ -50,7 +50,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   root.classList.add('sm-trace');
   const list = make('div', 'sm-trace-walks');
   frame.trayEl.append(list);
-  const board = mountBoard(frame.work, { diagram: bound.diagram, interactive: true, label: text('trace.board'), onNode: (id) => step(id) });
+  const board = mountBoard(frame.work, { diagram: bound.diagram, interactive: true, keepOrientation: true, label: text('trace.board'), onNode: (id) => step(id) });
 
   const spot = (id, node) => ({ id, el: board.nodeEl(node), external: true });
   // no `announce`: the mover's "Moved x to y" would talk over what step() says
@@ -131,11 +131,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   function lock() {
     locked = true;
     frame.lock();
-    for (const id of ids) {
-      const node = board.nodeEl(id);
-      node.setAttribute('aria-disabled', 'true');
-      node.classList.remove('sm-play-source', 'sm-play-picked', 'sm-play-target');
-    }
+    board.setState({ locked: true });
+    for (const id of ids) board.nodeEl(id).classList.remove('sm-play-source', 'sm-play-picked', 'sm-play-target');
     mover.refresh();
   }
 
@@ -159,7 +156,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     submit,
     lock,
     replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
-    reveal(expected) {
+    reveal(expected, result) {
+      if (expected === undefined) { lock(); frame.judged(result); return; }
       const key = plain(expected);
       keys = wrapped ? key.parts : [key];
       lock();

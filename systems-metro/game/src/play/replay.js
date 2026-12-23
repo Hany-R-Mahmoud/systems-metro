@@ -208,7 +208,7 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
   if (frames.some((f) => f.board)) {
     const holder = make('div', 'sm-replay-board');
     stage.append(holder);
-    mine = mountBoard(holder, { diagram: bound.diagram, interactive: [], slots: board?.slots, label });
+    mine = mountBoard(holder, { diagram: bound.diagram, interactive: [], slots: board?.slots, arrows: board?.arrows, keepOrientation: true, label });
     if (board?.links?.length) mine.setState({ links: board.links });
   }
 

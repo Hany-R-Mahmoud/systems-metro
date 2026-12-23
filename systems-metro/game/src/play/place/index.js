@@ -74,6 +74,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     board = mountBoard(frame.work, {
       diagram: { ...bound.diagram, nodes },
       interactive: slots,
+      keepOrientation: true,
       label: text('place.board'),
       onNode(id) {
         if (locked) return;
@@ -88,18 +89,22 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   }
   const spot = (id) => ({ id: `slot:${id}`, el: board.nodeEl(id), external: true });
 
-  // the board writes its own names on every redraw, so these go on after it
-  function nameSlots() {
-    for (const id of slots) {
-      const node = board.nodeEl(id);
+  function slotNames() {
+    return Object.fromEntries(slots.map((id) => {
       const tile = tiles.get(placed[id]);
       const slot = names.get(id);
       let label = tile ? text('place.filled', { slot, piece: tile.label }) : text('place.empty', { slot });
       if (marks[id]) label += `, ${text(marks[id] === 'right' ? 'play.right' : 'play.wrong')}`;
       if (hints.has(id)) label += `, ${text('place.rightPiece', { piece: hints.get(id).textContent })}`;
-      node.setAttribute('aria-label', label);
-      if (locked) node.setAttribute('aria-disabled', 'true');
-      if (!tile || locked) node.classList.remove('sm-play-source', 'sm-play-picked');
+      return [id, label];
+    }));
+  }
+
+  // the mover leaves its classes on a platform that stops being a source or target
+  function tidySlots() {
+    for (const id of slots) {
+      const node = board.nodeEl(id);
+      if (!placed[id] || locked) node.classList.remove('sm-play-source', 'sm-play-picked');
       if (locked) node.classList.remove('sm-play-target');
     }
   }
@@ -109,8 +114,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       slots: Object.fromEntries(slots.map((id) => [id, tiles.get(placed[id]) ?? null])),
       selected: chosen ? [chosen] : [],
       marks,
+      locked,
+      names: slotNames(),
     });
-    nameSlots();
+    tidySlots();
     for (const { tile, node, left } of tray) {
       const n = Math.max(0, tile.count - Object.values(placed).filter((t) => t === tile.id).length);
       left.textContent = text('place.left', { n });
@@ -223,7 +230,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   }
 
   // created after the board's observer, so it runs after the board has redrawn
-  const observer = new ResizeObserver(() => { nameSlots(); placeHints(); });
+  const observer = new ResizeObserver(() => placeHints());
   observer.observe(frame.work);
 
   function getAnswer() {
