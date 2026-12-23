@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "ecc-01", "answer": { "parts": [["C", "C"]] }, "correct": true },
+  { "case": "ecc-01", "answer": { "parts": [["C"]] }, "correct": false },
+  { "case": "ecc-01", "answer": { "parts": [[]] }, "correct": false },
+  { "case": "ecc-06", "answer": { "parts": [["C", "B", "B"]] }, "correct": true },
+  { "case": "ecc-06", "answer": { "parts": [["B", "C", "B"]] }, "correct": true },
+  { "case": "ecc-06", "answer": { "parts": [["B", "B", "C"]] }, "correct": false }
+ ]
+}

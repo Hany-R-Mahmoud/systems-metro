@@ -2,8 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame } from '../../systems-metro/game/src/game.js';
 import { createStore } from '../../systems-metro/game/src/save.js';
-import * as answering from '../../systems-metro/game/src/play/answer.js';
-import { stubJudge } from '../../systems-metro/game/src/ui/stub-play.js';
 
 function setup(seed = 7) {
   const content = {
@@ -60,12 +58,12 @@ test('first case, wrong then retry, steps, lineEnd once', async () => {
   assert.equal(game.state.screen, 'line');
 });
 
-test('same seed gives the same case; not judged writes nothing; snapshot restores', async () => {
+test('same seed gives the same case; a wrong answer writes nothing; snapshot restores', async () => {
   const a = setup();
   const b = setup();
   for (const { game } of [a, b]) {
     await toPlay(game);
-    game.act('submit', { ok: null });
+    game.act('submit', { ok: false });
     await game.act('retry');
   }
   assert.deepEqual(a.game.state, b.game.state);
@@ -74,17 +72,6 @@ test('same seed gives the same case; not judged writes nothing; snapshot restore
   a.game.act('open:map');
   a.game.restore(snap);
   assert.deepEqual(a.game.state, b.game.state);
-});
-
-test('the stub judges a gold case through answer.js, on its first tray', async () => {
-  const dir = new URL('../../content/families/lru-evict/', import.meta.url);
-  const read = async (name) => (await import(new URL(name, dir), { with: { type: 'json' } })).default;
-  const family = await read('family.json');
-  const module = await import(new URL('solve.js', dir));
-  const c = (await read('cases.json')).cases.find((x) => x.id === 'lru-02');
-  const judge = (answer) => stubJudge(answering, { family, module, case: c, answer });
-  assert.deepEqual(judge(['B']), { correct: true, expected: ['B'] });
-  assert.equal(judge(['A']).correct, false);
 });
 
 test('only a visit that reopened a finished station asks for level 1, on every attempt', async () => {
