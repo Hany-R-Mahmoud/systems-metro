@@ -1,0 +1,28 @@
+{
+  "family": "connect-nine",
+  "template": "connect",
+  "view": {
+    "diagram": {
+      "nodes": [
+        { "id": "client", "piece": "client", "label": "Client", "at": [0, 0] },
+        { "id": "cdn", "piece": "cdn", "label": "CDN", "at": [1, 0] },
+        { "id": "dns", "piece": "dns", "label": "DNS", "at": [2, 0] },
+        { "id": "gateway", "piece": "gateway", "label": "Gateway", "at": [0, 1] },
+        { "id": "service", "piece": "service", "label": "Service", "at": [1, 1] },
+        { "id": "cache", "piece": "cache", "label": "Cache", "at": [2, 1] },
+        { "id": "database", "piece": "database", "label": "Database", "at": [0, 2] },
+        { "id": "queue", "piece": "queue", "label": "Queue", "at": [1, 2] },
+        { "id": "worker", "piece": "worker", "label": "Worker", "at": [2, 2] }
+      ],
+      "links": [
+        { "from": "client", "to": "gateway" },
+        { "from": "gateway", "to": "service" },
+        { "from": "queue", "to": "worker" }
+      ]
+    },
+    "directed": false,
+    "expect": "$solved.links"
+  },
+  "cases": [{ "id": "connect-nine-01", "ask": "Lay the four missing links: static files, cached reads, saved data and background jobs." }],
+  "expected": [{ "id": "connect-nine-01", "links": [["client", "cdn"], ["service", "cache"], ["service", "database"], ["service", "queue"]] }]
+}
