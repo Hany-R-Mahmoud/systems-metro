@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"sym-01","answer":{"checkout-fails-8":"page","cpu-90-all-fast":"wait","logins-fail-20":"page","test-system-down":"wait","no-emails-arrive":"page","disk-full-in-6-wks":"wait"},"correct":true},
+  {"case":"sym-02-boundary","answer":{"db-disk-full-in-1h":"page","disk-full-in-6-wks":"wait","cert-ends-in-2-h":"page","cert-ends-in-90-d":"wait","no-emails-arrive":"page","spare-disk-failed":"wait"},"correct":true},
+  {"case":"sym-02-boundary","answer":{"db-disk-full-in-1h":"wait","disk-full-in-6-wks":"wait","cert-ends-in-2-h":"page","cert-ends-in-90-d":"wait","no-emails-arrive":"page","spare-disk-failed":"wait"},"correct":false},
+  {"case":"sym-03-tempting","answer":{"cpu-90-all-fast":"page","1-of-9-copies-down":"wait","pages-take-12-s":"page","memory-80-steady":"wait","no-free-ids-in-1h":"page","uploads-all-fail":"page"},"correct":false}
+ ]
+}

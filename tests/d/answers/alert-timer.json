@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"timer-01","answer":["m6"],"correct":true},
+  {"case":"timer-04-tempting","answer":[],"correct":true},
+  {"case":"timer-02","answer":["m8"],"correct":false},
+  {"case":"timer-03-boundary","answer":["m5"],"correct":false},
+  {"case":"timer-04-tempting","answer":["m5"],"correct":false}
+ ]
+}
