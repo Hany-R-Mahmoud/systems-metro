@@ -1,0 +1,66 @@
+{
+  "id": "L03-S09",
+  "card": {
+    "points": [
+      "Your fleet must take every request that arrives, even after one server fails.",
+      "Big servers often cost less for each request they take, but losing one removes more capacity.",
+      "Count what is left after losing the biggest server: that remainder must still cover the load.",
+      "A build passes only when it covers the load, survives that loss and stays within the budget.",
+      "This simplified model shares load evenly and ignores the time needed to notice and replace a dead server."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "balancer",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "small",
+          "piece": "service",
+          "label": "Small servers"
+        },
+        {
+          "id": "large",
+          "piece": "service",
+          "label": "Large server"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "balancer",
+          "label": "request"
+        },
+        {
+          "from": "balancer",
+          "to": "small",
+          "label": "share"
+        },
+        {
+          "from": "balancer",
+          "to": "large",
+          "label": "share"
+        }
+      ]
+    },
+    "rules": [
+      "K10",
+      "K1301",
+      "K1319"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-fleet",
+      "tag": "rush-fleet",
+      "required": true,
+      "first": "fleet-three-small"
+    }
+  ]
+}
