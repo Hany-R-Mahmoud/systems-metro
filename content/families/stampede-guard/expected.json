@@ -1,0 +1,15 @@
+{
+ "family": "stampede-guard",
+ "answers": [
+  {"id": "sg-lock-still-many-reads", "answer": {"reads": 3, "waits": 5, "old": 0}, "rule": "K415", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 30, "got": "wait-then-read"}, {"atMs": 90, "got": "wait-then-read"}, {"atMs": 100, "got": "wait"}, {"atMs": 150, "got": "wait"}, {"atMs": 200, "got": "new"}, {"atMs": 260, "got": "new"}]},
+  {"id": "sg-none-same-burst", "answer": {"reads": 5, "waits": 5, "old": 0}, "rule": "K413", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 30, "got": "read"}, {"atMs": 90, "got": "read"}, {"atMs": 100, "got": "read"}, {"atMs": 150, "got": "read"}, {"atMs": 200, "got": "new"}, {"atMs": 260, "got": "new"}]},
+  {"id": "sg-serve-stale-same-burst", "answer": {"reads": 1, "waits": 0, "old": 5}, "rule": "K416", "callers": [{"atMs": 0, "got": "old"}, {"atMs": 30, "got": "old"}, {"atMs": 90, "got": "old"}, {"atMs": 100, "got": "old"}, {"atMs": 150, "got": "old"}, {"atMs": 200, "got": "new"}, {"atMs": 260, "got": "new"}]},
+  {"id": "sg-arrives-at-refill", "answer": {"reads": 3, "waits": 3, "old": 0}, "rule": "K413", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 40, "got": "read"}, {"atMs": 80, "got": "read"}, {"atMs": 100, "got": "new"}, {"atMs": 130, "got": "new"}]},
+  {"id": "sg-wait-equals-limit", "answer": {"reads": 1, "waits": 4, "old": 0}, "rule": "K414", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 50, "got": "wait"}, {"atMs": 70, "got": "wait"}, {"atMs": 120, "got": "wait"}]},
+  {"id": "sg-lock-no-timeouts", "answer": {"reads": 1, "waits": 6, "old": 0}, "rule": "K414", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 10, "got": "wait"}, {"atMs": 20, "got": "wait"}, {"atMs": 30, "got": "wait"}, {"atMs": 40, "got": "wait"}, {"atMs": 50, "got": "wait"}]},
+  {"id": "sg-serve-stale-at-refill", "answer": {"reads": 1, "waits": 0, "old": 3}, "rule": "K416", "callers": [{"atMs": 0, "got": "old"}, {"atMs": 60, "got": "old"}, {"atMs": 110, "got": "old"}, {"atMs": 120, "got": "new"}, {"atMs": 130, "got": "new"}, {"atMs": 300, "got": "new"}]},
+  {"id": "sg-lock-all-followers-give-up", "answer": {"reads": 4, "waits": 4, "old": 0}, "rule": "K415", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 10, "got": "wait-then-read"}, {"atMs": 20, "got": "wait-then-read"}, {"atMs": 400, "got": "wait-then-read"}, {"atMs": 600, "got": "new"}]},
+  {"id": "sg-none-long-load", "answer": {"reads": 8, "waits": 8, "old": 0}, "rule": "K413", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 20, "got": "read"}, {"atMs": 50, "got": "read"}, {"atMs": 90, "got": "read"}, {"atMs": 150, "got": "read"}, {"atMs": 210, "got": "read"}, {"atMs": 250, "got": "read"}, {"atMs": 290, "got": "read"}, {"atMs": 310, "got": "new"}, {"atMs": 400, "got": "new"}]},
+  {"id": "sg-lock-1ms-over-limit", "answer": {"reads": 2, "waits": 3, "old": 0}, "rule": "K415", "callers": [{"atMs": 0, "got": "read"}, {"atMs": 100, "got": "wait-then-read"}, {"atMs": 101, "got": "wait"}, {"atMs": 250, "got": "new"}]}
+ ]
+}

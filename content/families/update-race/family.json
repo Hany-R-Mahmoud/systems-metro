@@ -1,0 +1,29 @@
+{
+ "family": "update-race",
+ "template": "order",
+ "rules": ["K3", "K411", "K412"],
+ "replay": "A seed varies the writer's order, whether the key is cached, and every duration and the reader's start.",
+ "view": {
+  "facts": [
+   { "label": "Cached at start", "value": { "$pick": "$.cachedAtStart", "from": { "true": "Yes", "false": "No" } } },
+   { "label": "A step takes effect", "value": "when it ends" }
+  ],
+  "strips": [
+   { "label": "Writer, from 0 ms", "items": { "$each": "$.board.writerSteps", "item": { "label": "$item.label", "sub": "$item.sub" } } },
+   { "label": "Reader, from {$.reader.startMs} ms", "items": [
+    { "label": "check cache", "sub": "{$.reader.checkMs} ms" },
+    { "label": "load if miss", "sub": "{$.reader.loadMs} ms" },
+    { "label": "fill if miss", "sub": "{$.reader.fillMs} ms" }
+   ] }
+  ],
+  "tiles": [
+   { "id": "save", "label": "Writer saves DB", "piece": "database" },
+   { "id": "drop", "label": "Writer drops key", "piece": "cache" },
+   { "id": "check", "label": "Reader checks", "piece": "cache" },
+   { "id": "load", "label": "Reader loads DB", "piece": "database" },
+   { "id": "fill", "label": "Reader fills cache", "piece": "cache" },
+   { "id": "next-old", "label": "Then: reads old", "piece": "client" },
+   { "id": "next-new", "label": "Then: reads new", "piece": "client" }
+  ]
+ }
+}
