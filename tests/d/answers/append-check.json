@@ -1,0 +1,49 @@
+{
+ "samples": [
+  {
+   "case": "plain",
+   "answer": [
+    "appended",
+    "rejected",
+    "appended"
+   ],
+   "correct": true
+  },
+  {
+   "case": "boundary-fresh-read",
+   "answer": [
+    "appended",
+    "appended",
+    "appended"
+   ],
+   "correct": true
+  },
+  {
+   "case": "trap-last-write",
+   "answer": [
+    "appended",
+    "appended",
+    "appended"
+   ],
+   "correct": false
+  },
+  {
+   "case": "trap-last-write",
+   "answer": [
+    "appended",
+    "replaced",
+    "replaced"
+   ],
+   "correct": false
+  },
+  {
+   "case": "plain",
+   "answer": [
+    "appended",
+    "rejected",
+    "rejected"
+   ],
+   "correct": false
+  }
+ ]
+}

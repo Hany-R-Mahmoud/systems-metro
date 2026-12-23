@@ -1,0 +1,39 @@
+{
+ "family": "name-to-instance",
+ "template": "trace",
+ "rules": [
+  "K1212",
+  "K1213",
+  "K1214",
+  "K1215"
+ ],
+ "replay": "A seed varies the selector, the pods' labels and readiness, and the kind of service.",
+ "levels": "A pod with the right label that is not ready, and a ready pod with another label.",
+ "view": {
+  "facts": [
+   {
+    "label": "Selector",
+    "value": "app = {$.selector}"
+   },
+   {
+    "label": "Service kind",
+    "value": {
+     "$pick": "$.headless",
+     "from": {
+      "true": "headless",
+      "false": "normal"
+     }
+    }
+   },
+   {
+    "label": "Fails readiness",
+    "value": "$.board.failing"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": "$.board.links"
+  },
+  "start": "app"
+ }
+}

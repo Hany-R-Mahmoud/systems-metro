@@ -1,0 +1,1043 @@
+{
+ "family": "name-to-instance",
+ "replay": "Vary the selector, the labels and readiness of the pods, and the kind of service.",
+ "cases": [
+  {
+   "id": "nti-01",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "pay",
+   "headless": false,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "cart",
+     "ready": true
+    },
+    {
+     "id": "pod-b",
+     "app": "pay",
+     "ready": true
+    },
+    {
+     "id": "pod-c",
+     "app": "search",
+     "ready": true
+    }
+   ],
+   "board": {
+    "failing": "none",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app cart",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app pay",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app search",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-not-ready",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "pay",
+   "headless": false,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "pay",
+     "ready": false
+    },
+    {
+     "id": "pod-b",
+     "app": "cart",
+     "ready": true
+    },
+    {
+     "id": "pod-c",
+     "app": "pay",
+     "ready": true
+    }
+   ],
+   "note": "Tests a matching pod that fails readiness.",
+   "board": {
+    "failing": "Pod A",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app pay",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app cart",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app pay",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-empty-list",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "cart",
+   "headless": false,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "cart",
+     "ready": false
+    },
+    {
+     "id": "pod-b",
+     "app": "pay",
+     "ready": true
+    },
+    {
+     "id": "pod-c",
+     "app": "cart",
+     "ready": false
+    }
+   ],
+   "note": "Tests the edge of the instance list.",
+   "board": {
+    "failing": "Pod A, Pod C",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app cart",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app pay",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app cart",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "nti-04",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "mail",
+   "headless": true,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "mail",
+     "ready": true
+    },
+    {
+     "id": "pod-b",
+     "app": "pay",
+     "ready": true
+    },
+    {
+     "id": "pod-c",
+     "app": "cart",
+     "ready": true
+    }
+   ],
+   "note": "Tests a headless service.",
+   "board": {
+    "failing": "none",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app mail",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app pay",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app cart",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "nti-05",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "search",
+   "headless": true,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "search",
+     "ready": false
+    },
+    {
+     "id": "pod-b",
+     "app": "search",
+     "ready": true
+    },
+    {
+     "id": "pod-c",
+     "app": "pay",
+     "ready": true
+    }
+   ],
+   "board": {
+    "failing": "Pod A",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app search",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app search",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app pay",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "nti-06",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "users",
+   "headless": true,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "users",
+     "ready": false
+    },
+    {
+     "id": "pod-b",
+     "app": "users",
+     "ready": false
+    },
+    {
+     "id": "pod-c",
+     "app": "cart",
+     "ready": true
+    }
+   ],
+   "note": "Tests a headless service whose pods are in trouble.",
+   "board": {
+    "failing": "Pod A, Pod B",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app users",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app users",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app cart",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "nti-07",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "stock",
+   "headless": false,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "pay",
+     "ready": true
+    },
+    {
+     "id": "pod-b",
+     "app": "cart",
+     "ready": true
+    },
+    {
+     "id": "pod-c",
+     "app": "mail",
+     "ready": true
+    }
+   ],
+   "note": "Tests the selector against the labels.",
+   "board": {
+    "failing": "none",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app pay",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app cart",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app mail",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "nti-08",
+   "tag": "name-to-instance",
+   "rules": [
+    "K1212",
+    "K1213",
+    "K1214",
+    "K1215"
+   ],
+   "ask": "Walk the lookup, then the request, as far as they get. A DNS reply goes back to the Caller.",
+   "selector": "users",
+   "headless": false,
+   "pods": [
+    {
+     "id": "pod-a",
+     "app": "users",
+     "ready": true
+    },
+    {
+     "id": "pod-b",
+     "app": "cart",
+     "ready": false
+    },
+    {
+     "id": "pod-c",
+     "app": "mail",
+     "ready": false
+    }
+   ],
+   "board": {
+    "failing": "Pod B, Pod C",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "client",
+      "label": "Caller",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "dns",
+      "piece": "dns",
+      "label": "DNS",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "svc",
+      "piece": "balancer",
+      "label": "Service IP",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "pod-a",
+      "piece": "service",
+      "label": "Pod A",
+      "tag": "app users",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pod-b",
+      "piece": "service",
+      "label": "Pod B",
+      "tag": "app cart",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "pod-c",
+      "piece": "service",
+      "label": "Pod C",
+      "tag": "app mail",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "dns"
+     },
+     {
+      "from": "app",
+      "to": "svc"
+     },
+     {
+      "from": "svc",
+      "to": "pod-a"
+     },
+     {
+      "from": "svc",
+      "to": "pod-b"
+     },
+     {
+      "from": "svc",
+      "to": "pod-c"
+     },
+     {
+      "from": "app",
+      "to": "pod-a",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-b",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pod-c",
+      "dashed": true
+     }
+    ]
+   }
+  }
+ ]
+}

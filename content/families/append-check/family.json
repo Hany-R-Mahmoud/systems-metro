@@ -1,0 +1,47 @@
+{
+ "family": "append-check",
+ "template": "order",
+ "rules": [
+  "K1226"
+ ],
+ "replay": "A seed varies the stream's version, three to five appends and the version each writer read.",
+ "levels": "Five appends, with at least two writers that read after an earlier append went in.",
+ "view": {
+  "facts": [
+   {
+    "label": "Stream is at",
+    "value": "version {$.version}"
+   },
+   {
+    "label": "Each append adds",
+    "value": "1 version"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Appends, as they arrive",
+    "items": {
+     "$each": "$.appends",
+     "item": {
+      "label": "{$item.writer}: read v{$item.read}"
+     }
+    }
+   }
+  ],
+  "tiles": [
+   {
+    "id": "appended",
+    "label": "Appended"
+   },
+   {
+    "id": "rejected",
+    "label": "Rejected"
+   },
+   {
+    "id": "replaced",
+    "label": "Replaces last"
+   }
+  ],
+  "repeat": true
+ }
+}
