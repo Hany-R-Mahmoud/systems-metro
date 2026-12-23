@@ -3,6 +3,7 @@
  "template": "sort",
  "rules": ["K6", "K409", "K410"],
  "replay": "A seed varies the capacity, the order keys arrive and the reads before the new key.",
+ "levels": "Room for 4, 10 to 12 uses, and all three policies drop different keys.",
  "view": {
   "facts": [
    { "label": "Room for", "value": "{$.capacity} keys" },
