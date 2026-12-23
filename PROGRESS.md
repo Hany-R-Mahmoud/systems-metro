@@ -4,7 +4,7 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 
 ## Tasks
 - [x] Dispatcher: folder, Game-Anything install, contract commit, four worktrees
-- [ ] Four leads started
+- [x] Four leads started (2026-12-23): A `local_612c0924-7d11-4941-aafd-21aa2372f4cf`, B `local_e1da661f-e7ff-40f6-8100-fdf98385eb58`, C `local_83d57ca9-59f7-42a8-bad6-85f7743f0d06`, D `local_03ae9ec1-d95b-4b18-b0e1-4bcfc5fdec96`
 - [ ] A0 to A3
 - [ ] B1 to B3
 - [ ] C1 to C3
