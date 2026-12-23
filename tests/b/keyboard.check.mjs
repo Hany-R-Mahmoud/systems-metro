@@ -244,7 +244,7 @@ async function play(t, f, size, wrong = false) {
   await context.close();
 }
 
-/** Step, then Next on the last frame, and Skip, with motion on. */
+/** Next picture to the end, then Next, and Skip, with motion on; then See it again. */
 async function replayKeys() {
   for (const button of ['step', 'skip']) {
     const { context, page } = await open('mark', 'lru-evict-cause', { viewport: { width: 390, height: 844 } });
@@ -255,7 +255,7 @@ async function replayKeys() {
       const now = await focused(page);
       if (now.action !== button) faults.push(`replay: focus on ${now.action || 'nothing'}, not ${button}`);
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(60);
+      await page.waitForTimeout(400); // sooner would count as a double press
     }
     if (button === 'step') {
       // the last frame waits: Next has the focus
@@ -266,6 +266,14 @@ async function replayKeys() {
     if (await page.locator('.sm-replay').count()) faults.push(`replay ${button}: does not end`);
     const now = await focused(page);
     if (now.lost) faults.push(`replay ${button}: focus lost at the end`);
+    const again = page.locator('[data-ga-action="replay"]');
+    await again.focus();
+    await page.keyboard.press('Enter');
+    if ((await focused(page)).action !== 'step') faults.push('replay again: no focus on Next picture');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter'); // Skip
+    await page.waitForTimeout(150);
+    if ((await focused(page)).action !== 'replay') faults.push('replay again: focus not back on See it again');
     await context.close();
   }
 }

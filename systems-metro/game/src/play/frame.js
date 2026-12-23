@@ -243,7 +243,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       return at.height > 0 && at.bottom <= foot;
     });
     if (marked && Math.min(area.bottom, foot) - area.top >= 120) return;
-    const end = head.querySelector('.sm-play-end');
+    const end = head.querySelector('.sm-play-after');
     const by = (end ?? work).getBoundingClientRect().top - edge.top;
     const short = by - (box.scrollHeight - box.clientHeight);
     if (short > 0) {
@@ -267,6 +267,29 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     for (const [id, toggle] of flagButtons) if (id in values) toggle.setAttribute('aria-checked', String(Boolean(values[id])));
   };
   const getFlags = () => Object.fromEntries([...flagButtons].map(([id, b]) => [id, b.getAttribute('aria-checked') === 'true']));
+
+  // what stays of the replay: its end in one line, and the way to see it again
+  function kept(frames, show) {
+    const box = el('div', 'sm-play-after');
+    const again = button('sm-play-again', text('replay.again'));
+    again.dataset.gaAction = 'replay';
+    again.addEventListener('click', () => {
+      // the replay scrolls the screen: what the player was looking at is put back afterwards
+      const at = [];
+      for (let n = root; n; n = n.parentElement) at.push([n, n.scrollTop]);
+      for (const n of root.querySelectorAll('*')) if (n.scrollTop) at.push([n, n.scrollTop]);
+      const room = root.style.paddingBottom;
+      root.style.paddingBottom = '';
+      show(again).done.then(({ ended }) => {
+        if (!ended) return;
+        root.style.paddingBottom = room;
+        for (const [n, top] of at) n.scrollTop = top;
+        again.focus({ preventScroll: true });
+      });
+    });
+    box.append(el('p', 'sm-play-end', endLine(frames, bound)), again);
+    return box;
+  }
 
   let player = null;
   const light = (at) => (stripItems[bound.replay?.strip ?? 0] ?? []).forEach((item, i) => {
@@ -342,16 +365,16 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     replay(frames, { name, called, chosen, board } = {}) {
       lock();
       player?.stop();
-      head.querySelector('.sm-play-end')?.remove();
+      head.querySelector('.sm-play-after')?.remove();
       if (!frames || (Array.isArray(frames) && !frames.length)) return Promise.resolve({ ended: true, skipped: false });
       const checked = checkFrames(frames, { bound, name });
-      player = playReplay({
-        root, bound, frames: checked, called, chosen, board, light, announce, after: run,
+      const show = (after) => (player = playReplay({
+        root, bound, frames: checked, called, chosen, board, light, announce, after,
         placeName: (at) => stripItems[bound.replay?.strip ?? 0]?.[at]?.firstChild?.textContent ?? '',
-      });
+      }));
       // not said again: the live region already read the last note
-      return player.done.then((result) => {
-        if (result.ended) head.append(el('p', 'sm-play-end', endLine(checked, bound)));
+      return show(run).done.then((result) => {
+        if (result.ended) head.append(kept(checked, show));
         return result;
       });
     },

@@ -369,7 +369,8 @@ const holdClock = async (page) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 };
 const stepUntilLeft = async (page, n) => {
-  while ((await page.locator('.sm-replay-pair.is-landed').count()) < n) await page.getByRole('button', { name: 'Step' }).click();
+  // a second of the paused clock: a hold ends, and the next press is not the second of a double press
+  for (await page.clock.runFor(1000); (await page.locator('.sm-replay-pair.is-landed').count()) < n; await page.clock.runFor(1000)) await page.locator('#host [data-ga-action="step"]').click();
   // real time, for the drop to finish
   await new Promise((done) => setTimeout(done, 600));
 };
@@ -423,6 +424,7 @@ for (const size of Object.keys(SIZES)) {
       assert.deepEqual(await page.locator('.sm-replay-pair.is-landed .sm-replay-tile').allTextContents(), ['B', 'B']);
       assert.equal(await page.locator('#host .sm-play-strip-item.is-lit').textContent(), 'D');
       assert.deepEqual(await pageScroll(page), []);
+      for (const step = page.locator('#host [data-ga-action="step"]'); await step.count(); await page.clock.runFor(1000)) await step.click();
       await page.clock.runFor(2000);
       assert.equal(await page.locator('.sm-replay').count(), 1); // the last picture waits for Next
       await page.locator('#host [data-ga-action="next"]').click();

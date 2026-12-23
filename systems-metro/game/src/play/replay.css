@@ -49,7 +49,9 @@
 
 .sm-replay-board { position: relative; flex: 1 1 0; width: 100%; min-height: 220px; }
 
-.sm-play .sm-replay-note { flex: none; min-height: 2.6em; font-size: 17px; font-weight: 700; text-align: center; }
+.sm-replay-line { display: flex; flex: none; align-items: flex-start; align-self: center; gap: 8px; width: 100%; max-width: 620px; }
+.sm-play .sm-replay-note { flex: 1 1 0; min-width: 0; min-height: 2.6em; font-size: 17px; font-weight: 700; text-align: center; }
+.sm-play .sm-replay-count { flex: none; min-width: 3.6em; padding-top: 3px; font-size: 13px; text-align: right; white-space: nowrap; }
 .sm-replay-controls { display: flex; flex: none; justify-content: center; gap: 10px; padding: 0 5px 5px; }
 .sm-play .sm-replay-button { flex: 1 1 0; max-width: 220px; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-replay-button.is-main { background: var(--ink); color: var(--tile); }
@@ -64,7 +66,10 @@
 .sm-replay-cell .sm-replay-tile > svg { display: none; }
 
 /* what stays of the replay, above the template's own marks */
-.sm-play .sm-play-end { padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: var(--pale); font-weight: 700; overflow-wrap: anywhere; }
+.sm-play-after { display: flex; align-items: center; gap: 8px; }
+.sm-play.is-replay .sm-play-after { display: none; }
+.sm-play .sm-play-again { flex: none; min-height: 44px; padding: 4px 12px; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-weight: 700; }
+.sm-play .sm-play-end { flex: 1; min-width: 0; padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: var(--pale); font-weight: 700; overflow-wrap: anywhere; }
 
 .sm-play-strip-item.is-lit { background: var(--ink); color: var(--tile); }
 .sm-play .sm-play-verdict { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 6px; border: 3px solid var(--ink); border-radius: 8px; font-weight: 700; }

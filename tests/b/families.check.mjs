@@ -130,7 +130,7 @@ function wrongRuling() {
   return out;
 }
 
-/** Steps through a moving replay. All in one task, so the automatic play cannot run in between. Runs in the page. */
+/** Presses through a moving replay, all in one task. Runs in the page. */
 function walk(handle, frames, leaversSeen) {
   const out = new Set();
   const $ = (q) => [...document.querySelectorAll(`#host ${q}`)];
@@ -152,6 +152,9 @@ function walk(handle, frames, leaversSeen) {
     const [r, f] = [box(el), room(el)];
     return { top: Math.max(r.top, f.top), bottom: Math.min(r.bottom, f.bottom), left: Math.max(r.left, f.left), right: Math.min(r.right, f.right) };
   };
+  // each look at the clock is a second on, so that no press counts as a double press
+  let clock = performance.now();
+  performance.now = () => (clock += 1000);
   handle.replay(frames);
   for (let state = 1; state <= 40; state += 1) {
     for (const a of document.getAnimations()) a.finish();
@@ -174,7 +177,7 @@ function walk(handle, frames, leaversSeen) {
         if (range.getClientRects().length > 1) out.add(`${where}: word "${word[0]}" broken`);
       }
     });
-    const must = ['.sm-replay-shelf', '.sm-replay-note', '.sm-replay-button', '.sm-replay-board'];
+    const must = ['.sm-replay-shelf', '.sm-replay-note', '.sm-replay-count', '.sm-replay-button', '.sm-replay-board'];
     if (last && leaversSeen) must.push('.sm-replay-out .sm-replay-tile');
     for (const el of $(must.join())) {
       if (getComputedStyle(el).visibility !== 'hidden' && !inSight(el)) out.add(`${where}: ${el.className} "${el.textContent.slice(0, 20)}" out of sight`);
@@ -186,6 +189,7 @@ function walk(handle, frames, leaversSeen) {
     $('[data-ga-action="step"]')[0].click();
   }
   document.querySelector('#host [data-ga-action="next"]')?.click();
+  delete performance.now;
   return [...out];
 }
 
@@ -264,6 +268,12 @@ async function look({ f, t, size, wrong }) {
       await next.tap();
     }
     await scan('revealed');
+    const again = page.locator('[data-ga-action="replay"]');
+    if (await again.count()) {
+      await again.tap();
+      await scan('again');
+      await page.locator('#host .sm-replay [data-ga-action="next"]').tap();
+    }
     if (!wrong) {
       if (await page.evaluate(() => window.__dev.verdict?.correct) !== true) lines.push(`${f} ${size.width}x${size.height}: the right answer is not called right`);
     } else {
