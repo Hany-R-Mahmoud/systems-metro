@@ -1,0 +1,92 @@
+{
+ "family": "warm-or-cold-cause",
+ "template": "dial",
+ "rules": [
+  "K1227",
+  "K1232"
+ ],
+ "replay": "A seed varies how long a request runs, the arrival times, the cold starts allowed, the price and the money.",
+ "levels": "A request arrives as a copy ends and that changes the count, and only one setting works.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each request",
+    "value": "keeps a copy busy {$.durationS} s"
+   },
+   {
+    "label": "Cold starts",
+    "value": "at most {$.maxCold}"
+   },
+   {
+    "label": "A kept copy costs",
+    "value": "{$.board.price}, busy or idle"
+   },
+   {
+    "label": "Money",
+    "value": "{$.budgetCents} cents for kept copies (game prices)"
+   },
+   {
+    "label": "Before 0 s",
+    "value": "only kept copies are started"
+   },
+   {
+    "label": "A copy that ends",
+    "value": "is free that second, and stays"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Requests arrive",
+    "items": {
+     "$each": "$.arrivals",
+     "item": {
+      "label": "{$item} s"
+     }
+    }
+   }
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "callers",
+     "piece": "client",
+     "label": "Callers"
+    },
+    {
+     "id": "platform",
+     "piece": "gateway",
+     "label": "Platform"
+    },
+    {
+     "id": "copies",
+     "piece": "worker",
+     "label": "Copies"
+    }
+   ],
+   "links": [
+    {
+     "from": "callers",
+     "to": "platform"
+    },
+    {
+     "from": "platform",
+     "to": "copies"
+    }
+   ]
+  },
+  "dials": [
+   {
+    "id": "kept",
+    "label": "Kept started",
+    "piece": "worker",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "start": 0
+   }
+  ],
+  "replay": {
+   "strip": 0
+  }
+ }
+}

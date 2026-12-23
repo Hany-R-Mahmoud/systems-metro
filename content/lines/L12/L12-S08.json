@@ -77,6 +77,11 @@
       "required": true
     },
     {
+      "family": "warm-or-cold-cause",
+      "tag": "warm-or-cold-cause",
+      "required": true
+    },
+    {
       "family": "function-bill",
       "tag": "function-bill",
       "required": true

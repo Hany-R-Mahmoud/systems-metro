@@ -1,0 +1,13 @@
+{
+ "family": "warm-or-cold-cause",
+ "answers": [
+  {"id": "warm-cause-01", "answer": {"kept": 2}, "accepts": [{"kept": 2}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-02", "answer": {"kept": 2}, "accepts": [{"kept": 2}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-03", "answer": {"kept": 1}, "accepts": [{"kept": 1}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-04", "answer": {"kept": 3}, "accepts": [{"kept": 3}, {"kept": 4}, {"kept": 5}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-05", "answer": {"kept": 3}, "accepts": [{"kept": 3}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-06", "answer": {"kept": 2}, "accepts": [{"kept": 2}, {"kept": 3}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-07", "answer": {"kept": 3}, "accepts": [{"kept": 3}, {"kept": 4}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]},
+  {"id": "warm-cause-08", "answer": {"kept": 2}, "accepts": [{"kept": 2}], "belief": {"text": "A free copy is always there, so none has to be kept started.", "answer": {"kept": 0}}, "extremes": [{"kept": 0}, {"kept": 10}], "rules": ["K1227", "K1232"]}
+ ]
+}
