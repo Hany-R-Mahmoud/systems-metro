@@ -24,7 +24,7 @@ Every worker of lead D follows this file. The contract (`data/contract.md`, `doc
 2. Every source is opened and read in this run. `version` is `read 2026-12-23` or the document's date. `section` is a heading that exists on the page. If no allowed source says it, the rule is not written, and the station gets a simpler rule a source does support.
 3. Allowed sources: RFCs and W3C or WHATWG standards; official product documentation; peer-reviewed or widely cited papers; engineering write-ups by the organisation that built the system. Not allowed: course sites, interview-preparation sites, blogs that summarise others, Wikipedia, and the repository named in `data/owner-words.md` or its site. Nobody opens those two.
 4. Statements, misconceptions and card points are our own wording. Read the source, close it, then write what it means for a learner. No sentence copied or closely reworded; no names, logos or examples of a course or publisher. Terms of art (cache-aside, quorum) are fine.
-5. A card has 3 to 6 points, one idea each, at most 160 characters, plain English for an adult who is new to the topic. The first point says what the thing is for. The last one points at the mistake the challenge tests, in plain words and without a label such as "The trap:", and without giving a case's answer.
+5. A card has 3 to 6 points, one idea each, at most 160 characters, plain English for an adult who is new to the topic. The first point says what the thing is for. A card shows the parts and the plain rule, with every rule the player needs to solve the board. It never gives the answer to the tempting case and has no coaching line such as "follow every read": the board brings the surprise and the ruling explains it (concept, section 4).
 6. A card diagram uses the 17 pieces only (`client`, `dns`, `cdn`, `balancer`, `gateway`, `service`, `cache`, `database`, `replica`, `queue`, `worker`, `store`, `search`, `lock`, `clock`, `monitor`, `zone`), 2 to 7 nodes, labels of at most 14 characters, link labels of at most 16. It is designed from the rules, never traced from a source's picture. If a diagram sets `at` and has `zones`, keep a zone's nodes next to each other, so its frame takes in no other node.
 7. A step may carry `first`, the case id that plays first (amendment 3). Set it when the first case in `cases.json` is a poor opener: the first case a player meets shows the rule plainly and is not the boundary.
 8. `card.rules` lists every rule the card states. Each point is backed by a rule in that list.
@@ -47,11 +47,13 @@ A station's `play` decides its templates: `journey` uses `trace` or `order`; `wo
 
 ```js
 export function solve(c)       // the expected.json entry of the case, without its id
-export function generate(seed, tag) // a new case in the shape of cases.json, id `<family>-seed-<seed>`; with tag, the case has that tag
+export function generate(seed, tag, level) // a new case in the shape of cases.json, id `<family>-seed-<seed>`; with tag, the case has that tag; level: see below
 export function accepts(c)     // optional: other right answers, a list in the template's shape
 ```
 
 - `generate(seed)` takes an unsigned 32-bit integer, uses a small seeded generator in the file (mulberry32), no `Math.random`, no dates. It never returns an unanswerable or trivial case, and a dial never starts on its answer. At least 60 distinct cases over seeds 0 to 199, counted with `id`, `note` and `ask` removed; 20 are enough for a family over a fixed set of facts, and `replay` says so with the word "fixed".
+- `level` is 0 or missing for a retry, and 1 when the player reopens a finished station (amendment 4). At level 1 the case is harder than the station's first case: a limit changes as well as the values, or the boundary is in every case. The same seed gives the same case at each level. `family.json` has `levels`: one line that says what level 1 tightens, or `"same"`.
+- A case `note` says what the case tests, never its answer.
 - For a family over a fixed set of facts, the item texts live in a pool in `solve.js`. The oracle keeps its own table keyed on the exact item text, or decides from a property stated in the case, never on an item id. It is written from the rules, not copied from `solve.js`.
 - Numbers: integers where possible. Decimals are strings computed exactly (scaled BigInt or integer arithmetic; Python `Fraction` or `Decimal`).
 
@@ -97,3 +99,53 @@ It prints one line per failure and a summary with counts. Exit code 1 on any fai
 | I2 | Lead C's files in `content/` | settled by amendment 2, point 7 |
 
 Red-team (`docs/red-team-d.md`): every finding applied, except that the gold oracles and the check tool stay with two workers, who were already running on separate files.
+
+## 8. Cause steps (amendment 4)
+
+A second step that gives an outcome and asks the player to cause it. It comes after the call step, as its own family named `<call family>-cause`, `required: true`, and is written after the line's call steps pass review. Style and worked examples: `systems-metro/design/concept.md` section 5. Views and replay: `docs/template-views.md` sections 8 and 9.
+
+Only `workshop` stations get one: a cause step needs a dial, a tray or links, and a `journey` station plays `trace` and `order` only. That leaves out L01-S01, L03-S06 and L04-S07.
+
+| Station | Cause step |
+|---|---|
+| L02-S04 | choose what is added or deleted so that page 2 misses or repeats a given row |
+| L02-S08 | set bucket size and refill so that a burst passes and a flood does not |
+| L03-S02 | set weights that give the asked shares within a weight total |
+| L03-S03 | close connections so that the next request goes to a given server |
+| L04-S04 | set a lifetime: few enough trips to the origin, no answer too old |
+| L04-S05 | add reads so that a given key leaves |
+| L04-S06 | add reads so that LRU and LFU drop the two given keys |
+| L04-S08 | set the lock's wait limit: few enough database reads, no caller waits too long |
+| L05-S02 | choose an index: few enough pages read, few enough extra writes |
+| L06-S04 | place the range limits so that no shard is over its share |
+| L06-S05 | place a new node on the ring: relieves the full node, moves few keys |
+| L06-S06 | set read and write counts that overlap and survive a node loss |
+| L07-S05 | choose when to save the offset: nothing skipped, few messages done twice |
+| L07-S06 | set the limit that slows the sender: no overflow, no idle receiver |
+| L08-S03 | add messages so that two concurrent events become ordered, a third stays apart |
+| L08-S06 | set cluster size and votes: survives the asked failures, never two leaders |
+| L09-S02 | set a timeout: cuts off no more than allowed, frees the caller in time |
+| L09-S03 | set attempts and delays: outlasts the outage, stays under the call limit |
+| L09-S04 | set the breaker's limit: opens in a real failure, not on a blip |
+| L09-S05 | split the pool: the slow caller can't use it all, normal load still fits |
+| L09-S07 | set the copies per stage: meets the target within a budget (`availability-cause`) |
+| L10-S03 | set the target so that a given failure fits its budget and a bigger one does not |
+| L10-S05 | set an alert's level and length: fires on the real incident, not on the blip |
+| L10-S07 | set the scaling target: keeps up with the rise, stays under the machine limit |
+| L11-S02 | set the hash's work: login fast enough, guessing slow enough |
+| L11-S03 | set token lifetime: a revoked user is out in time, few enough renewals |
+| L12-S08 | set instances kept warm: few enough cold starts, within the cost |
+
+27 stations. One is dropped, and the count corrected here, when no rule of its line supports it.
+
+**Case.** The call family's kind of inputs, plus `goal` (the outcome, as data), `limits` (what the player may set), and an `ask` that states the goal and the limits, at most 110 characters, and never the way to it. At least 6 cases.
+
+**Exports.** `solve(c)`: `{ answer, rule or rules, ...detail }`, where `answer` is one right answer in the template's shape. `accepts(c)`: every right answer when there are 50 or fewer, else at least 3. `judge(c, answer)`: `{ correct, ...detail }`, where the detail says which part of the goal failed. A malformed or empty answer is wrong, never an exception. `generate(seed, tag, level)`: every case has at least one right answer, and at most a third of all possible answers are right. `replay(c, answer)` where a shelf or a board shows the outcome.
+
+**Key.** An `expected.json` entry is `{ "id", "answer", "accepts", "belief": { "text", "answer" }, "extremes": [answers], "rule" }`. `belief.answer` is what a player with the tempting wrong belief would do; it is wrong. `extremes` holds the smallest and the largest allowed settings; in every case at least one of them is wrong, and over the family's cases neither always passes. Where one setting would win at its limit, the case adds a second limit.
+
+**Oracle.** `oracle/families/<family>-cause.py` reads `{"cases": [...], "answers": [{"case": <index>, "answer": ...}]}` and prints `{"family", "answers", "verdicts": [true or false]}`: the keys of the cases, and its own verdict on every answer. It decides from the rules, without reading `solve.js`.
+
+**Check tool.** For a family whose `solve.js` exports `judge`: oracle and `judge` agree on every `accepts` entry, the belief answer, the extremes and, where the case has 2000 possible answers or fewer, on all of them, for the cases and for the seeds at levels 0 and 1. `accepts` entries are right, `belief` is wrong, and the limits on extremes and on the share of right answers hold.
+
+**Until lead B's code is on `main`,** `view.replay` stays out of `family.json`, because `check-view.mjs` rejects it. If it rejects `entry` in a strip as well, the family keeps `"view": null` and the check tool prints `PENDING: view`.

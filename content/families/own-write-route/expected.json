@@ -1,0 +1,13 @@
+{
+ "family": "own-write-route",
+ "answers": [
+  {"id":"own-some-behind","answer":["leader","c"],"rules":["K610","K611"],"need":52},
+  {"id":"own-exactly-at-write","answer":["leader","b","d"],"rules":["K610","K611"],"need":70},
+  {"id":"own-recent-but-behind","answer":["leader","c"],"rules":["K610","K611"],"need":90},
+  {"id":"own-seen-newer-than-write","answer":["leader","c","d"],"rules":["K610","K611","K612"],"need":64},
+  {"id":"own-only-leader","answer":["leader"],"rules":["K610","K611"],"need":39},
+  {"id":"own-all-copies","answer":["leader","b","c","d"],"rules":["K610","K611","K612"],"need":80},
+  {"id":"own-seen-older-than-write","answer":["leader","d"],"rules":["K610","K611","K612"],"need":61},
+  {"id":"own-four-followers","answer":["leader","c","e"],"rules":["K610","K611","K612"],"need":110}
+ ]
+}

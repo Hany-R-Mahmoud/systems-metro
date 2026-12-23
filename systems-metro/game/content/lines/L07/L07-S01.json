@@ -1,0 +1,60 @@
+{
+  "id": "L07-S01",
+  "card": {
+    "points": [
+      "A queue holds work between the part that sends it and the worker that does it, so the two need not run at the same speed.",
+      "A sender can leave a message while the worker is down. A direct call to a stopped worker simply fails.",
+      "Each second the worker takes up to its rate from what is waiting, and the rest stays in line.",
+      "A queue can have a size limit. When full, it drops its oldest message or turns the new one away, as it is set."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "sender",
+          "piece": "client",
+          "label": "Sender"
+        },
+        {
+          "id": "queue",
+          "piece": "queue",
+          "label": "Queue"
+        },
+        {
+          "id": "worker",
+          "piece": "worker",
+          "label": "Worker"
+        }
+      ],
+      "links": [
+        {
+          "from": "sender",
+          "to": "queue",
+          "label": "add"
+        },
+        {
+          "from": "queue",
+          "to": "worker",
+          "label": "take"
+        }
+      ]
+    },
+    "rules": [
+      "K701",
+      "K702",
+      "K703",
+      "K726"
+    ]
+  },
+  "steps": [
+    {
+      "family": "queue-spike",
+      "tag": "queue-spike",
+      "required": true
+    },
+    {
+      "family": "queue-outage",
+      "tag": "queue-outage",
+      "required": true
+    }
+  ]
+}

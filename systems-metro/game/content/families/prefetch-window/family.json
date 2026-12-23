@@ -1,0 +1,19 @@
+{
+ "family": "prefetch-window",
+ "template": "mark",
+ "rules": ["K718", "K719"],
+ "replay": "A seed varies the limit, the number of messages and the confirmations.",
+ "levels": "Every case has a confirmation that covers several messages and ends with nothing left in the queue.",
+ "view": {
+  "facts": [
+   { "label": "Unconfirmed limit", "value": "{$.limit}" },
+   { "label": "In the queue", "value": "M1 to M{$.total}" },
+   { "label": "New ones are sent", "value": "at once, oldest first" }
+  ],
+  "strips": [{ "label": "Confirmations, in order", "items": { "$each": "$.confirms", "item": {
+   "label": "$item.id",
+   "sub": { "$pick": "$item.all", "from": { "true": "and earlier", "false": "that one" } }
+  } } }],
+  "items": { "$each": { "$range": "$.total" }, "item": { "id": "M{$item}", "label": "M{$item}", "piece": "queue" } }
+ }
+}

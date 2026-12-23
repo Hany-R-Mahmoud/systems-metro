@@ -57,7 +57,7 @@ export function mountProgress(el, { t, store, curriculum, transfer, onMerged }) 
 
   const exportButton = button('export', t('progress.export', 'Export'), true);
   const code = h('textarea', {
-    class: 'sm-progress-code', id: 'sm-progress-code', readonly: '', rows: '4', spellcheck: 'false',
+    class: 'sm-progress-code', id: 'sm-progress-code', 'data-ga-action': 'code', readonly: '', rows: '4', spellcheck: 'false',
   });
   const copyButton = button('copy', t('progress.copy', 'Copy'));
   const exportStatus = live();
@@ -66,7 +66,7 @@ export function mountProgress(el, { t, store, curriculum, transfer, onMerged }) 
   codeBox.hidden = true;
 
   const paste = h('textarea', {
-    class: 'sm-progress-code', id: 'sm-progress-paste', rows: '4', spellcheck: 'false',
+    class: 'sm-progress-code', id: 'sm-progress-paste', 'data-ga-action': 'paste', rows: '4', spellcheck: 'false',
     autocomplete: 'off', autocapitalize: 'off',
   });
   const importButton = button('import', t('progress.import', 'Import'));

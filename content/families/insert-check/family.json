@@ -1,0 +1,16 @@
+{
+ "family": "insert-check",
+ "template": "mark",
+ "rules": ["K501", "K502"],
+ "replay": "A seed varies the ids, the orders already there, whether the customer may be empty, and the new rows.",
+ "levels": "Always a repeated customer, an empty customer and a new order id that is also a customer id.",
+ "view": {
+  "facts": [
+   { "label": "Customer ids", "value": "$.board.customers" },
+   { "label": "Orders now", "value": "$.board.orders" },
+   { "label": "Order id", "value": "primary key" },
+   { "label": "Order cust", "value": "$.board.cust" }
+  ],
+  "items": { "$each": "$.board.items", "item": { "id": "$item.id", "label": "$item.label" } }
+ }
+}

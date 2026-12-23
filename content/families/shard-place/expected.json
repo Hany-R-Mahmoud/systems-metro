@@ -1,0 +1,13 @@
+{
+ "family": "shard-place",
+ "answers": [
+  {"id":"place-inside-ranges","answer":{"parts":[{"k1":"s1","k2":"s3","k3":"s3","k4":"s3"},{"k1":"s3","k2":"s2","k3":"s1","k4":"s3"}]},"rules":["K613","K614","K616"]},
+  {"id":"place-on-range-end","answer":{"parts":[{"k1":"s1","k2":"s2","k3":"s3","k4":"s3","k5":"s3"},{"k1":"s3","k2":"s1","k3":"s2","k4":"s1","k5":"s3"}]},"rules":["K613","K614","K616"]},
+  {"id":"place-hash-by-key","answer":{"parts":[{"k1":"s2","k2":"s2","k3":"s2","k4":"s2"},{"k1":"s3","k2":"s1","k3":"s3","k4":"s1"}]},"rules":["K613","K614"]},
+  {"id":"place-four-shards","answer":{"parts":[{"k1":"s4","k2":"s4","k3":"s4","k4":"s1","k5":"s3"},{"k1":"s2","k2":"s3","k3":"s1","k4":"s4","k5":"s2"}]},"rules":["K613","K614","K616"]},
+  {"id":"place-newest-keys","answer":{"parts":[{"k1":"s3","k2":"s3","k3":"s3","k4":"s3"},{"k1":"s1","k2":"s2","k3":"s3","k4":"s2"}]},"rules":["K613","K614","K616"]},
+  {"id":"place-uneven","answer":{"parts":[{"k1":"s1","k2":"s1","k3":"s2","k4":"s2"},{"k1":"s2","k2":"s3","k3":"s1","k4":"s2"}]},"rules":["K613","K614"]},
+  {"id":"place-low-keys","answer":{"parts":[{"k1":"s1","k2":"s1","k3":"s1","k4":"s2","k5":"s3"},{"k1":"s3","k2":"s2","k3":"s1","k4":"s3","k5":"s2"}]},"rules":["K613","K614"]},
+  {"id":"place-hash-on-ends","answer":{"parts":[{"k1":"s2","k2":"s2","k3":"s2","k4":"s2","k5":"s1"},{"k1":"s1","k2":"s2","k3":"s2","k4":"s3","k5":"s3"}]},"rules":["K613","K614"]}
+ ]
+}

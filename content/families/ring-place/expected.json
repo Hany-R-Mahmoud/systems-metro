@@ -1,0 +1,14 @@
+{
+ "family": "ring-place",
+ "answers": [
+  {"id": "ring-join-plain", "answer": {"parts": [{"k10": "a", "k30": "b", "k60": "c", "k90": "a"}, {"k10": "a", "k30": "b", "k60": "d", "k90": "a"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-nearest-node", "answer": {"parts": [{"k5": "a", "k20": "b", "k40": "c", "k60": "c", "k80": "a"}, {"k5": "a", "k20": "b", "k40": "d", "k60": "c", "k80": "a"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-wraps-past-top", "answer": {"parts": [{"k90": "a", "k70": "a", "k10": "a", "k50": "c"}, {"k90": "a", "k70": "d", "k10": "a", "k50": "c"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-leave-plain", "answer": {"parts": [{"k5": "a", "k30": "b", "k50": "c", "k80": "a"}, {"k5": "a", "k30": "c", "k50": "c", "k80": "a"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-leave-top-node", "answer": {"parts": [{"k60": "c", "k95": "a", "k30": "b", "k10": "a"}, {"k60": "a", "k95": "a", "k30": "b", "k10": "a"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-join-below-lowest", "answer": {"parts": [{"k90": "a", "k5": "a", "k20": "a", "k40": "b"}, {"k90": "d", "k5": "d", "k20": "a", "k40": "b"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-join-new-top", "answer": {"parts": [{"k70": "a", "k95": "a", "k40": "c", "k88": "a"}, {"k70": "d", "k95": "a", "k40": "c", "k88": "d"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-leave-lowest", "answer": {"parts": [{"k80": "a", "k3": "a", "k20": "b", "k55": "c"}, {"k80": "b", "k3": "b", "k20": "b", "k55": "c"}]}, "rules": ["K617", "K618"]},
+  {"id": "ring-join-then-leave", "answer": {"parts": [{"k20": "b", "k45": "c", "k60": "c", "k85": "a"}, {"k20": "b", "k45": "d", "k60": "c", "k85": "a"}, {"k20": "d", "k45": "d", "k60": "c", "k85": "a"}]}, "rules": ["K617", "K618"]}
+ ]
+}

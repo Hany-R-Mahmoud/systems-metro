@@ -1,4 +1,5 @@
 import { make, button, heading, lineBand, lineColours } from '../card/card.js';
+import { stationMark, svg } from './map.js';
 
 // Shown once, after the line-complete card of the last line.
 export function mountNetwork(el, { t, total, frame, onMap }) {
@@ -26,7 +27,8 @@ export function mountLineEnd(el, { t, line, frame, total, doneLines, onMap }) {
 
   const rings = make('div', 'sm-lineend-rings');
   rings.setAttribute('aria-hidden', 'true');
-  rings.append(...line.stations.map(() => make('span', 'sm-lineend-ring')));
+  rings.append(...line.stations.map(() => svg('svg', { class: 'sm-lineend-ring', viewBox: '-15 -15 30 30' },
+    stationMark([0, 0], 14, 'done'))));
 
   const stations = t('lineend.stations', 'All {count} stations are done.').replace('{count}', line.stations.length);
   const lines = t('lineend.lines', '{done} of {total} lines complete.')

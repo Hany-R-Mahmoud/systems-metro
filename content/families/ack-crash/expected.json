@@ -1,0 +1,14 @@
+{
+ "family": "ack-crash",
+ "answers": [
+  {"id":"ac-01","answer":{"M1":"never","M2":"twice","M3":"once","M4":"once"},"rules":["K706","K707"]},
+  {"id":"ac-02-saved-id","answer":{"M1":"never","M2":"twice","M3":"once","M4":"once","M5":"once"},"rules":["K706","K707","K708"]},
+  {"id":"ac-03-boundary-after-both","answer":{"M1":"once","M2":"once","M3":"never","M4":"twice"},"rules":["K706","K707"]},
+  {"id":"ac-04-tempting-confirm-first-not-always-lost","answer":{"M1":"once","M2":"never","M3":"once","M4":"once"},"rules":["K706","K707"]},
+  {"id":"ac-05","answer":{"M1":"once","M2":"twice","M3":"once","M4":"once"},"rules":["K707","K708"]},
+  {"id":"ac-06","answer":{"M1":"once","M2":"once","M3":"twice","M4":"once","M5":"never"},"rules":["K706","K707"]},
+  {"id":"ac-07","answer":{"M1":"once","M2":"never","M3":"twice","M4":"once","M5":"once","M6":"once"},"rules":["K706","K707","K708"]},
+  {"id":"ac-08","answer":{"M1":"twice","M2":"once","M3":"twice","M4":"never","M5":"once"},"rules":["K706","K707"]},
+  {"id":"ac-09","answer":{"M1":"never","M2":"never","M3":"once","M4":"once"},"rules":["K706","K707","K708"]}
+ ]
+}

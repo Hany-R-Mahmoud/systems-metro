@@ -1,0 +1,40 @@
+{
+ "samples": [
+  {
+   "case": "engine-write-01",
+   "answer": {
+    "pages": 17,
+    "files": 3,
+    "left": 2
+   },
+   "correct": true
+  },
+  {
+   "case": "engine-write-ew-exact-fill",
+   "answer": {
+    "pages": 20,
+    "files": 4,
+    "left": 0
+   },
+   "correct": true
+  },
+  {
+   "case": "engine-write-ew-round-up",
+   "answer": {
+    "pages": 23,
+    "files": 4,
+    "left": 0
+   },
+   "correct": false
+  },
+  {
+   "case": "engine-write-01",
+   "answer": {
+    "pages": 3,
+    "files": 3,
+    "left": 2
+   },
+   "correct": false
+  }
+ ]
+}

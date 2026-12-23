@@ -51,6 +51,7 @@ export function mount(el, { view, case: c, onSubmit }) {
   meters.setAttribute('aria-label', 'Targets');
   const run = make('button', 'bul-run', root, 'Run');
   run.type = 'button';
+  run.dataset.gaAction = 'run';
   const live = make('p', 'bul-live', root);
   live.setAttribute('aria-live', 'polite');
 
@@ -71,9 +72,10 @@ export function mount(el, { view, case: c, onSubmit }) {
   });
 
   const stepper = make('div', 'bul-stepper');
-  const [minus, plus] = [['−', -1], ['+', 1]].map(([sign, dir]) => {
+  const [minus, plus] = [['−', -1, 'minus'], ['+', 1, 'plus']].map(([sign, dir, action]) => {
     const button = make('button', 'bul-step', stepper, sign);
     button.type = 'button';
+    button.dataset.gaAction = action;
     button.tabIndex = -1; // keyboard users change the focused part with arrows or + and -
     button.addEventListener('click', () => change(partOf.get(selected), dir));
     return button;
@@ -86,9 +88,9 @@ export function mount(el, { view, case: c, onSubmit }) {
     label: 'System diagram',
     onNode(id, event) {
       select(id);
-      // a click with no pointer is Enter or Space, which switches a toggle
+      // a trusted click with no pointer is Enter or Space, which switches a toggle; a scripted one only selects
       const part = partOf.get(id);
-      if (event.detail === 0 && part.kind === 'toggle') change(part, build[part.id] ? -1 : 1);
+      if (event.isTrusted && event.detail === 0 && part.kind === 'toggle') change(part, build[part.id] ? -1 : 1);
     },
   });
   area.append(stepper);
@@ -143,6 +145,9 @@ export function mount(el, { view, case: c, onSubmit }) {
     for (const [id, p] of partOf) {
       const node = board.nodeEl(id);
       const count = Number(build[p.id]);
+      // a locked control has no name, so a scripted player is never offered it
+      if (locked) delete node.dataset.gaAction;
+      else node.dataset.gaAction ??= `node:${id}`; // a name the board gave wins
       node.tabIndex = 0;
       node.setAttribute('aria-disabled', String(locked));
       node.setAttribute('aria-description', describe(p));
@@ -267,6 +272,7 @@ export function mount(el, { view, case: c, onSubmit }) {
     selected = null;
     root.classList.add('bul-locked');
     run.setAttribute('aria-disabled', 'true');
+    delete run.dataset.gaAction;
     paint();
   }
 

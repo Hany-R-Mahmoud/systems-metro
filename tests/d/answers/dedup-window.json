@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"dd-01","answer":["d5","d4","d2","d1"],"correct":true},
+  {"case":"dd-04-tempting-skip-does-not-renew","answer":["d1","d3","d5"],"correct":true},
+  {"case":"dd-01","answer":["d1","d2"],"correct":false},
+  {"case":"dd-04-tempting-skip-does-not-renew","answer":["d1","d5"],"correct":false}
+ ]
+}

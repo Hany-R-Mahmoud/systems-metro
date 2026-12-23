@@ -1,0 +1,18 @@
+{
+ "family": "demand-credit",
+ "template": "dial",
+ "rules": ["K716", "K717"],
+ "replay": "A seed varies the order and size of the asks and arrivals.",
+ "levels": "Eight to twelve events and a third dial for what was asked and not yet sent.",
+ "view": {
+  "facts": [
+   { "label": "At the start", "value": "nothing asked or ready" },
+   { "label": "Source sends", "value": "the moment it may" }
+  ],
+  "strips": [{ "label": "What happens, in order", "items": { "$each": "$.events", "item": {
+   "label": { "$pick": "$item.kind", "from": { "ask": "Asks {$item.n}", "ready": "Gets {$item.n}" } },
+   "sub": { "$pick": "$item.kind", "from": { "ask": "receiver", "ready": "source" } }
+  } } }],
+  "dials": { "$each": "$.dials", "item": { "id": "$item.id", "label": "$item.label", "min": 0, "max": 99, "step": 1, "start": "$item.start", "piece": "service" } }
+ }
+}

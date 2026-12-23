@@ -15,6 +15,7 @@
    { "id": "lfu", "label": "LFU drops" },
    { "id": "fifo", "label": "FIFO drops" }
   ],
+  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Safe"] },
   "bins": { "$each": "$.keys", "item": { "id": "$item", "label": "Key {$item}" } }
  }
 }

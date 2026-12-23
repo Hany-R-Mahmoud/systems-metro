@@ -1,0 +1,10 @@
+{
+ "L05-S02": {
+  "title": "Indexes",
+  "goal": "Count the pages an index reads against a full scan."
+ },
+ "L05-S08": {
+  "title": "Write-ahead log and recovery",
+  "goal": "Order what happens to a write when the power fails."
+ }
+}

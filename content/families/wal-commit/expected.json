@@ -1,0 +1,155 @@
+{
+ "family": "wal-commit",
+ "answers": [
+  {
+   "id": "wal-commit-01",
+   "answer": [
+    "change",
+    "flush",
+    "ok",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K527",
+    "K528"
+   ]
+  },
+  {
+   "id": "wal-commit-wc-saved-but-not-told",
+   "answer": [
+    "change",
+    "flush",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K527",
+    "K528"
+   ]
+  },
+  {
+   "id": "wal-commit-wc-told-so-safe",
+   "answer": [
+    "change",
+    "ok",
+    "crash",
+    "redo",
+    "old"
+   ],
+   "rules": [
+    "K529",
+    "K528"
+   ]
+  },
+  {
+   "id": "wal-commit-wc-page-forces-flush",
+   "answer": [
+    "change",
+    "ok",
+    "flush",
+    "page",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K529",
+    "K528",
+    "K526"
+   ]
+  },
+  {
+   "id": "wal-commit-05",
+   "answer": [
+    "change",
+    "flush",
+    "page",
+    "ok",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K527",
+    "K528",
+    "K526"
+   ]
+  },
+  {
+   "id": "wal-commit-06",
+   "answer": [
+    "change",
+    "crash",
+    "redo",
+    "old"
+   ],
+   "rules": [
+    "K527",
+    "K528"
+   ]
+  },
+  {
+   "id": "wal-commit-07",
+   "answer": [
+    "change",
+    "ok",
+    "flush",
+    "page",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K529",
+    "K528"
+   ]
+  },
+  {
+   "id": "wal-commit-08",
+   "answer": [
+    "change",
+    "crash",
+    "redo",
+    "old"
+   ],
+   "rules": [
+    "K529",
+    "K528"
+   ]
+  },
+  {
+   "id": "wal-commit-09",
+   "answer": [
+    "change",
+    "flush",
+    "page",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K527",
+    "K528",
+    "K526"
+   ]
+  },
+  {
+   "id": "wal-commit-10",
+   "answer": [
+    "change",
+    "ok",
+    "flush",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "rules": [
+    "K529",
+    "K528"
+   ]
+  }
+ ]
+}
