@@ -38,8 +38,9 @@ export function judge(c, answer) {
   const asAsked = (name, failed) => `Outage ${name}, ${failed} failed requests: objective ${word(met(c, at, failed))}, as asked.`;
   const why = (name, failed) => {
     const isMet = met(c, at, failed);
-    if (budgetTimes(c, at) === failed * 10000) return `Outage ${name} uses exactly the budget, ${budget} requests: objective ${word(isMet)}.`;
-    return `Outage ${name} fails ${failed} requests, ${isMet ? 'within' : 'over'} the budget of ${budget}: objective ${word(isMet)}.`;
+    const end = `objective ${word(isMet)}. The ask was ${word(!isMet)}.`;
+    if (budgetTimes(c, at) === failed * 10000) return `Outage ${name} uses the whole budget, ${budget} requests: ${end}`;
+    return `Outage ${name} fails ${failed} requests, budget ${budget}: ${end}`;
   };
   // A fails fewer requests than B, so at most one of the two goes wrong; its note comes last.
   const notes = !aFits ? [asAsked('B', c.mustBreak), why('A', c.mustFit)]

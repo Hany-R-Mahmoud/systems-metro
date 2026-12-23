@@ -59,9 +59,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
-- `1cf046a` (branch `d/L09`) sent as MERGE READY: `e0b0e7a` plus the oracle input fix. Full check 0 failures.
-- Cause of the ETIMEDOUT stalls: a piped stdin sometimes never reached its end (5 of 5,000 calls; 0 of 5,000 from a file). `tests/d/check.mjs` now gives the input from a file.
-- On `lead/d-content` for the last piece: five phone findings (L02-S04, L03-S03, L07-S05), L08-S06 replay marks, the replay-against-verdict test, goals of L06-S09 and L13-S05.
-- Running: every replay mark of every cause family against its goal (`docs/worker-notes/d-marks.md`, worktree `d-content-L04`).
+- `85c9920` is on `main` (`f7d2c64`): every replay mark checked against its goal, three contradicting replays fixed, phone findings, goals of L06-S09 and L13-S05.
+- Done here, for the last piece: lead A's points on L10-S03 (the ruling says what was asked), L10-S05 (the alert rule K1016 comes first, and the ruling says why the alert never fired) and L09-S07 (the card names the Build Under Load model).
+- Lead A's point 1, not started, owner decides: 149 call steps (149 families; 120 in lines 1 to 10, 29 in lines 11 and 12) give the same ruling text for right and wrong. The shell already shows `notes` from any `judge` (`play-host.js`), so no template change is needed.
 - Waiting for the dispatcher to confirm lead B's merges: `room` in `prefetch-window-cause`, `view.replay.out` in `page-next-cause`, first frame of `ring-place-cause`; later `total` in the `mark` view for `offset-resume-cause` (remove both `max`, add `'total': '$.limits.saves'`).
+- Also open: anything from lead A's second look, at the replays whose marks changed.
 - Then: merge `main`, one full check (`.logs/full.sh`), MERGE READY, `DONE: D`.
