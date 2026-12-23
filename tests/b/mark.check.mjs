@@ -1,7 +1,11 @@
 // Mount check of the mark template. SHOTS=<dir> also writes screenshots.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
+import { checkView } from './check-view.mjs';
 import { SIZES, expectedAnswer, getAnswer, leftovers, openDev, pageScroll, readResult, setAnswer, smallTargets, submit } from './mount.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -227,6 +231,164 @@ for (const size of Object.keys(SIZES)) {
         await shot(`${c}-3-reveal`);
       }
       assert.deepEqual(await leftovers(page), []);
+      assert.deepEqual(dev.errors, []);
+    } finally { await dev.close(); }
+  });
+}
+
+// ---- cause steps (docs/template-views.md section 9) and what only a real play shows
+
+// page.html judges with `solve` alone: mount again with the fixture's own judge, accepts and replay
+const playCause = (page, id) => page.evaluate(async (caseId) => {
+  const src = '/systems-metro/game/src/play';
+  const [{ mount }, { judge }, module, file] = await Promise.all([
+    import(`${src}/mark/index.js`), import(`${src}/answer.js`),
+    import('/tests/b/views/lru-evict-cause.solve.js'), fetch('/tests/b/views/lru-evict-cause.json').then((r) => r.json()),
+  ]);
+  const c = file.cases.find((x) => x.id === caseId);
+  const family = { family: file.family, template: file.template, view: file.view };
+  const dev = window.__dev;
+  dev.handle.destroy();
+  dev.verdict = null;
+  dev.ended = null;
+  dev.handle = mount(document.getElementById('host'), {
+    family,
+    view: file.view,
+    case: c,
+    async onSubmit(answer) {
+      dev.verdict = judge({ family, module, case: c, answer });
+      dev.ended = await dev.handle.replay(module.replay(c, answer));
+      if (dev.ended.ended) dev.handle.reveal(dev.verdict.expected, dev.verdict);
+    },
+  });
+}, id);
+
+test('check-view takes the cause family without expect, and reports an entry judge calls wrong', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'sm-cause-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = JSON.parse(await readFile(new URL('./views/lru-evict-cause.json', import.meta.url), 'utf8'));
+  const solve = await readFile(new URL('./views/lru-evict-cause.solve.js', import.meta.url), 'utf8');
+  await writeFile(join(dir, 'family.json'), JSON.stringify(file));
+  await writeFile(join(dir, 'cases.json'), JSON.stringify({ cases: file.cases }));
+  await writeFile(join(dir, 'solve.js'), solve);
+  assert.deepEqual(await checkView(dir), []);
+  // a second folder, because a module is imported once
+  const bad = join(dir, 'bad');
+  await mkdir(bad);
+  await writeFile(join(bad, 'family.json'), JSON.stringify(file));
+  await writeFile(join(bad, 'cases.json'), JSON.stringify({ cases: [file.cases[0]] }));
+  await writeFile(join(bad, 'solve.js'), solve.replace('export function accepts(c) {', "export function accepts() { return [{ parts: [['B']] }, { parts: [['Q']] }]; }\nfunction unused(c) {"));
+  const problems = (await checkView(bad)).join('\n');
+  assert.match(problems, /accepts 1: judge calls it wrong/);
+  assert.match(problems, /accepts 2.*unknown item "Q"/);
+});
+
+// the replay is stepped on a paused clock, so a busy machine can't end it before it is read
+const holdClock = async (page) => {
+  await page.clock.install();
+  await page.reload();
+  await page.waitForFunction(() => window.__dev?.handle);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+};
+const stepUntilLeft = async (page, n) => {
+  while ((await page.locator('.sm-replay-pair.is-landed').count()) < n) await page.getByRole('button', { name: 'Step' }).click();
+  // real time, for the drop to finish
+  await new Promise((done) => setTimeout(done, 600));
+};
+
+for (const size of Object.keys(SIZES)) {
+  test(`cause step by pointer and keyboard, ${size}`, async () => {
+    const dev = await openDev({ t: 'mark', f: 'lru-evict-cause', size });
+    const { page } = dev;
+    const places = () => page.locator('#host .sm-play-strip-item').allTextContents();
+    const shot = (name) => SHOTS && page.screenshot({ path: `${SHOTS}/cause-${name}-${size}.png` });
+    const finish = async () => {
+      await page.getByRole('button', { name: 'Next' }).click();
+      await page.waitForFunction(() => window.__dev.ended);
+      return page.evaluate(() => window.__dev.verdict.correct);
+    };
+    try {
+      for (const [keys, right] of [[['A'], true], [['A', 'A'], true], [['A', 'C'], true], [['C', 'A'], true], [[], false], [['B'], false]]) {
+        await playCause(page, 'cause-01');
+        for (const id of keys) await page.click(`#host [data-src="${id}"]`);
+        await page.click('#host .sm-play-run');
+        assert.equal(await finish(), right, `pointer ${keys}`);
+        assert.equal(await page.locator('.sm-play-verdict').textContent(), right ? 'Right' : 'Wrong');
+
+        await playCause(page, 'cause-01');
+        for (const id of keys) {
+          await page.focus('#host [data-src][tabindex="0"]');
+          await page.keyboard.press('Home');
+          for (let i = 0; i < 'ABC'.indexOf(id); i += 1) await page.keyboard.press('ArrowRight');
+          await page.keyboard.press('Enter');
+        }
+        await page.focus('#host .sm-play-run');
+        await page.keyboard.press('Enter');
+        assert.equal(await finish(), right, `keyboard ${keys}`);
+      }
+
+      // open places fill live, and the replay names the key that had to leave
+      await holdClock(page);
+      await playCause(page, 'cause-01');
+      await page.clock.pauseAt(Date.now() + 60_000);
+      assert.deepEqual(await places(), ['A', 'B', 'C', 'open place', 'open place', 'D']);
+      await shot('1-start');
+      await page.click('#host [data-src="C"]');
+      assert.deepEqual(await places(), ['A', 'B', 'C', 'C', 'open place', 'D']);
+      await page.click('#host [data-src="A"]');
+      assert.deepEqual(await places(), ['A', 'B', 'C', 'C', 'A', 'D']);
+      assert.equal(await page.locator('#host .sm-play-strip-item.is-open').count(), 0);
+      await shot('2-two');
+      await page.click('#host .sm-play-run');
+      await stepUntilLeft(page, 1);
+      await shot('3-leaves');
+      assert.deepEqual(await page.locator('.sm-replay-pair.is-landed .sm-replay-tile').allTextContents(), ['B', 'B']);
+      assert.equal(await page.locator('#host .sm-play-strip-item.is-lit').textContent(), 'D');
+      assert.deepEqual(await pageScroll(page), []);
+      await page.clock.runFor(2000);
+      assert.equal(await page.locator('.sm-replay').count(), 0);
+      await shot('4-reveal');
+      assert.deepEqual(await smallTargets(page), []);
+      assert.deepEqual(await pageScroll(page), []);
+      assert.deepEqual(dev.errors, []);
+    } finally { await dev.close(); }
+  });
+
+  test(`a card dragged out of a tray leaves focus on a button, ${size}`, async () => {
+    const dev = await openDev({ t: 'mark', f: 'lru-evict', c: 'lru-02', size });
+    const { page } = dev;
+    try {
+      await page.click('#host [data-src="B"]');
+      const centre = async (selector) => {
+        const box = await page.locator(selector).boundingBox();
+        return [box.x + box.width / 2, box.y + box.height / 2];
+      };
+      const from = await centre('#host [data-in="0:0"]');
+      const sources = await page.locator('#host .sm-mark-sources').boundingBox();
+      await page.mouse.move(...from);
+      await page.mouse.down();
+      await page.mouse.move(sources.x + 4, sources.y + 4, { steps: 8 });
+      await page.mouse.up();
+      assert.equal(await page.locator('#host [data-in]').count(), 0);
+      assert.equal(await page.evaluate(() => document.activeElement.matches('#host button')), true);
+      assert.equal(await page.locator('#host .sm-play-target').count(), 0);
+      assert.deepEqual(dev.errors, []);
+    } finally { await dev.close(); }
+  });
+
+  test(`replay with several keys leaving (lru-06), ${size}`, async () => {
+    const dev = await openDev({ t: 'mark', f: 'lru-evict', c: 'lru-06', size, replay: true });
+    const { page } = dev;
+    try {
+      await holdClock(page);
+      await page.clock.pauseAt(Date.now() + 60_000);
+      await setAnswer(page, { parts: [['A', 'B']] });
+      await submit(page);
+      await stepUntilLeft(page, 5);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/lru06-leaves-${size}.png` });
+      const pairs = await page.locator('.sm-replay-pair').evaluateAll((els) => els.map((el) => [...el.querySelectorAll('.sm-replay-tile')].map((x) => x.textContent).join(' ')));
+      assert.deepEqual(pairs, ['A A', 'B B', 'C none', 'D none', 'A none']);
+      assert.deepEqual(await pageScroll(page), []);
       assert.deepEqual(dev.errors, []);
     } finally { await dev.close(); }
   });

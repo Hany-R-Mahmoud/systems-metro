@@ -315,19 +315,16 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
     reveal(expected, result) {
       lock();
-      const key = expected === undefined ? undefined : plain(expected);
-      const want = wrapped ? key?.parts?.[0] : key;
+      if (expected === undefined) return frame.judged(result);
+      const key = plain(expected);
+      const want = wrapped ? key.parts[0] : key;
       for (const d of dials) {
-        const mine = answerOf(d, d.value);
-        // a family's own judge may give verdicts only
-        const right = want ? Math.abs(Number(mine) - Number(want[d.id])) <= 1e-9 : (result?.parts?.[0] ?? result?.correct);
-        if (right === undefined) continue;
+        const right = Math.abs(Number(answerOf(d, d.value)) - Number(want[d.id])) <= 1e-9;
         d.verdict.replaceChildren(markIcon(right));
-        d.note.textContent = !right && want ? text('dial.answer', { value: withUnit(d, want[d.id]) }) : '';
+        d.note.textContent = right ? '' : text('dial.answer', { value: withUnit(d, want[d.id]) });
       }
-      const now = frame.getFlags();
-      const flags = key?.flags ?? (result?.flags && Object.fromEntries(Object.entries(result.flags).map(([id, ok]) => [id, ok === now[id]])));
-      frame.markFlags(flags);
+      frame.markFlags(key.flags);
+      return undefined;
     },
   };
 }

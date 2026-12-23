@@ -44,7 +44,6 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   let trail = parts.map(() => []); // ids in the order they were put away, for Backspace
   let part = 0;
   let keys = null; // the right bins, once revealed
-  let verdict = null; // one mark per part, when reveal gets no key
   let locked = false;
   let settling = null;
   let mover = null;
@@ -113,7 +112,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       fill(box.inside, here);
     }
     const waiting = now.filter((i) => placed[part][i.id] === undefined).map((i) => i.el);
-    const extra = verdict ? [verdict[part]] : !locked && waiting.length < now.length ? [home] : [];
+    const extra = !locked && waiting.length < now.length ? [home] : [];
     fill(tray, [...waiting, ...extra]);
     tray.hidden = !tray.children.length;
     parts.forEach((_, i) => frame.setPartDone(i, full(i)));
@@ -183,7 +182,6 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     locked = true;
     settling = null;
     root.classList.add('is-locked');
-    for (const item of items.flat()) item.el.classList.remove('sm-play-source');
     frame.lock();
     draw();
     mover.refresh();
@@ -215,27 +213,18 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
     reveal(expected, result) {
       lock();
+      if (expected === undefined) return frame.judged(result);
       const key = plain(expected);
-      if (key === undefined) {
-        // a family with its own judge may give no key: one mark for each part and switch
-        verdict = parts.map((_, i) => {
-          const line = make('p', 'sm-sort-verdict');
-          line.append(markIcon(Boolean(result?.parts?.[i] ?? result?.correct)));
-          return line;
-        });
-        const on = frame.getFlags();
-        frame.markFlags(Object.fromEntries(Object.entries(result?.flags ?? {}).map(([id, ok]) => [id, ok ? on[id] : !on[id]])));
-      } else {
-        keys = wrapped ? key.parts : [key];
-        // open on a part that has something wrong, so the player sees it
-        const wrong = lists.findIndex((list, p) => list.some((i) => placed[p][i.id] !== keys[p]?.[i.id]));
-        if (wrong >= 0) {
-          part = wrong;
-          frame.setPart(wrong);
-        }
-        frame.markFlags(key.flags);
+      keys = wrapped ? key.parts : [key];
+      // open on a part that has something wrong, so the player sees it
+      const wrong = lists.findIndex((list, p) => list.some((i) => placed[p][i.id] !== keys[p]?.[i.id]));
+      if (wrong >= 0) {
+        part = wrong;
+        frame.setPart(wrong);
       }
+      frame.markFlags(key.flags);
       draw();
+      return undefined;
     },
   };
 }

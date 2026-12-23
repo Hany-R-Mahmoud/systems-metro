@@ -38,3 +38,24 @@ test('gold views pass, broken views and station cards are reported', async () =>
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('a family with replay() needs view.replay', async () => {
+  for (const [name, withField] of [['without', false], ['with', true]]) {
+    // a folder each, because a module is imported once
+    const dir = await mkdtemp(join(tmpdir(), `sm-view-${name}-`));
+    try {
+      const file = await view('lru-evict');
+      if (!withField) delete file.view.replay;
+      await writeFile(join(dir, 'family.json'), JSON.stringify(file));
+      await writeFile(join(dir, 'cases.json'), JSON.stringify({ cases: [{ id: 'x', capacity: 2, accesses: ['A', 'B', 'C'] }] }));
+      await writeFile(join(dir, 'solve.js'), `export const solve = () => ({ evicted: ['A'] });
+export const replay = () => [{ ${withField ? "holds: ['A'], " : 'board: {}, '}note: 'ok' }];
+`);
+      const problems = await checkView(dir);
+      if (withField) assert.deepEqual(problems, []);
+      else assert.ok(problems.some((p) => /^lru-evict: .*add view\.replay as in section 8 of docs\/template-views\.md$/.test(p)), problems.join('\n'));
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }
+});

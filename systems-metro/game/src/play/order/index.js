@@ -352,7 +352,11 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     submit,
     lock,
     replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
-    reveal(expected) {
+    reveal(expected, result) {
+      if (expected === undefined) {
+        lock();
+        return frame.judged(result);
+      }
       key = (wrapped ? expected.parts : [expected]).map((e, i) => markPart(placed[i], e));
       lock();
       const wrong = key.findIndex((k) => !k.ok);
@@ -361,10 +365,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       buildTray();
       draw();
       if (expected.flags) frame.markFlags(plain(expected.flags));
-      root.querySelectorAll('.sm-play-stop').forEach((stop, i) => {
-        stop.querySelector('.sm-play-mark')?.remove();
-        stop.append(markIcon(key[i].ok));
-      });
+      frame.markParts(key.map((k) => k.ok));
+      return undefined;
     },
   };
 }

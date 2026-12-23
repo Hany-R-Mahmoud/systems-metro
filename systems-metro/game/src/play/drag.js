@@ -45,15 +45,21 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     }
   }
 
+  let painted = []; // every element that may carry a class of ours
   function paint() {
-    for (const { id, el, external } of sources()) {
+    const from = sources();
+    const to = targets();
+    // one that left the lists loses its classes
+    for (const el of painted) el.classList.remove('sm-play-source', 'sm-play-target', 'sm-play-picked');
+    painted = [...from, ...to].map((x) => x.el);
+    for (const { id, el, external } of from) {
       el.classList.add('sm-play-source');
       el.classList.toggle('sm-play-picked', id === held);
       if (external) continue;
       if (id === held) el.setAttribute('aria-pressed', 'true');
       else el.removeAttribute('aria-pressed');
     }
-    for (const { el } of targets()) el.classList.toggle('sm-play-target', held !== null);
+    for (const { el } of to) el.classList.toggle('sm-play-target', held !== null);
   }
 
   function setHeld(id) {
@@ -80,8 +86,14 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     // the template may have redrawn: never leave focus lost
     let next = document.activeElement;
     if (hadFocus && !(next && next !== document.body && root.contains(next))) {
-      next = (targets().find((t) => t.id === targetId) ?? sources().find((s) => s.id === sourceId) ?? sources()[0] ?? targets()[0])?.el;
-      next?.focus();
+      const at = targets().find((t) => t.id === targetId)?.el;
+      const rest = [...sources().filter((s) => s.id === sourceId), ...sources(), ...targets()].map((x) => x.el);
+      // a tray often takes no focus itself: then what is in it, then where the piece came from
+      for (const el of [at, at?.querySelector('button:not(:disabled)'), ...rest]) {
+        el?.focus();
+        next = document.activeElement;
+        if (next === el) break;
+      }
     }
     roving(next);
     paint();
@@ -216,7 +228,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       abort.abort();
       held = null;
       paint();
-      for (const { el } of sources()) el.classList.remove('sm-play-source');
+      for (const el of painted) el.classList.remove('sm-play-source');
     },
   };
 }

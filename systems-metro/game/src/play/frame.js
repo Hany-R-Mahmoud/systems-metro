@@ -1,7 +1,9 @@
 // The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
 import { pieceSvg } from '../icons/pieces.js';
 import { checkFrames, playReplay } from './replay.js';
-import { text } from './strings.js';
+import { addStrings, text } from './strings.js';
+
+addStrings({ 'play.openPlace': 'open place' });
 
 const el = (tag, className, content) => {
   const node = document.createElement(tag);
@@ -52,6 +54,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   }
 
   const stripItems = []; // per strip, its items in order
+  const places = []; // open places: they show what stands n-th in a tray
   for (const strip of bound.strips ?? []) {
     const box = el('div', 'sm-play-strip');
     const list = el('ol', 'sm-play-strip-items');
@@ -59,12 +62,23 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     for (const entry of strip.items) {
       const item = el('li', 'sm-play-strip-item', entry.label);
       if (entry.sub !== undefined) item.append(el('small', '', entry.sub));
+      if (entry.entry !== undefined) places.push({ item, part: entry.part ?? 0, n: entry.entry, rest: [...item.childNodes].filter((x) => x.nodeName === 'SMALL') });
       list.append(item);
     }
     stripItems.push([...list.children]);
     box.append(el('span', 'sm-play-strip-label', strip.label), list);
     head.append(box);
   }
+
+  /** @param {(part: number, n: number) => string | undefined} nameAt what stands n-th in a tray */
+  function fillPlaces(nameAt) {
+    for (const { item, part, n, rest } of places) {
+      const name = nameAt(part, n);
+      item.classList.toggle('is-open', name === undefined);
+      item.replaceChildren(name === undefined ? el('span', 'sm-play-sr', text('play.openPlace')) : String(name), ...rest);
+    }
+  }
+  fillPlaces(() => undefined);
 
   const parts = bound.parts ?? [];
   const stops = [];
@@ -87,7 +101,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       if (i === current) stop.setAttribute('aria-current', 'step');
       else stop.removeAttribute('aria-current');
       stop.tabIndex = i === current ? 0 : -1;
-      stop.firstChild.textContent = done[i] ? '✓' : String(i + 1);
+      stop.firstChild.textContent = done[i] && !(i in judgedParts) ? '✓' : String(i + 1);
     });
     if (stops.length) partName.textContent = parts[current].label ?? '';
   }
@@ -227,6 +241,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     },
     lock,
     markParts,
+    fillPlaces,
     /** For a result without `expected`: marks `result.parts` and `result.flags`, else one tick or cross on the whole answer. */
     judged(result = {}) {
       lock();
@@ -237,7 +252,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         toggle.querySelector('.sm-play-mark')?.remove();
         if (result.flags && id in result.flags) toggle.append(markIcon(result.flags[id]));
       }
-      if (onStops || onFlags) return;
+      if (onStops || (onFlags && !result.parts)) return;
       side.querySelector('.sm-play-verdict')?.remove();
       const verdict = el('p', 'sm-play-verdict');
       verdict.append(markIcon(Boolean(result.correct)), el('span', '', text(result.correct ? 'play.right' : 'play.wrong')));
