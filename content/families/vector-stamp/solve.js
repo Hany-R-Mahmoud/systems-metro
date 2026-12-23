@@ -1,5 +1,5 @@
 const ASK = 'Set the vector clock of each of the two events.';
-const PROCS = ['P', 'Q', 'R'];
+const PROCS = ['Dam', 'Mill', 'Pier'];
 
 function mulberry32(a) {
   return () => {
@@ -38,7 +38,7 @@ export function board(c) {
     facts: c.via ? [{ label: `${c.from}'s message has`, value: show(tick(c.clocks[c.from], c.from)) }, ...holds] : holds,
     strip: steps.map((label) => ({ label })),
     // A dial whose answer is 0 starts at 1.
-    dials: Object.entries(solve(c).answer).map(([id, n]) => ({ id, label: `${names[id[0]]}: ${id[2]} count`, start: n ? 0 : 1 })),
+    dials: Object.entries(solve(c).answer).map(([id, n]) => ({ id, label: `${names[id[0]]}: ${id.slice(2)} count`, start: n ? 0 : 1 })),
   };
 }
 

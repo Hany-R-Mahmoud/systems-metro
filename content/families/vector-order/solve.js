@@ -43,6 +43,11 @@ export function generate(seed, tag = 'vector-order', level = 0) {
       if (level !== 1) high[down] = low[down] + 1 + int(2);
       [low[at], high[at]] = [high[at], low[at]];
     }
+    // Every event counts itself, so no event's vector is all zeros.
+    if (low.every((n) => n === 0)) {
+      low[up]++;
+      high[up]++;
+    }
     const swap = kind === 'b-first' || (kind === 'concurrent' && int(2));
     return swap ? { a: high, b: low } : { a: low, b: high };
   };

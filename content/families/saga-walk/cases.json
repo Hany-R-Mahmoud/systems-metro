@@ -10,20 +10,20 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "stock",
-    "pay"
+    "gallery",
+    "insurer",
+    "courier"
    ],
    "pivot": null,
    "fail": {
-    "at": "pay",
+    "at": "courier",
     "tries": 0
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Payments: refused"
+      "value": "Courier: refused"
      },
      {
       "label": "In this game",
@@ -35,13 +35,13 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Stock"
+        "label": "Insurer"
        },
        {
-        "label": "Payments"
+        "label": "Courier"
        }
       ]
      }
@@ -53,33 +53,33 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      }
     ]
    }
@@ -93,21 +93,21 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "stock",
-    "pay",
-    "ship"
+    "gallery",
+    "insurer",
+    "courier",
+    "guard"
    ],
-   "pivot": "pay",
+   "pivot": "courier",
    "fail": {
-    "at": "pay",
+    "at": "courier",
     "tries": 0
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Payments: refused"
+      "value": "Courier: refused"
      },
      {
       "label": "In this game",
@@ -119,17 +119,17 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Stock"
+        "label": "Insurer"
        },
        {
-        "label": "Payments",
+        "label": "Courier",
         "sub": "no way back"
        },
        {
-        "label": "Shipping"
+        "label": "Guard"
        }
       ]
      }
@@ -141,42 +141,42 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      }
     ]
    },
@@ -190,21 +190,21 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "stock",
-    "pay",
-    "ship"
+    "gallery",
+    "insurer",
+    "courier",
+    "guard"
    ],
-   "pivot": "pay",
+   "pivot": "courier",
    "fail": {
-    "at": "ship",
+    "at": "guard",
     "tries": 1
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Shipping: refused once, then works"
+      "value": "Guard: refused once, then works"
      },
      {
       "label": "In this game",
@@ -216,17 +216,17 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Stock"
+        "label": "Insurer"
        },
        {
-        "label": "Payments",
+        "label": "Courier",
         "sub": "no way back"
        },
        {
-        "label": "Shipping"
+        "label": "Guard"
        }
       ]
      }
@@ -238,42 +238,42 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      }
     ]
    },
@@ -287,22 +287,22 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "stock",
-    "pay",
-    "ship",
-    "email"
+    "gallery",
+    "insurer",
+    "courier",
+    "guard",
+    "catalog"
    ],
-   "pivot": "stock",
+   "pivot": "insurer",
    "fail": {
-    "at": "ship",
+    "at": "guard",
     "tries": 2
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Shipping: refused twice, then works"
+      "value": "Guard: refused twice, then works"
      },
      {
       "label": "In this game",
@@ -314,20 +314,20 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Stock",
+        "label": "Insurer",
         "sub": "no way back"
        },
        {
-        "label": "Payments"
+        "label": "Courier"
        },
        {
-        "label": "Shipping"
+        "label": "Guard"
        },
        {
-        "label": "Email"
+        "label": "Catalog"
        }
       ]
      }
@@ -339,51 +339,51 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      },
      {
-      "id": "email",
+      "id": "catalog",
       "piece": "service",
-      "label": "Email"
+      "label": "Catalog"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      },
      {
       "from": "saga",
-      "to": "email"
+      "to": "catalog"
      }
     ]
    },
@@ -398,21 +398,21 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "pay",
-    "ship",
-    "email"
+    "gallery",
+    "courier",
+    "guard",
+    "catalog"
    ],
-   "pivot": "ship",
+   "pivot": "guard",
    "fail": {
-    "at": "pay",
+    "at": "courier",
     "tries": 0
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Payments: refused"
+      "value": "Courier: refused"
      },
      {
       "label": "In this game",
@@ -424,17 +424,17 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Payments"
+        "label": "Courier"
        },
        {
-        "label": "Shipping",
+        "label": "Guard",
         "sub": "no way back"
        },
        {
-        "label": "Email"
+        "label": "Catalog"
        }
       ]
      }
@@ -446,42 +446,42 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      },
      {
-      "id": "email",
+      "id": "catalog",
       "piece": "service",
-      "label": "Email"
+      "label": "Catalog"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      },
      {
       "from": "saga",
-      "to": "email"
+      "to": "catalog"
      }
     ]
    },
@@ -496,20 +496,20 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "stock",
-    "pay",
-    "ship"
+    "insurer",
+    "courier",
+    "guard"
    ],
    "pivot": null,
    "fail": {
-    "at": "ship",
+    "at": "guard",
     "tries": 0
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Shipping: refused"
+      "value": "Guard: refused"
      },
      {
       "label": "In this game",
@@ -521,13 +521,13 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Stock"
+        "label": "Insurer"
        },
        {
-        "label": "Payments"
+        "label": "Courier"
        },
        {
-        "label": "Shipping"
+        "label": "Guard"
        }
       ]
      }
@@ -539,33 +539,33 @@
       "label": "Coordinator"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      }
     ]
    },
@@ -580,22 +580,22 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "stock",
-    "pay",
-    "ship",
-    "email"
+    "gallery",
+    "insurer",
+    "courier",
+    "guard",
+    "catalog"
    ],
    "pivot": null,
    "fail": {
-    "at": "ship",
+    "at": "guard",
     "tries": 0
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Shipping: refused"
+      "value": "Guard: refused"
      },
      {
       "label": "In this game",
@@ -607,19 +607,19 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Stock"
+        "label": "Insurer"
        },
        {
-        "label": "Payments"
+        "label": "Courier"
        },
        {
-        "label": "Shipping"
+        "label": "Guard"
        },
        {
-        "label": "Email"
+        "label": "Catalog"
        }
       ]
      }
@@ -631,51 +631,51 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      },
      {
-      "id": "email",
+      "id": "catalog",
       "piece": "service",
-      "label": "Email"
+      "label": "Catalog"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      },
      {
       "from": "saga",
-      "to": "email"
+      "to": "catalog"
      }
     ]
    },
@@ -689,20 +689,20 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "pay",
-    "email"
+    "gallery",
+    "courier",
+    "catalog"
    ],
-   "pivot": "pay",
+   "pivot": "courier",
    "fail": {
-    "at": "email",
+    "at": "catalog",
     "tries": 1
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Email: refused once, then works"
+      "value": "Catalog: refused once, then works"
      },
      {
       "label": "In this game",
@@ -714,14 +714,14 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Payments",
+        "label": "Courier",
         "sub": "no way back"
        },
        {
-        "label": "Email"
+        "label": "Catalog"
        }
       ]
      }
@@ -733,33 +733,33 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "email",
+      "id": "catalog",
       "piece": "service",
-      "label": "Email"
+      "label": "Catalog"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "email"
+      "to": "catalog"
      }
     ]
    },
@@ -774,22 +774,22 @@
    ],
    "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
    "steps": [
-    "order",
-    "stock",
-    "pay",
-    "ship",
-    "email"
+    "gallery",
+    "insurer",
+    "courier",
+    "guard",
+    "catalog"
    ],
-   "pivot": "ship",
+   "pivot": "guard",
    "fail": {
-    "at": "pay",
+    "at": "courier",
     "tries": 0
    },
    "board": {
     "facts": [
      {
       "label": "Fails",
-      "value": "Payments: refused"
+      "value": "Courier: refused"
      },
      {
       "label": "In this game",
@@ -801,20 +801,20 @@
       "label": "Steps, in order",
       "items": [
        {
-        "label": "Orders"
+        "label": "Gallery"
        },
        {
-        "label": "Stock"
+        "label": "Insurer"
        },
        {
-        "label": "Payments"
+        "label": "Courier"
        },
        {
-        "label": "Shipping",
+        "label": "Guard",
         "sub": "no way back"
        },
        {
-        "label": "Email"
+        "label": "Catalog"
        }
       ]
      }
@@ -826,51 +826,51 @@
       "label": "Coordinator"
      },
      {
-      "id": "order",
+      "id": "gallery",
       "piece": "service",
-      "label": "Orders"
+      "label": "Gallery"
      },
      {
-      "id": "stock",
+      "id": "insurer",
       "piece": "service",
-      "label": "Stock"
+      "label": "Insurer"
      },
      {
-      "id": "pay",
+      "id": "courier",
       "piece": "service",
-      "label": "Payments"
+      "label": "Courier"
      },
      {
-      "id": "ship",
+      "id": "guard",
       "piece": "service",
-      "label": "Shipping"
+      "label": "Guard"
      },
      {
-      "id": "email",
+      "id": "catalog",
       "piece": "service",
-      "label": "Email"
+      "label": "Catalog"
      }
     ],
     "links": [
      {
       "from": "saga",
-      "to": "order"
+      "to": "gallery"
      },
      {
       "from": "saga",
-      "to": "stock"
+      "to": "insurer"
      },
      {
       "from": "saga",
-      "to": "pay"
+      "to": "courier"
      },
      {
       "from": "saga",
-      "to": "ship"
+      "to": "guard"
      },
      {
       "from": "saga",
-      "to": "email"
+      "to": "catalog"
      }
     ]
    },

@@ -126,7 +126,8 @@
    "tag": "commit-paths",
    "rules": [
     "K824",
-    "K825"
+    "K825",
+    "K830"
    ],
    "ask": "For each participant, put what it says, if anything, then how it ends.",
    "participants": [
@@ -186,6 +187,7 @@
    "rules": [
     "K824",
     "K825",
+    "K830",
     "K826"
    ],
    "ask": "For each participant, put what it says, if anything, then how it ends.",
@@ -246,7 +248,8 @@
    "tag": "commit-paths",
    "rules": [
     "K824",
-    "K825"
+    "K825",
+    "K830"
    ],
    "ask": "For each participant, put what it says, if anything, then how it ends.",
    "participants": [
@@ -440,6 +443,7 @@
    "rules": [
     "K824",
     "K825",
+    "K830",
     "K826"
    ],
    "ask": "For each participant, put what it says, if anything, then how it ends.",

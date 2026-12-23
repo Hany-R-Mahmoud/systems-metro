@@ -1,6 +1,6 @@
 const ASK = 'Trace the coordinator to each service it calls, in order, and back after each call.';
-const ALL = ['order', 'stock', 'pay', 'ship', 'email'];
-const NAME = { order: 'Orders', stock: 'Stock', pay: 'Payments', ship: 'Shipping', email: 'Email' };
+const ALL = ['gallery', 'insurer', 'courier', 'guard', 'catalog'];
+const NAME = { gallery: 'Gallery', insurer: 'Insurer', courier: 'Courier', guard: 'Guard', catalog: 'Catalog' };
 const TIMES = ['once', 'twice', '3 times'];
 
 function mulberry32(a) {

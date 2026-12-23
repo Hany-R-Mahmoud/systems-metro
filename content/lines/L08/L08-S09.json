@@ -5,7 +5,7 @@
    "A saga spreads one long job over several services, each committing its own step.",
    "When a step fails for good, it rolls back inside its own service.",
    "Each step committed before it is then undone by its own compensating action, newest first.",
-   "One step can be the point of no return. After it succeeds, later steps are retried until they finish."
+   "One step can be marked as no way back. Once it has gone through, each later step is tried again until it works."
   ],
   "diagram": {
    "nodes": [
@@ -15,35 +15,35 @@
      "label": "Coordinator"
     },
     {
-     "id": "order",
+     "id": "gallery",
      "piece": "service",
-     "label": "Orders"
+     "label": "Gallery"
     },
     {
-     "id": "stock",
+     "id": "insurer",
      "piece": "service",
-     "label": "Stock"
+     "label": "Insurer"
     },
     {
-     "id": "pay",
+     "id": "courier",
      "piece": "service",
-     "label": "Payments"
+     "label": "Courier"
     }
    ],
    "links": [
     {
      "from": "saga",
-     "to": "order",
+     "to": "gallery",
      "label": "do or undo"
     },
     {
      "from": "saga",
-     "to": "stock",
+     "to": "insurer",
      "label": "do or undo"
     },
     {
      "from": "saga",
-     "to": "pay",
+     "to": "courier",
      "label": "do or undo"
     }
    ]

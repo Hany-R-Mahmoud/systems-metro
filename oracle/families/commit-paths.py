@@ -1,4 +1,4 @@
-"""Oracle for two-phase commit endings, from rules K824, K825 and K826."""
+"""Oracle for two-phase commit endings, from rules K824, K825, K826 and K830."""
 import json
 import sys
 
@@ -17,7 +17,8 @@ def solve(case):
             parts.append(["prepared", "commits" if commit else "aborts"])
         else:
             parts.append(["prepared", "waits"])
-    rules = ["K824", "K825"] + (["K826"] if fail_after is not None else [])
+    refused = any(p["can"] == "no" for p in participants)  # K830: cannot commit, so votes no
+    rules = ["K824", "K825"] + (["K830"] if refused else []) + (["K826"] if fail_after is not None else [])
     return {"id": case["id"], "answer": {"parts": parts}, "commit": commit, "rules": rules}
 
 

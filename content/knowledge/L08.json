@@ -54,7 +54,15 @@
    "url": "https://etcd.io/docs/v3.5/learning/why/",
    "version": "read 2026-12-23",
    "summary": "What a lease does and does not guarantee.",
-   "scope": "K820, K821"
+   "scope": "K821"
+  },
+  {
+   "id": "etcd-api",
+   "publisher": "etcd documentation, etcd API",
+   "url": "https://etcd.io/docs/v3.5/learning/api/",
+   "version": "read 2026-12-23",
+   "summary": "Leases: a time limit, keep-alives and what expiry removes.",
+   "scope": "K820"
   },
   {
    "id": "chubby-osdi06",
@@ -71,6 +79,14 @@
    "version": "August 2004",
    "summary": "Transaction commit states and Two-Phase Commit.",
    "scope": "K824, K825, K826"
+  },
+  {
+   "id": "dotnet-commit-phases",
+   "publisher": "Microsoft, .NET documentation",
+   "url": "https://learn.microsoft.com/en-us/dotnet/framework/data/transactions/committing-a-transaction-in-single-phase-and-multi-phase",
+   "version": "read 2026-12-23",
+   "summary": "What a participant answers when asked to prepare.",
+   "scope": "K830"
   },
   {
    "id": "sagas-1987",
@@ -197,8 +213,8 @@
   {
    "id": "K810",
    "kind": "procedure",
-   "boundary": "exact",
-   "statement": "A follower that hears from no leader for its whole timeout moves to the next term, votes for itself and asks the other nodes for their votes. Timeouts are picked at random so that usually one node asks first.",
+   "boundary": "simplified",
+   "statement": "A follower that hears from no leader for its whole timeout moves to the next term, votes for itself and asks the other nodes for their votes. Timeouts are picked at random so that usually one node asks first. In the game messages arrive at once and each node's timer runs out only once.",
    "misconception": "The node with the lowest number, or the longest log, is named leader without asking anyone.",
    "sourceId": "raft-paper",
    "section": "5.2 Leader election",
@@ -208,7 +224,7 @@
    "id": "K811",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "A node gives at most one vote in a term. A candidate leads only if votes, its own included, come from more than half of all the cluster's nodes, stopped ones included in that total.",
+   "statement": "In any one term a node has no more than a single vote to give. To lead, a candidate needs a yes from over half of the whole cluster. Its own yes counts, and stopped nodes still count in the whole.",
    "misconception": "Winning needs only more than half of the nodes that are still running.",
    "sourceId": "raft-paper",
    "section": "5.2 Leader election",
@@ -220,7 +236,7 @@
    "id": "K812",
    "kind": "comparison",
    "boundary": "exact",
-   "statement": "A node refuses a candidate whose log is less up to date than its own. The log whose last entry has the later term is more up to date; if the last terms match, the longer log is. Equal logs get the vote.",
+   "statement": "Judging logs, a voter says no only to a candidate whose log is behind its own. It compares the final entry of each log: the later term is ahead, and on a tie in term the log with more entries is ahead. Equal logs get the vote.",
    "misconception": "The longer log always wins, whatever the terms of its entries.",
    "sourceId": "raft-paper",
    "section": "5.4.1 Election restriction",
@@ -232,7 +248,7 @@
    "id": "K813",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "Terms only count upward. A node that learns of a later term adopts it, and a leader or candidate doing so steps down to follower. A request from an older term is refused.",
+   "statement": "A term number never goes back. On seeing a higher one, any node takes it as its own, and a node that was leading or standing becomes a follower again. A request carrying an old term gets a no.",
    "misconception": "A leader stays leader until someone switches it off.",
    "sourceId": "raft-paper",
    "section": "5.1 Raft basics",
@@ -252,7 +268,7 @@
    "id": "K815",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "Along with new entries the leader names the position and term of the entry just before them. A follower that has no matching entry there refuses them.",
+   "statement": "Each batch of new entries also says where it should attach: the slot just before it, and that slot's term. A follower whose log differs at that slot, or has nothing there, turns the batch down.",
    "misconception": "A follower accepts whatever the leader sends and adds it at the end.",
    "sourceId": "raft-paper",
    "section": "5.3 Log replication",
@@ -264,7 +280,7 @@
    "id": "K816",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "After a refusal the leader tries one position earlier, until both logs match. The follower then drops its conflicting entries and all after them, and takes the leader's. The game steps back one position per try.",
+   "statement": "Each refusal sends the leader further back, until it finds a spot where both logs agree. Past that spot the follower cuts away its clashing part, tail included, and the leader's entries fill in. The game goes back one position per try.",
    "misconception": "The leader copies the follower's extra entries, or merges the two logs.",
    "sourceId": "raft-paper",
    "section": "5.3 Log replication",
@@ -276,7 +292,7 @@
    "id": "K817",
    "kind": "formula",
    "boundary": "exact",
-   "statement": "A cluster of n members needs a majority of them, n divided by 2 rounded down, plus 1, to agree. It keeps working while no more than the rest are lost.",
+   "statement": "With n members, agreement takes n divided by 2, rounded down, plus 1 of them. The cluster keeps working while at least that many are up.",
    "misconception": "Adding a fourth node to three lets the cluster lose one more.",
    "sourceId": "etcd-faq",
    "section": "Why an odd number of cluster members?",
@@ -313,15 +329,15 @@
    "boundary": "simplified",
    "statement": "A lease lets a client hold a lock for a set time. Renewing in time starts that time again. If it runs out unrenewed, the service takes the lock back and another client can get it. The game ignores clock error here.",
    "misconception": "A client keeps its lock until it says it is done.",
-   "sourceId": "etcd-lock-notes",
-   "section": "Notes on the usage of lock and lease",
+   "sourceId": "etcd-api",
+   "section": "Lease API",
    "dependsOn": []
   },
   {
    "id": "K821",
    "kind": "fact",
    "boundary": "exact",
-   "statement": "Holder and service measure the lease on their own clocks, and a holder may still think it owns a lock the service has already taken back. A lease alone therefore does not keep two clients apart.",
+   "statement": "A lease is timed twice, by the service's clock and by the holder's. So the service can take a lock back while the holder still believes it has it, and a lease by itself cannot keep two clients apart. A number check that closes this gap is often called a fencing token.",
    "misconception": "Once a lease ends, its old holder cannot send anything more.",
    "sourceId": "etcd-lock-notes",
    "section": "Notes on the usage of lock and lease",
@@ -333,7 +349,7 @@
    "id": "K822",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "Each time a free lock is taken, its generation number goes up, and the holder sends that number with its requests. It is often called a fencing token. The game raises it by exactly 1.",
+   "statement": "Each time a free lock is taken, its generation number goes up. The game raises it by exactly 1.",
    "misconception": "A lock's number stays the same whoever holds it.",
    "sourceId": "chubby-osdi06",
    "section": "2.3 Files, directories, and handles",
@@ -345,7 +361,7 @@
    "id": "K823",
    "kind": "procedure",
    "boundary": "simplified",
-   "statement": "The server being written to refuses a number older than the newest it has seen. A number is only outdated there once a newer one has reached it. The game's store accepts an equal or newer number and remembers it.",
+   "statement": "The holder sends that number with its requests, and the server being written to can refuse one older than the newest it has seen. The game's store learns numbers only from writes, so an old one is refused only after a newer one has reached it. It accepts an equal or newer number and remembers it.",
    "misconception": "The store rejects an old holder's write the moment the lease ends, even if it has seen no newer number.",
    "sourceId": "chubby-osdi06",
    "section": "2.4 Locks and sequencers",
@@ -413,12 +429,24 @@
    "id": "K829",
    "kind": "procedure",
    "boundary": "exact",
-   "statement": "A pivot step is the point of no return. Until it succeeds, a failure is answered by undoing. After it has succeeded, the steps that follow are retried until they finish, and nothing is undone.",
+   "statement": "One step, the pivot, marks where turning back ends. A failure before it has succeeded is met by undoing. Once it has, nothing is undone, and each later step is tried again until it finishes.",
    "misconception": "Any failing step, however late, unwinds the whole saga.",
    "sourceId": "azure-saga",
    "section": "Key concepts in the Saga pattern",
    "dependsOn": [
     "K827"
+   ]
+  },
+  {
+   "id": "K830",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Asked to prepare, a participant answers that it is prepared, or, if it cannot commit, votes no and aborts.",
+   "misconception": "A participant that cannot commit stays quiet and leaves the choice to the coordinator.",
+   "sourceId": "dotnet-commit-phases",
+   "section": "Prepare phase (Phase 1)",
+   "dependsOn": [
+    "K824"
    ]
   }
  ]

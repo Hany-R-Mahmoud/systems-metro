@@ -1,4 +1,5 @@
 const ASK = 'Put the events in the order every process will agree on.';
+const PROCS = ['Dam', 'Mill', 'Pier'];
 
 function mulberry32(a) {
   return () => {
@@ -32,15 +33,15 @@ export function generate(seed, tag = 'lamport-order', level = 0) {
     }
     return list;
   };
-  // Every order of the three names but P, Q, R at level 1.
-  const ranks = ['PQR', 'PRQ', 'QPR', 'QRP', 'RPQ', 'RQP'];
-  const rank = [...ranks[level === 1 ? 1 + int(5) : int(6)]];
+  // Every order of the three names but the alphabetical one at level 1.
+  const ranks = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  const rank = ranks[level === 1 ? 1 + int(5) : int(6)].map((i) => PROCS[i]);
   const total = level === 1 ? 6 + int(2) : 5 + int(3);
   // Each number goes to one, two or three processes, so no process gets a number twice.
   const sizes = level === 1 ? [3, 2] : [2 + int(2)];
   while (sizes.reduce((a, b) => a + b, 0) < total) sizes.push(1);
   const numbers = shuffle(Array.from({ length: 12 }, (_, i) => i + 1));
-  const drawn = sizes.flatMap((size, i) => shuffle(['P', 'Q', 'R']).slice(0, size).map((proc) => ({ proc, stamp: numbers[i] })));
+  const drawn = sizes.flatMap((size, i) => shuffle([...PROCS]).slice(0, size).map((proc) => ({ proc, stamp: numbers[i] })));
   const events = shuffle(drawn).map((e, i) => ({ id: 'abcdefg'[i], ...e }));
   // The tiles must not already lie in the right order.
   if (solve({ rank, events }).answer.join('') === events.map((e) => e.id).join('')) {

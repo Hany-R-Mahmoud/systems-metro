@@ -11,59 +11,59 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "Q",
-    "R",
-    "P"
+    "Mill",
+    "Pier",
+    "Dam"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 3
     },
     {
      "id": "b",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 1
     },
     {
      "id": "c",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 5
     },
     {
      "id": "d",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 3
     },
     {
      "id": "e",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 7
     }
    ],
    "board": {
-    "ties": "Q, then R, then P",
+    "ties": "Mill, then Pier, then Dam",
     "tiles": [
      {
       "id": "a",
-      "label": "a: P number 3"
+      "label": "a: Dam number 3"
      },
      {
       "id": "b",
-      "label": "b: Q number 1"
+      "label": "b: Mill number 1"
      },
      {
       "id": "c",
-      "label": "c: R number 5"
+      "label": "c: Pier number 5"
      },
      {
       "id": "d",
-      "label": "d: Q number 3"
+      "label": "d: Mill number 3"
      },
      {
       "id": "e",
-      "label": "e: P number 7"
+      "label": "e: Dam number 7"
      }
     ]
    },
@@ -78,68 +78,68 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "R",
-    "P",
-    "Q"
+    "Pier",
+    "Dam",
+    "Mill"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 4
     },
     {
      "id": "b",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 2
     },
     {
      "id": "c",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 4
     },
     {
      "id": "d",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 1
     },
     {
      "id": "e",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 4
     },
     {
      "id": "f",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 6
     }
    ],
    "board": {
-    "ties": "R, then P, then Q",
+    "ties": "Pier, then Dam, then Mill",
     "tiles": [
      {
       "id": "a",
-      "label": "a: P number 4"
+      "label": "a: Dam number 4"
      },
      {
       "id": "b",
-      "label": "b: Q number 2"
+      "label": "b: Mill number 2"
      },
      {
       "id": "c",
-      "label": "c: R number 4"
+      "label": "c: Pier number 4"
      },
      {
       "id": "d",
-      "label": "d: P number 1"
+      "label": "d: Dam number 1"
      },
      {
       "id": "e",
-      "label": "e: Q number 4"
+      "label": "e: Mill number 4"
      },
      {
       "id": "f",
-      "label": "f: R number 6"
+      "label": "f: Pier number 6"
      }
     ]
    },
@@ -154,68 +154,68 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "P",
-    "R",
-    "Q"
+    "Dam",
+    "Pier",
+    "Mill"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 2
     },
     {
      "id": "b",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 2
     },
     {
      "id": "c",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 5
     },
     {
      "id": "d",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 5
     },
     {
      "id": "e",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 9
     },
     {
      "id": "f",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 1
     }
    ],
    "board": {
-    "ties": "P, then R, then Q",
+    "ties": "Dam, then Pier, then Mill",
     "tiles": [
      {
       "id": "a",
-      "label": "a: Q number 2"
+      "label": "a: Mill number 2"
      },
      {
       "id": "b",
-      "label": "b: R number 2"
+      "label": "b: Pier number 2"
      },
      {
       "id": "c",
-      "label": "c: P number 5"
+      "label": "c: Dam number 5"
      },
      {
       "id": "d",
-      "label": "d: Q number 5"
+      "label": "d: Mill number 5"
      },
      {
       "id": "e",
-      "label": "e: R number 9"
+      "label": "e: Pier number 9"
      },
      {
       "id": "f",
-      "label": "f: P number 1"
+      "label": "f: Dam number 1"
      }
     ]
    },
@@ -230,68 +230,68 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "Q",
-    "P",
-    "R"
+    "Mill",
+    "Dam",
+    "Pier"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 8
     },
     {
      "id": "b",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 8
     },
     {
      "id": "c",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 8
     },
     {
      "id": "d",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 3
     },
     {
      "id": "e",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 6
     },
     {
      "id": "f",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 12
     }
    ],
    "board": {
-    "ties": "Q, then P, then R",
+    "ties": "Mill, then Dam, then Pier",
     "tiles": [
      {
       "id": "a",
-      "label": "a: R number 8"
+      "label": "a: Pier number 8"
      },
      {
       "id": "b",
-      "label": "b: P number 8"
+      "label": "b: Dam number 8"
      },
      {
       "id": "c",
-      "label": "c: Q number 8"
+      "label": "c: Mill number 8"
      },
      {
       "id": "d",
-      "label": "d: R number 3"
+      "label": "d: Pier number 3"
      },
      {
       "id": "e",
-      "label": "e: P number 6"
+      "label": "e: Dam number 6"
      },
      {
       "id": "f",
-      "label": "f: Q number 12"
+      "label": "f: Mill number 12"
      }
     ]
    },
@@ -306,59 +306,59 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "R",
-    "Q",
-    "P"
+    "Pier",
+    "Mill",
+    "Dam"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 7
     },
     {
      "id": "b",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 2
     },
     {
      "id": "c",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 4
     },
     {
      "id": "d",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 9
     },
     {
      "id": "e",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 1
     }
    ],
    "board": {
-    "ties": "R, then Q, then P",
+    "ties": "Pier, then Mill, then Dam",
     "tiles": [
      {
       "id": "a",
-      "label": "a: R number 7"
+      "label": "a: Pier number 7"
      },
      {
       "id": "b",
-      "label": "b: P number 2"
+      "label": "b: Dam number 2"
      },
      {
       "id": "c",
-      "label": "c: Q number 4"
+      "label": "c: Mill number 4"
      },
      {
       "id": "d",
-      "label": "d: P number 9"
+      "label": "d: Dam number 9"
      },
      {
       "id": "e",
-      "label": "e: R number 1"
+      "label": "e: Pier number 1"
      }
     ]
    },
@@ -373,77 +373,77 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "Q",
-    "R",
-    "P"
+    "Mill",
+    "Pier",
+    "Dam"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 1
     },
     {
      "id": "b",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 4
     },
     {
      "id": "c",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 1
     },
     {
      "id": "d",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 4
     },
     {
      "id": "e",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 2
     },
     {
      "id": "f",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 4
     },
     {
      "id": "g",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 6
     }
    ],
    "board": {
-    "ties": "Q, then R, then P",
+    "ties": "Mill, then Pier, then Dam",
     "tiles": [
      {
       "id": "a",
-      "label": "a: P number 1"
+      "label": "a: Dam number 1"
      },
      {
       "id": "b",
-      "label": "b: Q number 4"
+      "label": "b: Mill number 4"
      },
      {
       "id": "c",
-      "label": "c: R number 1"
+      "label": "c: Pier number 1"
      },
      {
       "id": "d",
-      "label": "d: P number 4"
+      "label": "d: Dam number 4"
      },
      {
       "id": "e",
-      "label": "e: Q number 2"
+      "label": "e: Mill number 2"
      },
      {
       "id": "f",
-      "label": "f: R number 4"
+      "label": "f: Pier number 4"
      },
      {
       "id": "g",
-      "label": "g: P number 6"
+      "label": "g: Dam number 6"
      }
     ]
    },
@@ -458,59 +458,59 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "P",
-    "Q",
-    "R"
+    "Dam",
+    "Mill",
+    "Pier"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 2
     },
     {
      "id": "b",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 6
     },
     {
      "id": "c",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 6
     },
     {
      "id": "d",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 5
     },
     {
      "id": "e",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 3
     }
    ],
    "board": {
-    "ties": "P, then Q, then R",
+    "ties": "Dam, then Mill, then Pier",
     "tiles": [
      {
       "id": "a",
-      "label": "a: R number 2"
+      "label": "a: Pier number 2"
      },
      {
       "id": "b",
-      "label": "b: Q number 6"
+      "label": "b: Mill number 6"
      },
      {
       "id": "c",
-      "label": "c: P number 6"
+      "label": "c: Dam number 6"
      },
      {
       "id": "d",
-      "label": "d: R number 5"
+      "label": "d: Pier number 5"
      },
      {
       "id": "e",
-      "label": "e: Q number 3"
+      "label": "e: Mill number 3"
      }
     ]
    },
@@ -525,68 +525,68 @@
    ],
    "ask": "Put the events in the order every process will agree on.",
    "rank": [
-    "R",
-    "P",
-    "Q"
+    "Pier",
+    "Dam",
+    "Mill"
    ],
    "events": [
     {
      "id": "a",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 10
     },
     {
      "id": "b",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 10
     },
     {
      "id": "c",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 11
     },
     {
      "id": "d",
-     "proc": "Q",
+     "proc": "Mill",
      "stamp": 9
     },
     {
      "id": "e",
-     "proc": "P",
+     "proc": "Dam",
      "stamp": 12
     },
     {
      "id": "f",
-     "proc": "R",
+     "proc": "Pier",
      "stamp": 9
     }
    ],
    "board": {
-    "ties": "R, then P, then Q",
+    "ties": "Pier, then Dam, then Mill",
     "tiles": [
      {
       "id": "a",
-      "label": "a: Q number 10"
+      "label": "a: Mill number 10"
      },
      {
       "id": "b",
-      "label": "b: P number 10"
+      "label": "b: Dam number 10"
      },
      {
       "id": "c",
-      "label": "c: R number 11"
+      "label": "c: Pier number 11"
      },
      {
       "id": "d",
-      "label": "d: Q number 9"
+      "label": "d: Mill number 9"
      },
      {
       "id": "e",
-      "label": "e: P number 12"
+      "label": "e: Dam number 12"
      },
      {
       "id": "f",
-      "label": "f: R number 9"
+      "label": "f: Pier number 9"
      }
     ]
    },

@@ -1,5 +1,5 @@
 const ASK = 'Set the Lamport number of each event.';
-const PROCS = ['P', 'Q', 'R'];
+const PROCS = ['Dam', 'Mill', 'Pier'];
 
 function mulberry32(a) {
   return () => {

@@ -12,7 +12,7 @@
     [
      {
       "label": "Order in [ ]",
-      "value": "P, Q, R counts"
+      "value": "Dam, Mill, Pier counts"
      }
     ],
     "$.board.facts"

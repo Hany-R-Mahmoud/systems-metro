@@ -10,76 +10,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      3,
      1,
      0
     ],
-    "Q": [
+    "Mill": [
      1,
      4,
      2
     ],
-    "R": [
+    "Pier": [
      0,
      0,
      5
     ]
    },
-   "from": "P",
-   "to": "Q",
+   "from": "Dam",
+   "to": "Mill",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[3,1,0]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[1,4,2]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[0,0,5]"
      }
     ],
     "strip": [
      {
-      "label": "P sends to Q"
+      "label": "Dam sends to Mill"
      },
      {
-      "label": "Q receives"
+      "label": "Mill receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 0
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 1
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]
@@ -94,76 +94,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      5,
      2,
      1
     ],
-    "Q": [
+    "Mill": [
      2,
      6,
      4
     ],
-    "R": [
+    "Pier": [
      3,
      3,
      7
     ]
    },
-   "from": "Q",
-   "to": "P",
+   "from": "Mill",
+   "to": "Dam",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[5,2,1]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[2,6,4]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[3,3,7]"
      }
     ],
     "strip": [
      {
-      "label": "Q sends to P"
+      "label": "Mill sends to Dam"
      },
      {
-      "label": "P receives"
+      "label": "Dam receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 0
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 0
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]
@@ -178,76 +178,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      2,
      0,
      1
     ],
-    "Q": [
+    "Mill": [
      0,
      3,
      6
     ],
-    "R": [
+    "Pier": [
      0,
      0,
      6
     ]
    },
-   "from": "P",
-   "to": "Q",
+   "from": "Dam",
+   "to": "Mill",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[2,0,1]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[0,3,6]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[0,0,6]"
      }
     ],
     "strip": [
      {
-      "label": "P sends to Q"
+      "label": "Dam sends to Mill"
      },
      {
-      "label": "Q receives"
+      "label": "Mill receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 1
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 0
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]
@@ -262,76 +262,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      1,
      0,
      0
     ],
-    "Q": [
+    "Mill": [
      0,
      0,
      0
     ],
-    "R": [
+    "Pier": [
      0,
      0,
      2
     ]
    },
-   "from": "P",
-   "to": "Q",
+   "from": "Dam",
+   "to": "Mill",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[1,0,0]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[0,0,0]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[0,0,2]"
      }
     ],
     "strip": [
      {
-      "label": "P sends to Q"
+      "label": "Dam sends to Mill"
      },
      {
-      "label": "Q receives"
+      "label": "Mill receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 1
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 1
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 1
      }
     ]
@@ -346,76 +346,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      7,
      2,
      3
     ],
-    "Q": [
+    "Mill": [
      1,
      5,
      0
     ],
-    "R": [
+    "Pier": [
      4,
      1,
      4
     ]
    },
-   "from": "R",
-   "to": "Q",
+   "from": "Pier",
+   "to": "Mill",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[7,2,3]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[1,5,0]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[4,1,4]"
      }
     ],
     "strip": [
      {
-      "label": "R sends to Q"
+      "label": "Pier sends to Mill"
      },
      {
-      "label": "Q receives"
+      "label": "Mill receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 0
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 0
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]
@@ -430,76 +430,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      6,
      6,
      2
     ],
-    "Q": [
+    "Mill": [
      2,
      8,
      2
     ],
-    "R": [
+    "Pier": [
      1,
      4,
      9
     ]
    },
-   "from": "R",
-   "to": "P",
+   "from": "Pier",
+   "to": "Dam",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[6,6,2]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[2,8,2]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[1,4,9]"
      }
     ],
     "strip": [
      {
-      "label": "R sends to P"
+      "label": "Pier sends to Dam"
      },
      {
-      "label": "P receives"
+      "label": "Dam receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 0
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 0
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]
@@ -514,76 +514,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      4,
      0,
      0
     ],
-    "Q": [
+    "Mill": [
      3,
      9,
      5
     ],
-    "R": [
+    "Pier": [
      2,
      2,
      8
     ]
    },
-   "from": "P",
-   "to": "Q",
+   "from": "Dam",
+   "to": "Mill",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[4,0,0]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[3,9,5]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[2,2,8]"
      }
     ],
     "strip": [
      {
-      "label": "P sends to Q"
+      "label": "Dam sends to Mill"
      },
      {
-      "label": "Q receives"
+      "label": "Mill receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 1
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 1
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]
@@ -598,76 +598,76 @@
    ],
    "ask": "Set the vector clock of each of the two events.",
    "clocks": {
-    "P": [
+    "Dam": [
      9,
      1,
      0
     ],
-    "Q": [
+    "Mill": [
      5,
      4,
      3
     ],
-    "R": [
+    "Pier": [
      0,
      1,
      6
     ]
    },
-   "from": "Q",
-   "to": "R",
+   "from": "Mill",
+   "to": "Pier",
    "board": {
     "facts": [
      {
-      "label": "P holds",
+      "label": "Dam holds",
       "value": "[9,1,0]"
      },
      {
-      "label": "Q holds",
+      "label": "Mill holds",
       "value": "[5,4,3]"
      },
      {
-      "label": "R holds",
+      "label": "Pier holds",
       "value": "[0,1,6]"
      }
     ],
     "strip": [
      {
-      "label": "Q sends to R"
+      "label": "Mill sends to Pier"
      },
      {
-      "label": "R receives"
+      "label": "Pier receives"
      }
     ],
     "dials": [
      {
-      "id": "s-P",
-      "label": "Send: P count",
+      "id": "s-Dam",
+      "label": "Send: Dam count",
       "start": 0
      },
      {
-      "id": "s-Q",
-      "label": "Send: Q count",
+      "id": "s-Mill",
+      "label": "Send: Mill count",
       "start": 0
      },
      {
-      "id": "s-R",
-      "label": "Send: R count",
+      "id": "s-Pier",
+      "label": "Send: Pier count",
       "start": 0
      },
      {
-      "id": "r-P",
-      "label": "Receive: P count",
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
       "start": 0
      },
      {
-      "id": "r-Q",
-      "label": "Receive: Q count",
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
       "start": 0
      },
      {
-      "id": "r-R",
-      "label": "Receive: R count",
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
       "start": 0
      }
     ]

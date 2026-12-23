@@ -1,6 +1,18 @@
 {
+ "L08-S01": {
+  "title": "Clocks that disagree",
+  "goal": "See why wall-clock stamps can misorder events on different machines."
+ },
+ "L08-S06": {
+  "title": "Majority and split brain",
+  "goal": "Count the votes that keep two leaders from both committing."
+ },
  "L08-S07": {
   "title": "Locks and fencing tokens",
   "goal": "Work out when a store turns away a late write from an expired holder."
+ },
+ "L08-S09": {
+  "title": "Sagas",
+  "goal": "Choose between undoing and retrying when a step fails."
  }
 }

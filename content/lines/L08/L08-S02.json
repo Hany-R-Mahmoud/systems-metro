@@ -13,17 +13,17 @@
     {
      "id": "p",
      "piece": "service",
-     "label": "Process P"
+     "label": "Dam gauge"
     },
     {
      "id": "q",
      "piece": "service",
-     "label": "Process Q"
+     "label": "Mill gauge"
     },
     {
      "id": "r",
      "piece": "service",
-     "label": "Process R"
+     "label": "Pier gauge"
     }
    ],
    "links": [
@@ -42,7 +42,8 @@
   "rules": [
    "K803",
    "K804",
-   "K805"
+   "K805",
+   "K806"
   ]
  },
  "steps": [

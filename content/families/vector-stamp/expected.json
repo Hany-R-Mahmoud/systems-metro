@@ -4,96 +4,96 @@
   {
    "id": "vector-stamp-01",
    "answer": {
-    "s-P": 4,
-    "s-Q": 1,
-    "s-R": 0,
-    "r-P": 4,
-    "r-Q": 5,
-    "r-R": 2
+    "s-Dam": 4,
+    "s-Mill": 1,
+    "s-Pier": 0,
+    "r-Dam": 4,
+    "r-Mill": 5,
+    "r-Pier": 2
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-02",
    "answer": {
-    "s-P": 2,
-    "s-Q": 7,
-    "s-R": 4,
-    "r-P": 6,
-    "r-Q": 7,
-    "r-R": 4
+    "s-Dam": 2,
+    "s-Mill": 7,
+    "s-Pier": 4,
+    "r-Dam": 6,
+    "r-Mill": 7,
+    "r-Pier": 4
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-03",
    "answer": {
-    "s-P": 3,
-    "s-Q": 0,
-    "s-R": 1,
-    "r-P": 3,
-    "r-Q": 4,
-    "r-R": 6
+    "s-Dam": 3,
+    "s-Mill": 0,
+    "s-Pier": 1,
+    "r-Dam": 3,
+    "r-Mill": 4,
+    "r-Pier": 6
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-04",
    "answer": {
-    "s-P": 2,
-    "s-Q": 0,
-    "s-R": 0,
-    "r-P": 2,
-    "r-Q": 1,
-    "r-R": 0
+    "s-Dam": 2,
+    "s-Mill": 0,
+    "s-Pier": 0,
+    "r-Dam": 2,
+    "r-Mill": 1,
+    "r-Pier": 0
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-05",
    "answer": {
-    "s-P": 4,
-    "s-Q": 1,
-    "s-R": 5,
-    "r-P": 4,
-    "r-Q": 6,
-    "r-R": 5
+    "s-Dam": 4,
+    "s-Mill": 1,
+    "s-Pier": 5,
+    "r-Dam": 4,
+    "r-Mill": 6,
+    "r-Pier": 5
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-06",
    "answer": {
-    "s-P": 1,
-    "s-Q": 4,
-    "s-R": 10,
-    "r-P": 7,
-    "r-Q": 6,
-    "r-R": 10
+    "s-Dam": 1,
+    "s-Mill": 4,
+    "s-Pier": 10,
+    "r-Dam": 7,
+    "r-Mill": 6,
+    "r-Pier": 10
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-07",
    "answer": {
-    "s-P": 5,
-    "s-Q": 0,
-    "s-R": 0,
-    "r-P": 5,
-    "r-Q": 10,
-    "r-R": 5
+    "s-Dam": 5,
+    "s-Mill": 0,
+    "s-Pier": 0,
+    "r-Dam": 5,
+    "r-Mill": 10,
+    "r-Pier": 5
    },
    "rule": "K807"
   },
   {
    "id": "vector-stamp-08",
    "answer": {
-    "s-P": 5,
-    "s-Q": 5,
-    "s-R": 3,
-    "r-P": 5,
-    "r-Q": 5,
-    "r-R": 7
+    "s-Dam": 5,
+    "s-Mill": 5,
+    "s-Pier": 3,
+    "r-Dam": 5,
+    "r-Mill": 5,
+    "r-Pier": 7
    },
    "rule": "K807"
   }

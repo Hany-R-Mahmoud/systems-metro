@@ -17,7 +17,9 @@ export function solve(c) {
     const told = c.toldBeforeFail === null || i < c.toldBeforeFail;
     return ['prepared', !told ? 'waits' : commit ? 'commits' : 'aborts'];
   });
-  const rules = c.toldBeforeFail === null ? ['K824', 'K825'] : ['K824', 'K825', 'K826'];
+  const rules = ['K824', 'K825'];
+  if (c.participants.some((p) => p.can === 'no')) rules.push('K830');
+  if (c.toldBeforeFail !== null) rules.push('K826');
   return { answer: { parts }, commit, rules };
 }
 

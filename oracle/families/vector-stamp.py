@@ -2,7 +2,7 @@
 import json
 import sys
 
-PLACES = ["P", "Q", "R"]
+PLACES = ["Dam", "Mill", "Pier"]
 
 
 def tick(vector, proc):

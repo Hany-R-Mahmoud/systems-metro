@@ -6,24 +6,24 @@
    "At every event a process adds 1 to its own count. A message carries all the sender's counts.",
    "The receiver keeps, place by place, the larger of its own count and the message's count.",
    "Vector A comes before B when no count in A is larger than in B and at least one is smaller.",
-   "A happened before B exactly when A's vector comes before B's. Otherwise, if they differ, the two are concurrent."
+   "A happened before B exactly when A's vector comes before B's. If neither vector comes before the other and they differ, the two are concurrent."
   ],
   "diagram": {
    "nodes": [
     {
      "id": "p",
      "piece": "service",
-     "label": "Process P"
+     "label": "Dam gauge"
     },
     {
      "id": "q",
      "piece": "service",
-     "label": "Process Q"
+     "label": "Mill gauge"
     },
     {
      "id": "r",
      "piece": "service",
-     "label": "Process R"
+     "label": "Pier gauge"
     }
    ],
    "links": [
