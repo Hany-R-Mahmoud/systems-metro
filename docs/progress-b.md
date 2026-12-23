@@ -31,7 +31,10 @@
 | w8 connect | 1 | 0 |
 | w9 sort | 1 | 0 |
 | w10 dial | 1 | 0 |
-| w11 replay | 1 (running) | 0 |
+| w7 place | 1 | 0 |
+| w11 replay | 1 | 0 |
+| w12 cause steps | 1 (running) | 0 |
+| w13 board changes | 1 (running) | 0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -51,7 +54,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- All seven templates are merged; `place` after the owner approved one retry ("موافق للاتنين", 2026-12-23). Running: w11, the replay in `mark` first for the style gate, brief `docs/briefs/b-w11.md`, in `.worktrees/b-board-w11`.
-- When w11 reports: merge, MERGE READY, then a fresh worker (w13) for the rest of the brief, `place` included, from `docs/worker-notes/b-w11.md`.
+- All seven templates are merged, and every one has `replay(frames)`. Running: w12 (cause steps, `check-view`, frame and mover) and w13 (board options, Remove buttons, board words), briefs `docs/briefs/b-w12.md` and `b-w13.md`, files don't overlap. When one reports: review, commit on its branch, merge, remove its worktree, MERGE READY.
 - Lead C took the fix for the stepper that covers a name on the build board.
-- Then w12: keyboard and phone pass over all seven, and the board's own words moved out of `board.js` so the shell can replace them.
+- Then w14: keyboard and phone pass over all seven with lead D's real families. After it, DONE: B, and lines of content from the dispatcher.
