@@ -33,11 +33,12 @@ export function judge(c, answer) {
   const through = last >= c.outage;
   const withinLimit = answer.tries <= maxTries;
   const inTime = through && last <= deadline;
-  const notes = [
-    `Up to ${count(answer.tries)} allowed by your setting, ${maxTries} allowed by the goal.`,
-    through ? `First good try at ${last} s, needed by ${deadline} s.`
-      : `No good try: the last one is at ${last} s, one was needed by ${deadline} s.`,
-  ];
+  const limitNote = `Up to ${count(answer.tries)} allowed by your setting, ${maxTries} allowed by the goal.`;
+  const timeNote = !through ? `Last try at ${last} s is too early: the service is back only from ${c.outage} s.`
+    : !inTime ? `Back from ${c.outage} s, but the try at ${last} s is too late for ${deadline} s.`
+      : `It gets through at ${last} s, needed by ${deadline} s.`;
+  // The last sentence is the one that failed.
+  const notes = inTime && !withinLimit ? [timeNote, limitNote] : [limitNote, timeNote];
   return { correct: withinLimit && inTime, withinLimit, through, inTime, notes };
 }
 
@@ -59,12 +60,22 @@ export const accepts = (c) => solve(c).accepts;
 
 export function replay(c, answer) {
   const { tries, firstWait } = readable(answer) ? answer : { tries: 1, firstWait: 0 };
-  return play(c, tries, firstWait).map((now, i) => {
+  const { maxTries, deadline } = c.goal;
+  const times = play(c, tries, firstWait);
+  return times.map((now, i) => {
     const good = now >= c.outage;
-    return {
-      board: { token: good ? 'server' : 'client', badges: { client: `try ${i + 1}`, server: good ? 'up' : 'down', timer: `${now} s` } },
-      note: good ? `Try ${i + 1} at ${now} s gets through` : `Try ${i + 1} at ${now} s: the service is down`,
+    const board = {
+      token: good ? 'server' : 'client',
+      badges: { client: `try ${i + 1} at ${now} s`, server: good ? 'up' : 'down', timer: `wait ${now - (times[i - 1] ?? 0)} s` },
     };
+    let note = good ? `Try ${i + 1} at ${now} s gets through` : `Try ${i + 1} at ${now} s: the service is down`;
+    if (i === times.length - 1) {
+      board.marks = { server: good && now <= deadline && tries <= maxTries ? 'right' : 'wrong' };
+      if (!good) note = `Try ${i + 1} at ${now} s: too early, back only from ${c.outage} s`;
+      else if (now > deadline) note = `Try ${i + 1} gets through at ${now} s: too late for ${deadline} s`;
+      else if (tries > maxTries) note = `Through at ${now} s, but ${tries} tries set: ${maxTries} allowed`;
+    }
+    return { board, note };
   });
 }
 
