@@ -1,0 +1,126 @@
+{
+ "family": "ttl-fresh",
+ "replay": "Vary the freshness lifetime and the current age, including the equal case.",
+ "cases": [
+  {
+   "id": "fresh-01",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 60,
+   "currentAgeSeconds": 0
+  },
+  {
+   "id": "fresh-02",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 60,
+   "currentAgeSeconds": 59
+  },
+  {
+   "id": "fresh-03",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 60,
+   "currentAgeSeconds": 60
+  },
+  {
+   "id": "fresh-04",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 60,
+   "currentAgeSeconds": 61
+  },
+  {
+   "id": "fresh-05",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 0,
+   "currentAgeSeconds": 0
+  },
+  {
+   "id": "fresh-06",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 300,
+   "currentAgeSeconds": 299
+  },
+  {
+   "id": "fresh-07",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 300,
+   "currentAgeSeconds": 300
+  },
+  {
+   "id": "fresh-08",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 3600,
+   "currentAgeSeconds": 86400
+  },
+  {
+   "id": "fresh-09",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 900,
+   "currentAgeSeconds": 901
+  },
+  {
+   "id": "fresh-10",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 120,
+   "currentAgeSeconds": 121
+  },
+  {
+   "id": "fresh-11",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 30,
+   "currentAgeSeconds": 29
+  },
+  {
+   "id": "fresh-12",
+   "tag": "ttl-fresh",
+   "rules": [
+    "K5"
+   ],
+   "ask": "Can the cache answer with this stored response without asking the origin?",
+   "freshnessLifetimeSeconds": 30,
+   "currentAgeSeconds": 25
+  }
+ ]
+}
