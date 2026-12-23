@@ -91,8 +91,8 @@
    },
    "overshoot": {
     "label": "Slips past limit",
-    "unit": "req",
-    "fail": "Up to {actual} requests can slip past the limit, and only {limit} are allowed."
+    "unit": "requests",
+    "fail": "Up to {actual} extra requests from one caller can slip past the limit, and only {limit} are allowed."
    },
    "budget": {
     "label": "Cost",

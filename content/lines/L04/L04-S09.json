@@ -6,7 +6,8 @@
       "A cache takes read load off the database, so fewer database nodes have to carry the reads.",
       "Database reads are the request rate times the share the cache misses.",
       "Too few nodes overload the database or risk an outage, while spare nodes and a cache cost money.",
-      "This simplified model covers reads only and does not count what happens if the cache itself fails."
+      "This simplified model covers reads only and does not count what happens if the cache itself fails.",
+      "The uptime figure counts a tier as up while one node runs, even if that node could not carry the whole load."
     ],
     "diagram": {
       "nodes": [

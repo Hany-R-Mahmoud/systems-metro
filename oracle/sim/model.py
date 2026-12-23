@@ -222,16 +222,16 @@ def _feed(s, b):
 
 def _chat(s, b):
     messages = _num(s["messagesPerSecond"])
-    delivery = b["workers"] * _num(s["worker"]["messagesPerSecond"])
+    active = min(b["workers"], b["partitions"])  # K1311
+    delivery = active * _num(s["worker"]["messagesPerSecond"])
     held = messages * _num(s["offlineShare"]) * _num(s["keepSeconds"])
-    values = {"deliveryRps": delivery, "heldMessages": held,
+    values = {"activeWorkers": active, "deliveryRps": delivery, "heldMessages": held,
               "cost": _cost((b["gateways"], s["gateway"]), (b["partitions"], s["partition"]),
                             (b["workers"], s["worker"]), (b["storeNodes"], s["store"]))}
     return values, [
         ("connections", b["gateways"] * _num(s["gateway"]["connections"]), ">=",
          s["connections"], "K1312"),
-        ("delivery", delivery, ">=", messages, "K10"),
-        ("ordered", b["workers"], "<=", b["partitions"], "K1311"),
+        ("delivery", delivery, ">=", messages, "K1311"),
         ("offline", b["storeNodes"] * _num(s["store"]["messages"]), ">=", held, "K1312"),
     ]
 
@@ -322,8 +322,10 @@ def _base(scenario, build):
     targets = scenario["targets"]
     values = {k: v for k, v in gold.items() if k != "pass" and not k.endswith("Ok")}
     return values, [
-        ("appCapacity", build["appServers"], ">=", values["appServersNeeded"], "K10"),
-        ("dbCapacity", build["dbNodes"], ">=", values["dbNodesNeeded"], "K10"),
+        ("appCapacity", build["appServers"] * _num(scenario["app"]["capacityRps"]), ">=",
+         scenario["requestsPerSecond"], "K10"),
+        ("dbCapacity", build["dbNodes"] * _num(scenario["db"]["capacityRps"]), ">=",
+         values["dbReadRps"], "K10"),
         ("latency", values["meanLatencyMs"], "<=", targets["meanLatencyMs"], "K11"),
         ("availability", values["availability"], ">=", targets["availability"], "K8"),
         ("budget", values["cost"], "<=", targets["budget"], "K12"),

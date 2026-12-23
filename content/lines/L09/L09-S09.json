@@ -6,7 +6,8 @@
    "Spread copies evenly over zones; after losing the fullest one, only the copies elsewhere count.",
    "With more zones, each holds a smaller share, so you need fewer spare copies, but every zone adds cost.",
    "A design passes only if the app and the data both carry the load and the total cost fits the budget.",
-   "This simplified model leaves out the time to switch over and the traffic sent between zones."
+   "This simplified model treats every database request as a read.",
+   "It also leaves out the time to switch over and the traffic sent between zones."
   ],
   "diagram": {
    "nodes": [

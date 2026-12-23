@@ -71,7 +71,7 @@
       "enough": {
         "label": "Enough connections",
         "unit": "connections",
-        "fail": "Requests wait for a connection: {actual} are open and {limit} are needed."
+        "fail": "Requests wait for a connection: {actual} are open and {limit} are needed.", "hideLimit": true
       },
       "dbLimit": {
         "label": "Database limit",

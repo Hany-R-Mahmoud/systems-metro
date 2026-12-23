@@ -100,13 +100,13 @@
     "checks": {
       "appCapacity": {
         "label": "App capacity",
-        "unit": "servers",
-        "fail": "The load is too big for the app tier: servers running {actual}, servers needed {limit}."
+        "unit": "req/s",
+        "fail": "The app servers take {actual} req/s and {limit} req/s arrive."
       },
       "dbCapacity": {
         "label": "Database capacity",
-        "unit": "nodes",
-        "fail": "Reads overflow the database: nodes running {actual}, nodes needed {limit}."
+        "unit": "req/s",
+        "fail": "The database takes {actual} req/s and {limit} req/s of reads reach it."
       },
       "latency": {
         "label": "Mean latency",
