@@ -8,5 +8,9 @@ Lead's decisions:
 4. K1128 and S08 point 3: check that no text in the `attack-stop` pool relies on a place that ordinary escaping does not cover. Reword one that does.
 5. K1130: `csrf-lands` already shows `Secure` with None. Keep it.
 6. Board findings: apply those whose fix is in the family's own files. For a cause in a template or the board, change nothing and list it in your notes under "For lead B".
+7. `grant-trim`: at most 8 grants in every written and generated case, at both levels, so every card is in sight on the phone.
+8. `attack-stop`: at most five attacks in written cases and at level 1, for the same reason; every bin still has at least one. `levels` says what level 1 still tightens.
+9. `key-reach`: join the keys with ", " and use the fact wording of the fact review.
+10. Item order: no written case and no generated case lists its items grouped or alternating by answer. Check it over seeds 0 to 199 for every `sort` and `mark` family of the line.
 Also run seeds 0 to 99 at level 1 against the oracle for each family you changed.
-Step cap about 80 tool calls.
+Step cap about 100 tool calls.
