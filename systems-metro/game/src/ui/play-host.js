@@ -51,7 +51,10 @@ export function mountPlay(el, { game, content, t, from = null }) {
     h('span', { class: 'sm-ui-play-number' }, String(Number(line.slice(1)))),
     h('h1', { class: 'sm-ui-play-title' }, metro.stations.find((each) => each.id === station).title));
   lineColours(sign, metro);
-  const root = h('div', { class: 'sm-ui-play' }, sign, h('div', { class: 'sm-ui-play-body' }, board, side));
+  const cue = h('div', { class: 'sm-ui-play-more', 'aria-hidden': 'true' });
+  cue.hidden = true;
+  const body = h('div', { class: 'sm-ui-play-body' }, board, side, cue);
+  const root = h('div', { class: 'sm-ui-play' }, sign, body);
   el.append(root);
   const def = content.stations[station][step];
   let alive = true;
@@ -82,7 +85,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
     board.animate([
       { transformOrigin: '0 0', transform: `translate(${box.x - to.x}px, ${box.y - to.y}px) scale(${box.width / to.width}, ${box.height / to.height})` },
       { transformOrigin: '0 0', transform: 'none' },
-    ], { duration, easing: 'ease' });
+    ], { duration, easing: 'ease' }).onfinish = reach; // measured mid-grow, the cue would sit in the wrong place
   }
 
   async function open(c) {
@@ -116,6 +119,9 @@ export function mountPlay(el, { game, content, t, from = null }) {
 
     const options = { family: family.meta, view: family.meta.view, data: family.data, case: c, onSubmit };
     handle = template.mount(host, options);
+    board.addEventListener('scroll', reach, { passive: true });
+    observer = new ResizeObserver(reach);
+    for (const each of [board, host, host.firstElementChild]) if (each) observer.observe(each);
     // A dial's − and + sit outside the tab order (and one starts spent): land on the slider instead.
     board.querySelector('[tabindex="-1"]:not(button), button:not([tabindex="-1"], :disabled, [aria-disabled="true"]), input:not(:disabled), [tabindex="0"]')?.focus({ preventScroll: true });
     if (from) grow(from);
@@ -142,19 +148,29 @@ export function mountPlay(el, { game, content, t, from = null }) {
     };
     ruling = mountRuling(side, args);
     side.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
-    board.addEventListener('scroll', reach, { passive: true });
-    observer = new ResizeObserver(reach);
-    observer.observe(board);
+    reach();
   }
 
-  // The ruling sheet can cover part of the board: cue it while there is more below, and let keys scroll it.
+  // The ruling sheet, or a tall question, can leave part of the board below: cue it, and let keys scroll it.
   function reach() {
     const scrolls = board.scrollHeight > board.clientHeight + 1;
     for (const [name, value] of [['tabindex', '0'], ['role', 'region'], ['aria-label', t('play.board', 'Board')]]) {
       if (scrolls) board.setAttribute(name, value);
       else board.removeAttribute(name);
     }
-    board.classList.toggle('has-more', board.scrollTop + board.clientHeight < board.scrollHeight - 1);
+    const more = board.scrollTop + board.clientHeight < board.scrollHeight - 1;
+    board.classList.toggle('has-more', more);
+    // While answering, the template's Run row may stick over the board's foot: the cue sits on top of that row.
+    cue.hidden = !more || root.classList.contains('is-ruled');
+    if (cue.hidden) return;
+    const run = board.querySelector('.sm-play-run, .bul-run');
+    const box = board.getBoundingClientRect();
+    const around = body.getBoundingClientRect();
+    const foot = run && getComputedStyle(run).position === 'sticky'
+      ? Math.min(box.bottom, run.getBoundingClientRect().top - 6) : box.bottom;
+    Object.assign(cue.style, {
+      top: `${foot - around.top - cue.offsetHeight}px`, left: `${box.left - around.left}px`, width: `${box.width}px`,
+    });
   }
 
   function update(state) {

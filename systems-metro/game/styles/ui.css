@@ -98,10 +98,15 @@
 }
 .sm-ui-play-number { box-sizing: border-box; display: grid; flex: none; place-items: center; width: 26px; height: 26px; border: var(--stroke) solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: var(--fs-sm); }
 .sm-ui-play-title { min-width: 0; margin: 0; font: inherit; }
-.sm-ui-play-body { display: flex; flex: 1; flex-direction: column; gap: var(--gap-3); min-height: 0; }
+.sm-ui-play-body { position: relative; display: flex; flex: 1; flex-direction: column; gap: var(--gap-3); min-height: 0; }
 /* the 5px out and back in leaves room for focus rings at the column's edge */
 .sm-ui-play-board { flex: 1; display: flex; flex-direction: column; min-height: 0; margin: -5px; padding: 5px; overflow: auto; }
 .sm-ui-play-work { flex: 1 0 auto; height: 100%; }
+/* a focused card scrolls clear of the Run row that sticks to the foot */
+.sm-ui-play-board { scroll-padding-bottom: 64px; }
+/* "more below" while answering; it takes no touches, so a drag passes through */
+.sm-ui-play-more { position: absolute; z-index: 3; height: 20px; border-bottom: var(--stroke) solid var(--ink); background: linear-gradient(transparent, var(--concrete)); pointer-events: none; }
+.sm-ui-play-more[hidden] { display: none; }
 .sm-ui-play-side { display: flex; flex: none; flex-direction: column; max-height: 40%; min-height: 0; }
 .sm-ui-play-side:empty { display: none; }
 .sm-ui-play-side > * { min-height: 0; max-height: 100%; }
@@ -118,6 +123,13 @@
 /* under the sheet, the spent pieces give their room to the board and its marks */
 @media (max-width: 899px) {
   .sm-ui-play.is-ruled :is(.sm-place .sm-play-tray, .sm-order-tray, .sm-play-tray:has(> .sm-mark-sources)) { display: none; }
+  /* `place`: the question is spent too and each right answer takes one line, so the whole list shows under the board */
+  .sm-ui-play.is-ruled .sm-place > .sm-play-head { display: none; }
+  /* row 2 is the template grid's stretching row: without it the board drops into the head's row */
+  .sm-ui-play.is-ruled .sm-play.sm-place > .sm-play-work { grid-row: 2; min-height: 240px; }
+  .sm-ui-play.is-ruled .sm-play.sm-place > .sm-place-key { grid-row: 3; }
+  /* the template sizes each listed piece like its platform, inline */
+  .sm-ui-play.is-ruled .sm-place-key .sm-place-hint { flex-direction: row; gap: 6px; min-width: 0 !important; min-height: 0 !important; max-width: none; padding: 3px 24px 3px 8px; }
 }
 
 @media (min-width: 900px) {
@@ -188,6 +200,8 @@
 .sm-card-art .sm-card-art-play { width: 128px; }
 .sm-card.is-roomy .sm-card-art .sm-pic { width: 128px; height: 128px; }
 .sm-card.is-roomy .sm-card-art .sm-card-art-play { width: 171px; }
+.sm-card.is-tight .sm-card-art .sm-pic { width: 64px; height: 64px; }
+.sm-card.is-tight .sm-card-art .sm-card-art-play { width: 85px; }
 @media (min-width: 800px) {
   .sm-card-art .sm-pic { width: 160px; height: 160px; }
   .sm-card-art .sm-card-art-play { width: 213px; }
