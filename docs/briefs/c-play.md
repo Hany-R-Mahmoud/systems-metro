@@ -1,0 +1,10 @@
+Goal: the build boards still work and read well after two changes on `main`: lead B's board gives nodes and links their own `data-ga-action` names, and readouts now have the places of their target.
+Files you own in the worktree the prompt names: `tests/c/build-template.check.mjs`, `tests/c/build-page.html`, `systems-metro/game/src/play/build/`, `docs/worker-notes/c-play.md`. Edit nothing else.
+Read: `docs/worker-notes/c-actions.md`, `docs/template-views.md` on names if it has them, `systems-metro/game/src/play/build/index.js` and `format.js`.
+Steps:
+1. Run `tests/c/build-template.check.mjs` (its header says how) on all families and all four sizes. It plays by name and checks that locked controls are not offered after Run. If board names break it, fix the check or the template in the smallest way; a fault of the board itself is reported, not worked around.
+2. No node a player cannot change is offered as a control before Run, and nothing in the template is offered after it.
+3. Look yourself, at 390x844 and 1280x800: `rush-hour`, `rush-files`, `rush-complete`, `rush-limiter`, `rush-shards`, one passing and one failing build each, before and after Run. Every readout is short, has no more places than its target, and agrees with Met or Not met.
+4. In the real game (`systems-metro/game/`), play `L04-S09` through `window.__GA__.step` at 390x844: one failing build, then a passing one. The ruling names each missed target with the same numbers as the board. The files in `systems-metro/game/content/` are generated: do not edit or rebuild them.
+Rules: no git commits, no sub-agents, no web. One simple command at a time with absolute paths. Long output to `.logs/`. Never `pkill` or kill by name: stop only a server you started, by its PID. Screenshots only in `/private/tmp/claude-502/s/850531324409/scratchpad/codex-debug-screenshots/play/`; delete only that subfolder at the end. Step cap about 40 tool calls.
+Report in 12 lines or fewer: each check with counts, what you changed, open issues.

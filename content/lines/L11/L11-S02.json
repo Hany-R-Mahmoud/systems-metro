@@ -56,6 +56,12 @@
    "family": "crack-cost",
    "tag": "crack-cost",
    "required": true
-  }
- ]
+  },
+    {
+      "family": "crack-cost-cause",
+      "tag": "crack-cost-cause",
+      "required": true,
+      "first": "crack-cause-01"
+    }
+  ]
 }

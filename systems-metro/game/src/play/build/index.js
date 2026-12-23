@@ -199,8 +199,12 @@ export function mount(el, { view, case: c, onSubmit }) {
     const toggle = part.kind === 'toggle';
     minus.setAttribute('aria-label', toggle ? `Remove ${part.label}` : `One step fewer: ${part.label}`);
     plus.setAttribute('aria-label', toggle ? `Add ${part.label}` : `One step more: ${part.label}`);
-    minus.setAttribute('aria-disabled', String(toggle ? !value : value <= part.min));
-    plus.setAttribute('aria-disabled', String(toggle ? value : value >= part.max));
+    // at its limit a button has no name, so a scripted player is never offered a press that does nothing
+    for (const [button, action, off] of [[minus, 'minus', toggle ? !value : value <= part.min], [plus, 'plus', toggle ? value : value >= part.max]]) {
+      button.setAttribute('aria-disabled', String(off));
+      if (off) delete button.dataset.gaAction;
+      else button.dataset.gaAction = action;
+    }
 
     stepper.classList.remove('is-docked');
     if (stepper.parentNode !== area) area.append(stepper);
