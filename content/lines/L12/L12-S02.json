@@ -1,0 +1,69 @@
+{
+  "id": "L12-S02",
+  "card": {
+    "points": [
+      "Service boundaries decide which service holds which data: each service keeps its own.",
+      "A service has a data store that only it reads and writes. Other services get that data by calling it.",
+      "For each kind of data, one service is the source of truth: here, the one that records its changes. A copy elsewhere may lag.",
+      "Services may run on one database server, as long as each keeps to its own tables.",
+      "Constant chatter between two services is a warning sign that they were split in the wrong spot."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "shop",
+          "piece": "service",
+          "label": "Shop"
+        },
+        {
+          "id": "catalog",
+          "piece": "service",
+          "label": "Catalog"
+        },
+        {
+          "id": "shop-db",
+          "piece": "database",
+          "label": "Shop data"
+        },
+        {
+          "id": "catalog-db",
+          "piece": "database",
+          "label": "Catalog data"
+        }
+      ],
+      "links": [
+        {
+          "from": "shop",
+          "to": "catalog",
+          "label": "asks for price"
+        },
+        {
+          "from": "shop",
+          "to": "shop-db"
+        },
+        {
+          "from": "catalog",
+          "to": "catalog-db"
+        }
+      ]
+    },
+    "rules": [
+      "K1205",
+      "K1206",
+      "K1207",
+      "K1208"
+    ]
+  },
+  "steps": [
+    {
+      "family": "data-owner",
+      "tag": "data-owner",
+      "required": true
+    },
+    {
+      "family": "store-links",
+      "tag": "store-links",
+      "required": true
+    }
+  ]
+}

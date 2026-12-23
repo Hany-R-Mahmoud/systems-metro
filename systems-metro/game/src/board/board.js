@@ -5,8 +5,42 @@ import { along, layout, normalise } from './layout.js';
 const SVG = 'http://www.w3.org/2000/svg';
 const MARKS = { right: 'M3 9l4 4 8-9', wrong: 'M4 4l10 10M14 4L4 14' };
 const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
-const blank = () => ({ slots: {}, links: [], selected: [], token: null, path: [], marks: {}, badges: {}, load: {}, off: [], lost: {}, counts: {} });
+const blank = () => ({ slots: {}, links: [], selected: [], token: null, path: [], marks: {}, badges: {}, load: {}, off: [], lost: {}, counts: {}, names: {}, locked: false });
+const CUT = 44; // side of a Remove button
 let boards = 0;
+let ruler; // made at first use: node checks import this file without a page
+
+// The board's own words. The shell replaces them by key with `setStrings`; board/ never imports play/.
+const defaults = {
+  'board.diagram': 'Diagram',
+  'board.remove': 'Remove link {from} to {to}',
+  'board.parts': 'Parts: {list}.',
+  'board.links': 'Links: {list}.',
+  'board.link': '{from} to {to}',
+  'board.linkBoth': '{from} and {to} both ways',
+  'board.linkOneWay': '{from} to {to} one way',
+  'board.linkYours': '{from} to {to}, your link',
+  'board.zone': 'Zone',
+  'board.zoneHolds': '{zone} holds {list}.',
+  'board.isOff': '{name} (off)',
+  'board.empty': 'empty slot',
+  'board.copies': '{n} copies',
+  'board.down': '{n} down',
+  'board.selected': 'selected',
+  'board.right': 'right',
+  'board.wrong': 'wrong',
+  'board.missed': 'missed',
+  'board.off': 'off',
+  'board.load': 'load {n} percent',
+  'board.overload': 'load {n} percent, overloaded',
+  'board.here': 'request is here',
+};
+let shell = {};
+
+/** The shell's i18n replaces texts by key; these win over the defaults. */
+export function setStrings(map) { shell = { ...shell, ...map }; }
+
+const say = (key, vars = {}) => (shell[key] ?? defaults[key] ?? key).replace(/\{(\w+)\}/g, (all, name) => vars[name] ?? all);
 
 function html(tag, className, parent) {
   const node = document.createElement(tag);
@@ -33,6 +67,39 @@ function head(points, t, sign, back = 0) {
   return `M${x - dx * 7 - dy * 5} ${y - dy * 7 + dx * 5}L${x} ${y}L${x - dx * 7 + dy * 5} ${y - dy * 7 - dx * 5}`;
 }
 
+// The walk stops short of the link's arrowhead, or the two of a one-way link.
+function beforeHeads(points, room) {
+  const total = points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - points[i][0], p[1] - points[i][1]), 0);
+  const keep = Math.max(total * 0.3, total - room);
+  const end = along(points, total ? keep / total : 0);
+  let done = 0;
+  const kept = points.filter((p, i) => {
+    if (i) done += Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]);
+    return done < keep;
+  });
+  return [...kept, [end.x, end.y]];
+}
+
+// A Remove button never covers a node or another one: on its link if there is room, else the free spot nearest to it.
+function cutSpot(result, on, spots, width, height) {
+  const r = CUT / 2;
+  const free = ({ x, y }) => x >= r && y >= r && x <= width - r && y <= height - r
+    && !Object.values(result.nodes).some((n) => Math.abs(x - n.x) < result.nodeSize / 2 + r && Math.abs(y - n.y) < result.nodeHeight / 2 + r)
+    && !spots.some((q) => Math.abs(x - q.x) < CUT && Math.abs(y - q.y) < CUT);
+  const onLink = on.find(free);
+  if (onLink) return { x: onLink.x, y: onLink.y, from: onLink };
+  let best = null;
+  for (let y = r; y <= height - r; y += 4) {
+    for (let x = r; x <= width - r; x += 4) {
+      for (const from of on) {
+        const far = Math.hypot(from.x - x, from.y - y);
+        if ((!best || far < best.far) && free({ x, y })) best = { x, y, from, far };
+      }
+    }
+  }
+  return best;
+}
+
 // A static board is as tall as its drawing: moves everything up and returns that height.
 function cropHeight(result) {
   const half = result.nodeHeight / 2;
@@ -54,9 +121,11 @@ function cropHeight(result) {
 /**
  * @param {HTMLElement} el empty box; its size is the board's, except for a static board, which sets its own height
  * @param {{diagram: object, slots?: object, interactive?: boolean|string[],
- *   onNode?: (id: string, event: Event) => void, onLink?: (link: string[], event: Event) => void, label?: string}} options
+ *   onNode?: (id: string, event: Event) => void, onLink?: (link: string[], event: Event) => void, label?: string,
+ *   arrows?: boolean, keepOrientation?: boolean}} options `arrows: false` draws the player's links without heads;
+ *   `keepOrientation` chooses row or column once, at mount.
  */
-export function mountBoard(el, { diagram, slots, interactive = false, onNode, onLink, label } = {}) {
+export function mountBoard(el, { diagram, slots, interactive = false, onNode, onLink, label, arrows = true, keepOrientation = false } = {}) {
   const state = { diagram: structuredClone(diagram), ...blank(), slots: structuredClone(slots ?? {}), interactive: structuredClone(interactive) };
   let data = normalise(state.diagram);
   const pressable = (id) => state.interactive === true || (Array.isArray(state.interactive) && state.interactive.includes(id));
@@ -77,6 +146,8 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
   const cuts = new Map(); // player link → button
   let current = null; // key of the one button in the tab order
   let size = '';
+  let turn; // the orientation, once kept
+  let drawnAt; // the last layout's input
 
   function makeNode(id) {
     const press = pressable(id);
@@ -85,6 +156,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     box.dataset.key = id;
     if (press) {
       box.type = 'button';
+      box.dataset.gaAction = `node:${id}`;
       box.addEventListener('click', (event) => onNode?.(id, event));
     }
     const item = { box };
@@ -160,19 +232,23 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       'has-load': load !== undefined,
     };
     for (const [name, on] of Object.entries(flags)) item.box.classList.toggle(name, Boolean(on));
+    // only undo what the board set: a template may write aria-disabled itself
+    if (state.locked && pressable(id)) item.box.setAttribute('aria-disabled', 'true');
+    else if (item.box.classList.contains('is-locked')) item.box.removeAttribute('aria-disabled');
+    item.box.classList.toggle('is-locked', Boolean(state.locked));
     if (pressable(id)) {
-      item.box.setAttribute('aria-label', [
+      item.box.setAttribute('aria-label', state.names[id] ?? [
         text,
-        empty && 'empty slot',
+        empty && say('board.empty'),
         node.tag,
         badge,
-        count !== 1 && `${count} copies`,
-        lost > 0 && `${lost} down`,
-        flags['is-selected'] && 'selected',
-        mark,
-        flags['is-off'] && 'off',
-        load !== undefined && `load ${Math.round(load * 100)} percent${load > 1 ? ', overloaded' : ''}`,
-        flags['is-token'] && 'request is here',
+        count !== 1 && say('board.copies', { n: count }),
+        lost > 0 && say('board.down', { n: lost }),
+        flags['is-selected'] && say('board.selected'),
+        mark && say(`board.${mark}`),
+        flags['is-off'] && say('board.off'),
+        load !== undefined && say(load > 1 ? 'board.overload' : 'board.load', { n: Math.round(load * 100) }),
+        flags['is-token'] && say('board.here'),
       ].filter(Boolean).join(', '));
     }
   }
@@ -183,13 +259,14 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
   };
 
   function describe() {
-    const parts = [`Parts: ${data.nodes.map((n) => `${face(n).text}${isOff(n.id) ? ' (off)' : ''}`).join(', ')}.`];
+    const off = (text, isIt) => (isIt ? say('board.isOff', { name: text }) : text);
+    const parts = [say('board.parts', { list: data.nodes.map((n) => off(face(n).text, isOff(n.id))).join(', ') })];
     const links = [
-      ...data.links.map((l) => `${name(l.from)} ${l.both ? 'and' : 'to'} ${name(l.to)}${l.both ? ' both ways' : ''}${l.oneWay ? ' one way' : ''}${l.label ? `, ${l.label}` : ''}`),
-      ...state.links.map(([a, b]) => `${name(a)} to ${name(b)}, your link`),
+      ...data.links.map((l) => `${say(l.both ? 'board.linkBoth' : l.oneWay ? 'board.linkOneWay' : 'board.link', { from: name(l.from), to: name(l.to) })}${l.label ? `, ${l.label}` : ''}`),
+      ...state.links.map(([a, b]) => say('board.linkYours', { from: name(a), to: name(b) })),
     ];
-    if (links.length) parts.push(`Links: ${links.join('; ')}.`);
-    for (const z of data.zones) parts.push(`${z.label || 'Zone'}${state.off.includes(z.id) ? ' (off)' : ''} holds ${z.nodes.map(name).join(', ')}.`);
+    if (links.length) parts.push(say('board.links', { list: links.join('; ') }));
+    for (const z of data.zones) parts.push(say('board.zoneHolds', { zone: off(z.label || say('board.zone'), state.off.includes(z.id)), list: z.nodes.map(name).join(', ') }));
     return parts.join(' ');
   }
 
@@ -199,7 +276,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       shape('rect', { class: off ? 'sm-board-zone is-off' : 'sm-board-zone', x: z.x, y: z.y, width: z.width, height: z.height, rx: 8 }, wires);
       if (off) shape('path', { class: 'sm-board-zone-cross', d: `M${z.x} ${z.y}l${z.width} ${z.height}m0 ${-z.height}l${-z.width} ${z.height}` }, wires);
       const text = html('span', 'sm-board-zone-name', texts);
-      text.textContent = off ? `${data.zones[i].label} (off)` : data.zones[i].label;
+      text.textContent = off ? say('board.isOff', { name: data.zones[i].label }) : data.zones[i].label;
       place(text, z.x + 6, z.y + 2);
     });
   }
@@ -211,7 +288,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       const spec = link.drawn ? {} : data.links[i];
       // links the walk needs but nobody drew are routed only for the path
       if (link.drawn && !drawn(link)) return;
-      let heads = head(link.points, 1, 1);
+      let heads = link.drawn && !arrows ? '' : head(link.points, 1, 1);
       if (spec.both) heads += head(link.points, 0, -1);
       if (spec.oneWay) heads += head(link.points, 1, 1, 6);
       if (link.drawn) {
@@ -245,10 +322,17 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       ...Object.values(result.nodes).map((n) => box(n.x, n.y, result.nodeSize, result.nodeHeight)),
       ...result.zones.map((z, i) => box(z.x + 6 + data.zones[i].label.length * 4, z.y + 10, data.zones[i].label.length * 8 + 40, 16)),
       ...result.links.flatMap((l, i) => (l.label ? [box(l.label.x, l.label.y, String(data.links[i].label).length * 6.8 + 8, 16)] : [])),
+      ...result.links.flatMap((l, i) => {
+        if (l.drawn || !data.links[i].oneWay) return [];
+        const tip = l.points.at(-1);
+        return [box(tip[0], tip[1], 26, 26)];
+      }),
     ];
     for (const [link, numbers] of steps) {
-      shape('path', { class: 'sm-board-edge is-walk', d: line(link.points) }, wires);
-      shape('path', { class: 'sm-board-walk', d: line(link.points) }, wires);
+      const oneWay = !link.drawn && data.links[result.links.indexOf(link)].oneWay;
+      const walk = line(link.drawn ? link.points : beforeHeads(link.points, oneWay ? 19 : 13));
+      shape('path', { class: 'sm-board-edge is-walk', d: walk }, wires);
+      shape('path', { class: 'sm-board-walk', d: walk }, wires);
       const width = numbers.join(' ').length * 7 + 11;
       const free = (p) => !taken.some((q) => Math.abs(p.x - q.x) * 2 < q.w + width && Math.abs(p.y - q.y) * 2 < q.h + 17);
       const on = [0.5, 0.3, 0.7, 0.15, 0.85].map((t) => along(link.points, t));
@@ -262,10 +346,10 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     }
   }
 
-  function drawCuts(result) {
+  function drawCuts(result, width, height) {
     const wanted = new Set();
     const spots = [];
-    for (const link of onLink ? result.links : []) {
+    for (const link of onLink && state.interactive !== false ? result.links : []) {
       if (!link.drawn || !drawn(link)) continue;
       const { from, to } = link;
       const key = JSON.stringify([from, to]);
@@ -275,15 +359,22 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
         button = html('button', 'sm-board-cut', layer);
         button.type = 'button';
         button.dataset.key = key;
+        button.dataset.gaAction = `link:${from}:${to}`;
         button.addEventListener('click', (event) => onLink([from, to], event));
         cuts.set(key, button);
       }
-      button.setAttribute('aria-label', `Remove link ${name(from)} to ${name(to)}`);
-      // the midpoint, or further along when two links cross there
-      const tries = [0.5, 0.3, 0.7].map((t) => along(link.points, t));
-      const spot = tries.find((p) => !spots.some((q) => Math.hypot(p.x - q.x, p.y - q.y) < 30)) ?? tries[0];
+      button.setAttribute('aria-label', say('board.remove', { from: name(from), to: name(to) }));
+      const on = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].map((t) => along(link.points, t));
+      const spot = cutSpot(result, on, spots, width, height);
+      // shortcut: a box with no free 44 px leaves the link without a button (Backspace in `connect` still removes).
+      button.hidden = !spot;
+      if (!spot) continue;
       spots.push(spot);
       place(button, spot.x, spot.y);
+      // off its link: a thin line says which one it removes
+      if (Math.hypot(spot.x - spot.from.x, spot.y - spot.from.y) > 4) {
+        shape('path', { class: 'sm-board-leader', d: line([[spot.x, spot.y], [spot.from.x, spot.from.y]]) }, wires);
+      }
     }
     for (const [key, button] of cuts) {
       if (wanted.has(key)) continue;
@@ -294,9 +385,52 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
 
   const buttons = () => [...layer.querySelectorAll('button')];
 
+  /** The button an arrow goes to from `from`: the nearest one that way, by place. */
+  function neighbour(from, way) {
+    const centre = (b) => { const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const [x, y] = centre(from);
+    let best = null;
+    for (const to of buttons()) {
+      const [tx, ty] = centre(to);
+      const ahead = (tx - x) * way[0] + (ty - y) * way[1];
+      if (to === from || ahead < 4) continue;
+      const score = ahead + 2 * Math.abs((tx - x) * way[1] - (ty - y) * way[0]);
+      if (!best || score < best.score) best = { to, score };
+    }
+    return best?.to;
+  }
+
+  // the arrows can pass a link's remove button by; such a one gets a Tab stop of its own
+  let stranded = new Set();
+  function findStranded() {
+    const all = buttons();
+    const nodes = all.filter((b) => !b.classList.contains('sm-board-cut'));
+    if (nodes.length === all.length) return new Set();
+    const seen = new Set(nodes);
+    for (const from of seen) { // a Set also visits what is added on the way
+      for (const way of Object.values(ARROWS)) {
+        const to = neighbour(from, way);
+        if (to) seen.add(to);
+      }
+    }
+    return new Set(all.filter((b) => !seen.has(b)));
+  }
+
   function setCurrent(button) {
+    if (stranded.has(button)) return;
     current = button?.dataset.key ?? null;
-    for (const b of buttons()) b.tabIndex = b === button ? 0 : -1;
+    for (const b of buttons()) b.tabIndex = b === button || stranded.has(b) ? 0 : -1;
+  }
+
+  // what the layout needs to know about the drawing: copies and the longest word of a name
+  function shaped() {
+    ruler ??= document.createElement('canvas').getContext('2d');
+    ruler.font = `12px ${getComputedStyle(root).fontFamily}`;
+    const words = data.nodes.flatMap((n) => String(face(n).text).split(/\s+/));
+    return {
+      diagram: { ...data, nodes: data.nodes.map((n) => ({ ...n, count: state.counts[n.id] ?? n.count })) },
+      word: Math.ceil(Math.max(...words.map((w) => ruler.measureText(w).width))) + 6,
+    };
   }
 
   function render() {
@@ -306,7 +440,12 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     const walked = state.path.slice(1).map((b, i) => [state.path[i], b])
       .filter(([a, b]) => !known.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     let height = selfSized ? (width < 480 ? Math.max(width + 1, 360) : 479) : root.clientHeight || 360;
-    const result = layout(data, { width, height, extra: [...state.links, ...walked] });
+    const { diagram, word } = shaped();
+    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected] };
+    const result = layout(diagram, { ...drawnAt, extra: [...state.links, ...walked] });
+    drawnAt.orientation = root.dataset.orientation = result.orientation;
+    // a box not laid out yet says nothing about the shape
+    if (keepOrientation && root.clientWidth) turn = result.orientation;
     if (selfSized) {
       height = cropHeight(result);
       root.style.height = `${height}px`;
@@ -326,6 +465,9 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       box.style.width = `${result.nodeSize}px`;
       box.style.height = `${result.nodeHeight}px`;
       place(box, x - result.nodeSize / 2, y - result.nodeHeight / 2);
+      const { label } = items.get(node.id);
+      box.classList.remove('is-tight');
+      box.classList.toggle('is-tight', label.scrollWidth > label.clientWidth);
     }
 
     wires.replaceChildren();
@@ -334,7 +476,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     drawZones(result);
     drawLinks(result);
     drawPath(result);
-    drawCuts(result);
+    drawCuts(result, width, height);
 
     const at = result.nodes[state.token];
     token.hidden = !at;
@@ -344,7 +486,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     description.textContent = describe();
     if (all.length) {
       root.setAttribute('role', 'group');
-      root.setAttribute('aria-label', label ?? 'Diagram');
+      root.setAttribute('aria-label', label ?? say('board.diagram'));
       root.setAttribute('aria-describedby', description.id);
     } else {
       root.setAttribute('role', 'img');
@@ -352,7 +494,8 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       root.removeAttribute('aria-describedby');
     }
 
-    setCurrent(all.find((b) => b.dataset.key === current) ?? all[0]);
+    stranded = findStranded();
+    setCurrent(all.find((b) => b.dataset.key === current && !stranded.has(b)) ?? all.find((b) => !stranded.has(b)));
     // a removed or rebuilt part must not drop the keyboard user out of the board
     if (hadFocus && !root.contains(document.activeElement)) all.find((b) => b.dataset.key === current)?.focus();
   }
@@ -366,19 +509,10 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     if (!way || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     event.stopPropagation();
-    const centre = (b) => { const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
-    const [x, y] = centre(from);
-    let best = null;
-    for (const to of buttons()) {
-      const [tx, ty] = centre(to);
-      const ahead = (tx - x) * way[0] + (ty - y) * way[1];
-      if (to === from || ahead < 4) continue;
-      const score = ahead + 2 * Math.abs((tx - x) * way[1] - (ty - y) * way[0]);
-      if (!best || score < best.score) best = { to, score };
-    }
-    if (!best) return;
-    setCurrent(best.to);
-    best.to.focus();
+    const to = neighbour(from, way);
+    if (!to) return;
+    setCurrent(to);
+    to.focus();
   }
   const onFocus = (event) => { if (event.target.matches('button')) setCurrent(event.target); };
   root.addEventListener('keydown', onKey);
@@ -407,6 +541,8 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       render();
     },
     nodeEl: (id) => items.get(id)?.box ?? null,
+    /** Routes of `links` as this board would draw them (not for a static board, which crops). */
+    routes: (links) => layout(shaped().diagram, { ...drawnAt, extra: links }).links.filter((l) => l.drawn),
     /** Node id under a point in client coordinates, or null. */
     pointToNode(x, y) {
       for (const [id, { box }] of items) {

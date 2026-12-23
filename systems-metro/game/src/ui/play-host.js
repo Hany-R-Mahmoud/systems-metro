@@ -1,25 +1,25 @@
 // Mounts the template for one attempt, judges it and shows the ruling beside the board.
-import { button, h, linkStyle, optional } from './dom.js';
+import { h, linkStyle } from './dom.js';
 import { mountNotice } from './notice.js';
-import { mountStub, stubJudge } from './stub-play.js';
 import { allStrings } from '../i18n.js';
 import { picture } from './frame.js';
 import { lineColours } from '../card/card.js';
+import { mountRuling } from '../card/ruling.js';
 
 const at = (path) => new URL(path, import.meta.url);
 
 const answerModule = () => import('../play/answer.js');
 
-// The template, or null while its folder is missing.
+// A build template also brings the sentences of its failed checks.
 async function loadTemplate(name) {
-  const [template, strings] = await Promise.all([
-    optional(at(`../play/${name}/index.js`)),
-    optional(at('../play/strings.js')),
+  const [template, strings, build] = await Promise.all([
+    import(at(`../play/${name}/index.js`).href),
+    import('../play/strings.js'),
+    name === 'build' ? import('../play/build/ruling.js') : null,
   ]);
-  if (!template) return null;
-  strings?.setStrings?.(allStrings());
+  strings.setStrings(allStrings());
   if (name !== 'build') linkStyle(at(`../play/${name}/${name}.css`));
-  return template;
+  return { mount: template.mount, rulingLines: build?.rulingLines };
 }
 
 // The expected answer, for the test hook.
@@ -58,6 +58,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
   let handle = null;
   let ruling = null;
   let notice = null;
+  let observer = null;
   let ready = null;
   let shown = false;
 
@@ -96,16 +97,17 @@ export function mountPlay(el, { game, content, t, from = null }) {
     async function onSubmit(answer) {
       try {
         const input = { family: family.meta, module: family, case: c, answer };
-        const result = template ? answering.judge(input) : stubJudge(answering, input);
+        const result = answering.judge(input);
         // template-views section 8: the ruling waits until the replay has ended.
         const ended = await replayEnded(handle, family, c, answer);
         if (!ended || !alive || game.state.case?.id !== c.id) return;
-        if (result.correct !== null) handle.reveal(result.expected, result);
+        handle.reveal(result.expected, result);
+        const lines = template.rulingLines?.(family.meta, result);
         game.act('submit', {
           ok: result.correct,
           solution: result.expected,
-          rules: c.rules ?? family.meta.rules,
-          notes: result.notes,
+          rules: lines && !result.correct ? [...new Set(lines.map((line) => line.rule))] : c.rules ?? family.meta.rules,
+          notes: lines ? lines.map((line) => line.text) : result.notes,
         });
       } catch (error) {
         fail(error);
@@ -113,8 +115,9 @@ export function mountPlay(el, { game, content, t, from = null }) {
     }
 
     const options = { family: family.meta, view: family.meta.view, data: family.data, case: c, onSubmit };
-    handle = template ? template.mount(host, options) : mountStub(host, { t, case: c, onSubmit });
-    board.querySelector('[tabindex="-1"], button, [tabindex="0"]')?.focus({ preventScroll: true });
+    handle = template.mount(host, options);
+    // A dial's − and + sit outside the tab order (and one starts spent): land on the slider instead.
+    board.querySelector('[tabindex="-1"]:not(button), button:not([tabindex="-1"], :disabled, [aria-disabled="true"]), input:not(:disabled), [tabindex="0"]')?.focus({ preventScroll: true });
     if (from) grow(from);
     from = null;
   }
@@ -123,7 +126,6 @@ export function mountPlay(el, { game, content, t, from = null }) {
     const family = await content.family(def.family);
     const rules = await Promise.all(outcome.rules.map((id) => content.rule(id))).catch(() => []);
     const sources = await Promise.all(rules.map((r) => content.source(r.sourceId))).catch(() => []);
-    const card = await optional(at('../card/ruling.js')).catch(() => null);
     if (!alive) return;
     handle?.lock?.();
     root.classList.add('is-ruled');
@@ -132,24 +134,27 @@ export function mountPlay(el, { game, content, t, from = null }) {
       outcome,
       rules,
       sources,
-      simplified: family.meta.template === 'build' || rules.some((r) => r.boundary === 'simplified'),
+      simplified: family.meta.template !== 'build' && rules.some((r) => r.boundary === 'simplified'),
       last: step + 1 >= content.stations[station].length,
       pose: picture(outcome.ok ? 'conductor-cheer' : 'conductor-oops', { width: 768, height: 768 }),
       onRetry: () => game.act('retry'),
       onNext: () => game.act('next'),
     };
-    if (card && outcome.ok !== null) ruling = card.mountRuling(side, args);
-    else {
-      const ok = outcome.ok === true;
-      ruling = mountNotice(side, {
-        title: ok ? t('ruling.ok', 'That holds.') : outcome.ok === false ? t('ruling.no', 'Not this time.') : t('ruling.unjudged', 'Not judged yet.'),
-        text: rules.map((r) => r.statement).join(' '),
-        actions: [ok
-          ? { id: 'next', label: t('play.next', 'Next'), onClick: args.onNext }
-          : { id: 'retry', label: t('play.retry', 'Retry'), onClick: args.onRetry }],
-      });
-    }
+    ruling = mountRuling(side, args);
     side.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
+    board.addEventListener('scroll', reach, { passive: true });
+    observer = new ResizeObserver(reach);
+    observer.observe(board);
+  }
+
+  // The ruling sheet can cover part of the board: cue it while there is more below, and let keys scroll it.
+  function reach() {
+    const scrolls = board.scrollHeight > board.clientHeight + 1;
+    for (const [name, value] of [['tabindex', '0'], ['role', 'region'], ['aria-label', t('play.board', 'Board')]]) {
+      if (scrolls) board.setAttribute(name, value);
+      else board.removeAttribute(name);
+    }
+    board.classList.toggle('has-more', board.scrollTop + board.clientHeight < board.scrollHeight - 1);
   }
 
   function update(state) {
@@ -169,6 +174,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
       alive = false;
       handle?.destroy();
       ruling?.destroy();
+      observer?.disconnect();
       root.remove();
     },
   };

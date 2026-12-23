@@ -1,0 +1,202 @@
+{
+ "family": "store-links",
+ "answers": [
+  {
+   "id": "sl-01",
+   "answer": [
+    [
+     "shop",
+     "shop-db"
+    ],
+    [
+     "shop",
+     "catalog"
+    ],
+    [
+     "catalog",
+     "catalog-db"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  },
+  {
+   "id": "trap-reach-in",
+   "answer": [
+    [
+     "billing",
+     "billing-db"
+    ],
+    [
+     "billing",
+     "shop"
+    ],
+    [
+     "shop",
+     "shop-db"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  },
+  {
+   "id": "boundary-one-server",
+   "answer": [
+    [
+     "shop",
+     "shop-db"
+    ],
+    [
+     "catalog",
+     "catalog-db"
+    ],
+    [
+     "catalog",
+     "shop"
+    ]
+   ],
+   "rules": [
+    "K1205",
+    "K1206"
+   ]
+  },
+  {
+   "id": "sl-04",
+   "answer": [
+    [
+     "shop",
+     "shop-db"
+    ],
+    [
+     "shop",
+     "catalog"
+    ],
+    [
+     "shop",
+     "users"
+    ],
+    [
+     "catalog",
+     "catalog-db"
+    ],
+    [
+     "users",
+     "users-db"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  },
+  {
+   "id": "sl-05",
+   "answer": [
+    [
+     "shop",
+     "shop-db"
+    ],
+    [
+     "stock",
+     "stock-db"
+    ],
+    [
+     "stock",
+     "shop"
+    ],
+    [
+     "mail",
+     "mail-db"
+    ],
+    [
+     "mail",
+     "shop"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  },
+  {
+   "id": "sl-06",
+   "answer": [
+    [
+     "shop",
+     "shop-db"
+    ],
+    [
+     "shop",
+     "stock"
+    ],
+    [
+     "stock",
+     "stock-db"
+    ],
+    [
+     "stock",
+     "catalog"
+    ],
+    [
+     "catalog",
+     "catalog-db"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  },
+  {
+   "id": "sl-07",
+   "answer": [
+    [
+     "users",
+     "users-db"
+    ],
+    [
+     "users",
+     "billing"
+    ],
+    [
+     "billing",
+     "billing-db"
+    ],
+    [
+     "mail",
+     "mail-db"
+    ],
+    [
+     "mail",
+     "users"
+    ],
+    [
+     "mail",
+     "billing"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  },
+  {
+   "id": "sl-08",
+   "answer": [
+    [
+     "catalog",
+     "catalog-db"
+    ],
+    [
+     "mail",
+     "mail-db"
+    ],
+    [
+     "mail",
+     "catalog"
+    ]
+   ],
+   "rules": [
+    "K1205"
+   ]
+  }
+ ]
+}

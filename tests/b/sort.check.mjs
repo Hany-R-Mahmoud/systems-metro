@@ -216,7 +216,7 @@ test('reveal without a key marks the whole part', () => withPage(CASES[0], 'phon
 test('the smallest phone area: every bin stays above the tray', () => withPage(CASES[1], 'phone', async (page) => {
   await page.setViewportSize({ width: 390, height: 704 }); // 620 px for the template
   const bad = await page.evaluate(() => {
-    const tray = document.querySelector('#host .sm-play-side').getBoundingClientRect();
+    const tray = document.querySelector('#host .sm-play-tray').getBoundingClientRect();
     const run = document.querySelector('#host .sm-play-run').getBoundingClientRect();
     if (run.bottom > innerHeight || document.documentElement.scrollHeight > innerHeight) return ['page or Run'];
     return [...document.querySelectorAll('#host .sm-sort-bin')].filter((el) => el.getBoundingClientRect().bottom > tray.top).map((el) => el.dataset.bin);

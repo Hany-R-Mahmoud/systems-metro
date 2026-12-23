@@ -1,0 +1,31 @@
+{
+ "family": "cqrs-route",
+ "template": "sort",
+ "rules": [
+  "K1220",
+  "K1221"
+ ],
+ "replay": "A seed picks five to seven requests, at least two of each kind, from a fixed set of 24.",
+ "levels": "Seven requests, with one that takes something and one that checks something.",
+ "view": {
+  "bins": [
+   {
+    "id": "write",
+    "label": "Write model",
+    "piece": "service"
+   },
+   {
+    "id": "read",
+    "label": "Read model",
+    "piece": "database"
+   }
+  ],
+  "items": {
+   "$each": "$.items",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  }
+ }
+}

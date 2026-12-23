@@ -14,7 +14,7 @@ addStrings({
   'trace.here': 'The request is at {name}. Choose a linked node.',
   'trace.cannot': "The request can't go from {from} to {to}.",
   'trace.step': 'Step {n}: {name}.',
-  'trace.back': 'Step taken back. The request is at {name}.',
+  'trace.back': 'Took back the step to {gone}. The request is at {name}.',
   'trace.needMove': 'Move the request at least one node first.',
 });
 
@@ -50,7 +50,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   root.classList.add('sm-trace');
   const list = make('div', 'sm-trace-walks');
   frame.trayEl.append(list);
-  const board = mountBoard(frame.work, { diagram: bound.diagram, interactive: true, label: text('trace.board'), onNode: (id) => step(id) });
+  const board = mountBoard(frame.work, { diagram: bound.diagram, interactive: true, keepOrientation: true, label: text('trace.board'), onNode: (id) => step(id) });
 
   const spot = (id, node) => ({ id, el: board.nodeEl(node), external: true });
   // no `announce`: the mover's "Moved x to y" would talk over what step() says
@@ -74,9 +74,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
 
   function undo() {
     if (locked || walks[part].length < 2) return;
-    walks[part].pop();
+    const gone = walks[part].pop();
     draw();
-    frame.announce(text('trace.back', { name: name(walks[part].at(-1)) }));
+    frame.announce(text('trace.back', { gone: name(gone), name: name(walks[part].at(-1)) }));
   }
 
   // One row of stops. `mark(i)` adds the tick, cross or dashed ring after a reveal.
@@ -131,11 +131,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   function lock() {
     locked = true;
     frame.lock();
-    for (const id of ids) {
-      const node = board.nodeEl(id);
-      node.setAttribute('aria-disabled', 'true');
-      node.classList.remove('sm-play-source', 'sm-play-picked', 'sm-play-target');
-    }
+    board.setState({ locked: true });
+    for (const id of ids) board.nodeEl(id).classList.remove('sm-play-source', 'sm-play-picked', 'sm-play-target');
     mover.refresh();
   }
 
@@ -159,7 +156,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     submit,
     lock,
     replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
-    reveal(expected) {
+    reveal(expected, result) {
+      if (expected === undefined) { lock(); frame.judged(result); return; }
       const key = plain(expected);
       keys = wrapped ? key.parts : [key];
       lock();

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "gt-shop", "answer": ["all-orders", "read-payroll", "delete-orders", "change-products"], "correct": true},
+  {"case": "gt-already-tight", "answer": [], "correct": true},
+  {"case": "gt-all-on-used", "answer": ["read-orders", "delete-users"], "correct": false},
+  {"case": "gt-orders", "answer": ["delete-orders", "read-users"], "correct": false}
+ ]
+}

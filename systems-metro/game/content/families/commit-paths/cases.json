@@ -1,0 +1,575 @@
+{
+ "family": "commit-paths",
+ "cases": [
+  {
+   "id": "commit-paths-01",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    },
+    {
+     "id": "p3",
+     "can": "yes"
+    }
+   ],
+   "toldBeforeFail": null,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "P3",
+      "value": "can commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "stays up"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "commit-paths-02",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    },
+    {
+     "id": "p3",
+     "can": "yes"
+    }
+   ],
+   "toldBeforeFail": 1,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "P3",
+      "value": "can commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "fails, told P1 only"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     }
+    ]
+   },
+   "note": "Tempting mistake: the others decide on their own."
+  },
+  {
+   "id": "commit-paths-03",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K830"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "no"
+    },
+    {
+     "id": "p3",
+     "can": "silent"
+    }
+   ],
+   "toldBeforeFail": null,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "cannot commit"
+     },
+     {
+      "label": "P3",
+      "value": "no answer in time"
+     },
+     {
+      "label": "Coordinator",
+      "value": "stays up"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "commit-paths-04",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K830",
+    "K826"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    },
+    {
+     "id": "p3",
+     "can": "no"
+    }
+   ],
+   "toldBeforeFail": 0,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "P3",
+      "value": "cannot commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "fails, told no one"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     }
+    ]
+   },
+   "note": "Boundary: the coordinator fails before telling anyone."
+  },
+  {
+   "id": "commit-paths-05",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K830"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    },
+    {
+     "id": "p3",
+     "can": "yes"
+    },
+    {
+     "id": "p4",
+     "can": "no"
+    }
+   ],
+   "toldBeforeFail": null,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "P3",
+      "value": "can commit"
+     },
+     {
+      "label": "P4",
+      "value": "cannot commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "stays up"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     },
+     {
+      "label": "P4"
+     }
+    ]
+   },
+   "note": "Most say yes."
+  },
+  {
+   "id": "commit-paths-06",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    }
+   ],
+   "toldBeforeFail": 0,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "fails, told no one"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     }
+    ]
+   },
+   "note": "Every participant is ready and nobody is told."
+  },
+  {
+   "id": "commit-paths-07",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "silent"
+    },
+    {
+     "id": "p3",
+     "can": "yes"
+    },
+    {
+     "id": "p4",
+     "can": "yes"
+    }
+   ],
+   "toldBeforeFail": 2,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "no answer in time"
+     },
+     {
+      "label": "P3",
+      "value": "can commit"
+     },
+     {
+      "label": "P4",
+      "value": "can commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "fails, told P1, P2 only"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     },
+     {
+      "label": "P4"
+     }
+    ]
+   },
+   "note": "A silent participant and a failing coordinator."
+  },
+  {
+   "id": "commit-paths-08",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K830",
+    "K826"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "no"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    },
+    {
+     "id": "p3",
+     "can": "yes"
+    }
+   ],
+   "toldBeforeFail": 2,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "cannot commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "P3",
+      "value": "can commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "fails, told P1, P2 only"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     }
+    ]
+   },
+   "note": "The first one told had refused."
+  },
+  {
+   "id": "commit-paths-09",
+   "tag": "commit-paths",
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ],
+   "ask": "For each participant, put what it says, if anything, then how it ends.",
+   "participants": [
+    {
+     "id": "p1",
+     "can": "yes"
+    },
+    {
+     "id": "p2",
+     "can": "yes"
+    },
+    {
+     "id": "p3",
+     "can": "yes"
+    },
+    {
+     "id": "p4",
+     "can": "yes"
+    }
+   ],
+   "toldBeforeFail": 3,
+   "board": {
+    "facts": [
+     {
+      "label": "P1",
+      "value": "can commit"
+     },
+     {
+      "label": "P2",
+      "value": "can commit"
+     },
+     {
+      "label": "P3",
+      "value": "can commit"
+     },
+     {
+      "label": "P4",
+      "value": "can commit"
+     },
+     {
+      "label": "Coordinator",
+      "value": "fails, told P1, P2, P3 only"
+     },
+     {
+      "label": "In this game",
+      "value": "no peer talk; free to abort alone, it does"
+     }
+    ],
+    "parts": [
+     {
+      "label": "P1"
+     },
+     {
+      "label": "P2"
+     },
+     {
+      "label": "P3"
+     },
+     {
+      "label": "P4"
+     }
+    ]
+   },
+   "note": "Only the last one is left untold."
+  }
+ ]
+}

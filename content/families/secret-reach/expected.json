@@ -1,0 +1,13 @@
+{
+ "family": "secret-reach",
+ "answers": [
+  {"id": "sr-chain", "answer": ["config", "orders", "payroll"], "rule": "K1132"},
+  {"id": "sr-no-secret", "answer": [], "rule": "K1132"},
+  {"id": "sr-shared-target", "answer": ["orders"], "rule": "K1132"},
+  {"id": "sr-second-hop", "answer": ["mail", "config", "backups"], "rule": "K1132"},
+  {"id": "sr-middle", "answer": ["orders", "payroll"], "rule": "K1132"},
+  {"id": "sr-two-ways", "answer": ["image", "mail", "config", "payroll"], "rule": "K1132"},
+  {"id": "sr-small-job", "answer": ["queue"], "rule": "K1132"},
+  {"id": "sr-all-fall", "answer": ["report", "image", "config", "payroll"], "rule": "K1132"}
+ ]
+}

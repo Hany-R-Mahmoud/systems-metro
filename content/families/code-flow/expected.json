@@ -1,0 +1,15 @@
+{
+ "family": "code-flow",
+ "answers": [
+  {"id": "cf-first-visit", "answer": ["browser", "app", "browser", "auth", "browser", "app", "auth", "app", "api", "app", "browser"], "rules": ["K1115"]},
+  {"id": "cf-still-works", "answer": ["browser", "app", "api", "app", "browser"], "rules": ["K1115"]},
+  {"id": "cf-refresh", "answer": ["browser", "app", "auth", "app", "api", "app", "browser"], "rules": ["K1115", "K1118"]},
+  {"id": "cf-refuses", "answer": ["browser", "app", "browser", "auth", "browser", "app", "browser"], "rules": ["K1115", "K1116"]},
+  {"id": "cf-unknown-address", "answer": ["browser", "app", "browser", "auth", "browser"], "rules": ["K1115", "K1116"]},
+  {"id": "cf-code-used", "answer": ["browser", "app", "browser", "auth", "browser", "app", "auth", "app", "browser"], "rules": ["K1115", "K1117"]},
+  {"id": "cf-code-late", "answer": ["browser", "app", "browser", "auth", "browser", "app", "auth", "app", "browser"], "rules": ["K1115", "K1117"]},
+  {"id": "cf-ended-only", "answer": ["browser", "app", "browser", "auth", "browser", "app", "auth", "app", "api", "app", "browser"], "rules": ["K1115"]},
+  {"id": "cf-refresh-refused", "answer": ["browser", "app", "auth", "app", "browser", "auth", "browser", "app", "auth", "app", "api", "app", "browser"], "rules": ["K1115", "K1118"]},
+  {"id": "cf-token-rest-bad", "answer": ["browser", "app", "api", "app", "browser"], "rules": ["K1115"]}
+ ]
+}

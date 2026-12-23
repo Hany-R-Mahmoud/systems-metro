@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "ring-cause-01", "answer": { "at": 30 }, "correct": true },
+  { "case": "ring-cause-01", "answer": { "at": 40 }, "correct": true },
+  { "case": "ring-cause-01", "answer": { "at": 51 }, "correct": false },
+  { "case": "ring-cause-01", "answer": { "at": 45 }, "correct": false },
+  { "case": "ring-cause-03", "answer": { "at": 94 }, "correct": true },
+  { "case": "ring-cause-03", "answer": { "at": 21 }, "correct": false }
+ ]
+}

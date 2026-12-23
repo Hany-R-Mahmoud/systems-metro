@@ -1,0 +1,55 @@
+{
+ "family": "warm-or-cold",
+ "template": "sort",
+ "rules": [
+  "K1227",
+  "K1228"
+ ],
+ "replay": "A seed varies the limit, how long a request runs and five to eight arrival times.",
+ "levels": "At least one request is throttled and one arrives exactly when a copy finishes.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each runs",
+    "value": "{$.durationS} s"
+   },
+   {
+    "label": "Limit",
+    "value": "$.board.limit"
+   },
+   {
+    "label": "At start",
+    "value": "none running"
+   },
+   {
+    "label": "Idle copies",
+    "value": "stay, this run"
+   },
+   {
+    "label": "A copy that ends",
+    "value": "is free that second"
+   }
+  ],
+  "bins": [
+   {
+    "id": "cold",
+    "label": "New copy (cold)"
+   },
+   {
+    "id": "warm",
+    "label": "Reused (warm)"
+   },
+   {
+    "id": "throttled",
+    "label": "Throttled"
+   }
+  ],
+  "items": {
+   "$each": "$.arrivals",
+   "item": {
+    "id": "t{$item}",
+    "label": "At {$item} s"
+   }
+  }
+ }
+}

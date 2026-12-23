@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "hash-01-mixed", "answer": ["cy"], "correct": true},
+  {"case": "hash-02-boundary-own-salts", "answer": [], "correct": true},
+  {"case": "hash-01-mixed", "answer": ["bo", "cy", "eve"], "correct": false},
+  {"case": "hash-05-salt-only", "answer": ["jo", "kim", "lee", "max"], "correct": false}
+ ]
+}

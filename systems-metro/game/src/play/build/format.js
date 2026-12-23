@@ -1,7 +1,6 @@
-// Display only. A long decimal keeps 4 places after its leading run of 0s or 9s (at most 6 of it),
-// and rounds away from meeting the target: up for "<=", down otherwise.
+// Display only. A readout has as many decimal places as its target, and is cut toward missing it: up for
+// "<=", down for ">=". So a missed target never reads as met, and a met one never reads as missed.
 const fraction = (text) => /^\d+\.(\d+)$/.exec(text)?.[1] ?? '';
-const usual = (text) => Math.min(/^(9+|0*)/.exec(fraction(text))[0].length, 6) + 4;
 
 function cut(text, places, up) {
   const frac = fraction(text);
@@ -9,26 +8,17 @@ function cut(text, places, up) {
   let n = BigInt(text.split('.')[0] + frac.slice(0, places));
   if (up && /[1-9]/.test(frac.slice(places))) n += 1n;
   const digits = String(n).padStart(places + 1, '0');
-  return `${digits.slice(0, -places)}.${digits.slice(-places)}`.replace(/\.?0+$/, '');
+  return places ? `${digits.slice(0, -places)}.${digits.slice(-places)}`.replace(/\.?0+$/, '') : digits;
 }
 
-export function shorten(value, op) {
-  const text = String(value);
-  return cut(text, usual(text), op === '<=');
-}
+// A target worked out from other numbers may never end (666.666...): it shows 2 places.
+const placesOf = (limit) => {
+  const { length } = fraction(limit);
+  return length > 6 ? 2 : length;
+};
 
-// [actual, limit] of one check as shown. A missed target never reads as equal to its limit.
-export function compare({ actual, limit, op, ok }) {
-  const texts = [String(actual), String(limit)];
-  const most = Math.max(...texts.map((t) => fraction(t).length));
-  let places = Math.max(...texts.map(usual));
-  // a chance stays within 9 characters, unless that would hide the miss
-  if (texts.every((t) => t.startsWith('0.'))) places = Math.min(places, 7);
-  const at = () => texts.map((t) => cut(t, places, op === '<='));
-  let shown = at();
-  while (!ok && shown[0] === shown[1] && places < most) {
-    places++;
-    shown = at();
-  }
-  return shown;
+// [actual, limit] of one check as shown.
+export function compare({ actual, limit, op }) {
+  const places = placesOf(String(limit));
+  return [cut(String(actual), places, op === '<='), cut(String(limit), places, op !== '<=')];
 }

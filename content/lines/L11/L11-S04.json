@@ -1,0 +1,55 @@
+{
+ "id": "L11-S04",
+ "card": {
+  "points": [
+   "A signed token lets an API trust statements made by an issuer, such as who the caller is, without calling the issuer each time.",
+   "The signature must verify with the expected key and an algorithm the API allows. Any change to the signed content breaks it.",
+   "Once the expiry time arrives the API refuses the token, give or take a short margin it may add because clocks drift.",
+   "Each token lists its audience. An API that cannot find itself in that list turns the token down."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "issuer",
+     "piece": "gateway",
+     "label": "Token issuer"
+    },
+    {
+     "id": "user",
+     "piece": "client",
+     "label": "Caller"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "Orders API"
+    }
+   ],
+   "links": [
+    {
+     "from": "issuer",
+     "to": "user",
+     "label": "signed token"
+    },
+    {
+     "from": "user",
+     "to": "api",
+     "label": "request + token"
+    }
+   ]
+  },
+  "rules": [
+   "K1111",
+   "K1112",
+   "K1113",
+   "K1114"
+  ]
+ },
+ "steps": [
+  {
+   "family": "token-verdict",
+   "tag": "token-verdict",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "family": "store-links",
+ "template": "connect",
+ "rules": [
+  "K1205",
+  "K1206"
+ ],
+ "replay": "A seed varies the services, what each keeps and what each needs.",
+ "levels": "Three services and at least two needs that another service holds.",
+ "view": {
+  "facts": "$.board.facts",
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": []
+  },
+  "directed": true
+ }
+}

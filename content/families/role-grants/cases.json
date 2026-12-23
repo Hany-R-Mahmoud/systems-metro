@@ -1,0 +1,603 @@
+{
+ "family": "role-grants",
+ "replay": "A seed varies the roles, what each grants and which the user holds.",
+ "cases": [
+  {
+   "id": "roles-01-two-held",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Reader": [
+     "read-posts"
+    ],
+    "Editor": [
+     "read-posts",
+     "edit-posts"
+    ],
+    "Auditor": [
+     "read-bills",
+     "read-logs"
+    ],
+    "Admin": [
+     "delete-posts",
+     "refund-bills"
+    ]
+   },
+   "user": "Ana",
+   "held": [
+    "Editor",
+    "Auditor"
+   ],
+   "actions": [
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    },
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "refund-bills",
+     "label": "refund bills"
+    },
+    {
+     "id": "read-logs",
+     "label": "read logs"
+    }
+   ],
+   "note": "Two roles, one of which only reads.",
+   "board": {
+    "facts": [
+     {
+      "label": "Reader",
+      "value": "read posts"
+     },
+     {
+      "label": "Editor",
+      "value": "read posts, edit posts"
+     },
+     {
+      "label": "Auditor",
+      "value": "read bills, read logs"
+     },
+     {
+      "label": "Admin",
+      "value": "delete posts, refund bills"
+     },
+     {
+      "label": "Ana holds",
+      "value": "Editor, Auditor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-02-boundary-none",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Reader": [
+     "read-posts"
+    ],
+    "Editor": [
+     "read-posts",
+     "edit-posts"
+    ],
+    "Admin": [
+     "delete-posts",
+     "refund-bills"
+    ]
+   },
+   "user": "Ben",
+   "held": [],
+   "actions": [
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    },
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "refund-bills",
+     "label": "refund bills"
+    }
+   ],
+   "note": "Boundary: the user holds no role.",
+   "board": {
+    "facts": [
+     {
+      "label": "Reader",
+      "value": "read posts"
+     },
+     {
+      "label": "Editor",
+      "value": "read posts, edit posts"
+     },
+     {
+      "label": "Admin",
+      "value": "delete posts, refund bills"
+     },
+     {
+      "label": "Ben holds",
+      "value": "no role"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-03-one-role",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Reader": [
+     "read-posts"
+    ],
+    "Editor": [
+     "read-posts",
+     "edit-posts"
+    ],
+    "Auditor": [
+     "read-bills",
+     "read-logs"
+    ]
+   },
+   "user": "Cy",
+   "held": [
+    "Reader"
+   ],
+   "actions": [
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "read-logs",
+     "label": "read logs"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    }
+   ],
+   "note": "One role held.",
+   "board": {
+    "facts": [
+     {
+      "label": "Reader",
+      "value": "read posts"
+     },
+     {
+      "label": "Editor",
+      "value": "read posts, edit posts"
+     },
+     {
+      "label": "Auditor",
+      "value": "read bills, read logs"
+     },
+     {
+      "label": "Cy holds",
+      "value": "Reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-04-overlap",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Editor": [
+     "read-posts",
+     "edit-posts"
+    ],
+    "Moderator": [
+     "read-posts",
+     "delete-posts"
+    ],
+    "Billing": [
+     "read-bills",
+     "refund-bills"
+    ]
+   },
+   "user": "Dee",
+   "held": [
+    "Editor",
+    "Moderator"
+   ],
+   "actions": [
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    },
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "refund-bills",
+     "label": "refund bills"
+    },
+    {
+     "id": "read-logs",
+     "label": "read logs"
+    }
+   ],
+   "note": "The two held roles share an action.",
+   "board": {
+    "facts": [
+     {
+      "label": "Editor",
+      "value": "read posts, edit posts"
+     },
+     {
+      "label": "Moderator",
+      "value": "read posts, delete posts"
+     },
+     {
+      "label": "Billing",
+      "value": "read bills, refund bills"
+     },
+     {
+      "label": "Dee holds",
+      "value": "Editor, Moderator"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-05-three-held",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Reader": [
+     "read-posts"
+    ],
+    "Auditor": [
+     "read-bills",
+     "read-logs"
+    ],
+    "Support": [
+     "ban-users"
+    ],
+    "Admin": [
+     "add-users",
+     "delete-posts"
+    ]
+   },
+   "user": "Eve",
+   "held": [
+    "Reader",
+    "Auditor",
+    "Support"
+   ],
+   "actions": [
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    },
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "read-logs",
+     "label": "read logs"
+    },
+    {
+     "id": "add-users",
+     "label": "add users"
+    },
+    {
+     "id": "ban-users",
+     "label": "ban users"
+    }
+   ],
+   "note": "Three roles held at once.",
+   "board": {
+    "facts": [
+     {
+      "label": "Reader",
+      "value": "read posts"
+     },
+     {
+      "label": "Auditor",
+      "value": "read bills, read logs"
+     },
+     {
+      "label": "Support",
+      "value": "ban users"
+     },
+     {
+      "label": "Admin",
+      "value": "add users, delete posts"
+     },
+     {
+      "label": "Eve holds",
+      "value": "Reader, Auditor, Support"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-06-grand-name",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Reader": [
+     "read-posts"
+    ],
+    "Admin": [
+     "add-users",
+     "ban-users"
+    ],
+    "Editor": [
+     "edit-posts"
+    ]
+   },
+   "user": "Fay",
+   "held": [
+    "Admin"
+   ],
+   "actions": [
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "add-users",
+     "label": "add users"
+    },
+    {
+     "id": "ban-users",
+     "label": "ban users"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    }
+   ],
+   "note": "The only held role has a grand name and a short list.",
+   "board": {
+    "facts": [
+     {
+      "label": "Reader",
+      "value": "read posts"
+     },
+     {
+      "label": "Admin",
+      "value": "add users, ban users"
+     },
+     {
+      "label": "Editor",
+      "value": "edit posts"
+     },
+     {
+      "label": "Fay holds",
+      "value": "Admin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-07-read-and-write",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Billing": [
+     "read-bills",
+     "refund-bills"
+    ],
+    "Auditor": [
+     "read-bills",
+     "read-logs"
+    ],
+    "Editor": [
+     "edit-posts"
+    ]
+   },
+   "user": "Gus",
+   "held": [
+    "Billing",
+    "Auditor"
+   ],
+   "actions": [
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "refund-bills",
+     "label": "refund bills"
+    },
+    {
+     "id": "read-logs",
+     "label": "read logs"
+    },
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    }
+   ],
+   "note": "Tempting mistake: a reading role next to a role that changes things.",
+   "board": {
+    "facts": [
+     {
+      "label": "Billing",
+      "value": "read bills, refund bills"
+     },
+     {
+      "label": "Auditor",
+      "value": "read bills, read logs"
+     },
+     {
+      "label": "Editor",
+      "value": "edit posts"
+     },
+     {
+      "label": "Gus holds",
+      "value": "Billing, Auditor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "roles-08-eight-actions",
+   "tag": "role-grants",
+   "rules": [
+    "K1104"
+   ],
+   "ask": "No role denies anything. Tap everything this user can do.",
+   "roles": {
+    "Editor": [
+     "read-posts",
+     "edit-posts"
+    ],
+    "Support": [
+     "read-logs",
+     "ban-users"
+    ],
+    "Billing": [
+     "read-bills",
+     "refund-bills"
+    ],
+    "Admin": [
+     "add-users",
+     "ban-users",
+     "delete-posts"
+    ]
+   },
+   "user": "Ian",
+   "held": [
+    "Support",
+    "Billing"
+   ],
+   "actions": [
+    {
+     "id": "read-posts",
+     "label": "read posts"
+    },
+    {
+     "id": "edit-posts",
+     "label": "edit posts"
+    },
+    {
+     "id": "delete-posts",
+     "label": "delete posts"
+    },
+    {
+     "id": "read-bills",
+     "label": "read bills"
+    },
+    {
+     "id": "refund-bills",
+     "label": "refund bills"
+    },
+    {
+     "id": "read-logs",
+     "label": "read logs"
+    },
+    {
+     "id": "add-users",
+     "label": "add users"
+    },
+    {
+     "id": "ban-users",
+     "label": "ban users"
+    }
+   ],
+   "note": "Eight actions and four roles.",
+   "board": {
+    "facts": [
+     {
+      "label": "Editor",
+      "value": "read posts, edit posts"
+     },
+     {
+      "label": "Support",
+      "value": "read logs, ban users"
+     },
+     {
+      "label": "Billing",
+      "value": "read bills, refund bills"
+     },
+     {
+      "label": "Admin",
+      "value": "add users, ban users, delete posts"
+     },
+     {
+      "label": "Ian holds",
+      "value": "Support, Billing"
+     }
+    ]
+   }
+  }
+ ]
+}

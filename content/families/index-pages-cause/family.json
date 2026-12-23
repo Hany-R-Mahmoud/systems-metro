@@ -1,0 +1,23 @@
+{
+ "family": "index-pages-cause",
+ "template": "mark",
+ "rules": ["K503", "K504", "K505"],
+ "replay": "A seed varies the table size, the searches, how often they run, their matching rows, the write pages and the two limits.",
+ "levels": "Four searches, one whose index would not pay, and only the best choice stays within the read limit.",
+ "view": {
+  "facts": [
+   { "label": "Table", "value": "{$.rows} rows, {$.perPage} per page" },
+   { "label": "Through an index", "value": "{$.levels} index pages, then 1 page per matching row" },
+   { "label": "Each search", "value": "takes the way that reads fewer pages" },
+   { "label": "Page reads", "value": "at most {$.maxReads} a minute, all searches together" },
+   { "label": "Extra write pages", "value": "at most {$.maxWrites} per write, all indexes together" }
+  ],
+  "strips": [{ "label": "Searches a minute", "items": { "$each": "$.searches", "item": { "label": "{$item.col} ×{$item.runs}", "sub": "{$item.matches} rows match" } } }],
+  "diagram": {
+   "nodes": [{ "id": "app", "piece": "service", "label": "App" }, { "id": "index", "piece": "search", "label": "Index" }, { "id": "table", "piece": "database", "label": "Table" }],
+   "links": [{ "from": "app", "to": "index" }, { "from": "index", "to": "table" }, { "from": "app", "to": "table" }]
+  },
+  "items": { "$each": "$.searches", "item": { "id": "$item.col", "label": "{$item.col}, +{$item.writes} a write" } },
+  "replay": { "strip": 0 }
+ }
+}

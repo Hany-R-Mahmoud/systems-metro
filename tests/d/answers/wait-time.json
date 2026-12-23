@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case": "wt-01", "answer": {"parts": [{"replyMs": 275}], "flags": {"works": true}}, "correct": true},
+  {"case": "boundary-waited-down", "answer": {"parts": [{"replyMs": 180}], "flags": {"works": false}}, "correct": true},
+  {"case": "trap-adds-mail", "answer": {"parts": [{"replyMs": 750}], "flags": {"works": true}}, "correct": false},
+  {"case": "boundary-waited-down", "answer": {"parts": [{"replyMs": 180}], "flags": {"works": true}}, "correct": false},
+  {"case": "wt-01", "answer": {"parts": [{"replyMs": 270}], "flags": {"works": true}}, "correct": false}
+ ]
+}

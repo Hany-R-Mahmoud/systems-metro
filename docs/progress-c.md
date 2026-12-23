@@ -39,6 +39,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - MERGE READY sent: control fix (536 case screens at 4 sizes, 0 faults), `hideLimit`, `needs`, `rulingLines`, limiter and zones diagrams, gold summary, K7 and K11 notes, and `data-ga-action` names `run`, `minus`, `plus`, `node:<id>` (three families and L04-S09 played by name).
 - Known, not fixed: a long meter wraps "Met" to a second line; locked `run` and `node:*` stay in `legalActions` after Run and do nothing.
 - The dispatcher runs `tools/build.mjs` after the merge. Lead A to call `rulingLines` in `ui/play-host.js`.
-- Line 12 (`c/L12`, `../c-sim-L12`): rules, 14 families joined, line check 0 failures. Running: fact and originality reviews. Then one fix round (`d-fix.md`), check, merge.
-- Line 11 (`c/L11` and `c/L11b`): rules done, both family writers running. Then join, check, two reviews, one fix round. Asked lead D whether OpenID Connect Core and MDN are allowed sources; both kept until told otherwise.
-- New boards of lines 11 and 12 are not yet opened in a browser. Cause steps of L11-S02, L11-S03, L12-S08 are lead D's.
+- Line 12: rules, 14 families, three reviews and one fix round done, line check 0 failures, merged into `lead/c-sim`, MERGE READY sent. Six changed boards seen on the phone size only after the fixes.
+- Line 11 (`c/L11`, `../c-sim-L11`): rules, 15 families, three reviews done; fix round running (`docs/briefs/c-fix-L11.md`). Then line check, merge, MERGE READY. Asked lead D whether OpenID Connect Core and MDN are allowed sources; both kept until told otherwise.
+- Readouts: every number on the build board and in its ruling lines has the places of its target, cut toward missing it (0.9899999 against 0.99 reads 0.98). `tests/c/format-check.mjs`: 72324 readouts, 0 faults.
+- Recheck of lines 11 and 12 done: 608 screens, 0 faults, nothing blocks play (`docs/reviews/recheck-L11-L12.md`). `must-wait` cases reordered after it.
+- After both lines: rerun play-by-name when lead B's board names are on `main`. Cause steps of L11-S02, L11-S03, L12-S08 are lead D's.

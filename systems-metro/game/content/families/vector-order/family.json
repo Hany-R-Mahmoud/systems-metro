@@ -1,0 +1,38 @@
+{
+ "family": "vector-order",
+ "rules": [
+  "K808",
+  "K809"
+ ],
+ "template": "sort",
+ "replay": "A seed varies the counts of six pairs of vectors.",
+ "levels": "Four processes, and every concurrent pair has one vector higher in all places but one.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each tile",
+    "value": "vectors A | B of two events"
+   },
+   {
+    "label": "In a vector",
+    "value": "one count per process"
+   }
+  ],
+  "bins": [
+   {
+    "id": "a-first",
+    "label": "A before B"
+   },
+   {
+    "id": "b-first",
+    "label": "B before A"
+   },
+   {
+    "id": "concurrent",
+    "label": "Concurrent"
+   }
+  ],
+  "items": "$.board.tiles",
+  "expect": "$solved.answer"
+ }
+}

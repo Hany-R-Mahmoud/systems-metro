@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case": "ru-01", "answer": ["stock", "bill", "shop"], "correct": true},
+  {"case": "trap-one-module", "answer": ["shop", "bill", "stock", "mail"], "correct": true},
+  {"case": "trap-one-module", "answer": ["mail"], "correct": false},
+  {"case": "ru-01", "answer": ["bill"], "correct": false},
+  {"case": "boundary-own-unit", "answer": ["mail", "shop"], "correct": false}
+ ]
+}

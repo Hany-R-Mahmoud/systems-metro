@@ -6,6 +6,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { DIAGRAMS, SIZES } from './layout.check.mjs';
+import { openDev } from './mount.mjs';
 
 const game = new URL('../../systems-metro/game/', import.meta.url);
 const tokens = existsSync(new URL('styles/tokens.css', game))
@@ -14,7 +15,7 @@ const tokens = existsSync(new URL('styles/tokens.css', game))
 const PAGE = `<!doctype html><meta charset="utf-8"><title>board check</title>${tokens}
 <link rel="stylesheet" href="/src/board/board.css">
 <style>body{margin:0;background:var(--concrete);font-family:sans-serif;--line:#0a9396;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}</style>
-<script type="module">import { mountBoard } from '/src/board/board.js'; window.mountBoard = mountBoard;</script>`;
+<script type="module">import { mountBoard, setStrings } from '/src/board/board.js'; window.mountBoard = mountBoard; window.setStrings = setStrings;</script>`;
 const TYPES = { js: 'text/javascript', css: 'text/css' };
 
 let server;
@@ -86,6 +87,7 @@ test('setState then getState gives the same state for every key', async () => {
     diagram: DIAGRAMS.cycle, slots: { app: { id: 't', piece: 'cache', label: 'Cache' }, q: null }, links: [['app', 'w']],
     selected: ['q'], token: 'w', path: ['app', 'q', 'w'], marks: { app: 'right', q: 'wrong', w: 'missed' },
     badges: { db: '40 ms' }, load: { db: 1.5 }, off: ['back'], lost: { app: 1 }, interactive: ['app', 'db'], counts: { app: 3 },
+    names: { db: 'Platform 1' }, locked: false,
   };
   const got = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, next);
   assert.deepEqual(got, next);
@@ -135,6 +137,94 @@ test('press and keyboard reach onNode and onLink once each', async () => {
   assert.deepEqual(under, ['app', null]);
   assert.deepEqual(errors, []);
   await page.close();
+});
+
+test('options: no heads, kept orientation, given names, locked look, replaced words', async () => {
+  const { page, errors } = await open();
+  await page.evaluate(() => window.setStrings({ 'board.remove': 'Cut {from} {to}', 'board.parts': 'Pieces: {list}.' }));
+  await mount(page, DIAGRAMS.chain3, { interactive: true, links: true, arrows: false, keepOrientation: true }, [358, 600]);
+  const got = await page.evaluate(async () => {
+    const { board, host } = window;
+    const $ = (s) => host.querySelector(s);
+    board.setState({ links: [['lb', 'cache']], names: { app: 'Platform 1' } });
+    const before = $('.sm-board').dataset.orientation;
+    const out = {
+      heads: $('.sm-board-link.is-drawn').getAttribute('d').lastIndexOf('M'),
+      cut: $('.sm-board-cut').getAttribute('aria-label'),
+      words: $('.sm-board-sr').textContent.startsWith('Pieces: '),
+      name: board.nodeEl('app').getAttribute('aria-label'),
+    };
+    host.style.height = '240px';
+    host.style.width = '700px';
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    out.kept = [before, $('.sm-board').dataset.orientation];
+    board.setState({ locked: true });
+    out.locked = [board.nodeEl('app').getAttribute('aria-disabled'), getComputedStyle(board.nodeEl('app')).cursor];
+    board.setState({ interactive: false });
+    out.cuts = host.querySelectorAll('.sm-board-cut').length;
+    return out;
+  });
+  assert.deepEqual(got, { heads: 0, cut: 'Cut Load balancer Cache', words: true, name: 'Platform 1', kept: ['column', 'column'], locked: ['true', 'default'], cuts: 0 });
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('the walk line stops before a one-way arrowhead', async () => {
+  const { page, errors } = await open();
+  await mount(page, { nodes: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], links: [{ from: 'a', to: 'b', oneWay: true }] }, {}, [640]);
+  const gap = await page.evaluate(() => {
+    window.board.setState({ path: ['a', 'b'] });
+    const end = (s) => { const p = window.host.querySelector(s); return p.getPointAtLength(p.getTotalLength()).x; };
+    return end('.sm-board-link') - end('.sm-board-walk');
+  });
+  assert.ok(gap >= 18, `walk ends ${gap} px before the tip`);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+// docs/template-views.md section 10: the area is scaled while `mount` runs
+const TEMPLATES = { connect: 'connect-nine', trace: 'trace-lookup', place: 'place-wide', mark: 'lru-evict', order: 'order-seed', sort: 'sort-five', dial: 'dial-six' };
+
+test('no template and no board code calls getBoundingClientRect while mount runs', async (t) => {
+  const dev = await openDev({ t: 'connect', f: 'connect-small' });
+  t.after(dev.close);
+  const calls = (template, family) => dev.page.evaluate(async ({ template, family }) => {
+    window.__dev.handle.destroy();
+    const json = async (url) => (await fetch(url)).json();
+    let view;
+    let c;
+    if (template === 'build') {
+      const dir = `/systems-metro/game/content/families/${family}`;
+      view = (await json(`${dir}/family.json`)).view;
+      c = (await json(`${dir}/cases.json`)).cases[0];
+    } else {
+      const file = await json(`/tests/b/views/${family}.json`);
+      view = file.view;
+      c = (file.cases ?? (await json(`/data/cases/${family}.json`)).cases)[0];
+    }
+    const { mount } = await import(`/systems-metro/game/src/play/${template}/index.js`);
+    const host = document.body.appendChild(document.createElement('div'));
+    host.style.cssText = 'position:fixed;inset:0';
+    const real = Element.prototype.getBoundingClientRect;
+    const found = [];
+    Element.prototype.getBoundingClientRect = function spy() {
+      found.push(new Error().stack.split('\n').slice(2).find((l) => /\/src\/(play|board|icons)\//.test(l))?.trim());
+      return real.call(this);
+    };
+    let handle;
+    try {
+      handle = mount(host, { family: { family, template, view }, view, case: c, onSubmit() {} });
+    } finally {
+      Element.prototype.getBoundingClientRect = real;
+    }
+    handle.destroy();
+    host.remove();
+    return [...new Set(found.filter(Boolean).map((l) => l.replace(/https?:\/\/[^/]+/, '')))];
+  }, { template, family });
+
+  for (const [template, family] of Object.entries(TEMPLATES)) assert.deepEqual(await calls(template, family), [], template);
+  const build = await calls('build', 'rush-hour');
+  t.diagnostic(`play/build/ (report only): ${build.length ? build.join(' | ') : 'no calls'}`);
 });
 
 test('focus stays through a new diagram and a resize, destroy empties the box', async () => {

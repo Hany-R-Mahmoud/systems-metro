@@ -1,0 +1,10 @@
+Goal: see every new family of one line on its real template, and find what a player could not read, reach or decide.
+Worktree and line: the prompt names them. Files you own there: `docs/reviews/boards-<line>.md`, plus temporary scripts in `.logs/`. Edit nothing else: you report, another worker fixes.
+Read: `tests/b/mount.mjs` and `tests/b/shot.mjs` (how to open a family, answer it and submit), `docs/template-views.md`, `docs/worker-notes/d-<line>-design.md`, and each family's `family.json`.
+Steps:
+1. For every family of the line, open every case at both sizes of `mount.mjs`, plus two level 1 seeds. By script, check: the page does not scroll, no text is cut, no targets are too small or cover each other, and no console errors. Submit the expected answer and see it judged right.
+2. Look at screenshots yourself: per family the plain case and the fullest case, at phone and desktop size. Is every fact needed to decide on the screen and readable? Does a label cover a node or another label? Does anything give the answer away before Run (order of items, colour, a preset value)? Is the ask clear to someone new to the topic?
+3. Write one row per problem: family, case, size, what is wrong, how bad (blocks play, hard to read, small), and the smallest fix in the family's own files. If the cause is in a template or the board, say so: those files belong to lead B.
+Rules: no git commits, no sub-agents, no web. One simple command at a time with absolute paths. Long output to `.logs/`. Never `pkill` or kill by name: stop only a server you started, by its PID. Screenshots only in `/private/tmp/claude-502/s/850531324409/scratchpad/codex-debug-screenshots/`, deleted at the end. Step cap about 60 tool calls; if you reach it, write what remains in your file and report.
+Done when: every family of the line has been opened at both sizes and looked at, or the file says which were not.
+Report in 12 lines or fewer: screens opened, screens looked at, problems by how bad they are, each blocking one in one line.

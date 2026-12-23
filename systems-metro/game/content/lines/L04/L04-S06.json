@@ -50,6 +50,12 @@
       "tag": "evict-compare",
       "required": true,
       "first": "ec-two-reads"
+    },
+    {
+      "family": "evict-compare-cause",
+      "tag": "evict-compare-cause",
+      "required": true,
+      "first": "ecc-01"
     }
   ]
 }

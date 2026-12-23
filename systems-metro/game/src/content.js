@@ -36,7 +36,11 @@ export async function loadContent(base, { fetchJson = defaults.fetchJson, import
     if (!Object.hasOwn(map, id)) throw new Error(`Unknown ${what} "${id}"`);
     return (await json(map[id]))[list].find((item) => item.id === id);
   }
-  const source = (id) => entry(index.sources, 'ruleSources', id, 'source');
+  // The answer key calls the game's own model "This package: …"; players see the game's name.
+  const source = async (id) => {
+    const found = await entry(index.sources, 'ruleSources', id, 'source');
+    return { ...found, publisher: found.publisher?.replace(/^This package: /, 'Systems Metro, ') };
+  };
 
   return {
     curriculum: index.curriculum,

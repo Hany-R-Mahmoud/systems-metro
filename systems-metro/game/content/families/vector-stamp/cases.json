@@ -1,0 +1,678 @@
+{
+ "family": "vector-stamp",
+ "replay": "A seed varies all nine counts, the sender and the receiver.",
+ "cases": [
+  {
+   "id": "vector-stamp-01",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     3,
+     1,
+     0
+    ],
+    "Mill": [
+     1,
+     4,
+     2
+    ],
+    "Pier": [
+     0,
+     0,
+     5
+    ]
+   },
+   "from": "Dam",
+   "to": "Mill",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[3,1,0]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[1,4,2]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[0,0,5]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Dam sends to Mill"
+     },
+     {
+      "label": "Mill receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 0
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 1
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "Tempting mistake: copying the message's vector, or leaving out the receiver's own step."
+  },
+  {
+   "id": "vector-stamp-02",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     5,
+     2,
+     1
+    ],
+    "Mill": [
+     2,
+     6,
+     4
+    ],
+    "Pier": [
+     3,
+     3,
+     7
+    ]
+   },
+   "from": "Mill",
+   "to": "Dam",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[5,2,1]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[2,6,4]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[3,3,7]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Mill sends to Dam"
+     },
+     {
+      "label": "Dam receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 0
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 0
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "Each side is ahead somewhere."
+  },
+  {
+   "id": "vector-stamp-03",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     2,
+     0,
+     1
+    ],
+    "Mill": [
+     0,
+     3,
+     6
+    ],
+    "Pier": [
+     0,
+     0,
+     6
+    ]
+   },
+   "from": "Dam",
+   "to": "Mill",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[2,0,1]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[0,3,6]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[0,0,6]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Dam sends to Mill"
+     },
+     {
+      "label": "Mill receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 1
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 0
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "Boundary: the receiver already holds the larger third count."
+  },
+  {
+   "id": "vector-stamp-04",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     1,
+     0,
+     0
+    ],
+    "Mill": [
+     0,
+     0,
+     0
+    ],
+    "Pier": [
+     0,
+     0,
+     2
+    ]
+   },
+   "from": "Dam",
+   "to": "Mill",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[1,0,0]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[0,0,0]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[0,0,2]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Dam sends to Mill"
+     },
+     {
+      "label": "Mill receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 1
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 1
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 1
+     }
+    ]
+   },
+   "note": "Some counts stay at zero."
+  },
+  {
+   "id": "vector-stamp-05",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     7,
+     2,
+     3
+    ],
+    "Mill": [
+     1,
+     5,
+     0
+    ],
+    "Pier": [
+     4,
+     1,
+     4
+    ]
+   },
+   "from": "Pier",
+   "to": "Mill",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[7,2,3]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[1,5,0]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[4,1,4]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Pier sends to Mill"
+     },
+     {
+      "label": "Mill receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 0
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 0
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "The third process sends."
+  },
+  {
+   "id": "vector-stamp-06",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     6,
+     6,
+     2
+    ],
+    "Mill": [
+     2,
+     8,
+     2
+    ],
+    "Pier": [
+     1,
+     4,
+     9
+    ]
+   },
+   "from": "Pier",
+   "to": "Dam",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[6,6,2]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[2,8,2]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[1,4,9]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Pier sends to Dam"
+     },
+     {
+      "label": "Dam receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 0
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 0
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "A count with two digits."
+  },
+  {
+   "id": "vector-stamp-07",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     4,
+     0,
+     0
+    ],
+    "Mill": [
+     3,
+     9,
+     5
+    ],
+    "Pier": [
+     2,
+     2,
+     8
+    ]
+   },
+   "from": "Dam",
+   "to": "Mill",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[4,0,0]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[3,9,5]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[2,2,8]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Dam sends to Mill"
+     },
+     {
+      "label": "Mill receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 1
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 1
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "The receiver is ahead in every place but the sender's."
+  },
+  {
+   "id": "vector-stamp-08",
+   "tag": "vector-stamp",
+   "rules": [
+    "K807"
+   ],
+   "ask": "Set the vector clock of each of the two events.",
+   "clocks": {
+    "Dam": [
+     9,
+     1,
+     0
+    ],
+    "Mill": [
+     5,
+     4,
+     3
+    ],
+    "Pier": [
+     0,
+     1,
+     6
+    ]
+   },
+   "from": "Mill",
+   "to": "Pier",
+   "board": {
+    "facts": [
+     {
+      "label": "Dam holds",
+      "value": "[9,1,0]"
+     },
+     {
+      "label": "Mill holds",
+      "value": "[5,4,3]"
+     },
+     {
+      "label": "Pier holds",
+      "value": "[0,1,6]"
+     }
+    ],
+    "strip": [
+     {
+      "label": "Mill sends to Pier"
+     },
+     {
+      "label": "Pier receives"
+     }
+    ],
+    "dials": [
+     {
+      "id": "s-Dam",
+      "label": "Send: Dam count",
+      "start": 0
+     },
+     {
+      "id": "s-Mill",
+      "label": "Send: Mill count",
+      "start": 0
+     },
+     {
+      "id": "s-Pier",
+      "label": "Send: Pier count",
+      "start": 0
+     },
+     {
+      "id": "r-Dam",
+      "label": "Receive: Dam count",
+      "start": 0
+     },
+     {
+      "id": "r-Mill",
+      "label": "Receive: Mill count",
+      "start": 0
+     },
+     {
+      "id": "r-Pier",
+      "label": "Receive: Pier count",
+      "start": 0
+     }
+    ]
+   },
+   "note": "The message is ahead in two places."
+  }
+ ]
+}

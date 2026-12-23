@@ -1,0 +1,89 @@
+{
+ "family": "role-grants",
+ "answers": [
+  {
+   "id": "roles-01-two-held",
+   "answer": [
+    "read-posts",
+    "edit-posts",
+    "read-bills",
+    "read-logs"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-02-boundary-none",
+   "answer": [],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-03-one-role",
+   "answer": [
+    "read-posts"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-04-overlap",
+   "answer": [
+    "edit-posts",
+    "delete-posts",
+    "read-posts"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-05-three-held",
+   "answer": [
+    "read-posts",
+    "read-bills",
+    "read-logs",
+    "ban-users"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-06-grand-name",
+   "answer": [
+    "add-users",
+    "ban-users"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-07-read-and-write",
+   "answer": [
+    "refund-bills",
+    "read-logs",
+    "read-bills"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  },
+  {
+   "id": "roles-08-eight-actions",
+   "answer": [
+    "read-bills",
+    "refund-bills",
+    "read-logs",
+    "ban-users"
+   ],
+   "rules": [
+    "K1104"
+   ]
+  }
+ ]
+}

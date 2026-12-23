@@ -1,0 +1,13 @@
+{
+ "family": "least-conn-cause",
+ "replay": "Vary the open counts, the server asked for, one or two requests and the limit on closes.",
+ "cases": [
+  {"id": "least-conn-cause-01", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 4 connections so that the next request goes to B.", "servers": [{"id": "A", "open": 7}, {"id": "B", "open": 5}, {"id": "C", "open": 3}], "budget": 4, "target": "B", "requests": 1, "note": "The first case: the tempting mistake closes one and stops."},
+  {"id": "least-conn-cause-02", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 3 connections so that the next request goes to B.", "servers": [{"id": "A", "open": 4}, {"id": "B", "open": 6}, {"id": "C", "open": 9}], "budget": 3, "target": "B", "requests": 1, "note": "Boundary: level with the lowest is not enough."},
+  {"id": "least-conn-cause-03", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 3 connections so that the next request goes to C.", "servers": [{"id": "A", "open": 3}, {"id": "B", "open": 8}, {"id": "C", "open": 5}], "budget": 3, "target": "C", "requests": 1, "note": "The lowest server is far below the busiest one."},
+  {"id": "least-conn-cause-04", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 3 connections so that the next two requests both go to B.", "servers": [{"id": "A", "open": 5}, {"id": "B", "open": 6}, {"id": "C", "open": 7}], "budget": 3, "target": "B", "requests": 2, "note": "The first request raises the count the second one meets."},
+  {"id": "least-conn-cause-05", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 2 connections so that the next two requests both go to B.", "servers": [{"id": "A", "open": 5}, {"id": "B", "open": 5}, {"id": "C", "open": 8}], "budget": 2, "target": "B", "requests": 2, "note": "Boundary: the server starts level with the lowest."},
+  {"id": "least-conn-cause-06", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 6 connections so that the next request goes to C.", "servers": [{"id": "A", "open": 8}, {"id": "B", "open": 2}, {"id": "C", "open": 6}], "budget": 6, "target": "C", "requests": 1, "note": "A close to spare, and closing on the wrong server raises the bar."},
+  {"id": "least-conn-cause-07", "tag": "least-conn-cause", "rules": ["K306"], "ask": "Close at most 3 connections so that the next request goes to C.", "servers": [{"id": "A", "open": 2}, {"id": "B", "open": 4}, {"id": "C", "open": 4}], "budget": 3, "target": "C", "requests": 1, "note": "Every close must count."}
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "family": "vector-order-cause",
+ "template": "connect",
+ "rules": [
+  "K807",
+  "K808",
+  "K809"
+ ],
+ "replay": "A seed varies the ticks of the events, the messages already sent and the three events named.",
+ "levels": "Two messages are already sent and only one new message meets the goal.",
+ "view": {
+  "facts": [
+   {
+    "label": "Under each event",
+    "value": "counts [Dam, Mill, Pier] before you add"
+   },
+   {
+    "label": "Ticks",
+    "value": "a higher t happens at a later time"
+   },
+   {
+    "label": "A new message",
+    "value": "to another gauge, arriving at a later t"
+   },
+   {
+    "label": "Named events",
+    "value": "the new message can't use them"
+   },
+   {
+    "label": "One event",
+    "value": "sends or receives one message at most"
+   },
+   {
+    "label": "Lines drawn",
+    "value": "messages already sent"
+   }
+  ],
+  "diagram": {
+   "nodes": {
+    "$each": "$.events",
+    "item": {
+     "id": "$item.id",
+     "label": "$item.label",
+     "tag": "$item.vector",
+     "piece": "clock",
+     "at": "$item.at"
+    }
+   },
+   "links": {
+    "$each": "$.messages",
+    "item": {
+     "from": "$item.from",
+     "to": "$item.to"
+    }
+   }
+  },
+  "directed": true,
+  "max": "$.limits.messages"
+ }
+}
