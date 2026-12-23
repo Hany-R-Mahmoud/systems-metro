@@ -11,8 +11,9 @@ Every worker of lead D follows this file. The contract (`data/contract.md`, `doc
 | `content/lines/<line>/titles.json` | Only if a title or goal in `data/curriculum.json` is inaccurate: station id to `{title, goal}` |
 | `content/families/<family>/` | `family.json`, `cases.json`, `expected.json`, `solve.js` |
 | `oracle/families/<family>.py` | Python oracle of one family |
-| `oracle/families/_check/check.mjs` | The check tool (section 6) |
+| `tests/d/check.mjs` | The check tool (section 6) |
 | `docs/worker-notes/d-<line>-design.md` | Family designs of one line, written with its rules |
+| `tests/d/answers/<family>.json` | Hand-written right and wrong answers (section 3) |
 | `docs/reviews/` | Fact and originality reviews |
 
 `<line>` is `L01` to `L12` in capitals everywhere. Family names are lower-case words with hyphens, unique across lines.
@@ -31,11 +32,11 @@ Every worker of lead D follows this file. The contract (`data/contract.md`, `doc
 
 A family tests one decision. The player works it out from the case; never a memory quiz of worded options. Prefer cases with numbers, sequences, paths or states that a rule computes over fixed-fact sorting. Where a station is about classification, each item is a concrete situation and the rule decides its bin from a property the item states.
 
-**Views are lead B's language.** `docs/template-views.md` (until it is merged here, read it at `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/b-board/docs/template-views.md`) says how a `view` shows a case and how `view.expect` turns the output of `solve(c)` into the template's answer. Its limits are binding: 18 characters on nodes and tiles, 24 on bins and dials, `ask` at most 110, 3 to 8 order tiles, 3 to 8 sort items, 2 to 4 bins, 2 to 12 marks, 1 to 4 dials, at most 9 nodes, 6 facts, 2 strips of 12. Everything the player needs to decide is on the screen, through `facts`, `strips` or the diagram.
+**Views are lead B's language.** `docs/template-views.md` says how a `view` shows a case and how `view.expect` turns the output of `solve(c)` into the template's answer. Its limits are binding: 18 characters on nodes and tiles, 24 on bins and dials, `ask` at most 110, 3 to 8 order tiles, 3 to 8 sort items, 2 to 4 bins, 2 to 12 marks, 1 to 4 dials, at most 9 nodes, 6 facts, 2 strips of 12. Everything the player needs to decide is on the screen, through `facts`, `strips` or the diagram.
 
 `cases.json`: `{ "family", "replay", "cases": [ { "id", "tag", "rules", "ask", ...inputs } ] }`. One tag per family, equal to the family name: a station that needs a different part of a topic gets its own family. `ask` is one short sentence that says what to do on the board. At least 8 cases, including the boundary and the tempting mistake; name those two in the case `id` or a `note`.
 
-`expected.json`: `{ "family", "answers": [ { "id", "answer", "rule", ...detail } ] }`. `answer` has the template's shape, so `view.expect` can be left out. `rule` is the rule id that decides, or `rules` for several. `detail` is what a ruling would show (computed values, per-step states).
+`expected.json`: `{ "family", "answers": [ { "id", "answer", "rule", ...detail } ] }`. `answer` has the template's shape, so `view.expect` can be left out. A case may carry a `board` object for values only the drawing needs; `view` binds to it. `rule` is the rule id that decides, or `rules` for several. `detail` is what a ruling would show (computed values, per-step states).
 
 One case has one right answer. Where several would do, the ask narrows it: the smallest R, the smallest size, the weakest level that is enough.
 
@@ -45,7 +46,8 @@ A station's `play` decides its templates: `journey` uses `trace` or `order`; `wo
 
 ```js
 export function solve(c)       // the expected.json entry of the case, without its id
-export function generate(seed) // a new case in the shape of cases.json, id `<family>-seed-<seed>`
+export function generate(seed, tag) // a new case in the shape of cases.json, id `<family>-seed-<seed>`; with tag, the case has that tag
+export function accepts(c)     // optional: other right answers, a list in the template's shape
 ```
 
 - `generate(seed)` takes an unsigned 32-bit integer, uses a small seeded generator in the file (mulberry32), no `Math.random`, no dates. It never returns an unanswerable or trivial case, and a dial never starts on its answer. At least 60 distinct cases over seeds 0 to 199, counted with `id`, `note` and `ask` removed; 20 are enough for a family over a fixed set of facts, and `replay` says so.
@@ -56,7 +58,7 @@ export function generate(seed) // a new case in the shape of cases.json, id `<fa
 
 Python oracle: `python3 oracle/families/<family>.py` reads a cases file (`{"cases": [...]}`) on standard input and prints `{"family", "answers"}`. Standard library only, no reading of `solve.js` or `expected.json`. Written first, from the rules. For each case the worker works the answer out from the rule by hand before the oracle's output becomes a key.
 
-`oracle/families/_check/answers/<family>.json`: `{ "samples": [ { "case": "<case id>", "answer": <what the template returns>, "correct": true or false } ] }`, at least 2 right and 2 wrong answers, one of them the tempting mistake, written by hand. The check tool runs lead B's `judge` on them, which tests the view's mapping.
+`tests/d/answers/<family>.json`: `{ "samples": [ { "case": "<case id>", "answer": <what the template returns>, "correct": true or false } ] }`, at least 2 right and 2 wrong answers, one of them the tempting mistake, written by hand. The check tool runs lead B's `judge` on them, which tests the view's mapping.
 
 Stations that are hard to test, with the family idea to use: the last section of `docs/red-team-d.md`.
 
@@ -72,24 +74,24 @@ Per line, in the line's worktree `.worktrees/d-content-<line>` on `d/<line>`:
 3. **Fact reviewer** and **originality reviewer** (web, fresh), then one fix worker.
 4. Lead: check tool on the whole line, commit, merge to `lead/d-content`, `MERGE READY`.
 
-Lines: 4; then 1, 2, 3; 5, 6, 7; 8, 9, 10; 11, 12. At most five workers at once. Stations with `play: "rush-hour"` get rules, a card and a step naming the `build` family `rush-hour` with the station's tag; lead C writes the `build` cases. Tags: `rush-L03`, `rush-L05`, `rush-L06`, `rush-L07`, `rush-L09`; line 4 uses the gold tag.
+Lines: 4; then 1, 2, 3; 5, 6, 7; 8, 9, 10; 11, 12. At most five workers at once. Lead C writes every `rush-hour` station (L03-S09, L04-S09, L05-S09, L06-S09, L07-S09, L09-S09), card included: skip them (amendment 2).
 
 ## 6. Check tool
 
-`node oracle/families/_check/check.mjs [--line L04] [--family lru-evict] [--seeds 200]`, no arguments for everything. It checks:
+`node tests/d/check.mjs [--line L04] [--family lru-evict] [--seeds 200]`, no arguments for everything. It checks:
 - shapes and limits of sections 2 and 3; rule ids, source ids and family names resolve; source ids are unique across files or identical; pieces are among the 17;
 - for `--line`, every station of the line in `data/curriculum.json` has a file and at least one family that resolves, and each family's template fits the station's `play`;
 - the oracle equals `expected.json` and `solve` equals `expected.json`, with the same set of case ids both ways;
 - the oracle equals `solve` on the seeds; `generate` is repeatable and varied; a dial answer lies between `min` and `max`, on a step, and is not its `start`;
 - with lead B's `systems-metro/game/src/play/answer.js` present: every view binds to every case and seed, and `judge` gives the stated verdict on the hand-written answers. Until it is merged here, this part prints `SKIPPED: views` and the line isn't ready to merge.
 
-It prints one line per failure and a summary with counts. Exit code 1 on any failure or when nothing was checked. A `rush-hour` step is checked by name only.
+It prints one line per failure and a summary with counts. Exit code 1 on any failure or when nothing was checked. `rush-hour` stations, `rush-*` families and folders of `content/families/` that start with `_` are lead C's: skipped, but listed in the summary.
 
 ## 7. Interpretations and red-team
 
 | # | Unclear | Read as |
 |---|---|---|
-| I1 | The gold keys hold more than a template returns | `view.expect` in lead B's `docs/template-views.md`. Our own `play(c)` proposal is withdrawn |
-| I2 | Lead C's `build` cases and new model rules live in `content/` | Lead C owns `content/families/rush-hour/` and `content/knowledge/model.json`; asked the dispatcher to confirm |
+| I1 | The gold keys hold more than a template returns | `view.expect` in lead B's `docs/template-views.md`. settled by amendment 2 |
+| I2 | Lead C's files in `content/` | settled by amendment 2, point 7 |
 
 Red-team (`docs/red-team-d.md`): every finding applied, except that the gold oracles and the check tool stay with two workers, who were already running on separate files.

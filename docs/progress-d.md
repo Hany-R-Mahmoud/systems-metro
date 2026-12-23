@@ -35,5 +35,5 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Running: check tool with gold `solve.js` and views (this worktree); rules and cards for L04, L01, L02, L03, each in `.worktrees/d-content-<line>` on `d/<line>`.
 - Then per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`. Line 4 goes first at every step.
 - Views can only be tested when lead B's `game/src/play/answer.js` is on `main`.
-- Asked the dispatcher to confirm that lead C owns `content/families/rush-hour/` and `content/knowledge/model.json`.
+- Amendment 2: lead C writes the `rush-hour` stations, cards included; exports are `solve`, `generate(seed, tag)` and optional `accepts`; checks live in `tests/d/`.
 - Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: none.
