@@ -10,9 +10,11 @@
 ## Phase notes
 - 2026-12-23: started; spec, contract and amendment 1 read.
 - 2026-12-23: oracle equals the gold keys (9 of 9, 9 of 9). Engine equals the oracle on the 9 gold cases and 200 seeds. Red-team: 21 findings, applied or accepted (`docs/plan-c.md`).
+- 2026-12-23: 13 extension kinds: engine equals the oracle on 100 to 200 random scenarios per kind, `solve` and `report`, 0 differences. Hand-worked cases: 26, 0 differences.
+- 2026-12-23: `build` template first version (own SVG diagram) merged; seen by its worker at 390x844, 358x620, 1000x600 and 1280x800.
 
 ## Rounds
-- c-oracle 1, c-redteam 1, c-engine 2 (second: amendment 2 shapes)
+- c-oracle 1, c-redteam 1, c-engine 2 (second: amendment 2 shapes), c-oracle-ext 1, c-engine-ext 1, c-build 1
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -29,4 +31,5 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 ## Prompt findings
 
 ## Next
-- Running: c-oracle-ext, c-build, c-engine-ext. Then the four family workers (`docs/briefs/c-fam-1..4.md`), the board step, and the fact and originality reviews.
+- Running: c-fam-1 to c-fam-4 in `../c-sim-fam1..4`.
+- Then c-board (`docs/briefs/c-board.md`), once lead B's board is on `main`; then fact and originality reviews; then remove `systems-metro/game/src/sim/_dev/`.
