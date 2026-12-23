@@ -6,6 +6,7 @@
 - [ ] B2 first half: play core, `order`, `mark`, `docs/template-views.md`; first MERGE READY
 - [ ] B2 second half: `trace`, `place`, `connect`
 - [ ] B3: `sort`, `dial`, keyboard and phone passes for all seven
+- [ ] Amendment 4: replay, cause entries, card into board (views version 3 written)
 - [ ] Last MERGE READY
 
 ## Phase notes
@@ -41,6 +42,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- Wave 2 and most of wave 3 run together: w4 `order`, w5 `mark`, w6 `trace`, w7 `place`, w8 `connect`, each in `.worktrees/b-board-<id>`. When one reports: review, commit on its branch, merge, remove its worktree. MERGE READY once `order` and `mark` are in.
-- Then w9 `sort` and w10 `dial`, briefs to write in the shape of `docs/briefs/b-template.md`.
-- Then w11: keyboard and phone pass over all seven, and the board's own words moved out of `board.js` so the shell can replace them.
+- w7 `place` is finished and uncommitted in `.worktrees/b-board-w7`. The owner's safety hook refused the merge command twice (`timeout` out of range). Waiting for the owner's word or for them to run it. Then make `b-board-w10` for `dial`.
+- Running: w4 `order`, w5 `mark`, w6 `trace`, w7 `place`, w8 `connect`, each in `.worktrees/b-board-<id>`. When one reports: review, commit on its branch, merge, remove its worktree. MERGE READY once `order` and `mark` are in.
+- Then w9 `sort` and w10 `dial` (briefs written), and w11 for amendment 4, brief to write from `docs/template-views.md` sections 8 to 10: `play/replay.js`, `handle.replay` in every template through the frame, `entry` in strips, a check that no template animates or uses `getBoundingClientRect` inside `mount`, `reveal(expected, result)`, and `check-view` for `accepts`, `replay` and views without `expect`.
+- Then w12: keyboard and phone pass over all seven, and the board's own words moved out of `board.js` so the shell can replace them.
