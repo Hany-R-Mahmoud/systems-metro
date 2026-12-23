@@ -39,7 +39,7 @@ export async function loadContent(base, { fetchJson = defaults.fetchJson, import
   // The answer key calls the game's own model "This package: …"; players see the game's name.
   const source = async (id) => {
     const found = await entry(index.sources, 'ruleSources', id, 'source');
-    return { ...found, publisher: found.publisher.replace(/^This package: /, 'Systems Metro, ') };
+    return { ...found, publisher: found.publisher?.replace(/^This package: /, 'Systems Metro, ') };
   };
 
   return {
