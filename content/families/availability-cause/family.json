@@ -4,7 +4,7 @@
  "rules": [
   "K7",
   "K8",
-  "K12",
+  "K928",
   "K923"
  ],
  "replay": "A seed varies two or three stages, their availabilities and prices, the target and the budget.",
@@ -36,6 +36,7 @@
     "value": "independently, in every stage"
    }
   ],
+  "replay": {},
   "diagram": {
    "nodes": {
     "$each": "$.stages",

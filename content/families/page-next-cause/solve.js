@@ -65,9 +65,10 @@ export function judge(c, answer) {
   const correct = reached(c, answer);
   const page = page2(c, listAfter(c, answer));
   const { kind, row } = c.goal;
-  let goal = `Page 2 does not ${kind} row ${row}.`;
-  if (correct) goal = `Page 2 ${kind}s row ${row}, as asked.`;
-  else if (answer.includes(`r${row}`)) goal = `Row ${row} is deleted, so page 2 does not ${kind} it.`;
+  const [verb, verbs] = kind === 'skip' ? ['miss', 'misses'] : ['repeat', 'repeats'];
+  let goal = `Page 2 does not ${verb} row ${row}.`;
+  if (correct) goal = `Page 2 ${verbs} row ${row}, as asked.`;
+  else if (answer.includes(`r${row}`)) goal = `Row ${row} is deleted, so page 2 does not ${verb} it.`;
   const shown = page.length ? `Page 2 shows ${page.length === 1 ? 'row' : 'rows'} ${page.join(', ')}.` : 'Page 2 is empty.';
   return { correct, page, notes: [goal, shown] };
 }
@@ -95,7 +96,7 @@ export function generate(seed, tag = 'page-next-cause', level = 0) {
   const kind = int(2) ? 'repeat' : 'skip';
   const row = list[kind === 'repeat' ? pageSize - shift : pageSize + shift - 1];
   const many = `Make up to ${changes} change${changes > 1 ? 's' : ''} so that page 2`;
-  const ask = kind === 'repeat' ? `${many} repeats row ${row}.` : `${many} skips row ${row}, which stays in the list.`;
-  const means = kind === 'repeat' ? 'Repeats: on page 1, then on page 2 again' : 'Skips: page 2 starts below the row';
+  const ask = kind === 'repeat' ? `${many} repeats row ${row}.` : `${many} misses row ${row}, which stays in the list.`;
+  const means = kind === 'repeat' ? 'Repeats: on page 1, then on page 2 again' : 'Misses: page 2 starts below the row';
   return { id: `page-next-cause-seed-${seed}`, tag, rules: ['K212'], ask, pageSize, list, changes, goal: { kind, row }, means };
 }

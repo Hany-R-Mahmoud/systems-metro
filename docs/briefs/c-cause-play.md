@@ -16,3 +16,9 @@ Part `L1112` only (L11-S02, L11-S03, L12-S08), also:
 - The two outcome sentences in the ruling are new. For a wrong and a right answer, at both sizes: shown whole, readable, true, and in the same words and units as the board and the replay.
 - L11-S02: the thief's time now reads as minutes and seconds in the replay badge and in the ruling. Find a case and an answer that give the longest one (such as `119 min 50 s`) and look at it at 390x844 in the replay: is it whole, on one line, and clear of its neighbours? The case may be opened through `tests/b/mount.mjs`.
 - Faults in these three go under `Lead C`.
+
+Parts `L09a`, `L09b` and `L10` (added later). Every cause step now returns outcome sentences that the ruling shows. For each ruling you read, wrong and right:
+- They are there, whole on the screen, true for this answer, and in the words and units of the task and the board. A wrong ruling makes the reason plain, without a hint.
+- The cause step may be the second or the third step of its station: find it by its family name, which ends in `-cause`.
+- Faults of the three lead C steps are not yours. In the file, name each station in full (`L09-S02`) in every table row, and give the columns Station, Size (`phone`, `desktop` or `both`), Seen, Case, Weight.
+Part `L10` also looks at a sample of the steps played before (`docs/worker-notes/c-cause-play.md`): L02-S08, L03-S03, L06-S06 and L07-S05, on the phone, the tempting belief's answer only. Say for each what the ruling's sentences are, and whether they now tell the player why it was wrong.

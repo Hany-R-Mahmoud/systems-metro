@@ -1,6 +1,6 @@
-// Cause step of rules K7, K8, K12 and K923: set the copies per stage for a target within a budget.
+// Cause step of rules K7, K8, K923 and K928: set the copies per stage for a target within a budget.
 const BELIEF = 'The weakest stage sets the availability, so only that stage needs copies.';
-const RULES = ['K7', 'K8', 'K12', 'K923'];
+const RULES = ['K7', 'K8', 'K928', 'K923'];
 const MOST = 4;
 const VALUES = ['0.9', '0.95', '0.98', '0.99', '0.995', '0.999'];
 const TARGETS = ['0.98', '0.99', '0.995', '0.998', '0.999', '0.9995', '0.9999'];
@@ -57,8 +57,8 @@ export function judge(c, answer) {
   const reaches = meets(c, copies);
   const affordable = cost(c, copies) <= c.budget;
   const notes = [
-    `Availability ${shown(c, copies)}, ${c.target} or better asked.`,
-    `Cost ${cost(c, copies)}, ${c.budget} allowed.`,
+    `System availability ${shown(c, copies)}, target ${c.target} or better.`,
+    `Cost ${cost(c, copies)}, budget ${c.budget} at most.`,
   ];
   return { correct: reaches && affordable, reaches, affordable, notes };
 }
@@ -86,7 +86,41 @@ export function solve(c) {
 
 export const accepts = (c) => solve(c).accepts;
 
-const askFor = (target, budget) => `Set the copies per stage: reach ${target} and spend no more than ${budget}.`;
+export function replay(c, answer) {
+  const copies = c.stages.map((_, i) => {
+    const n = answer?.[`s${i + 1}`];
+    return Number.isInteger(n) && n >= 0 && n <= MOST ? n : 0;
+  });
+  const ids = copies.map((_, i) => `stage-${i + 1}`);
+  const reaches = meets(c, copies);
+  const spent = cost(c, copies);
+  const affordable = spent <= c.budget;
+  const frames = c.stages.map((stage, i) => {
+    const n = copies[i];
+    const up = shown({ stages: [stage] }, [n]);
+    return {
+      board: {
+        token: ids[i], counts: { [ids[i]]: n }, badges: { [ids[i]]: `up ${up}` },
+        off: ids.slice(0, i + 1).filter((_, k) => !copies[k]),
+      },
+      note: n ? `Stage ${stage.availability}, ${n} ${n === 1 ? 'copy' : 'copies'}: up ${up}`
+        : `Stage ${stage.availability} has no copy: up 0`,
+    };
+  });
+  const whole = shown(c, copies);
+  const last = reaches && affordable ? `Cost ${spent} within ${c.budget}, target met: design passes`
+    : reaches ? `Cost ${spent} is over the budget ${c.budget}: design fails`
+      : affordable ? `Cost ${spent} fits ${c.budget}, but the target is missed`
+        : `Cost ${spent} over ${c.budget} and target missed: it fails`;
+  frames.push(
+    { board: { token: null }, note: `Multiplied, as copies fail independently: ${whole}` },
+    { board: { token: null }, note: reaches ? `Target ${c.target} is met` : `That is below the target ${c.target}` },
+    { board: { marks: Object.fromEntries(ids.map((id) => [id, reaches && affordable ? 'right' : 'wrong'])) }, note: last },
+  );
+  return frames;
+}
+
+const askFor = (target, budget) => `Set the copies per stage to meet the target ${target} within the budget of ${budget}.`;
 
 export function generate(seed, tag = 'availability-cause', level = 0) {
   const random = mulberry32(seed >>> 0);

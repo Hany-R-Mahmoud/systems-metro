@@ -60,7 +60,7 @@ export function replay(c, answer) {
   const at = answer?.at ?? 0;
   const nodes = joined(c, at);
   const held = { a: 0, b: 0, c: 0, d: 0 };
-  const badges = () => Object.fromEntries(Object.entries(held).map(([id, n]) => [id, `${n} keys`]));
+  const badges = () => Object.fromEntries(Object.entries(held).map(([id, n]) => [id, `${n} ${n === 1 ? 'key' : 'keys'}`]));
   const frames = c.keys.map((key, i) => {
     const id = owner(nodes, key);
     held[id]++;
@@ -69,7 +69,7 @@ export function replay(c, answer) {
   frames.push({
     board: { badges: badges() },
     note: taken(c).includes(at) ? 'D cannot sit on a node or a key'
-      : `${c.full.toUpperCase()} holds ${held[c.full]} of ${c.max}; ${held.d} of ${c.move} keys moved`,
+      : `${c.full.toUpperCase()} holds ${held[c.full]} of ${c.max}; ${held.d} of ${c.move} ${c.move === 1 ? 'key' : 'keys'} moved`,
   });
   return frames;
 }

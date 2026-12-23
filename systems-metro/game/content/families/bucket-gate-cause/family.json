@@ -6,12 +6,17 @@
  "levels": "A flood of 6 to 8 seconds, with a limit set at the lowest count that any working bucket can reach.",
  "view": {
   "facts": [
-   { "label": "Bursts", "value": "{$.burst} at 0 s, {$.burst} more at {$.gap} s" },
-   { "label": "Flood, a run of its own", "value": "{$.flood} a second for {$.seconds} s, from 0 s" },
-   { "label": "Flood may pass", "value": "at most {$.most}" },
+   { "label": "Bursts", "value": "{$.burst} requests at 0 s, {$.burst} more at {$.gap} s" },
+   { "label": "Swamping caller, own run", "value": "{$.flood} requests a second for {$.seconds} s, from 0 s" },
+   { "label": "Swamping caller may pass", "value": "at most {$.most} requests" },
    { "label": "Each run starts", "value": "with a full bucket" },
    { "label": "Refill", "value": "on each whole second, up to the size" }
   ],
+  "diagram": {
+   "nodes": [{ "id": "app", "piece": "client", "label": "Caller" }, { "id": "gate", "piece": "gateway", "label": "Limiter" }, { "id": "tick", "piece": "clock", "label": "Refill" }, { "id": "api", "piece": "service", "label": "API" }],
+   "links": [{ "from": "app", "to": "gate", "label": "requests" }, { "from": "tick", "to": "gate", "label": "add tokens" }, { "from": "gate", "to": "api", "label": "has a token" }]
+  },
+  "replay": {},
   "dials": [
    { "id": "size", "label": "Bucket size", "min": 1, "max": 10, "step": 1, "piece": "gateway" },
    { "id": "refill", "label": "Refill a second", "min": 1, "max": 8, "step": 1, "piece": "clock" }

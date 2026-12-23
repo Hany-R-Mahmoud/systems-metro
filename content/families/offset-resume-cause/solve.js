@@ -18,29 +18,101 @@ function crashAt(c, before, after, x) {
   const stored = c.records.filter((r) => (before.includes(idOf(r)) && r.n <= x) || (after.includes(idOf(r)) && r.n < x));
   const from = Math.max(c.saved, ...stored.map((r) => r.n + 1));
   const again = c.records.filter((r) => r.n >= from && r.n < x);
-  return { skipped: from > x, redone: again.length, paid: again.find((r) => r.kind === 'pay')?.n };
+  return { from, skipped: from > x, redone: again.length, paid: again.find((r) => r.kind === 'pay')?.n };
 }
 
-export function judge(c, answer) {
+// The two trays of the answer, or null when it isn't one.
+function listsOf(c, answer) {
   const lists = answer?.parts;
   const ids = c.records.map(idOf);
   const valid = Array.isArray(lists) && lists.length === 2
     && lists.every((l) => Array.isArray(l) && new Set(l).size === l.length && l.every((id) => ids.includes(id)));
-  if (!valid) return { correct: false };
-  const saves = lists[0].length + lists[1].length;
-  if (saves > c.limits.saves) return { correct: false, notes: [`${saves} saves chosen, at most ${c.limits.saves} allowed.`] };
-  const runs = c.records.map((r) => crashAt(c, lists[0], lists[1], r.n));
-  const skipped = runs.some((r) => r.skipped);
-  const paid = runs.find((r) => r.paid !== undefined)?.paid;
-  const payAgain = paid !== undefined;
+  return valid ? lists : null;
+}
+
+// What every crash point costs under these commits.
+function study(c, [before, after]) {
+  const runs = c.records.map((r) => crashAt(c, before, after, r.n));
+  const lostAt = runs.findIndex((r) => r.skipped);
+  const payAt = runs.findIndex((r) => r.paid !== undefined);
   const redone = Math.max(...runs.map((r) => r.redone));
-  const lost = c.records[runs.findIndex((r) => r.skipped)]?.n;
-  let worst = 'No crash skips a record or reruns a pay record.';
-  if (skipped && payAgain) worst = `A crash can skip record ${lost}, and a crash can rerun pay record ${paid}.`;
-  else if (skipped) worst = `A crash during record ${lost} skips it.`;
-  else if (payAgain) worst = `A crash can rerun pay record ${paid}.`;
-  const notes = [worst, `Worst crash reruns ${redone} done ${redone === 1 ? 'record' : 'records'}, at most ${c.goal.redo} allowed.`];
-  return { correct: !skipped && !payAgain && redone <= c.goal.redo, skipped, payAgain, redone, notes };
+  const commits = before.length + after.length;
+  const skipped = lostAt >= 0;
+  const payAgain = payAt >= 0;
+  const correct = commits <= c.limits.saves && !skipped && !payAgain && redone <= c.goal.redo;
+  return { runs, lostAt, payAt, redone, commits, skipped, payAgain, correct };
+}
+
+export function judge(c, answer) {
+  const lists = listsOf(c, answer);
+  if (!lists) return { correct: false };
+  const { runs, lostAt, payAt, redone, commits, skipped, payAgain, correct } = study(c, lists);
+  if (commits > c.limits.saves) return { correct: false, notes: [`${commits} commits chosen, at most ${c.limits.saves} in all.`] };
+  const lost = c.records[lostAt]?.n;
+  const paid = runs[payAt]?.paid;
+  let worst = 'No crash loses a message or reruns a pay message.';
+  if (skipped && payAgain) worst = `A crash can lose message ${lost}, and a crash can rerun pay message ${paid}.`;
+  else if (skipped) worst = `A crash during message ${lost} loses it.`;
+  else if (payAgain) worst = `A crash can rerun pay message ${paid}.`;
+  const notes = [worst, `Worst crash reruns ${redone} done ${redone === 1 ? 'message' : 'messages'}, at most ${c.goal.redo} allowed.`];
+  return { correct, skipped, payAgain, redone, notes };
+}
+
+// One run with the crash that hurts this answer most: the work before it, the restart, what runs again.
+export function replay(c, answer) {
+  const lists = listsOf(c, answer) ?? [[], []];
+  const s = study(c, lists);
+  let x = s.lostAt;
+  if (x < 0) x = s.payAt;
+  if (x < 0) x = s.runs.findIndex((r) => r.redone === s.redone);
+  const n = c.records[x].n;
+  const { from, skipped } = s.runs[x];
+  const span = (p, q) => (p === q ? `${p}` : `${p} to ${q}`);
+
+  // Before the crash: one stretch of work per commit.
+  let offset = c.saved;
+  let start = c.saved;
+  const stretches = [];
+  c.records.slice(0, x).forEach((r, i) => {
+    const commit = lists.some((l) => l.includes(idOf(r)));
+    if (commit) offset = r.n + 1;
+    if (!commit && i < x - 1) return;
+    stretches.push({ at: i, start, end: r.n, commit, offset });
+    start = r.n + 1;
+  });
+  while (stretches.length > 9) stretches.splice(0, 2, { ...stretches[1], start: stretches[0].start });
+  const badges = (consumer, at) => ({ consumer, offsets: `offset ${at}` });
+  const frames = stretches.map((p) => ({
+    at: p.at,
+    board: { token: 'consumer', badges: badges(`did ${p.end}`, p.offset) },
+    note: `Done: ${span(p.start, p.end)}. ${p.commit ? 'Committed offset:' : 'No commit: offset stays'} ${p.offset}`,
+  }));
+
+  frames.push({ at: x, board: { token: 'consumer', off: ['consumer'], badges: badges('crashed', from) }, note: from > n ? `Offset ${from} committed, then a crash during ${n}` : `Crash during ${n}. A new consumer starts at offset ${from}` });
+  if (skipped) frames.push({ at: x, board: { token: 'log', off: [], badges: badges(`starts ${from}`, from) }, note: `A new consumer starts at ${from}: ${n} is never done` });
+  const again = c.records.map((r, at) => ({ ...r, at })).filter((r) => r.n >= from && r.n < n);
+  const room = 13 - frames.length; // one frame stays for the verdict
+  const single = again.length > room ? room - 1 : again.length;
+  for (const r of again.slice(0, single)) {
+    frames.push({ at: r.at, board: { token: 'consumer', off: [], badges: badges(`reruns ${r.n}`, from) },
+      note: r.kind === 'pay' ? `${r.n} runs again, and it is a pay message` : `${r.n} was done: it runs again` });
+  }
+  const rest = again.slice(single);
+  if (rest.length) {
+    frames.push({ at: rest.at(-1).at, board: { token: 'consumer', off: [], badges: badges(`reruns ${rest.at(-1).n}`, from) },
+      note: `${span(rest[0].n, rest.at(-1).n)} run again${rest.some((r) => r.kind === 'pay') ? ', a pay message too' : ''}` });
+  }
+
+  const lost = c.records[s.lostAt]?.n;
+  const paid = s.runs[s.payAt]?.paid;
+  let verdict = `Nothing lost, no pay rerun, done ones rerun: ${s.redone}`;
+  if (s.commits > c.limits.saves) verdict = `${s.commits} commits in all, at most ${c.limits.saves} allowed`;
+  else if (s.skipped && s.payAgain) verdict = `A crash can lose ${lost}, another can rerun pay ${paid}`;
+  else if (s.skipped) verdict = `A crash during ${lost} loses it`;
+  else if (s.payAgain) verdict = `A crash can rerun pay message ${paid}`;
+  else if (s.redone > c.goal.redo) verdict = `${s.redone} done ones run again, at most ${c.goal.redo} allowed`;
+  frames.push({ board: { off: [], marks: { offsets: s.correct ? 'right' : 'wrong' } }, note: verdict });
+  return frames;
 }
 
 // Lists of up to `max` ids, in record order.
@@ -86,7 +158,7 @@ export function generate(seed, tag = 'offset-resume-cause', level = 0) {
     }
   }
   const saves = fewest + (level === 1 ? 0 : 1);
-  const payText = [...pay].sort((a, b) => a - b).join(' and ');
-  const ask = `Choose at most ${saves} saves: a crash must skip nothing, rerun no pay record, and rerun at most ${d} done one${d > 1 ? 's' : ''}.`;
+  const payText = `number${pay.size > 1 ? 's' : ''} ${[...pay].sort((a, b) => a - b).join(' and ')}`;
+  const ask = `At most ${saves} commits in all: a crash must lose nothing, rerun no pay message, and at most ${d} done one${d > 1 ? 's' : ''}.`;
   return { id: `offset-resume-cause-seed-${seed}`, tag, rules: RULES, ask, saved, records, payText, goal: { redo: d }, limits: { saves } };
 }

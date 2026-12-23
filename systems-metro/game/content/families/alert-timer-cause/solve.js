@@ -39,7 +39,7 @@ export function judge(c, answer) {
   const falsePage = outside.length > 0;
   const notes = !paged ? ['The alert never fired: no page at all.'] : [
     falsePage ? `Paged outside the outage, first at ${time(outside[0])}.` : 'No page outside the outage.',
-    first === undefined ? 'The outage itself never paged.' : `Outage first paged at ${time(first)}, asked by ${time(c.by)}.`,
+    first === undefined ? 'The outage itself never paged.' : `Outage first paged at ${time(first)}; the ask was page by ${time(c.by)}.`,
   ];
   return { correct: inTime && !falsePage, paged, inTime, falsePage, notes };
 }

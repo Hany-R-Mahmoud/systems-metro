@@ -14,6 +14,7 @@ function mulberry32(a) {
 
 // One as each token ends; the first token is not a renewal, and none is made at the last minute.
 const renewals = (c, life) => Math.floor((c.hours * 60 - 1) / life);
+const renewed = (c, life) => `${renewals(c, life)} ${renewals(c, life) === 1 ? 'renewal' : 'renewals'}`;
 // Blocked just after a token is issued: its whole life and the margin are left.
 const outAfter = (c, life) => life + c.margin;
 
@@ -22,10 +23,9 @@ export function judge(c, answer) {
   if (!Number.isInteger(life) || life < 1 || life > LONGEST) return { correct: false };
   const out = outAfter(c, life) <= c.outWithin;
   const rare = renewals(c, life) <= c.maxRenewals;
-  const count = renewals(c, life);
   const notes = [
     `A blocked user is out in ${outAfter(c, life)} min at worst, ${c.outWithin} min allowed.`,
-    `${count} ${count === 1 ? 'renewal' : 'renewals'} in ${c.hours} h, ${c.maxRenewals} allowed.`,
+    `${renewed(c, life)} in ${c.hours} h, ${c.maxRenewals} allowed.`,
   ];
   return { correct: out && rare, out, rare, notes };
 }
@@ -49,7 +49,7 @@ export function replay(c, answer) {
   const life = answer?.lifetime ?? 1;
   const rare = renewals(c, life) <= c.maxRenewals;
   const out = outAfter(c, life) <= c.outWithin;
-  const count = `${renewals(c, life)} renewals`;
+  const count = renewed(c, life);
   const marks = { issuer: rare ? 'right' : 'wrong' };
   return [
     {
@@ -62,7 +62,7 @@ export function replay(c, answer) {
         badges: { issuer: count, api: `${outAfter(c, life)} min` },
         marks: { ...marks, api: out ? 'right' : 'wrong' },
       },
-      note: `Blocked user is out in ${outAfter(c, life)} min: ${out ? 'within' : 'over'} ${c.outWithin}`,
+      note: `Blocked user is out in ${outAfter(c, life)} min: ${out ? 'within' : 'over'} ${c.outWithin} min`,
     },
   ];
 }

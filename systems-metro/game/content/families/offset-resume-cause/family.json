@@ -6,38 +6,38 @@
   "K707",
   "K715"
  ],
- "replay": "A seed varies the first record, the number of records, the pay records and the reruns allowed.",
- "levels": "Nine to eleven records, two pay records and no spare save.",
+ "replay": "A seed varies the first message, the number of messages, the pay messages and the reruns allowed.",
+ "levels": "Nine to eleven messages, two pay messages and no spare commit.",
  "view": {
   "facts": [
    {
-    "label": "Offset saved now",
+    "label": "Committed offset now",
     "value": "{$.saved}"
    },
    {
-    "label": "A save at record n",
+    "label": "A commit at message n",
     "value": "stores offset n + 1, taking no time"
    },
    {
+    "label": "Commits",
+    "value": "{$.limits.saves} in all, both groups. Tap a group, then a card"
+   },
+   {
     "label": "The crash",
-    "value": "once, during the work on any one record"
+    "value": "once, in any one message's work; earlier work is done"
    },
    {
     "label": "After it",
-    "value": "a new member restarts at the saved offset"
+    "value": "a new consumer restarts at the committed offset"
    },
    {
-    "label": "Done record",
-    "value": "one whose work ended before the crash"
-   },
-   {
-    "label": "Pay records",
+    "label": "Pay messages",
     "value": "{$.payText}"
    }
   ],
   "strips": [
    {
-    "label": "Records, oldest first",
+    "label": "Messages, oldest first",
     "items": {
      "$each": "$.records",
      "item": {
@@ -56,13 +56,45 @@
   },
   "parts": [
    {
-    "label": "Save before its work",
+    "label": "Commit before its work",
     "max": "$.limits.saves"
    },
    {
-    "label": "Save after its work",
+    "label": "Commit after its work",
     "max": "$.limits.saves"
    }
-  ]
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "log",
+     "piece": "queue",
+     "label": "Messages"
+    },
+    {
+     "id": "consumer",
+     "piece": "worker",
+     "label": "Consumer"
+    },
+    {
+     "id": "offsets",
+     "piece": "database",
+     "label": "Offsets"
+    }
+   ],
+   "links": [
+    {
+     "from": "log",
+     "to": "consumer"
+    },
+    {
+     "from": "consumer",
+     "to": "offsets"
+    }
+   ]
+  },
+  "replay": {
+   "strip": 0
+  }
  }
 }

@@ -6,8 +6,8 @@
  "levels": "10 to 12 keys, no spare room in the share, at most 6 pairs work and the span rules some splits out.",
  "view": {
   "facts": [
-   { "label": "Keys", "value": "0 to 39, in three unbroken ranges; S1 starts at 0" },
-   { "label": "A start", "value": "is that shard's first key; S3 starts above S2" },
+   { "label": "Keys", "value": "0 to 39, in three unbroken ranges; Shard 1 starts at 0" },
+   { "label": "A start", "value": "is that shard's first key; Shard 3 starts above Shard 2" },
    { "label": "Each shard", "value": "holds at most {$.share} of the keys shown" },
    { "label": "One query", "value": "keys {$.span.from} to {$.span.to} must ask one shard only" }
   ],
@@ -17,8 +17,8 @@
    "links": [{ "from": "app", "to": "s1" }, { "from": "app", "to": "s2" }, { "from": "app", "to": "s3" }]
   },
   "dials": [
-   { "id": "from2", "label": "S2 starts at", "min": 1, "max": 39, "step": 1, "start": 1 },
-   { "id": "from3", "label": "S3 starts at", "min": 1, "max": 39, "step": 1, "start": 1 }
+   { "id": "from2", "label": "Shard 2 starts at", "min": 1, "max": 39, "step": 1, "start": 1 },
+   { "id": "from3", "label": "Shard 3 starts at", "min": 1, "max": 39, "step": 1, "start": 2 }
   ],
   "replay": { "strip": 0 }
  }

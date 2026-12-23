@@ -24,11 +24,13 @@ export function judge(c, answer) {
   const wait = works ? total(c, r, w) : null;
   const up = c.n - c.down;
   const stuck = r > up && w > up ? 'reads and writes' : r > up ? 'reads' : 'writes';
-  const notes = [
-    overlap ? 'Reads are sure to see writes.' : 'A read can miss a write.',
-    works ? `Waiting: ${wait} ms in all, ${c.maxWait} ms allowed.`
-      : `With ${up} ${up === 1 ? 'copy' : 'copies'} up, ${stuck} can't finish.`,
-  ];
+  const seen = overlap ? 'Reads are sure to see writes.'
+    : `A read can miss a write: R + W is ${r + w}, not more than the ${c.n} copies.`;
+  const time = works ? `Waiting: ${wait} ms in all, ${c.maxWait} ms allowed.`
+    : `With ${up} ${up === 1 ? 'copy' : 'copies'} up, ${stuck} can't finish.`;
+  // The ruling ends on the last note, so that one says why the answer failed, or that all goals are met.
+  const notes = !works || wait > c.maxWait ? [seen, time]
+    : overlap ? [time, 'All goals met: reads see writes, both work, waiting fits.'] : [time, seen];
   return { correct: overlap && works && wait <= c.maxWait, overlap, works, wait, notes };
 }
 
@@ -66,26 +68,29 @@ export function replay(c, answer) {
   const written = w <= up ? ids.slice(c.down, c.down + w) : [];
   const read = r <= up ? [...ids.filter((id) => !written.includes(id)), ...written].slice(0, r) : [];
   const shared = read.filter((id) => written.includes(id)).length;
-  const marks = Object.fromEntries(written.map((id) => [id, 'right']));
-  const frames = [
-    { board: { off: ids.slice(0, c.down) }, note: `Worst for the waiting: the ${c.down} fastest are down` },
+  const wrote = Object.fromEntries(written.map((id) => [id, 'written']));
+  const copies = { ...wrote, ...Object.fromEntries(read.map((id) => [id, written.includes(id) ? 'reads new' : 'reads old'])) };
+  const { correct, overlap, works, wait } = judge(c, { r, w });
+  const late = works && wait > c.maxWait;
+  const stuck = r > up && w > up ? 'nothing' : r > up ? 'reads' : 'writes';
+  const end = correct ? `All goals met: reads see writes, ${wait} of ${c.maxWait} ms`
+    : !works ? `Wrong: with ${up} ${up === 1 ? 'copy' : 'copies'} up, ${stuck} can't finish`
+      : !overlap && late ? `Wrong: too slow, and a read can miss (R + W ${r + w}, copies ${c.n})`
+        : !overlap ? `Wrong: R + W is ${r + w}, not more than ${c.n} copies: a read can miss`
+          : `Wrong: waiting ${wait} ms, only ${c.maxWait} ms allowed`;
+  return [
+    { board: { off: ids.slice(0, c.down) }, note: `Worst for the waiting: the ${c.down === 1 ? 'fastest copy is' : `${c.down} fastest are`} down` },
     {
-      board: { marks },
+      board: { badges: wrote },
       note: written.length ? `Write: ${w} replies, waits ${waitFor(c, w)} ms` : `Write needs ${w} replies, only ${up} are up`,
     },
     {
-      board: {
-        off: [...ids].reverse().filter((id) => !read.includes(id)).slice(0, c.down),
-        marks: { ...marks, ...Object.fromEntries(read.filter((id) => !written.includes(id)).map((id) => [id, 'wrong'])) },
-      },
+      board: { off: [...ids].reverse().filter((id) => !read.includes(id)).slice(0, c.down), badges: copies },
       note: !read.length ? `Read needs ${r} replies, only ${up} are up`
         : `Read: ${r} replies, ${shared} of them took the write`,
     },
+    { board: { badges: works ? { ...copies, app: `${wait} ms` } : copies }, note: end },
   ];
-  if (written.length && read.length) {
-    frames.push({ board: { badges: { app: `${total(c, r, w)} ms` } }, note: `Waiting in all: ${total(c, r, w)} of ${c.maxWait} ms` });
-  }
-  return frames;
 }
 
 export function generate(seed, tag = 'quorum-pick-cause', level = 0) {

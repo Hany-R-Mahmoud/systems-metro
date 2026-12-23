@@ -16,25 +16,42 @@
    },
    {
     "label": "Pay normally",
-    "value": "steady {$.pay.rate}/s, {$.pay.ms} ms each"
+    "value": "steady {$.pay.rate} calls/s, {$.pay.ms} ms each"
    },
    {
     "label": "Pay when slow",
-    "value": "{$.pay.slowMs} ms each"
+    "value": "{$.pay.slowMs} ms for each call"
    },
    {
-    "label": "Search",
-    "value": "steady {$.search.rate}/s, {$.search.ms} ms each"
+    "label": "Search normally",
+    "value": "steady {$.search.rate} calls/s, {$.search.ms} ms each"
    },
    {
     "label": "A pool needs",
-    "value": "busy slots +{$.spare}% spare, round up"
+    "value": {
+     "$pick": "$.spare",
+     "from": {
+      "0": "its busy slots, round up",
+      "20": "busy slots +20% spare, round up",
+      "25": "busy slots +25% spare, round up",
+      "50": "busy slots +50% spare, round up"
+     }
+    }
    },
    {
     "label": "Full pool",
     "value": "refuses at once; pools never lend"
    }
   ],
+  "diagram": {
+   "nodes": [
+    { "id": "calls", "piece": "client", "label": "Calls" },
+    { "id": "pay", "piece": "worker", "label": "Pay pool" },
+    { "id": "search", "piece": "worker", "label": "Search pool" }
+   ],
+   "links": [ { "from": "calls", "to": "pay" }, { "from": "calls", "to": "search" } ]
+  },
+  "replay": {},
   "dials": [
    {
     "id": "pay",

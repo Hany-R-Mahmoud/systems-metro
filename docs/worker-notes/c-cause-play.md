@@ -110,4 +110,140 @@ Written from the phone screen, before the answer key was opened.
 - L02-S04: the last replay frame was read as screen text, not as a picture. L06: the replay captions were read in full only for the wrong answer of L06-S06.
 - Seen once and not confirmed: L02-S04 at 1280x800, the page 2 box has no top edge in mid-replay.
 - L07-S05: that 3 or 4 saves is judged wrong was read in the code, not played.
-- Lines 9 and 10 (8 steps) follow when they are on `main`. L11-S02, L11-S03 and L12-S08 are being played now.
+
+# Lines 9 and 10, and the ruling sentences
+
+Played 2026-12-23 the same way on `main` 17e7798: the 8 cause steps of lines 9 and 10, where every cause step says what the answer caused.
+
+**Result:** nothing blocks play, no wrong verdict was reported, and no console error was seen. The sentences were there, whole and true for every answer played.
+
+## What matters most (all lead D)
+
+1. **Finding 1 above is solved**, with three sentences that leave the reason out: L09-S03 ("one was needed by 24 s", but not that the service was back only from 20 s), L09-S04 ("it never opens", but not that the count started again), L06-S06 ("A read can miss a write", but not why).
+2. **L10-S07:** the replay ends on the part that passed, the sentences have no unit, and the rules say "nodes" where the step says "machines".
+3. **L09-S07:** the ruling cites the gold rule that names capacity and latency, which this step does not have. Gold rules do not change, so the step should cite another one.
+4. **L09-S03 replay:** a clock time ("7 s") sits under "Backoff" and reads as a wait.
+5. **No replay** in L09-S05 and L09-S07 either.
+
+## Four earlier steps, wrong answer on the phone
+
+| Station | Case | Answer | Outcome sentences (exact) | Whole on screen | True for this answer | Words and units of the task | Reason plain |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| L02-S08 | `bucket-gate-cause-02` | size 4, refill 4 | "Bursts: 8 of 8 get through." "Flood: 16 get through, at most 10 allowed." | yes | yes | yes (the chip says "may pass", the sentence "allowed") | yes: the flood lets 16 through, the limit is 10 |
+| L03-S03 | `least-conn-cause-07` | close 1 on C | "1 connection closed, at most 3 allowed." "Next request: Server A has 2 open, Server C has 3." | yes | yes | yes | yes: A still has fewer open than C (it does not say outright that A gets the request) |
+| L06-S06 | `quorum-cause-02` | R 3, W 2 | "A read can miss a write." "Waiting: 104 ms in all, 160 ms allowed." | yes | yes | yes | partly: it names the failed condition, not why (R + W is 5, not more than the 5 copies). The R + W > N rule is further down the small scroll box |
+| L07-S05 | `offset-resume-cause-06` | save before work: 2, 5 | "A crash during record 2 skips it." "Worst crash reruns 2 done records, at most 2 allowed." | yes | yes (record 5 would be skipped too; only the first is named) | yes | yes: record 2, saved before its work, is skipped, and the task says skip nothing |
+
+## Can a new player tell (lines 9 and 10)
+
+| Station | Given | Asked | Controls |
+| --- | --- | --- | --- |
+| L09-S02 (`timeout-cut-cause`) | yes: ten call times, calls that may be cut, threads, one call every 20 ms | yes | yes: one slider, Run |
+| L09-S03 (`backoff-times-cause`) | mostly: the board never says the wait doubles (the card does) | yes | yes: two sliders, Run |
+| L09-S04 (`breaker-state-cause`) | yes: reset window and both failure lists ("blip" is not introduced) | yes | yes: one slider, Run |
+| L09-S05 step 3 (`pool-size-cause`) | yes | yes | yes: two sliders with -/+, Run |
+| L09-S07 step 2 (`availability-cause`) | yes (the stages have no names, only numbers) | yes | yes: one slider with -/+ per stage, Run; the third one is cut at Run |
+| L10-S03 step 3 (`error-budget-cause`) | yes | yes | yes: up/down per digit, Run; the range (98.00 to 99.99) is not shown |
+| L10-S05 | yes (outage, deadline, what fires, 12 readings) | yes; "after the first" takes two reads | yes: two sliders and Run |
+| L10-S07 | yes | mostly: "Autoscaler may want at most 26 machines" does not say when, and "may want" reads two ways | yes: one slider and Run |
+
+## Lead D, lines 9 and 10
+
+7 confusing, 21 small.
+
+| Station | Size | Seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| L09-S03 | both | Wrong ruling: "No good try: the last one is at 19 s, one was needed by 24 s." It does not say the service was back only from 20 s, which is the reason. 19 s is before 24 s, so it reads as in time. On the phone the "Service back" chip is scrolled away at the ruling. | `backoff-times-cause-03`, 6 and 1 | confusing |
+| L09-S03 | both | Replay puts the clock time on the "Backoff" box: "7 s" under "Backoff" at try 4. It reads as a 7 s wait; the wait was 4 s. | `backoff-times-cause-03` | confusing |
+| L09-S04 | both | Wrong ruling: "Outage: it never opens, asked to open by failure 5." No reason: the count reset at 120 s, and its highest was 5 of 6. The reset is only in the general rule below (on the phone, out of view until scrolled), and no replay caption names it. | `breaker-state-cause-07`, limit 6 | confusing |
+| L09-S07 | both | A rule in the ruling: "A build passes only if capacity, latency, availability and budget all hold", sourced "Systems Metro, the Build Under Load model". This step has no capacity and no latency. The station card says "A design passes only if it meets the target within budget." | `availability-cause-04` and retry | confusing |
+| L10-S07 | both | Each replay frame drops the earlier badges, and the last frame is "Autoscaler wants 14, at most 26 allowed", which is the part that passed. The reason it was wrong ("Jump to 1200: they serve up to 900") is only the middle frame. | `scale-cause-03`, target 90 | confusing |
+| L10-S07 | both | No unit: "serve up to 900; the jump brings 1200", "they serve up to 900". The board says "requests/s". | all | confusing |
+| L10-S07 | both | Rules in the ruling say "Nodes", "one node's capacity", "database nodes" and "current copies"; the step says "machines" and has no database. | all | confusing |
+| L09-S02 | both | The last replay frame drops the "cut N" badge and shows only "N waiting" and "hung", so for a short timeout the fault is gone from the drawing. | `timeout-cut-cause-05`, 350 ms (phone) | small |
+| L09-S02 | both | Replay: "Hung: 18 calls wait at once, 30 threads". Ruling: "30 threads to spare". The replay line does not say 30 is the most allowed. | `timeout-cut-cause-05` | small |
+| L09-S02 | both | Board: "Reply at the limit still counts". Ruling: "a reply arriving exactly at the limit is accepted". | any | small |
+| L09-S03 | both | The box is "Server"; facts and captions say "the service". | any | small |
+| L09-S03 | both | Ask and replay: "get through", "gets through". Facts and ruling: "a good try", "No good try". | any | small |
+| L09-S03 | both | No line on the board says each wait doubles; the player needs it to set "First wait". | any | small |
+| L09-S04 | both | "Outage: it opens on failure 5, asked by failure 5." "asked by failure 5" can be read two ways. | `breaker-state-cause-07`, limit 5 (also retry case, limit 4) | small |
+| L09-S04 | both | Ruling says "trips", "interval", "tallies"; board says "Opens", "resets", "count". "trips" and "interval" are not explained on the station. | any | small |
+| L09-S04 | both | "blip" is not in the card or the first step. | any | small |
+| L09-S07 | both | Board: "stage", "copies", "price". Rules in the ruling: "parts", "count", "unit cost", "build". | any | small |
+| L09-S05 | both | "big enough for its load": the ask says "normal load" and the facts give a slow load too. Pay 12 is not big enough for the slow one, so "its load" can be read two ways. | `pool-size-cause-03`, Pay 12 and Search 0 | small |
+| L09-S05 | both | "12 slots used": "used" can be read as busy. These are slots given to the pools. | any | small |
+| L09-S05 | both | Fact "A pool needs busy slots +0% spare, round up": "+0% spare" reads oddly. | `pool-size-cause-03` | small |
+| L09-S05, L09-S07 | both | No replay (no `replay` export). The ruling comes at once; nothing shows calls refused or a stage down. The outcome sentences now carry the result. | all played | small |
+| L10-S03 | both | Task and board: "requests", "failures", "%". Ruling rules: "events", "bad ones", "percent", and "lower bound", which the card never uses. "40,000" has a comma; the task's "2500000" has none. | `error-cause-07` | small |
+| L10-S03 | both | The budget in requests ("up to 11000 requests may fail") is only in the replay. The wrong ruling says B is "met" but not that the budget is 11000, used exactly. | `error-cause-07`, 99.56 | small |
+| L10-S07 | both | Slider unit is "req/s", the facts say "requests/s". | all | small |
+| L10-S07 | both | "Autoscaler may want / at most 26 machines" (see the table above). | `scale-cause-03` | small |
+| L10-S07 | both | "they serve up to 600": the caption names nothing for "they". | retry case | small |
+| L10-S05 | both | "Alert fires when bad for the whole wait after the first": "the first" has no noun. | all | small |
+| L10-S05 | both | Ask and fact say "Page by"; the ruling says "asked by 9:11". | all | small |
+
+## Lead B, lines 9 and 10
+
+0 confusing, 9 small.
+
+| Station | Size | Seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| L09-S03 | phone | The drawing is a row at the start, turns into a column during the replay, and is a row again at the ruling. | `backoff-times-cause-03` | small |
+| L10-S03 | both | The up arrow over the first digit (already 9) is enabled; one press turns 98.00 into 99.99, changing all four digits. | `error-cause-07` | small |
+| L10-S03 | phone | Each replay line stays about 0.8 s (2.5 s in all, measured on a right answer). The last one, outage B, the deciding line, is replaced by the ruling after 0.8 s. The ruling repeats it. | retry case (640 and 2480) | small |
+| L10-S03 | phone | The drawing turns from a row into a column for the replay and back for the ruling, and the badges are gone at the ruling. | `error-cause-07` | small |
+| L09-S07 | both | The icon in each stage box and beside each slider looks like a play button (as in L03). | any | small |
+| L09-S05 | desktop | No drawing: the controls fill the left half and the right half is empty until the ruling. | `pool-size-cause-03` | small |
+| L10-S07 | phone | In the replay the badges sit on the node names: "800/s" on "Users", "9 running" on "App", "target 90" and "wants 19" on "Autoscaler". | `scale-cause-03`, retry case | small |
+| L10-S05 | phone | The replay redraws the four nodes in other places (On call moves to top right, App to bottom left), then back at the ruling. The arrowhead into "On call" is under the "pages 0" badge. | `alert-cause-05` | small |
+| L10-S05 | phone | The replay runs about 0.3 s a check, so each false page (9:04, 9:05) flashes by unless Step is used. | `alert-cause-05` | small |
+
+## Lead A, lines 9 and 10
+
+0 confusing, 6 small.
+
+| Station | Size | Seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| L09-S02, L09-S03, L09-S04 | phone | At the ruling the board is scrolled down: the ask and most or all of the facts are gone. | all played | small |
+| L09-S04 | both | 14 or 15 replay frames run in about 4.5 s, 0.2 to 0.4 s each; captions like "Blip 9 s: count 2 of 6" are too fast to read without "Step". | `breaker-state-cause-07` | small |
+| L09-S07 | phone | Before Run the board scrolls 15 px with no shade or cue: the third slider's -/+ buttons are cut at the Run bar. | `availability-cause-04` | small |
+| L09-S05, L09-S07, L10-S03 | phone | After the ruling the board is scrolled down (the ask is gone) and the ruling text is a small scroll box showing about three lines, the next one cut. Same as earlier parts. | all played | small |
+| L10-S05 | phone | Before Run the board is 8 px too tall: the Wait "-" and "+" are cut at the bottom above Run. | `alert-cause-05` | small |
+| L10-S05 | phone | After the ruling the board is scrolled down: the ask and the readings are gone while the ruling says "first at 9:04". Same kind as earlier parts. | `alert-cause-05` | small |
+
+## Not checked (lines 9 and 10)
+
+Real taps and drags, keyboard only, reduced motion, Safari, Firefox, and the first steps (passed with the test hook). Other wrong answers than the tempting one.
+
+# Lines 11 and 12 (lead C)
+
+L11-S02, L11-S03 and L12-S08 played the same way, wrong and right at both sizes: `docs/worker-notes/c-cause-play-L1112.md`. Nothing blocks play. 11 points, 3 of them confusing: 6 fixed, among them all 3 confusing ones, 2 better, 3 left. For lead B, small: the card diagram of L11-S03 shows no link names at 1280x800, and not "issues token" at 390x844.
+
+# New replay drawings on a phone
+
+Seen 2026-12-23 at 390x844 on `main` 9a8d86c, a wrong and a right answer each. Details per station: `c-look-R1.md`, `c-look-R2.md`, `c-look-R3.md`. The four reworded rules of lines 11 and 12: `c-look-rules.md`, all fine.
+
+**Result:** nothing blocks play. In all six the drawing, the controls and Run can be reached, and nothing is cut or covered.
+
+| Station | Wrong answer: shows the reason | Right answer: shows the reason |
+| --- | --- | --- |
+| L02-S08 | yes | yes |
+| L03-S02 | yes | yes |
+| L03-S03 | yes, but see fault 1 | yes, but see fault 1 |
+| L07-S05 | yes | partly: not why pay message 16 is safe |
+| L08-S06 | yes, but see fault 2 | yes; not why fewer nodes would fail |
+| L09-S05 | yes | yes |
+
+New and confusing:
+
+1. Lead D, L03-S03 (`least-conn-cause-seed-234456976`): the caption says "Request 2 goes to Server A: 1 open" while the badge under A says "2 open". One counts before the request, the other after.
+2. Lead D, L08-S06 (`quorum-size-cause-01`, 2 nodes and 1 vote): the last frame ticks "Still up" though 2 nodes are too few, and the ruling says nothing about the count.
+3. Lead B, every replay: a frame lasts 0.28 to 0.8 s by the code (`src/play/replay.js`), the last one about a second, and then it cannot be seen again. Step helps only for the frames before the last.
+
+Lead D's earlier confusing points in these stations and in L02-S04, L06-S04, L06-S06 and L08-S03: all fixed, except these, which are better:
+
+- L02-S04: the ruling does not say where row 56 ended up.
+- L07-S05: each group still says "0 of 2" (the board now adds "2 in all, both groups"); the rules still say "confirms" and "job".
+- L08-S06: one rule in the ruling still says "members".
+
+Not checked: real taps, keyboard, reduced motion, 1280x800, Safari, Firefox; L08-S06 with racks; a few frames were read as text, not as pictures.

@@ -13,19 +13,26 @@ function mulberry32(a) {
 const each = (c, value) => Object.fromEntries(c.servers.map((s) => [s.id, value(s)]));
 const fewestOther = (c) => Math.min(...c.servers.filter((s) => s.id !== c.target).map((s) => s.open));
 
+// Each request stays open. It reaches the target only when the target is strictly the lowest.
+function play(c, answer) {
+  const open = each(c, (s) => s.open - answer[s.id]);
+  const others = c.servers.map((s) => s.id).filter((id) => id !== c.target);
+  return Array.from({ length: c.requests }, () => {
+    const low = others.reduce((a, b) => (open[b] < open[a] ? b : a));
+    const step = { low, its: open[low], mine: open[c.target], to: open[low] <= open[c.target] ? low : c.target };
+    open[step.to] += 1;
+    step.open = { ...open };
+    return step;
+  });
+}
+
 export function judge(c, answer) {
   const valid = c.servers.every((s) => Number.isInteger(answer?.[s.id]) && answer[s.id] >= 0 && answer[s.id] <= s.open);
   if (!valid) return { correct: false };
   const closed = c.servers.reduce((sum, s) => sum + answer[s.id], 0);
-  const open = each(c, (s) => s.open - answer[s.id]);
-  // Each request stays open, and has to find the target strictly the lowest.
-  const others = c.servers.map((s) => s.id).filter((id) => id !== c.target);
-  let miss; // the first request the target doesn't surely get, and who is in the way
-  for (let n = 0; n < c.requests; n++) {
-    const low = others.reduce((a, b) => (open[b] < open[a] ? b : a));
-    if (open[low] <= open[c.target]) miss ??= { n, low, its: open[low], mine: open[c.target] };
-    open[c.target] += 1;
-  }
+  const steps = play(c, answer);
+  const first = steps.findIndex((s) => s.to !== c.target); // the first request the target doesn't surely get
+  const miss = first < 0 ? undefined : { n: first, ...steps[first] };
   const reaches = !miss;
   let where = c.requests === 1 ? `The next request goes to Server ${c.target}.`
     : `The next two requests both go to Server ${c.target}.`;
@@ -53,6 +60,36 @@ export function solve(c) {
 }
 
 export const accepts = (c) => solve(c).accepts;
+
+export function replay(c, answer) {
+  const closes = each(c, (s) => answer?.[s.id] ?? 0);
+  const closed = c.servers.reduce((sum, s) => sum + closes[s.id], 0);
+  const badges = (open) => Object.fromEntries(Object.entries(open).map(([id, n]) => [id, `${n} open`]));
+  const list = c.servers.filter((s) => closes[s.id]).map((s) => `${closes[s.id]} on ${s.id}`);
+  const steps = play(c, closes);
+  const frames = [
+    { board: { badges: badges(each(c, (s) => s.open)) }, note: 'Open connections before any close' },
+    {
+      board: { badges: badges(each(c, (s) => s.open - closes[s.id])) },
+      note: closed ? `Closed: ${list.join(', ')}` : 'Nothing is closed',
+    },
+    ...steps.map((s, n) => ({
+      at: c.servers.findIndex((server) => server.id === s.to),
+      board: { token: s.to, badges: badges(s.open) },
+      note: s.to === c.target ? `Request ${n + 1} goes to Server ${s.to}: ${s.mine} open, the fewest`
+        : s.its < s.mine ? `Request ${n + 1} goes to Server ${s.to}: ${s.its} open, ${c.target} has ${s.mine}`
+          : `Tie at ${s.its}: ${c.target} is not sure, ${s.to} may take request ${n + 1}`,
+    })),
+  ];
+  const n = steps.findIndex((s) => s.to !== c.target);
+  const over = closed > c.budget;
+  const end = n >= 0 && over ? `Wrong: ${c.target} is not sure to get all, ${closed} closes pass ${c.budget}`
+    : n >= 0 ? `Wrong: Server ${c.target} is not sure to get request ${n + 1}`
+      : over ? `Wrong: ${closed} closes, at most ${c.budget} allowed`
+        : `Right: all go to Server ${c.target}, ${closed} of ${c.budget} closes used`;
+  frames.push({ board: {}, note: end });
+  return frames;
+}
 
 export function generate(seed, tag = 'least-conn-cause', level = 0) {
   const random = mulberry32(seed >>> 0);

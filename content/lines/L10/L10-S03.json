@@ -3,7 +3,7 @@
   "card": {
     "points": [
       "A reliability target says how good a service must be, and so how much failure it can afford.",
-      "The indicator is the share of events that were good: good ones divided by all of them.",
+      "The indicator is the share of events, here requests, that were good: good ones divided by all of them.",
       "The objective is the lowest good share allowed over a period. It is met at that share or above.",
       "The error budget is the rest: 100% minus the objective, taken of all the requests in the period."
     ],

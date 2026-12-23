@@ -7,12 +7,20 @@
  "view": {
   "facts": [
    { "label": "Policy", "value": "Least connections" },
-   { "label": "Close in all", "value": "at most {$.budget}" },
+   { "label": "Closes you have", "value": "at most {$.budget}, over all servers" },
    { "label": "When", "value": "all closes come before the next request" },
    { "label": "A new request", "value": "stays open" },
    { "label": "Ties", "value": "don't count: the server must be lowest" }
   ],
   "strips": [{ "label": "Open now", "items": { "$each": "$.servers", "item": { "label": "Server {$item.id}", "sub": "{$item.open} open" } } }],
+  "diagram": {
+   "nodes": { "$concat": [
+     [{ "id": "lb", "piece": "balancer", "label": "Balancer" }],
+     { "$each": "$.servers", "item": { "id": "$item.id", "piece": "service", "label": "Server {$item.id}" } }
+   ] },
+   "links": { "$each": "$.servers", "item": { "from": "lb", "to": "$item.id" } }
+  },
+  "replay": { "strip": 0 },
   "dials": { "$each": "$.servers", "item": { "id": "$item.id", "label": "Close on {$item.id}", "min": 0, "max": "$item.open", "step": 1, "piece": "service" } }
  }
 }

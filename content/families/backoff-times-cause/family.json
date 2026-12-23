@@ -3,17 +3,18 @@
  "template": "dial",
  "rules": ["K907", "K910"],
  "replay": "A seed varies when the service is back, the deadline, the try limit and the longest wait.",
- "levels": "At most 3 or 4 tries, a good try lands exactly on the deadline and at most 5 settings work.",
+ "levels": "At most 3 or 4 tries, a try gets through exactly on the deadline and at most 5 settings work.",
  "view": {
   "facts": [
    { "label": "Tries", "value": "first at 0 s; a failure is instant" },
+   { "label": "Backoff", "value": "each wait is double the last" },
    { "label": "Service back", "value": "from {$.outage} s, that second too" },
-   { "label": "Deadline", "value": "a good try at {$.goal.deadline} s counts" },
+   { "label": "Deadline", "value": "getting through at {$.goal.deadline} s counts" },
    { "label": "Try limit", "value": "{$.goal.maxTries} in all, first included" },
    { "label": "Longest wait", "value": "{$.cap} s; no jitter" }
   ],
   "diagram": {
-   "nodes": [{ "id": "client", "piece": "client", "label": "Caller" }, { "id": "server", "piece": "service", "label": "Server" }, { "id": "timer", "piece": "clock", "label": "Backoff" }],
+   "nodes": [{ "id": "client", "piece": "client", "label": "Caller" }, { "id": "server", "piece": "service", "label": "Service" }, { "id": "timer", "piece": "clock", "label": "Backoff" }],
    "links": [{ "from": "client", "to": "server" }, { "from": "timer", "to": "client" }]
   },
   "dials": [

@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "cf2e5b4ff40eca03",
+ "version": "3e20eed858506908",
  "model": {
   "label": "Simplified model"
  },
@@ -3523,7 +3523,8 @@
   "K924": "knowledge/L09.json",
   "K925": "knowledge/L09.json",
   "K926": "knowledge/L09.json",
-  "K927": "knowledge/L09.json"
+  "K927": "knowledge/L09.json",
+  "K928": "knowledge/L09.json"
  },
  "sources": {
   "abadi-pacelc": "knowledge/L06.json",
@@ -3665,7 +3666,6 @@
   "rfc791": "knowledge/L01.json",
   "rfc8018-l11": "knowledge/L11.json",
   "rfc8085": "knowledge/L01.json",
-  "rfc8446": "knowledge/L01.json",
   "rfc8725-l11": "knowledge/L11.json",
   "rfc9106-l11": "knowledge/L11.json",
   "rfc9110": "knowledge/L01.json",
@@ -3678,6 +3678,7 @@
   "rfc9112": "knowledge/L01.json",
   "rfc9114": "knowledge/L01.json",
   "rfc9293": "knowledge/L01.json",
+  "rfc9846": "knowledge/L01.json",
   "rfc9846-l11": "knowledge/L11.json",
   "route53-failover": "knowledge/L09.json",
   "route53-health-status": "knowledge/L09.json",
@@ -3694,7 +3695,7 @@
   "sre-slo-l10": "knowledge/L10.json",
   "sre-workbook-slo-l10": "knowledge/L10.json",
   "stripe-webhooks-l02": "knowledge/L02.json",
-  "systems-metro-model": "knowledge/L13.json",
+  "systems-metro-model": "knowledge/L09.json",
   "terry-baseball": "knowledge/L06.json",
   "whatwg-links": "knowledge/L01.json",
   "whatwg-sse": "knowledge/L01.json"
