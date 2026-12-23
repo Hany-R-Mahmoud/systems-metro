@@ -60,8 +60,8 @@
     {
       "family": "rush-video",
       "tag": "rush-video",
-      "required": true
+      "required": true,
+      "first": "video-three-sites"
     }
-  ],
-  "first": "video-three-sites"
+  ]
 }

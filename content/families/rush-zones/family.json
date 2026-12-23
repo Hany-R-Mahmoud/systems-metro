@@ -66,12 +66,12 @@
    "appZoneDown": {
     "label": "App with a zone down",
     "unit": "req/s",
-    "fail": "With the fullest zone gone, app servers take {actual} req/s of {limit}."
+    "fail": "With the fullest zone gone, app servers can take only {actual} req/s and {limit} req/s arrive."
    },
    "dbZoneDown": {
     "label": "Data with a zone down",
     "unit": "req/s",
-    "fail": "With the fullest zone gone, database copies take {actual} req/s of {limit}."
+    "fail": "With the fullest zone gone, database copies can take only {actual} req/s and {limit} req/s arrive."
    },
    "budget": {
     "label": "Cost",

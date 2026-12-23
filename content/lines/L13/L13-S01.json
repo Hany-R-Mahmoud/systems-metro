@@ -62,7 +62,7 @@
    "family": "rush-shortener",
    "tag": "rush-shortener",
    "required": true,
-   "first": "short-app-short"
+   "first": "short-writes-one-copy"
   }
  ]
 }

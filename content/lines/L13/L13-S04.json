@@ -3,8 +3,8 @@
   "card": {
     "points": [
       "A chat system must hold every open connection, deliver messages in order and keep them for people who are away.",
-      "More workers deliver faster, but each needs its own partition, and every partition adds cost.",
-      "A partition keeps its order only while one worker reads it, so workers must not outnumber partitions.",
+      "More workers deliver faster only while each can have its own partition, and every partition adds cost.",
+      "To keep order, one worker reads a partition at a time, so workers beyond the partition count sit idle.",
       "Gateways are sized by connections held, and the message store by messages waiting, not only by rate.",
       "This simplified model spreads traffic evenly and leaves out busy group chats and reconnect storms."
     ],
@@ -24,7 +24,7 @@
         { "from": "worker", "to": "store", "label": "if away" }
       ]
     },
-    "rules": ["K10", "K1311", "K1312", "K1319"]
+    "rules": ["K1311", "K1312", "K1319"]
   },
-  "steps": [{ "family": "rush-chat", "tag": "rush-chat", "required": true, "first": "chat-ordered" }]
+  "steps": [{ "family": "rush-chat", "tag": "rush-chat", "required": true, "first": "chat-idle-workers" }]
 }

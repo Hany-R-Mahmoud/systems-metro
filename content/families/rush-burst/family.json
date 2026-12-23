@@ -77,7 +77,7 @@
    "drain": {
     "label": "Drain time",
     "unit": "s",
-    "fail": "The backlog cleared too slowly: {actual} seconds, and the target is {limit}."
+    "fail": "The backlog cleared too slowly. Drain time: {actual}; target: {limit} seconds."
    },
    "budget": {
     "label": "Cost",

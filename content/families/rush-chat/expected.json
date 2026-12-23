@@ -2,16 +2,16 @@
   "family": "rush-chat",
   "answers": [
     {
-      "id": "chat-ordered",
+      "id": "chat-idle-workers",
       "values": {
-        "deliveryRps": "12000",
+        "activeWorkers": "8",
+        "deliveryRps": "8000",
         "heldMessages": "3600000",
-        "cost": "1300"
+        "cost": "1280"
       },
       "checks": {
         "connections": true,
-        "delivery": true,
-        "ordered": false,
+        "delivery": false,
         "offline": true,
         "budget": true
       },
@@ -20,6 +20,7 @@
     {
       "id": "chat-matched",
       "values": {
+        "activeWorkers": "10",
         "deliveryRps": "10000",
         "heldMessages": "3600000",
         "cost": "1220"
@@ -27,7 +28,6 @@
       "checks": {
         "connections": true,
         "delivery": true,
-        "ordered": true,
         "offline": true,
         "budget": true
       },
@@ -36,6 +36,7 @@
     {
       "id": "chat-gateways",
       "values": {
+        "activeWorkers": "10",
         "deliveryRps": "10000",
         "heldMessages": "3600000",
         "cost": "1120"
@@ -43,7 +44,6 @@
       "checks": {
         "connections": false,
         "delivery": true,
-        "ordered": true,
         "offline": true,
         "budget": true
       },
@@ -52,6 +52,7 @@
     {
       "id": "chat-delivery",
       "values": {
+        "activeWorkers": "9",
         "deliveryRps": "9000",
         "heldMessages": "3600000",
         "cost": "1180"
@@ -59,7 +60,6 @@
       "checks": {
         "connections": true,
         "delivery": false,
-        "ordered": true,
         "offline": true,
         "budget": true
       },
@@ -68,6 +68,7 @@
     {
       "id": "chat-offline",
       "values": {
+        "activeWorkers": "10",
         "deliveryRps": "10000",
         "heldMessages": "3600000",
         "cost": "1140"
@@ -75,7 +76,6 @@
       "checks": {
         "connections": true,
         "delivery": true,
-        "ordered": true,
         "offline": false,
         "budget": true
       },
@@ -84,6 +84,7 @@
     {
       "id": "chat-budget",
       "values": {
+        "activeWorkers": "10",
         "deliveryRps": "10000",
         "heldMessages": "3600000",
         "cost": "1320"
@@ -91,7 +92,6 @@
       "checks": {
         "connections": true,
         "delivery": true,
-        "ordered": true,
         "offline": true,
         "budget": false
       },

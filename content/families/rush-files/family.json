@@ -92,9 +92,9 @@
     ],
     "checks": {
       "keep": {
-        "label": "Chance files survive",
+        "label": "Chance a file survives",
         "unit": "",
-        "fail": "Files are too easy to lose: the chance of keeping them is {actual}, target {limit}."
+        "fail": "Files are too easy to lose: the chance of keeping any one file is {actual}, target {limit}."
       },
       "origin": {
         "label": "Origin bandwidth",

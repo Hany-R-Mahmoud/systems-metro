@@ -3,7 +3,7 @@
   "card": {
     "points": [
       "The system must suggest words while people type, and answer each keystroke within a time target.",
-      "Every keystroke is a request, so one search sends several requests.",
+      "Here every keystroke is a request; real apps often wait for a pause in typing and send fewer.",
       "The index is split by prefix into shards, and each shard must be small enough to fit on one node.",
       "Every prefix is answered only if each shard has a copy up, so more shards need copies to stay dependable.",
       "A cache of common prefixes takes load off the index and answers faster, but it costs money.",
@@ -87,8 +87,8 @@
     {
       "family": "rush-complete",
       "tag": "rush-complete",
-      "required": true
+      "required": true,
+      "first": "complete-one-copy"
     }
-  ],
-  "first": "complete-one-copy"
+  ]
 }

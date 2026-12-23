@@ -5,7 +5,7 @@
    "A limiter counts each caller's requests across many servers and refuses them past the allowed number.",
    "A server can report to the shared counter once every few requests instead of on every one.",
    "Reporting once every N requests divides the counter's load by N and the average counter wait by N.",
-   "The price is accuracy: each server may let up to N minus 1 requests through before they are counted.",
+   "The price is accuracy: each server may let up to N minus 1 requests from one caller through uncounted.",
    "A design passes only if capacity, added time, the allowed slip and the budget all hold.",
    "This simplified model spreads users evenly over counter nodes and leaves out a node failing."
   ],

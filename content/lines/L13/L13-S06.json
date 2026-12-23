@@ -70,8 +70,8 @@
     {
       "family": "rush-files",
       "tag": "rush-files",
-      "required": true
+      "required": true,
+      "first": "files-two-copies"
     }
-  ],
-  "first": "files-two-copies"
+  ]
 }

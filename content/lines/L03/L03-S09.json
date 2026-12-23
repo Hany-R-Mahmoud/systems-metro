@@ -3,10 +3,10 @@
   "card": {
     "points": [
       "Your fleet must take every request that arrives, even after one server fails.",
-      "Big servers often cost less for each request they take, but losing one removes more capacity.",
+      "Here big servers cost less for each request they take, but losing one removes more capacity.",
       "Count what is left after losing the biggest server: that remainder must still cover the load.",
       "A build passes only when it covers the load, survives that loss and stays within the budget.",
-      "This simplified model shares load evenly and ignores the time needed to notice and replace a dead server."
+      "This simplified model shares load by server size and ignores the time needed to notice and replace a dead server."
     ],
     "diagram": {
       "nodes": [

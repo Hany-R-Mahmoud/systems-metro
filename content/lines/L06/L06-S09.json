@@ -5,7 +5,7 @@
       "Data is spread over shards, and no shard may get more requests than it can take.",
       "Ordinary keys spread evenly, but all traffic for one very popular key lands on a single shard.",
       "Splitting that hot key into parts divides its writes, but every read has to visit every part.",
-      "Each extra part adds merge time, so splitting helps a write-heavy key far more than a read-heavy one.",
+      "So splitting helps a write-heavy key most, and each extra part also adds merge time to reads.",
       "This simplified model assumes even ordinary traffic and leaves out the work of moving data."
     ],
     "diagram": {

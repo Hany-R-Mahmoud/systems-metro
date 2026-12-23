@@ -21,8 +21,8 @@
         ] }
     ],
     "checks": {
-      "workers": { "label": "Worker time", "unit": "ms", "fail": "Notices pile up: workers give {actual} ms of work each second and {limit} ms arrives." },
-      "record": { "label": "Record load", "unit": "req/s", "fail": "The record is swamped: it takes {actual} checks a second and {limit} arrive." },
+      "workers": { "label": "Worker time", "unit": "ms", "fail": "Notices pile up: workers have {actual} ms of time each second and {limit} ms of work arrives." },
+      "record": { "label": "Record load", "unit": "req/s", "fail": "The record is swamped: it takes {actual} checks a second and {limit} arrive.", "needs": "recordNodes" },
       "repeats": { "label": "Repeated notices", "unit": "per s", "fail": "People get repeats: {actual} a second are sent twice and the limit is {limit}." },
       "budget": { "label": "Cost", "unit": "cost", "fail": "Too expensive: this build costs {actual} and the budget is {limit}." }
     },

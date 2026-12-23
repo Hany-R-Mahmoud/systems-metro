@@ -1,7 +1,7 @@
 {
   "family": "rush-chat",
   "template": "build",
-  "rules": ["K10", "K1311", "K1312", "K1319"],
+  "rules": ["K1311", "K1312", "K1319"],
   "replay": "A seed changes connections, message rate, capacities, costs, the offline share, how long messages are kept, budget and starting build.",
   "view": {
     "label": "Simplified model",
@@ -13,7 +13,7 @@
     ],
     "parts": [
       { "id": "gateways", "label": "Gateways", "piece": "gateway", "kind": "count", "min": 1, "max": 8, "step": 1, "cost": "scenario.gateway.unitCost",
-        "stats": [{ "label": "Holds", "path": "scenario.gateway.connections", "unit": "links" }] },
+        "stats": [{ "label": "Holds", "path": "scenario.gateway.connections", "unit": "connections" }] },
       { "id": "partitions", "label": "Partitions", "piece": "queue", "kind": "count", "min": 1, "max": 20, "step": 1, "cost": "scenario.partition.unitCost" },
       { "id": "workers", "label": "Delivery workers", "piece": "worker", "kind": "count", "min": 1, "max": 18, "step": 1, "cost": "scenario.worker.unitCost",
         "stats": [{ "label": "Delivers", "path": "scenario.worker.messagesPerSecond", "unit": "msg/s" }] },
@@ -21,9 +21,8 @@
         "stats": [{ "label": "Holds", "path": "scenario.store.messages", "unit": "msgs" }] }
     ],
     "checks": {
-      "connections": { "label": "Open connections", "unit": "links", "fail": "People cannot connect: the gateways hold {actual} connections and {limit} are needed." },
+      "connections": { "label": "Open connections", "unit": "connections", "fail": "People cannot connect: the gateways hold {actual} connections and {limit} are needed." },
       "delivery": { "label": "Delivery rate", "unit": "msg/s", "fail": "Messages fall behind: workers deliver {actual} a second and {limit} are sent." },
-      "ordered": { "label": "Message order", "unit": "workers", "fail": "Order can break: {actual} workers are reading and only {limit} partitions exist." },
       "offline": { "label": "Offline storage", "unit": "msgs", "fail": "Messages for people away are lost: room for {actual}, and {limit} must be held." },
       "budget": { "label": "Cost", "unit": "cost", "fail": "Too expensive: this build costs {actual} and the budget is {limit}." }
     },
