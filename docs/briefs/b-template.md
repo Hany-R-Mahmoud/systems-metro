@@ -21,3 +21,5 @@ Check file, run with `node --test`, using the helpers in `tests/b/mount.mjs`, at
 
 Screenshots to look at: at the start, half played, and after `reveal` of a wrong answer, at both sizes, for the smallest and the largest case you have.
 Done when the check passes and those screenshots look clean.
+
+Also read `docs/worker-notes/b-w2.md` (board) and `docs/worker-notes/b-w3.md` (frame, mover, test page) before you start; `tests/b/dummy/index.js` is a small full example. The screen must look right inside `tests/b/page.html` at both sizes. Real gold families are in `content/families/` (read-only).

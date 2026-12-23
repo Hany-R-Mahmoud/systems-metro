@@ -1,0 +1,15 @@
+{
+  "family": "dummy",
+  "template": "sort",
+  "view": {
+    "facts": [{ "label": "Requests", "value": "{$.count}" }],
+    "strips": [{ "label": "Sent, first to last", "items": { "$each": "$.requests", "item": { "label": "$item" } } }],
+    "bins": [{ "id": "safe", "label": "Safe to repeat" }, { "id": "unsafe", "label": "Not safe" }],
+    "items": { "$each": "$.requests", "item": { "id": "$item", "label": "$item" } },
+    "parts": [{ "label": "First try" }, { "label": "Retry" }],
+    "flags": [{ "id": "key", "label": "Send a request key" }],
+    "expect": { "parts": ["$solved.bins", "$solved.bins"], "flags": { "key": "$solved.key" } }
+  },
+  "cases": [{ "id": "dummy-01", "ask": "Sort each request into a bin, for both tries.", "count": 3, "requests": ["GET", "PUT", "POST"] }],
+  "expected": [{ "id": "dummy-01", "bins": { "GET": "safe", "PUT": "safe", "POST": "unsafe" }, "key": true }]
+}
