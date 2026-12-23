@@ -5,8 +5,8 @@
 - [x] B1: board and the 17 pieces
 - [x] B2 first half: play core, `order`, `mark`, `docs/template-views.md`; first MERGE READY
 - [x] B2 second half: `trace`, `place`, `connect`
-- [ ] B3: `sort`, `dial`, keyboard and phone passes for all seven
-- [ ] Amendment 4: replay, cause entries, card into board (views version 3 written)
+- [x] B3: `sort`, `dial`, keyboard and phone passes for all seven
+- [x] Amendment 4: replay, cause entries, card into board (views version 3 written)
 - [ ] Last MERGE READY
 
 ## Phase notes
@@ -17,6 +17,7 @@
 - 2026-12-23: red-team, 25 findings, applied in plan and views version 2 (`1fa9a6a`). `judge` merged with 41 gold cases (`9022375`); it also matches `rush-hour` on 9 of 9 cases. Board merged: layout and board checks pass, screenshots skipped by default. A zone frame got a negative size in a 0 or 1 px box; fixed in `6832989`.
 
 - 2026-12-23, 20:00: the usage limit stopped w11 half way; its files were kept, read and found sound, and it was resumed with the same scope. Lead D's `lru-evict` replay export matches the key and section 8 on 2,012 cases, for an empty, a right and a wrong answer.
+- 2026-12-23: w12 to w16 merged. All 17 files `tests/b/*.check.mjs` pass on the merged branch, and all 94 content families pass `check-view`. The templates were looked at inside lead A's shell at 390x844 and 358x620 (w16). Not checked: Safari, Firefox, a real touch device, a screen reader.
 
 ## Rounds
 
@@ -33,8 +34,12 @@
 | w10 dial | 1 | 0 |
 | w7 place | 1 | 0 |
 | w11 replay | 1 | 0 |
-| w12 cause steps | 1 (running) | 0 |
-| w13 board changes | 1 (running) | 0 |
+| w12 cause steps | 1 | 0 |
+| w14 lead A's findings | 1 | 0 |
+| w15 phone pass | 1 | 0 |
+| w16 real shell, keyboard, motion, live region | 2 | 0 |
+| w13 board changes | 1 | 0 |
+| w17 line 4 findings and cause steps | 1 (running) | 0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -54,7 +59,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- All seven templates are merged, and every one has `replay(frames)`. Running: w12 (cause steps, `check-view`, frame and mover) and w13 (board options, Remove buttons, board words), briefs `docs/briefs/b-w12.md` and `b-w13.md`, files don't overlap. When one reports: review, commit on its branch, merge, remove its worktree, MERGE READY.
+- Running: w17, lead A's two findings from line 4 (`place` chips cover boxes, `order` empty part) and line 4's four cause steps in the shell, brief `docs/briefs/b-w17.md`. When it reports: review, commit on its branch, merge, remove its worktree, MERGE READY.
+- All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
+- Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
 - Lead C took the fix for the stepper that covers a name on the build board.
-- When w12 and w13 are merged: w14, lead A's findings on the real screens (shared left edge, quieter open place, size of the right answer, arrowheads and labels, `data-ga-action`), brief `docs/briefs/b-w14.md`.
-- Then w15: keyboard and phone pass over all seven with lead D's real families. After it, DONE: B, and lines of content from the dispatcher.

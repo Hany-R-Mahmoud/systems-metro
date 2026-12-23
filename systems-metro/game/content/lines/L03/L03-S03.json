@@ -47,6 +47,11 @@
       "family": "least-conn",
       "tag": "least-conn",
       "required": true
+    },
+    {
+      "family": "least-conn-cause",
+      "tag": "least-conn-cause",
+      "required": true
     }
   ]
 }

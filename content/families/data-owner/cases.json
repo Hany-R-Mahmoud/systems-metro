@@ -1,0 +1,935 @@
+{
+ "family": "data-owner",
+ "replay": "Vary the services, the tables, who writes each one and who reads it how often.",
+ "cases": [
+  {
+   "id": "do-01",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Shop",
+    "Catalog",
+    "Stats"
+   ],
+   "tables": [
+    {
+     "id": "orders",
+     "name": "orders",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "stats",
+       "perMin": 900
+      }
+     ]
+    },
+    {
+     "id": "prices",
+     "name": "prices",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 300
+      }
+     ]
+    },
+    {
+     "id": "reviews",
+     "name": "reviews",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 20
+      },
+      {
+       "service": "stats",
+       "perMin": 5
+      }
+     ]
+    },
+    {
+     "id": "carts",
+     "name": "carts",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 50
+      }
+     ]
+    }
+   ],
+   "board": {
+    "bins": [
+     {
+      "id": "shop",
+      "label": "Shop",
+      "piece": "service"
+     },
+     {
+      "id": "catalog",
+      "label": "Catalog",
+      "piece": "service"
+     },
+     {
+      "id": "stats",
+      "label": "Stats",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Shop: orders"
+     },
+     {
+      "label": "Catalog: prices"
+     },
+     {
+      "label": "Catalog: reviews"
+     },
+     {
+      "label": "Shop: carts"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Stats: orders 900"
+     },
+     {
+      "label": "Shop: prices 300"
+     },
+     {
+      "label": "Shop: reviews 20"
+     },
+     {
+      "label": "Stats: reviews 5"
+     },
+     {
+      "label": "Shop: carts 50"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-heavy-reader",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Shop",
+    "Search"
+   ],
+   "tables": [
+    {
+     "id": "stock",
+     "name": "stock",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 20
+      },
+      {
+       "service": "search",
+       "perMin": 2000
+      }
+     ]
+    },
+    {
+     "id": "prices",
+     "name": "prices",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "search",
+       "perMin": 900
+      }
+     ]
+    },
+    {
+     "id": "clicks",
+     "name": "clicks",
+     "writer": "search",
+     "readers": [
+      {
+       "service": "search",
+       "perMin": 10
+      }
+     ]
+    },
+    {
+     "id": "users",
+     "name": "users",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 5
+      }
+     ]
+    }
+   ],
+   "note": "Tests a reader far busier than the writer.",
+   "board": {
+    "bins": [
+     {
+      "id": "shop",
+      "label": "Shop",
+      "piece": "service"
+     },
+     {
+      "id": "search",
+      "label": "Search",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Shop: stock"
+     },
+     {
+      "label": "Shop: prices"
+     },
+     {
+      "label": "Search: clicks"
+     },
+     {
+      "label": "Shop: users"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Shop: stock 20"
+     },
+     {
+      "label": "Search: stock 2000"
+     },
+     {
+      "label": "Search: prices 900"
+     },
+     {
+      "label": "Search: clicks 10"
+     },
+     {
+      "label": "Shop: users 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-reader-owns",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Catalog",
+    "Shop",
+    "Billing"
+   ],
+   "tables": [
+    {
+     "id": "users",
+     "name": "users",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "billing",
+       "perMin": 100
+      }
+     ]
+    },
+    {
+     "id": "prices",
+     "name": "prices",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 900
+      },
+      {
+       "service": "catalog",
+       "perMin": 5
+      }
+     ]
+    },
+    {
+     "id": "orders",
+     "name": "orders",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "billing",
+       "perMin": 50
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "name": "bills",
+     "writer": "billing",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 300
+      }
+     ]
+    }
+   ],
+   "note": "Tests tables that are read mostly from outside.",
+   "board": {
+    "bins": [
+     {
+      "id": "catalog",
+      "label": "Catalog",
+      "piece": "service"
+     },
+     {
+      "id": "shop",
+      "label": "Shop",
+      "piece": "service"
+     },
+     {
+      "id": "billing",
+      "label": "Billing",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Shop: users"
+     },
+     {
+      "label": "Catalog: prices"
+     },
+     {
+      "label": "Shop: orders"
+     },
+     {
+      "label": "Billing: bills"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Billing: users 100"
+     },
+     {
+      "label": "Shop: prices 900"
+     },
+     {
+      "label": "Catalog: prices 5"
+     },
+     {
+      "label": "Billing: orders 50"
+     },
+     {
+      "label": "Shop: bills 300"
+     }
+    ]
+   }
+  },
+  {
+   "id": "do-04",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Users",
+    "Billing"
+   ],
+   "tables": [
+    {
+     "id": "users",
+     "name": "users",
+     "writer": "users",
+     "readers": [
+      {
+       "service": "billing",
+       "perMin": 300
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "name": "bills",
+     "writer": "billing",
+     "readers": [
+      {
+       "service": "users",
+       "perMin": 10
+      }
+     ]
+    },
+    {
+     "id": "prices",
+     "name": "prices",
+     "writer": "billing",
+     "readers": [
+      {
+       "service": "billing",
+       "perMin": 5
+      }
+     ]
+    },
+    {
+     "id": "carts",
+     "name": "carts",
+     "writer": "users",
+     "readers": [
+      {
+       "service": "users",
+       "perMin": 50
+      }
+     ]
+    }
+   ],
+   "board": {
+    "bins": [
+     {
+      "id": "users",
+      "label": "Users",
+      "piece": "service"
+     },
+     {
+      "id": "billing",
+      "label": "Billing",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Users: users"
+     },
+     {
+      "label": "Billing: bills"
+     },
+     {
+      "label": "Billing: prices"
+     },
+     {
+      "label": "Users: carts"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Billing: users 300"
+     },
+     {
+      "label": "Users: bills 10"
+     },
+     {
+      "label": "Billing: prices 5"
+     },
+     {
+      "label": "Users: carts 50"
+     }
+    ]
+   }
+  },
+  {
+   "id": "do-05",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Shop",
+    "Stats",
+    "Search"
+   ],
+   "tables": [
+    {
+     "id": "orders",
+     "name": "orders",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "stats",
+       "perMin": 900
+      }
+     ]
+    },
+    {
+     "id": "clicks",
+     "name": "clicks",
+     "writer": "stats",
+     "readers": [
+      {
+       "service": "search",
+       "perMin": 300
+      },
+      {
+       "service": "shop",
+       "perMin": 20
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "stock",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "search",
+       "perMin": 100
+      }
+     ]
+    },
+    {
+     "id": "users",
+     "name": "users",
+     "writer": "search",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 50
+      }
+     ]
+    },
+    {
+     "id": "reviews",
+     "name": "reviews",
+     "writer": "search",
+     "readers": [
+      {
+       "service": "stats",
+       "perMin": 5
+      }
+     ]
+    },
+    {
+     "id": "carts",
+     "name": "carts",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 10
+      }
+     ]
+    }
+   ],
+   "board": {
+    "bins": [
+     {
+      "id": "shop",
+      "label": "Shop",
+      "piece": "service"
+     },
+     {
+      "id": "stats",
+      "label": "Stats",
+      "piece": "service"
+     },
+     {
+      "id": "search",
+      "label": "Search",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Shop: orders"
+     },
+     {
+      "label": "Stats: clicks"
+     },
+     {
+      "label": "Shop: stock"
+     },
+     {
+      "label": "Search: users"
+     },
+     {
+      "label": "Search: reviews"
+     },
+     {
+      "label": "Shop: carts"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Stats: orders 900"
+     },
+     {
+      "label": "Search: clicks 300"
+     },
+     {
+      "label": "Shop: clicks 20"
+     },
+     {
+      "label": "Search: stock 100"
+     },
+     {
+      "label": "Shop: users 50"
+     },
+     {
+      "label": "Stats: reviews 5"
+     },
+     {
+      "label": "Shop: carts 10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "do-06",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Shop",
+    "Stats"
+   ],
+   "tables": [
+    {
+     "id": "clicks",
+     "name": "clicks",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "stats",
+       "perMin": 2000
+      }
+     ]
+    },
+    {
+     "id": "orders",
+     "name": "orders",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "stats",
+       "perMin": 300
+      }
+     ]
+    },
+    {
+     "id": "reviews",
+     "name": "reviews",
+     "writer": "stats",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 50
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "name": "bills",
+     "writer": "stats",
+     "readers": []
+    },
+    {
+     "id": "users",
+     "name": "users",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 10
+      }
+     ]
+    }
+   ],
+   "note": "Tests a table that nobody reads.",
+   "board": {
+    "bins": [
+     {
+      "id": "shop",
+      "label": "Shop",
+      "piece": "service"
+     },
+     {
+      "id": "stats",
+      "label": "Stats",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Shop: clicks"
+     },
+     {
+      "label": "Shop: orders"
+     },
+     {
+      "label": "Stats: reviews"
+     },
+     {
+      "label": "Stats: bills"
+     },
+     {
+      "label": "Shop: users"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Stats: clicks 2000"
+     },
+     {
+      "label": "Stats: orders 300"
+     },
+     {
+      "label": "Shop: reviews 50"
+     },
+     {
+      "label": "Shop: users 10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "do-07",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Catalog",
+    "Search",
+    "Users"
+   ],
+   "tables": [
+    {
+     "id": "prices",
+     "name": "prices",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "search",
+       "perMin": 900
+      },
+      {
+       "service": "users",
+       "perMin": 100
+      }
+     ]
+    },
+    {
+     "id": "reviews",
+     "name": "reviews",
+     "writer": "users",
+     "readers": [
+      {
+       "service": "catalog",
+       "perMin": 50
+      }
+     ]
+    },
+    {
+     "id": "users",
+     "name": "users",
+     "writer": "users",
+     "readers": [
+      {
+       "service": "search",
+       "perMin": 20
+      }
+     ]
+    },
+    {
+     "id": "clicks",
+     "name": "clicks",
+     "writer": "search",
+     "readers": []
+    },
+    {
+     "id": "stock",
+     "name": "stock",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "users",
+       "perMin": 5
+      }
+     ]
+    }
+   ],
+   "board": {
+    "bins": [
+     {
+      "id": "catalog",
+      "label": "Catalog",
+      "piece": "service"
+     },
+     {
+      "id": "search",
+      "label": "Search",
+      "piece": "service"
+     },
+     {
+      "id": "users",
+      "label": "Users",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Catalog: prices"
+     },
+     {
+      "label": "Users: reviews"
+     },
+     {
+      "label": "Users: users"
+     },
+     {
+      "label": "Search: clicks"
+     },
+     {
+      "label": "Catalog: stock"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Search: prices 900"
+     },
+     {
+      "label": "Users: prices 100"
+     },
+     {
+      "label": "Catalog: reviews 50"
+     },
+     {
+      "label": "Search: users 20"
+     },
+     {
+      "label": "Users: stock 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "do-08",
+   "tag": "data-owner",
+   "rules": [
+    "K1205",
+    "K1207"
+   ],
+   "ask": "Put each table in the service that should own it.",
+   "services": [
+    "Billing",
+    "Catalog"
+   ],
+   "tables": [
+    {
+     "id": "bills",
+     "name": "bills",
+     "writer": "billing",
+     "readers": [
+      {
+       "service": "catalog",
+       "perMin": 10
+      }
+     ]
+    },
+    {
+     "id": "prices",
+     "name": "prices",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "billing",
+       "perMin": 2000
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "stock",
+     "writer": "catalog",
+     "readers": [
+      {
+       "service": "catalog",
+       "perMin": 100
+      },
+      {
+       "service": "billing",
+       "perMin": 300
+      }
+     ]
+    },
+    {
+     "id": "carts",
+     "name": "carts",
+     "writer": "billing",
+     "readers": [
+      {
+       "service": "catalog",
+       "perMin": 50
+      }
+     ]
+    }
+   ],
+   "board": {
+    "bins": [
+     {
+      "id": "billing",
+      "label": "Billing",
+      "piece": "service"
+     },
+     {
+      "id": "catalog",
+      "label": "Catalog",
+      "piece": "service"
+     }
+    ],
+    "writes": [
+     {
+      "label": "Billing: bills"
+     },
+     {
+      "label": "Catalog: prices"
+     },
+     {
+      "label": "Catalog: stock"
+     },
+     {
+      "label": "Billing: carts"
+     }
+    ],
+    "reads": [
+     {
+      "label": "Catalog: bills 10"
+     },
+     {
+      "label": "Billing: prices 2000"
+     },
+     {
+      "label": "Catalog: stock 100"
+     },
+     {
+      "label": "Billing: stock 300"
+     },
+     {
+      "label": "Catalog: carts 50"
+     }
+    ]
+   }
+  }
+ ]
+}

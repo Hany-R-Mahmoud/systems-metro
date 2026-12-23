@@ -1,0 +1,70 @@
+{
+ "id": "L08-S05",
+ "card": {
+  "points": [
+   "A replicated log keeps the same list of changes on several nodes, with the leader deciding the order.",
+   "When more than half the cluster holds an entry from the leader's own term, that entry is committed, and the client gets its answer.",
+   "The leader says which entry the new ones attach to, the one just before them, by slot and term. A follower without that entry turns them down.",
+   "Each time it is turned down, the leader steps back one entry and asks again, until both logs agree there.",
+   "Past that agreed entry, the follower cuts its log from the first clash onward and copies in the leader's entries."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "leader",
+     "piece": "service",
+     "label": "Leader"
+    },
+    {
+     "id": "f1",
+     "piece": "replica",
+     "label": "Follower 1"
+    },
+    {
+     "id": "f2",
+     "piece": "replica",
+     "label": "Follower 2"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "leader",
+     "label": "change"
+    },
+    {
+     "from": "leader",
+     "to": "f1",
+     "label": "entry"
+    },
+    {
+     "from": "leader",
+     "to": "f2",
+     "label": "entry"
+    }
+   ]
+  },
+  "rules": [
+   "K814",
+   "K815",
+   "K816"
+  ]
+ },
+ "steps": [
+  {
+   "family": "log-commit",
+   "tag": "log-commit",
+   "required": true
+  },
+  {
+   "family": "log-repair",
+   "tag": "log-repair",
+   "required": true
+  }
+ ]
+}

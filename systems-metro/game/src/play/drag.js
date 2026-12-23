@@ -5,6 +5,15 @@
 import { text } from './strings.js';
 
 const SLOP = 6; // px a pointer may wander and still be a tap
+const EDGE = { top: 48, bottom: 96 }; // how near an edge a carried piece scrolls; the foot also holds the sticky Run
+
+/** The nearest box, from `node` up, that has something to scroll up and down. */
+export function scrollerOf(node) {
+  for (let el = node; el; el = el.parentElement) {
+    if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el;
+  }
+  return null;
+}
 
 /**
  * @typedef {{ id: string, el: HTMLElement, external?: boolean }} Spot
@@ -45,15 +54,21 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     }
   }
 
+  let painted = []; // every element that may carry a class of ours
   function paint() {
-    for (const { id, el, external } of sources()) {
+    const from = sources();
+    const to = targets();
+    // one that left the lists loses its classes
+    for (const el of painted) el.classList.remove('sm-play-source', 'sm-play-target', 'sm-play-picked');
+    painted = [...from, ...to].map((x) => x.el);
+    for (const { id, el, external } of from) {
       el.classList.add('sm-play-source');
       el.classList.toggle('sm-play-picked', id === held);
       if (external) continue;
       if (id === held) el.setAttribute('aria-pressed', 'true');
       else el.removeAttribute('aria-pressed');
     }
-    for (const { el } of targets()) el.classList.toggle('sm-play-target', held !== null);
+    for (const { el } of to) el.classList.toggle('sm-play-target', held !== null);
   }
 
   function setHeld(id) {
@@ -80,8 +95,14 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     // the template may have redrawn: never leave focus lost
     let next = document.activeElement;
     if (hadFocus && !(next && next !== document.body && root.contains(next))) {
-      next = (targets().find((t) => t.id === targetId) ?? sources().find((s) => s.id === sourceId) ?? sources()[0] ?? targets()[0])?.el;
-      next?.focus();
+      const at = targets().find((t) => t.id === targetId)?.el;
+      const rest = [...sources().filter((s) => s.id === sourceId), ...sources(), ...targets()].map((x) => x.el);
+      // a tray often takes no focus itself: then what is in it, then where the piece came from
+      for (const el of [at, at?.querySelector('button:not(:disabled)'), ...rest]) {
+        el?.focus();
+        next = document.activeElement;
+        if (next === el) break;
+      }
     }
     roving(next);
     paint();
@@ -98,8 +119,24 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     announce?.(text('play.picked', { name: nameOf(source.el) }));
   }
 
+  // runs every frame of a drag, so a piece held still at an edge keeps the scroller moving
+  function edgeScroll() {
+    if (!drag?.ghost) return;
+    const box = scrollerOf(root);
+    if (box) {
+      const { top, bottom } = box.getBoundingClientRect();
+      // only toward the edge the piece was carried to: picking one up at the foot must not scroll
+      const up = drag.atY <= drag.y ? top + EDGE.top - drag.atY : 0;
+      const down = drag.atY >= drag.y ? drag.atY - (bottom - EDGE.bottom) : 0;
+      if (up > 0) box.scrollTop -= Math.min(12, up / 4);
+      else if (down > 0) box.scrollTop += Math.min(12, down / 4);
+    }
+    drag.frame = requestAnimationFrame(edgeScroll);
+  }
+
   function endDrag() {
     if (!drag) return;
+    cancelAnimationFrame(drag.frame);
     drag.ghost?.remove();
     drag.el.classList.remove('sm-play-dragging');
     drag = null;
@@ -125,12 +162,14 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       const ghost = drag.el.cloneNode(true);
       ghost.classList.add('sm-play-ghost');
       ghost.setAttribute('aria-hidden', 'true');
-      for (const name of ['id', 'data-test', 'tabindex']) ghost.removeAttribute(name);
+      for (const name of ['id', 'data-test', 'data-ga-action', 'tabindex']) ghost.removeAttribute(name);
       Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
       root.append(ghost);
       drag.el.classList.add('sm-play-dragging');
       drag.ghost = ghost;
+      drag.frame = requestAnimationFrame(edgeScroll);
     }
+    drag.atY = e.clientY;
     drag.ghost.style.transform = `translate(${dx}px, ${dy}px)`;
   });
 
@@ -216,7 +255,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       abort.abort();
       held = null;
       paint();
-      for (const { el } of sources()) el.classList.remove('sm-play-source');
+      for (const el of painted) el.classList.remove('sm-play-source');
     },
   };
 }

@@ -1,0 +1,71 @@
+{
+  "id": "L12-S03",
+  "card": {
+    "points": [
+      "Services talk in two ways: call and wait for the answer, or send a message and carry on.",
+      "Wait when you need the result to finish your own reply.",
+      "Calls that you make one after another and wait for add their times to yours.",
+      "A message waits until the receiver takes it, so the sender keeps working while the receiver is down.",
+      "If a service that you call and wait for is down, your call fails."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "Checkout"
+        },
+        {
+          "id": "pay",
+          "piece": "service",
+          "label": "Payments"
+        },
+        {
+          "id": "queue",
+          "piece": "queue",
+          "label": "Queue"
+        },
+        {
+          "id": "mail",
+          "piece": "worker",
+          "label": "Email"
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "pay",
+          "label": "waits"
+        },
+        {
+          "from": "app",
+          "to": "queue",
+          "label": "message",
+          "dashed": true
+        },
+        {
+          "from": "queue",
+          "to": "mail",
+          "dashed": true
+        }
+      ]
+    },
+    "rules": [
+      "K1209",
+      "K1210",
+      "K1211"
+    ]
+  },
+  "steps": [
+    {
+      "family": "must-wait",
+      "tag": "must-wait",
+      "required": true
+    },
+    {
+      "family": "wait-time",
+      "tag": "wait-time",
+      "required": true
+    }
+  ]
+}

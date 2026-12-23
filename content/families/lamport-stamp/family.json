@@ -1,0 +1,45 @@
+{
+ "family": "lamport-stamp",
+ "rules": [
+  "K803",
+  "K804"
+ ],
+ "template": "dial",
+ "replay": "A seed varies the three starting numbers, who does each step and where the messages go.",
+ "levels": "Six events and three messages: one receiver ahead of its message, one behind it and one level with it.",
+ "view": {
+  "facts": {
+   "$concat": [
+    "$.board.facts",
+    [
+     {
+      "label": "Counting",
+      "value": "in steps of 1"
+     }
+    ]
+   ]
+  },
+  "strips": [
+   {
+    "label": "Events, in real order",
+    "items": {
+     "$each": "$.board.events",
+     "item": {
+      "label": "$item.label"
+     }
+    }
+   }
+  ],
+  "dials": {
+   "$each": "$.board.events",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label",
+    "min": 0,
+    "max": 60,
+    "start": 0
+   }
+  },
+  "expect": "$solved.answer"
+ }
+}

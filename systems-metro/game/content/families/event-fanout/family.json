@@ -1,0 +1,40 @@
+{
+ "family": "event-fanout",
+ "template": "trace",
+ "rules": [
+  "K1216",
+  "K1217",
+  "K1218",
+  "K1219"
+ ],
+ "replay": "A seed varies the event, the three subscribers and their filters, which instances are up, and which service has two.",
+ "levels": "One subscription filters the event out, one matching service is down and one has two instances with one down.",
+ "view": {
+  "facts": [
+   {
+    "label": "Event",
+    "value": "order {$.event}"
+   },
+   {
+    "label": "Down now",
+    "value": "$.board.down"
+   },
+   {
+    "label": "Under each sub",
+    "value": "what it takes"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": "$.board.links"
+  },
+  "start": "pub",
+  "parts": {
+   "$each": "$.subs",
+   "item": {
+    "label": "$item.name",
+    "start": "pub"
+   }
+  }
+ }
+}

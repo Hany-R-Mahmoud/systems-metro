@@ -1,0 +1,1150 @@
+{
+ "family": "election-order",
+ "replay": "A seed varies the cluster size, which nodes are down, the timeouts and the logs.",
+ "cases": [
+  {
+   "id": "election-order-01",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 3,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": false
+    },
+    {
+     "id": "N2",
+     "up": true,
+     "ms": 160,
+     "lastTerm": 3,
+     "lastSlot": 5
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 220,
+     "lastTerm": 3,
+     "lastSlot": 7
+    },
+    {
+     "id": "N4",
+     "up": true,
+     "ms": 270,
+     "lastTerm": 3,
+     "lastSlot": 7
+    },
+    {
+     "id": "N5",
+     "up": true,
+     "ms": 320,
+     "lastTerm": 3,
+     "lastSlot": 6
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1",
+      "tag": "down",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2 160 ms",
+      "tag": "t3 s5",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 220 ms",
+      "tag": "t3 s7",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4 270 ms",
+      "tag": "t3 s7",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5 320 ms",
+      "tag": "t3 s6",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "One node asks and is turned down before another asks."
+  },
+  {
+   "id": "election-order-02",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 4,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": false
+    },
+    {
+     "id": "N2",
+     "up": true,
+     "ms": 150,
+     "lastTerm": 3,
+     "lastSlot": 9
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 200,
+     "lastTerm": 4,
+     "lastSlot": 6
+    },
+    {
+     "id": "N4",
+     "up": true,
+     "ms": 260,
+     "lastTerm": 4,
+     "lastSlot": 8
+    },
+    {
+     "id": "N5",
+     "up": true,
+     "ms": 320,
+     "lastTerm": 4,
+     "lastSlot": 8
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1",
+      "tag": "down",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2 150 ms",
+      "tag": "t3 s9",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 200 ms",
+      "tag": "t4 s6",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4 260 ms",
+      "tag": "t4 s8",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5 320 ms",
+      "tag": "t4 s8",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Tempting mistake: going by who asks first, or by the longest log."
+  },
+  {
+   "id": "election-order-03",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 5,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": true,
+     "ms": 170,
+     "lastTerm": 5,
+     "lastSlot": 6
+    },
+    {
+     "id": "N2",
+     "up": true,
+     "ms": 230,
+     "lastTerm": 5,
+     "lastSlot": 6
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 280,
+     "lastTerm": 5,
+     "lastSlot": 8
+    },
+    {
+     "id": "N4",
+     "up": false
+    },
+    {
+     "id": "N5",
+     "up": true,
+     "ms": 330,
+     "lastTerm": 4,
+     "lastSlot": 9
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1 170 ms",
+      "tag": "t5 s6",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2 230 ms",
+      "tag": "t5 s6",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 280 ms",
+      "tag": "t5 s8",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4",
+      "tag": "down",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5 330 ms",
+      "tag": "t4 s9",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Boundary: equal logs, and just enough votes."
+  },
+  {
+   "id": "election-order-04",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 6,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": true,
+     "ms": 190,
+     "lastTerm": 6,
+     "lastSlot": 3
+    },
+    {
+     "id": "N2",
+     "up": false
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 150,
+     "lastTerm": 6,
+     "lastSlot": 2
+    },
+    {
+     "id": "N4",
+     "up": true,
+     "ms": 250,
+     "lastTerm": 6,
+     "lastSlot": 3
+    },
+    {
+     "id": "N5",
+     "up": false
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1 190 ms",
+      "tag": "t6 s3",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2",
+      "tag": "down",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 150 ms",
+      "tag": "t6 s2",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4 250 ms",
+      "tag": "t6 s3",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5",
+      "tag": "down",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Two of five nodes are down."
+  },
+  {
+   "id": "election-order-05",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 7,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": false
+    },
+    {
+     "id": "N2",
+     "up": true,
+     "ms": 230,
+     "lastTerm": 7,
+     "lastSlot": 5
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 150,
+     "lastTerm": 6,
+     "lastSlot": 9
+    },
+    {
+     "id": "N4",
+     "up": true,
+     "ms": 310,
+     "lastTerm": 7,
+     "lastSlot": 5
+    },
+    {
+     "id": "N5",
+     "up": true,
+     "ms": 190,
+     "lastTerm": 7,
+     "lastSlot": 2
+    },
+    {
+     "id": "N6",
+     "up": false
+    },
+    {
+     "id": "N7",
+     "up": true,
+     "ms": 270,
+     "lastTerm": 7,
+     "lastSlot": 6
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1",
+      "tag": "down",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2 230 ms",
+      "tag": "t7 s5",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 150 ms",
+      "tag": "t6 s9",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4 310 ms",
+      "tag": "t7 s5",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5 190 ms",
+      "tag": "t7 s2",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "N6",
+      "piece": "service",
+      "label": "N6",
+      "tag": "down",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "N7",
+      "piece": "service",
+      "label": "N7 270 ms",
+      "tag": "t7 s6",
+      "at": [
+       0,
+       2
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     },
+     {
+      "id": "N6",
+      "label": "N6",
+      "piece": "service"
+     },
+     {
+      "id": "N7",
+      "label": "N7",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Seven nodes, two down."
+  },
+  {
+   "id": "election-order-06",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 3,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": true,
+     "ms": 240,
+     "lastTerm": 3,
+     "lastSlot": 8
+    },
+    {
+     "id": "N2",
+     "up": false
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 160,
+     "lastTerm": 3,
+     "lastSlot": 6
+    },
+    {
+     "id": "N4",
+     "up": true,
+     "ms": 200,
+     "lastTerm": 3,
+     "lastSlot": 7
+    },
+    {
+     "id": "N5",
+     "up": false
+    },
+    {
+     "id": "N6",
+     "up": true,
+     "ms": 290,
+     "lastTerm": 3,
+     "lastSlot": 8
+    },
+    {
+     "id": "N7",
+     "up": false
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1 240 ms",
+      "tag": "t3 s8",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2",
+      "tag": "down",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 160 ms",
+      "tag": "t3 s6",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4 200 ms",
+      "tag": "t3 s7",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5",
+      "tag": "down",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "N6",
+      "piece": "service",
+      "label": "N6 290 ms",
+      "tag": "t3 s8",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "N7",
+      "piece": "service",
+      "label": "N7",
+      "tag": "down",
+      "at": [
+       0,
+       2
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     },
+     {
+      "id": "N6",
+      "label": "N6",
+      "piece": "service"
+     },
+     {
+      "id": "N7",
+      "label": "N7",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Boundary: three of seven nodes are down."
+  },
+  {
+   "id": "election-order-07",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 4,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": true,
+     "ms": 150,
+     "lastTerm": 4,
+     "lastSlot": 7
+    },
+    {
+     "id": "N2",
+     "up": true,
+     "ms": 210,
+     "lastTerm": 2,
+     "lastSlot": 12
+    },
+    {
+     "id": "N3",
+     "up": false
+    },
+    {
+     "id": "N4",
+     "up": true,
+     "ms": 270,
+     "lastTerm": 4,
+     "lastSlot": 6
+    },
+    {
+     "id": "N5",
+     "up": true,
+     "ms": 320,
+     "lastTerm": 3,
+     "lastSlot": 10
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1 150 ms",
+      "tag": "t4 s7",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2 210 ms",
+      "tag": "t2 s12",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3",
+      "tag": "down",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4 270 ms",
+      "tag": "t4 s6",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5 320 ms",
+      "tag": "t3 s10",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Long logs with old terms."
+  },
+  {
+   "id": "election-order-08",
+   "tag": "election-order",
+   "rules": [
+    "K810",
+    "K811",
+    "K812",
+    "K813"
+   ],
+   "ask": "Put in order each node that stands for election, ending with the winner.",
+   "term": 5,
+   "nodes": [
+    {
+     "id": "N1",
+     "up": true,
+     "ms": 280,
+     "lastTerm": 5,
+     "lastSlot": 4
+    },
+    {
+     "id": "N2",
+     "up": true,
+     "ms": 160,
+     "lastTerm": 4,
+     "lastSlot": 11
+    },
+    {
+     "id": "N3",
+     "up": true,
+     "ms": 330,
+     "lastTerm": 5,
+     "lastSlot": 4
+    },
+    {
+     "id": "N4",
+     "up": false
+    },
+    {
+     "id": "N5",
+     "up": true,
+     "ms": 220,
+     "lastTerm": 5,
+     "lastSlot": 3
+    },
+    {
+     "id": "N6",
+     "up": true,
+     "ms": 390,
+     "lastTerm": 3,
+     "lastSlot": 15
+    },
+    {
+     "id": "N7",
+     "up": true,
+     "ms": 450,
+     "lastTerm": 5,
+     "lastSlot": 6
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "N1",
+      "piece": "service",
+      "label": "N1 280 ms",
+      "tag": "t5 s4",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "N2",
+      "piece": "service",
+      "label": "N2 160 ms",
+      "tag": "t4 s11",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "N3",
+      "piece": "service",
+      "label": "N3 330 ms",
+      "tag": "t5 s4",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "N4",
+      "piece": "service",
+      "label": "N4",
+      "tag": "down",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "N5",
+      "piece": "service",
+      "label": "N5 220 ms",
+      "tag": "t5 s3",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "N6",
+      "piece": "service",
+      "label": "N6 390 ms",
+      "tag": "t3 s15",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "N7",
+      "piece": "service",
+      "label": "N7 450 ms",
+      "tag": "t5 s6",
+      "at": [
+       0,
+       2
+      ]
+     }
+    ],
+    "tiles": [
+     {
+      "id": "N1",
+      "label": "N1",
+      "piece": "service"
+     },
+     {
+      "id": "N2",
+      "label": "N2",
+      "piece": "service"
+     },
+     {
+      "id": "N3",
+      "label": "N3",
+      "piece": "service"
+     },
+     {
+      "id": "N4",
+      "label": "N4",
+      "piece": "service"
+     },
+     {
+      "id": "N5",
+      "label": "N5",
+      "piece": "service"
+     },
+     {
+      "id": "N6",
+      "label": "N6",
+      "piece": "service"
+     },
+     {
+      "id": "N7",
+      "label": "N7",
+      "piece": "service"
+     }
+    ]
+   },
+   "note": "Logs that differ in both term and length."
+  }
+ ]
+}

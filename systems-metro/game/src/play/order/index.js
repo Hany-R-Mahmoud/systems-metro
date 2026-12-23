@@ -98,6 +98,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     buttons = tilesOf(part).map((tile) => {
       const button = make('button', 'sm-order-tile');
       button.dataset.tile = tile.id;
+      button.dataset.gaAction = `item:${tile.id}`;
       face(button, tile);
       button.append(make('span', 'sm-order-out', text('order.takeOut')));
       // a tap sends the tile to the next free stop; while a placed tile is held, the mover takes it back instead
@@ -133,6 +134,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const tile = byId(id);
       const button = make('button', 'sm-order-tile');
       button.dataset.tile = id;
+      button.dataset.gaAction = `take:${i}`;
       face(button, tile);
       const vars = { n: i + 1, name: tile.label };
       if (marked) {
@@ -146,6 +148,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     });
     if (!locked) {
       const open = make('button', 'sm-order-open');
+      open.dataset.gaAction = `place:${items.length}`;
       open.setAttribute('aria-label', text('order.empty', { n: items.length + 1 }));
       items.push(open);
     }
@@ -236,6 +239,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     mover.cancel();
     const last = history.pop();
     if (!last) return;
+    const was = placed[last.part];
+    const gone = [...was, ...last.list].find((id) => id && was.includes(id) !== last.list.includes(id));
     placed[last.part] = last.list;
     if (last.part !== part) {
       part = last.part;
@@ -244,7 +249,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     }
     draw();
     mover.refresh();
-    frame.announce(text('order.undone'));
+    frame.announce(gone ? text('play.undoneName', { name: byId(gone).label }) : text('order.undone'));
   }
 
   function onDrop(source, target) {
@@ -352,7 +357,11 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     submit,
     lock,
     replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
-    reveal(expected) {
+    reveal(expected, result) {
+      if (expected === undefined) {
+        lock();
+        return frame.judged(result);
+      }
       key = (wrapped ? expected.parts : [expected]).map((e, i) => markPart(placed[i], e));
       lock();
       const wrong = key.findIndex((k) => !k.ok);
@@ -361,10 +370,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       buildTray();
       draw();
       if (expected.flags) frame.markFlags(plain(expected.flags));
-      root.querySelectorAll('.sm-play-stop').forEach((stop, i) => {
-        stop.querySelector('.sm-play-mark')?.remove();
-        stop.append(markIcon(key[i].ok));
-      });
+      frame.markParts(key.map((k) => k.ok));
+      return undefined;
     },
   };
 }

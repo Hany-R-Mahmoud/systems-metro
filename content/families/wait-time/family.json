@@ -1,0 +1,51 @@
+{
+ "family": "wait-time",
+ "template": "dial",
+ "rules": [
+  "K1210",
+  "K1211"
+ ],
+ "replay": "A seed varies the times, which calls are waited for and which service is down.",
+ "levels": "Four calls, at least two of them sent as messages.",
+ "view": {
+  "facts": [
+   {
+    "label": "Own work",
+    "value": "$.board.own"
+   },
+   {
+    "label": "Each send",
+    "value": "$.board.send"
+   },
+   {
+    "label": "Calls run",
+    "value": "one by one"
+   },
+   {
+    "label": "Down",
+    "value": "$.board.down"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": "$.board.links"
+  },
+  "dials": [
+   {
+    "id": "replyMs",
+    "label": "Reply time",
+    "min": 0,
+    "max": 2000,
+    "step": 5,
+    "unit": "ms",
+    "start": "$.board.start.replyMs"
+   }
+  ],
+  "flags": [
+   {
+    "id": "works",
+    "label": "Still works"
+   }
+  ]
+ }
+}

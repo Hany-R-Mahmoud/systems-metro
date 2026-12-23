@@ -1,0 +1,25 @@
+{
+ "family": "logout-effect",
+ "template": "sort",
+ "rules": [
+  "K1109",
+  "K1110",
+  "K1113"
+ ],
+ "replay": "A seed varies the time, who signed out, whether there is a block list and 4 to 7 copies.",
+ "levels": "The block list names only one of two signed-out users.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.board.items",
+  "bins": [
+   {
+    "id": "in",
+    "label": "Still accepted"
+   },
+   {
+    "id": "out",
+    "label": "Refused"
+   }
+  ]
+ }
+}

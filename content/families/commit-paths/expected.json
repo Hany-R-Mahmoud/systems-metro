@@ -1,0 +1,237 @@
+{
+ "family": "commit-paths",
+ "answers": [
+  {
+   "id": "commit-paths-01",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ]
+    ]
+   },
+   "commit": true,
+   "rules": [
+    "K824",
+    "K825"
+   ]
+  },
+  {
+   "id": "commit-paths-02",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ]
+    ]
+   },
+   "commit": true,
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ]
+  },
+  {
+   "id": "commit-paths-03",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "no",
+      "aborts"
+     ],
+     [
+      "aborts"
+     ]
+    ]
+   },
+   "commit": false,
+   "rules": [
+    "K824",
+    "K825",
+    "K830"
+   ]
+  },
+  {
+   "id": "commit-paths-04",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "waits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ],
+     [
+      "no",
+      "aborts"
+     ]
+    ]
+   },
+   "commit": false,
+   "rules": [
+    "K824",
+    "K825",
+    "K830",
+    "K826"
+   ]
+  },
+  {
+   "id": "commit-paths-05",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "no",
+      "aborts"
+     ]
+    ]
+   },
+   "commit": false,
+   "rules": [
+    "K824",
+    "K825",
+    "K830"
+   ]
+  },
+  {
+   "id": "commit-paths-06",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "waits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ]
+    ]
+   },
+   "commit": true,
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ]
+  },
+  {
+   "id": "commit-paths-07",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "aborts"
+     ],
+     [
+      "prepared",
+      "waits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ]
+    ]
+   },
+   "commit": false,
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ]
+  },
+  {
+   "id": "commit-paths-08",
+   "answer": {
+    "parts": [
+     [
+      "no",
+      "aborts"
+     ],
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "prepared",
+      "waits"
+     ]
+    ]
+   },
+   "commit": false,
+   "rules": [
+    "K824",
+    "K825",
+    "K830",
+    "K826"
+   ]
+  },
+  {
+   "id": "commit-paths-09",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ]
+    ]
+   },
+   "commit": true,
+   "rules": [
+    "K824",
+    "K825",
+    "K826"
+   ]
+  }
+ ]
+}

@@ -34,8 +34,9 @@
 - L05: rules 1, families 1, reviews 1, fix 1.
 - L06: rules 1, families 1, reviews 1, fix 1.
 - L07: rules 1, families 1, reviews 1, fix 1.
-- L08: rules 1, families 1, reviews 1, fix 1 (running).
-- L09, L10: rules 1 (running).
+- L08: rules 1, families 1, reviews 1, fix 1.
+- L09: rules 1, families 1 (running).
+- L10: rules 1 (running).
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -57,9 +58,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Lines 1 to 7: call steps reviewed, fixed and merged into `lead/d-content`.
-- Running: L04 cause steps for S04, S06, S08 (`d-content-L04`), L02 and L03 cause steps (`d-content-L02`), L08 fix (`d-content-L08`), L09 rules (`d-content-L09`), L10 rules (`d-content-L10`).
-- Waiting for slots, in this order: L09 and L10 families, reviews, fixes; cause steps of lines 5 to 10; those of lines 11 and 12 after lead C.
+- Lines 1 to 8: call steps reviewed, fixed and merged into `lead/d-content`. Cause steps merged: lines 2, 3 and 4 (8 of 27).
+- Running: L05 and L06 cause steps (`d-content-L06`), L07 and L08 cause steps (`d-content-L08`), L09 families a (`d-content-L09`) and b (`d-content-L09b`), L10 rules (`d-content-L10`).
+- Waiting for slots, in this order: L10 families; L09 reviews and fix; L10 reviews and fix; cause steps of lines 9 and 10 (designs in `docs/worker-notes/d-L09-design.md` and `d-L10-design.md`); those of lines 11 and 12 after lead C.
 - Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
 - Cards: parts and the plain rule only; the tempting case is left to the board (concept, section 4). Done on lines 1 to 5; writers of later lines are told.
 - `lru-evict` and `evict-compare` have `view.replay`. A family that exports `replay` must have the field (amendment 6).

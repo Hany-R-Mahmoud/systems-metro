@@ -1,0 +1,20 @@
+{
+ "family": "bucket-gate-cause",
+ "template": "dial",
+ "rules": ["K225", "K226"],
+ "replay": "A seed varies the burst (3 to 6), the gap between bursts, the flood rate and length, and the flood's limit.",
+ "levels": "A flood of 6 to 8 seconds, with a limit set at the lowest count that any working bucket can reach.",
+ "view": {
+  "facts": [
+   { "label": "Bursts", "value": "{$.burst} at 0 s, {$.burst} more at {$.gap} s" },
+   { "label": "Flood, a run of its own", "value": "{$.flood} a second for {$.seconds} s, from 0 s" },
+   { "label": "Flood may pass", "value": "at most {$.most}" },
+   { "label": "Each run starts", "value": "with a full bucket" },
+   { "label": "Refill", "value": "on each whole second, up to the size" }
+  ],
+  "dials": [
+   { "id": "size", "label": "Bucket size", "min": 1, "max": 10, "step": 1, "piece": "gateway" },
+   { "id": "refill", "label": "Refill a second", "min": 1, "max": 8, "step": 1, "piece": "clock" }
+  ]
+ }
+}

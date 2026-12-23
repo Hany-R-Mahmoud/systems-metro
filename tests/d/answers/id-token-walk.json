@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "id-plain-name", "answer": {"parts": [["app", "auth", "app", "info", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "correct": true},
+  {"case": "id-ends-now", "answer": {"parts": [["app", "auth", "app", "browser"]], "flags": {"signedIn": false, "shown": false}}, "correct": true},
+  {"case": "id-other-user", "answer": {"parts": [["app", "auth", "app", "info", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "correct": false},
+  {"case": "id-carried", "answer": {"parts": [["app", "auth", "app", "info", "app", "browser"]], "flags": {"signedIn": true, "shown": true}}, "correct": false}
+ ]
+}

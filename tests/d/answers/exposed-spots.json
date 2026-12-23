@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "ex-all-on", "answer": ["balancer"], "correct": true},
+  {"case": "ex-disk-only", "answer": ["db-login", "balancer"], "correct": true},
+  {"case": "ex-disk-only", "answer": ["balancer"], "correct": false},
+  {"case": "ex-all-on", "answer": [], "correct": false}
+ ]
+}

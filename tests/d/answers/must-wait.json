@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "mw-01", "answer": {"pay": "wait", "seats": "wait", "mail": "send", "stats": "send"}, "correct": true},
+  {"case": "boundary-slow-needed", "answer": {"pay": "wait", "mail": "send", "stats": "send", "audit": "send"}, "correct": true},
+  {"case": "boundary-slow-needed", "answer": {"pay": "send", "mail": "send", "stats": "send", "audit": "send"}, "correct": false},
+  {"case": "trap-important", "answer": {"seats": "wait", "tax": "wait", "mail": "send", "stats": "send"}, "correct": false}
+ ]
+}

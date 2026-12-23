@@ -1,0 +1,122 @@
+{
+ "family": "cqrs-route",
+ "answers": [
+  {
+   "id": "plain-mix",
+   "answer": {
+    "hold-a-seat": "write",
+    "show-my-bookings": "read",
+    "pay-the-invoice": "write",
+    "count-free-seats": "read",
+    "cancel-booking": "write",
+    "search-the-menu": "read"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "boundary-returns-and-changes",
+   "answer": {
+    "take-next-ticket": "write",
+    "show-queue-length": "read",
+    "draw-next-number": "write",
+    "check-the-price": "read",
+    "view-the-voucher": "read"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "trap-first-word",
+   "answer": {
+    "check-in-a-guest": "write",
+    "check-the-price": "read",
+    "check-out-cart": "write",
+    "count-free-seats": "read",
+    "see-order-status": "read",
+    "rename-playlist": "write"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "words-mislead",
+   "answer": {
+    "mark-all-as-read": "write",
+    "read-the-reviews": "read",
+    "leave-a-review": "write",
+    "find-a-playlist": "read",
+    "use-a-voucher": "write"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "vouchers",
+   "answer": {
+    "view-the-voucher": "read",
+    "use-a-voucher": "write",
+    "preview-the-total": "read",
+    "check-out-cart": "write",
+    "download-receipt": "read"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "orders",
+   "answer": {
+    "list-open-orders": "read",
+    "cancel-booking": "write",
+    "see-order-status": "read",
+    "pay-the-invoice": "write",
+    "download-receipt": "read",
+    "hold-a-seat": "write",
+    "check-the-price": "read"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "social",
+   "answer": {
+    "vote-on-a-post": "write",
+    "read-the-reviews": "read",
+    "find-a-playlist": "read",
+    "rename-playlist": "write",
+    "leave-a-review": "write"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  },
+  {
+   "id": "front-desk",
+   "answer": {
+    "check-in-a-guest": "write",
+    "show-my-bookings": "read",
+    "take-next-ticket": "write",
+    "show-queue-length": "read",
+    "search-the-menu": "read",
+    "count-free-seats": "read"
+   },
+   "rules": [
+    "K1220",
+    "K1221"
+   ]
+  }
+ ]
+}

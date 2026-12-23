@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case": "nti-01", "answer": ["app", "dns", "app", "svc", "pod-b"], "correct": true},
+  {"case": "boundary-empty-list", "answer": ["app", "dns", "app", "svc"], "correct": true},
+  {"case": "trap-not-ready", "answer": ["app", "dns", "app", "svc", "pod-a"], "correct": false},
+  {"case": "nti-04", "answer": ["app", "dns", "app", "svc", "pod-a"], "correct": false},
+  {"case": "nti-01", "answer": ["app", "svc", "pod-b"], "correct": false}
+ ]
+}

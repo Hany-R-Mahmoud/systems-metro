@@ -1,0 +1,596 @@
+{
+ "family": "lamport-order",
+ "replay": "A seed varies the ranking of the processes and the number of every event.",
+ "cases": [
+  {
+   "id": "lamport-order-01",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Mill",
+    "Pier",
+    "Dam"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Dam",
+     "stamp": 3
+    },
+    {
+     "id": "b",
+     "proc": "Mill",
+     "stamp": 1
+    },
+    {
+     "id": "c",
+     "proc": "Pier",
+     "stamp": 5
+    },
+    {
+     "id": "d",
+     "proc": "Mill",
+     "stamp": 3
+    },
+    {
+     "id": "e",
+     "proc": "Dam",
+     "stamp": 7
+    }
+   ],
+   "board": {
+    "ties": "Mill, then Pier, then Dam",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Dam number 3"
+     },
+     {
+      "id": "b",
+      "label": "b: Mill number 1"
+     },
+     {
+      "id": "c",
+      "label": "c: Pier number 5"
+     },
+     {
+      "id": "d",
+      "label": "d: Mill number 3"
+     },
+     {
+      "id": "e",
+      "label": "e: Dam number 7"
+     }
+    ]
+   },
+   "note": "One pair of equal numbers."
+  },
+  {
+   "id": "lamport-order-02",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Pier",
+    "Dam",
+    "Mill"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Dam",
+     "stamp": 4
+    },
+    {
+     "id": "b",
+     "proc": "Mill",
+     "stamp": 2
+    },
+    {
+     "id": "c",
+     "proc": "Pier",
+     "stamp": 4
+    },
+    {
+     "id": "d",
+     "proc": "Dam",
+     "stamp": 1
+    },
+    {
+     "id": "e",
+     "proc": "Mill",
+     "stamp": 4
+    },
+    {
+     "id": "f",
+     "proc": "Pier",
+     "stamp": 6
+    }
+   ],
+   "board": {
+    "ties": "Pier, then Dam, then Mill",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Dam number 4"
+     },
+     {
+      "id": "b",
+      "label": "b: Mill number 2"
+     },
+     {
+      "id": "c",
+      "label": "c: Pier number 4"
+     },
+     {
+      "id": "d",
+      "label": "d: Dam number 1"
+     },
+     {
+      "id": "e",
+      "label": "e: Mill number 4"
+     },
+     {
+      "id": "f",
+      "label": "f: Pier number 6"
+     }
+    ]
+   },
+   "note": "Boundary: three events share a number."
+  },
+  {
+   "id": "lamport-order-03",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Dam",
+    "Pier",
+    "Mill"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Mill",
+     "stamp": 2
+    },
+    {
+     "id": "b",
+     "proc": "Pier",
+     "stamp": 2
+    },
+    {
+     "id": "c",
+     "proc": "Dam",
+     "stamp": 5
+    },
+    {
+     "id": "d",
+     "proc": "Mill",
+     "stamp": 5
+    },
+    {
+     "id": "e",
+     "proc": "Pier",
+     "stamp": 9
+    },
+    {
+     "id": "f",
+     "proc": "Dam",
+     "stamp": 1
+    }
+   ],
+   "board": {
+    "ties": "Dam, then Pier, then Mill",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Mill number 2"
+     },
+     {
+      "id": "b",
+      "label": "b: Pier number 2"
+     },
+     {
+      "id": "c",
+      "label": "c: Dam number 5"
+     },
+     {
+      "id": "d",
+      "label": "d: Mill number 5"
+     },
+     {
+      "id": "e",
+      "label": "e: Pier number 9"
+     },
+     {
+      "id": "f",
+      "label": "f: Dam number 1"
+     }
+    ]
+   },
+   "note": "Two pairs of equal numbers."
+  },
+  {
+   "id": "lamport-order-04",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Mill",
+    "Dam",
+    "Pier"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Pier",
+     "stamp": 8
+    },
+    {
+     "id": "b",
+     "proc": "Dam",
+     "stamp": 8
+    },
+    {
+     "id": "c",
+     "proc": "Mill",
+     "stamp": 8
+    },
+    {
+     "id": "d",
+     "proc": "Pier",
+     "stamp": 3
+    },
+    {
+     "id": "e",
+     "proc": "Dam",
+     "stamp": 6
+    },
+    {
+     "id": "f",
+     "proc": "Mill",
+     "stamp": 12
+    }
+   ],
+   "board": {
+    "ties": "Mill, then Dam, then Pier",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Pier number 8"
+     },
+     {
+      "id": "b",
+      "label": "b: Dam number 8"
+     },
+     {
+      "id": "c",
+      "label": "c: Mill number 8"
+     },
+     {
+      "id": "d",
+      "label": "d: Pier number 3"
+     },
+     {
+      "id": "e",
+      "label": "e: Dam number 6"
+     },
+     {
+      "id": "f",
+      "label": "f: Mill number 12"
+     }
+    ]
+   },
+   "note": "Tempting mistake: settling equal numbers by name or by place in the list."
+  },
+  {
+   "id": "lamport-order-05",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Pier",
+    "Mill",
+    "Dam"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Pier",
+     "stamp": 7
+    },
+    {
+     "id": "b",
+     "proc": "Dam",
+     "stamp": 2
+    },
+    {
+     "id": "c",
+     "proc": "Mill",
+     "stamp": 4
+    },
+    {
+     "id": "d",
+     "proc": "Dam",
+     "stamp": 9
+    },
+    {
+     "id": "e",
+     "proc": "Pier",
+     "stamp": 1
+    }
+   ],
+   "board": {
+    "ties": "Pier, then Mill, then Dam",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Pier number 7"
+     },
+     {
+      "id": "b",
+      "label": "b: Dam number 2"
+     },
+     {
+      "id": "c",
+      "label": "c: Mill number 4"
+     },
+     {
+      "id": "d",
+      "label": "d: Dam number 9"
+     },
+     {
+      "id": "e",
+      "label": "e: Pier number 1"
+     }
+    ]
+   },
+   "note": "No two numbers are equal."
+  },
+  {
+   "id": "lamport-order-06",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Mill",
+    "Pier",
+    "Dam"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Dam",
+     "stamp": 1
+    },
+    {
+     "id": "b",
+     "proc": "Mill",
+     "stamp": 4
+    },
+    {
+     "id": "c",
+     "proc": "Pier",
+     "stamp": 1
+    },
+    {
+     "id": "d",
+     "proc": "Dam",
+     "stamp": 4
+    },
+    {
+     "id": "e",
+     "proc": "Mill",
+     "stamp": 2
+    },
+    {
+     "id": "f",
+     "proc": "Pier",
+     "stamp": 4
+    },
+    {
+     "id": "g",
+     "proc": "Dam",
+     "stamp": 6
+    }
+   ],
+   "board": {
+    "ties": "Mill, then Pier, then Dam",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Dam number 1"
+     },
+     {
+      "id": "b",
+      "label": "b: Mill number 4"
+     },
+     {
+      "id": "c",
+      "label": "c: Pier number 1"
+     },
+     {
+      "id": "d",
+      "label": "d: Dam number 4"
+     },
+     {
+      "id": "e",
+      "label": "e: Mill number 2"
+     },
+     {
+      "id": "f",
+      "label": "f: Pier number 4"
+     },
+     {
+      "id": "g",
+      "label": "g: Dam number 6"
+     }
+    ]
+   },
+   "note": "Seven events with two groups of equal numbers."
+  },
+  {
+   "id": "lamport-order-07",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Dam",
+    "Mill",
+    "Pier"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Pier",
+     "stamp": 2
+    },
+    {
+     "id": "b",
+     "proc": "Mill",
+     "stamp": 6
+    },
+    {
+     "id": "c",
+     "proc": "Dam",
+     "stamp": 6
+    },
+    {
+     "id": "d",
+     "proc": "Pier",
+     "stamp": 5
+    },
+    {
+     "id": "e",
+     "proc": "Mill",
+     "stamp": 3
+    }
+   ],
+   "board": {
+    "ties": "Dam, then Mill, then Pier",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Pier number 2"
+     },
+     {
+      "id": "b",
+      "label": "b: Mill number 6"
+     },
+     {
+      "id": "c",
+      "label": "c: Dam number 6"
+     },
+     {
+      "id": "d",
+      "label": "d: Pier number 5"
+     },
+     {
+      "id": "e",
+      "label": "e: Mill number 3"
+     }
+    ]
+   },
+   "note": "A ranking that happens to match the names."
+  },
+  {
+   "id": "lamport-order-08",
+   "tag": "lamport-order",
+   "rules": [
+    "K805",
+    "K806"
+   ],
+   "ask": "Put the events in the order every process will agree on.",
+   "rank": [
+    "Pier",
+    "Dam",
+    "Mill"
+   ],
+   "events": [
+    {
+     "id": "a",
+     "proc": "Mill",
+     "stamp": 10
+    },
+    {
+     "id": "b",
+     "proc": "Dam",
+     "stamp": 10
+    },
+    {
+     "id": "c",
+     "proc": "Pier",
+     "stamp": 11
+    },
+    {
+     "id": "d",
+     "proc": "Mill",
+     "stamp": 9
+    },
+    {
+     "id": "e",
+     "proc": "Dam",
+     "stamp": 12
+    },
+    {
+     "id": "f",
+     "proc": "Pier",
+     "stamp": 9
+    }
+   ],
+   "board": {
+    "ties": "Pier, then Dam, then Mill",
+    "tiles": [
+     {
+      "id": "a",
+      "label": "a: Mill number 10"
+     },
+     {
+      "id": "b",
+      "label": "b: Dam number 10"
+     },
+     {
+      "id": "c",
+      "label": "c: Pier number 11"
+     },
+     {
+      "id": "d",
+      "label": "d: Mill number 9"
+     },
+     {
+      "id": "e",
+      "label": "e: Dam number 12"
+     },
+     {
+      "id": "f",
+      "label": "f: Pier number 9"
+     }
+    ]
+   },
+   "note": "Numbers with two digits."
+  }
+ ]
+}

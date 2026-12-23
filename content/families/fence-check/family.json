@@ -1,0 +1,38 @@
+{
+ "family": "fence-check",
+ "template": "sort",
+ "rules": [
+  "K823",
+  "K822"
+ ],
+ "replay": "A seed varies the lock numbers, the newest number at the store and the order of the writes.",
+ "levels": "An old holder is stored once and refused later in every case.",
+ "view": {
+  "facts": [
+   {
+    "label": "Newest seen",
+    "value": "number {$.seen}"
+   },
+   {
+    "label": "Arrive",
+    "value": "in tile order, 1 first"
+   },
+   {
+    "label": "Store",
+    "value": "checks each write's number"
+   }
+  ],
+  "bins": [
+   {
+    "id": "stored",
+    "label": "Stored"
+   },
+   {
+    "id": "refused",
+    "label": "Refused"
+   }
+  ],
+  "items": "$.board.items",
+  "expect": "$solved.answer"
+ }
+}

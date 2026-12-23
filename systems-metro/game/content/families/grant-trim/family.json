@@ -1,0 +1,30 @@
+{
+ "family": "grant-trim",
+ "template": "mark",
+ "rules": [
+  "K1131"
+ ],
+ "replay": "A seed varies the calls the code makes, the extra permissions and the things they name.",
+ "levels": "One thing appears with three different verbs, only one or two of them used.",
+ "view": {
+  "facts": [
+   {
+    "label": "What the code does",
+    "value": "{$.board.does}"
+   }
+  ],
+  "items": {
+   "$each": "$.grants",
+   "item": {
+    "id": "$item.id",
+    "label": {
+     "$pick": "$item.verb",
+     "from": {
+      "all": "all on {$item.thing}",
+      "else": "{$item.verb} {$item.thing}"
+     }
+    }
+   }
+  }
+ }
+}

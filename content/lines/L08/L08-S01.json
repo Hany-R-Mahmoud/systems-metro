@@ -1,0 +1,63 @@
+{
+ "id": "L08-S01",
+ "card": {
+  "points": [
+   "An event's timestamp is meant to say when it happened. Each machine writes it from its own clock.",
+   "A machine's clock can run ahead or behind, so its stamp is the real moment plus that clock's error.",
+   "A clock that states its error bound gives a span: from the reading minus the bound to the reading plus the bound.",
+   "One event is surely earlier only when its whole span ends before the other span begins."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "a",
+     "piece": "service",
+     "label": "Machine A"
+    },
+    {
+     "id": "b",
+     "piece": "service",
+     "label": "Machine B"
+    },
+    {
+     "id": "log",
+     "piece": "store",
+     "label": "Shared log"
+    }
+   ],
+   "links": [
+    {
+     "from": "a",
+     "to": "b",
+     "label": "message"
+    },
+    {
+     "from": "a",
+     "to": "log",
+     "label": "stamp"
+    },
+    {
+     "from": "b",
+     "to": "log",
+     "label": "stamp"
+    }
+   ]
+  },
+  "rules": [
+   "K801",
+   "K802"
+  ]
+ },
+ "steps": [
+  {
+   "family": "skew-order",
+   "tag": "skew-order",
+   "required": true
+  },
+  {
+   "family": "clock-interval",
+   "tag": "clock-interval",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "family": "must-wait",
+ "template": "sort",
+ "rules": [
+  "K1209",
+  "K1210"
+ ],
+ "replay": "A seed varies the calls and which of their results the reply shows.",
+ "levels": "Six calls.",
+ "view": {
+  "facts": "$.board.facts",
+  "bins": [
+   {
+    "id": "wait",
+    "label": "Wait for it"
+   },
+   {
+    "id": "send",
+    "label": "Send a message"
+   }
+  ],
+  "items": "$.board.items"
+ }
+}

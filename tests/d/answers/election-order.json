@@ -1,0 +1,35 @@
+{
+ "samples": [
+  {
+   "case": "election-order-02",
+   "answer": [
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "correct": true
+  },
+  {
+   "case": "election-order-01",
+   "answer": [
+    "N2",
+    "N3"
+   ],
+   "correct": true
+  },
+  {
+   "case": "election-order-02",
+   "answer": [
+    "N2"
+   ],
+   "correct": false
+  },
+  {
+   "case": "election-order-01",
+   "answer": [
+    "N3"
+   ],
+   "correct": false
+  }
+ ]
+}

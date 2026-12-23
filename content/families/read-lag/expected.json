@@ -1,0 +1,103 @@
+{
+ "family": "read-lag",
+ "answers": [
+  {
+   "id": "plain",
+   "answer": {
+    "writeSeats": 6,
+    "readSeats": 5
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  },
+  {
+   "id": "boundary-lands-now",
+   "answer": {
+    "writeSeats": 6,
+    "readSeats": 5
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  },
+  {
+   "id": "trap-read-latest",
+   "answer": {
+    "writeSeats": 10,
+    "readSeats": 16
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  },
+  {
+   "id": "all-pending",
+   "answer": {
+    "writeSeats": 4,
+    "readSeats": 8
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  },
+  {
+   "id": "refused-change",
+   "answer": {
+    "writeSeats": 2,
+    "readSeats": 3
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": [
+    3
+   ]
+  },
+  {
+   "id": "returns",
+   "answer": {
+    "writeSeats": 3,
+    "readSeats": 2
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  },
+  {
+   "id": "later-change",
+   "answer": {
+    "writeSeats": 20,
+    "readSeats": 25
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  },
+  {
+   "id": "two-pending",
+   "answer": {
+    "writeSeats": 9,
+    "readSeats": 14
+   },
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "refusedAtS": []
+  }
+ ]
+}

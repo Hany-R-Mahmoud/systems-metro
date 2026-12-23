@@ -1,0 +1,40 @@
+{
+ "samples": [
+  {
+   "case": "skew-order-01",
+   "answer": [
+    "M1",
+    "M4",
+    "M5"
+   ],
+   "correct": true
+  },
+  {
+   "case": "skew-order-02",
+   "answer": [
+    "M4",
+    "M1"
+   ],
+   "correct": true
+  },
+  {
+   "case": "skew-order-01",
+   "answer": [
+    "M1",
+    "M3",
+    "M4",
+    "M5"
+   ],
+   "correct": false
+  },
+  {
+   "case": "skew-order-02",
+   "answer": [
+    "M1",
+    "M2",
+    "M4"
+   ],
+   "correct": false
+  }
+ ]
+}

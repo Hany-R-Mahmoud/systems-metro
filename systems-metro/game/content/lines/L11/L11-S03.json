@@ -1,0 +1,69 @@
+{
+ "id": "L11-S03",
+ "card": {
+  "points": [
+   "After a login the service needs a way to recognise the next request without asking for the password again.",
+   "Server session: the cookie holds only an ID. The server looks up a record, and deleting the record ends the session.",
+   "Self-contained token: it says who you are and until when. The API checks it itself, without asking the issuer.",
+   "A token is refused from its end time on. Cancelling it sooner needs an extra check, such as a list of cancelled tokens."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "user",
+     "piece": "client",
+     "label": "User"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "API"
+    },
+    {
+     "id": "store",
+     "piece": "database",
+     "label": "Session store"
+    },
+    {
+     "id": "issuer",
+     "piece": "gateway",
+     "label": "Token issuer"
+    }
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "api",
+     "label": "ID or token"
+    },
+    {
+     "from": "api",
+     "to": "store",
+     "label": "look up ID"
+    },
+    {
+     "from": "issuer",
+     "to": "user",
+     "label": "issues token"
+    }
+   ]
+  },
+  "rules": [
+   "K1109",
+   "K1110",
+   "K1113"
+  ]
+ },
+ "steps": [
+  {
+   "family": "logout-effect",
+   "tag": "logout-effect",
+   "required": true
+  },
+  {
+   "family": "revoke-window",
+   "tag": "revoke-window",
+   "required": true
+  }
+ ]
+}

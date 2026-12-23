@@ -63,6 +63,11 @@
       "family": "weight-share",
       "tag": "weight-share",
       "required": true
+    },
+    {
+      "family": "weight-share-cause",
+      "tag": "weight-share-cause",
+      "required": true
     }
   ]
 }

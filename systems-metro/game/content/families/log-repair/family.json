@@ -1,0 +1,49 @@
+{
+ "family": "log-repair",
+ "template": "order",
+ "rules": [
+  "K815",
+  "K816"
+ ],
+ "replay": "A seed varies the two log lengths, the terms and where the logs part.",
+ "levels": "The follower log is longer than the leader log and the last shared slot is at least three slots back.",
+ "view": {
+  "facts": [
+   {
+    "label": "Leader sends",
+    "value": "an entry to follow its last slot"
+   },
+   {
+    "label": "In this game",
+    "value": "one slot back per try"
+   }
+  ],
+  "strips": "$.board.strips",
+  "tiles": {
+   "$each": {
+    "$range": 7
+   },
+   "item": {
+    "id": "s{$item}",
+    "label": "Slot {$item}"
+   }
+  },
+  "parts": [
+   {
+    "label": "Leader tries"
+   },
+   {
+    "label": "Follower drops"
+   }
+  ],
+  "expect": {
+   "parts": [
+    "$solved.tried",
+    {
+     "list": "$solved.dropped",
+     "orderMatters": false
+    }
+   ]
+  }
+ }
+}

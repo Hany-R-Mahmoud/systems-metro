@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "page-next-cause-01", "answer": ["new2"], "correct": true },
+  { "case": "page-next-cause-01", "answer": ["r48"], "correct": false },
+  { "case": "page-next-cause-02", "answer": ["r46"], "correct": true },
+  { "case": "page-next-cause-02", "answer": ["r45"], "correct": false },
+  { "case": "page-next-cause-07", "answer": ["new1", "r84"], "correct": true },
+  { "case": "page-next-cause-07", "answer": ["new1", "r90"], "correct": false }
+ ]
+}

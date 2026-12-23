@@ -1,0 +1,145 @@
+{
+ "family": "election-order",
+ "answers": [
+  {
+   "id": "election-order-01",
+   "answer": [
+    "N2",
+    "N3"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N2": 1,
+    "N3": 4
+   },
+   "need": 3
+  },
+  {
+   "id": "election-order-02",
+   "answer": [
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N2": 1,
+    "N3": 2,
+    "N4": 4
+   },
+   "need": 3
+  },
+  {
+   "id": "election-order-03",
+   "answer": [
+    "N1"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N1": 3
+   },
+   "need": 3
+  },
+  {
+   "id": "election-order-04",
+   "answer": [
+    "N3",
+    "N1"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N3": 1,
+    "N1": 3
+   },
+   "need": 3
+  },
+  {
+   "id": "election-order-05",
+   "answer": [
+    "N3",
+    "N5",
+    "N2"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N3": 1,
+    "N5": 2,
+    "N2": 4
+   },
+   "need": 4
+  },
+  {
+   "id": "election-order-06",
+   "answer": [
+    "N3",
+    "N4",
+    "N1"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N3": 1,
+    "N4": 2,
+    "N1": 4
+   },
+   "need": 4
+  },
+  {
+   "id": "election-order-07",
+   "answer": [
+    "N1"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N1": 4
+   },
+   "need": 3
+  },
+  {
+   "id": "election-order-08",
+   "answer": [
+    "N2",
+    "N5",
+    "N1"
+   ],
+   "rules": [
+    "K810",
+    "K811",
+    "K812"
+   ],
+   "votes": {
+    "N2": 2,
+    "N5": 3,
+    "N1": 5
+   },
+   "need": 4
+  }
+ ]
+}

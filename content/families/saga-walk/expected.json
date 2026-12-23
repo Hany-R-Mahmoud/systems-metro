@@ -1,0 +1,184 @@
+{
+ "family": "saga-walk",
+ "answers": [
+  {
+   "id": "saga-walk-01",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "rules": [
+    "K827",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-02",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "rules": [
+    "K829",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-03",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "guard",
+    "saga",
+    "guard",
+    "saga"
+   ],
+   "rules": [
+    "K829"
+   ]
+  },
+  {
+   "id": "saga-walk-04",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "guard",
+    "saga",
+    "guard",
+    "saga",
+    "guard",
+    "saga",
+    "catalog",
+    "saga"
+   ],
+   "rules": [
+    "K829"
+   ]
+  },
+  {
+   "id": "saga-walk-05",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "courier",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "rules": [
+    "K829",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-06",
+   "answer": [
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "guard",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga"
+   ],
+   "rules": [
+    "K827",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-07",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "guard",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "rules": [
+    "K827",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-08",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "courier",
+    "saga",
+    "catalog",
+    "saga",
+    "catalog",
+    "saga"
+   ],
+   "rules": [
+    "K829"
+   ]
+  },
+  {
+   "id": "saga-walk-09",
+   "answer": [
+    "saga",
+    "gallery",
+    "saga",
+    "insurer",
+    "saga",
+    "courier",
+    "saga",
+    "insurer",
+    "saga",
+    "gallery",
+    "saga"
+   ],
+   "rules": [
+    "K829",
+    "K828"
+   ]
+  }
+ ]
+}
