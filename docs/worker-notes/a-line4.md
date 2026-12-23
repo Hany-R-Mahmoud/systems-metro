@@ -1,13 +1,22 @@
 # a-line4 notes
 
-Status: not done (step cap). Item 1 is done, item 2 is done up to station 6, item 3 is not started. Uncommitted on `a/core`.
+Status: done. Line 4 was played to its line-complete card (brief a-line4b). No shell fault left open unless the station 8 line below is judged the shell's.
 
 ## Faults
 | Station | What happened | Whose | State |
 | --- | --- | --- | --- |
 | 5 step 2, 390x844, ruled | The spent card tray (`mark`, cause step: no right answer to show) stayed, and the Right/Wrong strip was cut off under the board | A (`styles/ui.css`) | fixed, seen with "Wrong" |
+| 1, 390x844, ruled | "Database" wraps mid-word on its node (also in a-clean) | B (`place`), C (board) | open |
+| 8, 390x844, ruled | The third dial ("Old answers") is under the ruling; the board scrolls but nothing shows that. Not fixed: sizes are not judged in this round | A or B, lead to choose | open |
+| 9, both sizes, ruled | "Select a part to see what one does." stays although the parts are disabled | B (`build`) | open |
+| 9, both sizes | Uptime reads 0.9899999 and 0.9998999 | C (format) | open |
+| 9, 1280x800, ruled | A rule's source reads "This package: the Build Under Load model", which means nothing to a player | D (`requirements.json`) | open |
 
-No other fault seen.
+## Seen in the second round (a-line4b, `?seed=1`, no hook)
+- Stations 1 to 6 were marked done by writing the save (`systems-metro:v1`) in the test browser, not played again.
+- 390x844: stations 7, 8 and 9 (passing build) right answers and rulings; line-complete card once ("All 9 stations are done. 1 of 13 lines complete."); map shows line 4 9 of 9; a reload keeps it; station 1 again deals a level 1 case, and its Next goes to the station list with no second line-complete card.
+- 1280x800: stations 1, 5 (both steps) and 9, first cases, right answers.
+- Console and page errors: nothing printed at any read.
 
 ## Seen to work (390x844, `?seed=1`, no hook)
 - Station 5 step 1: wrong run, replay by itself, with Step, with Skip; ruling only after it ends; Retry; right answer; Next into step 2.
@@ -16,11 +25,6 @@ No other fault seen.
 - Station 5, 1280x800: replay (level 1 case). Stills: `s5-mid-m.png`, `s5-mid-d.png`, `s5-still-m.png` in the scratchpad `codex-debug-screenshots/a-line4/`.
 - Stations 1, 2, 4, 6 right answers; 3 and 4 also a wrong answer first and Retry (on 4 the right answer after Retry led to Next).
 - Console and page errors: empty at each read (after station 5 parts, and at the end after station 6).
-
-## Remaining
-1. Station 7: card opened and started, not answered. Then 8 (dial) and 9 (passing build: `appServers` 4, `dbNodes` 2, `cache` true).
-2. Line-complete card (once only), map with line 4 done, reload keeps it, station 1 again deals a level 1 case.
-3. Stations 1 and 9 at 1280x800, right answers.
 
 ## How to
 - Answers for `?seed=1`: scratchpad `solve5.mjs <station> <attempt> [level] [step]`.
