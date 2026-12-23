@@ -1,0 +1,99 @@
+{
+ "family": "pool-size",
+ "answers": [
+  {
+   "id": "pool-size-01",
+   "answer": {
+    "pay": 8,
+    "search": 5
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-02",
+   "answer": {
+    "mail": 4,
+    "maps": 5
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-03",
+   "answer": {
+    "pay": 9,
+    "search": 3,
+    "photos": 2
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-04",
+   "answer": {
+    "pay": 6,
+    "search": 5,
+    "mail": 10
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-05",
+   "answer": {
+    "maps": 5,
+    "photos": 7
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-06",
+   "answer": {
+    "pay": 5,
+    "search": 8
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-07",
+   "answer": {
+    "mail": 1,
+    "pay": 14
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-08",
+   "answer": {
+    "pay": 5,
+    "search": 5,
+    "mail": 6,
+    "photos": 9
+   },
+   "rules": [
+    "K915"
+   ]
+  },
+  {
+   "id": "pool-size-09",
+   "answer": {
+    "maps": 10,
+    "pay": 3
+   },
+   "rules": [
+    "K915"
+   ]
+  }
+ ]
+}

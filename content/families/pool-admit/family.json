@@ -1,0 +1,26 @@
+{
+ "family": "pool-admit",
+ "template": "sort",
+ "rules": [
+  "K916",
+  "K917",
+  "K918"
+ ],
+ "replay": "A seed varies the pools, their sizes and busy slots, the calls and their order, and shared or split.",
+ "levels": "Separate pools only, with calls that end between arrivals; one pool fills while another has room.",
+ "view": {
+  "facts": "$.facts",
+  "strips": "$.strips",
+  "bins": [
+   {
+    "id": "in",
+    "label": "Gets a slot"
+   },
+   {
+    "id": "out",
+    "label": "Refused"
+   }
+  ],
+  "items": "$.calls"
+ }
+}
