@@ -44,6 +44,7 @@
 | w22 board keeps its arrangement, names and rings | 1 (running) | 0 |
 | w20 lead C's template points | 1 | 0 |
 | w24 replay headings, chosen room, the end stays readable | waits for w21 | 0 |
+| w25 every link label on the cards, clear of arrow heads | waits for w22 | 0 |
 | w23 swiping on cards scrolls, picking does not move the screen | 1 (running) | 0 |
 | w21 the last picture of a replay stays | 1 (running) | 0 |
 | w19 rest of line 4's cause steps | 1 | 0 |
@@ -70,5 +71,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Lead C's play of the cause steps (`docs/worker-notes/c-cause-play.md`, 9 confusing, 10 small for us). Confusing: L05-S02 and L07-S06 overlap in w21; L06-S05 in w21 (`links` in frames), w22 (arrangement) and lead D (first frame); L06-S06 in lead D (words for marks); L08-S03 in w22; L07-S06 heading and 12 slots, L02-S04 heading and end not on screen, L07-S06 outcome line in w24 (`docs/briefs/b-w24.md`), which starts when w21 is merged (same files). The small ones follow after the gate.
 - w21 (`docs/briefs/b-w21.md`): the last frame of a replay waits for `Next`. Points 12, 13 and the ring of 14 from lead C went to w20. w22 (`docs/briefs/b-w22.md`): the board keeps its arrangement, point 15 and rings; its item 1 and the overlapping links of L08-S03 hold up the gate, the rest does not.
 - All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
+- Lead A's four points (`docs/worker-notes/a-full.md`): the scroll after the ruling is in w24 (before the gate); the cut card of L02-S07 step 1 is in w23 (before the gate); labels on cards are w25 (`docs/briefs/b-w25.md`), starts when w22 is merged, does not hold the gate, needed before the final check; after the gate: move the `place` rules after the ruling from lead A's `ui.css` (the `.sm-place` lines under "the spent pieces") into `place/place.css`, then tell lead A to delete the copy.
+- After merging w23: look whether "More below" and lead A's new cue above Run show at the same time in the shell; one is enough.
 - Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
 - Lead C took the fix for the stepper that covers a name on the build board.
