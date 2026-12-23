@@ -36,6 +36,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- Running: c-screen (`../c-sim-build`): `hideLimit`, `needs`, `ruling.js`, limiter and zones diagrams, test page out of the game folder.
+- Running: c-screen (`../c-sim-build`): `hideLimit`, `needs`, `ruling.js`, limiter and zones diagrams, test page out of the game folder, plus and minus control that covers a node name. Likely fix written, not yet tested. Then: review, commit on `c/build`, merge `lead/c-sim`, checks, MERGE READY.
+- In that merge too: `62e7348` (gold summary for `systems-metro-model`, K7 condition on L04-S09, cache lookup note on L13-S01). Lead D's full check: 0 failures.
+- K7 and K11 settled: gold text stays, the dispatcher fixes the package after the run.
 - Lead A to call `rulingLines` in `ui/play-host.js` (asked in the shared note `c-sim-interfaces.md`).
-- Then the last MERGE READY and `DONE: C`; ask the dispatcher for lines of content.
+- After the merge: content lines L11 and L12 whole, taken from lead D (brief `docs/briefs/c-lines.md` on top of the `d-*.md` briefs). One worktree per line, `c/L11` and `c/L12`. Order: rules writer (web, `general-purpose`), two family writers, two reviewers (web), one fix round. Cause steps of L11-S02, L11-S03, L12-S08 wait for the owner.
