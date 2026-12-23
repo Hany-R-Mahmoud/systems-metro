@@ -1,7 +1,7 @@
 # Brief a-looks2
 
-Goal: the replays and last notes that changed are seen on a phone for the first time, in the real game. A look, not a fix: you change nothing but your notes.
-Files you own: `docs/worker-notes/a-looks.md`.
+Goal: the replays and last notes that changed are seen on a phone for the first time, in the real game. A look, not a fix, except point 4.
+Files you own: `docs/worker-notes/a-looks.md`, and for point 4 only `systems-metro/game/styles/{ui,card}.css`.
 Read: `docs/worker-notes/c-cause-play.md` (the form of its tables, and its heading for lines 9 and 10), `docs/worker-notes/a-clean.md` (how to repeat cases and print answers). `systems-metro/data` and `content/` give the rule behind each ruling.
 
 Run `node systems-metro/tools/build.mjs` once and serve the game. Two sizes: 390x844 and 360x640 (the small one is the hard case). `?seed=1` and a prepared save are fine; answer with the template's own controls, not with the hook. A right and a wrong answer in every step, the wrong one being what a player with the usual wrong belief would give.
@@ -9,6 +9,7 @@ Second round, on `main` f7d2c64. Lead D fixed replays that contradicted their ve
 1. L08-S06 (too few nodes no longer ticks "Still up"; the word is "nodes" everywhere), L08-S03 (the third event waits for both comparisons), L09-S05 (pools over the total get no mark, the last line gives the reason). For every mark in the replay (tick, cross, badge, "Still up"): does it agree with the caption of the same moment, with the ruling, and with what you work out by hand?
 2. These cause steps: L04-S04 ttl-fresh-cause, L04-S06 evict-compare-cause, L04-S08 stampede-guard-cause, L09-S02 timeout-cut-cause, L10-S03 error-budget-cause, L10-S05 alert-timer-cause. After a wrong answer the replay's last note names the goal that failed. Is it the goal your answer really failed? If two failed, what does it say? Does it agree with the ruling?
 3. L03-S03 (caption and badge count at the same moment), L02-S04 (says where the row ended up), L07-S05 (shows why the pay message is safe): is each now clear and true?
+4. Do this first; it is a fix. At 360x640 the ruling text is a box 46 px high, about two lines (your first round's worst finding). On short phones (`@media (max-width: 799px) and (max-height: 700px)`) give the ruling more: a taller sheet (`.sm-ui-play-side` 40%, `.sm-ruling` 46dvh now), no picture, a smaller verdict, Retry or Next beside something instead of a row of its own, whatever costs least. Aim: the outcome sentences whole on the screen without a scroll in at least the cause steps of this list, a scroll box of 120 px or more elsewhere, and the player's answer still partly in view above. 390x844 must look exactly as before. Rulings may differ in length: check the shortest and the longest.
 A mark that still contradicts its ruling holds up the owner's next gate: put it in the first line of your notes and of your report.
 In your notes add a heading "Second look" under the first round, never over it: first one line, "blocks play: yes or no, where". Then three tables, worst first: lead D (wording, truth), lead B (template), lead A (shell). Columns: station and step, size, what you saw, case, weight (blocks, confusing, small). Then the list of what was right.
 Put `game/content/`, `game/sw.js` and `game/art/index.json` back with `git checkout --` at the end.
