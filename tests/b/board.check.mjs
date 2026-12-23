@@ -282,3 +282,55 @@ test('screenshots', { skip: !process.env.SHOTS }, async () => {
     await card.page.close();
   }
 });
+
+// A hub with copies (the diagram of quorum-pick-cause) and chains: every name is drawn whole, at any count.
+test('a name of up to 12 characters is whole in its node, with 3 to 7 nodes', async () => {
+  const fixture = JSON.parse(readFileSync(new URL('./views/quorum-copies.diagram.json', import.meta.url), 'utf8'));
+  const [hub, ...copies] = fixture.nodes;
+  const star = (n, name, copyName) => {
+    const nodes = [{ ...hub, label: name }, ...Array.from({ length: n - 1 }, (_, i) => ({
+      id: `c${i + 1}`, piece: 'replica', label: copyName ?? copies[i % copies.length].label,
+    }))];
+    return { nodes, links: nodes.slice(1).map((x) => ({ from: hub.id, to: x.id })) };
+  };
+  const chain = (n, name) => ({ chain: true, nodes: Array.from({ length: n }, (_, i) => ({ id: `n${i}`, piece: 'service', label: name })) });
+  const { page, errors } = await open({ width: 1280, height: 800 });
+  const faults = [];
+  // the board areas these screens give at 358, 390 and 1280 px
+  for (const size of [[326, 180], [326, 300], [358, 256], [358, 360], [390, 420], [1248, 374]]) {
+    for (let n = 3; n <= 7; n++) {
+      for (const [what, diagram] of [['hub', star(n, hub.label)], ['wide hub', star(n, 'Recommenders')], ['all long', star(n, 'Notification', 'Notification')], ['chain', chain(n, 'Coordinator')]]) {
+        await mount(page, diagram, { interactive: true }, size);
+        const found = await page.evaluate(() => {
+          const nodes = [...window.host.querySelectorAll('.sm-board-node')].map((el) => [el, el.getBoundingClientRect()]);
+          const out = [];
+          nodes.forEach(([el, r], i) => {
+            const label = el.querySelector('.sm-board-label');
+            const l = label.getBoundingClientRect();
+            if (label.scrollWidth > label.clientWidth || label.scrollHeight > label.clientHeight + 1 || l.left < r.left || l.right > r.right) out.push(`"${label.textContent}" is cut`);
+            if (parseFloat(getComputedStyle(label).fontSize) < 12) out.push('text under 12 px');
+            if (nodes.slice(i + 1).some(([, s]) => r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top)) out.push('two nodes overlap');
+          });
+          // no link runs through a node
+          const frame = window.host.querySelector('.sm-board').getBoundingClientRect();
+          for (const path of window.host.querySelectorAll('path.sm-board-link')) {
+            for (let at = 0; at <= path.getTotalLength(); at += 2) {
+              const p = path.getPointAtLength(at);
+              if (nodes.some(([, r]) => p.x > r.left - frame.left + 3 && p.x < r.right - frame.left - 3 && p.y > r.top - frame.top + 3 && p.y < r.bottom - frame.top - 3)) {
+                out.push('a link goes through a node');
+                break;
+              }
+            }
+          }
+          window.board.destroy();
+          window.host.remove();
+          return [...new Set(out)];
+        });
+        if (found.length) faults.push(`${size.join('x')} ${n} ${what}: ${found.join(', ')}`);
+      }
+    }
+  }
+  assert.deepEqual(faults, []);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

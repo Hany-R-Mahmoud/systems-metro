@@ -113,9 +113,9 @@ function fit(cells, orientation, width, height, gap, extra, clear, word) {
   const cw = Math.min(width / nx, 200);
   const ch = Math.min(height / ny, 170);
   // the longest word of a name gets its room out of the gap, so no name breaks inside a word
-  const w = Math.floor(clamp(Math.max(cw - gap, Math.min(word, cw - Math.max(12, clear))), MIN, MAX_W));
+  const w = Math.floor(clamp(Math.max(cw - gap, Math.min(word, cw - Math.max(10, clear))), MIN, MAX_W));
   const h = Math.floor(clamp(ch - Math.max(32, clear), MIN, MAX_H)) + extra;
-  return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 12 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
+  return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 10 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
 }
 
 function arrange(d, width, height, only, clear, word) {
@@ -152,8 +152,7 @@ function arrange(d, width, height, only, clear, word) {
     }
   }
   // Rows that snake back and forth, keeping neighbours in `list` next to each other.
-  const snake = (orientation, list) => {
-    const cols = Math.ceil(Math.sqrt(list.length));
+  const snake = (orientation, list, cols = Math.ceil(Math.sqrt(list.length))) => {
     return make(orientation, (n) => {
       const i = list.indexOf(n.id);
       const row = Math.floor(i / cols);
@@ -171,6 +170,15 @@ function arrange(d, width, height, only, clear, word) {
     for (const o of order) options.push(snake(o, list));
   }
 
+  // a name is drawn whole: where the arrangements above are too tight for the longest word, try every grid
+  const whole = (o) => o.w >= word - 2;
+  if (word && !d.nodes[0].at) {
+    const tried = options.length ? options.filter((o) => o.fits) : [snake(only ?? (tall ? 'column' : 'row'), sorted)];
+    if (!tried.some(whole)) {
+      for (const o of order) for (let cols = 2; cols < sorted.length; cols++) options.push(snake(o, sorted, cols));
+    }
+  }
+
   // a zone frame must not take in nodes that are not its own
   const intruders = (o) => d.zones.reduce((sum, z) => {
     const xs = z.nodes.map((id) => o.cells[id][0]);
@@ -181,7 +189,8 @@ function arrange(d, width, height, only, clear, word) {
   // turning against the shape of the space has to buy clearly bigger nodes
   const score = (o) => 2 * o.w + o.h + (o.orientation === order[0] ? 40 : 0);
   const least = Math.min(...options.filter((o) => o.fits).map(intruders));
-  const fitting = options.filter((o) => o.fits && intruders(o) === least);
+  let fitting = options.filter((o) => o.fits && intruders(o) === least);
+  if (fitting.some(whole)) fitting = fitting.filter(whole);
   const best = fitting.find((o) => o.roomy) ?? fitting.sort((a, b) => score(b) - score(a))[0];
   if (best) return best;
 
@@ -348,23 +357,30 @@ function trim(points, r) {
   return points;
 }
 
-function route(link, nodes, w, h, used, width, height) {
+function route(link, nodes, w, h, used, width, height, side) {
   const a = nodes[link.from];
   const b = nodes[link.to];
-  const blocked = Object.keys(nodes).filter((id) => id !== link.from && id !== link.to).map((id) => rect(nodes[id], w, h, 5));
   const foreign = used.filter((q) => q.from !== link.from && q.to !== link.to && q.from !== link.to && q.to !== link.from);
   const cost = (points) => {
     const crowded = samples(points).filter((p) => foreign.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 5
       && Math.abs(q.dx * p.dy - q.dy * p.dx) < 0.2)).length;
     return crowded * 10 + points.length;
   };
-  const clear = simpleRoutes(a, b)
-    .filter((pts) => !blocked.some((r) => pts.slice(1).some((p, i) => hits(pts[i], p, r))))
-    .sort((p, q) => cost(p) - cost(q));
-  if (clear.length && cost(clear[0]) < 30) return clear[0];
   const goal = rect(b, w / 2, h / 2);
+  let straight;
+  // 10 px from boxes it doesn't belong to (plus the room a twin needs beside it), 5 px where no way allows that
+  for (const pad of [10 + side, 5]) {
+    const blocked = Object.keys(nodes).filter((id) => id !== link.from && id !== link.to).map((id) => rect(nodes[id], w, h, pad));
+    const clear = simpleRoutes(a, b)
+      .filter((pts) => !blocked.some((r) => pts.slice(1).some((p, i) => hits(pts[i], p, r))))
+      .sort((p, q) => cost(p) - cost(q));
+    if (clear.length && cost(clear[0]) < 30) return clear[0];
+    const found = search(a, goal, blocked, used, width, height);
+    if (found) return found;
+    straight ??= clear[0];
+  }
   // shortcut: with no way round (boxes touching) the link goes straight, only in a box too small for the diagram.
-  return search(a, goal, blocked, used, width, height) ?? clear[0] ?? simpleRoutes(a, b)[0];
+  return straight ?? simpleRoutes(a, b)[0];
 }
 
 // A free spot on the link for its label: off nodes and other labels, then off other links.
@@ -435,7 +451,7 @@ export function layout(diagram, { width, height, extra = [], orientation: only, 
     const twins = wanted.filter((o) => pair(o) === key);
     let base = routed.get(key);
     if (!base) {
-      base = { from: l.from, points: route(l, nodes, w, h, used, width, height) };
+      base = { from: l.from, points: route(l, nodes, w, h, used, width, height, (twins.length - 1) * 5) };
       routed.set(key, base);
     }
     const line = base.from === l.from ? base.points : [...base.points].reverse();
