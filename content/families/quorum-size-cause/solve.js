@@ -24,7 +24,16 @@ export function judge(c, answer) {
   if (!valid) return { correct: false };
   const survives = elects(c, n, votes);
   const oneLeader = 2 * votes > n;
-  return { correct: survives && oneLeader && n === fewest(c), survives, oneLeader, fewest: n === fewest(c) };
+  const least = n === fewest(c);
+  const up = Math.max(n - lost(c, n), 0);
+  let terms = 'No term can have two leaders.';
+  if (!oneLeader) terms = `With ${votes} of ${n} votes, two candidates can both lead one term.`;
+  else if (survives && !least) terms = `It works, but fewer than ${n} machines can do it too.`;
+  const notes = [
+    `${up} ${up === 1 ? 'machine' : 'machines'} left, ${votes} ${votes === 1 ? 'vote' : 'votes'} to lead: ${survives ? 'a leader is elected' : 'no leader'}.`,
+    terms,
+  ];
+  return { correct: survives && oneLeader && least, survives, oneLeader, fewest: least, notes };
 }
 
 export function solve(c) {
