@@ -1,0 +1,53 @@
+{
+  "family": "sort-five",
+  "template": "sort",
+  "view": {
+    "facts": [{ "label": "Call limit", "value": "10 a second" }],
+    "bins": [
+      { "id": "edge", "label": "Answer from edge storage", "piece": "cdn" },
+      { "id": "store", "label": "Read from the main store", "piece": "database" },
+      { "id": "queue", "label": "Hold in the waiting line", "piece": "queue" },
+      { "id": "worker", "label": "Send to a worker process", "piece": "worker" },
+      { "id": "refuse", "label": "Refuse with a busy reply", "piece": "gateway" }
+    ],
+    "parts": [
+      {
+        "label": "Before",
+        "items": [
+          { "id": "home", "label": "Show the home page", "piece": "client" },
+          { "id": "photo", "label": "Open a photo again", "piece": "client" },
+          { "id": "orders", "label": "Load my order list", "piece": "client" },
+          { "id": "chart", "label": "Make a sales chart", "piece": "monitor" },
+          { "id": "bill", "label": "Send the bill mail", "piece": "service" },
+          { "id": "video", "label": "Resize a new video", "piece": "worker" },
+          { "id": "limit", "label": "Call past my limit", "piece": "gateway" },
+          { "id": "seat", "label": "Check seat is free", "piece": "lock" }
+        ]
+      },
+      {
+        "label": "After",
+        "items": [
+          { "id": "price", "label": "Read a fresh price" },
+          { "id": "logo", "label": "Fetch the app logo" },
+          { "id": "comment", "label": "Save a new comment" },
+          { "id": "taps", "label": "Count all the taps" },
+          { "id": "file", "label": "Shrink an old file" },
+          { "id": "code", "label": "Text the sign code" },
+          { "id": "burst", "label": "Ten calls a second" },
+          { "id": "ticket", "label": "Pay for one ticket" }
+        ]
+      }
+    ],
+    "expect": { "parts": "$solved.parts" }
+  },
+  "cases": [{ "id": "rush", "ask": "Traffic has tripled. Send each request to the right place, once before the change and once after it, please." }],
+  "expected": [
+    {
+      "id": "rush",
+      "parts": [
+        { "home": "edge", "photo": "edge", "orders": "store", "chart": "worker", "bill": "queue", "video": "worker", "limit": "refuse", "seat": "store" },
+        { "price": "store", "logo": "edge", "comment": "queue", "taps": "queue", "file": "worker", "code": "queue", "burst": "refuse", "ticket": "store" }
+      ]
+    }
+  ]
+}
