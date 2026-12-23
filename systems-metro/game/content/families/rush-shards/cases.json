@@ -1,0 +1,231 @@
+{
+ "family": "rush-shards",
+ "replay": "A seed changes the ordinary load, the hot key's reads and writes, shard capacity and cost, read and merge time, targets and build.",
+ "model": "See docs/model-extensions.md, shards. Ordinary keys spread evenly.",
+ "cases": [
+  {
+   "id": "shards-four-parts",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 100,
+     "writesPerSecond": 1800
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 800
+    }
+   },
+   "build": {
+    "shards": 8,
+    "hotParts": 4
+   }
+  },
+  {
+   "id": "shards-whole-key",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 100,
+     "writesPerSecond": 1800
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 800
+    }
+   },
+   "build": {
+    "shards": 8,
+    "hotParts": 1
+   }
+  },
+  {
+   "id": "shards-five-parts",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 100,
+     "writesPerSecond": 1800
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 800
+    }
+   },
+   "build": {
+    "shards": 8,
+    "hotParts": 5
+   }
+  },
+  {
+   "id": "shards-eight-parts",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 100,
+     "writesPerSecond": 1800
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 800
+    }
+   },
+   "build": {
+    "shards": 8,
+    "hotParts": 8
+   }
+  },
+  {
+   "id": "shards-two-more",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 100,
+     "writesPerSecond": 1800
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 800
+    }
+   },
+   "build": {
+    "shards": 10,
+    "hotParts": 5
+   }
+  },
+  {
+   "id": "shards-reads-split",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 500,
+     "writesPerSecond": 100
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 1000
+    }
+   },
+   "build": {
+    "shards": 8,
+    "hotParts": 5
+   }
+  },
+  {
+   "id": "shards-reads-whole",
+   "tag": "rush-shards",
+   "rules": [
+    "K1305",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "shards",
+    "ordinaryRps": 4000,
+    "hot": {
+     "readsPerSecond": 500,
+     "writesPerSecond": 100
+    },
+    "shard": {
+     "capacityRps": 1000,
+     "unitCost": 100
+    },
+    "readMs": 10,
+    "gatherMs": 2,
+    "targets": {
+     "hotReadMs": 20,
+     "budget": 1000
+    }
+   },
+   "build": {
+    "shards": 10,
+    "hotParts": 1
+   }
+  }
+ ]
+}

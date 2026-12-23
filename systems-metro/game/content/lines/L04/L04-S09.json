@@ -1,0 +1,70 @@
+{
+  "id": "L04-S09",
+  "card": {
+    "points": [
+      "The system must answer every request quickly, stay up and stay within its budget.",
+      "A cache takes read load off the database, so fewer database nodes have to carry the reads.",
+      "Database reads are the request rate times the share the cache misses.",
+      "Too few nodes overload the database or risk an outage, while spare nodes and a cache cost money.",
+      "This simplified model covers reads only and does not count what happens if the cache itself fails.",
+      "The uptime figure counts a tier as up while one node runs, even if that node could not carry the whole load."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App servers"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "request"
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "read"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "miss"
+        }
+      ]
+    },
+    "rules": [
+      "K7",
+      "K8",
+      "K9",
+      "K10",
+      "K11",
+      "K12"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-hour",
+      "tag": "rush-hour",
+      "required": true,
+      "first": "rush-cache-one-db"
+    }
+  ]
+}

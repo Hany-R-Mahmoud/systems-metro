@@ -1,0 +1,176 @@
+{
+  "family": "rush-files",
+  "template": "build",
+  "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+  ],
+  "replay": "A seed changes the data size, loss chance, traffic, part sizes, prices, targets and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      {
+        "label": "Files held",
+        "path": "$.scenario.storedTB",
+        "unit": "TB"
+      },
+      {
+        "label": "Download traffic",
+        "path": "$.scenario.downloadGbps",
+        "unit": "Gbps"
+      }
+    ],
+    "parts": [
+      {
+        "id": "copies",
+        "label": "Copies of each file",
+        "piece": "store",
+        "kind": "count",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "cost": null,
+        "stats": [
+          {
+            "label": "Cost per TB held",
+            "path": "$.scenario.storage.unitCost",
+            "unit": "cost"
+          },
+          {
+            "label": "Yearly loss per copy",
+            "path": "$.scenario.copyLoss",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "originServers",
+        "label": "Origin servers",
+        "piece": "service",
+        "kind": "count",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.origin.unitCost",
+        "stats": [
+          {
+            "label": "Each sends",
+            "path": "$.scenario.origin.gbps",
+            "unit": "Gbps"
+          },
+          {
+            "label": "Read time",
+            "path": "$.scenario.origin.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "edge",
+        "label": "Edge cache",
+        "piece": "cdn",
+        "kind": "toggle",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "cost": "$.scenario.edge.unitCost",
+        "stats": [
+          {
+            "label": "Hit ratio",
+            "path": "$.scenario.edge.hitRatio",
+            "unit": ""
+          },
+          {
+            "label": "Read time",
+            "path": "$.scenario.edge.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "keep": {
+        "label": "Chance a file survives",
+        "unit": "",
+        "fail": "Files are too easy to lose: the chance of keeping any one file is {actual}, target {limit}."
+      },
+      "origin": {
+        "label": "Origin bandwidth",
+        "unit": "Gbps",
+        "fail": "The origin is swamped: it can send {actual} Gbps and is asked for {limit} Gbps."
+      },
+      "latency": {
+        "label": "Mean read time",
+        "unit": "ms",
+        "fail": "Reads are too slow: the mean is {actual} ms and the target is {limit} ms."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Readers",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "edge",
+          "piece": "cdn",
+          "label": "Edge cache",
+          "at": [
+            1,
+            0
+          ],
+          "part": "edge"
+        },
+        {
+          "id": "origin",
+          "piece": "service",
+          "label": "Origin",
+          "at": [
+            2,
+            0
+          ],
+          "part": "originServers"
+        },
+        {
+          "id": "store",
+          "piece": "store",
+          "label": "File copies",
+          "at": [
+            3,
+            0
+          ],
+          "part": "copies"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "edge",
+          "label": "read"
+        },
+        {
+          "from": "edge",
+          "to": "origin",
+          "label": "miss"
+        },
+        {
+          "from": "origin",
+          "to": "store",
+          "label": "file"
+        }
+      ]
+    }
+  }
+}

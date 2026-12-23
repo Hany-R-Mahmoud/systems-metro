@@ -1,0 +1,77 @@
+{
+  "id": "L13-S06",
+  "card": {
+    "points": [
+      "The system must hold large files without losing them and send them to readers quickly, within a budget.",
+      "Every extra copy makes losing a file much less likely, and every copy is paid for in full.",
+      "A file is lost only when all its copies are lost, so multiply one copy's loss chance once per copy.",
+      "An edge cache near readers cuts the wait and the origin's traffic, but it is not always worth its price.",
+      "This simplified model assumes copies fail on their own and are not repaired during the year."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "reader",
+          "piece": "client",
+          "label": "Readers"
+        },
+        {
+          "id": "edge",
+          "piece": "cdn",
+          "label": "Edge cache"
+        },
+        {
+          "id": "origin",
+          "piece": "service",
+          "label": "Origin"
+        },
+        {
+          "id": "first",
+          "piece": "store",
+          "label": "Copy 1"
+        },
+        {
+          "id": "second",
+          "piece": "store",
+          "label": "Copy 2"
+        }
+      ],
+      "links": [
+        {
+          "from": "reader",
+          "to": "edge",
+          "label": "read"
+        },
+        {
+          "from": "edge",
+          "to": "origin",
+          "label": "miss"
+        },
+        {
+          "from": "origin",
+          "to": "first",
+          "label": "file"
+        },
+        {
+          "from": "origin",
+          "to": "second",
+          "label": "file"
+        }
+      ]
+    },
+    "rules": [
+      "K1314",
+      "K1315",
+      "K1316",
+      "K1319"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-files",
+      "tag": "rush-files",
+      "required": true,
+      "first": "files-two-copies"
+    }
+  ]
+}

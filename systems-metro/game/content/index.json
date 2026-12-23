@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "2888c087ff549268",
+ "version": "1150f077221a46b2",
  "model": {
   "label": "Simplified model"
  },
@@ -57,7 +57,7 @@
       "id": "L01-S06",
       "title": "HTTP/1.1, HTTP/2, HTTP/3",
       "play": "workshop",
-      "goal": "Sort what each HTTP version changed about connections and streams."
+      "goal": "Find which files one lost packet holds back under each HTTP version."
      },
      {
       "id": "L01-S07",
@@ -75,7 +75,7 @@
       "id": "L01-S09",
       "title": "Opening a URL, end to end",
       "play": "journey",
-      "goal": "Walk one request from the address bar to the rendered page."
+      "goal": "Walk one request from the address bar until the browser has the page."
      }
     ]
    },
@@ -223,9 +223,9 @@
      },
      {
       "id": "L04-S02",
-      "title": "Cache-aside read path",
+      "title": "Cache-aside and write-through",
       "play": "journey",
-      "goal": "Order the steps of a read on a hit and on a miss."
+      "goal": "Order the steps of reads, on a hit and on a miss, and of updates."
      },
      {
       "id": "L04-S03",
@@ -255,13 +255,13 @@
       "id": "L04-S07",
       "title": "Invalidation on update",
       "play": "journey",
-      "goal": "Order the steps of an update so readers don't see old data for long."
+      "goal": "Order what happens when a reader overlaps an update."
      },
      {
       "id": "L04-S08",
       "title": "Stampede and its guards",
       "play": "workshop",
-      "goal": "Stop many misses for one key from hitting the store at once."
+      "goal": "Count the reads, waits and old answers one burst causes under each guard."
      },
      {
       "id": "L04-S09",
@@ -831,7 +831,225 @@
    }
   ]
  },
- "stations": {},
+ "stations": {
+  "L01-S01": [
+   {
+    "family": "dns-lookup",
+    "tag": "dns-lookup",
+    "required": true
+   }
+  ],
+  "L01-S02": [
+   {
+    "family": "wrap-layers",
+    "tag": "wrap-layers",
+    "required": true
+   }
+  ],
+  "L01-S03": [
+   {
+    "family": "tcp-exchange",
+    "tag": "tcp-exchange",
+    "required": true
+   }
+  ],
+  "L01-S04": [
+   {
+    "family": "transport-pick",
+    "tag": "transport-pick",
+    "required": true
+   }
+  ],
+  "L01-S05": [
+   {
+    "family": "http-message",
+    "tag": "http-message",
+    "required": true
+   }
+  ],
+  "L01-S06": [
+   {
+    "family": "loss-stall",
+    "tag": "loss-stall",
+    "required": true
+   }
+  ],
+  "L01-S07": [
+   {
+    "family": "tls-flight",
+    "tag": "tls-flight",
+    "required": true
+   }
+  ],
+  "L01-S08": [
+   {
+    "family": "push-channel",
+    "tag": "push-channel",
+    "required": true
+   }
+  ],
+  "L01-S09": [
+   {
+    "family": "page-load",
+    "tag": "page-load",
+    "required": true
+   }
+  ],
+  "L03-S09": [
+   {
+    "family": "rush-fleet",
+    "tag": "rush-fleet",
+    "required": true
+   }
+  ],
+  "L04-S01": [
+   {
+    "family": "cache-place",
+    "tag": "cache-place",
+    "required": true
+   }
+  ],
+  "L04-S02": [
+   {
+    "family": "cache-aside",
+    "tag": "cache-aside",
+    "required": true
+   }
+  ],
+  "L04-S03": [
+   {
+    "family": "write-outcome",
+    "tag": "write-outcome",
+    "required": true
+   }
+  ],
+  "L04-S04": [
+   {
+    "family": "ttl-fresh",
+    "tag": "ttl-fresh",
+    "required": true
+   }
+  ],
+  "L04-S05": [
+   {
+    "family": "lru-evict",
+    "tag": "lru-evict",
+    "required": true
+   }
+  ],
+  "L04-S06": [
+   {
+    "family": "evict-compare",
+    "tag": "evict-compare",
+    "required": true
+   }
+  ],
+  "L04-S07": [
+   {
+    "family": "update-race",
+    "tag": "update-race",
+    "required": true
+   }
+  ],
+  "L04-S08": [
+   {
+    "family": "stampede-guard",
+    "tag": "stampede-guard",
+    "required": true
+   }
+  ],
+  "L04-S09": [
+   {
+    "family": "rush-hour",
+    "tag": "rush-hour",
+    "required": true
+   }
+  ],
+  "L05-S09": [
+   {
+    "family": "rush-pool",
+    "tag": "rush-pool",
+    "required": true
+   }
+  ],
+  "L06-S09": [
+   {
+    "family": "rush-shards",
+    "tag": "rush-shards",
+    "required": true
+   }
+  ],
+  "L07-S09": [
+   {
+    "family": "rush-burst",
+    "tag": "rush-burst",
+    "required": true
+   }
+  ],
+  "L09-S09": [
+   {
+    "family": "rush-zones",
+    "tag": "rush-zones",
+    "required": true
+   }
+  ],
+  "L13-S01": [
+   {
+    "family": "rush-shortener",
+    "tag": "rush-shortener",
+    "required": true
+   }
+  ],
+  "L13-S02": [
+   {
+    "family": "rush-limiter",
+    "tag": "rush-limiter",
+    "required": true
+   }
+  ],
+  "L13-S03": [
+   {
+    "family": "rush-feed",
+    "tag": "rush-feed",
+    "required": true
+   }
+  ],
+  "L13-S04": [
+   {
+    "family": "rush-chat",
+    "tag": "rush-chat",
+    "required": true
+   }
+  ],
+  "L13-S05": [
+   {
+    "family": "rush-notify",
+    "tag": "rush-notify",
+    "required": true
+   }
+  ],
+  "L13-S06": [
+   {
+    "family": "rush-files",
+    "tag": "rush-files",
+    "required": true
+   }
+  ],
+  "L13-S07": [
+   {
+    "family": "rush-complete",
+    "tag": "rush-complete",
+    "required": true
+   }
+  ],
+  "L13-S08": [
+   {
+    "family": "rush-video",
+    "tag": "rush-video",
+    "required": true
+   }
+  ]
+ },
  "families": {
   "availability": {
    "template": "dial",
@@ -845,10 +1063,88 @@
     "cache-aside"
    ]
   },
+  "cache-place": {
+   "template": "place",
+   "tags": [
+    "cache-place"
+   ]
+  },
+  "dns-lookup": {
+   "template": "trace",
+   "tags": [
+    "dns-lookup"
+   ]
+  },
+  "evict-compare": {
+   "template": "sort",
+   "tags": [
+    "evict-compare"
+   ]
+  },
+  "http-message": {
+   "template": "order",
+   "tags": [
+    "http-message"
+   ]
+  },
+  "loss-stall": {
+   "template": "mark",
+   "tags": [
+    "loss-stall"
+   ]
+  },
   "lru-evict": {
    "template": "mark",
    "tags": [
     "lru-evict"
+   ]
+  },
+  "page-load": {
+   "template": "trace",
+   "tags": [
+    "page-load"
+   ]
+  },
+  "push-channel": {
+   "template": "sort",
+   "tags": [
+    "push-channel"
+   ]
+  },
+  "rush-burst": {
+   "template": "build",
+   "tags": [
+    "rush-burst"
+   ]
+  },
+  "rush-chat": {
+   "template": "build",
+   "tags": [
+    "rush-chat"
+   ]
+  },
+  "rush-complete": {
+   "template": "build",
+   "tags": [
+    "rush-complete"
+   ]
+  },
+  "rush-feed": {
+   "template": "build",
+   "tags": [
+    "rush-feed"
+   ]
+  },
+  "rush-files": {
+   "template": "build",
+   "tags": [
+    "rush-files"
+   ]
+  },
+  "rush-fleet": {
+   "template": "build",
+   "tags": [
+    "rush-fleet"
    ]
   },
   "rush-hour": {
@@ -857,18 +1153,132 @@
     "rush-hour"
    ]
   },
+  "rush-limiter": {
+   "template": "build",
+   "tags": [
+    "rush-limiter"
+   ]
+  },
+  "rush-notify": {
+   "template": "build",
+   "tags": [
+    "rush-notify"
+   ]
+  },
+  "rush-pool": {
+   "template": "build",
+   "tags": [
+    "rush-pool"
+   ]
+  },
+  "rush-shards": {
+   "template": "build",
+   "tags": [
+    "rush-shards"
+   ]
+  },
+  "rush-shortener": {
+   "template": "build",
+   "tags": [
+    "rush-shortener"
+   ]
+  },
+  "rush-video": {
+   "template": "build",
+   "tags": [
+    "rush-video"
+   ]
+  },
+  "rush-zones": {
+   "template": "build",
+   "tags": [
+    "rush-zones"
+   ]
+  },
+  "stampede-guard": {
+   "template": "dial",
+   "tags": [
+    "stampede-guard"
+   ]
+  },
+  "tcp-exchange": {
+   "template": "order",
+   "tags": [
+    "tcp-exchange"
+   ]
+  },
+  "tls-flight": {
+   "template": "order",
+   "tags": [
+    "tls-flight"
+   ]
+  },
+  "transport-pick": {
+   "template": "sort",
+   "tags": [
+    "transport-pick"
+   ]
+  },
   "ttl-fresh": {
    "template": "mark",
    "tags": [
     "ttl-fresh"
+   ]
+  },
+  "update-race": {
+   "template": "order",
+   "tags": [
+    "update-race"
+   ]
+  },
+  "wrap-layers": {
+   "template": "order",
+   "tags": [
+    "wrap-layers"
+   ]
+  },
+  "write-outcome": {
+   "template": "sort",
+   "tags": [
+    "write-outcome"
    ]
   }
  },
  "rules": {
   "K1": "knowledge/gold.json",
   "K10": "knowledge/gold.json",
+  "K101": "knowledge/L01.json",
+  "K102": "knowledge/L01.json",
+  "K103": "knowledge/L01.json",
+  "K104": "knowledge/L01.json",
+  "K105": "knowledge/L01.json",
+  "K106": "knowledge/L01.json",
+  "K107": "knowledge/L01.json",
+  "K108": "knowledge/L01.json",
+  "K109": "knowledge/L01.json",
   "K11": "knowledge/gold.json",
+  "K110": "knowledge/L01.json",
+  "K111": "knowledge/L01.json",
+  "K112": "knowledge/L01.json",
+  "K113": "knowledge/L01.json",
+  "K114": "knowledge/L01.json",
+  "K115": "knowledge/L01.json",
+  "K116": "knowledge/L01.json",
+  "K117": "knowledge/L01.json",
+  "K118": "knowledge/L01.json",
+  "K119": "knowledge/L01.json",
   "K12": "knowledge/gold.json",
+  "K120": "knowledge/L01.json",
+  "K121": "knowledge/L01.json",
+  "K122": "knowledge/L01.json",
+  "K123": "knowledge/L01.json",
+  "K124": "knowledge/L01.json",
+  "K125": "knowledge/L01.json",
+  "K126": "knowledge/L01.json",
+  "K127": "knowledge/L01.json",
+  "K128": "knowledge/L01.json",
+  "K129": "knowledge/L01.json",
+  "K130": "knowledge/L01.json",
   "K1301": "knowledge/L13.json",
   "K1302": "knowledge/L13.json",
   "K1303": "knowledge/L13.json",
@@ -878,6 +1288,7 @@
   "K1307": "knowledge/L13.json",
   "K1308": "knowledge/L13.json",
   "K1309": "knowledge/L13.json",
+  "K131": "knowledge/L01.json",
   "K1310": "knowledge/L13.json",
   "K1311": "knowledge/L13.json",
   "K1312": "knowledge/L13.json",
@@ -888,10 +1299,27 @@
   "K1317": "knowledge/L13.json",
   "K1318": "knowledge/L13.json",
   "K1319": "knowledge/L13.json",
+  "K132": "knowledge/L01.json",
   "K1320": "knowledge/L13.json",
   "K2": "knowledge/gold.json",
   "K3": "knowledge/gold.json",
   "K4": "knowledge/gold.json",
+  "K401": "knowledge/L04.json",
+  "K402": "knowledge/L04.json",
+  "K403": "knowledge/L04.json",
+  "K404": "knowledge/L04.json",
+  "K405": "knowledge/L04.json",
+  "K406": "knowledge/L04.json",
+  "K407": "knowledge/L04.json",
+  "K408": "knowledge/L04.json",
+  "K409": "knowledge/L04.json",
+  "K410": "knowledge/L04.json",
+  "K411": "knowledge/L04.json",
+  "K412": "knowledge/L04.json",
+  "K413": "knowledge/L04.json",
+  "K414": "knowledge/L04.json",
+  "K415": "knowledge/L04.json",
+  "K416": "knowledge/L04.json",
   "K5": "knowledge/gold.json",
   "K6": "knowledge/gold.json",
   "K7": "knowledge/gold.json",
@@ -901,9 +1329,30 @@
  "sources": {
   "aws-elasticache-strategies": "knowledge/gold.json",
   "aws-wa-availability": "knowledge/gold.json",
-  "azure-cache-aside": "knowledge/gold.json",
+  "azure-cache-aside": "knowledge/L04.json",
+  "cloudfront-delivery": "knowledge/L04.json",
+  "coherence-caching": "knowledge/L04.json",
+  "fast24-kosmo": "knowledge/L04.json",
+  "flashcache-guide": "knowledge/L04.json",
+  "nginx-proxy-cache": "knowledge/L04.json",
+  "nsdi13-memcache": "knowledge/L04.json",
   "redis-eviction": "knowledge/gold.json",
-  "rfc9111": "knowledge/gold.json",
-  "systems-metro-model": "knowledge/L13.json"
+  "rfc1034": "knowledge/L01.json",
+  "rfc1122": "knowledge/L01.json",
+  "rfc5861": "knowledge/L04.json",
+  "rfc6202": "knowledge/L01.json",
+  "rfc6455": "knowledge/L01.json",
+  "rfc791": "knowledge/L01.json",
+  "rfc8085": "knowledge/L01.json",
+  "rfc8446": "knowledge/L01.json",
+  "rfc9110": "knowledge/L01.json",
+  "rfc9111": "knowledge/L04.json",
+  "rfc9111-serving": "knowledge/L01.json",
+  "rfc9112": "knowledge/L01.json",
+  "rfc9114": "knowledge/L01.json",
+  "rfc9293": "knowledge/L01.json",
+  "systems-metro-model": "knowledge/L13.json",
+  "whatwg-links": "knowledge/L01.json",
+  "whatwg-sse": "knowledge/L01.json"
  }
 }

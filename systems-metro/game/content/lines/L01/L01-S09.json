@@ -1,0 +1,80 @@
+{
+ "id": "L01-S09",
+ "card": {
+  "points": [
+   "Opening one address can take several trips. Stored copies and open connections can remove some of them.",
+   "A stored copy is fresh while its age is below its lifetime. Then it is used and nothing more is asked.",
+   "A CDN node uses the same test on its own copy before it asks the web server.",
+   "To reach a server the browser needs its address, from a record still within its TTL or from a resolver.",
+   "A new HTTPS connection needs TCP and TLS setup (QUIC does both together). An open one is reused.",
+   "The page names more files, such as style sheets. A copy whose age just reached its limit is no longer fresh."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "br",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "bc",
+     "piece": "cache",
+     "label": "Browser cache"
+    },
+    {
+     "id": "dns",
+     "piece": "dns",
+     "label": "Resolver"
+    },
+    {
+     "id": "cdn",
+     "piece": "cdn",
+     "label": "CDN"
+    },
+    {
+     "id": "web",
+     "piece": "service",
+     "label": "Web server"
+    }
+   ],
+   "links": [
+    {
+     "from": "br",
+     "to": "bc",
+     "label": "look first"
+    },
+    {
+     "from": "br",
+     "to": "dns",
+     "label": "address?"
+    },
+    {
+     "from": "br",
+     "to": "cdn",
+     "label": "request"
+    },
+    {
+     "from": "cdn",
+     "to": "web",
+     "label": "if not fresh"
+    }
+   ]
+  },
+  "rules": [
+   "K5",
+   "K101",
+   "K103",
+   "K121",
+   "K130",
+   "K131",
+   "K132"
+  ]
+ },
+ "steps": [
+  {
+   "family": "page-load",
+   "tag": "page-load",
+   "required": true
+  }
+ ]
+}
