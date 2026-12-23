@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // node tests/d/check.mjs [--line L04] [--family lru-evict] [--seeds 200]  (docs/plan-d.md section 6)
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -289,9 +290,17 @@ function runOracle(family, cases, asked = []) {
   const where = rel(file);
   if (!check(existsSync(file), where, 'missing file')) return null;
   try {
-    const out = execFileSync('python3', [file], {
-      input: JSON.stringify({ cases, answers: asked }), timeout: 180000, maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'],
-    });
+    // Input comes from a file: on macOS a piped stdin sometimes never reaches its end, and the oracle waits for ever.
+    const dir = mkdtempSync(join(tmpdir(), 'oracle-'));
+    let out, input;
+    try {
+      writeFileSync(join(dir, 'in.json'), JSON.stringify({ cases, answers: asked }));
+      input = openSync(join(dir, 'in.json'), 'r');
+      out = execFileSync('python3', [file], { timeout: 180000, maxBuffer: 1 << 26, stdio: [input, 'pipe', 'pipe'] });
+    } finally {
+      if (input !== undefined) closeSync(input);
+      rmSync(dir, { recursive: true, force: true });
+    }
     const data = JSON.parse(out);
     check(data.family === family, where, `prints family ${data.family}`);
     const answers = new Map((data.answers ?? []).map((a) => [a.id, a]));
