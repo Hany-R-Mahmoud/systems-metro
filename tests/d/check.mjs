@@ -161,6 +161,11 @@ for (const lineId of lines) {
       if (!named.has(step.family)) named.set(step.family, []);
       named.get(step.family).push(at);
       check(step.tag === step.family, at, `tag ${step.tag} is not the family name ${step.family}`);
+      if (step.first !== undefined) {
+        const file = join(ROOT, 'content/families', step.family, 'cases.json');
+        const ids = existsSync(file) ? (readJson(file)?.cases ?? []).map((c) => c.id) : [];
+        check(ids.includes(step.first), at, `first ${step.first} is not a case of ${step.family}`);
+      }
       const template = templateOfFamily(step.family);
       if (!template) continue;
       resolves = true;
