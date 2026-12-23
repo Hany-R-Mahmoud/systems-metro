@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"qo-01-overflow-oldest","answer":["J5","J1","J3","J4"],"correct":true},
+  {"case":"qo-03-direct","answer":["J1","J5"],"correct":true},
+  {"case":"qo-01-overflow-oldest","answer":["J1","J2","J3","J4","J5"],"correct":false},
+  {"case":"qo-01-overflow-oldest","answer":["J1","J2","J3","J5"],"correct":false}
+ ]
+}

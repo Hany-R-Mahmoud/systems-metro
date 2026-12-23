@@ -1,0 +1,26 @@
+{
+ "family": "outbox-order",
+ "template": "order",
+ "rules": ["K723", "K724", "K725"],
+ "replay": "A fixed set of faults: where the app stops, and how often the relay stops or the broker refuses.",
+ "levels": "At least two relay or broker faults.",
+ "view": {
+  "facts": [
+   { "label": "App writes", "value": "order row, then event row" },
+   { "label": "App stops", "value": { "$pick": "$.app", "from": { "none": "never", "before-commit": "before commit", "after-commit": "right after commit" } } },
+   { "label": "1. Relay stops", "value": { "$pick": "$.readStops", "from": { "0": "no", "1": "once: row read, nothing sent" } } },
+   { "label": "2. Broker refuses", "value": { "$pick": "$.refused", "from": { "0": "no", "1": "the next send", "2": "the next 2 sends" } } },
+   { "label": "3. Relay stops", "value": { "$pick": "$.sendStops", "from": { "0": "no", "1": "once: sent, row still there", "2": "twice: sent, row still there" } } }
+  ],
+  "tiles": [
+   { "id": "write-order", "label": "Save order row", "piece": "database" },
+   { "id": "write-event", "label": "Save event row", "piece": "database" },
+   { "id": "commit", "label": "Commit", "piece": "database" },
+   { "id": "read", "label": "Relay reads row", "piece": "worker" },
+   { "id": "send", "label": "Send to broker", "piece": "queue" },
+   { "id": "clear", "label": "Remove the row", "piece": "database" },
+   { "id": "app-send", "label": "App sends event", "piece": "service" }
+  ],
+  "repeat": true
+ }
+}
