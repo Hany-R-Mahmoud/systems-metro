@@ -1,0 +1,335 @@
+{
+ "family": "rush-files",
+ "replay": "A seed changes the data size, loss chance, traffic, part sizes, prices, targets and starting build.",
+ "model": "See docs/model-extensions.md, files. Simplified, steady state.",
+ "cases": [
+  {
+   "id": "files-two-copies",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 100,
+    "copyLoss": "0.01",
+    "storage": {
+     "unitCost": 5
+    },
+    "downloadGbps": 40,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 80,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 600
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 40,
+     "budget": 2300
+    }
+   },
+   "build": {
+    "copies": 2,
+    "originServers": 1,
+    "edge": true
+   }
+  },
+  {
+   "id": "files-shared",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 100,
+    "copyLoss": "0.01",
+    "storage": {
+     "unitCost": 5
+    },
+    "downloadGbps": 40,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 80,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 600
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 40,
+     "budget": 2300
+    }
+   },
+   "build": {
+    "copies": 3,
+    "originServers": 1,
+    "edge": true
+   }
+  },
+  {
+   "id": "files-no-origin",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 100,
+    "copyLoss": "0.01",
+    "storage": {
+     "unitCost": 5
+    },
+    "downloadGbps": 40,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 80,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 600
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 40,
+     "budget": 2300
+    }
+   },
+   "build": {
+    "copies": 3,
+    "originServers": 0,
+    "edge": true
+   }
+  },
+  {
+   "id": "files-no-edge",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 100,
+    "copyLoss": "0.01",
+    "storage": {
+     "unitCost": 5
+    },
+    "downloadGbps": 40,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 80,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 600
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 40,
+     "budget": 2300
+    }
+   },
+   "build": {
+    "copies": 3,
+    "originServers": 4,
+    "edge": false
+   }
+  },
+  {
+   "id": "files-four-copies",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 100,
+    "copyLoss": "0.01",
+    "storage": {
+     "unitCost": 5
+    },
+    "downloadGbps": 40,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 80,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 600
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 40,
+     "budget": 2300
+    }
+   },
+   "build": {
+    "copies": 4,
+    "originServers": 1,
+    "edge": true
+   }
+  },
+  {
+   "id": "files-archive-edge",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 500,
+    "copyLoss": "0.02",
+    "storage": {
+     "unitCost": 4
+    },
+    "downloadGbps": 4,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 120,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.2",
+     "latencyMs": 20,
+     "unitCost": 900
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 150,
+     "budget": 8500
+    }
+   },
+   "build": {
+    "copies": 4,
+    "originServers": 1,
+    "edge": true
+   }
+  },
+  {
+   "id": "files-archive-three",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 500,
+    "copyLoss": "0.02",
+    "storage": {
+     "unitCost": 4
+    },
+    "downloadGbps": 4,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 120,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.2",
+     "latencyMs": 20,
+     "unitCost": 900
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 150,
+     "budget": 8500
+    }
+   },
+   "build": {
+    "copies": 3,
+    "originServers": 1,
+    "edge": false
+   }
+  },
+  {
+   "id": "files-archive",
+   "tag": "rush-files",
+   "rules": [
+    "K1314",
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "files",
+    "storedTB": 500,
+    "copyLoss": "0.02",
+    "storage": {
+     "unitCost": 4
+    },
+    "downloadGbps": 4,
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 120,
+     "unitCost": 100
+    },
+    "edge": {
+     "hitRatio": "0.2",
+     "latencyMs": 20,
+     "unitCost": 900
+    },
+    "targets": {
+     "keepChance": "0.999999",
+     "readMs": 150,
+     "budget": 8500
+    }
+   },
+   "build": {
+    "copies": 4,
+    "originServers": 1,
+    "edge": false
+   }
+  }
+ ]
+}

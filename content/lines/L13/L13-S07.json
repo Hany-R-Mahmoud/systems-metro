@@ -1,0 +1,94 @@
+{
+  "id": "L13-S07",
+  "card": {
+    "points": [
+      "The system must suggest words while people type, and answer each keystroke within a time target.",
+      "Every keystroke is a request, so one search sends several requests.",
+      "The index is split by prefix into shards, and each shard must be small enough to fit on one node.",
+      "Every prefix is answered only if each shard has a copy up, so more shards need copies to stay dependable.",
+      "A cache of common prefixes takes load off the index and answers faster, but it costs money.",
+      "This simplified model spreads prefixes evenly and ignores that some are typed far more than others."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "typist",
+          "piece": "client",
+          "label": "Typist"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache"
+        },
+        {
+          "id": "left",
+          "piece": "search",
+          "label": "Shard a to m"
+        },
+        {
+          "id": "right",
+          "piece": "search",
+          "label": "Shard n to z"
+        },
+        {
+          "id": "spare",
+          "piece": "replica",
+          "label": "Shard copies"
+        }
+      ],
+      "links": [
+        {
+          "from": "typist",
+          "to": "app",
+          "label": "keystroke"
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "lookup"
+        },
+        {
+          "from": "app",
+          "to": "left",
+          "label": "miss"
+        },
+        {
+          "from": "app",
+          "to": "right",
+          "label": "miss"
+        },
+        {
+          "from": "left",
+          "to": "spare",
+          "label": "copy"
+        },
+        {
+          "from": "right",
+          "to": "spare",
+          "label": "copy"
+        }
+      ]
+    },
+    "rules": [
+      "K11",
+      "K1312",
+      "K1317",
+      "K1319",
+      "K1320"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-complete",
+      "tag": "rush-complete",
+      "required": true
+    }
+  ],
+  "first": "complete-one-copy"
+}

@@ -1,0 +1,180 @@
+{
+  "family": "rush-video",
+  "template": "build",
+  "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+  ],
+  "replay": "A seed changes the audience, bitrate, part sizes, hit ratios, times, prices, targets and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      {
+        "label": "Viewers at peak",
+        "path": "$.scenario.viewers",
+        "unit": ""
+      },
+      {
+        "label": "Bitrate each",
+        "path": "$.scenario.bitrateMbps",
+        "unit": "Mbps"
+      }
+    ],
+    "parts": [
+      {
+        "id": "edgeSites",
+        "label": "Edge sites",
+        "piece": "cdn",
+        "kind": "count",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.edge.unitCost",
+        "stats": [
+          {
+            "label": "Each sends",
+            "path": "$.scenario.edge.gbps",
+            "unit": "Gbps"
+          },
+          {
+            "label": "Hit ratio",
+            "path": "$.scenario.edge.hitRatio",
+            "unit": ""
+          },
+          {
+            "label": "Time from edge",
+            "path": "$.scenario.edge.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "shield",
+        "label": "Middle cache",
+        "piece": "cache",
+        "kind": "toggle",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "cost": "$.scenario.shield.unitCost",
+        "stats": [
+          {
+            "label": "Hit ratio",
+            "path": "$.scenario.shield.hitRatio",
+            "unit": ""
+          },
+          {
+            "label": "Time from middle",
+            "path": "$.scenario.shield.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "originServers",
+        "label": "Origin servers",
+        "piece": "service",
+        "kind": "count",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "cost": "$.scenario.origin.unitCost",
+        "stats": [
+          {
+            "label": "Each sends",
+            "path": "$.scenario.origin.gbps",
+            "unit": "Gbps"
+          },
+          {
+            "label": "Time from origin",
+            "path": "$.scenario.origin.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "edge": {
+        "label": "Edge bandwidth",
+        "unit": "Gbps",
+        "fail": "The edge is full: it can send {actual} Gbps and viewers need {limit} Gbps."
+      },
+      "origin": {
+        "label": "Origin bandwidth",
+        "unit": "Gbps",
+        "fail": "The origin is swamped: it can send {actual} Gbps and is asked for {limit} Gbps."
+      },
+      "latency": {
+        "label": "Mean segment time",
+        "unit": "ms",
+        "fail": "Segments arrive too slowly: the mean is {actual} ms and the target is {limit} ms."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Viewers",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "edge",
+          "piece": "cdn",
+          "label": "Edge sites",
+          "at": [
+            1,
+            0
+          ],
+          "part": "edgeSites"
+        },
+        {
+          "id": "shield",
+          "piece": "cache",
+          "label": "Middle cache",
+          "at": [
+            2,
+            0
+          ],
+          "part": "shield"
+        },
+        {
+          "id": "origin",
+          "piece": "service",
+          "label": "Origin",
+          "at": [
+            3,
+            0
+          ],
+          "part": "originServers"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "edge",
+          "label": "segment"
+        },
+        {
+          "from": "edge",
+          "to": "shield",
+          "label": "miss"
+        },
+        {
+          "from": "shield",
+          "to": "origin",
+          "label": "miss"
+        }
+      ]
+    }
+  }
+}

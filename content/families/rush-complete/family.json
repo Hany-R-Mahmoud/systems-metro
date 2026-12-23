@@ -1,0 +1,211 @@
+{
+  "family": "rush-complete",
+  "template": "build",
+  "rules": [
+    "K11",
+    "K1312",
+    "K1317",
+    "K1319",
+    "K1320"
+  ],
+  "replay": "A seed changes the search rate, keystrokes, index size, node figures, cache, targets and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      {
+        "label": "Searches",
+        "path": "$.scenario.searchesPerSecond",
+        "unit": "per s"
+      },
+      {
+        "label": "Keys per search",
+        "path": "$.scenario.keystrokes",
+        "unit": ""
+      },
+      {
+        "label": "Index size",
+        "path": "$.scenario.indexGB",
+        "unit": "GB"
+      },
+      {
+        "label": "App time",
+        "path": "$.scenario.appMs",
+        "unit": "ms"
+      }
+    ],
+    "parts": [
+      {
+        "id": "shards",
+        "label": "Index shards",
+        "piece": "search",
+        "kind": "count",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "cost": null,
+        "stats": [
+          {
+            "label": "A node holds",
+            "path": "$.scenario.node.memoryGB",
+            "unit": "GB"
+          }
+        ]
+      },
+      {
+        "id": "copies",
+        "label": "Copies per shard",
+        "piece": "replica",
+        "kind": "count",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "cost": null,
+        "stats": [
+          {
+            "label": "A node takes",
+            "path": "$.scenario.node.capacityRps",
+            "unit": "req/s"
+          },
+          {
+            "label": "Lookup time",
+            "path": "$.scenario.node.latencyMs",
+            "unit": "ms"
+          },
+          {
+            "label": "Node uptime",
+            "path": "$.scenario.node.availability",
+            "unit": ""
+          },
+          {
+            "label": "Cost per node",
+            "path": "$.scenario.node.unitCost",
+            "unit": "cost"
+          }
+        ]
+      },
+      {
+        "id": "cache",
+        "label": "Suggestion cache",
+        "piece": "cache",
+        "kind": "toggle",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "cost": "$.scenario.cache.unitCost",
+        "stats": [
+          {
+            "label": "Hit ratio",
+            "path": "$.scenario.cache.hitRatio",
+            "unit": ""
+          },
+          {
+            "label": "Read time",
+            "path": "$.scenario.cache.latencyMs",
+            "unit": "ms"
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "memory": {
+        "label": "Index per node",
+        "unit": "GB",
+        "fail": "A shard does not fit: each node would hold {actual} GB and has room for {limit} GB."
+      },
+      "load": {
+        "label": "Load per node",
+        "unit": "req/s",
+        "fail": "Nodes are swamped: each gets {actual} requests a second and can take {limit}."
+      },
+      "latency": {
+        "label": "Answer time",
+        "unit": "ms",
+        "fail": "Suggestions lag behind typing: {actual} ms on average, target {limit} ms."
+      },
+      "availability": {
+        "label": "Every prefix answered",
+        "unit": "",
+        "fail": "Some prefixes go unanswered too often: the chance all are served is {actual}, target {limit}."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Typists",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "cache",
+          "piece": "cache",
+          "label": "Cache",
+          "at": [
+            2,
+            0
+          ],
+          "part": "cache"
+        },
+        {
+          "id": "shards",
+          "piece": "search",
+          "label": "Index shards",
+          "at": [
+            2,
+            1
+          ],
+          "part": "shards"
+        },
+        {
+          "id": "copies",
+          "piece": "replica",
+          "label": "Copies each",
+          "at": [
+            3,
+            1
+          ],
+          "part": "copies"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "keystroke"
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "lookup"
+        },
+        {
+          "from": "app",
+          "to": "shards",
+          "label": "miss"
+        },
+        {
+          "from": "shards",
+          "to": "copies",
+          "label": "copy"
+        }
+      ]
+    }
+  }
+}

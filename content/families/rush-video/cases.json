@@ -1,0 +1,335 @@
+{
+ "family": "rush-video",
+ "replay": "A seed changes the audience, bitrate, part sizes, hit ratios, times, prices, targets and starting build.",
+ "model": "See docs/model-extensions.md, video. Simplified, steady state.",
+ "cases": [
+  {
+   "id": "video-three-sites",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 100000,
+    "bitrateMbps": 4,
+    "edge": {
+     "gbps": 100,
+     "hitRatio": "0.9",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.75",
+     "latencyMs": 60,
+     "unitCost": 300
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 200,
+     "unitCost": 150
+    },
+    "targets": {
+     "segmentMs": 30,
+     "budget": 1400
+    }
+   },
+   "build": {
+    "edgeSites": 3,
+    "shield": true,
+    "originServers": 1
+   }
+  },
+  {
+   "id": "video-series",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 100000,
+    "bitrateMbps": 4,
+    "edge": {
+     "gbps": 100,
+     "hitRatio": "0.9",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.75",
+     "latencyMs": 60,
+     "unitCost": 300
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 200,
+     "unitCost": 150
+    },
+    "targets": {
+     "segmentMs": 30,
+     "budget": 1400
+    }
+   },
+   "build": {
+    "edgeSites": 4,
+    "shield": true,
+    "originServers": 1
+   }
+  },
+  {
+   "id": "video-no-shield",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 100000,
+    "bitrateMbps": 4,
+    "edge": {
+     "gbps": 100,
+     "hitRatio": "0.9",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.75",
+     "latencyMs": 60,
+     "unitCost": 300
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 200,
+     "unitCost": 150
+    },
+    "targets": {
+     "segmentMs": 30,
+     "budget": 1400
+    }
+   },
+   "build": {
+    "edgeSites": 4,
+    "shield": false,
+    "originServers": 4
+   }
+  },
+  {
+   "id": "video-no-origin",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 100000,
+    "bitrateMbps": 4,
+    "edge": {
+     "gbps": 100,
+     "hitRatio": "0.9",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.75",
+     "latencyMs": 60,
+     "unitCost": 300
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 200,
+     "unitCost": 150
+    },
+    "targets": {
+     "segmentMs": 30,
+     "budget": 1400
+    }
+   },
+   "build": {
+    "edgeSites": 4,
+    "shield": true,
+    "originServers": 0
+   }
+  },
+  {
+   "id": "video-spare-sites",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 100000,
+    "bitrateMbps": 4,
+    "edge": {
+     "gbps": 100,
+     "hitRatio": "0.9",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.75",
+     "latencyMs": 60,
+     "unitCost": 300
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 200,
+     "unitCost": 150
+    },
+    "targets": {
+     "segmentMs": 30,
+     "budget": 1400
+    }
+   },
+   "build": {
+    "edgeSites": 5,
+    "shield": true,
+    "originServers": 2
+   }
+  },
+  {
+   "id": "video-club-shield",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 20000,
+    "bitrateMbps": 5,
+    "edge": {
+     "gbps": 50,
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.5",
+     "latencyMs": 60,
+     "unitCost": 500
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 150,
+     "unitCost": 100
+    },
+    "targets": {
+     "segmentMs": 60,
+     "budget": 700
+    }
+   },
+   "build": {
+    "edgeSites": 2,
+    "shield": true,
+    "originServers": 1
+   }
+  },
+  {
+   "id": "video-club-one-origin",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 20000,
+    "bitrateMbps": 5,
+    "edge": {
+     "gbps": 50,
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.5",
+     "latencyMs": 60,
+     "unitCost": 500
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 150,
+     "unitCost": 100
+    },
+    "targets": {
+     "segmentMs": 60,
+     "budget": 700
+    }
+   },
+   "build": {
+    "edgeSites": 2,
+    "shield": false,
+    "originServers": 1
+   }
+  },
+  {
+   "id": "video-club",
+   "tag": "rush-video",
+   "rules": [
+    "K1315",
+    "K1316",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it carries the load and meets every target.",
+   "scenario": {
+    "model": "video",
+    "viewers": 20000,
+    "bitrateMbps": 5,
+    "edge": {
+     "gbps": 50,
+     "hitRatio": "0.8",
+     "latencyMs": 20,
+     "unitCost": 200
+    },
+    "shield": {
+     "hitRatio": "0.5",
+     "latencyMs": 60,
+     "unitCost": 500
+    },
+    "origin": {
+     "gbps": 10,
+     "latencyMs": 150,
+     "unitCost": 100
+    },
+    "targets": {
+     "segmentMs": 60,
+     "budget": 700
+    }
+   },
+   "build": {
+    "edgeSites": 2,
+    "shield": false,
+    "originServers": 2
+   }
+  }
+ ]
+}
