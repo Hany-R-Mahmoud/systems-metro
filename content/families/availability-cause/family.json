@@ -36,6 +36,7 @@
     "value": "independently, in every stage"
    }
   ],
+  "replay": {},
   "diagram": {
    "nodes": {
     "$each": "$.stages",
