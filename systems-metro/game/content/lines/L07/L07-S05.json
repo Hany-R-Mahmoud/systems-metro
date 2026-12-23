@@ -2,11 +2,11 @@
   "id": "L07-S05",
   "card": {
     "points": [
-      "A consumer group lets several workers share a topic and remember how far they have read.",
-      "A group hands each partition to a single member, as evenly as it can here. If a member stops, the rest take over.",
+      "A consumer group lets several consumers share a topic and remember how far it has read.",
+      "A group hands each partition to a single consumer in the group, as evenly as it can here. If one stops, the rest take over.",
       "Every group gets all the messages and keeps its own place in each partition.",
-      "A restarted or replacement member begins reading at the record numbered by the committed offset.",
-      "Members here commit a record only after they have finished working on it."
+      "A restarted or replacement consumer begins reading at the message numbered by the committed offset.",
+      "Consumers here commit a message only after they have finished working on it."
     ],
     "diagram": {
       "nodes": [

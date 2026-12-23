@@ -5,35 +5,46 @@
   "K811",
   "K817"
  ],
- "replay": "A seed picks from a fixed set of rack counts and extra failed machines.",
- "levels": "Racks fail in every case, and at least one more machine with them.",
+ "replay": "A seed picks from a fixed set of node losses and nodes on offer; at level 1, rack counts too.",
+ "levels": "Whole racks fail, and at least one more node with them; a retry only loses single nodes.",
  "view": {
-  "facts": [
-   {
-    "label": "Racks",
-    "value": "{$.rackText}"
-   },
-   {
-    "label": "Can fail",
-    "value": "any {$.lossText}; they cannot vote"
-   },
-   {
-    "label": "A vote",
-    "value": "one per machine per term, own included"
-   },
-   {
-    "label": "Leader",
-    "value": "any candidate that gets the votes to lead"
-   },
-   {
-    "label": "Voters",
-    "value": "may split between candidates in any way"
-   }
-  ],
+  "facts": {
+   "$concat": [
+    {
+     "$each": "$.rackFacts",
+     "item": {
+      "label": "Racks",
+      "value": "$item"
+     }
+    },
+    [
+     {
+      "label": "Can fail",
+      "value": "any {$.lossText}; a lost node cannot vote"
+     },
+     {
+      "label": "A vote",
+      "value": "one per node per term, own included"
+     },
+     {
+      "label": "Leader",
+      "value": "any candidate that gets the votes to lead"
+     },
+     {
+      "label": "Voters",
+      "value": "may split between candidates in any way"
+     },
+     {
+      "label": "Nodes on offer",
+      "value": "up to {$.limits.machines}"
+     }
+    ]
+   ]
+  },
   "dials": [
    {
     "id": "machines",
-    "label": "Machines",
+    "label": "Nodes",
     "min": 1,
     "max": "$.limits.machines",
     "step": 1,
@@ -47,6 +58,57 @@
     "step": 1,
     "piece": "service"
    }
-  ]
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "gone",
+     "piece": "service",
+     "label": "Lost",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "up",
+     "piece": "service",
+     "label": "Still up",
+     "at": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "a",
+     "piece": "service",
+     "label": "Candidate A",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "b",
+     "piece": "service",
+     "label": "Candidate B",
+     "at": [
+      1,
+      1
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "up",
+     "to": "a"
+    },
+    {
+     "from": "up",
+     "to": "b"
+    }
+   ]
+  },
+  "replay": {}
  }
 }
