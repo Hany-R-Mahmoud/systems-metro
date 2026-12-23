@@ -28,5 +28,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 ## Prompt findings
 
 ## Next
-- Launch wave 1: gold oracles, check tool and gold `solve.js`, line 4 rules and cards, red-team.
-- Lines unassigned: 1, 2, 3, 5 to 12. Running: 4. Merged: none.
+- Wave 1 running: gold oracles, check tool with gold `solve.js`, red-team (all in this worktree); rules and cards for L04 (`.worktrees/d-content-L04`) and L01 (`.worktrees/d-content-L01`).
+- Then: apply red-team, merge gold work into `d/L04`, L04 family writers, two reviewers, fix, `MERGE READY`.
+- Asked the dispatcher for a contract amendment: `play(c)` as the bridge between keys and templates (`docs/plan-d.md` section 3).
+- Lines unassigned: 2, 3, 5 to 12. Running: 4, 1. Merged: none.
