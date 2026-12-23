@@ -5,8 +5,8 @@
   "K713",
   "K714"
  ],
- "replay": "A seed varies the number of partitions and each group's members and stopped members.",
- "levels": "Up to 24 partitions, each group loses a member, and one group still has more members than partitions.",
+ "replay": "A seed varies the number of partitions and each group's consumers and stopped consumers.",
+ "levels": "Up to 24 partitions, each group loses a consumer, and one group still has more consumers than partitions.",
  "view": {
   "facts": {
    "$concat": [
@@ -20,7 +20,7 @@
       "value": "as even as can be"
      },
      {
-      "label": "Stopped member",
+      "label": "Stopped consumer",
       "value": "not counted"
      }
     ],

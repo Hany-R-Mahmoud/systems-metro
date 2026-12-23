@@ -1,4 +1,4 @@
-const ASK = 'For each group, set the most partitions one member holds, and how many members hold none.';
+const ASK = 'For each group, set the most partitions one consumer holds, and how many consumers hold none.';
 const NAMES = [['search', 'Search'], ['audit', 'Audit']];
 
 function mulberry32(a) {
@@ -29,7 +29,7 @@ export function generate(seed, tag = 'group-share', level = 0) {
     const stopped = level ? int(1, 2) : int(0, 1);
     const left = i === crowded ? partitions + int(1, 4) : level ? int(2, 11) : int(2, 14) - stopped;
     const members = Math.max(1, left) + stopped;
-    const says = `${members} member${members > 1 ? 's' : ''}${stopped ? `, ${stopped} stopped` : ''}`;
+    const says = `${members} consumer${members > 1 ? 's' : ''}${stopped ? `, ${stopped} stopped` : ''}`;
     return { id, name, members, stopped, says };
   });
   // Each start is a value the dial can never answer: at least 1 busy partition, fewer idle than members.

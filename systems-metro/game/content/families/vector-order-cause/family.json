@@ -12,7 +12,7 @@
   "facts": [
    {
     "label": "Under each event",
-    "value": "counts [Dam, Mill, Pier] before you add"
+    "value": "vector [Dam, Mill, Pier], one per process"
    },
    {
     "label": "Ticks",
@@ -20,7 +20,7 @@
    },
    {
     "label": "A new message",
-    "value": "to another gauge, arriving at a later t"
+    "value": "to another process, arriving at a later t"
    },
    {
     "label": "Named events",
@@ -55,6 +55,7 @@
    }
   },
   "directed": true,
-  "max": "$.limits.messages"
+  "max": "$.limits.messages",
+  "replay": {}
  }
 }
