@@ -90,16 +90,31 @@ export function createGame({ content, save, seed = null }) {
     lineEnd: () => ({ screen: 'map', justCompleted: null }),
     credits: () => ({ screen: extra.from }),
     progress: () => ({ screen: extra.from }),
+    howto: () => ({ screen: extra.from }),
+    network: () => ({ screen: 'map', justCompleted: null }),
   };
+  const ASIDE = ['credits', 'progress', 'howto'];
+
+  // Leaving a line-complete card: the network card comes first when that line was the last one.
+  function onward() {
+    const now = save.read();
+    const all = state.screen === 'lineEnd' && lines.every((line) => lineDone(line, content.stations, now));
+    set({ screen: all ? 'network' : 'map', justCompleted: null });
+  }
 
   function act(id, payload) {
     const [verb, arg] = id.split(':');
     const { screen } = state;
     if (verb === 'open') {
-      if (arg === 'map') set({ screen: 'map', justCompleted: null });
+      // Start on an untouched save explains the game first (`start` is set by the title's Start only).
+      const untouched = () => { const now = save.read(); return !now.seen.length && !now.done.length; };
+      if (arg === 'map' && screen === 'title' && payload?.start && untouched()) {
+        extra.from = 'title';
+        set({ screen: 'howto' });
+      } else if (arg === 'map') onward();
       else if (arg === 'title') set({ screen: 'title' });
-      else if (arg === 'credits' || arg === 'progress') {
-        if (screen !== 'credits' && screen !== 'progress') extra.from = screen;
+      else if (ASIDE.includes(arg)) {
+        if (!ASIDE.includes(screen)) extra.from = screen;
         set({ screen: arg });
       } else return false;
     } else if (verb === 'line') {
@@ -127,7 +142,8 @@ export function createGame({ content, save, seed = null }) {
       if (screen !== 'ruling' || state.outcome.ok === true) return false;
       return play(state.step, state.attempt + 1);
     } else if (verb === 'next') {
-      if (screen === 'lineEnd') set({ screen: 'map', justCompleted: null });
+      if (screen === 'lineEnd' || screen === 'network') onward();
+      else if (screen === 'howto') set({ screen: extra.from === 'title' ? 'map' : extra.from });
       else if (screen !== 'ruling' || state.outcome.ok !== true) return false;
       else if (state.step + 1 < stepsOf(state.station).length) return play(state.step + 1, extra.replay ? 1 : 0);
       else if (state.justCompleted === state.line) set({ screen: 'lineEnd', case: null, outcome: null });
@@ -148,7 +164,9 @@ export function createGame({ content, save, seed = null }) {
       case 'line': return [...lineById.get(state.line).stations.map((s) => item(`station:${s.id}`, s.title)), ...nav];
       case 'card': return [...(stepsOf(state.station).length ? [item('start')] : []), ...nav];
       case 'ruling': return [item(state.outcome.ok === true ? 'next' : 'retry'), ...nav];
-      case 'lineEnd': return [item('next'), item('open:map')];
+      case 'lineEnd':
+      case 'network': return [item('next'), item('open:map')];
+      case 'howto': return [item('next'), ...nav];
       default: return nav;
     }
   }

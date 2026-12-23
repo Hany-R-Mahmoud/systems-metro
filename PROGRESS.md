@@ -37,6 +37,7 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: merged `lead/b-board` `e49553a` (all seven play templates; the approved `place` retry worked), `lead/d-content` `9bedf49` (line 4 cards fixed, `lru-evict` replay export), `lead/a-shell` `f443b8b` (offline saving; 57 unit checks pass by lead A; not tried on a real phone or live host). Build tool: exit 0, 48 stations, 55 families, 135 rules; output at `7a078c6`.
 - 2026-12-23: hook diagnosis corrected: the fractional timeout comes from `claude-runtime.cjs` (`timeLeft`, line 608, with `performance.timeOrigin` at line 1452), not `central-hook.cjs` line 633. Reproduced in Node (`ERR_OUT_OF_RANGE`). Not edited; waits for the owner's confirmation of the corrected file.
 - 2026-12-23: lead D will not start the cause steps on an approval relayed by the dispatcher; it waits for the owner's answer in its own session.
+- 2026-12-23, 20:01 Cairo: all four leads stopped on the 5-hour usage limit (reset 20:00). Resume message sent to each lead after the reset. Usage to that point (`owf.py usage`): 4 lead sessions, 80 workers, 110.5M lead tokens, 127.0M worker tokens, 92.9% cached re-reads, $120 at API prices (a-shell $28, b-board $23, c-sim $23, d-content $45). Lead average context 233k to 277k.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
