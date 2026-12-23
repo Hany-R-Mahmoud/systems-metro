@@ -43,7 +43,8 @@
 | w18 lead C's board points | 2 | 0 |
 | w22 board keeps its arrangement, names and rings | 1 | 0 |
 | w27 the player steps the replay and can see it again | 1 (running) | 0 |
-| w26 links never share a line, the ring stays through the ruling, one "more below" sign | 1 (running) | 0 |
+| w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
+| w28 the ring stays through the ruling, one "more below" sign | 1 (running) | 0 |
 | w20 lead C's template points | 1 | 0 |
 | w24 `links` in frames, replay headings, chosen room, the end stays readable | 1 | 0 |
 | w25 every link label on the cards, clear of arrow heads | waits for w22 | 0 |
@@ -69,12 +70,11 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- w18 to w24 are merged. Running: w26 (`docs/briefs/b-w26.md`, plus badges below the board and `setState({ drop })`), w27 (`docs/briefs/b-w27.md`). When one reports: review, commit on its branch, merge, remove its worktree. When all are in: merge `main`, run all of `tests/b`, the view check, the every-picture replay check and lead C's build check, MERGE READY for the greybox gate.
+- w18 to w24 and w26 are merged. Running: w27 (`docs/briefs/b-w27.md`), w28 (`docs/briefs/b-w28.md`). w25 can start (`board/` is free). When one reports: review, commit on its branch, merge, remove its worktree. When all are in: merge `main`, run all of `tests/b`, the view check, the every-picture replay check and lead C's build check, MERGE READY for the greybox gate.
 - Lead C's play of the cause steps (`docs/worker-notes/c-cause-play.md`, 9 confusing, 10 small for us). Confusing: L05-S02 and L07-S06 overlap are fixed; L06-S05 in w24 (`links` in frames), w22 (arrangement) and lead D (first frame); L06-S06 in lead D (words for marks); L08-S03 in w22; L07-S06 heading and 12 slots, L02-S04 heading and end not on screen, L07-S06 outcome line in w24 (`docs/briefs/b-w24.md`). The small ones follow after the gate.
 - w21 (`docs/briefs/b-w21.md`): the last frame of a replay waits for `Next`. Points 12, 13 and the ring of 14 from lead C went to w20. w22 (`docs/briefs/b-w22.md`): the board keeps its arrangement, point 15 and rings; its item 1 and the overlapping links of L08-S03 hold up the gate, the rest does not.
 - All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
 - Lead A's four points (`docs/worker-notes/a-full.md`): the scroll after the ruling is in w24 (before the gate); the cut card of L02-S07 step 1 is in w23 (before the gate); labels on cards are w25 (`docs/briefs/b-w25.md`), starts when w26 is merged, does not hold the gate, needed before the final check; after the gate: move the `place` rules after the ruling from lead A's `ui.css` (the `.sm-place` lines under "the spent pieces") into `place/place.css`, then tell lead A to delete the copy.
-- On `main` 9a8d86c the every-picture check finds 92 faults, all node badges 5 to 8 px below the board in `quorum-pick-cause` and `vector-order-cause` (208 replays checked): in w26, before the gate.
 - w27 (`docs/briefs/b-w27.md`): the player steps every picture, "See it again" from the ruling. Before the gate. MERGE READY names the actions `step`, `skip`, `next`, `replay` and the timing for leads A and C.
 - For lead D after our merge: `prefetch-window-cause` first frame `room: limit`; `page-next-cause` `view.replay.out: "Not on page 2"`; `ring-place-cause` a first frame with `token`, `links`, `drop`, `badges` (see section 8 of `docs/template-views.md`).
 - After the gate: the 10 small points of lines 2 to 8 and the 9 of lines 9 and 10 in `docs/worker-notes/c-cause-play.md` (lead B's tables).
