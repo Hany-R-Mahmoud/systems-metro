@@ -1,5 +1,6 @@
 // The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
 import { pieceSvg } from '../icons/pieces.js';
+import { checkFrames, playReplay } from './replay.js';
 import { text } from './strings.js';
 
 const el = (tag, className, content) => {
@@ -50,6 +51,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     head.append(facts);
   }
 
+  const stripItems = []; // per strip, its items in order
   for (const strip of bound.strips ?? []) {
     const box = el('div', 'sm-play-strip');
     const list = el('ol', 'sm-play-strip-items');
@@ -59,6 +61,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       if (entry.sub !== undefined) item.append(el('small', '', entry.sub));
       list.append(item);
     }
+    stripItems.push([...list.children]);
     box.append(el('span', 'sm-play-strip-label', strip.label), list);
     head.append(box);
   }
@@ -67,12 +70,20 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   const stops = [];
   const done = parts.map(() => false);
   let current = 0;
+  let judgedParts = [];
   const partName = el('span', 'sm-play-stop-name');
 
   function drawStops() {
     stops.forEach((stop, i) => {
       const vars = { n: i + 1, total: parts.length, label: parts[i].label ?? '' };
-      stop.setAttribute('aria-label', text(done[i] ? 'play.stopDone' : 'play.stop', vars));
+      const verdict = i in judgedParts ? `, ${text(judgedParts[i] ? 'play.right' : 'play.wrong')}` : '';
+      stop.setAttribute('aria-label', text(done[i] ? 'play.stopDone' : 'play.stop', vars) + verdict);
+      if (i in judgedParts) {
+        stop.querySelector('.sm-play-mark')?.remove();
+        const icon = markIcon(judgedParts[i]);
+        icon.classList.add('sm-play-stop-mark');
+        stop.append(icon);
+      }
       if (i === current) stop.setAttribute('aria-current', 'step');
       else stop.removeAttribute('aria-current');
       stop.tabIndex = i === current ? 0 : -1;
@@ -172,6 +183,27 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   };
   const getFlags = () => Object.fromEntries([...flagButtons].map(([id, b]) => [id, b.getAttribute('aria-checked') === 'true']));
 
+  let player = null;
+  const light = (at) => (stripItems[bound.replay?.strip ?? 0] ?? []).forEach((item, i) => {
+    item.classList.toggle('is-lit', i === at);
+    if (i === at) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+  });
+
+  function lock() {
+    locked = true;
+    note.hidden = true;
+    if (document.activeElement === undo) run.focus();
+    undo.hidden = true;
+    run.setAttribute('aria-disabled', 'true');
+    for (const toggle of flagButtons.values()) toggle.setAttribute('aria-disabled', 'true');
+  }
+
+  function markParts(list = []) {
+    judgedParts = list;
+    drawStops();
+  }
+
   return {
     work,
     trayEl,
@@ -193,13 +225,39 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       if (!fn && document.activeElement === undo) run.focus();
       undo.hidden = !fn || locked;
     },
-    lock() {
-      locked = true;
-      note.hidden = true;
-      if (document.activeElement === undo) run.focus();
-      undo.hidden = true;
-      run.setAttribute('aria-disabled', 'true');
-      for (const toggle of flagButtons.values()) toggle.setAttribute('aria-disabled', 'true');
+    lock,
+    markParts,
+    /** For a result without `expected`: marks `result.parts` and `result.flags`, else one tick or cross on the whole answer. */
+    judged(result = {}) {
+      lock();
+      const onStops = Boolean(result.parts && stops.length);
+      const onFlags = Boolean(result.flags && flagButtons.size);
+      if (onStops) markParts(result.parts);
+      for (const [id, toggle] of flagButtons) {
+        toggle.querySelector('.sm-play-mark')?.remove();
+        if (result.flags && id in result.flags) toggle.append(markIcon(result.flags[id]));
+      }
+      if (onStops || onFlags) return;
+      side.querySelector('.sm-play-verdict')?.remove();
+      const verdict = el('p', 'sm-play-verdict');
+      verdict.append(markIcon(Boolean(result.correct)), el('span', '', text(result.correct ? 'play.right' : 'play.wrong')));
+      run.before(verdict);
+    },
+    /**
+     * Plays `frames` in place of the work area (docs/template-views.md section 8).
+     * @param {{ name?: string, called?: string[], board?: object }} [context]
+     * @returns {Promise<{ ended: boolean, skipped: boolean }>}
+     */
+    replay(frames, { name, called, board } = {}) {
+      lock();
+      player?.stop();
+      if (!frames || (Array.isArray(frames) && !frames.length)) return Promise.resolve({ ended: true, skipped: false });
+      const checked = checkFrames(frames, { bound, name });
+      player = playReplay({
+        root, bound, frames: checked, called, board, light, announce, after: run,
+        placeName: (at) => stripItems[bound.replay?.strip ?? 0]?.[at]?.firstChild?.textContent ?? '',
+      });
+      return player.done;
     },
     markFlags(expected = {}) {
       const now = getFlags();
@@ -208,6 +266,6 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         if (id in expected) toggle.append(markIcon(now[id] === expected[id]));
       }
     },
-    destroy() { clearTimeout(timer); root.remove(); },
+    destroy() { player?.stop(); clearTimeout(timer); root.remove(); },
   };
 }

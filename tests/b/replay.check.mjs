@@ -1,0 +1,132 @@
+// The replay after Run (docs/template-views.md section 8) on lru-02, played in mark. SHOTS=<folder> also takes screenshots.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkView } from './check-view.mjs';
+import { openDev, pageScroll, SIZES, smallTargets } from './mount.mjs';
+
+const folder = process.env.SHOTS;
+if (folder) await mkdir(folder, { recursive: true });
+
+test('check-view runs the family replay on the right and the empty answer', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'sm-replay-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await writeFile(join(dir, 'family.json'), await readFile(new URL('./views/lru-evict.json', import.meta.url)));
+  await writeFile(join(dir, 'cases.json'), JSON.stringify({ cases: [{ id: 'x', capacity: 2, accesses: ['A', 'B', 'C'] }] }));
+  await writeFile(join(dir, 'solve.js'), `export const solve = () => ({ evicted: ['A'] });
+export const replay = (c, answer) => (answer.parts[0].length ? [{ holds: ['A'], note: 'ok' }] : [{ note: 'bad' }]);
+`);
+  assert.deepEqual(await checkView(dir), ['x: replay on an empty answer: lru-evict, frame 1: needs holds or board']);
+});
+
+for (const size of ['phone', 'desktop']) {
+  test(`replay, ${size}`, async (t) => {
+    const dev = await openDev({ t: 'mark', f: 'lru-evict', c: 'lru-02', size, replay: true });
+    t.after(dev.close);
+    const { page } = dev;
+    const shot = async (name) => folder && page.screenshot({ path: join(folder, `${name}-${SIZES[size].width}x${SIZES[size].height}.png`) });
+    const fresh = async (motion = 'no-preference') => {
+      await page.reload();
+      await page.waitForFunction(() => window.__dev?.handle);
+      await page.emulateMedia({ reducedMotion: motion });
+    };
+    const start = () => page.evaluate(() => { window.__run = window.__dev.handle.replay(window.__dev.frames); });
+    const result = () => page.evaluate(() => window.__run);
+    const note = () => page.locator('.sm-replay-note').textContent();
+
+    await t.test('Step stops the automatic play and reaches the end', async () => {
+      await fresh();
+      await start();
+      const step = page.getByRole('button', { name: 'Step' });
+      await step.click();
+      const at = await note();
+      await page.waitForTimeout(1500);
+      assert.equal(await note(), at);
+      await step.click();
+      await step.click();
+      assert.deepEqual(await result(), { ended: true, skipped: false });
+    });
+
+    await t.test('Skip', async () => {
+      await fresh();
+      await start();
+      await page.getByRole('button', { name: 'Skip' }).click();
+      assert.deepEqual(await result(), { ended: true, skipped: true });
+    });
+
+    await t.test('destroy half way', async () => {
+      await fresh();
+      await start();
+      await page.waitForTimeout(900);
+      await page.evaluate(() => window.__dev.handle.destroy());
+      assert.deepEqual(await result(), { ended: false, skipped: false });
+      assert.equal(await page.locator('#host > *').count(), 0);
+    });
+
+    await t.test('still table under reduced motion', async () => {
+      await fresh('reduce');
+      await page.evaluate(() => window.__dev.handle.setAnswer({ parts: [['B']] }));
+      await start();
+      assert.equal(await page.locator('.sm-replay-table tbody tr').count(), 4);
+      assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+      assert.deepEqual(await smallTargets(page), []);
+      assert.deepEqual(await pageScroll(page), []);
+      await shot('still-table');
+      await page.getByRole('button', { name: 'Next' }).click();
+      assert.deepEqual(await result(), { ended: true, skipped: false });
+    });
+
+    await t.test('no frames, a bad frame, and a result without expected', async () => {
+      await fresh();
+      for (const frames of ['undefined', '[]']) {
+        assert.deepEqual(await page.evaluate((f) => window.__dev.handle.replay(f === '[]' ? [] : undefined), frames), { ended: true, skipped: false });
+      }
+      assert.equal(await page.locator('.sm-replay').count(), 0);
+      await assert.rejects(
+        page.evaluate(() => window.__dev.handle.replay([{ at: 9, holds: ['A'], note: 'x' }])),
+        /lru-evict, case lru-02, frame 1: at 9/,
+      );
+      await page.evaluate(() => window.__dev.handle.reveal(undefined, { correct: false }));
+      assert.equal(await page.locator('.sm-play-verdict').textContent(), 'Wrong');
+    });
+
+    // last, because the fake clock stays on the page; it makes the 3 to 5 seconds independent of machine load
+    await t.test('plays to the end in 3 to 5 seconds, then reveal', async () => {
+      await page.clock.install();
+      await fresh();
+      await page.clock.pauseAt(Date.now() + 60_000);
+      const ended = () => page.evaluate(() => window.__dev.ended);
+      await page.locator('[data-src="B"]').click();
+      await page.getByRole('button', { name: 'Run', exact: true }).click();
+      await page.clock.runFor(900);
+      assert.equal(await note(), 'B is new: it is loaded');
+      assert.equal(await page.locator('.sm-play-strip-item.is-lit').textContent(), 'B');
+      // the clock is fake but the tile animations are not: let them land first
+      await new Promise((done) => setTimeout(done, 400));
+      await shot('replay-middle');
+      assert.deepEqual(await smallTargets(page), []);
+      assert.deepEqual(await pageScroll(page), []);
+      await page.clock.runFor(1700);
+      assert.equal(await page.locator('.sm-replay-shelf.is-full').count(), 1);
+      await page.clock.runFor(400);
+      // real time, for the drop to finish
+      await new Promise((done) => setTimeout(done, 700));
+      assert.equal(await note(), 'C is new: B leaves');
+      // the key that left stands beside the player's call
+      assert.equal((await page.locator('.sm-replay-pair.is-landed .sm-replay-tile').allTextContents()).join(' '), 'B B');
+      await shot('replay-leaves');
+      assert.deepEqual(await pageScroll(page), []);
+      assert.equal(await ended(), null);
+      await page.clock.runFor(2000);
+      assert.deepEqual(await ended(), { ended: true, skipped: false });
+      assert.equal(await page.locator('.sm-replay').count(), 0);
+      assert.equal(await page.locator('.sm-play-strip-item.is-lit').count(), 0);
+      assert.equal(await page.locator('.sm-mark-tray .sm-play-mark').count(), 1);
+      await shot('after-reveal');
+    });
+
+    assert.deepEqual(dev.errors, []);
+  });
+}
