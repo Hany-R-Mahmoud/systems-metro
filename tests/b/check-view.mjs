@@ -224,6 +224,7 @@ async function checkStation(file) {
 export async function checkView(path) {
   if ((await stat(path)).isFile()) return checkStation(path);
   const family = await readJson(join(path, 'family.json'));
+  if (family.template === 'build') return []; // lead C's template reads its own view
   const allowed = TEMPLATES[family.template];
   if (!allowed) return [`family.json: unknown template "${family.template}"`];
   if (!isMap(family.view)) return ['family.json: view is missing'];

@@ -1,4 +1,5 @@
 // The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
+import { pieceSvg } from '../icons/pieces.js';
 import { text } from './strings.js';
 
 const el = (tag, className, content) => {
@@ -119,13 +120,11 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   for (const flag of bound.flags ?? []) {
     const toggle = button('sm-play-flag');
     toggle.dataset.flag = flag.id;
-    // shortcut: no piece icon yet (icons/ was written alongside), add pieceSvg(flag.piece) once it is merged
-    if (flag.piece) toggle.dataset.piece = flag.piece;
     toggle.setAttribute('role', 'switch');
     toggle.setAttribute('aria-checked', String(Boolean(flag.start)));
     const knob = el('span', 'sm-play-switch');
     knob.setAttribute('aria-hidden', 'true');
-    toggle.append(knob, el('span', 'sm-play-flag-label', flag.label));
+    toggle.append(knob, ...(flag.piece ? [pieceSvg(flag.piece)] : []), el('span', 'sm-play-flag-label', flag.label));
     toggle.addEventListener('click', () => {
       if (!locked) toggle.setAttribute('aria-checked', String(toggle.getAttribute('aria-checked') !== 'true'));
     });
