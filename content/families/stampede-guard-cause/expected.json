@@ -1,0 +1,11 @@
+{
+ "family": "stampede-guard-cause",
+ "answers": [
+  {"id": "sgc-01", "answer": {"waitLimitMs": 300}, "accepts": [{"waitLimitMs": 300}], "belief": {"text": "A caller is answered within the wait limit, so the limit can equal the time allowed.", "answer": {"waitLimitMs": 400}}, "extremes": [{"waitLimitMs": 0}, {"waitLimitMs": 1000}], "rules": ["K413", "K414", "K415"]},
+  {"id": "sgc-02", "answer": {"waitLimitMs": 220}, "accepts": [{"waitLimitMs": 220}, {"waitLimitMs": 230}, {"waitLimitMs": 240}, {"waitLimitMs": 250}], "belief": {"text": "A caller is answered within the wait limit, so the limit can equal the time allowed.", "answer": {"waitLimitMs": 350}}, "extremes": [{"waitLimitMs": 0}, {"waitLimitMs": 1000}], "rules": ["K413", "K414", "K415"]},
+  {"id": "sgc-03", "answer": {"waitLimitMs": 200}, "accepts": [{"waitLimitMs": 200}, {"waitLimitMs": 210}, {"waitLimitMs": 220}, {"waitLimitMs": 230}, {"waitLimitMs": 240}, {"waitLimitMs": 250}, {"waitLimitMs": 260}, {"waitLimitMs": 270}, {"waitLimitMs": 280}, {"waitLimitMs": 290}, {"waitLimitMs": 300}], "belief": {"text": "A caller is answered within the wait limit, so the limit can equal the time allowed.", "answer": {"waitLimitMs": 500}}, "extremes": [{"waitLimitMs": 0}, {"waitLimitMs": 1000}], "rules": ["K413", "K414", "K415"]},
+  {"id": "sgc-04", "answer": {"waitLimitMs": 190}, "accepts": [{"waitLimitMs": 190}, {"waitLimitMs": 200}, {"waitLimitMs": 210}], "belief": {"text": "A caller is answered within the wait limit, so the limit can equal the time allowed.", "answer": {"waitLimitMs": 260}}, "extremes": [{"waitLimitMs": 0}, {"waitLimitMs": 1000}], "rules": ["K413", "K414", "K415"]},
+  {"id": "sgc-05", "answer": {"waitLimitMs": 280}, "accepts": [{"waitLimitMs": 280}, {"waitLimitMs": 290}, {"waitLimitMs": 300}], "belief": {"text": "A caller is answered within the wait limit, so the limit can equal the time allowed.", "answer": {"waitLimitMs": 600}}, "extremes": [{"waitLimitMs": 0}, {"waitLimitMs": 1000}], "rules": ["K413", "K414", "K415"]},
+  {"id": "sgc-06", "answer": {"waitLimitMs": 100}, "accepts": [{"waitLimitMs": 100}, {"waitLimitMs": 110}], "belief": {"text": "A caller is answered within the wait limit, so the limit can equal the time allowed.", "answer": {"waitLimitMs": 150}}, "extremes": [{"waitLimitMs": 0}, {"waitLimitMs": 1000}], "rules": ["K413", "K414", "K415"]}
+ ]
+}
