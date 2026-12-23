@@ -6,7 +6,7 @@
   "K1018"
  ],
  "replay": "A seed picks from a fixed set of 84 settings: copies, which limit is zero, batch size and when the team undoes.",
- "levels": "The team always turns back after two batches, with more than two batches of copies.",
+ "levels": "The team always turns back, after one batch or two, with more than two batches of copies.",
  "view": {
   "facts": [
    {

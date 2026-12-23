@@ -21,7 +21,8 @@ export function solve(c) {
   return { answer: [...times(c.badAfter, forward), ...times(c.badAfter, back)], rules: ['K1017', 'K1018'] };
 }
 
-// Every playable setting: at least 2 batches, at most 12 steps, an undo only with a batch still to go.
+// Every playable setting: at least 2 batches, at most 12 steps (so an undo after 2 batches at most),
+// an undo only with a batch still to go.
 function settings(level) {
   const out = [];
   for (let copies = 3; copies <= 8; copies++) {
@@ -30,7 +31,7 @@ function settings(level) {
       if (batches < 2) continue;
       for (const badAfter of [null, 1, 2]) {
         if (badAfter === null ? batches > 4 : badAfter >= batches) continue;
-        if (level === 1 && (badAfter !== 2 || copies <= 2 * size)) continue;
+        if (level === 1 && (badAfter === null || copies <= 2 * size)) continue;
         for (const extra of [size, 0]) out.push({ copies, extra, missing: size - extra, badAfter });
       }
     }

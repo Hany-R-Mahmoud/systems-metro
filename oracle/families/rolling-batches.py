@@ -25,6 +25,7 @@ def solve(case):
     done = bad * size
     assert done < copies
     answer = roll(done, extra, missing, "new", "old") + roll(done, extra, missing, "old", "new")
+    assert len(answer) <= 12, "at most 12 steps, so no undo after a third batch"
     return {"id": case["id"], "answer": answer, "rules": ["K1017", "K1018"]}
 
 
