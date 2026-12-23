@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "prefetch-window-01", "answer": ["M4", "M5", "M6"], "correct": true },
+  { "case": "prefetch-window-02", "answer": ["M7", "M6", "M5", "M4"], "correct": true },
+  { "case": "prefetch-window-02", "answer": ["M1", "M2", "M4", "M5"], "correct": false },
+  { "case": "prefetch-window-07", "answer": [], "correct": false }
+ ]
+}
