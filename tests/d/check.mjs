@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tests/d/check.mjs [--line L04] [--family lru-evict] [--seeds 200]  (docs/plan-d.md section 6)
+// node tests/d/check.mjs [--line L04] [--family lru-evict ...] [--seeds 200]  (docs/plan-d.md section 6)
 import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const { values: args } = parseArgs({
-  options: { line: { type: 'string' }, family: { type: 'string' }, seeds: { type: 'string', default: '200' } },
+  options: { line: { type: 'string' }, family: { type: 'string', multiple: true }, seeds: { type: 'string', default: '200' } },
 });
 const SEEDS = Number(args.seeds);
 if (!Number.isInteger(SEEDS) || SEEDS < 1) throw new Error('--seeds needs a positive whole number');
@@ -376,10 +376,52 @@ function spelling(template, bound) {
   return (a) => JSON.stringify(canon(a?.parts ? { ...a, parts: a.parts.map(core) } : core(a, 0)));
 }
 
+// The named goal each mark of a cause replay's last frame stands for, as a field of what judge returns.
+// A family listed here gets every mark checked against its own goal; another wrong mark can't hide a false tick.
+const MARK_GOALS = {
+  'quorum-size-cause': { a: 'survives', b: 'oneLeader', up: 'fewest' },
+};
+
+// The last replay frame of a cause step never contradicts the verdict.
+function checkReplay(family, mod, c, answers, need) {
+  const rightNotes = new Set();
+  const wrong = [];
+  for (const answer of answers) {
+    const verdict = mod.judge(c, answer);
+    const frames = mod.replay(c, answer);
+    // A board key left out keeps its last value.
+    const marks = frames.reduce((all, f) => f.board?.marks ?? all, {});
+    const values = Object.values(marks);
+    const bad = values.some((m) => m === 'wrong' || m === 'missed');
+    const { note } = frames.at(-1);
+    if (verdict.correct) {
+      need(!bad, 'last frame marks a right answer wrong', c, answer);
+      need(!/^Wrong/.test(note), 'last note of a right answer starts with "Wrong"', c, answer);
+      rightNotes.add(note);
+    } else {
+      need(!values.length || bad, 'last frame has no wrong mark for a wrong answer', c, answer);
+      need(!/^Right/.test(note), 'last note of a wrong answer starts with "Right"', c, answer);
+      wrong.push({ note, answer });
+    }
+    // A missing answer has no goals to mark.
+    if (verdict.notes) {
+      for (const [id, goal] of Object.entries(MARK_GOALS[family] ?? {})) {
+        need((marks[id] === 'right') === verdict[goal], `mark "${id}" disagrees with goal ${goal}`, c, answer);
+      }
+    }
+  }
+  for (const { note, answer } of wrong) need(!rightNotes.has(note), 'a wrong answer ends on the note of a right one', c, answer);
+}
+
 // Oracle and judge agree, accepts is right and complete, the belief is wrong, extremes and share hold.
 function checkCause(family, meta, mod, cases, where, keyed) {
   const bad = new Map(); // kind of failure -> the cases it happens on
-  const need = (ok, what, c) => { if (!ok) bad.set(what, [...(bad.get(what) ?? []), c.id]); };
+  const shown = new Map(); // kind of failure -> one answer it happens on
+  const need = (ok, what, c, answer) => {
+    if (ok) return;
+    bad.set(what, (bad.get(what) ?? new Set()).add(c.id));
+    if (answer !== undefined && !shown.has(what)) shown.set(what, `, answer ${JSON.stringify(answer)}`);
+  };
   const asked = [];
   const plans = [];
   cases.forEach((c, index) => guard(`${where} ${c.id}`, () => {
@@ -415,6 +457,8 @@ function checkCause(family, meta, mod, cases, where, keyed) {
           return isList(notes) && notes.length >= 1 && notes.length <= 2 && notes.every((n) => isText(n) && n.length <= 90);
         }), 'judge notes are not 1 or 2 texts of at most 90 characters', c);
       }
+      // Written cases try every answer; seeds the accepted, tempting and extreme ones.
+      if (family.endsWith('-cause') && mod.replay) checkReplay(family, mod, c, keyed ? answers : answers.slice(0, verdicts.length - rest.length), need);
       if (!all) return;
       const right = all.filter((_, i) => rest[i]); // what is left of the verdicts is all
       need(right.length > 0 && right.length * 3 <= all.length, 'no possible answer is right, or over a third are', c);
@@ -424,7 +468,7 @@ function checkCause(family, meta, mod, cases, where, keyed) {
     });
   }
   if (keyed) alwaysRight.forEach((always, i) => check(!always, where, `extreme ${i + 1} passes every case`));
-  for (const [what, ids] of bad) fail(where, `${what} on ${ids.length} cases, first ${ids[0]}`);
+  for (const [what, ids] of bad) fail(where, `${what} on ${ids.size} cases, first ${[...ids][0]}${shown.get(what) ?? ''}`);
 }
 
 async function checkFamily(family) {
@@ -560,7 +604,7 @@ async function checkFamily(family) {
   }
 }
 
-const families = args.family ? [args.family]
+const families = args.family ? args.family
   : args.line ? [...named.keys()].sort()
     : [...new Set([...list(join(ROOT, 'content/families')), ...named.keys()])].sort();
 for (const family of families) {
