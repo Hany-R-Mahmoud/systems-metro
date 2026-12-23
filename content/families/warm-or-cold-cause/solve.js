@@ -64,13 +64,17 @@ export function replay(c, answer) {
   const frames = play(c, kept).map(({ t, cold, colds, copies, busy }, at) => ({
     at,
     board: { token: 'copies', counts: { copies }, badges: { copies: `${busy} busy`, platform: `${colds} cold` } },
-    note: cold ? `At ${t} s none is free: a new one starts cold` : `At ${t} s a free copy takes it`,
+    note: cold ? `Request at ${t} s: no copy is free, a new one starts cold` : `Request at ${t} s: a free copy takes it`,
   }));
-  const cents = kept * c.centsEach;
+  const { cold, coldOk, cents, costOk } = judge(c, { kept });
+  const against = (ok, limit) => `${ok ? 'within' : 'over'} ${limit}`;
   return [
     { board: { counts: { copies: kept }, badges: { copies: '0 busy', platform: '0 cold' } }, note: `${kept} ${kept === 1 ? 'copy' : 'copies'} kept started` },
     ...frames,
-    { board: { token: 'platform' }, note: `${many(coldStarts(c, kept), 'cold start')}, ${many(cents, 'cent')} for kept copies` },
+    {
+      board: { token: 'platform', marks: { platform: coldOk ? 'right' : 'wrong', copies: costOk ? 'right' : 'wrong' } },
+      note: `${many(cold, 'cold start')}: ${against(coldOk, c.maxCold)}. ${many(cents, 'cent')}: ${against(costOk, c.budgetCents)}`,
+    },
   ];
 }
 
@@ -98,6 +102,6 @@ export function generate(seed, tag = 'warm-or-cold-cause', level = 0) {
     id: `warm-or-cold-cause-seed-${seed}`, tag, rules: ['K1227', 'K1232'],
     ask: `Set how many copies to keep started: ${cold}, for at most ${budgetCents} cents.`,
     durationS, arrivals, maxCold, centsEach, budgetCents,
-    board: { price: `${centsEach} cents` }, note: 'Requests arriving over time.',
+    board: { price: `${centsEach} cents`, cold: maxCold ? `at most ${maxCold}` : 'none allowed' }, note: 'Requests arriving over time.',
   };
 }
