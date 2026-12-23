@@ -8,7 +8,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 600,
    "servers": [
     {
@@ -92,7 +92,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 750,
    "servers": [
     {
@@ -169,7 +169,7 @@
      "d"
     ]
    },
-   "note": "Boundary: a share equal to capacity is still carried."
+   "note": "Boundary: a share exactly equal to a server's capacity."
   },
   {
    "id": "load-cascade-03",
@@ -177,7 +177,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 900,
    "servers": [
     {
@@ -254,7 +254,7 @@
      "d"
     ]
    },
-   "note": "Tempting mistake: stopping after the first server that fails."
+   "note": "Tests how far the effect of one stop spreads."
   },
   {
    "id": "load-cascade-04",
@@ -262,7 +262,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 400,
    "servers": [
     {
@@ -331,7 +331,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 900,
    "servers": [
     {
@@ -415,7 +415,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 1000,
    "servers": [
     {
@@ -514,7 +514,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 900,
    "servers": [
     {
@@ -598,7 +598,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 1200,
    "servers": [
     {
@@ -712,7 +712,7 @@
    "rules": [
     "K303"
    ],
-   "ask": "One server stops. Tap every other server that goes down because of it.",
+   "ask": "One server stops. Tap every other server that goes down because of it, if any.",
    "total": 500,
    "servers": [
     {

@@ -1,5 +1,5 @@
 const RULES = ['K306', 'K315', 'K316', 'K317'];
-const ASK = 'Move the request to the server that gets it now.';
+const ASK = 'All three start in rotation. Move the request to the server that gets it now.';
 
 function mulberry32(a) {
   return () => {

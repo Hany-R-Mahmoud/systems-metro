@@ -70,7 +70,7 @@
     30,
     30
    ],
-   "note": "Tempting mistake: going to an edge that has a copy instead of the lowest delay."
+   "note": "Tests edge choice when a copy sits at a different edge."
   },
   {
    "id": "cdn-path-03-boundary",
@@ -105,7 +105,7 @@
     0,
     30
    ],
-   "note": "Boundary: a copy whose age equals the lifetime is stale."
+   "note": "Boundary: a copy whose age equals its lifetime."
   },
   {
    "id": "cdn-path-04",
@@ -174,7 +174,7 @@
     0,
     10
    ],
-   "note": "A private response is not stored by the edge."
+   "note": "Tests how the private mark affects caching at the edge."
   },
   {
    "id": "cdn-path-06",

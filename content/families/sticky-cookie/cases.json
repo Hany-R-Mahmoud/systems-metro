@@ -175,7 +175,7 @@
      }
     ]
    },
-   "note": "Tempting mistake: sending the cookie for B to B although B is not healthy."
+   "note": "Tests a cookie against the current health of the server it names."
   },
   {
    "id": "sticky-cookie-03",
@@ -264,7 +264,7 @@
      }
     ]
    },
-   "note": "Boundary: an expired cookie is not used, even for a healthy server."
+   "note": "Boundary: an expired cookie that names a healthy server."
   },
   {
    "id": "sticky-cookie-04",

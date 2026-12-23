@@ -42,7 +42,7 @@
     "arriving": "100 a second",
     "lasting": "30 s"
    },
-   "note": "Boundary: arrivals equal capacity, so no line forms."
+   "note": "Boundary: arrivals exactly equal to capacity."
   },
   {
    "id": "queue-backlog-03",
@@ -63,7 +63,7 @@
     "arriving": "150 a second",
     "lasting": "40 s"
    },
-   "note": "Spare capacity never makes a line shorter than empty."
+   "note": "Tests what unused capacity does to the line."
   },
   {
    "id": "queue-backlog-04",

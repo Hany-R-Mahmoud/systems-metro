@@ -64,7 +64,7 @@
     "pass",
     "pass"
    ],
-   "note": "Boundary: the third failure in a row is the one that takes it out."
+   "note": "Boundary: a run of failures exactly at the threshold."
   },
   {
    "id": "health-state-04",

@@ -64,7 +64,7 @@
      "hash": 8
     }
    ],
-   "note": "Tempting mistake: still dividing by 4 and moving only the clients of C."
+   "note": "Tests which keys move when the number of working servers changes."
   },
   {
    "id": "hash-route-03-boundary",
@@ -95,7 +95,7 @@
      "hash": 13
     }
    ],
-   "note": "Boundary: a hash that divides exactly goes to position 0."
+   "note": "Boundary: a hash that divides exactly by the server count."
   },
   {
    "id": "hash-route-04",

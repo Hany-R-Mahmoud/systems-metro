@@ -3,7 +3,7 @@
   "card": {
     "points": [
       "Spreading load over several servers keeps each one within what it can finish, and leaves others working if one stops.",
-      "A server takes a set number of requests each second. You need load divided by that number of servers, rounded up.",
+      "Each server takes a set number of requests a second. Divide the load by that number and round up to get the servers you need.",
       "If requests arrive faster than one server finishes them, a line forms and grows by the difference every second.",
       "A newcomer waits for everyone ahead: roughly the length of the line divided by what the server finishes per second.",
       "It is easy to miss that a stopped server's work moves to the others, and can push them past what they can carry too."

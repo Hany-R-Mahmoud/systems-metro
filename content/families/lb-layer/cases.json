@@ -151,7 +151,7 @@
      "needs": "request"
     }
    ],
-   "note": "Boundary: HTTPS routed by client address needs only layer 4."
+   "note": "Boundary: encrypted traffic routed by client address."
   },
   {
    "id": "lb-layer-04-encrypted",

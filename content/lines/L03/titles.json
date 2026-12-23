@@ -1,4 +1,12 @@
 {
+  "L03-S02": {
+    "title": "Round robin and weights",
+    "goal": "Hand out requests by turn, then share them by weight."
+  },
+  "L03-S07": {
+    "title": "Reverse proxy and API gateway",
+    "goal": "Sort jobs between the gateway and the services behind it."
+  },
   "L03-S04": {
     "title": "Hashing and sticky sessions",
     "goal": "Keep a client on one server with a cookie or a hash, and see when that breaks."

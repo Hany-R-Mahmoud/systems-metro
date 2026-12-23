@@ -145,7 +145,7 @@
      "R4"
     ]
    },
-   "note": "Tempting mistake: taking turns, so that R4 avoids C."
+   "note": "Tests choosing by open connections rather than by turn."
   },
   {
    "id": "least-conn-03",

@@ -54,7 +54,7 @@
    "board": {
     "start": 25
    },
-   "note": "Boundary: weight 0 gets nothing."
+   "note": "Boundary: a server with weight 0."
   },
   {
    "id": "weight-share-03",

@@ -3,7 +3,7 @@
   "card": {
     "points": [
       "A CDN keeps copies of files at edge locations near users, so answers arrive sooner and the origin does less.",
-      "A user is sent to the edge with the lowest network delay, which need not be the closest one on a map.",
+      "A user is normally sent to the edge with the lowest network delay, which need not be the closest one on a map.",
       "An edge with a fresh copy answers alone. Without one it asks the origin, answers, and keeps a copy.",
       "A copy is fresh only while its age is below its lifetime. A response marked private is never stored at the edge.",
       "A copy at some other edge is no help. Only the edge this user reaches matters, and only while its copy is fresh."

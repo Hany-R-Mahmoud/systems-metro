@@ -38,7 +38,7 @@
      "seconds": 1
     }
    ],
-   "note": "Tempting mistake: skipping A at R4 because it still works on R1."
+   "note": "Tests whether unfinished work changes the turn order."
   },
   {
    "id": "rr-turns-02",
@@ -154,7 +154,7 @@
      "seconds": 2
     }
    ],
-   "note": "Boundary: after the last server the turn goes back to the first."
+   "note": "Boundary: more requests than servers, so the turns pass the end of the list."
   },
   {
    "id": "rr-turns-05",

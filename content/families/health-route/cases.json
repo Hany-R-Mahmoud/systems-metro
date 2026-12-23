@@ -11,7 +11,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 2,
    "rise": 2,
    "servers": [
@@ -41,7 +41,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 3,
    "rise": 2,
    "servers": [
@@ -61,7 +61,7 @@
      "checks": "F F P F F"
     }
    ],
-   "note": "Tempting mistake: picking A, which has the fewest open but is out after one pass back."
+   "note": "Tests the check history against the open connection counts."
   },
   {
    "id": "health-route-03-boundary-all-out",
@@ -72,7 +72,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 2,
    "rise": 2,
    "servers": [
@@ -92,7 +92,7 @@
      "checks": "F F F F"
     }
    ],
-   "note": "Boundary: with every server out, all of them get requests again."
+   "note": "Boundary: how small the rotation can get."
   },
   {
    "id": "health-route-04",
@@ -103,7 +103,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 3,
    "rise": 2,
    "servers": [
@@ -133,7 +133,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 2,
    "rise": 2,
    "servers": [
@@ -163,7 +163,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 2,
    "rise": 3,
    "servers": [
@@ -193,7 +193,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 2,
    "rise": 2,
    "servers": [
@@ -223,7 +223,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 2,
    "rise": 3,
    "servers": [
@@ -253,7 +253,7 @@
     "K316",
     "K317"
    ],
-   "ask": "Move the request to the server that gets it now.",
+   "ask": "All three start in rotation. Move the request to the server that gets it now.",
    "fall": 3,
    "rise": 2,
    "servers": [

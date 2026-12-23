@@ -85,7 +85,7 @@
      "needs": "own-data"
     }
    ],
-   "note": "Tempting mistake: putting 'Sam sees order 7?' at the gateway as if it were a login check."
+   "note": "Tests telling identity checks apart from permission decisions."
   },
   {
    "id": "edge-jobs-03-boundary",
@@ -128,7 +128,7 @@
      "needs": "every-service"
     }
    ],
-   "note": "Boundary: routing by path reads the request and is still the gateway's own job."
+   "note": "Boundary: a job that reads what the request asks for."
   },
   {
    "id": "edge-jobs-04",

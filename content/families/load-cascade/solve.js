@@ -1,4 +1,4 @@
-const ASK = 'One server stops. Tap every other server that goes down because of it.';
+const ASK = 'One server stops. Tap every other server that goes down because of it, if any.';
 
 function mulberry32(a) {
   return () => {
