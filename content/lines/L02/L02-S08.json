@@ -59,6 +59,11 @@
    "family": "bucket-gate",
    "tag": "bucket-gate",
    "required": true
+  },
+  {
+   "family": "bucket-gate-cause",
+   "tag": "bucket-gate-cause",
+   "required": true
   }
  ]
 }

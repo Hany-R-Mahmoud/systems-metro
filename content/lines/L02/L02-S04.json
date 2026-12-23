@@ -49,6 +49,11 @@
    "family": "page-next",
    "tag": "page-next",
    "required": true
+  },
+  {
+   "family": "page-next-cause",
+   "tag": "page-next-cause",
+   "required": true
   }
  ]
 }
