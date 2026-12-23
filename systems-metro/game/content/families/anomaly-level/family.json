@@ -1,0 +1,17 @@
+{
+ "family": "anomaly-level",
+ "template": "sort",
+ "rules": ["K510", "K511", "K512"],
+ "replay": "A seed draws from a fixed set of jobs and varies their order.",
+ "levels": "Always a same-row job, a repeated search and a job where two sessions write.",
+ "view": {
+  "facts": { "$each": "$.items", "item": { "label": "$item.label", "value": "$item.text" } },
+  "bins": [
+   { "id": "ru", "label": "Read uncommitted" },
+   { "id": "rc", "label": "Read committed" },
+   { "id": "rr", "label": "Repeatable read" },
+   { "id": "se", "label": "Serializable" }
+  ],
+  "items": { "$each": "$.items", "item": { "id": "$item.id", "label": "$item.label" } }
+ }
+}

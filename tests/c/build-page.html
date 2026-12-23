@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>build template test page</title>
-<link rel="stylesheet" href="../../board/board.css">
-<link rel="stylesheet" href="../../play/build/build.css">
+<link rel="stylesheet" href="../../systems-metro/game/src/board/board.css">
+<link rel="stylesheet" href="../../systems-metro/game/src/play/build/build.css">
 <style>
   :root {
     --tile: #F7F5EF; --ink: #14213D; --concrete: #8D99AE; --pale: #E5E7EB;
@@ -23,10 +23,10 @@
 <nav id="list"></nav>
 <div id="play" hidden></div>
 <script type="module">
-  import { mount } from '../../play/build/index.js';
-  import { judge } from '../../play/answer.js';
+  import { mount } from '../../systems-metro/game/src/play/build/index.js';
+  import { judge } from '../../systems-metro/game/src/play/answer.js';
 
-  const base = '../../../../../content/families/';
+  const base = '../../content/families/';
   const listing = await (await fetch(base)).text();
   const names = [...listing.matchAll(/href="(rush-[^"/]+)\/"/g)].map((m) => m[1]);
   const loaded = new Map();
@@ -51,7 +51,10 @@
     document.getElementById('list').hidden = true;
     window.submitted = [];
     now = { family, module, case: found };
-    game = window.game = mount(play, { family, view: family.view, case: found, onSubmit: (answer) => window.submitted.push(answer) });
+    game = window.game = mount(play, { family, view: family.view, case: found, onSubmit: (answer) => {
+      window.submitted.push(answer);
+      game.reveal(judge({ ...now, answer })); // as the shell does after Run
+    } });
   }
 
   window.dev = {
@@ -60,6 +63,7 @@
     cases: async (name) => (await load(name)).cases.map((c) => c.id),
     accepted: () => now.module.accepts(now.case)[0],
     starting: () => now.case.build,
+    meta: () => now.family.view.checks,
     judge: (answer) => judge({ ...now, answer }).correct,
   };
 

@@ -1,0 +1,14 @@
+{
+ "family": "partition-pick",
+ "answers": [
+  {"id":"pp-01","answer":{"parts":[{"M1":"p1","M2":"p0","M3":"p1","M4":"p0","M5":"p1"}]},"rules":["K710"]},
+  {"id":"pp-02","answer":{"parts":[{"M1":"p2","M2":"p1","M3":"p0","M4":"p3","M5":"p2","M6":"p3"}]},"rules":["K710"]},
+  {"id":"pp-03-boundary-divides-exactly","answer":{"parts":[{"M1":"p0","M2":"p0","M3":"p1","M4":"p0","M5":"p4"}]},"rules":["K710"]},
+  {"id":"pp-04-tempting-not-in-turn","answer":{"parts":[{"M1":"p0","M2":"p0","M3":"p0","M4":"p1","M5":"p1"}]},"rules":["K710"]},
+  {"id":"pp-05","answer":{"parts":[{"M1":"p2","M2":"p2","M3":"p0","M4":"p1","M5":"p2","M6":"p2","M7":"p0","M8":"p1"}]},"rules":["K710"]},
+  {"id":"pp-06","answer":{"parts":[{"M1":"p3","M2":"p3","M3":"p1","M4":"p3","M5":"p1"}]},"rules":["K710"]},
+  {"id":"pp-07-grow","answer":{"parts":[{"M1":"p1","M2":"p0","M3":"p1","M4":"p0"},{"M5":"p2","M6":"p4","M7":"p0","M8":"p0"}]},"rules":["K710","K712"]},
+  {"id":"pp-08-grow-double","answer":{"parts":[{"M1":"p0","M2":"p1","M3":"p0","M4":"p1"},{"M5":"p0","M6":"p1","M7":"p2","M8":"p3"}]},"rules":["K710","K712"]},
+  {"id":"pp-09-grow-by-one","answer":{"parts":[{"M1":"p0","M2":"p1","M3":"p2","M4":"p1"},{"M5":"p0","M6":"p1","M7":"p1","M8":"p3"}]},"rules":["K710","K712"]}
+ ]
+}

@@ -96,11 +96,11 @@ export function mountMap(el, { curriculum, states = {}, suggested = null, onLine
     }
 
     g.addEventListener('click', () => open(line));
+    g.setAttribute('data-ga-action', `line:${line.id}`);
     if (isWide) {
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');
       g.setAttribute('aria-label', label(line));
-      g.setAttribute('data-ga-action', `line:${line.id}`);
       g.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
         e.preventDefault();

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"ok-01","answer":["M1-M4","M1-M3"],"correct":true},
+  {"case":"ok-02-grown","answer":["M1-M3","M2-M4"],"correct":true},
+  {"case":"ok-02-grown","answer":["M1-M4","M3-M5"],"correct":false},
+  {"case":"ok-04-tempting-different-keys","answer":[],"correct":false}
+ ]
+}

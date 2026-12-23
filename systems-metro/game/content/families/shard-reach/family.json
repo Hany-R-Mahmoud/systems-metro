@@ -1,0 +1,15 @@
+{
+ "family": "shard-reach",
+ "template": "mark",
+ "rules": ["K613", "K614", "K615"],
+ "replay": "A seed varies the scheme, the shard bounds and the queries.",
+ "levels": "Four shards, spans that cross a bound by one key, and exact keys on a bound.",
+ "view": {
+  "facts": { "$concat": [
+   [{ "label": "Scheme", "value": { "$pick": "$.scheme", "from": { "range": "by key range", "hash": "by hash of the key" } } }],
+   { "$each": "$.shards", "item": { "label": "S{$n} holds", "value": { "$pick": "$.scheme", "from": { "range": "keys {$item.lo} to {$item.hi}", "hash": "hashes {$item.lo} to {$item.hi}" } } } }
+  ] },
+  "items": { "$each": "$.shards", "item": { "id": "$item.id", "label": "S{$n}", "piece": "database" } },
+  "parts": { "$each": "$.queries", "item": { "label": "$item.label" } }
+ }
+}

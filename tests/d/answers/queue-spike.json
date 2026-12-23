@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"qs-01-quiet-then-burst","answer":{"longest":9,"left":2},"correct":true},
+  {"case":"qs-07-limit","answer":{"longest":5,"left":2,"lost":4},"correct":true},
+  {"case":"qs-01-quiet-then-burst","answer":{"longest":9,"left":0},"correct":false},
+  {"case":"qs-07-limit","answer":{"longest":5,"left":2,"lost":3},"correct":false}
+ ]
+}

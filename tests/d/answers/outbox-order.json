@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "outbox-order-02", "answer": ["write-order", "write-event"], "correct": true },
+  { "case": "outbox-order-03", "answer": ["write-order", "write-event", "commit", "read", "send", "clear"], "correct": true },
+  { "case": "outbox-order-03", "answer": ["write-order", "write-event", "commit", "app-send"], "correct": false },
+  { "case": "outbox-order-04", "answer": ["write-order", "write-event", "commit", "read", "send", "clear"], "correct": false }
+ ]
+}

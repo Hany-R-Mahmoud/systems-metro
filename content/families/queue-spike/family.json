@@ -1,0 +1,50 @@
+{
+ "family": "queue-spike",
+ "template": "dial",
+ "rules": [
+  "K702",
+  "K703"
+ ],
+ "replay": "A seed varies the worker rate, the arrivals and any queue limit.",
+ "levels": "The queue has a length limit below the longest line, and lost jobs are counted too.",
+ "view": {
+  "facts": [
+   {
+    "label": "Worker finishes",
+    "value": "{$.rate} a second"
+   },
+   {
+    "label": "Queue holds",
+    "value": "$.board.holds"
+   },
+   {
+    "label": "Each second",
+    "value": "jobs arrive, worker takes, then count"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Arriving, second by second",
+    "items": {
+     "$each": "$.arrivals",
+     "item": {
+      "label": "{$item}",
+      "sub": "sec {$n}"
+     }
+    }
+   }
+  ],
+  "dials": {
+   "$each": "$.dials",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label",
+    "min": 0,
+    "max": 72,
+    "step": 1,
+    "start": "$item.start",
+    "piece": "queue"
+   }
+  }
+ }
+}

@@ -161,7 +161,7 @@ async function boot() {
         title: args.title,
         actions: [
           { id: 'open:map', label: t('title.start', 'Start'), onClick: args.onStart },
-          { id: 'open:progress', label: t('title.progress', 'Backup'), onClick: args.onProgress },
+          { id: 'open:progress', label: t('title.progress', 'Progress'), onClick: args.onProgress },
           { id: 'open:credits', label: t('credits.title', 'Credits'), onClick: args.onCredits },
         ],
       });
@@ -213,10 +213,14 @@ async function boot() {
       const onStart = () => game.act('start');
       // The station's own picture, and for Workshop and Journey stations the kind of play.
       const art = [picture(`station-${s.station}`, { width: 512, height: 512 })];
+      // With no picture for the kind of play, the line's picture stands in.
+      let stand = null;
       if (station.play === 'workshop' || station.play === 'journey') {
-        const play = picture(`play-${station.play}`, { fallback: `line-${line.id.slice(1)}`, width: 1200, height: 900 });
+        const play = picture(`play-${station.play}`, { width: 1200, height: 900 });
         play?.classList.add('sm-card-art-play');
         art.push(play);
+        if (!play) stand = picture(`line-${line.id.slice(1)}`, { width: 1200, height: 900 });
+        stand?.classList.add('sm-card-stand');
       }
       let alive = true;
       let board = null;
@@ -229,7 +233,7 @@ async function boot() {
       let view;
       if (module) {
         view = module.mountCard(el, {
-          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', art, picture: rush, drawDiagram, onStart,
+          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', art, stand, picture: rush, drawDiagram, onStart,
         });
       } else {
         el.append(h('ul', {}, ...(data?.card.points ?? []).map((point) => h('li', {}, point))));
@@ -263,7 +267,7 @@ async function boot() {
       });
     },
 
-    howto: (el) => mountHowto(el, { t, onDone: () => game.act('next') }),
+    howto: (el, s, from, fromMenu) => mountHowto(el, { t, fromMenu, onDone: () => game.act('next') }),
 
     async network(el) {
       const module = await load('./world/line-end.js');
@@ -319,6 +323,8 @@ async function boot() {
     const from = s.screen === 'play' && !applying && current?.key.startsWith('card:')
       ? [...screen.querySelectorAll('.sm-card-diagram, .sm-card-picture')]
         .map((node) => node.getBoundingClientRect()).filter((box) => box.height).at(-1) : null;
+    // The menu is on every screen but the title, so any other earlier screen means it opened How to play.
+    const fromMenu = current !== null && !current.key.startsWith('title:');
     current?.view?.destroy();
     const el = h('div', { class: 'sm-ui-view' });
     screen.replaceChildren(el);
@@ -332,7 +338,7 @@ async function boot() {
       el.style.setProperty('--line-text', ['L04', 'L13'].includes(line.id) ? 'var(--ink)' : 'var(--paper)');
     }
     const name = s.screen === 'ruling' ? 'play' : s.screen;
-    Promise.resolve().then(() => SCREENS[name](el, s, from)).then((view) => {
+    Promise.resolve().then(() => SCREENS[name](el, s, from, fromMenu)).then((view) => {
       if (current !== mine) {
         view?.destroy();
         return;

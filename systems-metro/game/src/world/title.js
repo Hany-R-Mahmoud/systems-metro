@@ -17,7 +17,7 @@ export function mountTitle(el, { t, title, frame, progress, onStart, onCredits, 
   }
   const quiet = make('div', 'sm-title-quiet');
   quiet.append(
-    button('sm-title-btn', 'open:progress', t('title.progress', 'Backup'), onProgress),
+    button('sm-title-btn', 'open:progress', t('title.progress', 'Progress'), onProgress),
     button('sm-title-btn', 'open:credits', t('credits.title', 'Credits'), onCredits),
   );
   root.append(quiet);

@@ -1,0 +1,14 @@
+{
+ "family": "shard-place",
+ "template": "sort",
+ "rules": ["K613", "K614", "K616"],
+ "replay": "A seed varies the shard bounds, the keys and their hashes.",
+ "levels": "Four shards of unequal width, with a key or hash on the first or last value of a shard.",
+ "view": {
+  "facts": "$.board.facts",
+  "bins": "$.board.bins",
+  "items": "$.board.items",
+  "parts": [{ "label": "By key range" }, { "label": "By hash" }],
+  "expect": "$solved.answer"
+ }
+}
