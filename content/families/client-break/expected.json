@@ -1,0 +1,107 @@
+{
+ "family": "client-break",
+ "answers": [
+  {
+   "id": "client-break-01-plain",
+   "answer": [
+    "web"
+   ],
+   "rules": [
+    "K215",
+    "K216"
+   ]
+  },
+  {
+   "id": "client-break-02-three-changes",
+   "answer": [
+    "web",
+    "kiosk",
+    "till"
+   ],
+   "rules": [
+    "K215",
+    "K216",
+    "K232"
+   ]
+  },
+  {
+   "id": "client-break-03-one-client-boundary",
+   "answer": [
+    "app"
+   ],
+   "rules": [
+    "K215",
+    "K217"
+   ]
+  },
+  {
+   "id": "client-break-04-already-sends-mistake",
+   "answer": [
+    "till"
+   ],
+   "rules": [
+    "K215",
+    "K232"
+   ]
+  },
+  {
+   "id": "client-break-05-remove",
+   "answer": [
+    "web",
+    "kiosk"
+   ],
+   "rules": [
+    "K215",
+    "K216"
+   ]
+  },
+  {
+   "id": "client-break-06-require-remove",
+   "answer": [
+    "bot",
+    "till"
+   ],
+   "rules": [
+    "K215",
+    "K216",
+    "K232"
+   ]
+  },
+  {
+   "id": "client-break-07-three",
+   "answer": [
+    "kiosk",
+    "bot",
+    "watch"
+   ],
+   "rules": [
+    "K215",
+    "K216",
+    "K217",
+    "K232"
+   ]
+  },
+  {
+   "id": "client-break-08-rename-id",
+   "answer": [
+    "app",
+    "kiosk"
+   ],
+   "rules": [
+    "K215",
+    "K216"
+   ]
+  },
+  {
+   "id": "client-break-09-require-note",
+   "answer": [
+    "bot",
+    "app"
+   ],
+   "rules": [
+    "K215",
+    "K232"
+   ]
+  }
+ ]
+}

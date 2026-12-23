@@ -1,0 +1,36 @@
+{
+ "samples": [
+  {
+   "case": "page-next-01-plain",
+   "answer": [
+    "r15",
+    "r14"
+   ],
+   "correct": true
+  },
+  {
+   "case": "page-next-02-offset-repeats",
+   "answer": [
+    "r16",
+    "r15"
+   ],
+   "correct": true
+  },
+  {
+   "case": "page-next-02-offset-repeats",
+   "answer": [
+    "r14",
+    "r13"
+   ],
+   "correct": false
+  },
+  {
+   "case": "page-next-03-cursor-holds",
+   "answer": [
+    "r16",
+    "r15"
+   ],
+   "correct": false
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "family": "repeat-effect",
+ "template": "dial",
+ "rules": ["K208", "K209", "K210"],
+ "replay": "A seed varies the starting notes and stock, the requests, how often each arrives and their order.",
+ "levels": "Six or seven requests, always with a repeated POST, PATCH and DELETE, and a PUT.",
+ "view": {
+  "facts": [
+   { "label": "Notes at start", "value": "{$.notesStart}, numbered from 1" },
+   { "label": "Stock at start", "value": "$.stockStart" },
+   { "label": "Each accepted POST", "value": "makes a new note" }
+  ],
+  "strips": [{ "label": "Requests, in order", "items": "$.board.log" }],
+  "dials": [
+   { "id": "notes", "label": "Notes at end", "min": 0, "max": 20, "start": 0 },
+   { "id": "stock", "label": "Stock at end", "min": 0, "max": 40, "start": 0 }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "webhook-retry-down-lost-ok", "answer": ["sender", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "correct": true},
+  {"case": "webhook-retry-first-try", "answer": ["sender", "receiver", "seen", "receiver", "queue", "receiver", "sender"], "correct": true},
+  {"case": "webhook-retry-retry-is-not-queued-again", "answer": ["sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender"], "correct": false},
+  {"case": "webhook-retry-reply-lost-on-last-try", "answer": ["sender", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "correct": false}
+ ]
+}

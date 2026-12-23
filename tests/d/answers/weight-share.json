@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "weight-share-01", "answer": { "A": 10, "B": 2, "C": 2 }, "correct": true },
+  { "case": "weight-share-02", "answer": { "A": 15, "B": 10, "C": 0 }, "correct": true },
+  { "case": "weight-share-01", "answer": { "A": 5, "B": 5, "C": 4 }, "correct": false },
+  { "case": "weight-share-02", "answer": { "A": 3, "B": 2, "C": 0 }, "correct": false }
+ ]
+}

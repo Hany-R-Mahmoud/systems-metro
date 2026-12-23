@@ -1,0 +1,137 @@
+{
+ "family": "edge-jobs",
+ "answers": [
+  {
+   "id": "edge-jobs-01",
+   "answer": {
+    "i1": "gateway",
+    "i2": "service",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "service"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-02-order-data",
+   "answer": {
+    "i1": "service",
+    "i2": "gateway",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "service"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-03-boundary",
+   "answer": {
+    "i1": "gateway",
+    "i2": "service",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "service",
+    "i6": "gateway"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-04",
+   "answer": {
+    "i1": "gateway",
+    "i2": "service",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "service",
+    "i7": "gateway"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-05",
+   "answer": {
+    "i1": "gateway",
+    "i2": "gateway",
+    "i3": "service",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "gateway",
+    "i7": "service",
+    "i8": "service"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-06",
+   "answer": {
+    "i1": "service",
+    "i2": "service",
+    "i3": "service",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "gateway"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-07",
+   "answer": {
+    "i1": "gateway",
+    "i2": "gateway",
+    "i3": "gateway",
+    "i4": "gateway",
+    "i5": "service",
+    "i6": "service"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  },
+  {
+   "id": "edge-jobs-08",
+   "answer": {
+    "i1": "gateway",
+    "i2": "gateway",
+    "i3": "service",
+    "i4": "service",
+    "i5": "service",
+    "i6": "gateway",
+    "i7": "service"
+   },
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ]
+  }
+ ]
+}

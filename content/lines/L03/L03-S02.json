@@ -1,0 +1,69 @@
+{
+  "id": "L03-S02",
+  "card": {
+    "points": [
+      "A balancer needs a rule for who gets the next request. Round robin is the simplest: servers take turns in list order.",
+      "After the last server the turn goes back to the first, however busy any of them is.",
+      "Weights give stronger servers more turns. A server's share is its weight divided by the total of all weights.",
+      "Set a server's weight to 0 and it is never given a turn.",
+      "Turns count requests, not work, so a server stuck on slow ones still gets its next turn."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "a",
+          "piece": "service",
+          "label": "Weight 2"
+        },
+        {
+          "id": "b",
+          "piece": "service",
+          "label": "Weight 1"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "lb"
+        },
+        {
+          "from": "lb",
+          "to": "a",
+          "label": "2 of every 3"
+        },
+        {
+          "from": "lb",
+          "to": "b",
+          "label": "1 of every 3"
+        }
+      ]
+    },
+    "rules": [
+      "K304",
+      "K305",
+      "K307"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rr-turns",
+      "tag": "rr-turns",
+      "required": true
+    },
+    {
+      "family": "weight-share",
+      "tag": "weight-share",
+      "required": true
+    }
+  ]
+}

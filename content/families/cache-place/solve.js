@@ -34,7 +34,7 @@ export function solve(c) {
   };
 }
 
-export function generate(seed, tag = 'cache-place') {
+export function generate(seed, tag = 'cache-place', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
   const drawn = SORTS.map(({ names, ...sort }) => ({ name: names[int(names.length)], ...sort }));

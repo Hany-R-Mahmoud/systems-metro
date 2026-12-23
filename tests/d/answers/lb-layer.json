@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "lb-layer-01",
+   "answer": {
+    "i1": "l4",
+    "i2": "l4",
+    "i3": "l7",
+    "i4": "l7",
+    "i5": "tls",
+    "i6": "tls"
+   },
+   "correct": true
+  },
+  {
+   "case": "lb-layer-04-encrypted",
+   "answer": {
+    "i1": "l4",
+    "i2": "tls",
+    "i3": "l4",
+    "i4": "tls",
+    "i5": "l7",
+    "i6": "l4"
+   },
+   "correct": true
+  },
+  {
+   "case": "lb-layer-04-encrypted",
+   "answer": {
+    "i1": "tls",
+    "i2": "tls",
+    "i3": "tls",
+    "i4": "tls",
+    "i5": "l7",
+    "i6": "l4"
+   },
+   "correct": false
+  },
+  {
+   "case": "lb-layer-01",
+   "answer": {
+    "i1": "l4",
+    "i2": "l4",
+    "i3": "l7",
+    "i4": "l7",
+    "i5": "l7",
+    "i6": "l7"
+   },
+   "correct": false
+  }
+ ]
+}

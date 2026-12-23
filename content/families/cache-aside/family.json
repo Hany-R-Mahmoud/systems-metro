@@ -3,6 +3,7 @@
  "template": "order",
  "rules": ["K1", "K2", "K3", "K4"],
  "replay": "A seed varies the strategy, whether the item starts in the cache, and a sequence of 1 to 5 reads and updates.",
+ "levels": "4 or 5 operations, always with a read after an update.",
  "view": {
   "facts": [
    { "label": "Strategy", "value": { "$pick": "$.strategy", "from": { "cache-aside": "Cache-aside", "write-through": "Write-through" } } },

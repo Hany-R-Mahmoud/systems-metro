@@ -1,0 +1,14 @@
+{
+ "family": "webhook-retry",
+ "answers": [
+  {"id": "webhook-retry-down-lost-ok", "answer": ["sender", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 1, "delivered": true},
+  {"id": "webhook-retry-reply-lost-on-last-try", "answer": ["sender", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 1, "delivered": false},
+  {"id": "webhook-retry-retry-is-not-queued-again", "answer": ["sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 1, "delivered": true},
+  {"id": "webhook-retry-id-already-stored", "answer": ["sender", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 0, "delivered": true},
+  {"id": "webhook-retry-never-up", "answer": ["sender", "receiver", "sender", "receiver", "sender", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 0, "delivered": false},
+  {"id": "webhook-retry-first-try", "answer": ["sender", "receiver", "seen", "receiver", "queue", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 1, "delivered": true},
+  {"id": "webhook-retry-four-tries", "answer": ["sender", "receiver", "sender", "receiver", "sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 1, "delivered": true},
+  {"id": "webhook-retry-stored-and-lost", "answer": ["sender", "receiver", "seen", "receiver", "sender", "receiver", "seen", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 0, "delivered": true},
+  {"id": "webhook-retry-lost-then-down", "answer": ["sender", "receiver", "seen", "receiver", "queue", "receiver", "sender", "receiver", "sender", "receiver", "sender", "receiver", "sender"], "rules": ["K229", "K230", "K231"], "queued": 1, "delivered": false}
+ ]
+}

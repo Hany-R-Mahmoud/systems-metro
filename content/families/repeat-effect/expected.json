@@ -1,0 +1,108 @@
+{
+ "family": "repeat-effect",
+ "answers": [
+  {
+   "id": "repeat-effect-01-plain",
+   "answer": {
+    "notes": 6,
+    "stock": 11
+   },
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ]
+  },
+  {
+   "id": "repeat-effect-02-mixed",
+   "answer": {
+    "notes": 6,
+    "stock": 9
+   },
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ]
+  },
+  {
+   "id": "repeat-effect-03-delete-again-boundary",
+   "answer": {
+    "notes": 4,
+    "stock": 7
+   },
+   "rules": [
+    "K208",
+    "K209"
+   ]
+  },
+  {
+   "id": "repeat-effect-04-patch-mistake",
+   "answer": {
+    "notes": 4,
+    "stock": 15
+   },
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ]
+  },
+  {
+   "id": "repeat-effect-05-put-overwrites",
+   "answer": {
+    "notes": 5,
+    "stock": 2
+   },
+   "rules": [
+    "K209",
+    "K210"
+   ]
+  },
+  {
+   "id": "repeat-effect-06-two-deletes",
+   "answer": {
+    "notes": 6,
+    "stock": 4
+   },
+   "rules": [
+    "K209",
+    "K210"
+   ]
+  },
+  {
+   "id": "repeat-effect-07-gets",
+   "answer": {
+    "notes": 5,
+    "stock": 9
+   },
+   "rules": [
+    "K208",
+    "K209"
+   ]
+  },
+  {
+   "id": "repeat-effect-08-patch-then-put",
+   "answer": {
+    "notes": 3,
+    "stock": 13
+   },
+   "rules": [
+    "K208",
+    "K209",
+    "K210"
+   ]
+  },
+  {
+   "id": "repeat-effect-09-split-posts",
+   "answer": {
+    "notes": 5,
+    "stock": 4
+   },
+   "rules": [
+    "K209",
+    "K210"
+   ]
+  }
+ ]
+}

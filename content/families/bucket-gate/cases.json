@@ -1,0 +1,15 @@
+{
+ "family": "bucket-gate",
+ "replay": "A seed varies the bucket size (1 to 4), the refill (1 or 2 per second) and the times of 5 to 8 requests.",
+ "cases": [
+  {"id": "bucket-gate-burst-then-pause", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 2, "refill": 1, "times": [0, 0, 0, 1, 1, 6, 6, 6]},
+  {"id": "bucket-gate-token-just-landed", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 1, "refill": 1, "times": [0, 0, 1, 2, 2], "note": "boundary: a request in the second a token lands passes"},
+  {"id": "bucket-gate-long-pause", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 3, "refill": 1, "times": [0, 20, 20, 20, 20], "note": "tempting mistake: saving up tokens over a long pause"},
+  {"id": "bucket-gate-two-a-second", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 4, "refill": 2, "times": [0, 0, 0, 0, 0, 1, 1, 1]},
+  {"id": "bucket-gate-refill-over-the-top", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 1, "refill": 2, "times": [0, 1, 1, 3, 3]},
+  {"id": "bucket-gate-refused-takes-nothing", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 2, "refill": 1, "times": [0, 0, 0, 0, 1, 2]},
+  {"id": "bucket-gate-slow-drain", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 4, "refill": 1, "times": [0, 0, 0, 0, 1, 2, 2]},
+  {"id": "bucket-gate-big-burst", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 4, "refill": 2, "times": [0, 0, 0, 0, 1, 1, 1]},
+  {"id": "bucket-gate-two-pauses", "tag": "bucket-gate", "rules": ["K225", "K226"], "ask": "Sort each request: does it pass or get a 429?", "capacity": 2, "refill": 2, "times": [0, 5, 5, 5, 9, 9, 9]}
+ ]
+}

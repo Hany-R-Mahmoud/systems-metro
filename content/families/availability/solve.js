@@ -52,12 +52,14 @@ export function solve(c) {
   };
 }
 
-export function generate(seed, tag = 'availability') {
+export function generate(seed, tag = 'availability', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
-  const equal = int(6) === 0;
+  // Level 1: 3 or 4 stages, single and copied ones together, and a result within 0.005 of the target.
+  const hard = level === 1;
+  const equal = !hard && int(6) === 0;
   for (;;) {
-    const stages = Array.from({ length: 1 + int(equal ? 2 : 4) }, () => ({
+    const stages = Array.from({ length: hard ? 3 + int(2) : 1 + int(equal ? 2 : 4) }, () => ({
       availability: VALUES[int(VALUES.length)], copies: 1 + int(3),
     }));
     const value = total(stages);
@@ -69,6 +71,8 @@ export function generate(seed, tag = 'availability') {
     const target = equal ? exact : TARGETS[int(TARGETS.length)];
     // The 4-place answer must not land on the other side of the target from the exact value.
     const [t, places] = parse(target);
+    if (hard && !(stages.some((s) => s.copies === 1) && stages.some((s) => s.copies > 1)
+      && Math.abs(rounded(value) - Math.round(Number(target) * 10000)) <= 50)) continue;
     if ((BigInt(rounded(value)) * 10n ** BigInt(places) >= t * 10000n) !== solve({ stages, target }).meetsTarget) continue;
     const rules = [];
     if (stages.length > 1) rules.push('K7');

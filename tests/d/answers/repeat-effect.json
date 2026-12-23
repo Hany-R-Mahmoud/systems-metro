@@ -1,0 +1,36 @@
+{
+ "samples": [
+  {
+   "case": "repeat-effect-01-plain",
+   "answer": {
+    "notes": 6,
+    "stock": 11
+   },
+   "correct": true
+  },
+  {
+   "case": "repeat-effect-02-mixed",
+   "answer": {
+    "notes": 6,
+    "stock": 9
+   },
+   "correct": true
+  },
+  {
+   "case": "repeat-effect-02-mixed",
+   "answer": {
+    "notes": 4,
+    "stock": 7
+   },
+   "correct": false
+  },
+  {
+   "case": "repeat-effect-03-delete-again-boundary",
+   "answer": {
+    "notes": 1,
+    "stock": 7
+   },
+   "correct": false
+  }
+ ]
+}
