@@ -1,6 +1,14 @@
-import { report } from '../_model/model.js';
+import { findPass, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
+
+// The ranges of view.parts in family.json.
+const RANGES = { appServers: [1, 20, 1], dbNodes: [1, 20, 1], cache: [false, true] };
+
+export function accepts(c) {
+  const found = findPass(c, RANGES);
+  return found ? [found] : [];
+}
 
 const AVAILABILITY_TARGETS = ['0.99', '0.995', '0.999', '0.9995', '0.9999', '0.99999'];
 
