@@ -440,7 +440,12 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       frame.setFlags(answer.flags);
       draw();
     },
-    replay(frames) { lock(); return frame.replay(frames, { name: `${family.family}, case ${c.id}`, called: picks[parts.findIndex((p) => p.ordered)] }); },
+    replay(frames) {
+      lock();
+      // entries the player added to a strip are not a call on what leaves
+      const added = bound.strips?.some((s) => s.items.some((x) => x.entry !== undefined));
+      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, called: added ? undefined : picks[parts.findIndex((p) => p.ordered)] });
+    },
     reveal(expected, result) {
       if (expected === undefined) {
         lock();

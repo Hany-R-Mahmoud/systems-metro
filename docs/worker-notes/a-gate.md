@@ -1,41 +1,50 @@
-# a-gate notes
+# a-gate notes, second round
 
-Status: done. 24 stills in `systems-metro/production/evidence/style/`, all at exact size, each opened. `production/evidence/target-set.json` written. No game code changed. `ga checkpoint` not run. Uncommitted on `a/core`.
+Status: done. 28 stills in `systems-metro/production/evidence/style/`, all retaken, all at exact size, each opened. `target-set.json` unchanged (already as the brief asks). No game code changed. `ga checkpoint` not run. Uncommitted on `a/core` (at 8c8f19f, merged `main` included). Slightly over the 60-call step cap.
 
 ## How the stills were taken
-- Committed content, port 4315, scale 1. `?hook=1` only for `line-end`.
-- `play` is L04-S05 with A placed and place 2 empty.
-- `ruling-right` is the new case after Retry, so desktop and phone show different reads.
-- `howto-390`, `line-04`, `card-390`, `play-390` and `line-end` were retaken with pointer clicks, to drop hover and focus rings caused by scripted driving.
+- `tools/build.mjs` run first; `game/content/`, `game/sw.js`, `game/art/index.json` restored at the end.
+- Port 4315, `?seed=1`, device scale 1. `?hook=1` only for `line-end`.
+- `play` is L04-S05 with A placed. `replay` is 2 s after Run with that wrong answer. `ruling-right` is the case after Retry.
+- `cause` is L04-S04 step 2, lifetime moved to 12 s. `rush-*` is L13-S01. No `place` station used.
 
 ## Console errors
-None in any run.
-
-## Scroll and controls at 390x844
-Start, Run, Retry and Next are visible in every still. No clipped or overlapping text seen. No raw colours in CSS outside `tokens.css` (search of `styles/` and `src/`). Page size was measured on the play screen only (390x844, no scroll).
+None. No 4xx or 5xx from the server.
 
 ## What the owner would see, worst first
 Paths are under `systems-metro/game/`. Causes marked "likely" were not tested.
 
-1. No replay after Run; the ruling appears at once (concept section 4). `ruling-wrong`, `ruling-right`. `content/families/lru-evict/solve.js` and `evict-compare/solve.js` export `replay`, but nothing in `src/play/` implements `handle.replay` (`src/ui/play-host.js:83`).
-2. Play screen has no line band, station name or cache slots; it does not read as part of the metro. `play`, `ruling-*`. Likely `src/ui/play-host.js` draws no sign; the order template draws only a "Leaves" box.
-3. Play screen touches the edges: at 390 the question, read strip, Undo and Run start at x=0, Run ends at x=390 and y=844; at 1280 Run touches the bottom. The question sits tight under the top bar. `play`, `ruling-*`. `.sm-play` in `src/play/play.css` has no padding.
-4. Play layout at 1280 is uneven: question at x=200, Undo at x=320, large empty bands above and below the box, and the question moves to x=60 when the ruling opens. `play-1280`, `ruling-*-1280`. `src/play/play.css`.
-5. A dead dashed "Run" button stays next to the ruling; looks unfinished. `ruling-*`. Likely the play frame only disables it.
-6. Rush play: the arrowhead into "App servers" is hidden under the stack outline; "miss, save" runs at an odd angle, not straight or 45 degrees. `rush-play`. Likely `src/board/layout.js`.
-7. Station card picture is the line picture shrunk very small, with a large empty area under the points at 1280. `card`. No `station-*` or `play-*` names in `art/index.json`.
-8. Rush card: the picture has a red line (line 9's colour) on the white line 13 (`art/rush-hour.webp`). On the phone the picture replaces the diagram, and a wide gap follows "More". `rush-card`.
-9. Line-end picture: the yellow line has a visible step near its left end and stops in mid air. `line-end`. It is in `art/line-end.webp`. The line-04 picture's strip also ends bluntly (`line-04-1280`).
-10. Line-end shows nine plain yellow dots with no tick; plan section 4 says a done station is a filled ring with a tick. `line-end`. Likely `src/world/line-end.js`.
-11. Play shows an empty place "2" although only one key leaves in this case; it suggests two answers. `play`. Likely the order template.
-12. Ruling panel: flush against the top bar and right edge, source link wraps mid-title, "Simplified model" has no space above; the "Right answer" chip is very small. `ruling-*`.
-13. Rush play targets: one row wraps "Not met" so row heights differ (1280); "at most 900 cost" reads badly; rows are cramped on the phone. `rush-play`.
-14. How to play has no pictures (`howto-*` and the wave are not in `art/index.json`; no grey box either). `howto`.
-15. The title button says "Backup" and opens a screen headed "Progress". `title`, `progress`.
-16. Small: interchange rings sit off-centre on the double outline. `map`.
+1. Phone, after a build ruling: the sheet covers the lower target rows. On L04-S09 fail the Cost row is fully hidden and Uptime is half hidden; it takes a scroll of the board to see them. Seen live on L04-S09 and L13-S01 at 390 (no still). Likely `src/ui/ui.css`, `.sm-ui-play-board` and the ruling sheet height.
+2. Phone, after a build ruling: the diagram shrinks and arrow labels vanish ("request" on L04-S09; "short link", "look up" on L13-S01). Live only, no still. Likely `src/board/layout.js` or `board.js`.
+3. Build ruling is a wall of textbook rules, with "Systems Metro, the Build Under Load model" repeated after each (up to 5 times); on a phone only about 6 lines show. A passing ruling says nothing about this build. Live only. Likely `src/card/ruling.js` and the rules listed by the build families.
+4. L13-S01 card and board name the same parts differently: "Redirect servers / Popular links / All links" against "App servers / Cache / Database copies". `rush-card-1280`, `rush-play-*`. Likely content (lead D): station card diagram against the family view.
+5. Phone cause step: the chip label "A trip" breaks into "A" / "trip". `cause-390`. Likely the facts list style in `src/play/play.css`.
+6. Rush card picture has a red line (line 9's colour) on the white line 13. On the phone it replaces the diagram and leaves a wide gap after "More". `rush-card-*`. `art/rush-hour.webp`.
+7. Line-end picture: the yellow line has a step near its left end and stops in mid air. `line-end-*`. `art/line-end.webp`. The line-04 picture strip also ends bluntly (`line-04-1280`).
+8. Replay: the cache has no top edge and sits after a wide empty gap, so it reads as a cut-off box. The open top is deliberate (`src/play/replay.css:10`). `replay-*`.
+9. Phone ruling: the source link is below the inner fold; the fold shade looks like a stray rule. `ruling-wrong-390`, `ruling-right-390`.
+10. Play layout is uneven: at 1280 the "Leaves" box is full width while keys, Undo and Run sit in a narrow left column with an empty bottom quarter; at 390 a large gap between "Leaves" and the keys. `play-*`. `src/play/play.css`.
+11. Empty place "2" although only one key leaves in this case; it suggests two answers. `play-*`. Likely the order template.
+12. Targets: "Not met" wraps to its own line, so rows differ in height; "at most 900 cost" reads badly; uptime is a bare fraction. `rush-play-*`.
+13. Card picture is very small with empty space under the points (`card-1280`); small too on `line-04-390`.
+14. Small: how to play has no pictures (`howto-*`); two rings touch where line 4 meets the interchange (`map-1280`); the bar under "Progress" is line 1's blue (`progress-*`).
 
-## Not visual, found on the way
-- No file in `src/play/` sets `data-ga-action`, so keys, plus, minus, Undo and Run are missing from `__GA__.legalActions()` (plan sections 4 and 6). a-pics reported this for `mark` only; it affects the order and build screens too.
+Fixed since round one: replay exists, play screen has the line band and station name and has side padding, ruling and Run no longer touch the edges, line-end rings are ticked, the title button says "Progress".
+
+No cut or overlapping text apart from the items above. Start, Run, Retry and Next are visible on every phone screen checked; page size stayed 390x844 where measured (ruling screens).
+
+## Numbers on the build screens (1280 and 390)
+All values are whole, or uptime at 3 or 5 decimals. Board, meters and ruling agreed everywhere. Units: req/s and ms (stated once, in the limit), cost has none ("cost"), uptime has none.
+
+| Station, build | Size | Given | Meters: value (limit) | Ruling |
+| --- | --- | --- | --- | --- |
+| S09 first case, cache removed | 1280 | 2000 req/s | app 2000 (>=2000), db 400 (>=2000), latency 70 (<=40 ms), uptime 0.989 (>=0.999), cost 280 (<=520) | "takes 400 ... 2000 reach it", 70 ms / 40 ms, 0.989 / 0.999: same |
+| S09 retry, App 15 | 1280 | 6000 | 6000 (>=6000), 2400 (>=1800), 45 (<=46), 0.99999 (>=0.99999), 1180 (<=1180) | holds |
+| S09 retry, cache absent | 390 | 6000 | 6400 (>=6000), 1600 (>=6000), 65 (<=44), 0.99989 (>=0.99999) | same numbers |
+| S09 first case, App 5, DB 2 | 390 | 2000 | 2500 (>=2000), 800 (>=400), 32 (<=40), 0.999 (>=0.999), 500 (<=520) | holds |
+| L13 first case, cache removed | both | 4000 + 800 | app 5000 (>=4800), per copy 4800 (<=1000), redirect 25 (<=12), cost 500 (<=900) | 4800 / 1000, 25 ms / 12 ms: same |
+| L13 retry, App 17 | 1280 | 8000 + 100 | 8500 (>=8100), 900 (<=1000), 22 (<=22), 730 (<=730) | holds |
+| L13 first case, DB 2 | 390 | 4000 + 800 | 5000 (>=4800), 1000 (<=1000), 9 (<=12), 750 (<=900) | holds |
 
 ## Remaining
 Nothing in this brief.

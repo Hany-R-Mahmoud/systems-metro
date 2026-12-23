@@ -1,7 +1,9 @@
 // The `place` template: judge, pointer, keyboard, layout and reveal at both sizes. SHOTS=<dir> writes screenshots.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import { startServer } from './server.mjs';
 import { openDev, expectedAnswer, setAnswer, getAnswer, submit, readResult, smallTargets, pageScroll, leftovers } from './mount.mjs';
 import { judge } from '../../systems-metro/game/src/play/answer.js';
 
@@ -160,3 +162,71 @@ for (const f of ['place-edge', 'place-wide']) {
     });
   }
 }
+
+/** What a right-answer chip covers, and how the answer is shown. Runs in the page. */
+const chips = () => {
+  const boxes = (sel) => [...document.querySelectorAll(sel)].map((el) => ({ el, box: el.getBoundingClientRect() })).filter(({ box }) => box.width);
+  const hints = boxes('.sm-place-hint');
+  const drawn = boxes('.sm-board-node, .sm-board-link-name, .sm-board-mark, .sm-place-hint');
+  const hit = (p, q) => p.left < q.right - 1 && p.right > q.left + 1 && p.top < q.bottom - 1 && p.bottom > q.top + 1;
+  return {
+    hints: hints.length,
+    rows: document.querySelectorAll('.sm-place-row').length,
+    covered: hints.flatMap((h) => drawn.filter((d) => d.el !== h.el && !h.el.contains(d.el) && hit(h.box, d.box)).map((d) => `${h.el.textContent} over ${d.el.getAttribute('class')} ${d.el.textContent}`)),
+    sideways: document.documentElement.scrollWidth > innerWidth,
+  };
+};
+
+test('every real place family, every platform wrong: no chip covers anything, at 358, 390, 650 and desktop', async () => {
+  const root = new URL('../../content/families/', import.meta.url);
+  const server = await startServer();
+  const browser = await chromium.launch();
+  try {
+    for (const f of await readdir(root)) {
+      if (f === '_model') continue;
+      const family = JSON.parse(await readFile(new URL(`${f}/family.json`, root)));
+      if (family.template !== 'place') continue;
+      const { cases } = JSON.parse(await readFile(new URL(`${f}/cases.json`, root)));
+      for (const viewport of [{ width: 358, height: 620 }, { width: 390, height: 844 }, { width: 650, height: 844 }, { width: 1280, height: 800 }]) {
+        for (const c of cases) {
+          const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+          const where = `${f} ${c.id} at ${viewport.width}`;
+          await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t: 'place', f, real: '1', c: c.id })}`);
+          await page.waitForFunction(() => window.__dev?.handle);
+          const wrong = await page.evaluate(() => {
+            const left = [...document.querySelectorAll('.sm-place-tile')].map((t) => ({ id: t.dataset.tile, n: Number.parseInt(t.querySelector('.sm-place-left').textContent, 10) }));
+            const slots = Object.entries(window.__dev.expected);
+            const fill = (i) => {
+              if (i === slots.length) return {};
+              const [slot, right] = slots[i];
+              for (const tile of left) {
+                if (!tile.n || tile.id === right) continue;
+                tile.n -= 1;
+                const rest = fill(i + 1);
+                tile.n += 1;
+                if (rest) return { [slot]: tile.id, ...rest };
+              }
+              return null;
+            };
+            return fill(0);
+          });
+          assert.ok(wrong, `${where}: a wrong piece for every platform`);
+          await page.evaluate((answer) => { window.__dev.handle.setAnswer(answer); window.__dev.handle.submit(); }, wrong);
+          await page.waitForTimeout(150);
+          const seen = await page.evaluate(chips);
+          const n = Object.keys(wrong).length;
+          assert.deepEqual(seen.covered, [], where);
+          assert.equal(seen.hints, n, where);
+          assert.ok(seen.rows === 0 || seen.rows === n, `${where}: all chips or all rows, got ${seen.rows}`);
+          assert.equal(seen.sideways, false, where);
+          if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${f}-${c.id}-${viewport.width}.png`, fullPage: true });
+          console.log(`${where}: ${seen.rows ? 'list' : 'chips'}`);
+          await page.close();
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+});

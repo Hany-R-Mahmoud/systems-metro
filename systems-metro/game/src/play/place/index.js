@@ -201,10 +201,16 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   });
   root.addEventListener('keydown', (event) => { if (event.key === 'Escape') choose(null); });
 
-  // each hint takes the first side of its platform that is on the board and clear of nodes, links and other hints
-  function placeHints() {
+  // where a chip would cover something, every right answer goes into this list under the board instead
+  const under = make('ul', 'sm-place-key');
+  under.hidden = true;
+  under.setAttribute('aria-hidden', 'true'); // each platform's own name already says its right piece
+  frame.work.after(under);
+
+  // each hint takes the first side of its platform that is on the board and clear of everything drawn on it
+  function fitHints() {
     const box = frame.work.getBoundingClientRect();
-    const taken = [...frame.work.querySelectorAll('.sm-board-node')].map((n) => n.getBoundingClientRect());
+    const taken = [...frame.work.querySelectorAll('.sm-board-node, .sm-board-link-name, .sm-board-mark')].map((n) => n.getBoundingClientRect());
     for (const path of frame.work.querySelectorAll('.sm-board-link')) {
       const origin = path.ownerSVGElement.getBoundingClientRect();
       for (let at = 0, end = path.getTotalLength(); at <= end; at += 6) {
@@ -215,8 +221,6 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     for (const [id, hint] of hints) {
       const node = board.nodeEl(id);
       const n = node.getBoundingClientRect();
-      // the right piece is drawn at the size of the platform it belongs on
-      Object.assign(hint.style, { left: '0px', top: '0px', minWidth: `${n.width}px`, minHeight: `${n.height}px` });
       const { width: w, height: h } = hint.getBoundingClientRect();
       const [cx, cy] = [n.x + (n.width - w) / 2, n.y + (n.height - h) / 2];
       const below = [cx, n.bottom + 3];
@@ -226,12 +230,41 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const sides = box.width > box.height ? [below, above, right, left] : [right, left, below, above];
       const free = ([x, y]) => x >= box.left && y >= box.top && x + w <= box.right && y + h <= box.bottom
         && !taken.some((t) => x < t.right && x + w > t.left && y < t.bottom && y + h > t.top);
-      const [x, y] = sides.find(free) ?? below;
-      const inX = Math.min(Math.max(x, box.left), box.right - w);
-      const inY = Math.min(Math.max(y, box.top), box.bottom - h);
-      Object.assign(hint.style, { left: `${inX - n.left - node.clientLeft}px`, top: `${inY - n.top - node.clientTop}px` });
-      taken.push(new DOMRect(inX, inY, w, h));
+      const found = sides.find(free);
+      if (!found) return false;
+      const [x, y] = found;
+      Object.assign(hint.style, { left: `${x - n.left - node.clientLeft}px`, top: `${y - n.top - node.clientTop}px` });
+      taken.push(new DOMRect(x, y, w, h));
     }
+    return true;
+  }
+
+  const sizeHint = (id, hint) => {
+    const n = board.nodeEl(id).getBoundingClientRect();
+    // the right piece is drawn at the size of the platform it belongs on
+    Object.assign(hint.style, { left: '0px', top: '0px', minWidth: `${n.width}px`, minHeight: `${n.height}px` });
+  };
+
+  function placeHints() {
+    if (!hints.size) return;
+    under.hidden = true;
+    root.classList.remove('is-listed');
+    board.setState({}); // drawn now at the full height, so the choice never depends on the last one
+    for (const [id, hint] of hints) {
+      board.nodeEl(id).append(hint);
+      sizeHint(id, hint);
+    }
+    const fit = fitHints();
+    under.replaceChildren(...(fit ? [] : [...hints].map(([id, hint]) => {
+      const row = make('li', 'sm-place-row');
+      row.append(make('span', 'sm-place-where', names.get(id)), hint);
+      return row;
+    })));
+    under.hidden = fit;
+    root.classList.toggle('is-listed', !fit);
+    if (fit) return;
+    board.setState({});
+    for (const [id, hint] of hints) sizeHint(id, hint); // the platforms may have shrunk to make room
   }
 
   // created after the board's observer, so it runs after the board has redrawn
@@ -294,6 +327,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       marks = Object.fromEntries(slots.map((id) => [id, placed[id] === want[id] ? 'right' : placed[id] ? 'wrong' : 'missed']));
       for (const hint of hints.values()) hint.remove();
       hints.clear();
+      under.replaceChildren();
+      under.hidden = true;
       for (const id of slots) {
         const tile = tiles.get(want[id]);
         if (marks[id] === 'right' || !tile) continue;

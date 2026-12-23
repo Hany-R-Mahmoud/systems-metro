@@ -16,7 +16,6 @@ addStrings({
   'order.takeOutName': 'Take out {name}',
   'order.undone': 'Undone.',
   'order.needOne': 'Add at least one step first.',
-  'order.needParts': 'Add at least one step to every part.',
   'order.key': 'Right order',
   'order.keyAny': 'Right steps, in any order',
   'order.missed': '{name}, missed',
@@ -195,7 +194,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     drawKey();
     placed.forEach((p, i) => frame.setPartDone(i, !key && p.length > 0));
     const open = placed.findIndex((p) => !p.length);
-    frame.setReady(open < 0 ? { ready: true } : { ready: false, part: open, message: text(parts.length > 1 ? 'order.needParts' : 'order.needOne') });
+    frame.setReady(open < 0 ? { ready: true } : { ready: false, part: open, message: text('order.needOne') });
     frame.setUndo(history.length && !locked ? undo : null);
   }
 

@@ -21,6 +21,19 @@
 .sm-place-hint > svg { width: 30px; height: 30px; flex: none; }
 .sm-place-hint > .sm-play-mark { position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; }
 
+.sm-play .sm-place-key { flex: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sm-play .sm-place-key[hidden] { display: none; }
+.sm-place-row { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.sm-place-where { min-width: 112px; }
+.sm-place-row > .sm-place-hint { position: relative; }
+
+/* with the list the column can outgrow a short desktop: it scrolls instead of clipping a row or the tray */
+@media (min-width: 701px) {
+  .sm-play.sm-place.is-listed { overflow-y: auto; }
+  .sm-play.sm-place.is-listed > .sm-play-work { min-height: 240px; flex-shrink: 0; }
+  .sm-play.sm-place.is-listed > .sm-play-side { flex-shrink: 0; }
+}
+
 @media (max-width: 700px) {
   .sm-play.sm-place:not(.is-replay) > .sm-play-work { min-height: 300px; }
   .sm-play.sm-place:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }

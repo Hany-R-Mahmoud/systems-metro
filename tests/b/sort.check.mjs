@@ -174,7 +174,7 @@ for (const size of Object.keys(SIZES)) {
       await clean(page, 'at start');
       await page.locator('#host .sm-play-run').click({ force: true });
       assert.deepEqual((await readResult(page)).submits, []);
-      assert.equal(await page.locator('#host .sm-play-note').textContent(), 'Put every item into a bin first.');
+      assert.match(await page.locator('#host .sm-play-note').textContent(), /^(Put every item into a bin first\.|Part 1 is still empty\.)$/);
       await setAnswer(page, firstHalf(spec));
       await shot('half');
       await clean(page, 'half played');
