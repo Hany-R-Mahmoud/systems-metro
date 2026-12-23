@@ -1,0 +1,30 @@
+{
+ "family": "alert-symptom",
+ "template": "sort",
+ "rules": [
+  "K1014",
+  "K1015"
+ ],
+ "replay": "A seed picks 6 to 8 findings from a fixed pool of 24.",
+ "levels": "Eight findings, with two harms still to come and two alarming readings that hurt nobody.",
+ "view": {
+  "bins": [
+   {
+    "id": "page",
+    "label": "Page now"
+   },
+   {
+    "id": "wait",
+    "label": "Can wait"
+   }
+  ],
+  "items": {
+   "$each": "$.items",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  },
+  "expect": "$solved.answer"
+ }
+}

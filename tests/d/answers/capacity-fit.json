@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"cap-01","answer":["link"],"correct":true},
+  {"case":"cap-03-boundary","answer":[],"correct":true},
+  {"case":"cap-04-tempting","answer":[],"correct":false},
+  {"case":"cap-03-boundary","answer":["servers","link","disk"],"correct":false},
+  {"case":"cap-05-copies","answer":[],"correct":false}
+ ]
+}

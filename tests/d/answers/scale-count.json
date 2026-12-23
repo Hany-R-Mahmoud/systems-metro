@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"scale-01","answer":{"wanted":7},"correct":true},
+  {"case":"scale-04-tempting","answer":{"wanted":8},"correct":true},
+  {"case":"scale-01","answer":{"wanted":6},"correct":false},
+  {"case":"scale-04-tempting","answer":{"wanted":6},"correct":false},
+  {"case":"scale-03-boundary","answer":{"wanted":7},"correct":false}
+ ]
+}

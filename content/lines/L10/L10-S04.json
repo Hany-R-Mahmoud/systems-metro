@@ -1,0 +1,61 @@
+{
+  "id": "L10-S04",
+  "card": {
+    "points": [
+      "A trace shows how one request moved through many services, so you can find where its time went.",
+      "Each piece of work is a span with a start time, a length and a parent. The span with no parent is where the request entered.",
+      "A child span is a call its parent made. Here calls go one at a time by start time, each replying before the next.",
+      "Each reply goes back to the caller, so the walk ends back where the request entered.",
+      "Here a span stays open while it waits for its calls, which don't overlap. Own time = its length minus its direct children's lengths."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "book",
+          "piece": "service",
+          "label": "Booking"
+        },
+        {
+          "id": "seat",
+          "piece": "service",
+          "label": "Seats"
+        },
+        {
+          "id": "pay",
+          "piece": "service",
+          "label": "Payments"
+        }
+      ],
+      "links": [
+        {
+          "from": "book",
+          "to": "seat",
+          "label": "1st call"
+        },
+        {
+          "from": "book",
+          "to": "pay",
+          "label": "2nd call"
+        }
+      ]
+    },
+    "rules": [
+      "K1003",
+      "K1011",
+      "K1012",
+      "K1013"
+    ]
+  },
+  "steps": [
+    {
+      "family": "span-walk",
+      "tag": "span-walk",
+      "required": true
+    },
+    {
+      "family": "slow-span",
+      "tag": "slow-span",
+      "required": true
+    }
+  ]
+}

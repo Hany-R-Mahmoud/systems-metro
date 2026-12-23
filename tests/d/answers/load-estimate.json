@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"load-01","answer":{"peakRate":300,"mbps":120,"storage":864},"correct":true},
+  {"case":"load-02","answer":{"peakRate":300,"mbps":48,"storage":2592},"correct":true},
+  {"case":"load-01","answer":{"peakRate":300,"mbps":16,"storage":864},"correct":false},
+  {"case":"load-04-tempting","answer":{"peakRate":100,"mbps":8,"storage":1080},"correct":false},
+  {"case":"load-01","answer":{"peakRate":300,"mbps":120,"storage":432},"correct":false}
+ ]
+}

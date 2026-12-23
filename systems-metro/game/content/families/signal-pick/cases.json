@@ -1,0 +1,86 @@
+{
+ "family": "signal-pick",
+ "replay": "fixed pool",
+ "cases": [
+  { "id": "signal-pick-01", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "items": [
+     { "id": "q1", "label": "Errors per minute?", "about": "many" },
+     { "id": "q2", "label": "Where did #81 go?", "about": "route" },
+     { "id": "q3", "label": "SQL run at 9:14?", "about": "event" },
+     { "id": "q4", "label": "Orders per hour?", "about": "many" },
+     { "id": "q5", "label": "#63 waited where?", "about": "route" },
+     { "id": "q6", "label": "Startup warnings?", "about": "event" }
+    ] },
+  { "id": "signal-pick-02", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "note": "Boundary: a question that names one request but asks what was written down.",
+    "items": [
+     { "id": "q1", "label": "#42: slowest hop?", "about": "route" },
+     { "id": "q2", "label": "Error text for #7?", "about": "event" },
+     { "id": "q3", "label": "How full is disk?", "about": "many" },
+     { "id": "q4", "label": "#77: which path?", "about": "route" },
+     { "id": "q5", "label": "Sign-ups today?", "about": "many" },
+     { "id": "q6", "label": "File that failed?", "about": "event" }
+    ] },
+  { "id": "signal-pick-03", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "note": "Tempting mistake: a question about slowness across many requests.",
+    "items": [
+     { "id": "q1", "label": "Are many slow now?", "about": "many" },
+     { "id": "q2", "label": "#29: time per hop?", "about": "route" },
+     { "id": "q3", "label": "IP refused at 3am?", "about": "event" },
+     { "id": "q4", "label": "CPU up this week?", "about": "many" },
+     { "id": "q5", "label": "#18 called what?", "about": "route" },
+     { "id": "q6", "label": "Startup warnings?", "about": "event" }
+    ] },
+  { "id": "signal-pick-04", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "items": [
+     { "id": "q1", "label": "Errors per minute?", "about": "many" },
+     { "id": "q2", "label": "Where did #81 go?", "about": "route" },
+     { "id": "q3", "label": "Error text for #7?", "about": "event" },
+     { "id": "q4", "label": "Are many slow now?", "about": "many" },
+     { "id": "q5", "label": "#42: slowest hop?", "about": "route" },
+     { "id": "q6", "label": "Startup warnings?", "about": "event" },
+     { "id": "q7", "label": "Orders per hour?", "about": "many" }
+    ] },
+  { "id": "signal-pick-05", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "items": [
+     { "id": "q1", "label": "Body sent in #5?", "about": "event" },
+     { "id": "q2", "label": "Has load doubled?", "about": "many" },
+     { "id": "q3", "label": "#63 waited where?", "about": "route" },
+     { "id": "q4", "label": "SQL run at 9:14?", "about": "event" },
+     { "id": "q5", "label": "Orders per hour?", "about": "many" },
+     { "id": "q6", "label": "Where did #81 go?", "about": "route" }
+    ] },
+  { "id": "signal-pick-06", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "items": [
+     { "id": "q1", "label": "#42: slowest hop?", "about": "route" },
+     { "id": "q2", "label": "CPU up this week?", "about": "many" },
+     { "id": "q3", "label": "Error text for #7?", "about": "event" },
+     { "id": "q4", "label": "Are many slow now?", "about": "many" },
+     { "id": "q5", "label": "Body sent in #5?", "about": "event" },
+     { "id": "q6", "label": "#18 called what?", "about": "route" },
+     { "id": "q7", "label": "Sign-ups today?", "about": "many" },
+     { "id": "q8", "label": "File that failed?", "about": "event" }
+    ] },
+  { "id": "signal-pick-07", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "items": [
+     { "id": "q1", "label": "IP refused at 3am?", "about": "event" },
+     { "id": "q2", "label": "#77: which path?", "about": "route" },
+     { "id": "q3", "label": "How full is disk?", "about": "many" },
+     { "id": "q4", "label": "#29: time per hop?", "about": "route" },
+     { "id": "q5", "label": "Errors per minute?", "about": "many" },
+     { "id": "q6", "label": "SQL run at 9:14?", "about": "event" },
+     { "id": "q7", "label": "Has load doubled?", "about": "many" }
+    ] },
+  { "id": "signal-pick-08", "tag": "signal-pick", "rules": ["K1001", "K1002", "K1003"], "ask": "Put each question on the signal that answers it.",
+    "items": [
+     { "id": "q1", "label": "Error text for #7?", "about": "event" },
+     { "id": "q2", "label": "Orders per hour?", "about": "many" },
+     { "id": "q3", "label": "Where did #81 go?", "about": "route" },
+     { "id": "q4", "label": "Startup warnings?", "about": "event" },
+     { "id": "q5", "label": "Are many slow now?", "about": "many" },
+     { "id": "q6", "label": "#63 waited where?", "about": "route" },
+     { "id": "q7", "label": "File that failed?", "about": "event" },
+     { "id": "q8", "label": "Has load doubled?", "about": "many" }
+    ] }
+ ]
+}

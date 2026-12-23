@@ -1,0 +1,17 @@
+{
+ "family": "good-events",
+ "template": "mark",
+ "rules": ["K1008"],
+ "replay": "A seed varies the limit, the statuses and the times of 8 to 10 requests.",
+ "levels": "Reads and writes each have their own time limit.",
+ "view": {
+  "facts": { "$concat": [
+   { "$each": "$.limits", "item": { "label": "{$item.name}", "value": "no server error, {$item.ms} ms or less" } },
+   [{ "label": "Server errors", "value": "500 and 503" }]
+  ] },
+  "items": { "$each": "$.items", "item": {
+   "id": "$item.id",
+   "label": { "$pick": "$.split", "from": { "false": "{$item.status} in {$item.ms} ms", "true": "{$item.route?} {$item.status} {$item.ms} ms" } }
+  } }
+ }
+}

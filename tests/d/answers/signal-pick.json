@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "signal-pick-01", "answer": { "q1": "metric", "q2": "trace", "q3": "log", "q4": "metric", "q5": "trace", "q6": "log" }, "correct": true },
+  { "case": "signal-pick-02", "answer": { "q1": "trace", "q2": "log", "q3": "metric", "q4": "trace", "q5": "metric", "q6": "log" }, "correct": true },
+  { "case": "signal-pick-03", "answer": { "q1": "trace", "q2": "trace", "q3": "log", "q4": "metric", "q5": "trace", "q6": "log" }, "correct": false },
+  { "case": "signal-pick-02", "answer": { "q1": "trace", "q2": "trace", "q3": "metric", "q4": "trace", "q5": "metric", "q6": "log" }, "correct": false }
+ ]
+}
