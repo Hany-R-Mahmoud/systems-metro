@@ -42,7 +42,7 @@
      "$each": "$.records",
      "item": {
       "label": "{$item.n}",
-      "sub": "$item.kind"
+      "sub": { "$pick": "$item.kind", "from": { "pay": "pay", "else": "" } }
      }
     }
    }
@@ -51,7 +51,7 @@
    "$each": "$.records",
    "item": {
     "id": "r{$item.n}",
-    "label": "{$item.n} {$item.kind}"
+    "label": { "$pick": "$item.kind", "from": { "pay": "{$item.n} pay", "else": "{$item.n}" } }
    }
   },
   "parts": [
