@@ -5,7 +5,7 @@
       "publisher": "This package: the Build Under Load model",
       "url": "data/contract.md#build-under-load-model",
       "version": "1",
-      "summary": "Simplified steady-state models. Not measurements.",
+      "summary": "A simplified steady-state model for read traffic. Not a measurement.",
       "scope": "K1301 to K1320"
     }
   ],

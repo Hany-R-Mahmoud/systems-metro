@@ -1,0 +1,114 @@
+{
+ "family": "lru-evict-cause",
+ "replay": "Vary the room (3 or 4), the reads that fill the cache and the key that must leave.",
+ "cases": [
+  {
+   "id": "lru-cause-01",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 2 reads so that B leaves when D arrives.",
+   "capacity": 3,
+   "before": ["A", "B", "C"],
+   "add": 2,
+   "after": ["D"],
+   "target": "B",
+   "note": "The first case: the tempting belief is that the oldest key leaves."
+  },
+  {
+   "id": "lru-cause-02",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 2 reads so that C leaves when D arrives.",
+   "capacity": 3,
+   "before": ["A", "B", "C"],
+   "add": 2,
+   "after": ["D"],
+   "target": "C",
+   "note": "Boundary: the target is the key read last."
+  },
+  {
+   "id": "lru-cause-03",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 1 read so that C leaves when D arrives.",
+   "capacity": 3,
+   "before": ["A", "B", "C", "A"],
+   "add": 1,
+   "after": ["D"],
+   "target": "C",
+   "note": "A key was read again before the player starts."
+  },
+  {
+   "id": "lru-cause-04",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 2 reads so that C leaves when D arrives.",
+   "capacity": 3,
+   "before": ["A", "B", "C", "B"],
+   "add": 2,
+   "after": ["D"],
+   "target": "C",
+   "note": "A middle key was read again before the player starts."
+  },
+  {
+   "id": "lru-cause-05",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 1 read so that B leaves when C arrives.",
+   "capacity": 2,
+   "before": ["A", "B"],
+   "add": 1,
+   "after": ["C"],
+   "target": "B",
+   "note": "Boundary: the smallest cache and a single read."
+  },
+  {
+   "id": "lru-cause-06",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 3 reads so that B leaves when D arrives.",
+   "capacity": 3,
+   "before": ["A", "B", "C"],
+   "add": 3,
+   "after": ["D"],
+   "target": "B",
+   "note": "More reads allowed than needed, and filling every place can undo the work."
+  },
+  {
+   "id": "lru-cause-07",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 2 reads so that C leaves when E arrives.",
+   "capacity": 4,
+   "before": ["A", "B", "C", "D"],
+   "add": 2,
+   "after": ["E"],
+   "target": "C",
+   "note": "A larger cache: two keys stand before the target."
+  },
+  {
+   "id": "lru-cause-08",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 2 reads so that B leaves when E arrives.",
+   "capacity": 4,
+   "before": ["A", "B", "C", "D", "B", "A"],
+   "add": 2,
+   "after": ["E"],
+   "target": "B",
+   "note": "Two keys were read again, so the order is far from the order of arrival."
+  },
+  {
+   "id": "lru-cause-09",
+   "tag": "lru-evict-cause",
+   "rules": ["K6"],
+   "ask": "Add up to 3 reads so that A leaves when E arrives.",
+   "capacity": 4,
+   "before": ["A", "B", "C", "D", "A"],
+   "add": 3,
+   "after": ["E"],
+   "target": "A",
+   "note": "Boundary: the target was just read and every added read is needed."
+  }
+ ]
+}

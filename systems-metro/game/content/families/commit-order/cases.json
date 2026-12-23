@@ -1,0 +1,15 @@
+{
+ "family": "commit-order",
+ "replay": "A seed varies the setting and every time.",
+ "cases": [
+  {"id":"order-async","tag":"commit-order","rules":["K605","K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"async","leaderSave":4,"oneWay":10,"followerSave":6,"applyDelay":30,"replyMs":2,"readAfter":5},
+  {"id":"order-on-apply-beats-ok","tag":"commit-order","rules":["K606","K608"],"note":"Boundary: the apply time against the way back, under on.","ask":"Put the events in time order, then add what the follower read returns.","setting":"on","leaderSave":4,"oneWay":20,"followerSave":6,"applyDelay":8,"replyMs":3,"readAfter":5},
+  {"id":"order-on-still-old","tag":"commit-order","rules":["K606","K608"],"note":"Tempting mistake: mixing up saving a change and showing it.","ask":"Put the events in time order, then add what the follower read returns.","setting":"on","leaderSave":4,"oneWay":10,"followerSave":6,"applyDelay":30,"replyMs":2,"readAfter":5},
+  {"id":"order-remote-apply","tag":"commit-order","rules":["K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"remote_apply","leaderSave":4,"oneWay":10,"followerSave":6,"applyDelay":30,"replyMs":2,"readAfter":5},
+  {"id":"order-on-late-read","tag":"commit-order","rules":["K606","K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"on","leaderSave":4,"oneWay":10,"followerSave":6,"applyDelay":30,"replyMs":2,"readAfter":40},
+  {"id":"order-async-late-read","tag":"commit-order","rules":["K605","K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"async","leaderSave":5,"oneWay":8,"followerSave":4,"applyDelay":10,"replyMs":2,"readAfter":40},
+  {"id":"order-async-slow-reply","tag":"commit-order","rules":["K605","K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"async","leaderSave":4,"oneWay":3,"followerSave":2,"applyDelay":30,"replyMs":20,"readAfter":5},
+  {"id":"order-remote-apply-instant-read","tag":"commit-order","rules":["K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"remote_apply","leaderSave":6,"oneWay":12,"followerSave":9,"applyDelay":25,"replyMs":4,"readAfter":1},
+  {"id":"order-on-slow-apply","tag":"commit-order","rules":["K606","K608"],"ask":"Put the events in time order, then add what the follower read returns.","setting":"on","leaderSave":8,"oneWay":5,"followerSave":3,"applyDelay":40,"replyMs":2,"readAfter":10}
+ ]
+}

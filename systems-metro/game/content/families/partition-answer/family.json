@@ -1,0 +1,20 @@
+{
+ "family": "partition-answer",
+ "template": "sort",
+ "rules": ["K622", "K623", "K624"],
+ "replay": "A seed varies the store, the sides of the split, the side that took the write and the reads.",
+ "levels": "A majority store is split with no side over half; an available store is split three ways.",
+ "view": {
+  "facts": [
+   { "label": "Store", "value": { "$pick": "$.store", "from": { "majority": "needs a majority", "available": "answers on every side" } } },
+   { "label": "New write", "value": "$.board.write" }
+  ],
+  "diagram": { "nodes": "$.board.nodes", "links": "$.board.links", "zones": "$.board.zones" },
+  "bins": [
+   { "id": "latest", "label": "Latest value" },
+   { "id": "old", "label": "Old value" },
+   { "id": "refused", "label": "No answer" }
+  ],
+  "items": { "$each": "$.reads", "item": { "id": "$item.id", "label": "Read at copy {$item.copy}" } }
+ }
+}
