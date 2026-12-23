@@ -1,10 +1,10 @@
 # Systems Metro: concept
 
-For the owner to confirm: the world (a metro map), the working title and how the card sits in a station.
+Confirmed by the owner on 2026-12-23: "Approve all" (the title Systems Metro, the card as the station's sign, and the second steps).
 
 ## 1. Title, premise, hook
 
-- **Working title:** Systems Metro.
+- **Title:** Systems Metro.
 - **Premise.** Every app is a network that requests travel through. Here that network is a metro map: 13 lines, 114 stations, ordered along the path of a request. Each station is one thing that can happen on the way. You read a short sign, then you work on the diagram yourself: place a part, move a request, or build a system that has to hold under load.
 - **Hook.** "Call what the system will do, then make it do what you want."
 - **One surprising rule** (station L04-S05): just reading something keeps it. A full cache can throw out a newer key and keep an older one, because the older one was read again.
