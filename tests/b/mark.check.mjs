@@ -444,6 +444,9 @@ for (const size of Object.keys(SIZES)) {
       assert.equal(await page.locator('#host .sm-play-strip-item.is-lit').textContent(), 'D');
       assert.deepEqual(await pageScroll(page), []);
       await page.clock.runFor(2000);
+      assert.equal(await page.locator('.sm-replay').count(), 1); // the last picture waits for Next
+      await page.locator('#host [data-ga-action="next"]').click();
+      await page.clock.runFor(100);
       assert.equal(await page.locator('.sm-replay').count(), 0);
       await shot('4-reveal');
       assert.deepEqual(await smallTargets(page), []);
