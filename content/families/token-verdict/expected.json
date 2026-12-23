@@ -1,0 +1,194 @@
+{
+ "family": "token-verdict",
+ "answers": [
+  {
+   "id": "token-01-other-api",
+   "answer": {
+    "parts": [
+     [
+      "audience"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-02-good",
+   "answer": {
+    "parts": [
+     []
+    ],
+    "flags": {
+     "accept": true
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-03-boundary-now",
+   "answer": {
+    "parts": [
+     [
+      "expiry"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-04-within-slack",
+   "answer": {
+    "parts": [
+     []
+    ],
+    "flags": {
+     "accept": true
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-05-other-key",
+   "answer": {
+    "parts": [
+     [
+      "signature"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-06-no-algorithm",
+   "answer": {
+    "parts": [
+     [
+      "signature"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-07-other-algorithm",
+   "answer": {
+    "parts": [
+     [
+      "signature",
+      "expiry"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-08-edited",
+   "answer": {
+    "parts": [
+     [
+      "signature"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-09-three",
+   "answer": {
+    "parts": [
+     [
+      "signature",
+      "expiry",
+      "audience"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  },
+  {
+   "id": "token-10-slack-edge",
+   "answer": {
+    "parts": [
+     [
+      "expiry"
+     ]
+    ],
+    "flags": {
+     "accept": false
+    }
+   },
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ]
+  }
+ ]
+}

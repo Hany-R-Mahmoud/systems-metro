@@ -1,0 +1,45 @@
+{
+ "family": "election-order",
+ "rules": [
+  "K810",
+  "K811",
+  "K812",
+  "K813"
+ ],
+ "template": "order",
+ "replay": "A seed varies the cluster size, which nodes are down, the timeouts and the logs.",
+ "levels": "Seven nodes, two of them down, and at least two nodes that stand and lose.",
+ "view": {
+  "facts": [
+   {
+    "label": "Term now",
+    "value": "{$.term}"
+   },
+   {
+    "label": "Node tag",
+    "value": "last term, last slot"
+   },
+   {
+    "label": "ms",
+    "value": "the node's timeout"
+   },
+   {
+    "label": "Old leader",
+    "value": "just lost"
+   },
+   {
+    "label": "Messages",
+    "value": "arrive at once"
+   },
+   {
+    "label": "Each timer",
+    "value": "runs out only once"
+   }
+  ],
+  "diagram": {
+   "nodes": "$.board.nodes"
+  },
+  "tiles": "$.board.tiles",
+  "expect": "$solved.answer"
+ }
+}

@@ -1,0 +1,880 @@
+{
+ "family": "saga-walk",
+ "cases": [
+  {
+   "id": "saga-walk-01",
+   "tag": "saga-walk",
+   "rules": [
+    "K827",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "insurer",
+    "courier"
+   ],
+   "pivot": null,
+   "fail": {
+    "at": "courier",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Courier: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Insurer"
+       },
+       {
+        "label": "Courier"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     }
+    ]
+   }
+  },
+  {
+   "id": "saga-walk-02",
+   "tag": "saga-walk",
+   "rules": [
+    "K829",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "insurer",
+    "courier",
+    "guard"
+   ],
+   "pivot": "courier",
+   "fail": {
+    "at": "courier",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Courier: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Insurer"
+       },
+       {
+        "label": "Courier",
+        "sub": "no way back"
+       },
+       {
+        "label": "Guard"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     }
+    ]
+   },
+   "note": "Boundary: the step that fails is the one marked no way back."
+  },
+  {
+   "id": "saga-walk-03",
+   "tag": "saga-walk",
+   "rules": [
+    "K829"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "insurer",
+    "courier",
+    "guard"
+   ],
+   "pivot": "courier",
+   "fail": {
+    "at": "guard",
+    "tries": 1
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Guard: refused once, then works"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Insurer"
+       },
+       {
+        "label": "Courier",
+        "sub": "no way back"
+       },
+       {
+        "label": "Guard"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     }
+    ]
+   },
+   "note": "Tempting mistake: undoing after a later step fails."
+  },
+  {
+   "id": "saga-walk-04",
+   "tag": "saga-walk",
+   "rules": [
+    "K829"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "insurer",
+    "courier",
+    "guard",
+    "catalog"
+   ],
+   "pivot": "insurer",
+   "fail": {
+    "at": "guard",
+    "tries": 2
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Guard: refused twice, then works"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Insurer",
+        "sub": "no way back"
+       },
+       {
+        "label": "Courier"
+       },
+       {
+        "label": "Guard"
+       },
+       {
+        "label": "Catalog"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     },
+     {
+      "from": "saga",
+      "to": "catalog"
+     }
+    ]
+   },
+   "note": "Two refusals late in the chain."
+  },
+  {
+   "id": "saga-walk-05",
+   "tag": "saga-walk",
+   "rules": [
+    "K829",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "courier",
+    "guard",
+    "catalog"
+   ],
+   "pivot": "guard",
+   "fail": {
+    "at": "courier",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Courier: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Courier"
+       },
+       {
+        "label": "Guard",
+        "sub": "no way back"
+       },
+       {
+        "label": "Catalog"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     },
+     {
+      "from": "saga",
+      "to": "catalog"
+     }
+    ]
+   },
+   "note": "A failure early in the chain."
+  },
+  {
+   "id": "saga-walk-06",
+   "tag": "saga-walk",
+   "rules": [
+    "K827",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "insurer",
+    "courier",
+    "guard"
+   ],
+   "pivot": null,
+   "fail": {
+    "at": "guard",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Guard: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Insurer"
+       },
+       {
+        "label": "Courier"
+       },
+       {
+        "label": "Guard"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     }
+    ]
+   },
+   "note": "No step is marked."
+  },
+  {
+   "id": "saga-walk-07",
+   "tag": "saga-walk",
+   "rules": [
+    "K827",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "insurer",
+    "courier",
+    "guard",
+    "catalog"
+   ],
+   "pivot": null,
+   "fail": {
+    "at": "guard",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Guard: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Insurer"
+       },
+       {
+        "label": "Courier"
+       },
+       {
+        "label": "Guard"
+       },
+       {
+        "label": "Catalog"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     },
+     {
+      "from": "saga",
+      "to": "catalog"
+     }
+    ]
+   },
+   "note": "A longer chain to walk back."
+  },
+  {
+   "id": "saga-walk-08",
+   "tag": "saga-walk",
+   "rules": [
+    "K829"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "courier",
+    "catalog"
+   ],
+   "pivot": "courier",
+   "fail": {
+    "at": "catalog",
+    "tries": 1
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Catalog: refused once, then works"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Courier",
+        "sub": "no way back"
+       },
+       {
+        "label": "Catalog"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "catalog"
+     }
+    ]
+   },
+   "note": "The last step fails."
+  },
+  {
+   "id": "saga-walk-09",
+   "tag": "saga-walk",
+   "rules": [
+    "K829",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "gallery",
+    "insurer",
+    "courier",
+    "guard",
+    "catalog"
+   ],
+   "pivot": "guard",
+   "fail": {
+    "at": "courier",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Courier: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Gallery"
+       },
+       {
+        "label": "Insurer"
+       },
+       {
+        "label": "Courier"
+       },
+       {
+        "label": "Guard",
+        "sub": "no way back"
+       },
+       {
+        "label": "Catalog"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "gallery",
+      "piece": "service",
+      "label": "Gallery"
+     },
+     {
+      "id": "insurer",
+      "piece": "service",
+      "label": "Insurer"
+     },
+     {
+      "id": "courier",
+      "piece": "service",
+      "label": "Courier"
+     },
+     {
+      "id": "guard",
+      "piece": "service",
+      "label": "Guard"
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "gallery"
+     },
+     {
+      "from": "saga",
+      "to": "insurer"
+     },
+     {
+      "from": "saga",
+      "to": "courier"
+     },
+     {
+      "from": "saga",
+      "to": "guard"
+     },
+     {
+      "from": "saga",
+      "to": "catalog"
+     }
+    ]
+   },
+   "note": "The marked step is further on."
+  }
+ ]
+}

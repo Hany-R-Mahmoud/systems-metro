@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "do-01", "answer": {"orders": "shop", "prices": "catalog", "carts": "shop", "reviews": "catalog"}, "correct": true},
+  {"case": "boundary-heavy-reader", "answer": {"stock": "shop", "prices": "shop", "clicks": "search", "users": "shop"}, "correct": true},
+  {"case": "boundary-heavy-reader", "answer": {"stock": "search", "prices": "search", "clicks": "search", "users": "shop"}, "correct": false},
+  {"case": "trap-reader-owns", "answer": {"prices": "shop", "bills": "shop", "users": "billing", "orders": "billing"}, "correct": false}
+ ]
+}

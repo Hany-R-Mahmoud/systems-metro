@@ -157,6 +157,16 @@ for (const size of Object.keys(SIZES)) {
     }));
   }
 
+  test(`a long walk, then reveal without expected ${size}`, () => withPage(CASES[2], size, async (page) => {
+    const walk = ['browser', 'resolver', 'root', 'resolver', 'tld', 'resolver', 'auth', 'resolver', 'browser', 'site'];
+    await setAnswer(page, { parts: [walk, ['browser', 'resolver']] });
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/trace-lookup-long-${size}.png` });
+    assert.deepEqual(await pageScroll(page), []);
+    await page.evaluate(() => window.__dev.handle.reveal(undefined, { correct: false }));
+    assert.equal(await page.locator('.sm-play-verdict').textContent(), 'Wrong');
+    assert.equal(await page.locator('.sm-board-node[aria-disabled="true"].is-locked').count(), 6);
+  }));
+
   test(`moves that are refused, undo and Backspace ${size}`, () => withPage(CASES[2], size, async (page) => {
     const walk = async () => (await getAnswer(page)).parts[0];
     await page.locator('#host .sm-play-run').click({ force: true }); // aria-disabled, but it still answers

@@ -62,6 +62,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const tray = [...tiles.values()].map((tile) => {
     const node = make('button', 'sm-place-tile');
     node.dataset.tile = tile.id;
+    node.dataset.gaAction = `item:${tile.id}`;
     const left = make('span', 'sm-place-left');
     node.append(...(tile.piece ? [pieceSvg(tile.piece)] : []), make('span', 'sm-place-name', tile.label), left);
     list.append(node);
@@ -74,6 +75,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     board = mountBoard(frame.work, {
       diagram: { ...bound.diagram, nodes },
       interactive: slots,
+      keepOrientation: true,
       label: text('place.board'),
       onNode(id) {
         if (locked) return;
@@ -88,18 +90,22 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   }
   const spot = (id) => ({ id: `slot:${id}`, el: board.nodeEl(id), external: true });
 
-  // the board writes its own names on every redraw, so these go on after it
-  function nameSlots() {
-    for (const id of slots) {
-      const node = board.nodeEl(id);
+  function slotNames() {
+    return Object.fromEntries(slots.map((id) => {
       const tile = tiles.get(placed[id]);
       const slot = names.get(id);
       let label = tile ? text('place.filled', { slot, piece: tile.label }) : text('place.empty', { slot });
       if (marks[id]) label += `, ${text(marks[id] === 'right' ? 'play.right' : 'play.wrong')}`;
       if (hints.has(id)) label += `, ${text('place.rightPiece', { piece: hints.get(id).textContent })}`;
-      node.setAttribute('aria-label', label);
-      if (locked) node.setAttribute('aria-disabled', 'true');
-      if (!tile || locked) node.classList.remove('sm-play-source', 'sm-play-picked');
+      return [id, label];
+    }));
+  }
+
+  // the mover leaves its classes on a platform that stops being a source or target
+  function tidySlots() {
+    for (const id of slots) {
+      const node = board.nodeEl(id);
+      if (!placed[id] || locked) node.classList.remove('sm-play-source', 'sm-play-picked');
       if (locked) node.classList.remove('sm-play-target');
     }
   }
@@ -109,8 +115,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       slots: Object.fromEntries(slots.map((id) => [id, tiles.get(placed[id]) ?? null])),
       selected: chosen ? [chosen] : [],
       marks,
+      locked,
+      names: slotNames(),
     });
-    nameSlots();
+    tidySlots();
     for (const { tile, node, left } of tray) {
       const n = Math.max(0, tile.count - Object.values(placed).filter((t) => t === tile.id).length);
       left.textContent = text('place.left', { n });
@@ -170,7 +178,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     onBack() {
       const last = Object.keys(placed).pop();
-      if (!locked && last) move(`slot:${last}`, null);
+      if (locked || !last) return;
+      const { label } = tiles.get(placed[last]);
+      move(`slot:${last}`, null);
+      frame.announce(text('play.removed', { name: label }));
     },
     announce: frame.announce,
   });
@@ -204,7 +215,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     for (const [id, hint] of hints) {
       const node = board.nodeEl(id);
       const n = node.getBoundingClientRect();
-      Object.assign(hint.style, { left: '0px', top: '0px' });
+      // the right piece is drawn at the size of the platform it belongs on
+      Object.assign(hint.style, { left: '0px', top: '0px', minWidth: `${n.width}px`, minHeight: `${n.height}px` });
       const { width: w, height: h } = hint.getBoundingClientRect();
       const [cx, cy] = [n.x + (n.width - w) / 2, n.y + (n.height - h) / 2];
       const below = [cx, n.bottom + 3];
@@ -223,7 +235,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   }
 
   // created after the board's observer, so it runs after the board has redrawn
-  const observer = new ResizeObserver(() => { nameSlots(); placeHints(); });
+  const observer = new ResizeObserver(() => placeHints());
   observer.observe(frame.work);
 
   function getAnswer() {

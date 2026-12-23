@@ -1,0 +1,113 @@
+{
+ "family": "data-owner",
+ "answers": [
+  {
+   "id": "do-01",
+   "answer": {
+    "orders": "shop",
+    "prices": "catalog",
+    "carts": "shop",
+    "reviews": "catalog"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "boundary-heavy-reader",
+   "answer": {
+    "stock": "shop",
+    "prices": "shop",
+    "clicks": "search",
+    "users": "shop"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "trap-reader-owns",
+   "answer": {
+    "prices": "catalog",
+    "bills": "billing",
+    "users": "shop",
+    "orders": "shop"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "do-04",
+   "answer": {
+    "users": "users",
+    "bills": "billing",
+    "carts": "users",
+    "prices": "billing"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "do-05",
+   "answer": {
+    "orders": "shop",
+    "clicks": "stats",
+    "stock": "shop",
+    "users": "search",
+    "reviews": "search",
+    "carts": "shop"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "do-06",
+   "answer": {
+    "clicks": "shop",
+    "orders": "shop",
+    "reviews": "stats",
+    "bills": "stats",
+    "users": "shop"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "do-07",
+   "answer": {
+    "prices": "catalog",
+    "reviews": "users",
+    "users": "users",
+    "clicks": "search",
+    "stock": "catalog"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  },
+  {
+   "id": "do-08",
+   "answer": {
+    "bills": "billing",
+    "prices": "catalog",
+    "stock": "catalog",
+    "carts": "billing"
+   },
+   "rules": [
+    "K1205",
+    "K1207"
+   ]
+  }
+ ]
+}

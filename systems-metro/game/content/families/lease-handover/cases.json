@@ -1,0 +1,470 @@
+{
+ "family": "lease-handover",
+ "cases": [
+  {
+   "id": "lease-handover-01",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, and when B gets the lock.",
+   "lease": 10,
+   "renews": [
+    6
+   ],
+   "pause": 9,
+   "bAsks": 12,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "10 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "at 6 s"
+     },
+     {
+      "label": "A pauses at",
+      "value": "9 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "12 s, and waits"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lease-handover-02",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, and when B gets the lock.",
+   "lease": 10,
+   "renews": [
+    6,
+    13
+   ],
+   "pause": 15,
+   "bAsks": 18,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "10 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "at 6 s, 13 s"
+     },
+     {
+      "label": "A pauses at",
+      "value": "15 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "18 s, and waits"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "Tempting mistake: counting the lease from the start only."
+  },
+  {
+   "id": "lease-handover-03",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, and when B gets the lock.",
+   "lease": 8,
+   "renews": [],
+   "pause": 3,
+   "bAsks": 20,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "8 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "never"
+     },
+     {
+      "label": "A pauses at",
+      "value": "3 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "20 s, and waits"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "Boundary: B asks after the lease has ended."
+  },
+  {
+   "id": "lease-handover-04",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, and when B gets the lock.",
+   "lease": 15,
+   "renews": [],
+   "pause": 11,
+   "bAsks": 4,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "15 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "never"
+     },
+     {
+      "label": "A pauses at",
+      "value": "11 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "4 s, and waits"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "No renewal at all."
+  },
+  {
+   "id": "lease-handover-05",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, and when B gets the lock.",
+   "lease": 12,
+   "renews": [
+    10,
+    20,
+    29
+   ],
+   "pause": 35,
+   "bAsks": 30,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "12 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "at 10 s, 20 s, 29 s"
+     },
+     {
+      "label": "A pauses at",
+      "value": "35 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "30 s, and waits"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "Three renewals."
+  },
+  {
+   "id": "lease-handover-06",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, and when B gets the lock.",
+   "lease": 10,
+   "renews": [
+    9
+   ],
+   "pause": 10,
+   "bAsks": 25,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "10 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "at 9 s"
+     },
+     {
+      "label": "A pauses at",
+      "value": "10 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "25 s, and waits"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "A late asker."
+  },
+  {
+   "id": "lease-handover-07",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, then when B and when C get the lock.",
+   "lease": 10,
+   "renews": [
+    7
+   ],
+   "pause": 12,
+   "bAsks": 13,
+   "cAsks": 15,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "10 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "at 7 s"
+     },
+     {
+      "label": "A pauses at",
+      "value": "12 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "13 s, and waits"
+     },
+     {
+      "label": "C asks at",
+      "value": "15 s, and waits"
+     },
+     {
+      "label": "Queue",
+      "value": "served in asking order; B never renews"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "c",
+      "label": "C gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "Two waiters."
+  },
+  {
+   "id": "lease-handover-08",
+   "tag": "lease-handover",
+   "rules": [
+    "K820",
+    "K821"
+   ],
+   "ask": "Set when A's lease ends, then when B and when C get the lock.",
+   "lease": 6,
+   "renews": [
+    4,
+    8
+   ],
+   "pause": 9,
+   "bAsks": 10,
+   "cAsks": 30,
+   "board": {
+    "facts": [
+     {
+      "label": "Lease",
+      "value": "6 s, clocks agree"
+     },
+     {
+      "label": "A locks at 0, renews",
+      "value": "at 4 s, 8 s"
+     },
+     {
+      "label": "A pauses at",
+      "value": "9 s, too long to renew again"
+     },
+     {
+      "label": "B asks at",
+      "value": "10 s, and waits"
+     },
+     {
+      "label": "C asks at",
+      "value": "30 s, and waits"
+     },
+     {
+      "label": "Queue",
+      "value": "served in asking order; B never renews"
+     }
+    ],
+    "dials": [
+     {
+      "id": "end",
+      "label": "A's lease ends",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "b",
+      "label": "B gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     },
+     {
+      "id": "c",
+      "label": "C gets the lock",
+      "min": 0,
+      "max": 90,
+      "start": 0,
+      "unit": "s"
+     }
+    ]
+   },
+   "note": "A second waiter who asks late."
+  }
+ ]
+}

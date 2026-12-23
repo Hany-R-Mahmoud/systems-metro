@@ -1,0 +1,126 @@
+{
+ "family": "code-flow",
+ "template": "trace",
+ "rules": [
+  "K1115",
+  "K1116",
+  "K1117",
+  "K1118"
+ ],
+ "replay": "A seed varies what the app holds, the return address, the user's choice, the age of the code and the API.",
+ "levels": "The refresh token is refused, so the app has to start over: up to 13 stops.",
+ "view": {
+  "facts": [
+   {
+    "label": "The app holds",
+    "value": {
+     "$pick": "$.holds",
+     "from": {
+      "nothing": "no token",
+      "token": "a token that still works",
+      "ended-refresh": "an ended token and a good refresh token",
+      "ended-refused": "an ended token and a refresh token now refused",
+      "ended": "an ended token only"
+     }
+    }
+   },
+   {
+    "label": "Return address",
+    "value": {
+     "$pick": "$.address",
+     "from": {
+      "known": "on the server's list",
+      "unknown": "not on the list"
+     }
+    }
+   },
+   {
+    "label": "The user will",
+    "value": {
+     "$pick": "$.user",
+     "from": {
+      "allows": "allow",
+      "refuses": "refuse"
+     }
+    }
+   },
+   {
+    "label": "The code arrives",
+    "value": {
+     "$pick": "$.code",
+     "from": {
+      "fresh": "fresh",
+      "used": "already used; the app then shows an error",
+      "expired": "after its time; the app then shows an error"
+     }
+    }
+   },
+   {
+    "label": "Token end time",
+    "value": "the app reads it before it calls"
+   },
+   {
+    "label": "Sign-in and choice",
+    "value": "one visit to the auth server"
+   }
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "browser",
+     "at": [0, 1],
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "app",
+     "at": [1, 1],
+     "piece": "service",
+     "label": "App server"
+    },
+    {
+     "id": "auth",
+     "at": [1, 0],
+     "piece": "gateway",
+     "label": "Auth server"
+    },
+    {
+     "id": "api",
+     "at": [2, 1],
+     "piece": "service",
+     "label": {
+      "$pick": "$.what",
+      "from": {
+       "photos": "Photos API",
+       "calendar": "Calendar API",
+       "contacts": "Contacts API"
+      }
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "browser",
+     "to": "app",
+     "both": true
+    },
+    {
+     "from": "browser",
+     "to": "auth",
+     "both": true
+    },
+    {
+     "from": "app",
+     "to": "auth",
+     "both": true
+    },
+    {
+     "from": "app",
+     "to": "api",
+     "both": true
+    }
+   ]
+  },
+  "start": "browser"
+ }
+}

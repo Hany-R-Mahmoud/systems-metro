@@ -1,0 +1,66 @@
+{
+ "id": "L11-S06",
+ "card": {
+  "points": [
+   "OpenID Connect adds sign-in to OAuth: the app learns who the user is.",
+   "Swapping the code returns an ID token about the sign-in, together with the access token for calling APIs.",
+   "The app accepts the ID token only if issuer, audience, expiry and nonce all match what it expects.",
+   "Profile and email details not already in the ID token come from the UserInfo endpoint, called with the access token.",
+   "A UserInfo answer counts only if it names the same user as the ID token."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "browser",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "auth",
+     "piece": "gateway",
+     "label": "Provider"
+    },
+    {
+     "id": "info",
+     "piece": "service",
+     "label": "UserInfo"
+    }
+   ],
+   "links": [
+    {
+     "from": "browser",
+     "to": "app",
+     "label": "sign in"
+    },
+    {
+     "from": "app",
+     "to": "auth",
+     "label": "code for tokens"
+    },
+    {
+     "from": "app",
+     "to": "info",
+     "label": "access token"
+    }
+   ]
+  },
+  "rules": [
+   "K1119",
+   "K1120",
+   "K1121",
+   "K1122"
+  ]
+ },
+ "steps": [
+  {
+   "family": "id-token-walk",
+   "tag": "id-token-walk",
+   "required": true
+  }
+ ]
+}

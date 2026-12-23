@@ -69,6 +69,10 @@ function naming() {
   for (const el of document.querySelectorAll('.bul-root button')) {
     if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
     const name = el.dataset.gaAction;
+    if (el.closest('.bul-locked')) { // after Run nothing here may be offered
+      if (name) faults.push(`locked control still named: ${name}`);
+      continue;
+    }
     if (!name) faults.push(`control with no name: ${el.className}`);
     else if (names.includes(name)) faults.push(`name used twice: ${name}`);
     names.push(name);
@@ -109,10 +113,13 @@ function playByName(target) {
   for (const [field, value] of Object.entries(target)) {
     if (answer()[field] !== value) faults.push(`${field} is ${answer()[field]}, wanted ${value} (${played.has(field) ? 'played' : 'no node'})`);
   }
+  const controls = [...document.querySelectorAll('.bul-root [data-ga-action]')];
   step('run');
   if (window.submitted.length !== 1 || !window.dev.judge(window.submitted[0])) faults.push('the played build did not pass');
   const sent = answer();
-  for (const node of nodes) for (const id of [node, 'plus', 'minus', 'run']) step(id);
+  const offered = listed().filter((id) => nodes.includes(id) || ['run', 'plus', 'minus'].includes(id));
+  if (offered.length) faults.push(`still offered after Run: ${offered}`);
+  for (const el of controls) el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   if (!same(sent, answer()) || window.submitted.length !== 1) faults.push('a locked control changed the build or sent again');
   return { faults, nodes };
 }

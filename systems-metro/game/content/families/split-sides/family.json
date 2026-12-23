@@ -1,0 +1,42 @@
+{
+ "family": "split-sides",
+ "template": "sort",
+ "rules": [
+  "K818",
+  "K817"
+ ],
+ "replay": "A seed varies the cluster sizes and how many members each side of the split holds.",
+ "levels": "Every split has stopped members, and one side of one split holds exactly half.",
+ "view": {
+  "facts": [
+   {
+    "label": "Each tile",
+    "value": "cluster size, side A, side B"
+   },
+   {
+    "label": "Sides",
+    "value": "cannot reach each other"
+   },
+   {
+    "label": "The rest",
+    "value": "stopped"
+   }
+  ],
+  "bins": [
+   {
+    "id": "a",
+    "label": "Side A"
+   },
+   {
+    "id": "b",
+    "label": "Side B"
+   },
+   {
+    "id": "neither",
+    "label": "Neither"
+   }
+  ],
+  "items": "$.board.items",
+  "expect": "$solved.answer"
+ }
+}

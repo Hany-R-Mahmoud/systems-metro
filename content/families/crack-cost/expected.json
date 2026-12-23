@@ -1,0 +1,113 @@
+{
+ "family": "crack-cost",
+ "answers": [
+  {
+   "id": "crack-01-own-salts",
+   "answer": {
+    "thousands": 120,
+    "minutes": 20
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 120000
+  },
+  {
+   "id": "crack-02-one-salt",
+   "answer": {
+    "thousands": 6,
+    "minutes": 1
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 6000
+  },
+  {
+   "id": "crack-03-no-salt",
+   "answer": {
+    "thousands": 12,
+    "minutes": 10
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 12000
+  },
+  {
+   "id": "crack-04-boundary-one-account",
+   "answer": {
+    "thousands": 30,
+    "minutes": 10
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 30000
+  },
+  {
+   "id": "crack-05-slow-thief",
+   "answer": {
+    "thousands": 90,
+    "minutes": 150
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 90000
+  },
+  {
+   "id": "crack-06-largest",
+   "answer": {
+    "thousands": 1200,
+    "minutes": 2000
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 1200000
+  },
+  {
+   "id": "crack-07-two-shared",
+   "answer": {
+    "thousands": 30,
+    "minutes": 5
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 30000
+  },
+  {
+   "id": "crack-08-own-salts-five",
+   "answer": {
+    "thousands": 60,
+    "minutes": 50
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 60000
+  },
+  {
+   "id": "crack-09-none-long",
+   "answer": {
+    "thousands": 60,
+    "minutes": 20
+   },
+   "rules": [
+    "K1106",
+    "K1107"
+   ],
+   "hashes": 60000
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Lay track between stations: the player draws links on a diagram whose nodes stay still.
 // The answer is the list of [from, to] the player drew.
-import { along, layout, normalise } from '../../board/layout.js';
+import { along, normalise } from '../../board/layout.js';
 import { mountBoard } from '../../board/board.js';
 import { bindView, plain } from '../answer.js';
 import { makeMover } from '../drag.js';
@@ -67,6 +67,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const board = mountBoard(frame.work, {
     diagram,
     interactive: true,
+    arrows: directed !== false,
+    keepOrientation: true,
     label: text('connect.board'),
     onNode: (id) => { if (!locked) mover.press(`node:${id}`); },
     onLink: ([from, to]) => {
@@ -83,18 +85,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const finger = ['sm-connect-edge', 'sm-connect-track'].map((name) => shape('path', { class: name }, over));
 
   function paint() {
-    // the board puts an arrowhead on every player link: an undirected one keeps only its line
-    if (directed === false) {
-      for (const path of boardEl.querySelectorAll('.sm-board-wires :is(.sm-board-edge, .is-drawn)')) {
-        path.setAttribute('d', path.getAttribute('d').replace(/(?!^)M.*$/, ''));
-      }
-    }
     shown.replaceChildren();
     if (!right) return;
-    const size = { width: boardEl.clientWidth, height: boardEl.clientHeight };
-    const routes = (extra) => layout(diagram, { ...size, extra }).links.filter((l) => l.drawn);
 
-    for (const { from, to, points } of routes([...links, ...missed]).slice(links.length)) {
+    for (const { from, to, points } of board.routes([...links, ...missed]).slice(links.length)) {
       const group = shape('g', { class: 'sm-connect-missed' }, shown);
       // drawn the wrong way round: move further off the player's line, so both can be read
       if (links.some(([a, b]) => a === to && b === from)) {
@@ -108,7 +102,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       }
     }
     const spots = [];
-    routes(links).forEach(({ points }, i) => {
+    board.routes(links).forEach(({ points }, i) => {
       const tries = [0.5, 0.3, 0.7].map((t) => along(points, t));
       const spot = tries.find((p) => !spots.some((q) => Math.hypot(p.x - q.x, p.y - q.y) < 24)) ?? tries[0];
       spots.push(spot);
@@ -123,6 +117,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   // the board redraws on every change and resize: follow it
   const observer = new MutationObserver(paint);
   observer.observe(boardEl.querySelector('.sm-board-wires'), { childList: true });
+
+  // with no link on the board a resize changes nothing the observer above sees; made after the board's own, so it runs last
+  const resized = new ResizeObserver(paint);
+  resized.observe(boardEl);
 
   function hover(id) {
     for (const n of diagram.nodes) board.nodeEl(n.id).classList.toggle('sm-connect-target', n.id === id);
@@ -199,9 +197,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     root.classList.add('is-locked');
     frame.lock();
     mover.refresh();
-    // the board can't drop its Remove buttons by itself; taken out, its arrow keys skip them
-    for (const cut of boardEl.querySelectorAll('.sm-board-cut')) cut.remove();
-    board.setState({});
+    // the board's buttons go away: keyboard focus moves to Run rather than to the page
+    if (boardEl.contains(document.activeElement)) root.querySelector('.sm-play-run')?.focus();
+    board.setState({ interactive: false, locked: true });
   }
 
   function submit() {
@@ -215,6 +213,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     destroy() {
       abort.abort();
       observer.disconnect();
+      resized.disconnect();
       mover.destroy();
       board.destroy();
       frame.destroy();
@@ -227,8 +226,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
-    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { links: board.getState().links } }),
-    reveal(expected) {
+    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { links: board.getState().links, arrows: directed !== false } }),
+    reveal(expected, result) {
+      if (expected === undefined) { lock(); frame.judged(result); return; }
       const answer = plain(expected);
       const want = wrapped ? answer.parts[0] : answer;
       lock();

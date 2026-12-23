@@ -1,0 +1,29 @@
+{
+ "family": "access-verdict",
+ "template": "sort",
+ "rules": [
+  "K1101",
+  "K1102",
+  "K1103"
+ ],
+ "replay": "A seed varies the roles, three people, their login states and 4 to 8 requests; all three answers occur.",
+ "levels": "The admin role is in play, at least two logins are not good, and one of them is an admin's.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.board.items",
+  "bins": [
+   {
+    "id": "401",
+    "label": "401 answer"
+   },
+   {
+    "id": "403",
+    "label": "403 answer"
+   },
+   {
+    "id": "ok",
+    "label": "Allowed"
+   }
+  ]
+ }
+}

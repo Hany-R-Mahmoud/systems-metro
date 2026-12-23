@@ -54,6 +54,7 @@
   "play.retry": "Retry",
   "play.next": "Next",
   "play.failed": "This board couldn't be opened.",
+  "play.board": "Board",
   "model.label": "Simplified model",
   "ruling.ok": "That holds.",
   "ruling.no": "Not this time.",

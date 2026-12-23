@@ -23,6 +23,10 @@
 @media (max-width: 700px) {
   /* two lines of stops: a longer walk scrolls here and the board keeps its size */
   .sm-trace:not(.is-revealed) .sm-trace-walks { height: 76px; overflow: auto; }
-  /* any taller and the board gets wider than tall and lays the diagram out again */
-  .sm-trace.is-revealed .sm-trace-walks { max-height: 196px; overflow: auto; }
+}
+
+@media (max-width: 700px) {
+  .sm-play.sm-trace:not(.is-replay) > .sm-play-work { min-height: 340px; }
+  /* on a phone Undo stands beside the sticky Run, as everywhere: no held place */
+  .sm-play.sm-trace:not(.is-replay) .sm-play-undo[hidden] { display: none; }
 }

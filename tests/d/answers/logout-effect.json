@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "logout-01-no-list", "answer": {"c1": "out", "c2": "in", "c3": "in", "c4": "out"}, "correct": true},
+  {"case": "logout-02-block-list", "answer": {"c1": "out", "c2": "out", "c3": "in", "c4": "out"}, "correct": true},
+  {"case": "logout-01-no-list", "answer": {"c1": "out", "c2": "out", "c3": "in", "c4": "out"}, "correct": false},
+  {"case": "logout-03-boundary-now", "answer": {"c1": "in", "c2": "in", "c3": "out", "c4": "in"}, "correct": false}
+ ]
+}

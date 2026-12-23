@@ -1,0 +1,14 @@
+{
+ "family": "hash-match",
+ "template": "mark",
+ "rules": [
+  "K1105",
+  "K1108"
+ ],
+ "replay": "A seed varies names, passwords and which of 4 to 8 rows share the salt, have none or have another one.",
+ "levels": "Eight rows, each sharing the password or the salt with the chosen account.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.board.items"
+ }
+}

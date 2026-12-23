@@ -1,0 +1,144 @@
+{
+  "family": "lru-evict-cause",
+  "template": "mark",
+  "view": {
+    "ask": "Add up to {$.add} reads so that {$.target} leaves.",
+    "facts": [
+      {
+        "label": "Room for",
+        "value": "{$.capacity} keys"
+      }
+    ],
+    "strips": [
+      {
+        "label": "Reads, first to last",
+        "items": {
+          "$concat": [
+            {
+              "$each": "$.before",
+              "item": {
+                "label": "$item"
+              }
+            },
+            {
+              "$each": {
+                "$range": "$.add"
+              },
+              "item": {
+                "entry": "$index"
+              }
+            },
+            {
+              "$each": "$.after",
+              "item": {
+                "label": "$item"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "items": {
+      "$each": {
+        "$unique": "$.before"
+      },
+      "item": {
+        "id": "$item",
+        "label": "$item"
+      }
+    },
+    "parts": [
+      {
+        "label": "Your reads",
+        "ordered": true,
+        "repeat": true,
+        "max": "$.add"
+      }
+    ],
+    "replay": {
+      "room": "$.capacity",
+      "label": "Cache",
+      "ends": [
+        "Leaves next",
+        "Just read"
+      ],
+      "named": "$.target"
+    }
+  },
+  "cases": [
+    {
+      "id": "cause-01",
+      "capacity": 3,
+      "before": [
+        "A",
+        "B",
+        "C"
+      ],
+      "add": 2,
+      "after": [
+        "D"
+      ],
+      "target": "B"
+    },
+    {
+      "id": "cause-02",
+      "capacity": 2,
+      "before": [
+        "P",
+        "Q"
+      ],
+      "add": 2,
+      "after": [
+        "R"
+      ],
+      "target": "Q"
+    },
+    {
+      "id": "cause-03",
+      "capacity": 3,
+      "before": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "add": 2,
+      "after": [
+        "W"
+      ],
+      "target": "Z"
+    }
+  ],
+  "expected": [
+    {
+      "id": "cause-01",
+      "answer": {
+        "parts": [
+          [
+            "A"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cause-02",
+      "answer": {
+        "parts": [
+          [
+            "P"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cause-03",
+      "answer": {
+        "parts": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "cl-lax", "answer": ["get-form", "link"], "correct": true},
+  {"case": "cl-strict", "answer": [], "correct": true},
+  {"case": "cl-token-and-get", "answer": [], "correct": false},
+  {"case": "cl-lax", "answer": ["link"], "correct": false}
+ ]
+}

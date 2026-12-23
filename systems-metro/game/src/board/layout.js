@@ -106,21 +106,22 @@ function ranks({ nodes, links }) {
 }
 
 // Cell and node sizes for one arrangement of nodes on a grid.
-function fit(cells, orientation, width, height, gap, extra) {
+function fit(cells, orientation, width, height, gap, extra, clear, word) {
   const at = Object.values(cells);
   const nx = Math.max(...at.map((c) => c[0])) + 1;
   const ny = Math.max(...at.map((c) => c[1])) + 1;
   const cw = Math.min(width / nx, 200);
   const ch = Math.min(height / ny, 170);
-  const w = Math.floor(clamp(cw - gap, MIN, MAX_W));
-  const h = Math.floor(clamp(ch - 32, MIN, MAX_H)) + extra;
+  // the longest word of a name gets its room out of the gap, so no name breaks inside a word
+  const w = Math.floor(clamp(Math.max(cw - gap, Math.min(word, cw - Math.max(12, clear))), MIN, MAX_W));
+  const h = Math.floor(clamp(ch - Math.max(32, clear), MIN, MAX_H)) + extra;
   return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 12 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
 }
 
-function arrange(d, width, height) {
+function arrange(d, width, height, only, clear, word) {
   const tall = width <= height;
-  const order = tall ? ['column', 'row'] : ['row', 'column'];
-  const gap = d.links.some((l) => l.label) ? 44 : 32;
+  const order = only ? [only] : tall ? ['column', 'row'] : ['row', 'column'];
+  const gap = Math.max(d.links.some((l) => l.label) ? 44 : 32, clear);
   const extra = d.nodes.some((n) => n.tag) ? 12 : 0;
   const make = (orientation, along) => {
     const cells = {};
@@ -128,7 +129,7 @@ function arrange(d, width, height) {
       const [u, v] = along(n);
       cells[n.id] = orientation === 'row' ? [u, v] : [v, u];
     }
-    return fit(cells, orientation, width, height, gap, extra);
+    return fit(cells, orientation, width, height, gap, extra, clear, word);
   };
 
   const options = [];
@@ -185,7 +186,7 @@ function arrange(d, width, height) {
   if (best) return best;
 
   // Nothing else fits (or no links yet): a compact grid.
-  const grid = d.nodes[0].at ? options[0] : snake(tall ? 'column' : 'row', sorted);
+  const grid = d.nodes[0].at ? options[0] : snake(only ?? (tall ? 'column' : 'row'), sorted);
   // shortcut: a box too small for MIN nodes shrinks them to 44 px, give the board more room if that shows.
   grid.w = Math.min(grid.w, Math.max(44, Math.floor(grid.cw - 6)));
   grid.h = Math.min(grid.h, Math.max(44, Math.floor(grid.ch - 6)));
@@ -241,8 +242,8 @@ function simpleRoutes(a, b) {
   const lead = (main - d) / 2;
   return [
     [A, point(lead, A), point(-lead, B), B],
-    [A, point(-d, B), B],
-    [A, point(d, A), B],
+    [A, point(d - main, B), B],
+    [A, point(main - d, A), B],
   ];
 }
 
@@ -363,7 +364,7 @@ function route(link, nodes, w, h, used, width, height) {
   if (clear.length && cost(clear[0]) < 30) return clear[0];
   const goal = rect(b, w / 2, h / 2);
   // shortcut: with no way round (boxes touching) the link goes straight, only in a box too small for the diagram.
-  return search(a, goal, blocked, used, width, height) ?? clear[0] ?? [[a.x, a.y], [b.x, b.y]];
+  return search(a, goal, blocked, used, width, height) ?? clear[0] ?? simpleRoutes(a, b)[0];
 }
 
 // A free spot on the link for its label: off nodes and other labels, then off other links.
@@ -392,19 +393,21 @@ function labelSpot(link, text, boxes, taken, used, width, height) {
 
 /**
  * @param {object} diagram
- * @param {{width: number, height: number, extra?: string[][]}} size `extra` links are routed but never move nodes.
+ * @param {{width: number, height: number, extra?: string[][], orientation?: 'row'|'column', clear?: number}} size
+ *   `extra` links are routed but never move nodes; `orientation` is otherwise chosen from the box; `clear` is the least gap between nodes.
+ *   `word` is the width the longest word of a name needs; links stop outside the rings of `ringed` nodes.
  * @returns {{orientation: 'row'|'column', nodeSize: number, nodeHeight: number,
  *   nodes: Object<string, {x: number, y: number}>,
  *   links: {from: string, to: string, points: number[][], label: {x: number, y: number}|null, drawn?: boolean}[],
  *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
  */
-export function layout(diagram, { width, height, extra = [] }) {
+export function layout(diagram, { width, height, extra = [], orientation: only, clear = 0, word = 0, ringed = [] }) {
   const d = normalise(diagram);
   // zone frames need room for their name above the nodes
   const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
   const inW = width - 2 * inset.x;
   const inH = height - inset.top - inset.bottom;
-  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH);
+  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH, only, clear, word);
   const nodes = {};
   for (const [id, [gx, gy]] of Object.entries(cells)) {
     nodes[id] = {
@@ -412,6 +415,13 @@ export function layout(diagram, { width, height, extra = [] }) {
       y: Math.round(inset.top + (inH - ny * ch) / 2 + (gy + 0.5) * ch),
     };
   }
+
+  // where a link ends: outside the selection rings, or the stacked outline of a node with copies (top and right)
+  const end = (id) => {
+    const r = rect(nodes[id], w, h, ringed.includes(id) ? 8 : 1);
+    if (!ringed.includes(id) && d.nodes.find((n) => n.id === id).count > 1) { r.x1 += 3; r.y0 -= 3; }
+    return r;
+  };
 
   const wanted = [
     ...d.links,
@@ -430,8 +440,8 @@ export function layout(diagram, { width, height, extra = [] }) {
     }
     const line = base.from === l.from ? base.points : [...base.points].reverse();
     const offset = (twins.indexOf(l) - (twins.length - 1) / 2) * 10 * (base.from === l.from ? 1 : -1);
-    let points = trim(shift(line, offset), rect(nodes[l.from], w, h, 1));
-    points = trim([...points].reverse(), rect(nodes[l.to], w, h, 1)).reverse();
+    let points = trim(shift(line, offset), end(l.from));
+    points = trim([...points].reverse(), end(l.to)).reverse();
     const out = { from: l.from, to: l.to, points: points.map(([x, y]) => [round(clamp(x, 0, width)), round(clamp(y, 0, height))]), label: null };
     if (l.drawn) out.drawn = true;
     used.push(...samples(out.points).map((p) => ({ ...p, from: l.from, to: l.to, link: out })));

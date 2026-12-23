@@ -1,0 +1,109 @@
+{
+ "family": "replay-state",
+ "answers": [
+  {
+   "id": "plain",
+   "answer": [
+    "v7",
+    "v5",
+    "v6"
+   ],
+   "rules": [
+    "K1223"
+   ]
+  },
+  {
+   "id": "undo-appended",
+   "answer": [
+    "v17",
+    "v15",
+    "v16",
+    "v18"
+   ],
+   "rules": [
+    "K1223",
+    "K1224"
+   ]
+  },
+  {
+   "id": "trap-erase",
+   "answer": [
+    "v25",
+    "v21",
+    "v26",
+    "v28"
+   ],
+   "rules": [
+    "K1223",
+    "K1224"
+   ]
+  },
+  {
+   "id": "from-snapshot",
+   "answer": [
+    "v15",
+    "v14"
+   ],
+   "rules": [
+    "K1223",
+    "K1225"
+   ]
+  },
+  {
+   "id": "boundary-last-only",
+   "answer": [
+    "v8"
+   ],
+   "rules": [
+    "K1223",
+    "K1225"
+   ]
+  },
+  {
+   "id": "snapshot-and-undo",
+   "answer": [
+    "v23",
+    "v20"
+   ],
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ]
+  },
+  {
+   "id": "undo-a-return",
+   "answer": [
+    "v12",
+    "v7",
+    "v3"
+   ],
+   "rules": [
+    "K1223",
+    "K1224"
+   ]
+  },
+  {
+   "id": "down-to-zero",
+   "answer": [
+    "v0",
+    "v2",
+    "v1"
+   ],
+   "rules": [
+    "K1223"
+   ]
+  },
+  {
+   "id": "same-value-twice",
+   "answer": [
+    "v8",
+    "v10",
+    "v8"
+   ],
+   "rules": [
+    "K1223"
+   ]
+  }
+ ]
+}

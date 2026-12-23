@@ -91,7 +91,7 @@ function emptyAnswer(template, bound) {
 /** Runs the family's own replay on the right answer and on an empty one. */
 function checkReplay(say, family, c, module, keys) {
   const bound = bindView(family, c);
-  const right = keys.length ? plain(keys[0].key) : module.accepts?.(structuredClone(c))?.[0];
+  const right = keys.length ? plain(keys[0].key) : undefined;
   for (const [what, answer] of [['the right answer', right], ['an empty answer', emptyAnswer(family.template, bound)]]) {
     if (answer === undefined) continue;
     try {
@@ -116,6 +116,14 @@ function problemsFor(family, c, keys) {
   for (const f of bound.facts) if (f.label === undefined || f.value === undefined) say('each fact needs label and value');
   count(say, bound.strips, 0, 2, 'strips');
   for (const s of bound.strips) count(say, s.items, 1, 12, `strip "${s.label}" items`);
+  for (const s of bound.strips) {
+    for (const item of s.items ?? []) {
+      const whole = (v) => Number.isInteger(v) && v >= 0;
+      if ('entry' in item && !whole(item.entry)) say(`strip "${s.label}" entry ${item.entry} is not a whole number from 0`);
+      if ('part' in item && !(whole(item.part) && item.part < Math.max(1, bound.parts?.length ?? 0))) say(`strip "${s.label}" part ${item.part} is not a part`);
+      if (Object.values(item).some((v) => typeof v === 'string' && /^\$[.a-z]/i.test(v))) say(`strip "${s.label}" item still holds a $ binding`);
+    }
+  }
   count(say, bound.flags, 0, 3, 'flags');
   const flagIds = things(say, bound.flags, 'flag', { label: Infinity });
   if (bound.parts !== undefined) count(say, bound.parts, 1, 6, 'parts');
@@ -176,7 +184,13 @@ function problemsFor(family, c, keys) {
     things(say, bound.dials, 'dial', { label: 24 });
     for (const dial of bound.dials ?? []) {
       if (!(dial.min < dial.max)) say(`dial "${dial.id}": min must be under max`);
-      if (dial.decimals === undefined) continue;
+      if (dial.decimals === undefined) {
+        for (const k of ['min', 'max', 'step', 'start']) {
+          if (dial[k] !== undefined && !Number.isInteger(dial[k])) say(`dial "${dial.id}": ${k} must be a whole number without decimals`);
+        }
+        continue;
+      }
+      if (dial.min < 0 || dial.max < 0) say(`dial "${dial.id}": no negative bound with decimals`);
       if (!(Number.isInteger(dial.decimals) && dial.decimals >= 1 && dial.decimals <= 6)) say(`dial "${dial.id}": decimals 1 to 6`);
       else if (String(Math.trunc(Math.max(Math.abs(dial.min), Math.abs(dial.max)))).length + dial.decimals > 7) say(`dial "${dial.id}": over 7 digits`);
     }
@@ -280,7 +294,10 @@ export async function checkView(path) {
   const { cases } = await readJson(join(path, 'cases.json'));
   const solver = resolve(path, 'solve.js');
   const module = existsSync(solver) ? await import(pathToFileURL(solver)) : null;
-  const answers = module?.solve ? null : (await readJson(join(path, 'expected.json'))).answers;
+  const answers = module?.solve || module?.judge ? null : (await readJson(join(path, 'expected.json'))).answers;
+  if (module?.replay && family.view.replay === undefined) {
+    out.push(`${family.family}: solve.js exports replay but the view has no "replay"; add view.replay as in section 8 of docs/template-views.md`);
+  }
   for (const c of cases) {
     try {
       const keys = [];
@@ -294,9 +311,12 @@ export async function checkView(path) {
           solved = rest;
         }
         keys.push({ name: 'expect', key: expectedFor(family, c, solved) });
-        (module?.accepts?.(structuredClone(c)) ?? []).forEach((key, i) => keys.push({ name: `accepts ${i + 1}`, key }));
       }
+      (module?.accepts?.(structuredClone(c)) ?? []).forEach((key, i) => keys.push({ name: `accepts ${i + 1}`, key }));
       for (const msg of problemsFor(family, c, keys)) out.push(`${c.id}: ${msg}`);
+      for (const { name, key } of module?.judge ? keys : []) {
+        if (!module.judge(structuredClone(c), plain(key))?.correct) out.push(`${c.id}: ${name}: judge calls it wrong`);
+      }
       if (module?.replay) checkReplay((msg) => out.push(`${c.id}: ${msg}`), family, c, module, keys);
     } catch (err) {
       out.push(`${c.id}: ${err.message}`);
