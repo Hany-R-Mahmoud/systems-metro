@@ -1,0 +1,130 @@
+{
+ "family": "store-match",
+ "answers": [
+  {
+   "id": "store-match-01",
+   "answer": {
+    "t1": "kv",
+    "t2": "doc",
+    "t3": "col",
+    "t4": "graph"
+   },
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ]
+  },
+  {
+   "id": "store-match-sm-by-id-or-by-field",
+   "answer": {
+    "t1": "kv",
+    "t2": "doc",
+    "t3": "doc",
+    "t4": "kv",
+    "t5": "col"
+   },
+   "rules": [
+    "K522",
+    "K523",
+    "K524"
+   ]
+  },
+  {
+   "id": "store-match-sm-relation-so-graph",
+   "answer": {
+    "t1": "doc",
+    "t2": "kv",
+    "t3": "graph",
+    "t4": "doc",
+    "t5": "col"
+   },
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ]
+  },
+  {
+   "id": "store-match-04",
+   "answer": {
+    "t1": "kv",
+    "t2": "graph",
+    "t3": "col",
+    "t4": "doc"
+   },
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ]
+  },
+  {
+   "id": "store-match-05",
+   "answer": {
+    "t1": "kv",
+    "t2": "doc",
+    "t3": "col",
+    "t4": "graph",
+    "t5": "kv",
+    "t6": "doc"
+   },
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ]
+  },
+  {
+   "id": "store-match-06",
+   "answer": {
+    "t1": "col",
+    "t2": "kv",
+    "t3": "graph",
+    "t4": "graph",
+    "t5": "kv"
+   },
+   "rules": [
+    "K522",
+    "K524",
+    "K525"
+   ]
+  },
+  {
+   "id": "store-match-07",
+   "answer": {
+    "t1": "doc",
+    "t2": "col",
+    "t3": "col",
+    "t4": "graph",
+    "t5": "doc"
+   },
+   "rules": [
+    "K523",
+    "K524",
+    "K525"
+   ]
+  },
+  {
+   "id": "store-match-08",
+   "answer": {
+    "t1": "graph",
+    "t2": "doc",
+    "t3": "kv",
+    "t4": "col",
+    "t5": "kv",
+    "t6": "doc"
+   },
+   "rules": [
+    "K522",
+    "K523",
+    "K524",
+    "K525"
+   ]
+  }
+ ]
+}

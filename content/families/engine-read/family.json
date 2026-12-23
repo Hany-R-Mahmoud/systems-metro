@@ -1,0 +1,21 @@
+{
+ "family": "engine-read",
+ "template": "mark",
+ "rules": [
+  "K504",
+  "K520",
+  "K521"
+ ],
+ "replay": "A seed varies the engine, the key, the page ranges or the file contents and filters.",
+ "levels": "B-tree: the key is at an edge of its leaf. LSM: one filter says no, and a file without the key is read on the way.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.board.items",
+  "parts": [
+   {
+    "label": "Read, in order",
+    "ordered": true
+   }
+  ]
+ }
+}

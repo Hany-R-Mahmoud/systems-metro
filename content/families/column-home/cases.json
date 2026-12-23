@@ -1,0 +1,681 @@
+{
+ "family": "column-home",
+ "replay": "Three fixed sets of columns: a seed picks the set, the columns and their order.",
+ "cases": [
+  {
+   "id": "column-home-01",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "shop",
+   "items": [
+    {
+     "id": "c1",
+     "label": "quantity"
+    },
+    {
+     "id": "c2",
+     "label": "order date"
+    },
+    {
+     "id": "c3",
+     "label": "list price"
+    },
+    {
+     "id": "c4",
+     "label": "customer id"
+    },
+    {
+     "id": "c5",
+     "label": "customer city"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "order + product"
+     },
+     {
+      "label": "Order",
+      "value": "has one date and one customer"
+     },
+     {
+      "label": "Product",
+      "value": "has one name and one list price"
+     },
+     {
+      "label": "Customer",
+      "value": "has one name and one city"
+     },
+     {
+      "label": "Quantity, discount",
+      "value": "one per product per order"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Order + product"
+     },
+     {
+      "id": "one",
+      "label": "Order"
+     },
+     {
+      "id": "two",
+      "label": "Product"
+     },
+     {
+      "id": "three",
+      "label": "Customer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "column-home-ch-fact-of-a-fact",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "school",
+   "items": [
+    {
+     "id": "c1",
+     "label": "mark"
+    },
+    {
+     "id": "c2",
+     "label": "course title"
+    },
+    {
+     "id": "c3",
+     "label": "teacher office"
+    },
+    {
+     "id": "c4",
+     "label": "student name"
+    },
+    {
+     "id": "c5",
+     "label": "teacher id"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "student + course"
+     },
+     {
+      "label": "Student",
+      "value": "has one name and one phone"
+     },
+     {
+      "label": "Course",
+      "value": "has one title and one teacher"
+     },
+     {
+      "label": "Teacher",
+      "value": "has one office"
+     },
+     {
+      "label": "Mark, start date",
+      "value": "one per student per course"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Student + course"
+     },
+     {
+      "id": "one",
+      "label": "Course"
+     },
+     {
+      "id": "two",
+      "label": "Student"
+     },
+     {
+      "id": "three",
+      "label": "Teacher"
+     }
+    ]
+   },
+   "note": "Boundary: a column that says something about another non-key column."
+  },
+  {
+   "id": "column-home-ch-in-the-middle",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "flights",
+   "items": [
+    {
+     "id": "c1",
+     "label": "aircraft model"
+    },
+    {
+     "id": "c2",
+     "label": "flight date"
+    },
+    {
+     "id": "c3",
+     "label": "seat number"
+    },
+    {
+     "id": "c4",
+     "label": "aircraft id"
+    },
+    {
+     "id": "c5",
+     "label": "passenger name"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "flight + passenger"
+     },
+     {
+      "label": "Flight",
+      "value": "has one date and one aircraft"
+     },
+     {
+      "label": "Passenger",
+      "value": "has one name and one passport"
+     },
+     {
+      "label": "Aircraft",
+      "value": "has one model and one seat count"
+     },
+     {
+      "label": "Seat, meal",
+      "value": "one per passenger per flight"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Flight + passenger"
+     },
+     {
+      "id": "one",
+      "label": "Flight"
+     },
+     {
+      "id": "two",
+      "label": "Passenger"
+     },
+     {
+      "id": "three",
+      "label": "Aircraft"
+     }
+    ]
+   },
+   "note": "Tempting mistake: a column kept with the table that only links to its thing."
+  },
+  {
+   "id": "column-home-04",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "school",
+   "items": [
+    {
+     "id": "c1",
+     "label": "student phone"
+    },
+    {
+     "id": "c2",
+     "label": "start date"
+    },
+    {
+     "id": "c3",
+     "label": "teacher id"
+    },
+    {
+     "id": "c4",
+     "label": "teacher office"
+    },
+    {
+     "id": "c5",
+     "label": "course title"
+    },
+    {
+     "id": "c6",
+     "label": "mark"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "student + course"
+     },
+     {
+      "label": "Student",
+      "value": "has one name and one phone"
+     },
+     {
+      "label": "Course",
+      "value": "has one title and one teacher"
+     },
+     {
+      "label": "Teacher",
+      "value": "has one office"
+     },
+     {
+      "label": "Mark, start date",
+      "value": "one per student per course"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Student + course"
+     },
+     {
+      "id": "one",
+      "label": "Course"
+     },
+     {
+      "id": "two",
+      "label": "Student"
+     },
+     {
+      "id": "three",
+      "label": "Teacher"
+     }
+    ]
+   }
+  },
+  {
+   "id": "column-home-05",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "shop",
+   "items": [
+    {
+     "id": "c1",
+     "label": "customer name"
+    },
+    {
+     "id": "c2",
+     "label": "product name"
+    },
+    {
+     "id": "c3",
+     "label": "line discount"
+    },
+    {
+     "id": "c4",
+     "label": "customer id"
+    },
+    {
+     "id": "c5",
+     "label": "quantity"
+    },
+    {
+     "id": "c6",
+     "label": "order date"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "order + product"
+     },
+     {
+      "label": "Order",
+      "value": "has one date and one customer"
+     },
+     {
+      "label": "Product",
+      "value": "has one name and one list price"
+     },
+     {
+      "label": "Customer",
+      "value": "has one name and one city"
+     },
+     {
+      "label": "Quantity, discount",
+      "value": "one per product per order"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Order + product"
+     },
+     {
+      "id": "one",
+      "label": "Order"
+     },
+     {
+      "id": "two",
+      "label": "Product"
+     },
+     {
+      "id": "three",
+      "label": "Customer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "column-home-06",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "flights",
+   "items": [
+    {
+     "id": "c1",
+     "label": "meal choice"
+    },
+    {
+     "id": "c2",
+     "label": "passport number"
+    },
+    {
+     "id": "c3",
+     "label": "seat count"
+    },
+    {
+     "id": "c4",
+     "label": "flight date"
+    },
+    {
+     "id": "c5",
+     "label": "passenger name"
+    },
+    {
+     "id": "c6",
+     "label": "aircraft id"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "flight + passenger"
+     },
+     {
+      "label": "Flight",
+      "value": "has one date and one aircraft"
+     },
+     {
+      "label": "Passenger",
+      "value": "has one name and one passport"
+     },
+     {
+      "label": "Aircraft",
+      "value": "has one model and one seat count"
+     },
+     {
+      "label": "Seat, meal",
+      "value": "one per passenger per flight"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Flight + passenger"
+     },
+     {
+      "id": "one",
+      "label": "Flight"
+     },
+     {
+      "id": "two",
+      "label": "Passenger"
+     },
+     {
+      "id": "three",
+      "label": "Aircraft"
+     }
+    ]
+   }
+  },
+  {
+   "id": "column-home-07",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "shop",
+   "items": [
+    {
+     "id": "c1",
+     "label": "list price"
+    },
+    {
+     "id": "c2",
+     "label": "customer city"
+    },
+    {
+     "id": "c3",
+     "label": "quantity"
+    },
+    {
+     "id": "c4",
+     "label": "product name"
+    },
+    {
+     "id": "c5",
+     "label": "customer name"
+    },
+    {
+     "id": "c6",
+     "label": "line discount"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "order + product"
+     },
+     {
+      "label": "Order",
+      "value": "has one date and one customer"
+     },
+     {
+      "label": "Product",
+      "value": "has one name and one list price"
+     },
+     {
+      "label": "Customer",
+      "value": "has one name and one city"
+     },
+     {
+      "label": "Quantity, discount",
+      "value": "one per product per order"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Order + product"
+     },
+     {
+      "id": "one",
+      "label": "Order"
+     },
+     {
+      "id": "two",
+      "label": "Product"
+     },
+     {
+      "id": "three",
+      "label": "Customer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "column-home-08",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "school",
+   "items": [
+    {
+     "id": "c1",
+     "label": "teacher office"
+    },
+    {
+     "id": "c2",
+     "label": "student name"
+    },
+    {
+     "id": "c3",
+     "label": "mark"
+    },
+    {
+     "id": "c4",
+     "label": "student phone"
+    },
+    {
+     "id": "c5",
+     "label": "start date"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "student + course"
+     },
+     {
+      "label": "Student",
+      "value": "has one name and one phone"
+     },
+     {
+      "label": "Course",
+      "value": "has one title and one teacher"
+     },
+     {
+      "label": "Teacher",
+      "value": "has one office"
+     },
+     {
+      "label": "Mark, start date",
+      "value": "one per student per course"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Student + course"
+     },
+     {
+      "id": "one",
+      "label": "Course"
+     },
+     {
+      "id": "two",
+      "label": "Student"
+     },
+     {
+      "id": "three",
+      "label": "Teacher"
+     }
+    ]
+   }
+  },
+  {
+   "id": "column-home-09",
+   "tag": "column-home",
+   "ask": "Split the wide table. Each new table already has its own id: place each column where its fact belongs.",
+   "rules": [
+    "K514"
+   ],
+   "domain": "flights",
+   "items": [
+    {
+     "id": "c1",
+     "label": "seat count"
+    },
+    {
+     "id": "c2",
+     "label": "seat number"
+    },
+    {
+     "id": "c3",
+     "label": "passport number"
+    },
+    {
+     "id": "c4",
+     "label": "meal choice"
+    },
+    {
+     "id": "c5",
+     "label": "aircraft model"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "One wide table, key",
+      "value": "flight + passenger"
+     },
+     {
+      "label": "Flight",
+      "value": "has one date and one aircraft"
+     },
+     {
+      "label": "Passenger",
+      "value": "has one name and one passport"
+     },
+     {
+      "label": "Aircraft",
+      "value": "has one model and one seat count"
+     },
+     {
+      "label": "Seat, meal",
+      "value": "one per passenger per flight"
+     }
+    ],
+    "bins": [
+     {
+      "id": "pair",
+      "label": "Flight + passenger"
+     },
+     {
+      "id": "one",
+      "label": "Flight"
+     },
+     {
+      "id": "two",
+      "label": "Passenger"
+     },
+     {
+      "id": "three",
+      "label": "Aircraft"
+     }
+    ]
+   }
+  }
+ ]
+}
