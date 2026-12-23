@@ -1,0 +1,811 @@
+{
+ "family": "log-commit",
+ "cases": [
+  {
+   "id": "log-commit-01",
+   "tag": "log-commit",
+   "rules": [
+    "K814"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 40,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f2",
+     "ms": 15,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 60,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 25,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 40 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 15 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 60 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 25 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "log-commit-02",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 10,
+     "lacks": 3,
+     "up": true
+    },
+    {
+     "id": "f2",
+     "ms": 30,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 20,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 50,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 10 ms",
+      "tag": "lacks 3"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 30 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 20 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 50 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   },
+   "note": "Tempting mistake: judging by the round trip times alone."
+  },
+  {
+   "id": "log-commit-03",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 15,
+     "lacks": 0,
+     "up": false
+    },
+    {
+     "id": "f2",
+     "ms": 20,
+     "lacks": 0,
+     "up": false
+    },
+    {
+     "id": "f3",
+     "ms": 70,
+     "lacks": 1,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 30,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 15 ms",
+      "tag": "down"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 20 ms",
+      "tag": "down"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 70 ms",
+      "tag": "lacks 1"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 30 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   },
+   "note": "Boundary: only just enough followers are up."
+  },
+  {
+   "id": "log-commit-04",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 10,
+     "lacks": 0,
+     "up": false
+    },
+    {
+     "id": "f2",
+     "ms": 20,
+     "lacks": 2,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 45,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 80,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 10 ms",
+      "tag": "down"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 20 ms",
+      "tag": "lacks 2"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 45 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 80 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   },
+   "note": "A quick follower is down."
+  },
+  {
+   "id": "log-commit-05",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 5,
+     "lacks": 1,
+     "up": true
+    },
+    {
+     "id": "f2",
+     "ms": 30,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 25,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 15,
+     "lacks": 3,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 5 ms",
+      "tag": "lacks 1"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 30 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 25 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 15 ms",
+      "tag": "lacks 3"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   },
+   "note": "Followers that are behind by different amounts."
+  },
+  {
+   "id": "log-commit-06",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 10,
+     "lacks": 3,
+     "up": true
+    },
+    {
+     "id": "f2",
+     "ms": 12,
+     "lacks": 3,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 35,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 45,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 10 ms",
+      "tag": "lacks 3"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 12 ms",
+      "tag": "lacks 3"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 35 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 45 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   },
+   "note": "The two quickest are far behind."
+  },
+  {
+   "id": "log-commit-07",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 90,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f2",
+     "ms": 20,
+     "lacks": 2,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 25,
+     "lacks": 3,
+     "up": true
+    },
+    {
+     "id": "f4",
+     "ms": 70,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 5,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 90 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 20 ms",
+      "tag": "lacks 2"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 25 ms",
+      "tag": "lacks 3"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 70 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     }
+    ]
+   },
+   "note": "A slow link against a short log."
+  },
+  {
+   "id": "log-commit-08",
+   "tag": "log-commit",
+   "rules": [
+    "K814",
+    "K816"
+   ],
+   "ask": "Trace the change: the leader, each yes it waits for in arrival order, then the client.",
+   "followers": [
+    {
+     "id": "f1",
+     "ms": 10,
+     "lacks": 2,
+     "up": true
+    },
+    {
+     "id": "f2",
+     "ms": 40,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f3",
+     "ms": 15,
+     "lacks": 0,
+     "up": false
+    },
+    {
+     "id": "f4",
+     "ms": 25,
+     "lacks": 1,
+     "up": true
+    },
+    {
+     "id": "f5",
+     "ms": 35,
+     "lacks": 0,
+     "up": true
+    },
+    {
+     "id": "f6",
+     "ms": 80,
+     "lacks": 0,
+     "up": true
+    }
+   ],
+   "board": {
+    "size": 7,
+    "nodes": [
+     {
+      "id": "client",
+      "piece": "client",
+      "label": "Client"
+     },
+     {
+      "id": "leader",
+      "piece": "service",
+      "label": "Leader"
+     },
+     {
+      "id": "f1",
+      "piece": "replica",
+      "label": "F1 10 ms",
+      "tag": "lacks 2"
+     },
+     {
+      "id": "f2",
+      "piece": "replica",
+      "label": "F2 40 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f3",
+      "piece": "replica",
+      "label": "F3 15 ms",
+      "tag": "down"
+     },
+     {
+      "id": "f4",
+      "piece": "replica",
+      "label": "F4 25 ms",
+      "tag": "lacks 1"
+     },
+     {
+      "id": "f5",
+      "piece": "replica",
+      "label": "F5 35 ms",
+      "tag": "lacks 0"
+     },
+     {
+      "id": "f6",
+      "piece": "replica",
+      "label": "F6 80 ms",
+      "tag": "lacks 0"
+     }
+    ],
+    "links": [
+     {
+      "from": "client",
+      "to": "leader"
+     },
+     {
+      "from": "leader",
+      "to": "f1"
+     },
+     {
+      "from": "leader",
+      "to": "f2"
+     },
+     {
+      "from": "leader",
+      "to": "f3"
+     },
+     {
+      "from": "leader",
+      "to": "f4"
+     },
+     {
+      "from": "leader",
+      "to": "f5"
+     },
+     {
+      "from": "leader",
+      "to": "f6"
+     }
+    ]
+   },
+   "note": "Seven nodes."
+  }
+ ]
+}

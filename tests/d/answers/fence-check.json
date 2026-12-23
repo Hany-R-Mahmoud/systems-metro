@@ -1,0 +1,54 @@
+{
+ "samples": [
+  {
+   "case": "fence-check-02",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "stored",
+    "w4": "refused",
+    "w5": "stored",
+    "w6": "stored",
+    "w7": "refused"
+   },
+   "correct": true
+  },
+  {
+   "case": "fence-check-03",
+   "answer": {
+    "w1": "stored",
+    "w2": "stored",
+    "w3": "stored",
+    "w4": "refused",
+    "w5": "refused",
+    "w6": "stored"
+   },
+   "correct": true
+  },
+  {
+   "case": "fence-check-02",
+   "answer": {
+    "w1": "refused",
+    "w2": "refused",
+    "w3": "refused",
+    "w4": "refused",
+    "w5": "refused",
+    "w6": "stored",
+    "w7": "refused"
+   },
+   "correct": false
+  },
+  {
+   "case": "fence-check-03",
+   "answer": {
+    "w1": "refused",
+    "w2": "refused",
+    "w3": "stored",
+    "w4": "refused",
+    "w5": "refused",
+    "w6": "stored"
+   },
+   "correct": false
+  }
+ ]
+}

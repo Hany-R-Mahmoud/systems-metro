@@ -1,0 +1,184 @@
+{
+ "family": "saga-walk",
+ "answers": [
+  {
+   "id": "saga-walk-01",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "stock",
+    "saga",
+    "order",
+    "saga"
+   ],
+   "rules": [
+    "K827",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-02",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "stock",
+    "saga",
+    "order",
+    "saga"
+   ],
+   "rules": [
+    "K829",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-03",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "ship",
+    "saga",
+    "ship",
+    "saga"
+   ],
+   "rules": [
+    "K829"
+   ]
+  },
+  {
+   "id": "saga-walk-04",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "ship",
+    "saga",
+    "ship",
+    "saga",
+    "ship",
+    "saga",
+    "email",
+    "saga"
+   ],
+   "rules": [
+    "K829"
+   ]
+  },
+  {
+   "id": "saga-walk-05",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "pay",
+    "saga",
+    "order",
+    "saga"
+   ],
+   "rules": [
+    "K829",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-06",
+   "answer": [
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "ship",
+    "saga",
+    "pay",
+    "saga",
+    "stock",
+    "saga"
+   ],
+   "rules": [
+    "K827",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-07",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "ship",
+    "saga",
+    "pay",
+    "saga",
+    "stock",
+    "saga",
+    "order",
+    "saga"
+   ],
+   "rules": [
+    "K827",
+    "K828"
+   ]
+  },
+  {
+   "id": "saga-walk-08",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "pay",
+    "saga",
+    "email",
+    "saga",
+    "email",
+    "saga"
+   ],
+   "rules": [
+    "K829"
+   ]
+  },
+  {
+   "id": "saga-walk-09",
+   "answer": [
+    "saga",
+    "order",
+    "saga",
+    "stock",
+    "saga",
+    "pay",
+    "saga",
+    "stock",
+    "saga",
+    "order",
+    "saga"
+   ],
+   "rules": [
+    "K829",
+    "K828"
+   ]
+  }
+ ]
+}

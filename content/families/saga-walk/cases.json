@@ -1,0 +1,880 @@
+{
+ "family": "saga-walk",
+ "cases": [
+  {
+   "id": "saga-walk-01",
+   "tag": "saga-walk",
+   "rules": [
+    "K827",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "stock",
+    "pay"
+   ],
+   "pivot": null,
+   "fail": {
+    "at": "pay",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Payments: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Stock"
+       },
+       {
+        "label": "Payments"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     }
+    ]
+   }
+  },
+  {
+   "id": "saga-walk-02",
+   "tag": "saga-walk",
+   "rules": [
+    "K829",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "stock",
+    "pay",
+    "ship"
+   ],
+   "pivot": "pay",
+   "fail": {
+    "at": "pay",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Payments: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Stock"
+       },
+       {
+        "label": "Payments",
+        "sub": "no way back"
+       },
+       {
+        "label": "Shipping"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     }
+    ]
+   },
+   "note": "Boundary: the step that fails is the one marked no way back."
+  },
+  {
+   "id": "saga-walk-03",
+   "tag": "saga-walk",
+   "rules": [
+    "K829"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "stock",
+    "pay",
+    "ship"
+   ],
+   "pivot": "pay",
+   "fail": {
+    "at": "ship",
+    "tries": 1
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Shipping: refused once, then works"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Stock"
+       },
+       {
+        "label": "Payments",
+        "sub": "no way back"
+       },
+       {
+        "label": "Shipping"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     }
+    ]
+   },
+   "note": "Tempting mistake: undoing after a later step fails."
+  },
+  {
+   "id": "saga-walk-04",
+   "tag": "saga-walk",
+   "rules": [
+    "K829"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "stock",
+    "pay",
+    "ship",
+    "email"
+   ],
+   "pivot": "stock",
+   "fail": {
+    "at": "ship",
+    "tries": 2
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Shipping: refused twice, then works"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Stock",
+        "sub": "no way back"
+       },
+       {
+        "label": "Payments"
+       },
+       {
+        "label": "Shipping"
+       },
+       {
+        "label": "Email"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     },
+     {
+      "id": "email",
+      "piece": "service",
+      "label": "Email"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     },
+     {
+      "from": "saga",
+      "to": "email"
+     }
+    ]
+   },
+   "note": "Two refusals late in the chain."
+  },
+  {
+   "id": "saga-walk-05",
+   "tag": "saga-walk",
+   "rules": [
+    "K829",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "pay",
+    "ship",
+    "email"
+   ],
+   "pivot": "ship",
+   "fail": {
+    "at": "pay",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Payments: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Payments"
+       },
+       {
+        "label": "Shipping",
+        "sub": "no way back"
+       },
+       {
+        "label": "Email"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     },
+     {
+      "id": "email",
+      "piece": "service",
+      "label": "Email"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     },
+     {
+      "from": "saga",
+      "to": "email"
+     }
+    ]
+   },
+   "note": "A failure early in the chain."
+  },
+  {
+   "id": "saga-walk-06",
+   "tag": "saga-walk",
+   "rules": [
+    "K827",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "stock",
+    "pay",
+    "ship"
+   ],
+   "pivot": null,
+   "fail": {
+    "at": "ship",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Shipping: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Stock"
+       },
+       {
+        "label": "Payments"
+       },
+       {
+        "label": "Shipping"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     }
+    ]
+   },
+   "note": "No step is marked."
+  },
+  {
+   "id": "saga-walk-07",
+   "tag": "saga-walk",
+   "rules": [
+    "K827",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "stock",
+    "pay",
+    "ship",
+    "email"
+   ],
+   "pivot": null,
+   "fail": {
+    "at": "ship",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Shipping: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Stock"
+       },
+       {
+        "label": "Payments"
+       },
+       {
+        "label": "Shipping"
+       },
+       {
+        "label": "Email"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     },
+     {
+      "id": "email",
+      "piece": "service",
+      "label": "Email"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     },
+     {
+      "from": "saga",
+      "to": "email"
+     }
+    ]
+   },
+   "note": "A longer chain to walk back."
+  },
+  {
+   "id": "saga-walk-08",
+   "tag": "saga-walk",
+   "rules": [
+    "K829"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "pay",
+    "email"
+   ],
+   "pivot": "pay",
+   "fail": {
+    "at": "email",
+    "tries": 1
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Email: refused once, then works"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Payments",
+        "sub": "no way back"
+       },
+       {
+        "label": "Email"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "email",
+      "piece": "service",
+      "label": "Email"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "email"
+     }
+    ]
+   },
+   "note": "The last step fails."
+  },
+  {
+   "id": "saga-walk-09",
+   "tag": "saga-walk",
+   "rules": [
+    "K829",
+    "K828"
+   ],
+   "ask": "Trace the coordinator to each service it calls, in order, and back after each call.",
+   "steps": [
+    "order",
+    "stock",
+    "pay",
+    "ship",
+    "email"
+   ],
+   "pivot": "ship",
+   "fail": {
+    "at": "pay",
+    "tries": 0
+   },
+   "board": {
+    "facts": [
+     {
+      "label": "Fails",
+      "value": "Payments: refused"
+     },
+     {
+      "label": "In this game",
+      "value": "any undoing runs newest first"
+     }
+    ],
+    "strips": [
+     {
+      "label": "Steps, in order",
+      "items": [
+       {
+        "label": "Orders"
+       },
+       {
+        "label": "Stock"
+       },
+       {
+        "label": "Payments"
+       },
+       {
+        "label": "Shipping",
+        "sub": "no way back"
+       },
+       {
+        "label": "Email"
+       }
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "id": "saga",
+      "piece": "service",
+      "label": "Coordinator"
+     },
+     {
+      "id": "order",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock"
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Payments"
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Shipping"
+     },
+     {
+      "id": "email",
+      "piece": "service",
+      "label": "Email"
+     }
+    ],
+    "links": [
+     {
+      "from": "saga",
+      "to": "order"
+     },
+     {
+      "from": "saga",
+      "to": "stock"
+     },
+     {
+      "from": "saga",
+      "to": "pay"
+     },
+     {
+      "from": "saga",
+      "to": "ship"
+     },
+     {
+      "from": "saga",
+      "to": "email"
+     }
+    ]
+   },
+   "note": "The marked step is further on."
+  }
+ ]
+}

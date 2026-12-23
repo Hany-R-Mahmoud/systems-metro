@@ -1,0 +1,38 @@
+{
+ "family": "commit-paths",
+ "template": "order",
+ "rules": [
+  "K824",
+  "K825",
+  "K826"
+ ],
+ "replay": "A seed varies 2 to 4 participants, what each can do and when the coordinator fails.",
+ "levels": "Four participants, and the coordinator fails after telling some but not all.",
+ "view": {
+  "facts": "$.board.facts",
+  "tiles": [
+   {
+    "id": "prepared",
+    "label": "Says prepared"
+   },
+   {
+    "id": "no",
+    "label": "Says no"
+   },
+   {
+    "id": "commits",
+    "label": "Commits"
+   },
+   {
+    "id": "aborts",
+    "label": "Aborts"
+   },
+   {
+    "id": "waits",
+    "label": "Waits"
+   }
+  ],
+  "parts": "$.board.parts",
+  "expect": "$solved.answer"
+ }
+}
