@@ -49,6 +49,12 @@
    "family": "ttl-fresh",
    "tag": "ttl-fresh",
    "required": true
+  },
+  {
+   "family": "ttl-fresh-cause",
+   "tag": "ttl-fresh-cause",
+   "required": true,
+   "first": "ttl-cause-01"
   }
  ]
 }

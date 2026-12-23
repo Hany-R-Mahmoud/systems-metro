@@ -39,8 +39,6 @@
   "card.closed": "This station isn't open yet.",
 
   "play.run": "Run",
-  "play.step": "Step",
-  "play.skip": "Skip",
   "play.undo": "Undo",
   "play.facts": "Facts",
   "play.stops": "Parts",
@@ -57,12 +55,8 @@
   "play.next": "Next",
   "play.failed": "This board couldn't be opened.",
   "model.label": "Simplified model",
-  "stub.ask": "Put the items in order.",
-  "stub.answer": "Your order",
-  "stub.items": "Items",
   "ruling.ok": "That holds.",
   "ruling.no": "Not this time.",
-  "ruling.unjudged": "Not judged yet.",
   "ruling.stationDone": "This station is done.",
 
   "howto.read.title": "Read the sign",
