@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "retry-call-01", "answer": {"c1": "again", "c2": "stop", "c3": "again", "c4": "stop", "c5": "again", "c6": "stop"}, "correct": true},
+  {"case": "retry-call-boundary", "answer": {"c1": "stop", "c2": "again", "c3": "stop", "c4": "again", "c5": "stop", "c6": "again"}, "correct": true},
+  {"case": "retry-call-boundary", "answer": {"c1": "again", "c2": "again", "c3": "stop", "c4": "again", "c5": "stop", "c6": "again"}, "correct": false},
+  {"case": "retry-call-tempting", "answer": {"c1": "again", "c2": "again", "c3": "again", "c4": "again", "c5": "again", "c6": "again", "c7": "stop"}, "correct": false}
+ ]
+}

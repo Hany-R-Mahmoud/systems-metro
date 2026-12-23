@@ -1,0 +1,20 @@
+{
+ "family": "error-budget",
+ "template": "dial",
+ "rules": ["K1009", "K1010"],
+ "replay": "A seed varies the objective, the requests and the failures.",
+ "levels": "Requests are given per day over 7 to 30 days, and failures sit within 5 of the budget.",
+ "view": {
+  "facts": [
+   { "label": "Objective", "value": "{$.target}% good" },
+   { "label": "Window", "value": "{$.days} days" },
+   { "$pick": "$.daily", "from": { "false": { "label": "Requests in window", "value": "{$.requests?}" }, "true": { "label": "Requests a day", "value": "{$.perDay?}" } } },
+   { "label": "Failed so far", "value": "{$.failed}" }
+  ],
+  "dials": [
+   { "id": "budget", "label": "Error budget", "min": 0, "max": 5000, "step": 5, "start": "$.board.start" },
+   { "id": "more", "label": "May still fail", "min": 0, "max": 5000, "step": 5, "start": "$.board.start" }
+  ],
+  "flags": [{ "id": "missed", "label": "Objective missed", "piece": "monitor" }]
+ }
+}

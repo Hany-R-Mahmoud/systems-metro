@@ -1,0 +1,67 @@
+{
+  "id": "L10-S08",
+  "card": {
+    "points": [
+      "A rough estimate shows how big a system must be before anyone builds it.",
+      "Average rate = a day's total ÷ 86,400 seconds. Plan for the peak: here, the average times the peak factor given.",
+      "Storage = items added a day × size of each × days kept × number of copies.",
+      "Bandwidth = requests a second × bytes each. Times 8 gives bits. Here 1 KB = 1,000 bytes, and so on upward.",
+      "Servers = peak rate ÷ what one server handles, rounded up. Here a part that just covers the peak is big enough."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "Servers"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Storage"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "app",
+          "label": "requests"
+        },
+        {
+          "from": "app",
+          "to": "users",
+          "label": "replies"
+        },
+        {
+          "from": "app",
+          "to": "db",
+          "label": "new data"
+        }
+      ]
+    },
+    "rules": [
+      "K10",
+      "K1025",
+      "K1026",
+      "K1027",
+      "K1028"
+    ]
+  },
+  "steps": [
+    {
+      "family": "load-estimate",
+      "tag": "load-estimate",
+      "required": true
+    },
+    {
+      "family": "capacity-fit",
+      "tag": "capacity-fit",
+      "required": true
+    }
+  ]
+}

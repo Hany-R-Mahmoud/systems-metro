@@ -1,0 +1,24 @@
+{
+ "family": "timeout-cut",
+ "replay": "Vary the timeout, the network time and the server's work times.",
+ "cases": [
+  { "id": "timeout-cut-01", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "timeout": 400, "network": 20, "calls": [
+   { "id": "c1", "server": 80 }, { "id": "c2", "server": 150 }, { "id": "c3", "server": 600 }, { "id": "c4", "server": 200 }, { "id": "c5", "server": 900 }, { "id": "c6", "server": 300 } ] },
+  { "id": "timeout-cut-boundary", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "Boundary: a wait that ends exactly at the limit.", "timeout": 500, "network": 40, "calls": [
+   { "id": "c1", "server": 100 }, { "id": "c2", "server": 300 }, { "id": "c3", "server": 460 }, { "id": "c4", "server": 480 }, { "id": "c5", "server": 900 }, { "id": "c6", "server": 2400 } ] },
+  { "id": "timeout-cut-tempting", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "Tempting mistake: looking at the server's time alone.", "timeout": 300, "network": 80, "calls": [
+   { "id": "c1", "server": 250 }, { "id": "c2", "server": 100 }, { "id": "c3", "server": 220 }, { "id": "c4", "server": 290 }, { "id": "c5", "server": 40 }, { "id": "c6", "server": 230 }, { "id": "c7", "server": 1200 } ] },
+  { "id": "timeout-cut-04", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "No network time at all.", "timeout": 250, "network": 0, "calls": [
+   { "id": "c1", "server": 250 }, { "id": "c2", "server": 260 }, { "id": "c3", "server": 40 }, { "id": "c4", "server": 700 }, { "id": "c5", "server": 240 }, { "id": "c6", "server": 2000 } ] },
+  { "id": "timeout-cut-05", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "A long timeout with a slow network.", "timeout": 1000, "network": 150, "calls": [
+   { "id": "c1", "server": 850 }, { "id": "c2", "server": 860 }, { "id": "c3", "server": 990 }, { "id": "c4", "server": 300 }, { "id": "c5", "server": 700 }, { "id": "c6", "server": 1000 }, { "id": "c7", "server": 90 } ] },
+  { "id": "timeout-cut-06", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "Eight calls close to a short limit.", "timeout": 200, "network": 60, "calls": [
+   { "id": "c1", "server": 150 }, { "id": "c2", "server": 140 }, { "id": "c3", "server": 20 }, { "id": "c4", "server": 130 }, { "id": "c5", "server": 500 }, { "id": "c6", "server": 180 }, { "id": "c7", "server": 90 }, { "id": "c8", "server": 200 } ] },
+  { "id": "timeout-cut-07", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "Work the server would still finish later.", "timeout": 800, "network": 100, "calls": [
+   { "id": "c1", "server": 5000 }, { "id": "c2", "server": 750 }, { "id": "c3", "server": 600 }, { "id": "c4", "server": 710 }, { "id": "c5", "server": 120 }, { "id": "c6", "server": 690 } ] },
+  { "id": "timeout-cut-08", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "Network time that is large beside the timeout.", "timeout": 600, "network": 200, "calls": [
+   { "id": "c1", "server": 390 }, { "id": "c2", "server": 410 }, { "id": "c3", "server": 400 }, { "id": "c4", "server": 50 }, { "id": "c5", "server": 800 }, { "id": "c6", "server": 420 }, { "id": "c7", "server": 300 }, { "id": "c8", "server": 380 } ] },
+  { "id": "timeout-cut-09", "tag": "timeout-cut", "rules": ["K904"], "ask": "Tap every call the caller gives up on.", "note": "Nine calls and a small network time.", "timeout": 1200, "network": 30, "calls": [
+   { "id": "c1", "server": 1200 }, { "id": "c2", "server": 1170 }, { "id": "c3", "server": 1180 }, { "id": "c4", "server": 100 }, { "id": "c5", "server": 40 }, { "id": "c6", "server": 2500 }, { "id": "c7", "server": 900 }, { "id": "c8", "server": 1100 }, { "id": "c9", "server": 3000 } ] }
+ ]
+}

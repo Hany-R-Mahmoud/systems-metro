@@ -1,0 +1,33 @@
+{
+ "samples": [
+  {
+   "case": "shed-reject-01",
+   "answer": [
+    "r4",
+    "r6"
+   ],
+   "correct": true
+  },
+  {
+   "case": "shed-reject-02",
+   "answer": [],
+   "correct": true
+  },
+  {
+   "case": "shed-reject-01",
+   "answer": [
+    "r5",
+    "r6"
+   ],
+   "correct": false
+  },
+  {
+   "case": "shed-reject-04",
+   "answer": [
+    "r1",
+    "r6"
+   ],
+   "correct": false
+  }
+ ]
+}

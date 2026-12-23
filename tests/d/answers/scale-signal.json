@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"sig-01","answer":["cpu","req"],"correct":true},
+  {"case":"sig-02-tempting","answer":["queued","req"],"correct":true},
+  {"case":"sig-02-tempting","answer":["all-req","req","queue","queued"],"correct":false},
+  {"case":"sig-03-boundary","answer":["share","cpu","sent"],"correct":false}
+ ]
+}

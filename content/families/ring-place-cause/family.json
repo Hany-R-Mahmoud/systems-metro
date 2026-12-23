@@ -1,0 +1,23 @@
+{
+ "family": "ring-place-cause",
+ "template": "dial",
+ "rules": ["K617", "K618"],
+ "replay": "A seed varies the node positions, the keys, which node is full, its limit and how many keys may move.",
+ "levels": "5 to 7 keys on the full node, its stretch runs past 99 to 0, and only the keys that must move may move.",
+ "view": {
+  "facts": [
+   { "label": "Ring", "value": "0 to 99 going clockwise, then 0" },
+   { "label": "Nodes", "value": "$.board.nodes" },
+   { "label": "New node D", "value": "joins; it cannot sit on a node or a key" },
+   { "label": "Node {$.board.full} is full", "value": "after D joins it may hold at most {$.max} keys" },
+   { "label": "Keys that move", "value": "at most {$.move}" }
+  ],
+  "strips": [{ "label": "Keys at", "items": { "$each": "$.keys", "item": { "label": "{$item}" } } }],
+  "diagram": {
+   "nodes": [{ "id": "app", "piece": "service", "label": "App" }, { "id": "a", "piece": "database", "label": "Node A" }, { "id": "b", "piece": "database", "label": "Node B" }, { "id": "c", "piece": "database", "label": "Node C" }, { "id": "d", "piece": "database", "label": "Node D" }],
+   "links": [{ "from": "app", "to": "a" }, { "from": "a", "to": "b" }, { "from": "b", "to": "c" }, { "from": "c", "to": "a" }, { "from": "app", "to": "d" }]
+  },
+  "dials": [{ "id": "at", "label": "D sits at", "piece": "database", "min": 0, "max": 99, "step": 1, "start": 0 }],
+  "replay": { "strip": 0 }
+ }
+}

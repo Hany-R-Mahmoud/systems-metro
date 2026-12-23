@@ -1,0 +1,51 @@
+{
+ "samples": [
+  {
+   "case": "pool-admit-01",
+   "answer": {
+    "c1": "in",
+    "c2": "in",
+    "c3": "in",
+    "c4": "out",
+    "c5": "in",
+    "c6": "out"
+   },
+   "correct": true
+  },
+  {
+   "case": "pool-admit-03",
+   "answer": {
+    "c1": "out",
+    "c2": "in",
+    "c3": "out",
+    "c4": "in",
+    "c5": "in"
+   },
+   "correct": true
+  },
+  {
+   "case": "pool-admit-03",
+   "answer": {
+    "c1": "in",
+    "c2": "in",
+    "c3": "in",
+    "c4": "in",
+    "c5": "in"
+   },
+   "correct": false
+  },
+  {
+   "case": "pool-admit-02",
+   "answer": {
+    "c1": "in",
+    "c2": "in",
+    "c3": "in",
+    "c4": "in",
+    "c5": "in",
+    "c6": "in",
+    "c7": "out"
+   },
+   "correct": false
+  }
+ ]
+}

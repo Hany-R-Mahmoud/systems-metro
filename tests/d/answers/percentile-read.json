@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "percentile-read-01", "answer": { "p50": 500, "p90": 900, "mean": 600 }, "correct": true },
+  { "case": "percentile-read-02", "answer": { "p50": 60, "p90": 900, "mean": 290 }, "correct": true },
+  { "case": "percentile-read-02", "answer": { "p50": 60, "p90": 1500, "mean": 290 }, "correct": false },
+  { "case": "percentile-read-02", "answer": { "p50": 290, "p90": 900, "mean": 290 }, "correct": false }
+ ]
+}

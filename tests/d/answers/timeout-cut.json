@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "timeout-cut-01", "answer": ["c5", "c3"], "correct": true },
+  { "case": "timeout-cut-boundary", "answer": ["c4", "c5", "c6"], "correct": true },
+  { "case": "timeout-cut-boundary", "answer": ["c3", "c4", "c5", "c6"], "correct": false },
+  { "case": "timeout-cut-tempting", "answer": ["c7"], "correct": false }
+ ]
+}

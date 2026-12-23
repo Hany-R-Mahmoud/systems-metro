@@ -1,0 +1,8 @@
+{ "samples": [
+  {"case": "vector-order-cause-01", "answer": [["dam-t2", "pier-t5"]], "correct": true},
+  {"case": "vector-order-cause-06", "answer": [["mill-t2", "dam-t5"]], "correct": true},
+  {"case": "vector-order-cause-01", "answer": [["dam-t4", "pier-t5"]], "correct": false},
+  {"case": "vector-order-cause-01", "answer": [["dam-t1", "pier-t6"]], "correct": false},
+  {"case": "vector-order-cause-02", "answer": [["dam-t2", "pier-t3"]], "correct": false},
+  {"case": "vector-order-cause-04", "answer": [["mill-t2", "pier-t5"]], "correct": true}
+]}

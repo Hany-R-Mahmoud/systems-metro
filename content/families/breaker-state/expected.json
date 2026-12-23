@@ -1,0 +1,14 @@
+{
+ "family": "breaker-state",
+ "answers": [
+  {"id": "breaker-state-01", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["open"], ["open"], ["open"], ["half"], ["closed"]]}},
+  {"id": "breaker-state-boundary", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["closed"], ["open"], ["open"], ["half"], ["closed"]]}},
+  {"id": "breaker-state-tempting", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["open"], ["half"], ["half"], ["open"], ["open"]]}},
+  {"id": "breaker-state-04", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["closed"], ["closed"], ["closed"], ["closed"], ["open"]]}},
+  {"id": "breaker-state-05", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["closed"], ["closed"], ["open"], ["open"], ["open"]]}},
+  {"id": "breaker-state-06", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["open"], ["open"], ["open"], ["closed"], ["closed"]]}},
+  {"id": "breaker-state-07", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["open"], ["half"], ["closed"], ["closed"], ["open"]]}},
+  {"id": "breaker-state-08", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["closed"], ["closed"], ["closed"], ["open"], ["half"]]}},
+  {"id": "breaker-state-09", "rules": ["K911", "K912", "K913", "K914"], "answer": {"parts": [["closed"], ["closed"], ["open"], ["open"], ["open"], ["closed"]]}}
+ ]
+}

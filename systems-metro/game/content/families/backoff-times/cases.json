@@ -1,0 +1,24 @@
+{
+ "family": "backoff-times",
+ "replay": "Vary the first wait, the longest wait, the number of retries and the random draws.",
+ "cases": [
+  { "id": "backoff-times-01", "tag": "backoff-times", "rules": ["K907"], "ask": "Set the second at which each retry is sent.", "base": 2, "cap": 40, "retries": 3, "draws": null,
+    "board": { "start": 0, "jitter": "None", "strips": [] } },
+  { "id": "backoff-times-boundary", "tag": "backoff-times", "rules": ["K907"], "ask": "Set the second at which each retry is sent.", "note": "Boundary: a doubled wait larger than the longest wait.", "base": 2, "cap": 10, "retries": 4, "draws": null,
+    "board": { "start": 0, "jitter": "None", "strips": [] } },
+  { "id": "backoff-times-tempting", "tag": "backoff-times", "rules": ["K907"], "ask": "Set the second at which each retry is sent.", "note": "Tempting mistake: giving each wait in place of the second of sending.", "base": 3, "cap": 12, "retries": 5, "draws": null,
+    "board": { "start": 0, "jitter": "None", "strips": [] } },
+  { "id": "backoff-times-04", "tag": "backoff-times", "rules": ["K907", "K908"], "ask": "Set the second at which each retry is sent.", "note": "Full jitter with a random draw for each retry.", "base": 4, "cap": 20, "retries": 4, "draws": [100, 50, 25, 100],
+    "board": { "start": 0, "jitter": "Full", "strips": [ { "label": "Random draw per retry", "items": [ { "label": "100%", "sub": "retry 1" }, { "label": "50%", "sub": "retry 2" }, { "label": "25%", "sub": "retry 3" }, { "label": "100%", "sub": "retry 4" } ] } ] } },
+  { "id": "backoff-times-05", "tag": "backoff-times", "rules": ["K907", "K908"], "ask": "Set the second at which each retry is sent.", "note": "Jitter together with the longest wait.", "base": 8, "cap": 24, "retries": 3, "draws": [50, 50, 75],
+    "board": { "start": 0, "jitter": "Full", "strips": [ { "label": "Random draw per retry", "items": [ { "label": "50%", "sub": "retry 1" }, { "label": "50%", "sub": "retry 2" }, { "label": "75%", "sub": "retry 3" } ] } ] } },
+  { "id": "backoff-times-06", "tag": "backoff-times", "rules": ["K907"], "ask": "Set the second at which each retry is sent.", "note": "A doubled wait that lands exactly on the longest wait.", "base": 5, "cap": 20, "retries": 4, "draws": null,
+    "board": { "start": 0, "jitter": "None", "strips": [] } },
+  { "id": "backoff-times-07", "tag": "backoff-times", "rules": ["K907"], "ask": "Set the second at which each retry is sent.", "note": "A longest wait no bigger than the first one.", "base": 6, "cap": 6, "retries": 3, "draws": null,
+    "board": { "start": 0, "jitter": "None", "strips": [] } },
+  { "id": "backoff-times-08", "tag": "backoff-times", "rules": ["K907", "K908"], "ask": "Set the second at which each retry is sent.", "note": "Five retries with jitter.", "base": 4, "cap": 32, "retries": 5, "draws": [25, 100, 50, 75, 50],
+    "board": { "start": 0, "jitter": "Full", "strips": [ { "label": "Random draw per retry", "items": [ { "label": "25%", "sub": "retry 1" }, { "label": "100%", "sub": "retry 2" }, { "label": "50%", "sub": "retry 3" }, { "label": "75%", "sub": "retry 4" }, { "label": "50%", "sub": "retry 5" } ] } ] } },
+  { "id": "backoff-times-09", "tag": "backoff-times", "rules": ["K907", "K908"], "ask": "Set the second at which each retry is sent.", "note": "A small draw after a large one.", "base": 12, "cap": 40, "retries": 4, "draws": [75, 25, 100, 50],
+    "board": { "start": 0, "jitter": "Full", "strips": [ { "label": "Random draw per retry", "items": [ { "label": "75%", "sub": "retry 1" }, { "label": "25%", "sub": "retry 2" }, { "label": "100%", "sub": "retry 3" }, { "label": "50%", "sub": "retry 4" } ] } ] } }
+ ]
+}

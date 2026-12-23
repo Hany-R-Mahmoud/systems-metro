@@ -1,0 +1,74 @@
+{
+ "family": "fail-sight",
+ "replay": "Vary how long the caller waits, what happens to each call and when a reply arrives.",
+ "cases": [
+  { "id": "fail-sight-01", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "wait": 5, "calls": [
+   { "id": "c1", "label": "OK after 2 s", "refused": false, "after": 2, "reply": "ok" },
+   { "id": "c2", "label": "Refused: port shut", "refused": true, "after": null, "reply": null },
+   { "id": "c3", "label": "Server hangs", "refused": false, "after": null, "reply": null },
+   { "id": "c4", "label": "Error after 1 s", "refused": false, "after": 1, "reply": "error" },
+   { "id": "c5", "label": "Reply lost", "refused": false, "after": null, "reply": null },
+   { "id": "c6", "label": "OK after 3 s", "refused": false, "after": 3, "reply": "ok" }
+  ] },
+  { "id": "fail-sight-boundary", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "Boundary: a request lost on the way beside a connection that was refused.", "wait": 5, "calls": [
+   { "id": "c1", "label": "Refused: port shut", "refused": true, "after": null, "reply": null },
+   { "id": "c2", "label": "Request lost", "refused": false, "after": null, "reply": null },
+   { "id": "c3", "label": "OK after 2 s", "refused": false, "after": 2, "reply": "ok" },
+   { "id": "c4", "label": "Error after 1 s", "refused": false, "after": 1, "reply": "error" },
+   { "id": "c5", "label": "Saved, then dies", "refused": false, "after": null, "reply": null },
+   { "id": "c6", "label": "OK after 9 s", "refused": false, "after": 9, "reply": "ok" },
+   { "id": "c7", "label": "Garbled after 3 s", "refused": false, "after": 3, "reply": "garbled" }
+  ] },
+  { "id": "fail-sight-tempting", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "Tempting mistake: judging a call by what the server went through, not by what reached the caller.", "wait": 8, "calls": [
+   { "id": "c1", "label": "Request lost", "refused": false, "after": null, "reply": null },
+   { "id": "c2", "label": "OK after 11 s", "refused": false, "after": 11, "reply": "ok" },
+   { "id": "c3", "label": "No network route", "refused": true, "after": null, "reply": null },
+   { "id": "c4", "label": "Error after 6 s", "refused": false, "after": 6, "reply": "error" },
+   { "id": "c5", "label": "Dies mid-work", "refused": false, "after": null, "reply": null },
+   { "id": "c6", "label": "OK after 7 s", "refused": false, "after": 7, "reply": "ok" }
+  ] },
+  { "id": "fail-sight-04", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "An error that arrives after the caller has left.", "wait": 3, "calls": [
+   { "id": "c1", "label": "Error after 7 s", "refused": false, "after": 7, "reply": "error" },
+   { "id": "c2", "label": "Error after 2 s", "refused": false, "after": 2, "reply": "error" },
+   { "id": "c3", "label": "OK after 1 s", "refused": false, "after": 1, "reply": "ok" },
+   { "id": "c4", "label": "No network route", "refused": true, "after": null, "reply": null },
+   { "id": "c5", "label": "Reply lost", "refused": false, "after": null, "reply": null },
+   { "id": "c6", "label": "OK after 5 s", "refused": false, "after": 5, "reply": "ok" }
+  ] },
+  { "id": "fail-sight-05", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "Replies that arrive in time but cannot be read.", "wait": 10, "calls": [
+   { "id": "c1", "label": "Garbled after 2 s", "refused": false, "after": 2, "reply": "garbled" },
+   { "id": "c2", "label": "OK after 9 s", "refused": false, "after": 9, "reply": "ok" },
+   { "id": "c3", "label": "Refused: port shut", "refused": true, "after": null, "reply": null },
+   { "id": "c4", "label": "Garbled after 8 s", "refused": false, "after": 8, "reply": "garbled" },
+   { "id": "c5", "label": "Error after 4 s", "refused": false, "after": 4, "reply": "error" },
+   { "id": "c6", "label": "No network route", "refused": true, "after": null, "reply": null }
+  ] },
+  { "id": "fail-sight-06", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "The same reply times against a short wait.", "wait": 2, "calls": [
+   { "id": "c1", "label": "OK after 4 s", "refused": false, "after": 4, "reply": "ok" },
+   { "id": "c2", "label": "OK after 1 s", "refused": false, "after": 1, "reply": "ok" },
+   { "id": "c3", "label": "Error after 1 s", "refused": false, "after": 1, "reply": "error" },
+   { "id": "c4", "label": "Error after 4 s", "refused": false, "after": 4, "reply": "error" },
+   { "id": "c5", "label": "Refused: port shut", "refused": true, "after": null, "reply": null },
+   { "id": "c6", "label": "Server hangs", "refused": false, "after": null, "reply": null },
+   { "id": "c7", "label": "Request lost", "refused": false, "after": null, "reply": null }
+  ] },
+  { "id": "fail-sight-07", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "A crash before and after the change is saved.", "wait": 6, "calls": [
+   { "id": "c1", "label": "Dies mid-work", "refused": false, "after": null, "reply": null },
+   { "id": "c2", "label": "Saved, then dies", "refused": false, "after": null, "reply": null },
+   { "id": "c3", "label": "Error after 5 s", "refused": false, "after": 5, "reply": "error" },
+   { "id": "c4", "label": "No network route", "refused": true, "after": null, "reply": null },
+   { "id": "c5", "label": "OK after 4 s", "refused": false, "after": 4, "reply": "ok" },
+   { "id": "c6", "label": "Garbled after 9 s", "refused": false, "after": 9, "reply": "garbled" }
+  ] },
+  { "id": "fail-sight-08", "tag": "fail-sight", "rules": ["K901", "K902", "K903"], "ask": "Put each call under what the caller knows once it stops waiting.", "note": "A full mix of eight calls.", "wait": 4, "calls": [
+   { "id": "c1", "label": "Reply lost", "refused": false, "after": null, "reply": null },
+   { "id": "c2", "label": "Refused: port shut", "refused": true, "after": null, "reply": null },
+   { "id": "c3", "label": "Error after 3 s", "refused": false, "after": 3, "reply": "error" },
+   { "id": "c4", "label": "OK after 6 s", "refused": false, "after": 6, "reply": "ok" },
+   { "id": "c5", "label": "OK after 3 s", "refused": false, "after": 3, "reply": "ok" },
+   { "id": "c6", "label": "Garbled after 1 s", "refused": false, "after": 1, "reply": "garbled" },
+   { "id": "c7", "label": "No network route", "refused": true, "after": null, "reply": null },
+   { "id": "c8", "label": "Saved, then dies", "refused": false, "after": null, "reply": null }
+  ] }
+ ]
+}

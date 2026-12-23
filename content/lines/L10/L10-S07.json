@@ -1,0 +1,77 @@
+{
+  "id": "L10-S07",
+  "card": {
+    "points": [
+      "Autoscaling adds or removes machines so that capacity follows demand.",
+      "To steer it, pick a per-machine measure of busyness that doubles when load doubles and halves when machines double.",
+      "Wanted = machines now × reading ÷ target, rounded up. A reading within 10% of its target proposes the machines running now.",
+      "Work out a count for every signal separately and go with the biggest, never below the set minimum or above the maximum.",
+      "Here a fresh machine serves nothing until ready, so keep enough headroom in the target to absorb a sudden jump."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App pool"
+        },
+        {
+          "id": "mon",
+          "piece": "monitor",
+          "label": "Autoscaler"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "lb",
+          "label": "requests"
+        },
+        {
+          "from": "lb",
+          "to": "app",
+          "label": "share"
+        },
+        {
+          "from": "app",
+          "to": "mon",
+          "label": "readings"
+        },
+        {
+          "from": "mon",
+          "to": "app",
+          "label": "add, remove"
+        }
+      ]
+    },
+    "rules": [
+      "K1021",
+      "K1022",
+      "K1023",
+      "K1024",
+      "K1029"
+    ]
+  },
+  "steps": [
+    {
+      "family": "scale-count",
+      "tag": "scale-count",
+      "required": true
+    },
+    {
+      "family": "scale-signal",
+      "tag": "scale-signal",
+      "required": true
+    }
+  ]
+}

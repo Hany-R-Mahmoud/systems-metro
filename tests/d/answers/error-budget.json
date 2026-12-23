@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "error-budget-02", "answer": { "parts": [{ "budget": 200, "more": 0 }], "flags": { "missed": false } }, "correct": true },
+  { "case": "error-budget-03", "answer": { "parts": [{ "budget": 500, "more": 0 }], "flags": { "missed": true } }, "correct": true },
+  { "case": "error-budget-02", "answer": { "parts": [{ "budget": 200, "more": 0 }], "flags": { "missed": true } }, "correct": false },
+  { "case": "error-budget-01", "answer": { "parts": [{ "budget": 200, "more": 200 }], "flags": { "missed": false } }, "correct": false }
+ ]
+}

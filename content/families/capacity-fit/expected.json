@@ -1,0 +1,14 @@
+{
+ "family": "capacity-fit",
+ "answers": [
+  {"id":"cap-01","answer":["link"],"need":{"servers":3,"linkMbps":48,"diskGB":2592},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-02","answer":["link","disk"],"need":{"servers":3,"linkMbps":48,"diskGB":2592},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-03-boundary","answer":[],"need":{"servers":2,"linkMbps":120,"diskGB":864},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-04-tempting","answer":["link"],"need":{"servers":5,"linkMbps":800,"diskGB":4320},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-05-copies","answer":["disk"],"need":{"servers":5,"linkMbps":40,"diskGB":3240},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-06","answer":["servers"],"need":{"servers":8,"linkMbps":32,"diskGB":648},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-07","answer":["servers","link","disk"],"need":{"servers":6,"linkMbps":24,"diskGB":2592},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-08","answer":["link","disk"],"need":{"servers":4,"linkMbps":640,"diskGB":1296},"rules":["K10","K1025","K1026","K1027","K1028"]},
+  {"id":"cap-09","answer":["servers"],"need":{"servers":3,"linkMbps":480,"diskGB":1296},"rules":["K10","K1025","K1026","K1027","K1028"]}
+ ]
+}
