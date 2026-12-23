@@ -1,0 +1,77 @@
+{
+ "id": "L09-S05",
+ "card": {
+  "points": [
+   "A bulkhead splits a resource into pools, so trouble with one dependency cannot use it all up.",
+   "For steady traffic and equal call times: slots busy = calls per second × seconds each. Add any spare asked for, round up.",
+   "With no free slot in its pool, a call is refused at once. There is no waiting line here.",
+   "Separate pools do not lend slots to each other. A slow dependency can fill only its own pool.",
+   "The price: free slots in one pool sit idle while another is full. One shared pool lets any call use any slot."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "Your service"
+    },
+    {
+     "id": "pay",
+     "piece": "worker",
+     "label": "Pay pool"
+    },
+    {
+     "id": "find",
+     "piece": "worker",
+     "label": "Search pool"
+    },
+    {
+     "id": "bank",
+     "piece": "service",
+     "label": "Payments"
+    },
+    {
+     "id": "index",
+     "piece": "search",
+     "label": "Search"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "pay"
+    },
+    {
+     "from": "app",
+     "to": "find"
+    },
+    {
+     "from": "pay",
+     "to": "bank"
+    },
+    {
+     "from": "find",
+     "to": "index"
+    }
+   ]
+  },
+  "rules": [
+   "K915",
+   "K916",
+   "K917",
+   "K918"
+  ]
+ },
+ "steps": [
+  {
+   "family": "pool-admit",
+   "tag": "pool-admit",
+   "required": true
+  },
+  {
+   "family": "pool-size",
+   "tag": "pool-size",
+   "required": true
+  }
+ ]
+}

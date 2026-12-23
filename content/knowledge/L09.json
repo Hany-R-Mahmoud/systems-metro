@@ -1,0 +1,414 @@
+{
+ "ruleSources": [
+  {
+   "id": "aws-distributed-challenges",
+   "publisher": "Amazon Web Services, Amazon Builders' Library",
+   "url": "https://aws.amazon.com/builders-library/challenges-with-distributed-systems",
+   "version": "2019-12-05",
+   "summary": "What a caller can and cannot learn when a request over a network goes wrong.",
+   "scope": "K901, K902, K903"
+  },
+  {
+   "id": "aws-timeouts-retries",
+   "publisher": "Amazon Web Services, Amazon Builders' Library",
+   "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
+   "version": "2019-12-05",
+   "summary": "How to pick a timeout, and what long waits cost the caller.",
+   "scope": "K904, K905, K906"
+  },
+  {
+   "id": "aws-sdk-retry",
+   "publisher": "Amazon Web Services, SDKs and Tools Reference Guide",
+   "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
+   "version": "read 2026-12-23",
+   "summary": "The delay the SDKs wait before each retry: doubling, capped and randomised.",
+   "scope": "K907, K908"
+  },
+  {
+   "id": "rfc9110-idempotent",
+   "publisher": "IETF, RFC 9110 HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "version": "June 2022",
+   "summary": "Which request methods may be repeated after a communication failure.",
+   "scope": "K909"
+  },
+  {
+   "id": "sre-cascading-failures",
+   "publisher": "Google, Site Reliability Engineering book",
+   "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+   "version": "read 2026-12-23",
+   "summary": "Overload, queues and how failures spread between servers.",
+   "scope": "K910, K924, K926, K927"
+  },
+  {
+   "id": "azure-circuit-breaker",
+   "publisher": "Microsoft, Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+   "version": "read 2026-12-23",
+   "summary": "The closed, open and half-open states of a circuit breaker.",
+   "scope": "K911, K912, K913, K914"
+  },
+  {
+   "id": "hystrix-configuration",
+   "publisher": "Netflix, Hystrix wiki",
+   "url": "https://github.com/Netflix/Hystrix/wiki/Configuration",
+   "version": "read 2026-12-23",
+   "summary": "Settings of the library, with a basic formula for sizing a thread pool.",
+   "scope": "K915"
+  },
+  {
+   "id": "hystrix-how-it-works",
+   "publisher": "Netflix, Hystrix wiki",
+   "url": "https://github.com/Netflix/Hystrix/wiki/How-it-Works",
+   "version": "read 2026-12-23",
+   "summary": "The path of one call, including refusal when its pool is full.",
+   "scope": "K916"
+  },
+  {
+   "id": "azure-bulkhead",
+   "publisher": "Microsoft, Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+   "version": "read 2026-12-23",
+   "summary": "Separate resource pools that keep one failure from spreading.",
+   "scope": "K917, K918"
+  },
+  {
+   "id": "route53-failover",
+   "publisher": "Amazon Web Services, Route 53 Developer Guide",
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+   "version": "read 2026-12-23",
+   "summary": "Active-passive failover between a primary group and a standby group.",
+   "scope": "K919, K920"
+  },
+  {
+   "id": "postgresql-failover",
+   "publisher": "PostgreSQL Global Development Group, documentation",
+   "url": "https://www.postgresql.org/docs/current/warm-standby-failover.html",
+   "version": "read 2026-12-23",
+   "summary": "Promoting a standby database and returning to a protected state.",
+   "scope": "K921"
+  },
+  {
+   "id": "pacemaker-fencing",
+   "publisher": "ClusterLabs, Pacemaker Explained",
+   "url": "https://clusterlabs.org/projects/pacemaker/doc/2.1/Pacemaker_Explained/html/fencing.html",
+   "version": "read 2026-12-23",
+   "summary": "Why a silent node is cut off before its work starts elsewhere.",
+   "scope": "K922"
+  },
+  {
+   "id": "aws-wa-availability",
+   "publisher": "Amazon Web Services, Well-Architected Reliability Pillar",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html",
+   "version": "read 2026-12-23",
+   "summary": "Availability with hard dependencies (multiply) and with redundant components.",
+   "scope": "K923 (independence of dependencies)"
+  },
+  {
+   "id": "sre-handling-overload",
+   "publisher": "Google, Site Reliability Engineering book",
+   "url": "https://sre.google/sre-book/handling-overload/",
+   "version": "read 2026-12-23",
+   "summary": "Ranking requests by importance so an overloaded server refuses the least important.",
+   "scope": "K925"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K901",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "If the connection is refused or there is no network to send on, the caller knows the server never received the request.",
+   "misconception": "Every failed call leaves open whether the server got it.",
+   "sourceId": "aws-distributed-challenges",
+   "section": "Handling failure modes in hard real-time distributed systems",
+   "dependsOn": []
+  },
+  {
+   "id": "K902",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "If no reply comes before the caller stops waiting, the outcome is unknown: the server may or may not have done the work.",
+   "misconception": "Silence means the work was not done.",
+   "sourceId": "aws-distributed-challenges",
+   "section": "Handling failure modes in hard real-time distributed systems",
+   "dependsOn": []
+  },
+  {
+   "id": "K903",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A reply in time that the caller can read says success or failure. A reply it cannot read leaves the outcome unknown.",
+   "misconception": "Any reply, even a broken one, shows the work succeeded.",
+   "sourceId": "aws-distributed-challenges",
+   "section": "Handling failure modes in hard real-time distributed systems",
+   "dependsOn": [
+    "K902"
+   ]
+  },
+  {
+   "id": "K904",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A timeout is the longest the caller waits, network time included, before giving up on a call. In the game a reply arriving exactly at the limit is accepted.",
+   "misconception": "The timeout measures only the time the server spends working.",
+   "sourceId": "aws-timeouts-retries",
+   "section": "Timeouts",
+   "dependsOn": []
+  },
+  {
+   "id": "K905",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "Pick a timeout from the response times of the service called: decide what share of healthy calls may be cut off, then use the time only that share exceeds.",
+   "misconception": "A good timeout is a bit above the average response time.",
+   "sourceId": "aws-timeouts-retries",
+   "section": "Timeouts",
+   "dependsOn": [
+    "K904"
+   ]
+  },
+  {
+   "id": "K906",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "While a caller waits, the call holds memory, threads and connections. When the service hangs, each call holds them for the whole timeout.",
+   "misconception": "A very long timeout is the safe choice, since nothing gets cut off.",
+   "sourceId": "aws-timeouts-retries",
+   "section": "Timeouts",
+   "dependsOn": [
+    "K904"
+   ]
+  },
+  {
+   "id": "K907",
+   "kind": "formula",
+   "boundary": "simplified",
+   "statement": "Exponential backoff doubles the wait before each new retry, up to a fixed cap. In the game a failed try fails at once and the wait starts then.",
+   "misconception": "The wait between retries stays the same, or keeps growing with no limit.",
+   "sourceId": "aws-sdk-retry",
+   "section": "Backoff formula",
+   "dependsOn": []
+  },
+  {
+   "id": "K908",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "With full jitter each wait is a random share, from none to all, of the capped backoff, so clients that failed together retry at different moments.",
+   "misconception": "Jitter is a small random extra added on top of the backoff.",
+   "sourceId": "aws-sdk-retry",
+   "section": "Backoff formula",
+   "dependsOn": [
+    "K907"
+   ]
+  },
+  {
+   "id": "K909",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "After a lost connection a client may repeat GET, PUT or DELETE by itself. It should not repeat a POST unless it knows that repeating it is safe.",
+   "misconception": "A request with no reply can always be sent again.",
+   "sourceId": "rfc9110-idempotent",
+   "section": "9.2.2. Idempotent Methods",
+   "dependsOn": []
+  },
+  {
+   "id": "K910",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Give each request a fixed number of tries. Do not retry one that cannot succeed, such as a malformed one, or one the server rejects as overloaded.",
+   "misconception": "More retries are always better for reliability.",
+   "sourceId": "sre-cascading-failures",
+   "section": "Retries",
+   "dependsOn": []
+  },
+  {
+   "id": "K911",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A closed circuit breaker lets calls through and counts failures. The count goes back to zero at fixed intervals, so scattered failures do not add up.",
+   "misconception": "The breaker adds up every failure since it started.",
+   "sourceId": "azure-circuit-breaker",
+   "section": "Solution",
+   "dependsOn": []
+  },
+  {
+   "id": "K912",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "When the failures counted in one interval reach the limit, the breaker opens. In the game the failure that reaches the limit opens it.",
+   "misconception": "One failed call is enough to open any breaker.",
+   "sourceId": "azure-circuit-breaker",
+   "section": "Solution",
+   "dependsOn": [
+    "K911"
+   ]
+  },
+  {
+   "id": "K913",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "An open breaker fails every call at once without sending it. When its wait timer ends it becomes half-open.",
+   "misconception": "An open breaker still sends calls and watches for a success.",
+   "sourceId": "azure-circuit-breaker",
+   "section": "Solution",
+   "dependsOn": [
+    "K912"
+   ]
+  },
+  {
+   "id": "K914",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A half-open breaker lets trial calls through. Enough successes in a row close it and clear the failure count; any failure opens it again and restarts the timer.",
+   "misconception": "The first successful trial always closes the breaker.",
+   "sourceId": "azure-circuit-breaker",
+   "section": "Solution",
+   "dependsOn": [
+    "K913"
+   ]
+  },
+  {
+   "id": "K915",
+   "kind": "formula",
+   "boundary": "simplified",
+   "statement": "Slots busy at once equal calls per second times seconds each call takes; add any spare and round up. Assumes a steady rate and equal call times.",
+   "misconception": "A pool needs one slot for each call that arrives in a second.",
+   "sourceId": "hystrix-configuration",
+   "section": "ThreadPool Properties",
+   "dependsOn": []
+  },
+  {
+   "id": "K916",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "When a pool has no free slot, the next call that needs it is refused at once. In the game there is no waiting line.",
+   "misconception": "A full pool holds new calls until a slot frees up.",
+   "sourceId": "hystrix-how-it-works",
+   "section": "5. Is the Thread Pool/Queue/Semaphore Full?",
+   "dependsOn": []
+  },
+  {
+   "id": "K917",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "With a separate pool for each dependency or group of users, trouble in one can fill only its own pool, and the others keep working.",
+   "misconception": "A full pool borrows free slots from its neighbours.",
+   "sourceId": "azure-bulkhead",
+   "section": "Solution",
+   "dependsOn": [
+    "K916"
+   ]
+  },
+  {
+   "id": "K918",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "Separate pools use resources less fully than one shared pool: slots idle in one pool do nothing for another.",
+   "misconception": "Splitting a pool gives more capacity than sharing it.",
+   "sourceId": "azure-bulkhead",
+   "section": "When to use this pattern",
+   "dependsOn": [
+    "K917"
+   ]
+  },
+  {
+   "id": "K919",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "In active-passive failover requests go to the primary group while at least one of its servers is healthy, and to the standby only when none is.",
+   "misconception": "The first failed server sends all traffic to the standby.",
+   "sourceId": "route53-failover",
+   "section": "Active-passive failover",
+   "dependsOn": []
+  },
+  {
+   "id": "K920",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The router acts on what its health checks have found. Until they mark a failed server unhealthy, requests can still be sent to it and fail.",
+   "misconception": "Traffic moves the instant a server dies.",
+   "sourceId": "route53-failover",
+   "section": "Active-passive failover",
+   "dependsOn": [
+    "K919"
+   ]
+  },
+  {
+   "id": "K921",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A standby database takes writes only after it is promoted to primary. To survive the next failure, a new standby must then be built.",
+   "misconception": "Any copy of the database can take writes at any time.",
+   "sourceId": "postgresql-failover",
+   "section": "26.3. Failover",
+   "dependsOn": []
+  },
+  {
+   "id": "K922",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cut off the old primary (fencing) before another node takes over. A silent node may still be running, and two primaries can split or corrupt the data.",
+   "misconception": "A primary that stops answering is dead and can be ignored.",
+   "sourceId": "pacemaker-fencing",
+   "section": "8.2. Why Is Fencing Necessary?",
+   "dependsOn": [
+    "K921"
+   ]
+  },
+  {
+   "id": "K923",
+   "kind": "formula",
+   "boundary": "simplified",
+   "statement": "Multiplying the availabilities of parts in a chain holds only when the parts fail independently of each other.",
+   "misconception": "The product is right even when one cause can take several parts down at once.",
+   "sourceId": "aws-wa-availability",
+   "section": "Calculating availability with hard dependencies",
+   "dependsOn": []
+  },
+  {
+   "id": "K924",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Near overload, a server rejects part of the traffic early, so that it can still do useful work on the rest.",
+   "misconception": "A server should accept everything and do its best.",
+   "sourceId": "sre-cascading-failures",
+   "section": "Load Shedding and Graceful Degradation",
+   "dependsOn": []
+  },
+  {
+   "id": "K925",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Refuse the less important requests first. Game order: Must, High, Low, Spare; earlier arrivals win inside a level; after one refusal nothing lower is served.",
+   "misconception": "When overloaded, refuse whatever arrived last.",
+   "sourceId": "sre-handling-overload",
+   "section": "Criticality",
+   "dependsOn": [
+    "K924"
+   ]
+  },
+  {
+   "id": "K926",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Graceful degradation answers with less work, for example a rougher result from a cache, so each request costs the server less.",
+   "misconception": "A request can only be served in full or refused.",
+   "sourceId": "sre-cascading-failures",
+   "section": "Load Shedding and Graceful Degradation",
+   "dependsOn": [
+    "K924"
+   ]
+  },
+  {
+   "id": "K927",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Work that cannot finish before its caller gives up is wasted, so drop it. In the game, finishing exactly at the limit still counts.",
+   "misconception": "Every request still waiting in the queue is worth doing.",
+   "sourceId": "sre-cascading-failures",
+   "section": "Latency and Deadlines",
+   "dependsOn": []
+  }
+ ]
+}

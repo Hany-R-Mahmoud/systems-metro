@@ -1,0 +1,70 @@
+{
+ "id": "L09-S08",
+ "card": {
+  "points": [
+   "Near overload, a server turns some requests away early so it can still finish useful work.",
+   "Importance, highest first: Must, High, Low, Spare. Inside one level, the earlier arrival wins.",
+   "Once a request is turned away for lack of room, nothing less important is served.",
+   "Graceful degradation gives a simpler answer that costs less work, such as a rougher result from a cache.",
+   "Work that cannot finish before its caller gives up is dropped. Finishing exactly at the limit still counts."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "callers",
+     "piece": "client",
+     "label": "Callers"
+    },
+    {
+     "id": "line",
+     "piece": "queue",
+     "label": "Waiting"
+    },
+    {
+     "id": "server",
+     "piece": "service",
+     "label": "Server"
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Cheap answer"
+    }
+   ],
+   "links": [
+    {
+     "from": "callers",
+     "to": "line"
+    },
+    {
+     "from": "line",
+     "to": "server",
+     "label": "by importance"
+    },
+    {
+     "from": "server",
+     "to": "cache",
+     "label": "if degraded"
+    }
+   ]
+  },
+  "rules": [
+   "K924",
+   "K925",
+   "K926",
+   "K927"
+  ]
+ },
+ "steps": [
+  {
+   "family": "shed-reject",
+   "tag": "shed-reject",
+   "required": true
+  },
+  {
+   "family": "still-worth",
+   "tag": "still-worth",
+   "required": true
+  }
+ ]
+}

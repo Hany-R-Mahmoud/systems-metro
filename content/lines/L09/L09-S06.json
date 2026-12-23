@@ -1,0 +1,89 @@
+{
+ "id": "L09-S06",
+ "card": {
+  "points": [
+   "Redundancy keeps a spare ready, and failover moves work to it when the primary fails.",
+   "Requests go to the primary group while the router sees at least one healthy server in it. Only with none do they go to standby.",
+   "The router knows only what its health checks have found. A server that just died can still be sent requests until marked.",
+   "A standby database takes writes only after promotion. Afterwards build a new standby, ready for the next failure.",
+   "Before promoting, cut off the old primary. It may be silent but running, and two primaries can damage the data."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "router",
+     "piece": "balancer",
+     "label": "Router"
+    },
+    {
+     "id": "main",
+     "piece": "service",
+     "label": "Main group"
+    },
+    {
+     "id": "stby",
+     "piece": "service",
+     "label": "Standby"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Primary DB"
+    },
+    {
+     "id": "copy",
+     "piece": "replica",
+     "label": "Standby DB"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "router"
+    },
+    {
+     "from": "router",
+     "to": "main",
+     "label": "normal"
+    },
+    {
+     "from": "router",
+     "to": "stby",
+     "label": "failover"
+    },
+    {
+     "from": "main",
+     "to": "db"
+    },
+    {
+     "from": "db",
+     "to": "copy",
+     "label": "copy"
+    }
+   ]
+  },
+  "rules": [
+   "K919",
+   "K920",
+   "K921",
+   "K922"
+  ]
+ },
+ "steps": [
+  {
+   "family": "failover-path",
+   "tag": "failover-path",
+   "required": true
+  },
+  {
+   "family": "failover-order",
+   "tag": "failover-order",
+   "required": true
+  }
+ ]
+}

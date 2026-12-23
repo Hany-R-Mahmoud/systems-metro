@@ -1,0 +1,61 @@
+{
+ "id": "L09-S03",
+ "card": {
+  "points": [
+   "A retry sends a failed call again, because many faults pass quickly.",
+   "Backoff doubles the wait before each retry, up to a cap. Here a failed try fails at once, and the wait starts then.",
+   "With full jitter, each wait is a random share of that backoff, from 0 to 100%, so clients do not all come back together.",
+   "After a lost connection, GET, PUT and DELETE may be sent again. A POST may not, unless it is known to be safe to repeat.",
+   "Each request gets a fixed number of tries. Never retry a malformed one, or one the server rejects as overloaded."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Caller"
+    },
+    {
+     "id": "server",
+     "piece": "service",
+     "label": "Server"
+    },
+    {
+     "id": "timer",
+     "piece": "clock",
+     "label": "Backoff"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "server",
+     "label": "try, try again"
+    },
+    {
+     "from": "timer",
+     "to": "client",
+     "label": "wait"
+    }
+   ]
+  },
+  "rules": [
+   "K907",
+   "K908",
+   "K909",
+   "K910"
+  ]
+ },
+ "steps": [
+  {
+   "family": "backoff-times",
+   "tag": "backoff-times",
+   "required": true
+  },
+  {
+   "family": "retry-call",
+   "tag": "retry-call",
+   "required": true
+  }
+ ]
+}
