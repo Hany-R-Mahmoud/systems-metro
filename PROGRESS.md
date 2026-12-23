@@ -34,6 +34,9 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: hook failures: the central PreToolUse hook passes a fractional `timeoutMs` to its child (`central-hook.cjs` line 633, `Math.max(1,deadline-Date.now())`), which Node rejects as not an unsigned integer, so the hook fails closed on some shell calls. Seen by the dispatcher and by leads B and D. Not edited; reported to the owner.
 - 2026-12-23: open with the owner: lead B's `place` merge retry; lead D writing the cause-step plan and briefs with the file editor. Lead D counts 27 cause steps.
 - 2026-12-23: owner's word "موافق للاتنين": lead B retries its `place` merge once; lead D writes the cause-step plan and briefs with the file editor. Sent to both. Merged `lead/a-shell` `b42c990` (records). For the style gate, lead D is asked to take the answer off the L04-S05 card and add `replay` to `lru-evict`; lead C takes the plus and minus control fix.
+- 2026-12-23: merged `lead/b-board` `e49553a` (all seven play templates; the approved `place` retry worked), `lead/d-content` `9bedf49` (line 4 cards fixed, `lru-evict` replay export), `lead/a-shell` `f443b8b` (offline saving; 57 unit checks pass by lead A; not tried on a real phone or live host). Build tool: exit 0, 48 stations, 55 families, 135 rules; output at `7a078c6`.
+- 2026-12-23: hook diagnosis corrected: the fractional timeout comes from `claude-runtime.cjs` (`timeLeft`, line 608, with `performance.timeOrigin` at line 1452), not `central-hook.cjs` line 633. Reproduced in Node (`ERR_OUT_OF_RANGE`). Not edited; waits for the owner's confirmation of the corrected file.
+- 2026-12-23: lead D will not start the cause steps on an approval relayed by the dispatcher; it waits for the owner's answer in its own session.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
