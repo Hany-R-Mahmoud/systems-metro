@@ -1,0 +1,138 @@
+{
+ "family": "rush-zones",
+ "template": "build",
+ "rules": [
+  "K1308",
+  "K1319"
+ ],
+ "replay": "A seed changes the request rate, part capacities, the cost of parts and zones, the budget and the build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Requests",
+    "path": "$.scenario.requestsPerSecond",
+    "unit": "req/s"
+   }
+  ],
+  "parts": [
+   {
+    "id": "zones",
+    "label": "Zones",
+    "piece": "zone",
+    "kind": "count",
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "cost": "$.scenario.zone.unitCost",
+    "stats": []
+   },
+   {
+    "id": "appServers",
+    "label": "App servers",
+    "piece": "service",
+    "kind": "count",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "cost": "$.scenario.app.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.app.capacityRps",
+      "unit": "req/s"
+     }
+    ]
+   },
+   {
+    "id": "dbCopies",
+    "label": "Database copies",
+    "piece": "database",
+    "kind": "count",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "cost": "$.scenario.db.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.db.capacityRps",
+      "unit": "req/s"
+     }
+    ]
+   }
+  ],
+  "checks": {
+   "appZoneDown": {
+    "label": "App with a zone down",
+    "unit": "req/s",
+    "fail": "With the fullest zone gone, app servers take {actual} req/s of {limit}."
+   },
+   "dbZoneDown": {
+    "label": "Data with a zone down",
+    "unit": "req/s",
+    "fail": "With the fullest zone gone, database copies take {actual} req/s of {limit}."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Users",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "zones",
+     "piece": "zone",
+     "label": "Zones",
+     "part": "zones",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App servers",
+     "part": "appServers",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database copies",
+     "part": "dbCopies",
+     "at": [
+      2,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "app",
+     "label": "request"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "query"
+    }
+   ]
+  }
+ }
+}

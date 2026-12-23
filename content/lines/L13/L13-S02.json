@@ -1,0 +1,67 @@
+{
+ "id": "L13-S02",
+ "card": {
+  "points": [
+   "A limiter counts each caller's requests across many servers and refuses them past the allowed number.",
+   "A server can report to the shared counter once every few requests instead of on every one.",
+   "Reporting once every N requests divides the counter's load by N and the average counter wait by N.",
+   "The price is accuracy: each server may let up to N minus 1 requests through before they are counted.",
+   "A design passes only if capacity, added time, the allowed slip and the budget all hold.",
+   "This simplified model spreads users evenly over counter nodes and leaves out a node failing."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Callers"
+    },
+    {
+     "id": "limiter",
+     "piece": "gateway",
+     "label": "Limiters"
+    },
+    {
+     "id": "store",
+     "piece": "store",
+     "label": "Shared counts"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "Protected service"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "limiter",
+     "label": "request"
+    },
+    {
+     "from": "limiter",
+     "to": "store",
+     "label": "report"
+    },
+    {
+     "from": "limiter",
+     "to": "app",
+     "label": "allowed"
+    }
+   ]
+  },
+  "rules": [
+   "K10",
+   "K1309",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-limiter",
+   "tag": "rush-limiter",
+   "required": true,
+   "first": "limiter-counter-short"
+  }
+ ]
+}

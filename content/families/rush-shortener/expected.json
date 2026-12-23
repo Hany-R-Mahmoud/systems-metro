@@ -1,0 +1,133 @@
+{
+  "family": "rush-shortener",
+  "answers": [
+    {
+      "id": "short-fits",
+      "values": {
+        "dbReadRps": "400",
+        "dbNodeRps": "500",
+        "redirectMs": "8.8",
+        "cost": "610"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "short-app-short",
+      "values": {
+        "dbReadRps": "400",
+        "dbNodeRps": "500",
+        "redirectMs": "8.8",
+        "cost": "570"
+      },
+      "checks": {
+        "appCapacity": false,
+        "dbLoad": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "short-no-cache-slow",
+      "values": {
+        "dbReadRps": "4000",
+        "dbNodeRps": "900",
+        "redirectMs": "25",
+        "cost": "860"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": true,
+        "latency": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "short-over-budget",
+      "values": {
+        "dbReadRps": "400",
+        "dbNodeRps": "200",
+        "redirectMs": "8.8",
+        "cost": "910"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "short-writes-one-copy",
+      "values": {
+        "dbReadRps": "400",
+        "dbNodeRps": "1200",
+        "redirectMs": "8.8",
+        "cost": "650"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "short-writes-two-copies",
+      "values": {
+        "dbReadRps": "400",
+        "dbNodeRps": "1000",
+        "redirectMs": "8.8",
+        "cost": "750"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "short-cold-no-cache",
+      "values": {
+        "dbReadRps": "3000",
+        "dbNodeRps": "850",
+        "redirectMs": "25",
+        "cost": "680"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "short-cold-with-cache",
+      "values": {
+        "dbReadRps": "2400",
+        "dbNodeRps": "900",
+        "redirectMs": "21.4",
+        "cost": "730"
+      },
+      "checks": {
+        "appCapacity": true,
+        "dbLoad": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}

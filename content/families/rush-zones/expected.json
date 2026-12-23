@@ -1,0 +1,117 @@
+{
+  "family": "rush-zones",
+  "answers": [
+    {
+      "id": "zones-three-pass",
+      "values": {
+        "appLeft": "6",
+        "dbLeft": "3",
+        "appLeftRps": "3000",
+        "dbLeftRps": "3000",
+        "cost": "1160"
+      },
+      "checks": {
+        "appZoneDown": true,
+        "dbZoneDown": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "zones-app-short",
+      "values": {
+        "appLeft": "5",
+        "dbLeft": "3",
+        "appLeftRps": "2500",
+        "dbLeftRps": "3000",
+        "cost": "1120"
+      },
+      "checks": {
+        "appZoneDown": false,
+        "dbZoneDown": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "zones-db-short",
+      "values": {
+        "appLeft": "6",
+        "dbLeft": "2",
+        "appLeftRps": "3000",
+        "dbLeftRps": "2000",
+        "cost": "1060"
+      },
+      "checks": {
+        "appZoneDown": true,
+        "dbZoneDown": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "zones-two-too-dear",
+      "values": {
+        "appLeft": "6",
+        "dbLeft": "3",
+        "appLeftRps": "3000",
+        "dbLeftRps": "3000",
+        "cost": "1280"
+      },
+      "checks": {
+        "appZoneDown": true,
+        "dbZoneDown": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "zones-one-zone",
+      "values": {
+        "appLeft": "0",
+        "dbLeft": "0",
+        "appLeftRps": "0",
+        "dbLeftRps": "0",
+        "cost": "1180"
+      },
+      "checks": {
+        "appZoneDown": false,
+        "dbZoneDown": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "zones-dear-two-pass",
+      "values": {
+        "appLeft": "6",
+        "dbLeft": "3",
+        "appLeftRps": "3000",
+        "dbLeftRps": "3000",
+        "cost": "1880"
+      },
+      "checks": {
+        "appZoneDown": true,
+        "dbZoneDown": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "zones-dear-three",
+      "values": {
+        "appLeft": "6",
+        "dbLeft": "3",
+        "appLeftRps": "3000",
+        "dbLeftRps": "3000",
+        "cost": "2060"
+      },
+      "checks": {
+        "appZoneDown": true,
+        "dbZoneDown": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}
