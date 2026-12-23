@@ -28,6 +28,16 @@ Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - 2026-12-23: the central hook failed closed once ("timeout" out of range, received 2333.179931640625). Retried once, passed. A bug for the owner: a timeout value isn't rounded to a whole number.
 
+## Needs from the dispatcher
+1. Lead C: every `build` family also exports `accepts(c)` with at least one passing build. Blocks the J3 test hook, which must finish every build station.
+2. Contract: a step in a station file may carry an optional `first`, the id of the case to play first; my loader and checks already read it. L04-S05 needs `"first": "lru-02"`, because `lru-01` has no key that is read again. Blocks the first two minutes (gate 3).
+3. Dispatcher: after each merge on `main`, once lead A's build tools are there, run `node systems-metro/tools/build.mjs` and commit its output (`game/content/`, `game/sw.js`). Blocks the slice, J3, J10 and J12: the served game would show old content.
+
+Waiting for the concept gate, no action yet:
+4. Leads B and D: an optional family export `replay(c)`, a list of frames `{ at, holds, note }`, played by the template after Run and before the ruling.
+5. Lead D: where a rule allows it, a second step that asks the player to cause a given outcome, judged by the family's own `judge`.
+6. Lead C: cases from `generate` for a reopened build station are tighter than the first case (one target or the load).
+
 ## Appendix D — Deferred blockers
 
 | # | Blocker | Evidence | Unlock |
