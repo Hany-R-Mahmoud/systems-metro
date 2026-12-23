@@ -31,3 +31,8 @@
    | families 3 | c-fam-3 | notify, files, complete, video, `knowledge/L13.json` | same |
    | board | c-board | `play/build/` | lead B's `mountBoard` on `main` |
    | reviews | c-facts, c-original | notes only | families |
+
+9. Amendment 2 replaces section 4: `solve.js` exports `judge(c, answer)` from `_model/model.js`, returning `{ correct, failed, report }`; `generate(seed, tag)`. Paths in `view` start with `$.`. `mount` follows `docs/template-views.md`. Checks live in `tests/c/`. The rules file `content/knowledge/L13.json` is written by c-oracle-ext before the family workers start.
+
+## Red-team decisions
+All findings applied in `docs/model-extensions.md` or by amendment 2, except: `keepsUp` and `capacity` that can't fail alone (accepted; the case checker allows it).
