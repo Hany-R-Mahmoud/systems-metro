@@ -34,15 +34,18 @@ export function judge(c, answer) {
   if (at === null) return { correct: false };
   const aFits = met(c, at, c.mustFit);
   const bBreaks = !met(c, at, c.mustBreak);
-  return {
-    correct: aFits && bBreaks,
-    aFits,
-    bBreaks,
-    notes: [
-      `Outage A, ${c.mustFit} failed: objective ${word(aFits)}. Asked: met.`,
-      `Outage B, ${c.mustBreak} failed: objective ${word(!bBreaks)}. Asked: missed.`,
-    ],
+  const budget = Math.floor(budgetTimes(c, at) / 10000);
+  const asAsked = (name, failed) => `Outage ${name}, ${failed} failed requests: objective ${word(met(c, at, failed))}, as asked.`;
+  const why = (name, failed) => {
+    const isMet = met(c, at, failed);
+    if (budgetTimes(c, at) === failed * 10000) return `Outage ${name} uses exactly the budget, ${budget} requests: objective ${word(isMet)}.`;
+    return `Outage ${name} fails ${failed} requests, ${isMet ? 'within' : 'over'} the budget of ${budget}: objective ${word(isMet)}.`;
   };
+  // A fails fewer requests than B, so at most one of the two goes wrong; its note comes last.
+  const notes = !aFits ? [asAsked('B', c.mustBreak), why('A', c.mustFit)]
+    : !bBreaks ? [asAsked('A', c.mustFit), why('B', c.mustBreak)]
+      : [asAsked('A', c.mustFit), asAsked('B', c.mustBreak)];
+  return { correct: aFits && bBreaks, aFits, bBreaks, notes };
 }
 
 export function solve(c) {
@@ -67,7 +70,7 @@ export function replay(c, answer) {
     const isMet = met(c, at, failed);
     return {
       board: { badges: { app: `${name}: ${failed} fail`, mon: word(isMet) } },
-      note: `Outage ${name}: ${failed} failed, objective ${word(isMet)}`,
+      note: `Outage ${name}: ${failed} failed requests, objective ${word(isMet)}`,
     };
   };
   return [
@@ -77,7 +80,7 @@ export function replay(c, answer) {
   ];
 }
 
-const askOf = (c) => `Set an objective that is met with ${c.mustFit} failures but missed with ${c.mustBreak}.`;
+const askOf = (c) => `Set an objective that is met with ${c.mustFit} failed requests but missed with ${c.mustBreak}.`;
 
 export function generate(seed, tag = 'error-budget-cause', level = 0) {
   const random = mulberry32(seed >>> 0);

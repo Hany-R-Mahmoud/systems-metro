@@ -1,7 +1,6 @@
-"""Oracle for scale-count-cause, from K10, K1022 and K1024.
+"""Oracle for scale-count-cause, from K1022 and K1024.
 
-K10: machines needed are the load divided by one machine's capacity, rounded up,
-so the target settles load / target machines. K1024: new machines serve nothing
+The board states that load / target machines, rounded up, run now. K1024: new machines serve nothing
 until ready, so those alone must cover the jump. K1022: the autoscaler then wants
 machines x reading / target, rounded up, or keeps the count when the reading is
 within a tenth of the target. That count must not pass the limit.
@@ -14,7 +13,7 @@ import json
 import sys
 
 BELIEF = "A high target wastes less, so each machine can be aimed at nearly full."
-RULES = ["K10", "K1022", "K1024"]
+RULES = ["K1022", "K1024"]
 
 
 def dial(case):

@@ -59,8 +59,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 - Lines 1 to 8: call steps reviewed, fixed and merged into `lead/d-content`. Cause steps merged: lines 2 to 10 (24 of 24).
-- Running: the points in `docs/worker-notes/dispatcher-for-d.md`: lines 2, 3, 6 (`d-content-L04`), lines 7, 8 (`d-content-L05`), replays of L09-S05 and S07 (`d-content-L09`).
-- Next: small merge with those and the RFC source fixes (merged here, e6b0093), full check, `MERGE READY`. `81caeb6` is sent as ready. Point 3 (`ring-place-cause`, first frame with links) waits for lead B; findings on lines 9 and 10 wait for the screen play. Then `DONE: D`.
+- Running: play findings of line 9 (`d-content-L09`) and of line 10 plus L06-S06 (`d-content-L10`), from `docs/worker-notes/c-cause-play.md`.
+- Next: merge both, full check, `MERGE READY`. `fcf7e85` (small merge) is sent as ready; its first full check had one ETIMEDOUT in `lb-layer` under load, the second passed. Point 3 (`ring-place-cause`, first frame with links) waits for lead B. Then `DONE: D`.
 - Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
 - Cards: parts and the plain rule only; the tempting case is left to the board (concept, section 4). Done on lines 1 to 5; writers of later lines are told.
 - `lru-evict` and `evict-compare` have `view.replay`. A family that exports `replay` must have the field (amendment 6).

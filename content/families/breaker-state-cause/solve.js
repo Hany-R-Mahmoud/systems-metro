@@ -33,6 +33,15 @@ const opensOn = (c, times, limit) => {
   return steps.at(-1).open ? steps.length : 0;
 };
 
+// Why a run never opens: its highest count, and the resets that cut it.
+function never(c, limit) {
+  const high = Math.max(...play(c, c.outage, limit).map((s) => s.count));
+  const windows = [...new Set(c.outage.map((at) => Math.floor(at / c.window)))];
+  const reset = windows.length === 1 ? ''
+    : windows.length === 2 ? `restarted at ${windows[1] * c.window} s` : `restarts every ${c.window} s`;
+  return { high: `${high} of ${limit}`, reset };
+}
+
 export function judge(c, answer) {
   const limit = answer?.limit;
   if (!Number.isInteger(limit) || limit < 1 || limit > TOP) return { correct: false };
@@ -41,11 +50,13 @@ export function judge(c, answer) {
   const { openBy } = c.goal;
   const calm = !blipOpens;
   const inTime = outageOpens > 0 && outageOpens <= openBy;
+  const stuck = outageOpens ? null : never(c, limit);
   const notes = [
     calm ? 'Blip: the breaker stays closed, as asked.'
       : `Blip: the breaker opens at ${c.blip[blipOpens - 1]} s; it had to stay closed.`,
-    outageOpens ? `Outage: it opens on failure ${outageOpens}, asked by failure ${openBy}.`
-      : `Outage: it never opens, asked to open by failure ${openBy}.`,
+    outageOpens ? `Outage: it opens on failure ${outageOpens}; the goal is failure ${openBy} at latest.`
+      : stuck.reset ? `Outage: never opens. The count ${stuck.reset}; its highest was ${stuck.high}.`
+        : `Outage: never opens. There are too few failures: the count got to ${stuck.high}.`,
   ];
   return { correct: calm && inTime, calm, inTime, blipOpens, outageOpens, notes };
 }
@@ -72,7 +83,21 @@ export function replay(c, answer) {
     note: `${name} ${s.at} s: count ${s.count} of ${limit}${s.open ? ', it opens' : ''}`,
   }));
   // Only the outage strip lights up: one strip can be followed.
-  return [...frames('blip', 'Blip'), ...frames('outage', 'Outage').map((f, at) => ({ at, ...f }))];
+  const all = [...frames('blip', 'Blip'), ...frames('outage', 'Outage').map((f, at) => ({ at, ...f }))];
+  // The last frame carries the verdict.
+  const { openBy } = c.goal;
+  const blipOpens = opensOn(c, c.blip, limit);
+  const outageOpens = opensOn(c, c.outage, limit);
+  const correct = !blipOpens && outageOpens > 0 && outageOpens <= openBy;
+  const last = all.at(-1);
+  last.board.marks = { breaker: correct ? 'right' : 'wrong' };
+  if (!outageOpens) {
+    const { high, reset } = never(c, limit);
+    last.note = reset ? `Never opens: count ${reset}, highest ${high}` : `Never opens: the count only gets to ${high}`;
+  } else if (outageOpens > openBy) last.note = `Opens on failure ${outageOpens}: too late, goal is ${openBy} at latest`;
+  else if (blipOpens) last.note = `Outage opens in time, but the blip opened it at ${c.blip[blipOpens - 1]} s`;
+  else last.note = `Opens on failure ${outageOpens}, closed in the blip: it works`;
+  return all;
 }
 
 const askOf = (goal) => `Set the fail limit: open by failure ${goal.openBy} of the outage, stay closed through the blip.`;
