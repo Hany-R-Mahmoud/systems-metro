@@ -72,17 +72,19 @@ async function boot() {
   let applying = false;
   let backing = false;
   let last = null;
+  let going = false; // history.go() lands later; until then the address is left alone
 
   function writeHash(s) {
     const hash = hashOf(s);
     const inPlay = (x) => x === 'play' || x === 'ruling';
     const replace = (inPlay(last) && inPlay(s.screen)) || s.screen === 'lineEnd';
     last = s.screen;
-    if (applying || hash === location.hash) return;
+    if (applying || going || hash === location.hash) return;
     const earlier = entries.slice(0, index).lastIndexOf(hash);
     if (!replace && earlier >= 0) {
       const delta = earlier - index;
       index = earlier;
+      going = true;
       history.go(delta);
       return;
     }
@@ -110,7 +112,12 @@ async function boot() {
   window.addEventListener('popstate', () => {
     index = history.state?.at ?? index + 1;
     entries[index] = location.hash;
-    applyHash();
+    // An address typed by hand has no position yet; without one a later history.go() overshoots.
+    if (history.state?.at === undefined) history.replaceState({ at: index }, '', location.hash);
+    if (!going) return applyHash();
+    // Our own move arrived: the game may have gone further meanwhile, so the address follows it.
+    going = false;
+    writeHash(game.state);
   });
 
   // --- screens ---
@@ -186,18 +193,22 @@ async function boot() {
       const rules = data ? await Promise.all(data.card.rules.map((id) => content.rule(id))) : [];
       const sources = await Promise.all(rules.map((rule) => content.source(rule.sourceId)));
       const module = await load('./card/card.js');
+      // A build station's card also shows the rush-hour picture.
+      const family = data && await content.family(stations[s.station][0].family).catch(() => null);
+      const picture = family?.meta.template === 'build' ? frame('rush-hour') : null;
       const onStart = () => game.act('start');
       let alive = true;
       let board = null;
       const drawDiagram = async (panel) => {
         const found = await load('./board/board.js');
         if (!found || !alive) return;
-        board = found.mountBoard(panel, { diagram: data.card.diagram, interactive: false, label: station.title });
+        // `[]` presses nothing, like `false`, but the board then fills the panel instead of sizing itself.
+        board = found.mountBoard(panel, { diagram: data.card.diagram, interactive: [], label: station.title });
       };
       let view;
       if (module) {
         view = module.mountCard(el, {
-          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', drawDiagram, onStart,
+          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', picture, drawDiagram, onStart,
         });
       } else {
         el.append(h('ul', {}, ...(data?.card.points ?? []).map((point) => h('li', {}, point))));
@@ -215,7 +226,7 @@ async function boot() {
       };
     },
 
-    play: (el) => mountPlay(el, { game, content, t }),
+    play: (el, s, from) => mountPlay(el, { game, content, t, from }),
 
     async lineEnd(el, s) {
       const module = await load('./world/line-end.js');
@@ -224,7 +235,7 @@ async function boot() {
       return module.mountLineEnd(el, {
         t,
         line: lineOf(s.line),
-        frame: frame('conductor'),
+        frame: frame('line-end'),
         total: curriculum.lines.length,
         doneLines: curriculum.lines.filter((line) => lineDone(line, stations, save)).length,
         onMap: () => game.act('open:map'),
@@ -269,6 +280,11 @@ async function boot() {
       return;
     }
     const first = current === null;
+    // Start pressed on the card (not an address change): the board grows out of the card's diagram.
+    // On a phone a build card may show its picture instead of the diagram.
+    const from = s.screen === 'play' && !applying && current?.key.startsWith('card:')
+      ? [...screen.querySelectorAll('.sm-card-diagram, .sm-card-picture')]
+        .map((node) => node.getBoundingClientRect()).filter((box) => box.height).at(-1) : null;
     current?.view?.destroy();
     const el = h('div', { class: 'sm-ui-view' });
     screen.replaceChildren(el);
@@ -282,7 +298,7 @@ async function boot() {
       el.style.setProperty('--line-text', ['L04', 'L13'].includes(line.id) ? 'var(--ink)' : 'var(--paper)');
     }
     const name = s.screen === 'ruling' ? 'play' : s.screen;
-    Promise.resolve().then(() => SCREENS[name](el, s)).then((view) => {
+    Promise.resolve().then(() => SCREENS[name](el, s, from)).then((view) => {
       if (current !== mine) {
         view?.destroy();
         return;
@@ -310,7 +326,10 @@ async function boot() {
   store.onChange(() => current?.view?.update?.(game.state));
   installAdapter({ game, content, store, hook });
 
-  if (location.hash) applyHash();
+  if (location.hash) {
+    history.replaceState({ at: index }, '', location.hash);
+    applyHash();
+  }
   else history.replaceState({ at: index }, '', (entries[index] = '#/'));
   if (!current) render(game.state);
 
