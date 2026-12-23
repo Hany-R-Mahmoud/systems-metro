@@ -1,0 +1,117 @@
+{
+  "family": "rush-feed",
+  "answers": [
+    {
+      "id": "feed-star-store",
+      "values": {
+        "feedWritesPerSecond": "40000",
+        "storeRps": "120000",
+        "feedMs": "100",
+        "cost": "330"
+      },
+      "checks": {
+        "workers": true,
+        "store": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "feed-star-merged",
+      "values": {
+        "feedWritesPerSecond": "40000",
+        "storeRps": "120000",
+        "feedMs": "100",
+        "cost": "380"
+      },
+      "checks": {
+        "workers": true,
+        "store": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "feed-star-workers",
+      "values": {
+        "feedWritesPerSecond": "40000",
+        "storeRps": "120000",
+        "feedMs": "100",
+        "cost": "360"
+      },
+      "checks": {
+        "workers": false,
+        "store": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "feed-star-pushed",
+      "values": {
+        "feedWritesPerSecond": "240000",
+        "storeRps": "260000",
+        "feedMs": "40",
+        "cost": "380"
+      },
+      "checks": {
+        "workers": false,
+        "store": false,
+        "latency": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "feed-star-push-paid",
+      "values": {
+        "feedWritesPerSecond": "240000",
+        "storeRps": "260000",
+        "feedMs": "40",
+        "cost": "1130"
+      },
+      "checks": {
+        "workers": true,
+        "store": true,
+        "latency": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "feed-quiet-pushed",
+      "values": {
+        "feedWritesPerSecond": "60000",
+        "storeRps": "100000",
+        "feedMs": "40",
+        "cost": "370"
+      },
+      "checks": {
+        "workers": true,
+        "store": true,
+        "latency": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "feed-quiet-merged",
+      "values": {
+        "feedWritesPerSecond": "50000",
+        "storeRps": "290000",
+        "feedMs": "120",
+        "cost": "850"
+      },
+      "checks": {
+        "workers": true,
+        "store": true,
+        "latency": false,
+        "budget": true
+      },
+      "pass": false
+    }
+  ]
+}
