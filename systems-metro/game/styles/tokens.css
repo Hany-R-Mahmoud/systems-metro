@@ -30,7 +30,7 @@
 
   /* type: replaced by the fonts chosen at the style gate */
   --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sign: var(--font-ui);
+  --font-sign: "Atkinson Hyperlegible Next", var(--font-ui);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --fs-sm: 14px;
   --fs-base: 16px;
