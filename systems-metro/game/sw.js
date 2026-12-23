@@ -1,5 +1,5 @@
 // Template of game/sw.js. tools/build-sw.mjs fills the placeholders; never edit the generated file.
-const VERSION = '485ba9f2c2f05049';
+const VERSION = '35543a5a43acc3c4';
 const FILES = [
  "art/cast-conductor.webp",
  "art/index.json",
@@ -87,6 +87,9 @@ const FILES = [
  "content/families/event-arrival/cases.json",
  "content/families/event-arrival/family.json",
  "content/families/event-arrival/solve.js",
+ "content/families/evict-compare-cause/cases.json",
+ "content/families/evict-compare-cause/family.json",
+ "content/families/evict-compare-cause/solve.js",
  "content/families/evict-compare/cases.json",
  "content/families/evict-compare/family.json",
  "content/families/evict-compare/solve.js",
@@ -261,6 +264,9 @@ const FILES = [
  "content/families/stale-read/cases.json",
  "content/families/stale-read/family.json",
  "content/families/stale-read/solve.js",
+ "content/families/stampede-guard-cause/cases.json",
+ "content/families/stampede-guard-cause/family.json",
+ "content/families/stampede-guard-cause/solve.js",
  "content/families/stampede-guard/cases.json",
  "content/families/stampede-guard/family.json",
  "content/families/stampede-guard/solve.js",
@@ -282,6 +288,9 @@ const FILES = [
  "content/families/transport-pick/cases.json",
  "content/families/transport-pick/family.json",
  "content/families/transport-pick/solve.js",
+ "content/families/ttl-fresh-cause/cases.json",
+ "content/families/ttl-fresh-cause/family.json",
+ "content/families/ttl-fresh-cause/solve.js",
  "content/families/ttl-fresh/cases.json",
  "content/families/ttl-fresh/family.json",
  "content/families/ttl-fresh/solve.js",
@@ -447,7 +456,6 @@ const FILES = [
  "src/ui/offline.js",
  "src/ui/play-host.js",
  "src/ui/progress.js",
- "src/ui/stub-play.js",
  "src/ui/topbar.js",
  "src/ui/update.js",
  "src/world/geometry.js",
