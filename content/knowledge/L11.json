@@ -145,10 +145,10 @@
    "scope": "K1129"
   },
   {
-   "id": "mdn-set-cookie-l11",
-   "publisher": "Mozilla, MDN Set-Cookie header",
-   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
-   "version": "read 2026-12-23",
+   "id": "rfc6265bis-l11",
+   "publisher": "IETF HTTP Working Group, Cookies: HTTP State Management Mechanism",
+   "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22",
+   "version": "draft-ietf-httpbis-rfc6265bis-22, 1 December 2025",
    "summary": "When a browser sends a cookie on cross-site requests.",
    "scope": "K1130"
   },
@@ -496,8 +496,8 @@
    "boundary": "simplified",
    "statement": "Cross-site, a SameSite Strict cookie is never sent, Lax only when the whole page navigates with a safe method such as GET. None adds no such limit but must be Secure.",
    "misconception": "Lax blocks every request that another site starts.",
-   "sourceId": "mdn-set-cookie-l11",
-   "section": "Attributes",
+   "sourceId": "rfc6265bis-l11",
+   "section": "4.1.2.7. The SameSite Attribute; 5.6.7.1. \"Strict\" and \"Lax\" enforcement; 5.7. Storage Model",
    "dependsOn": []
   },
   {

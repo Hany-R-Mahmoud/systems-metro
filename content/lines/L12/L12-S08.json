@@ -4,6 +4,7 @@
     "points": [
       "With serverless functions you hand over code, and the platform runs the servers and adds copies as requests arrive.",
       "Each running copy takes one request at a time. A free copy is reused. If none is free, a new one starts, which adds delay.",
+      "Copies can be kept started in advance: a request on one waits for no start, and you pay while they are kept, used or not.",
       "There is a limit on how many copies run at once. When it is used up, more requests are throttled.",
       "You pay for each request, and for run time multiplied by the memory given to the function.",
       "Store anything that must last outside the function: every running copy is shut down in the end."
@@ -65,7 +66,8 @@
       "K1228",
       "K1229",
       "K1230",
-      "K1231"
+      "K1231",
+      "K1232"
     ]
   },
   "steps": [
