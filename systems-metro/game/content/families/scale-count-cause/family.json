@@ -1,0 +1,23 @@
+{
+ "family": "scale-count-cause",
+ "template": "dial",
+ "rules": ["K10", "K1022", "K1024"],
+ "replay": "A seed varies what one machine serves, the load, the jump and the machine limit.",
+ "levels": "The machine limit leaves at most 3 targets that work.",
+ "view": {
+  "facts": [
+   { "label": "One machine serves", "value": "up to {$.capacity} requests/s" },
+   { "label": "Load now", "value": "{$.load} requests/s" },
+   { "label": "Sudden jump to", "value": "{$.jump} requests/s" },
+   { "label": "Running now", "value": "load ÷ target, rounded up" },
+   { "label": "New machines", "value": "serve nothing until ready" },
+   { "label": "Autoscaler may want", "value": "at most {$.max} machines" }
+  ],
+  "diagram": {
+   "nodes": [{ "id": "users", "piece": "client", "label": "Users" }, { "id": "lb", "piece": "balancer", "label": "Balancer" }, { "id": "app", "piece": "service", "label": "App" }, { "id": "mon", "piece": "monitor", "label": "Autoscaler" }],
+   "links": [{ "from": "users", "to": "lb" }, { "from": "lb", "to": "app" }, { "from": "app", "to": "mon" }]
+  },
+  "dials": [{ "id": "target", "label": "Target per machine", "piece": "monitor", "min": 10, "max": "$.capacity", "step": 5, "start": 10, "unit": "req/s" }],
+  "replay": {}
+ }
+}

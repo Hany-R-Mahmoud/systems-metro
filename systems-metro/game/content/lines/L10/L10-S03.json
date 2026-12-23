@@ -54,6 +54,11 @@
       "family": "error-budget",
       "tag": "error-budget",
       "required": true
+    },
+    {
+      "family": "error-budget-cause",
+      "tag": "error-budget-cause",
+      "required": true
     }
   ]
 }

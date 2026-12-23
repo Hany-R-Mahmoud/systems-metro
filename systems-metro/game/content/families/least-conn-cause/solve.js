@@ -19,12 +19,24 @@ export function judge(c, answer) {
   const closed = c.servers.reduce((sum, s) => sum + answer[s.id], 0);
   const open = each(c, (s) => s.open - answer[s.id]);
   // Each request stays open, and has to find the target strictly the lowest.
-  let reaches = true;
+  const others = c.servers.map((s) => s.id).filter((id) => id !== c.target);
+  let miss; // the first request the target doesn't surely get, and who is in the way
   for (let n = 0; n < c.requests; n++) {
-    reaches &&= c.servers.every((s) => s.id === c.target || open[s.id] > open[c.target]);
+    const low = others.reduce((a, b) => (open[b] < open[a] ? b : a));
+    if (open[low] <= open[c.target]) miss ??= { n, low, its: open[low], mine: open[c.target] };
     open[c.target] += 1;
   }
-  return { correct: reaches && closed <= c.budget, closed, reaches };
+  const reaches = !miss;
+  let where = c.requests === 1 ? `The next request goes to Server ${c.target}.`
+    : `The next two requests both go to Server ${c.target}.`;
+  if (miss) {
+    const which = c.requests === 1 ? 'Next' : miss.n ? 'Second' : 'First';
+    where = miss.its < miss.mine
+      ? `${which} request: Server ${miss.low} has ${miss.its} open, Server ${c.target} has ${miss.mine}.`
+      : `${which} request: Servers ${miss.low} and ${c.target} both have ${miss.its} open.`;
+  }
+  const notes = [`${closed} ${closed === 1 ? 'connection' : 'connections'} closed, at most ${c.budget} allowed.`, where];
+  return { correct: reaches && closed <= c.budget, closed, reaches, notes };
 }
 
 export function solve(c) {
