@@ -60,6 +60,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 - Running: w17, lead A's two findings from line 4 (`place` chips cover boxes, `order` empty part) and line 4's four cause steps in the shell, brief `docs/briefs/b-w17.md`. When it reports: review, commit on its branch, merge, remove its worktree, MERGE READY.
+- After w17: w18, lead C's ten points about the templates, brief `docs/briefs/b-w18.md`.
 - All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
 - Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
 - Lead C took the fix for the stepper that covers a name on the build board.
