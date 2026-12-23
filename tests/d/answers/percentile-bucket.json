@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "percentile-bucket-01", "answer": ["b3"], "correct": true },
+  { "case": "percentile-bucket-02", "answer": ["b3"], "correct": true },
+  { "case": "percentile-bucket-02", "answer": ["b4"], "correct": false },
+  { "case": "percentile-bucket-03", "answer": ["b4"], "correct": false }
+ ]
+}

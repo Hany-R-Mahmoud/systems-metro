@@ -1,0 +1,13 @@
+{
+ "family": "scale-signal",
+ "answers": [
+  {"id":"sig-01","answer":["cpu","req"],"rule":"K1021"},
+  {"id":"sig-02-tempting","answer":["req","queued"],"rule":"K1021"},
+  {"id":"sig-03-boundary","answer":["cpu","sent"],"rule":"K1021"},
+  {"id":"sig-04","answer":["queued","cpu","links"],"rule":"K1021"},
+  {"id":"sig-05","answer":["writes"],"rule":"K1021"},
+  {"id":"sig-06","answer":["req","cpu","sent"],"rule":"K1021"},
+  {"id":"sig-07","answer":["links"],"rule":"K1021"},
+  {"id":"sig-08","answer":["cpu","req","writes"],"rule":"K1021"}
+ ]
+}

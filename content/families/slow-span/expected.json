@@ -1,0 +1,13 @@
+{
+ "family": "slow-span",
+ "answers": [
+  {"id": "slow-span-01", "answer": ["gw", "orders", "db"], "own": {"gw": 40, "orders": 30, "auth": 40, "db": 240}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-02", "answer": ["gw", "orders", "pricing"], "own": {"gw": 60, "auth": 40, "orders": 20, "pricing": 330, "stock": 90, "db": 60}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-03", "answer": ["gw", "auth"], "own": {"gw": 30, "auth": 150, "orders": 140, "db": 80}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-04", "answer": ["gw", "orders", "pricing", "db"], "own": {"gw": 30, "orders": 30, "pricing": 60, "db": 380}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-05", "answer": ["gw", "auth"], "own": {"gw": 50, "auth": 250, "orders": 30, "db": 200, "stock": 170}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-06", "answer": ["gw", "stock"], "own": {"gw": 50, "stock": 160, "pricing": 100, "db": 40, "auth": 50}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-07", "answer": ["gw", "orders", "pricing"], "own": {"gw": 50, "auth": 30, "orders": 50, "stock": 230, "db": 100, "pricing": 340}, "rules": ["K1011", "K1013"]},
+  {"id": "slow-span-08", "answer": ["gw", "orders"], "own": {"gw": 40, "auth": 150, "orders": 170, "pricing": 140}, "rules": ["K1011", "K1013"]}
+ ]
+}

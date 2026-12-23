@@ -1,0 +1,14 @@
+{
+ "family": "traffic-shift",
+ "answers": [
+  {"id":"shift-01","answer":{"parts":[["start","test","all","watch","drop-old"]]},"rules":["K1019"]},
+  {"id":"shift-02-boundary","answer":{"parts":[["start","test","drop-new"]]},"rules":["K1019"]},
+  {"id":"shift-03","answer":{"parts":[["start","test","all","watch","back","drop-new"]]},"rules":["K1019"]},
+  {"id":"shift-04-tempting","answer":{"parts":[["start","some","watch","all","drop-old"]]},"rules":["K1020"]},
+  {"id":"shift-05","answer":{"parts":[["start","some","watch","back","drop-new"]]},"rules":["K1020"]},
+  {"id":"shift-06","answer":{"parts":[["start","test","all","watch","drop-old"]]},"rules":["K1019"]},
+  {"id":"shift-07","answer":{"parts":[["start","some","watch","back","drop-new"]]},"rules":["K1020"]},
+  {"id":"shift-08","answer":{"parts":[["start","test","drop-new"]]},"rules":["K1019"]},
+  {"id":"shift-09-two","answer":{"parts":[["start","some","watch","all","drop-old"],["start","test","drop-new"]]},"rules":["K1019","K1020"]}
+ ]
+}

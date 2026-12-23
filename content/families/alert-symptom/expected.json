@@ -1,0 +1,13 @@
+{
+ "family": "alert-symptom",
+ "answers": [
+  {"id":"sym-01","answer":{"checkout-fails-8":"page","cpu-90-all-fast":"wait","logins-fail-20":"page","test-system-down":"wait","no-emails-arrive":"page","disk-full-in-6-wks":"wait"},"rule":"K1015"},
+  {"id":"sym-02-boundary","answer":{"db-disk-full-in-1h":"page","disk-full-in-6-wks":"wait","cert-ends-in-2-h":"page","cert-ends-in-90-d":"wait","no-emails-arrive":"page","1-of-3-spares-dead":"wait"},"rule":"K1015"},
+  {"id":"sym-03-tempting","answer":{"cpu-90-all-fast":"wait","1-of-9-copies-down":"wait","site-takes-12-s":"page","memory-80-steady":"wait","no-free-ids-in-1h":"page","uploads-all-fail":"page"},"rule":"K1015"},
+  {"id":"sym-04","answer":{"search-shows-error":"page","queue-40-no-delay":"wait","quota-gone-in-1-h":"page","cpu-spike-all-ok":"wait","payments-time-out":"page","1-of-3-spares-dead":"wait","signups-fail-30":"page"},"rule":"K1015"},
+  {"id":"sym-05","answer":{"videos-won-t-play":"page","app-opens-blank":"page","api-key-ends-1-h":"page","test-system-down":"wait","1-of-9-copies-down":"wait","memory-80-steady":"wait","cert-ends-in-90-d":"wait","checkout-fails-8":"page"},"rule":"K1015"},
+  {"id":"sym-06","answer":{"cert-ends-in-2-h":"page","api-key-ends-1-h":"page","cpu-90-all-fast":"wait","queue-40-no-delay":"wait","disk-full-in-6-wks":"wait","logins-fail-20":"page"},"rule":"K1015"},
+  {"id":"sym-07","answer":{"site-takes-12-s":"page","no-emails-arrive":"page","search-shows-error":"page","cpu-spike-all-ok":"wait","1-of-9-copies-down":"wait","no-free-ids-in-1h":"page"},"rule":"K1015"},
+  {"id":"sym-08","answer":{"uploads-all-fail":"page","db-disk-full-in-1h":"page","quota-gone-in-1-h":"page","1-of-3-spares-dead":"wait","memory-80-steady":"wait","cpu-90-all-fast":"wait","test-system-down":"wait","signups-fail-30":"page"},"rule":"K1015"}
+ ]
+}

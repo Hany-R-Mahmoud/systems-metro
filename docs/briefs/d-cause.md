@@ -7,3 +7,4 @@ Everything the player needs is on the board: the inputs, the goal, the limits. T
 Rules: no git commits, no sub-agents, no web. One simple command at a time with absolute paths. Never `pkill` or kill by name. If a hook or permission check blocks a command, retry it once later; if it fails again, stop that part and report the exact error. Step cap about 45 tool calls.
 Done when: `node tests/d/check.mjs --family <family>-cause` has 0 failures of its own for each.
 Report in 12 lines or fewer: families, cases, share of right answers, belief and extremes per family, open issues.
+- `judge(c, answer)` also returns `notes`: one or two short sentences (at most 90 characters each) saying what this answer caused against what was asked, such as "4 trips to the origin, 2 allowed." Outcome only: never a right setting or a hint. A missing answer returns no notes.

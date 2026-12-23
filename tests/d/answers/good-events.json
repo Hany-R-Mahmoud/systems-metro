@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "good-events-01", "answer": ["r1", "r4", "r6", "r8"], "correct": true },
+  { "case": "good-events-02", "answer": ["r7", "r4", "r1"], "correct": true },
+  { "case": "good-events-01", "answer": ["r1", "r2", "r4", "r6", "r7", "r8"], "correct": false },
+  { "case": "good-events-05", "answer": ["r1", "r2", "r3", "r6"], "correct": false }
+ ]
+}
