@@ -4,6 +4,7 @@ import { mountNotice } from './notice.js';
 import { mountStub, stubJudge } from './stub-play.js';
 import { allStrings } from '../i18n.js';
 import { picture } from './frame.js';
+import { lineColours } from '../card/card.js';
 
 const at = (path) => new URL(path, import.meta.url);
 
@@ -29,12 +30,29 @@ export async function solutionFor(family, c) {
   return judge({ family: family.meta, module: family, case: c, answer: null }).expected;
 }
 
+// A replay is only a show: if it throws, the ruling still comes. false only when it was cut short.
+export async function replayEnded(handle, family, c, answer) {
+  if (!handle.replay) return true;
+  try {
+    return (await handle.replay(family.replay?.(c, answer))).ended;
+  } catch (error) {
+    console.warn(error);
+    return true;
+  }
+}
+
 export function mountPlay(el, { game, content, t, from = null }) {
   const board = h('div', { class: 'sm-ui-play-board' });
   const side = h('div', { class: 'sm-ui-play-side' });
-  const root = h('div', { class: 'sm-ui-play' }, board, side);
+  const { line, station, step } = game.state;
+  // The line's sign, as on the card but lower.
+  const metro = content.curriculum.lines.find((each) => each.id === line);
+  const sign = h('header', { class: 'sm-ui-play-sign' },
+    h('span', { class: 'sm-ui-play-number' }, String(Number(line.slice(1)))),
+    h('h1', { class: 'sm-ui-play-title' }, metro.stations.find((each) => each.id === station).title));
+  lineColours(sign, metro);
+  const root = h('div', { class: 'sm-ui-play' }, sign, h('div', { class: 'sm-ui-play-body' }, board, side));
   el.append(root);
-  const { station, step } = game.state;
   const def = content.stations[station][step];
   let alive = true;
   let handle = null;
@@ -80,7 +98,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
         const input = { family: family.meta, module: family, case: c, answer };
         const result = template ? answering.judge(input) : stubJudge(answering, input);
         // template-views section 8: the ruling waits until the replay has ended.
-        const { ended } = handle.replay ? await handle.replay(family.replay?.(c, answer)) : { ended: true };
+        const ended = await replayEnded(handle, family, c, answer);
         if (!ended || !alive || game.state.case?.id !== c.id) return;
         if (result.correct !== null) handle.reveal(result.expected, result);
         game.act('submit', {
@@ -108,6 +126,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
     const card = await optional(at('../card/ruling.js')).catch(() => null);
     if (!alive) return;
     handle?.lock?.();
+    root.classList.add('is-ruled');
     const args = {
       t,
       outcome,

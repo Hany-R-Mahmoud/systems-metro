@@ -15,7 +15,7 @@
   "title.about": "A metro map of how systems work. Read a station, then try it on a board.",
   "title.start": "Start",
   "title.count": "{done} of {total} stations done",
-  "title.progress": "Backup",
+  "title.progress": "Progress",
 
   "map.hint": "Suggested: start with line 1",
   "map.label": "Metro map",
