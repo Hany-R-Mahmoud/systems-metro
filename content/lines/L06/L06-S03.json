@@ -1,0 +1,77 @@
+{
+ "id": "L06-S03",
+ "card": {
+  "points": [
+   "Followers can take reads off the leader, but a new write reaches them only after a delay.",
+   "For a short while, the leader and a follower can answer the same question differently.",
+   "Read your writes is the promise that your own changes are there when you next look.",
+   "A follower applies changes in the leader's order, so its log position shows which writes it holds.",
+   "A second promise: once you have seen some data, a later read will not take you back to an older state."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "User"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "leader",
+     "piece": "database",
+     "label": "Leader"
+    },
+    {
+     "id": "f1",
+     "piece": "replica",
+     "label": "Follower"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "leader",
+     "label": "write"
+    },
+    {
+     "from": "app",
+     "to": "f1",
+     "label": "read"
+    },
+    {
+     "from": "leader",
+     "to": "f1",
+     "label": "copies later"
+    }
+   ]
+  },
+  "rules": [
+   "K609",
+   "K610",
+   "K611",
+   "K612"
+  ]
+ },
+ "steps": [
+  {
+   "family": "stale-read",
+   "tag": "stale-read",
+   "required": true,
+   "first": "stale-one-write"
+  },
+  {
+   "family": "own-write-route",
+   "tag": "own-write-route",
+   "required": true,
+   "first": "own-some-behind"
+  }
+ ]
+}

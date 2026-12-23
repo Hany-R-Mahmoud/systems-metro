@@ -1,0 +1,67 @@
+{
+ "id": "L06-S05",
+ "card": {
+  "points": [
+   "Consistent hashing spreads keys over nodes so that adding or removing one moves only some of them.",
+   "Nodes and keys sit on one ring of numbers, where the highest is followed by the lowest.",
+   "A key belongs to the first node met going clockwise from the key."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "a",
+     "piece": "database",
+     "label": "Node A"
+    },
+    {
+     "id": "b",
+     "piece": "database",
+     "label": "Node B"
+    },
+    {
+     "id": "c",
+     "piece": "database",
+     "label": "Node C"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "a",
+     "label": "key"
+    },
+    {
+     "from": "a",
+     "to": "b",
+     "label": "clockwise"
+    },
+    {
+     "from": "b",
+     "to": "c"
+    },
+    {
+     "from": "c",
+     "to": "a",
+     "label": "wraps"
+    }
+   ]
+  },
+  "rules": [
+   "K617",
+   "K618"
+  ]
+ },
+ "steps": [
+  {
+   "family": "ring-place",
+   "tag": "ring-place",
+   "required": true,
+   "first": "ring-join-plain"
+  }
+ ]
+}

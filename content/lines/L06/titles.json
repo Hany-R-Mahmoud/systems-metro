@@ -1,0 +1,6 @@
+{
+ "L06-S08": {
+  "title": "Consistency models",
+  "goal": "Mark which results each guarantee lets a reader see, from strong to eventual."
+ }
+}

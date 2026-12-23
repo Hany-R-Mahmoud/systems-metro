@@ -1,0 +1,69 @@
+{
+ "id": "L06-S08",
+ "card": {
+  "points": [
+   "A consistency model is a promise about which writes a read may reflect.",
+   "Strong reflects every earlier write. Eventual may reflect any selection of them.",
+   "Consistent prefix: the writes you see run from the first one onwards, with no gaps.",
+   "Bounded staleness: every write older than the limit is seen, and newer ones may or may not be.",
+   "Two promises follow one reader: your own writes show up, and what you saw once does not vanish later.",
+   "One promise is stronger than another when it leaves a read fewer possible results."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "writer",
+     "piece": "client",
+     "label": "Writer"
+    },
+    {
+     "id": "leader",
+     "piece": "database",
+     "label": "Leader"
+    },
+    {
+     "id": "f1",
+     "piece": "replica",
+     "label": "Replica"
+    },
+    {
+     "id": "reader",
+     "piece": "client",
+     "label": "Reader"
+    }
+   ],
+   "links": [
+    {
+     "from": "writer",
+     "to": "leader",
+     "label": "write"
+    },
+    {
+     "from": "leader",
+     "to": "f1",
+     "label": "later"
+    },
+    {
+     "from": "reader",
+     "to": "f1",
+     "label": "read"
+    }
+   ]
+  },
+  "rules": [
+   "K626",
+   "K627",
+   "K628",
+   "K610",
+   "K612"
+  ]
+ },
+ "steps": [
+  {
+   "family": "read-allowed",
+   "tag": "read-allowed",
+   "required": true,
+   "first": "allowed-four-models"
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "ruleSources": [
+  {
+   "id": "azure-autoscaling",
+   "publisher": "Microsoft, Azure Architecture Center, Autoscaling",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling",
+   "version": "read 2026-12-23",
+   "summary": "Scaling a resource's size against adding instances of it.",
+   "scope": "K601, K602"
+  },
+  {
+   "id": "aws-reliability-principles",
+   "publisher": "Amazon Web Services, Well-Architected Reliability Pillar",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+   "version": "read 2026-12-23",
+   "summary": "Design principles, including scaling horizontally to limit the effect of one failure.",
+   "scope": "K603"
+  },
+  {
+   "id": "azure-scale-out",
+   "publisher": "Microsoft, Azure Architecture Center, Design to scale out",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out",
+   "version": "read 2026-12-23",
+   "summary": "Recommendations for applications that add and remove instances.",
+   "scope": "K604"
+  },
+  {
+   "id": "postgresql-standby",
+   "publisher": "PostgreSQL documentation, Log-Shipping Standby Servers",
+   "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+   "version": "read 2026-12-23",
+   "summary": "Streaming and synchronous replication, and priority lists of standbys.",
+   "scope": "K605, K606, K607"
+  },
+  {
+   "id": "postgresql-wal-config",
+   "publisher": "PostgreSQL documentation, Write Ahead Log settings",
+   "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+   "version": "read 2026-12-23",
+   "summary": "What each synchronous_commit setting waits for.",
+   "scope": "K608"
+  },
+  {
+   "id": "postgresql-hot-standby",
+   "publisher": "PostgreSQL documentation, Hot Standby",
+   "url": "https://www.postgresql.org/docs/current/hot-standby.html",
+   "version": "read 2026-12-23",
+   "summary": "Reading from a standby that trails the primary.",
+   "scope": "K609"
+  },
+  {
+   "id": "terry-baseball",
+   "publisher": "Doug Terry, Microsoft Research, Replicated Data Consistency Explained Through Baseball (CACM accepted version)",
+   "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/12/ConsistencyAndBaseballCACMAccepted.pdf",
+   "version": "2013",
+   "summary": "Six read guarantees, each defined by which earlier writes a read reflects.",
+   "scope": "K610, K611, K612, K626, K627, K628"
+  },
+  {
+   "id": "mongodb-ranged-sharding",
+   "publisher": "MongoDB documentation, Ranged Sharding",
+   "url": "https://www.mongodb.com/docs/manual/core/ranged-sharding/",
+   "version": "read 2026-12-23",
+   "summary": "Dividing data into contiguous ranges of shard key values.",
+   "scope": "K613"
+  },
+  {
+   "id": "mongodb-hashed-sharding",
+   "publisher": "MongoDB documentation, Hashed Sharding",
+   "url": "https://www.mongodb.com/docs/manual/core/hashed-sharding/",
+   "version": "read 2026-12-23",
+   "summary": "Sharding on a hash of the key, targeted and broadcast queries, growing keys.",
+   "scope": "K614, K615, K616"
+  },
+  {
+   "id": "dynamo-sosp07",
+   "publisher": "Amazon, Dynamo: Amazon's Highly Available Key-value Store (SOSP 2007, peer-reviewed)",
+   "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+   "version": "2007",
+   "summary": "Consistent hashing on a ring; read and write quorums and their latency.",
+   "scope": "K617, K618, K621"
+  },
+  {
+   "id": "cassandra-dynamo",
+   "publisher": "Apache Cassandra documentation, Dynamo",
+   "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+   "version": "read 2026-12-23",
+   "summary": "Consistency levels and overlapping read and write replica sets.",
+   "scope": "K619, K620"
+  },
+  {
+   "id": "abadi-pacelc",
+   "publisher": "Daniel Abadi, Consistency Tradeoffs in Modern Distributed Database System Design (IEEE Computer 2012)",
+   "url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
+   "version": "2012",
+   "summary": "CAP applies to partitions; replication brings a latency and consistency tradeoff; PACELC.",
+   "scope": "K622, K624, K625"
+  },
+  {
+   "id": "etcd-failures",
+   "publisher": "etcd documentation, Failure modes",
+   "url": "https://etcd.io/docs/v3.5/op-guide/failures/",
+   "version": "v3.5 docs, read 2026-12-23",
+   "summary": "What a majority-based cluster does when members or the network fail.",
+   "scope": "K623"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K601",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "There are two ways to give a service more room: make a machine bigger or smaller (scaling up and down), or change how many machines do the work (scaling out and in).",
+   "misconception": "Scaling always means buying a bigger machine.",
+   "sourceId": "azure-autoscaling",
+   "section": "Autoscaling",
+   "dependsOn": []
+  },
+  {
+   "id": "K602",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Resizing a machine often takes it out of service while it is redeployed. Extra machines can start while the old ones keep answering, if the application and its routing allow it. In this game a resize always stops the service and adding machines never does.",
+   "misconception": "A bigger machine can always be swapped in without users noticing.",
+   "sourceId": "azure-autoscaling",
+   "section": "Autoscaling",
+   "dependsOn": [
+    "K601"
+   ]
+  },
+  {
+   "id": "K603",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Spreading work over several smaller resources instead of one large one limits what a single failure takes away. In this game a failed machine removes its own capacity and nothing else, so what must still carry the load is the machines left.",
+   "misconception": "One machine with enough capacity is as safe as several that add up to the same.",
+   "sourceId": "aws-reliability-principles",
+   "section": "Design principles",
+   "dependsOn": [
+    "K601"
+   ]
+  },
+  {
+   "id": "K604",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Scaling out works when any instance can serve any request. Tying a user to one server, for example by keeping their session only in its memory, holds this back. In this game such an app can run on one machine only.",
+   "misconception": "Adding machines is enough, whatever the application keeps in memory.",
+   "sourceId": "azure-scale-out",
+   "section": "Recommendations",
+   "dependsOn": [
+    "K601"
+   ]
+  },
+  {
+   "id": "K605",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A follower receives the leader's stream of change records. Unless set up otherwise this is asynchronous: the leader confirms a commit without waiting for the follower, which shows the change a little later.",
+   "misconception": "When the leader says a write is done, every follower already has it.",
+   "sourceId": "postgresql-standby",
+   "section": "26.2.5. Streaming Replication",
+   "dependsOn": []
+  },
+  {
+   "id": "K606",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "With synchronous replication, a commit is confirmed only after the change is on disk in the log of the leader and also of the synchronous follower.",
+   "misconception": "Synchronous replication means the leader sends the change and answers at once.",
+   "sourceId": "postgresql-standby",
+   "section": "26.2.8. Synchronous Replication",
+   "dependsOn": [
+    "K605"
+   ]
+  },
+  {
+   "id": "K607",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "The leader can be given followers in priority order and told to wait for one. It waits for the highest-listed one that is connected. If that one disconnects, the next connected one on the list takes its place; the rest are not waited for.",
+   "misconception": "Synchronous replication waits for every follower, or for whichever one happens to be nearest.",
+   "sourceId": "postgresql-standby",
+   "section": "26.2.8.2. Multiple Synchronous Standbys",
+   "dependsOn": [
+    "K606"
+   ]
+  },
+  {
+   "id": "K608",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "The setting decides when the client hears success: after the leader's own disk write alone, after the synchronous follower has also saved the change (on), or only after that follower has also applied it, so its queries show it (remote_apply).",
+   "misconception": "A follower that has confirmed a change is already showing it to readers.",
+   "sourceId": "postgresql-wal-config",
+   "section": "19.5.1. Settings",
+   "dependsOn": [
+    "K606"
+   ]
+  },
+  {
+   "id": "K609",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Changes take time to reach a follower, so asking the leader and a follower the same thing at about the same moment can give two answers. The follower catches up eventually.",
+   "misconception": "All copies answer alike at any given moment.",
+   "sourceId": "postgresql-hot-standby",
+   "section": "26.4.1. User's Overview",
+   "dependsOn": [
+    "K605"
+   ]
+  },
+  {
+   "id": "K610",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Read your writes: once a client has written, its later reads reflect that write (or one made after it). The promise covers the client's own writes, not everything other clients have written.",
+   "misconception": "Seeing your own change requires every read to be fully up to date.",
+   "sourceId": "terry-baseball",
+   "section": "2. Read Consistency Guarantees",
+   "dependsOn": []
+  },
+  {
+   "id": "K611",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "A follower that applies the leader's writes in order holds the first so many of them. In this game a user's own write is visible on the leader and on any follower that has applied at least that write's log position.",
+   "misconception": "A follower that was updated recently must contain this user's write.",
+   "sourceId": "terry-baseball",
+   "section": "2. Read Consistency Guarantees",
+   "dependsOn": [
+    "K610"
+   ]
+  },
+  {
+   "id": "K612",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Monotonic reads: a client's later read reflects at least the writes its earlier reads reflected, so the data never seems to go back in time.",
+   "misconception": "Any follower that holds your own writes is safe, even if it is behind what you saw before.",
+   "sourceId": "terry-baseball",
+   "section": "2. Read Consistency Guarantees",
+   "dependsOn": []
+  },
+  {
+   "id": "K613",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "Sharding spreads keys over several shards. Range sharding gives each shard an unbroken stretch of key values, so neighbouring keys usually sit together and a query for a span of keys can be sent to only the shards that hold it.",
+   "misconception": "Every way of sharding keeps neighbouring keys together.",
+   "sourceId": "mongodb-ranged-sharding",
+   "section": "Ranged Sharding",
+   "dependsOn": []
+  },
+  {
+   "id": "K614",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "Hashed sharding places data by a hash of the shard key, so keys that are close in value usually end up apart and the load spreads more evenly. In this game each shard owns a stretch of hash values.",
+   "misconception": "Under hashing, a key's own value still shows which shard it is on.",
+   "sourceId": "mongodb-hashed-sharding",
+   "section": "Hashed Sharding",
+   "dependsOn": []
+  },
+  {
+   "id": "K615",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "A query for one exact key can go to a single shard. A query for a span of keys under hashing is likely to be sent to all shards, because the matching keys can be anywhere. In this game it asks every shard.",
+   "misconception": "A narrow span of keys needs only one shard under any scheme.",
+   "sourceId": "mongodb-hashed-sharding",
+   "section": "Hashed Sharding",
+   "dependsOn": [
+    "K614"
+   ]
+  },
+  {
+   "id": "K616",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "If the shard key only ever grows, range sharding sends most new writes to the shard with the top range. Hashing such a key spreads those writes out.",
+   "misconception": "Range sharding balances new writes whatever the key is.",
+   "sourceId": "mongodb-hashed-sharding",
+   "section": "Hashed vs Ranged Sharding",
+   "dependsOn": [
+    "K613",
+    "K614"
+   ]
+  },
+  {
+   "id": "K617",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Nodes and keys take positions on a ring of hash values whose top joins back to its bottom. A key belongs to the first node met going clockwise whose position is greater than the key's. In this game each node has one position and no key sits exactly on a node.",
+   "misconception": "A key belongs to whichever node is closest in either direction.",
+   "sourceId": "dynamo-sosp07",
+   "section": "4.2 Partitioning Algorithm",
+   "dependsOn": []
+  },
+  {
+   "id": "K618",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "On the ring a joining node takes over part of one neighbour's stretch, and a leaving node's stretch passes to its neighbour. Keys elsewhere do not move.",
+   "misconception": "Adding a node reshuffles most keys.",
+   "sourceId": "dynamo-sosp07",
+   "section": "4.2 Partitioning Algorithm",
+   "dependsOn": [
+    "K617"
+   ]
+  },
+  {
+   "id": "K619",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A write is sent to all N copies and succeeds once W of them reply; a read succeeds once R reply. N is the number of copies that should hold the data, whether or not they are reachable now. In this game an operation that cannot get enough replies fails.",
+   "misconception": "When a copy is down, N shrinks to the copies still up.",
+   "sourceId": "cassandra-dynamo",
+   "section": "Tunable Consistency",
+   "dependsOn": []
+  },
+  {
+   "id": "K620",
+   "kind": "formula",
+   "boundary": "simplified",
+   "statement": "If R + W > N, the copies a read hears from and the copies that accepted a successful write share at least one, so the read can see that write. In this game that shared copy is enough to return the newest value.",
+   "misconception": "Reading from any one copy is enough as long as writes reach most copies.",
+   "sourceId": "cassandra-dynamo",
+   "section": "Picking Consistency Levels",
+   "dependsOn": [
+    "K619"
+   ]
+  },
+  {
+   "id": "K621",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "An operation that waits for several replies takes as long as the slowest of those it needs: the R-th fastest for a read, the W-th fastest for a write when all copies are asked at once.",
+   "misconception": "The time of an operation is the average of the reply times.",
+   "sourceId": "dynamo-sosp07",
+   "section": "4.5 Execution of get () and put () operations",
+   "dependsOn": [
+    "K619"
+   ]
+  },
+  {
+   "id": "K622",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "CAP forces a choice only while the network is partitioned: a replicated store then has to lower availability or lower consistency.",
+   "misconception": "A store must permanently pick two of three letters, even when the network is healthy.",
+   "sourceId": "abadi-pacelc",
+   "section": "CAP IS FOR FAILURES",
+   "dependsOn": []
+  },
+  {
+   "id": "K623",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "In a cluster that needs a majority, only a side of a partition holding more than half of the members stays available. A side without a majority does not serve requests. In this game every copy on the majority side answers with the latest value.",
+   "misconception": "Every side of a split keeps serving, or the side with the first leader always wins.",
+   "sourceId": "etcd-failures",
+   "section": "Network partition",
+   "dependsOn": [
+    "K622"
+   ]
+  },
+  {
+   "id": "K624",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "PACELC: if partitioned, a system trades availability against consistency; else it trades latency against consistency. A system that keeps answering through a partition can return old data. In this game such a store answers on every side, and a side that could not receive a write returns the value from before it.",
+   "misconception": "Knowing what a system does during a partition tells you all its tradeoffs.",
+   "sourceId": "abadi-pacelc",
+   "section": "PACELC",
+   "dependsOn": [
+    "K622"
+   ]
+  },
+  {
+   "id": "K625",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "With no partition, a store that waits for the other copies before answering keeps them in step but is held back by the slowest one it waits for. One that answers first and copies afterwards is quicker, and the copies trail behind.",
+   "misconception": "Without a network fault, a replicated store gives strong consistency at no cost in time.",
+   "sourceId": "abadi-pacelc",
+   "section": "DATA REPLICATION",
+   "dependsOn": []
+  },
+  {
+   "id": "K626",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A strong read reflects every write completed before it. An eventual read may reflect any selection of those writes, including none of the recent ones.",
+   "misconception": "An eventual read is at most one write behind.",
+   "sourceId": "terry-baseball",
+   "section": "2. Read Consistency Guarantees",
+   "dependsOn": []
+  },
+  {
+   "id": "K627",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A consistent prefix read reflects the writes from the first one up to some point, in order and without gaps. A bounded staleness read reflects every write older than the bound, plus any selection of newer ones.",
+   "misconception": "Bounded staleness also means the writes are seen without gaps.",
+   "sourceId": "terry-baseball",
+   "section": "2. Read Consistency Guarantees",
+   "dependsOn": [
+    "K626"
+   ]
+  },
+  {
+   "id": "K628",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "One guarantee is stronger than another when it allows a smaller set of results. Strong allows the fewest and eventual the most. Consistent prefix, bounded staleness, monotonic reads and read your writes are not ranked against one another.",
+   "misconception": "All the models form one ladder from strongest to weakest.",
+   "sourceId": "terry-baseball",
+   "section": "2. Read Consistency Guarantees",
+   "dependsOn": [
+    "K626",
+    "K627"
+   ]
+  }
+ ]
+}

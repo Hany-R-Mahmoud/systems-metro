@@ -1,0 +1,66 @@
+{
+ "id": "L06-S06",
+ "card": {
+  "points": [
+   "With N copies, you choose how many must reply before a write (W) or a read (R) counts as done.",
+   "A write is sent to every copy. W only says how many replies to wait for.",
+   "If R + W is more than N, a read hears from at least one copy that took the latest successful write.",
+   "An operation is only as fast as the slowest reply it has to wait for.",
+   "A higher count can cost time, and the operation fails when too few copies can reply."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "Coordinator"
+    },
+    {
+     "id": "r1",
+     "piece": "replica",
+     "label": "Copy 1"
+    },
+    {
+     "id": "r2",
+     "piece": "replica",
+     "label": "Copy 2"
+    },
+    {
+     "id": "r3",
+     "piece": "replica",
+     "label": "Copy 3"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "r1",
+     "label": "write"
+    },
+    {
+     "from": "app",
+     "to": "r2",
+     "label": "write"
+    },
+    {
+     "from": "app",
+     "to": "r3",
+     "label": "read"
+    }
+   ]
+  },
+  "rules": [
+   "K619",
+   "K620",
+   "K621"
+  ]
+ },
+ "steps": [
+  {
+   "family": "quorum-pick",
+   "tag": "quorum-pick",
+   "required": true,
+   "first": "quorum-one-down"
+  }
+ ]
+}

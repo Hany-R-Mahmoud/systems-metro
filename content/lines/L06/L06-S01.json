@@ -1,0 +1,78 @@
+{
+ "id": "L06-S01",
+ "card": {
+  "points": [
+   "Scaling gives a service room for more work: a bigger machine (up) or more machines side by side (out).",
+   "Changing a machine's size often means a pause while it is set up again.",
+   "Extra machines can join while the old ones keep serving, if the app and its routing allow that.",
+   "With several smaller machines, one failure takes away only that machine's share of the capacity.",
+   "Adding machines works when any of them can serve any user. A login kept in one server's memory gets in the way."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Users"
+    },
+    {
+     "id": "balancer",
+     "piece": "balancer",
+     "label": "Balancer"
+    },
+    {
+     "id": "s1",
+     "piece": "service",
+     "label": "Server 1"
+    },
+    {
+     "id": "s2",
+     "piece": "service",
+     "label": "Server 2"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "balancer"
+    },
+    {
+     "from": "balancer",
+     "to": "s1"
+    },
+    {
+     "from": "balancer",
+     "to": "s2",
+     "label": "added"
+    },
+    {
+     "from": "s1",
+     "to": "db"
+    },
+    {
+     "from": "s2",
+     "to": "db"
+    }
+   ]
+  },
+  "rules": [
+   "K601",
+   "K602",
+   "K603",
+   "K604"
+  ]
+ },
+ "steps": [
+  {
+   "family": "scale-plans",
+   "tag": "scale-plans",
+   "required": true,
+   "first": "plan-plain-failure"
+  }
+ ]
+}
