@@ -1,0 +1,12 @@
+{
+ "family": "loss-stall",
+ "template": "mark",
+ "rules": ["K118", "K119", "K120"],
+ "replay": "A seed varies the HTTP version, 3 to 6 files, how their packets are interleaved and which packet is lost.",
+ "view": {
+  "facts": [{ "label": "Version", "value": "HTTP/{$.version}" }],
+  "strips": "$.board.strips",
+  "items": "$.board.files",
+  "expect": "$solved.answer"
+ }
+}
