@@ -58,9 +58,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Lines 1 to 8: call steps reviewed, fixed and merged into `lead/d-content`. Cause steps merged: lines 2 to 8 (16 of 27).
-- Running: L09 cause steps (S02 to S04 in `d-content-L09`, S05 and S07 in `d-content-L09b`); L10 fixes (`d-content-L10`); cause steps of L11-S02, L11-S03 and L12-S08 (`d-content-L07`).
-- Next: L10 cause steps (S03, S05, S07) after its fixes. Waiting on lead B: `tests/b/check-view.mjs` rejects an accepted answer when any one dial equals its start value; it fails `bucket-gate-cause`, `least-conn-cause` and `weight-share-cause`.
+- Lines 1 to 8: call steps reviewed, fixed and merged into `lead/d-content`. Cause steps merged: lines 2 to 8 (16 of 24).
+- Running: L09 cause steps (S02 to S04 in `d-content-L09`, S05 and S07 in `d-content-L09b`); L10 fixes (`d-content-L10`); fixes from the screen play of line 4 plus outcome notes in all cause steps (`d-content-L04`).
+- Next: L10 cause steps (S03, S05, S07) after its fixes, each with outcome `notes` from `judge`. Amendment 7: the cause steps of L11-S02, L11-S03 and L12-S08 belong to lead C.
 - Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
 - Cards: parts and the plain rule only; the tempting case is left to the board (concept, section 4). Done on lines 1 to 5; writers of later lines are told.
 - `lru-evict` and `evict-compare` have `view.replay`. A family that exports `replay` must have the field (amendment 6).
