@@ -1,8 +1,8 @@
 # Systems Metro, lead B (Board) progress
 
 ## Tasks
-- [ ] Plan, view language and red-team
-- [ ] B1: board and the 17 pieces
+- [x] Plan, view language and red-team
+- [x] B1: board and the 17 pieces
 - [ ] B2 first half: play core, `order`, `mark`, `docs/template-views.md`; first MERGE READY
 - [ ] B2 second half: `trace`, `place`, `connect`
 - [ ] B3: `sort`, `dial`, keyboard and phone passes for all seven
@@ -13,10 +13,15 @@
 
 - 2026-12-23: `docs/plan-b.md` and `docs/template-views.md` version 1 committed. Wave 1 running: w1 pieces, w2 board, w3 play core, and the red-team.
 
+- 2026-12-23: red-team, 25 findings, applied in plan and views version 2 (`1fa9a6a`). `judge` merged with 41 gold cases (`9022375`); it also matches `rush-hour` on 9 of 9 cases. Board merged: layout and board checks pass, screenshots skipped by default. A zone frame got a negative size in a 0 or 1 px box; fixed in `6832989`.
+
 ## Rounds
 
 | Step | Worker rounds | Review rounds |
 |---|---|---|
+| w1 pieces | 1 | 0 |
+| w2 board | 1 | 0 |
+| w3 play core | 1 (running) | 0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -36,6 +41,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- Wave 1 workers report: review diffs, `node --check`, commit on `b/w1` to `b/w3`, merge into `lead/b-board`, remove their worktrees.
-- Read `docs/red-team-b.md`; apply what holds to the plan and `docs/template-views.md`.
-- Write briefs `b-w4` (`order`) and `b-w5` (`mark`), launch, then the first code MERGE READY.
+- w3 (frame, mover, test page, `check-view`) reports: review, commit on `b/w3`, merge, remove its worktree.
+- Make worktrees `b-board-w4` and `b-board-w5`, launch `docs/briefs/b-w4.md` (`order`) and `b-w5.md` (`mark`), then MERGE READY.
+- Later: the board's own words move from `board.js` to `play/strings.js` or a map the shell can replace.
