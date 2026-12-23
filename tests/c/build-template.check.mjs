@@ -69,6 +69,10 @@ function naming() {
   for (const el of document.querySelectorAll('.bul-root button')) {
     if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
     const name = el.dataset.gaAction;
+    if (el.closest('.bul-locked')) { // after Run nothing here may be offered
+      if (name) faults.push(`locked control still named: ${name}`);
+      continue;
+    }
     if (!name) faults.push(`control with no name: ${el.className}`);
     else if (names.includes(name)) faults.push(`name used twice: ${name}`);
     names.push(name);
