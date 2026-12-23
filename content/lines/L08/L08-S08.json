@@ -1,0 +1,55 @@
+{
+ "id": "L08-S08",
+ "card": {
+  "points": [
+   "Two-phase commit makes several participants all save a change, or all drop it.",
+   "First the coordinator asks each participant to prepare. It decides commit only when every one says it is prepared.",
+   "Before saying it is prepared, a participant may abort by itself.",
+   "The coordinator may abort, for instance when an answer takes too long, and then tells everyone to abort.",
+   "A prepared participant commits or aborts only when the coordinator tells it, and waits until then."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "co",
+     "piece": "service",
+     "label": "Coordinator"
+    },
+    {
+     "id": "p1",
+     "piece": "database",
+     "label": "Participant 1"
+    },
+    {
+     "id": "p2",
+     "piece": "database",
+     "label": "Participant 2"
+    }
+   ],
+   "links": [
+    {
+     "from": "co",
+     "to": "p1",
+     "label": "prepare"
+    },
+    {
+     "from": "co",
+     "to": "p2",
+     "label": "prepare"
+    }
+   ]
+  },
+  "rules": [
+   "K824",
+   "K825",
+   "K826"
+  ]
+ },
+ "steps": [
+  {
+   "family": "commit-paths",
+   "tag": "commit-paths",
+   "required": true
+  }
+ ]
+}

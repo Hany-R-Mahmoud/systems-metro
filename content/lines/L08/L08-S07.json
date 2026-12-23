@@ -1,0 +1,76 @@
+{
+ "id": "L08-S07",
+ "card": {
+  "points": [
+   "A lock with a lease lets one client at a time use something, and frees itself if that client goes quiet.",
+   "Renewing in time starts the lease again. Unrenewed, it runs out and the lock can go to another client.",
+   "A holder that paused may still think it has the lock after the service has given it away.",
+   "Each time the lock is taken, its number goes up. The holder sends that number with every write.",
+   "The store refuses a number older than the newest it has seen, and remembers any newer one."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "a",
+     "piece": "worker",
+     "label": "Client A"
+    },
+    {
+     "id": "b",
+     "piece": "worker",
+     "label": "Client B"
+    },
+    {
+     "id": "lock",
+     "piece": "lock",
+     "label": "Lock service"
+    },
+    {
+     "id": "store",
+     "piece": "database",
+     "label": "Store"
+    }
+   ],
+   "links": [
+    {
+     "from": "a",
+     "to": "lock",
+     "label": "lease"
+    },
+    {
+     "from": "b",
+     "to": "lock",
+     "label": "lease"
+    },
+    {
+     "from": "a",
+     "to": "store",
+     "label": "number 7"
+    },
+    {
+     "from": "b",
+     "to": "store",
+     "label": "number 8"
+    }
+   ]
+  },
+  "rules": [
+   "K820",
+   "K821",
+   "K822",
+   "K823"
+  ]
+ },
+ "steps": [
+  {
+   "family": "lease-handover",
+   "tag": "lease-handover",
+   "required": true
+  },
+  {
+   "family": "fence-check",
+   "tag": "fence-check",
+   "required": true
+  }
+ ]
+}

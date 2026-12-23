@@ -1,0 +1,425 @@
+{
+ "ruleSources": [
+  {
+   "id": "spanner-truetime-docs",
+   "publisher": "Google Cloud, Spanner documentation",
+   "url": "https://docs.cloud.google.com/spanner/docs/true-time-external-consistency",
+   "version": "read 2026-12-23",
+   "summary": "Why stamps from local clocks can misorder transactions.",
+   "scope": "K801"
+  },
+  {
+   "id": "spanner-osdi12",
+   "publisher": "Google, Spanner paper (OSDI 2012)",
+   "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/39966.pdf",
+   "version": "2012",
+   "summary": "TrueTime: a clock reading as an interval with a bounded error.",
+   "scope": "K802"
+  },
+  {
+   "id": "lamport-time-clocks",
+   "publisher": "L. Lamport, Time, Clocks, and the Ordering of Events (CACM 1978)",
+   "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+   "version": "July 1978",
+   "summary": "Happened-before, logical clocks and a total order of events.",
+   "scope": "K803, K804, K805, K806"
+  },
+  {
+   "id": "mattern-vector-time",
+   "publisher": "F. Mattern, Virtual Time and Global States of Distributed Systems",
+   "url": "https://vs.inf.ethz.ch/publ/papers/VirtTimeGlobStates.pdf",
+   "version": "1989",
+   "summary": "Vector clocks: update rules and how two vectors compare.",
+   "scope": "K807, K808, K809"
+  },
+  {
+   "id": "raft-paper",
+   "publisher": "D. Ongaro and J. Ousterhout, In Search of an Understandable Consensus Algorithm",
+   "url": "https://raft.github.io/raft.pdf",
+   "version": "read 2026-12-23",
+   "summary": "Terms, leader election, log replication and safety.",
+   "scope": "K810, K811, K812, K813, K814, K815, K816, K819"
+  },
+  {
+   "id": "etcd-faq",
+   "publisher": "etcd documentation, FAQ",
+   "url": "https://etcd.io/docs/v3.5/faq/",
+   "version": "read 2026-12-23",
+   "summary": "Quorum size and how many members a cluster can lose.",
+   "scope": "K817, K818"
+  },
+  {
+   "id": "etcd-lock-notes",
+   "publisher": "etcd documentation, etcd versus other key-value stores",
+   "url": "https://etcd.io/docs/v3.5/learning/why/",
+   "version": "read 2026-12-23",
+   "summary": "What a lease does and does not guarantee.",
+   "scope": "K820, K821"
+  },
+  {
+   "id": "chubby-osdi06",
+   "publisher": "Google, The Chubby lock service (OSDI 2006)",
+   "url": "https://research.google.com/archive/chubby-osdi06.pdf",
+   "version": "2006",
+   "summary": "Lock generation numbers and sequencers checked by servers.",
+   "scope": "K822, K823"
+  },
+  {
+   "id": "gray-lamport-commit",
+   "publisher": "J. Gray and L. Lamport, Consensus on Transaction Commit",
+   "url": "https://arxiv.org/pdf/cs/0408036",
+   "version": "August 2004",
+   "summary": "Transaction commit states and Two-Phase Commit.",
+   "scope": "K824, K825, K826"
+  },
+  {
+   "id": "sagas-1987",
+   "publisher": "H. Garcia-Molina and K. Salem, Sagas (SIGMOD 1987)",
+   "url": "https://cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf",
+   "version": "1987",
+   "summary": "Long transactions split into steps with compensations.",
+   "scope": "K827, K828"
+  },
+  {
+   "id": "azure-saga",
+   "publisher": "Microsoft, Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+   "version": "read 2026-12-23",
+   "summary": "Saga pattern: compensable, pivot and retryable steps.",
+   "scope": "K829"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K801",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "A machine stamps an event with what its own clock shows. If clocks disagree, sorting stamps from different machines can put a later event before an earlier one. The game gives each clock a fixed error.",
+   "misconception": "A log sorted by timestamp shows what really happened first.",
+   "sourceId": "spanner-truetime-docs",
+   "section": "External consistency",
+   "dependsOn": []
+  },
+  {
+   "id": "K802",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "When a clock reports a bound on its error, a reading stands for every moment within that bound. One event is surely earlier only if its latest possible moment comes before the other's earliest.",
+   "misconception": "The smaller of two readings is always the earlier event, even when their error ranges overlap or touch.",
+   "sourceId": "spanner-osdi12",
+   "section": "3 TrueTime",
+   "dependsOn": [
+    "K801"
+   ]
+  },
+  {
+   "id": "K803",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "One event happened before another if it comes earlier on the same process, or one sends a message and the other receives it, or a chain of such steps links them. With no chain either way, the two are concurrent.",
+   "misconception": "Of two events on different machines, one must have happened before the other.",
+   "sourceId": "lamport-time-clocks",
+   "section": "The Partial Ordering",
+   "dependsOn": []
+  },
+  {
+   "id": "K804",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Lamport clock: a process adds 1 for each event, and a message carries its send stamp. A receive is stamped 1 more than the larger of the process's last number and the message's stamp. The game counts in steps of 1.",
+   "misconception": "A receive takes the message's stamp plus 1, even when the receiver's clock is already further on.",
+   "sourceId": "lamport-time-clocks",
+   "section": "Logical Clocks",
+   "dependsOn": [
+    "K803"
+   ]
+  },
+  {
+   "id": "K805",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "To put all events in one line, sort by Lamport stamp and settle equal stamps by a ranking of the processes agreed beforehand. The ranking is arbitrary.",
+   "misconception": "Equal stamps are settled by which event really happened first.",
+   "sourceId": "lamport-time-clocks",
+   "section": "Ordering the Events Totally",
+   "dependsOn": [
+    "K804"
+   ]
+  },
+  {
+   "id": "K806",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A cause always gets a smaller Lamport stamp than its effect, but a smaller stamp does not show that one event caused the other: the two may be concurrent.",
+   "misconception": "If one stamp is smaller, that event led to the other.",
+   "sourceId": "lamport-time-clocks",
+   "section": "Logical Clocks",
+   "dependsOn": [
+    "K804"
+   ]
+  },
+  {
+   "id": "K807",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Vector clock: each process keeps one count per process. At every event it adds 1 to its own count. A message carries the sender's counts, and the receiver then keeps, position by position, the larger of its counts and the message's.",
+   "misconception": "A receive just copies the sender's vector, or adds the two vectors together.",
+   "sourceId": "mattern-vector-time",
+   "section": "7 Vector time",
+   "dependsOn": [
+    "K803"
+   ]
+  },
+  {
+   "id": "K808",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "Vector A comes before vector B when no count in A is larger than in B and at least one is smaller. If neither comes before the other and they differ, the events are concurrent.",
+   "misconception": "The vector with the larger total, or the larger first count, is the later one.",
+   "sourceId": "mattern-vector-time",
+   "section": "7 Vector time",
+   "dependsOn": [
+    "K807"
+   ]
+  },
+  {
+   "id": "K809",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "With vector clocks, one event happened before another exactly when its vector comes before the other's, so concurrent events can be told apart from caused ones.",
+   "misconception": "Vector clocks, like single-number clocks, cannot show that two events are unrelated.",
+   "sourceId": "mattern-vector-time",
+   "section": "8 The structure of vector time",
+   "dependsOn": [
+    "K808"
+   ]
+  },
+  {
+   "id": "K810",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A follower that hears from no leader for its whole timeout moves to the next term, votes for itself and asks the other nodes for their votes. Timeouts are picked at random so that usually one node asks first.",
+   "misconception": "The node with the lowest number, or the longest log, is named leader without asking anyone.",
+   "sourceId": "raft-paper",
+   "section": "5.2 Leader election",
+   "dependsOn": []
+  },
+  {
+   "id": "K811",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A node gives at most one vote in a term. A candidate leads only if votes, its own included, come from more than half of all the cluster's nodes, stopped ones included in that total.",
+   "misconception": "Winning needs only more than half of the nodes that are still running.",
+   "sourceId": "raft-paper",
+   "section": "5.2 Leader election",
+   "dependsOn": [
+    "K810"
+   ]
+  },
+  {
+   "id": "K812",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "A node refuses a candidate whose log is less up to date than its own. The log whose last entry has the later term is more up to date; if the last terms match, the longer log is. Equal logs get the vote.",
+   "misconception": "The longer log always wins, whatever the terms of its entries.",
+   "sourceId": "raft-paper",
+   "section": "5.4.1 Election restriction",
+   "dependsOn": [
+    "K811"
+   ]
+  },
+  {
+   "id": "K813",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Terms only count upward. A node that learns of a later term adopts it, and a leader or candidate doing so steps down to follower. A request from an older term is refused.",
+   "misconception": "A leader stays leader until someone switches it off.",
+   "sourceId": "raft-paper",
+   "section": "5.1 Raft basics",
+   "dependsOn": []
+  },
+  {
+   "id": "K814",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "The leader sends a new entry of its own term to its followers. Once it is stored on more than half of the cluster, the leader counting itself, it is committed; the leader then applies it and answers the client.",
+   "misconception": "The leader answers as soon as it has written the entry itself, or only after every follower has it.",
+   "sourceId": "raft-paper",
+   "section": "5.3 Log replication",
+   "dependsOn": []
+  },
+  {
+   "id": "K815",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Along with new entries the leader names the position and term of the entry just before them. A follower that has no matching entry there refuses them.",
+   "misconception": "A follower accepts whatever the leader sends and adds it at the end.",
+   "sourceId": "raft-paper",
+   "section": "5.3 Log replication",
+   "dependsOn": [
+    "K814"
+   ]
+  },
+  {
+   "id": "K816",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "After a refusal the leader tries one position earlier, until both logs match. The follower then drops its conflicting entries and all after them, and takes the leader's. The game steps back one position per try.",
+   "misconception": "The leader copies the follower's extra entries, or merges the two logs.",
+   "sourceId": "raft-paper",
+   "section": "5.3 Log replication",
+   "dependsOn": [
+    "K815"
+   ]
+  },
+  {
+   "id": "K817",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "A cluster of n members needs a majority of them, n divided by 2 rounded down, plus 1, to agree. It keeps working while no more than the rest are lost.",
+   "misconception": "Adding a fourth node to three lets the cluster lose one more.",
+   "sourceId": "etcd-faq",
+   "section": "Why an odd number of cluster members?",
+   "dependsOn": []
+  },
+  {
+   "id": "K818",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "When the network splits a cluster, only a side that holds a majority of all members can go on accepting writes, so at most one side can. An even split may leave no side able to.",
+   "misconception": "Each side of a split picks its own leader and both keep accepting writes.",
+   "sourceId": "etcd-faq",
+   "section": "What is failure tolerance?",
+   "dependsOn": [
+    "K817"
+   ]
+  },
+  {
+   "id": "K819",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A leader cut off from the majority may still believe it leads, since it cannot hear of a newer term, but it cannot get new entries committed.",
+   "misconception": "A leader that loses the network knows at once that it has been replaced.",
+   "sourceId": "raft-paper",
+   "section": "8 Client interaction",
+   "dependsOn": [
+    "K813",
+    "K814"
+   ]
+  },
+  {
+   "id": "K820",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A lease lets a client hold a lock for a set time. Renewing in time starts that time again. If it runs out unrenewed, the service takes the lock back and another client can get it. The game ignores clock error here.",
+   "misconception": "A client keeps its lock until it says it is done.",
+   "sourceId": "etcd-lock-notes",
+   "section": "Notes on the usage of lock and lease",
+   "dependsOn": []
+  },
+  {
+   "id": "K821",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Holder and service measure the lease on their own clocks, and a holder may still think it owns a lock the service has already taken back. A lease alone therefore does not keep two clients apart.",
+   "misconception": "Once a lease ends, its old holder cannot send anything more.",
+   "sourceId": "etcd-lock-notes",
+   "section": "Notes on the usage of lock and lease",
+   "dependsOn": [
+    "K820"
+   ]
+  },
+  {
+   "id": "K822",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Each time a free lock is taken, its generation number goes up, and the holder sends that number with its requests. It is often called a fencing token. The game raises it by exactly 1.",
+   "misconception": "A lock's number stays the same whoever holds it.",
+   "sourceId": "chubby-osdi06",
+   "section": "2.3 Files, directories, and handles",
+   "dependsOn": [
+    "K820"
+   ]
+  },
+  {
+   "id": "K823",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The server being written to refuses a number older than the newest it has seen. A number is only outdated there once a newer one has reached it. The game's store accepts an equal or newer number and remembers it.",
+   "misconception": "The store rejects an old holder's write the moment the lease ends, even if it has seen no newer number.",
+   "sourceId": "chubby-osdi06",
+   "section": "2.4 Locks and sequencers",
+   "dependsOn": [
+    "K822"
+   ]
+  },
+  {
+   "id": "K824",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Two-phase commit: a coordinator asks the participants to prepare, and decides commit only after every one of them has answered that it is prepared.",
+   "misconception": "Commit goes ahead when most participants are ready.",
+   "sourceId": "gray-lamport-commit",
+   "section": "3.1 The Protocol",
+   "dependsOn": []
+  },
+  {
+   "id": "K825",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Before a participant has said it is prepared, it may abort by itself. The coordinator may also abort, for instance when an answer takes too long, and then tells all participants to abort.",
+   "misconception": "A participant that wants to abort must first get the others to agree.",
+   "sourceId": "gray-lamport-commit",
+   "section": "3.1 The Protocol",
+   "dependsOn": [
+    "K824"
+   ]
+  },
+  {
+   "id": "K826",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A prepared participant cannot decide alone: it commits or aborts only when told. If the coordinator fails first, it has to wait. In the game, participants talk only to the coordinator.",
+   "misconception": "A prepared participant that hears nothing can safely abort, or safely commit.",
+   "sourceId": "gray-lamport-commit",
+   "section": "3.3 The Problem with Two-Phase Commit",
+   "dependsOn": [
+    "K824"
+   ]
+  },
+  {
+   "id": "K827",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A saga is a chain of local transactions that each commit on their own. If it cannot go on, each step already committed is undone by a compensating transaction written for it.",
+   "misconception": "A failed saga rolls back by itself, like one database transaction.",
+   "sourceId": "sagas-1987",
+   "section": "1. INTRODUCTION",
+   "dependsOn": []
+  },
+  {
+   "id": "K828",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The step that fails is rolled back inside its own service and needs no compensation. The committed steps before it are compensated newest first. Some systems allow other orders; the game keeps this one.",
+   "misconception": "The failed step is compensated too, or the undoing starts with the first step.",
+   "sourceId": "sagas-1987",
+   "section": "4. BACKWARD RECOVERY",
+   "dependsOn": [
+    "K827"
+   ]
+  },
+  {
+   "id": "K829",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A pivot step is the point of no return. Until it succeeds, a failure is answered by undoing. After it has succeeded, the steps that follow are retried until they finish, and nothing is undone.",
+   "misconception": "Any failing step, however late, unwinds the whole saga.",
+   "sourceId": "azure-saga",
+   "section": "Key concepts in the Saga pattern",
+   "dependsOn": [
+    "K827"
+   ]
+  }
+ ]
+}

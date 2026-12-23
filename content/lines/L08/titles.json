@@ -1,0 +1,6 @@
+{
+ "L08-S07": {
+  "title": "Locks and fencing tokens",
+  "goal": "Work out when a store turns away a late write from an expired holder."
+ }
+}

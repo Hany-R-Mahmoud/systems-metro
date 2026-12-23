@@ -1,0 +1,64 @@
+{
+ "id": "L08-S09",
+ "card": {
+  "points": [
+   "A saga spreads one long job over several services, each committing its own step.",
+   "When a step fails for good, it rolls back inside its own service.",
+   "Each step committed before it is then undone by its own compensating action, newest first.",
+   "One step can be the point of no return. After it succeeds, later steps are retried until they finish."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "saga",
+     "piece": "service",
+     "label": "Coordinator"
+    },
+    {
+     "id": "order",
+     "piece": "service",
+     "label": "Orders"
+    },
+    {
+     "id": "stock",
+     "piece": "service",
+     "label": "Stock"
+    },
+    {
+     "id": "pay",
+     "piece": "service",
+     "label": "Payments"
+    }
+   ],
+   "links": [
+    {
+     "from": "saga",
+     "to": "order",
+     "label": "do or undo"
+    },
+    {
+     "from": "saga",
+     "to": "stock",
+     "label": "do or undo"
+    },
+    {
+     "from": "saga",
+     "to": "pay",
+     "label": "do or undo"
+    }
+   ]
+  },
+  "rules": [
+   "K827",
+   "K828",
+   "K829"
+  ]
+ },
+ "steps": [
+  {
+   "family": "saga-walk",
+   "tag": "saga-walk",
+   "required": true
+  }
+ ]
+}
