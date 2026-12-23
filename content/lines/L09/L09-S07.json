@@ -50,6 +50,11 @@
    "family": "availability",
    "tag": "availability",
    "required": true
+  },
+  {
+   "family": "availability-cause",
+   "tag": "availability-cause",
+   "required": true
   }
  ]
 }

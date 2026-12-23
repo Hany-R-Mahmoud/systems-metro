@@ -1,0 +1,10 @@
+{"samples": [
+  {"case": "pool-size-cause-01", "answer": {"pay": 8, "search": 5}, "correct": true},
+  {"case": "pool-size-cause-01", "answer": {"pay": 11, "search": 5}, "correct": true},
+  {"case": "pool-size-cause-03", "answer": {"pay": 6, "search": 6}, "correct": true},
+  {"case": "pool-size-cause-07", "answer": {"pay": 13, "search": 7}, "correct": true},
+  {"case": "pool-size-cause-01", "answer": {"pay": 16, "search": 0}, "correct": false},
+  {"case": "pool-size-cause-01", "answer": {"pay": 12, "search": 5}, "correct": false},
+  {"case": "pool-size-cause-03", "answer": {"pay": 7, "search": 5}, "correct": false},
+  {"case": "pool-size-cause-07", "answer": {"pay": 12, "search": 6}, "correct": false}
+]}

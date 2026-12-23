@@ -58,7 +58,8 @@ export function judge(c, answer) {
     return { correct: false };
   }
   const left = leaving(c, added);
-  return { correct: left === c.target, left };
+  const notes = [`${left} leaves when ${c.after[0]} arrives, ${left === c.target ? 'as asked' : `not ${c.target}`}.`];
+  return { correct: left === c.target, left, notes };
 }
 
 export function replay(c, answer) {

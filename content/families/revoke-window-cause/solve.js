@@ -22,7 +22,12 @@ export function judge(c, answer) {
   if (!Number.isInteger(life) || life < 1 || life > LONGEST) return { correct: false };
   const out = outAfter(c, life) <= c.outWithin;
   const rare = renewals(c, life) <= c.maxRenewals;
-  return { correct: out && rare, out, rare };
+  const count = renewals(c, life);
+  const notes = [
+    `A blocked user is out in ${outAfter(c, life)} min at worst, ${c.outWithin} min allowed.`,
+    `${count} ${count === 1 ? 'renewal' : 'renewals'} in ${c.hours} h, ${c.maxRenewals} allowed.`,
+  ];
+  return { correct: out && rare, out, rare, notes };
 }
 
 const lifetimes = () => Array.from({ length: LONGEST }, (_, i) => i + 1);

@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "error-cause-01", "answer": { "target": "99.51" }, "correct": true },
+  { "case": "error-cause-01", "answer": { "target": "99.80" }, "correct": true },
+  { "case": "error-cause-01", "answer": { "target": "99.50" }, "correct": false },
+  { "case": "error-cause-01", "answer": { "target": "99.81" }, "correct": false },
+  { "case": "error-cause-03", "answer": { "target": "99.50" }, "correct": true },
+  { "case": "error-cause-06", "answer": { "target": "99.26" }, "correct": false }
+ ]
+}

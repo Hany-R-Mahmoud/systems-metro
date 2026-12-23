@@ -73,7 +73,7 @@ export function mountLine(el, { line, states = {}, onStation, frame = null, bann
       );
       const thumb = thumbs[station.id];
       if (thumb) {
-        thumb.width = thumb.height = Math.min(wide ? 56 : 40, row - 12);
+        thumb.width = thumb.height = Math.min(wide ? 56 : 48, row - 10);
         button.append(thumb);
       }
       button.addEventListener('click', () => onStation?.(station.id));

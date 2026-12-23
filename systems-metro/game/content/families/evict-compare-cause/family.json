@@ -20,7 +20,7 @@
    ] }
   }],
   "items": { "$each": { "$unique": "$.before" }, "item": { "id": "$item", "label": "$item" } },
-  "parts": [{ "label": "Your reads", "ordered": true, "repeat": true, "max": "$.add" }],
+  "parts": [{ "label": "Your uses", "ordered": true, "repeat": true, "max": "$.add" }],
   "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Safe"] }
  }
 }

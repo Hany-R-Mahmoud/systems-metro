@@ -50,9 +50,15 @@ function run(c, limit) {
 export function judge(c, answer) {
   const limit = answer?.limit;
   if (!Number.isInteger(limit) || limit < 1 || limit > c.limits.max) return { correct: false };
-  const { idle, most } = run(c, limit);
+  const { idle, most, steps } = run(c, limit);
   const overflow = most > c.goal.room;
-  return { correct: !idle && !overflow, idle, overflow };
+  let notes = [`The buffer never overflows: at most ${most} of ${c.goal.room} MB.`, 'The receiver never idles while messages wait.'];
+  if (overflow) notes = [`The buffer overflows: ${most} MB in room for ${c.goal.room} MB.`];
+  else if (idle) {
+    notes = [`The receiver idles while M${steps.at(-1).idle} still waits.`,
+      `Up to then the buffer held at most ${most} of ${c.goal.room} MB.`];
+  }
+  return { correct: !idle && !overflow, idle, overflow, notes };
 }
 
 export function solve(c) {

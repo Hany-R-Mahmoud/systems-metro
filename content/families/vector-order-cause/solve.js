@@ -49,12 +49,27 @@ function options(c) {
   return free.flatMap((s) => free.filter((r) => gauge(r) !== gauge(s) && tick(r) > tick(s)).map((r) => [s.id, r.id]));
 }
 
+// How the three named events stand to each other.
+function notesOf(c, v) {
+  const name = (id) => c.events.find((e) => e.id === id).label;
+  const { order: [a, b], apart } = c.goal;
+  const tied = [a, b].filter((id) => linked(v, apart, id));
+  return [
+    `${name(a)} and ${name(b)} are ${linked(v, a, b) ? 'ordered' : 'concurrent'}.`,
+    tied.length ? `${name(apart)} is ordered with ${tied.map(name).join(' and ')}.` : `${name(apart)} is concurrent with both.`,
+  ];
+}
+
 export function judge(c, answer) {
+  if (Array.isArray(answer) && !answer.length) return { correct: false, notes: notesOf(c, vectors(c.events, sent(c))) };
   if (!Array.isArray(answer) || answer.length !== 1 || !Array.isArray(answer[0])) return { correct: false };
   const [from, to] = answer[0];
-  if (!options(c).some(([s, r]) => s === from && r === to)) return { correct: false, allowed: false };
+  if (!options(c).some(([s, r]) => s === from && r === to)) {
+    const known = [from, to].every((id) => c.events.some((e) => e.id === id));
+    return { correct: false, allowed: false, ...(known && { notes: ['That message is not allowed here.'] }) };
+  }
   const v = vectors(c.events, [...sent(c), [from, to]]);
-  return { correct: goalMet(c, v), allowed: true, ordered: linked(v, ...c.goal.order) };
+  return { correct: goalMet(c, v), allowed: true, ordered: linked(v, ...c.goal.order), notes: notesOf(c, v) };
 }
 
 // Under the belief, a message tells the receiver about the sender's own gauge and nothing else.
