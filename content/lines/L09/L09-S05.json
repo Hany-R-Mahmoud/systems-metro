@@ -2,7 +2,7 @@
  "id": "L09-S05",
  "card": {
   "points": [
-   "A bulkhead splits a resource into pools, so trouble with one dependency cannot use it all up.",
+   "With a bulkhead, each dependency draws from its own pool, so one in trouble cannot drain the whole resource.",
    "For steady traffic and equal call times: slots busy = calls per second × seconds each. Add any spare asked for, round up.",
    "With no free slot in its pool, a call is refused at once. There is no waiting line here.",
    "Separate pools do not lend slots to each other. A slow dependency can fill only its own pool.",
@@ -11,47 +11,41 @@
   "diagram": {
    "nodes": [
     {
-     "id": "app",
-     "piece": "service",
-     "label": "Your service"
+     "id": "calls",
+     "piece": "client",
+     "label": "Calls"
     },
     {
-     "id": "pay",
+     "id": "check",
+     "piece": "gateway",
+     "label": "Slot check"
+    },
+    {
+     "id": "pool",
      "piece": "worker",
-     "label": "Pay pool"
+     "label": "Its own pool"
     },
     {
-     "id": "find",
-     "piece": "worker",
-     "label": "Search pool"
-    },
-    {
-     "id": "bank",
+     "id": "dep",
      "piece": "service",
-     "label": "Payments"
-    },
-    {
-     "id": "index",
-     "piece": "search",
-     "label": "Search"
+     "label": "Dependency"
     }
    ],
    "links": [
     {
-     "from": "app",
-     "to": "pay"
+     "from": "calls",
+     "to": "check",
+     "label": "call or refusal"
     },
     {
-     "from": "app",
-     "to": "find"
+     "from": "check",
+     "to": "pool",
+     "label": "takes a slot"
     },
     {
-     "from": "pay",
-     "to": "bank"
-    },
-    {
-     "from": "find",
-     "to": "index"
+     "from": "pool",
+     "to": "dep",
+     "label": "runs"
     }
    ]
   },

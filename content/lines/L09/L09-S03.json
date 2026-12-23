@@ -5,8 +5,8 @@
    "A retry sends a failed call again, because many faults pass quickly.",
    "Backoff doubles the wait before each retry, up to a cap. Here a failed try fails at once, and the wait starts then.",
    "With full jitter, each wait is a random share of that backoff, from 0 to 100%, so clients do not all come back together.",
-   "After a lost connection, GET, PUT and DELETE may be sent again. A POST may not, unless it is known to be safe to repeat.",
-   "Each request gets a fixed number of tries. Never retry a malformed one, or one the server rejects as overloaded."
+   "GET, PUT and DELETE can be resent when the connection is lost. POST needs one thing first: knowing that a second copy does no harm.",
+   "A request is allowed only so many tries. A malformed one gets no second try. Here, one turned down by an overloaded server gets none either."
   ],
   "diagram": {
    "nodes": [

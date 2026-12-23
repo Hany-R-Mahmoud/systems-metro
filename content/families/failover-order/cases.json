@@ -10,7 +10,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "East",
    "next": "West",
    "state": "not answering",
@@ -61,7 +61,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "A",
    "next": "B",
    "state": "silent",
@@ -107,7 +107,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "Oak",
    "next": "Elm",
    "state": "silent",
@@ -164,7 +164,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "Blue",
    "next": "Green",
    "state": "not answering",
@@ -205,7 +205,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "Kite",
    "next": "Lark",
    "state": "silent",
@@ -241,7 +241,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "Rome",
    "next": "Oslo",
    "state": "not answering",
@@ -293,7 +293,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "DB1",
    "next": "DB2",
    "state": "silent",
@@ -344,7 +344,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "Red",
    "next": "Gold",
    "state": "silent",
@@ -391,7 +391,7 @@
     "K921",
     "K922"
    ],
-   "ask": "Order the steps left: never two primaries, and writes back as soon as possible.",
+   "ask": "Order the steps still needed to get writes back safely and soon, and to have a spare again.",
    "old": "Nile",
    "next": "Volga",
    "state": "not answering",

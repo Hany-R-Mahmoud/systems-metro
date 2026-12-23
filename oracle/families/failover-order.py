@@ -3,8 +3,8 @@ import json
 import sys
 from itertools import permutations
 
-# (earlier, later): act on a found failure; cut off before promoting; promote before writes or a new
-# standby; and writes come back before the new standby is built, since the ask wants them soonest.
+# (earlier, later): a reported failure comes before the cut off and the cut off before promoting (card,
+# K921 and K922); promote, then send writes, then build the new standby (K921).
 BEFORE = [("detect", "fence"), ("fence", "promote"), ("promote", "send"), ("promote", "rebuild"), ("send", "rebuild")]
 
 

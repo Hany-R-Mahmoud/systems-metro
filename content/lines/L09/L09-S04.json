@@ -2,11 +2,11 @@
  "id": "L09-S04",
  "card": {
   "points": [
-   "A circuit breaker stops a caller from hammering a service that is failing.",
-   "Closed: calls go through and failures are counted. The count goes back to zero at fixed intervals.",
+   "When a service keeps failing, a circuit breaker lets the caller leave it alone for a while.",
+   "While closed, the breaker passes calls on and keeps a tally of failures, starting from zero again in each new time window.",
    "The failure that brings the count up to the limit opens the breaker.",
-   "Open: every call fails at once, unsent. When the wait timer ends, from that very second, the breaker is half-open.",
-   "Half-open: trial calls go through. Enough successes in a row close it and clear the count; one failure reopens it and restarts the timer."
+   "While open, the breaker sends nothing on: calls get an error straight away. It is half-open from the very second its waiting time is over.",
+   "Half-open is a test with trial calls. One failure reopens it and restarts the timer; only enough successes in a row close it and wipe the count."
   ],
   "diagram": {
    "nodes": [

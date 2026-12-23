@@ -1,4 +1,4 @@
-const ASK = 'Order the steps left: never two primaries, and writes back as soon as possible.';
+const ASK = 'Order the steps still needed to get writes back safely and soon, and to have a spare again.';
 const RULES = ['K920', 'K921', 'K922'];
 const STEPS = ['detect', 'fence', 'promote', 'send', 'rebuild'];
 // Names of up to 5 characters keep every tile label within 18.

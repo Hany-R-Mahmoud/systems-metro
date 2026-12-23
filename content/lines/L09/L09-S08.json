@@ -2,11 +2,11 @@
  "id": "L09-S08",
  "card": {
   "points": [
-   "Near overload, a server turns some requests away early so it can still finish useful work.",
-   "Importance, highest first: Must, High, Low, Spare. Inside one level, the earlier arrival wins.",
+   "Saying no early to some requests lets an almost overloaded server keep serving the others.",
+   "Importance, highest first: Must, High, Low, Spare. Here, inside one level, the earlier arrival wins.",
    "Once a request is turned away for lack of room, nothing less important is served.",
-   "Graceful degradation gives a simpler answer that costs less work, such as a rougher result from a cache.",
-   "Work that cannot finish before its caller gives up is dropped. Finishing exactly at the limit still counts."
+   "With graceful degradation the server still answers, just less fully, at lower cost: say, a rough cached result instead of a freshly worked out one.",
+   "Work that cannot finish before its caller gives up is dropped. Here, finishing exactly at the limit still counts."
   ],
   "diagram": {
    "nodes": [

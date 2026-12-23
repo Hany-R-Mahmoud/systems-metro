@@ -8,7 +8,7 @@
   "facts": [
    { "label": "Starts", "value": "closed, count 0" },
    { "label": "Opens at", "value": "{$.limit} failures" },
-   { "label": "Count resets", "value": "every {$.window} s" },
+   { "label": "Count resets", "value": "every {$.window} s, from 0 s" },
    { "label": "Stays open", "value": "{$.openFor} s" },
    { "label": "Closes after", "value": "{$.toClose} good in a row" },
    { "label": "Each call", "value": "ends at once" }

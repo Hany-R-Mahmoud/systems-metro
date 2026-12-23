@@ -2,10 +2,10 @@
  "id": "L09-S02",
  "card": {
   "points": [
-   "A timeout stops a caller from waiting forever. It is the longest the caller waits for one call before giving up.",
-   "The wait includes network time as well as the server's work. A reply arriving exactly at the limit still counts.",
-   "To choose one, decide how many healthy calls you can afford to cut off, then find the time that only that many exceed.",
-   "A waiting call holds memory, threads and connections. If the server hangs, it holds them for the whole timeout."
+   "A timeout stops a caller from waiting forever: once its wait on one call goes past that time, it gives up.",
+   "The wait includes network time as well as the server's work. Here a reply arriving exactly at the limit still counts.",
+   "Time the healthy calls. Set the timeout so that the only ones running past it are the share you are willing to lose.",
+   "Every call still waiting ties up a thread, a connection and some memory. A hung server keeps them tied up until the timeout ends."
   ],
   "diagram": {
    "nodes": [
