@@ -91,8 +91,13 @@ export function mount(el, { family, view, case: c, onSubmit }) {
 
   function undo() {
     if (locked || !history.length) return;
+    const was = picks.flat();
     picks = history.pop();
     draw();
+    const now = picks.flat();
+    const count = (list, id) => list.filter((x) => x === id).length;
+    const id = [...was, ...now].find((x) => count(was, x) !== count(now, x));
+    frame.announce(id === undefined ? text('play.undone') : text('play.undoneName', { name: tiles ? nameOf(id) : nodeName(id) }));
   }
 
   function back() {

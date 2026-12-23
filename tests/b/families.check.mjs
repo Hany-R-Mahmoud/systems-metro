@@ -78,7 +78,7 @@ export function faults() {
   // a screen that scrolls slides under the Run at its foot; Run is last, so all of it can be scrolled clear
   const screen = host.querySelector('.sm-play');
   const slides = screen && screen.scrollHeight > screen.clientHeight + 2;
-  const under = (el) => slides && el.matches('.sm-play-run');
+  const under = (el) => slides && el.matches('.sm-play-run, .sm-play-undo'); // the sticky foot
   for (const a of host.querySelectorAll('*')) {
     if (!shown(a)) continue;
     const style = getComputedStyle(a);

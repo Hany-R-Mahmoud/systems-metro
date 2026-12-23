@@ -59,6 +59,8 @@
   pointer-events: auto;
 }
 button.sm-board-node { cursor: pointer; }
+/* a page's `button { font: inherit }` must not make a pressable node's name bigger than a still one's */
+.sm-board .sm-board-node { padding-block: 1px; font-size: 13px; line-height: 1.1; }
 .sm-board-node.is-locked { background: var(--pale); cursor: default; }
 .sm-board.is-small .sm-board-node { font-size: 12px; }
 .sm-board-icon { flex: 1 1 0; min-height: 14px; width: 100%; max-height: 44px; display: flex; justify-content: center; }

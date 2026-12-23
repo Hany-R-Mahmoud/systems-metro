@@ -147,6 +147,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       e.preventDefault();
       if (limit === undefined) move(d, delta);
       else set(d, limit);
+      if (!locked) say(d);
     });
     const lower = stepper(d, text('dial.lower', { name: d.label }), 'M3 8h10', () => move(d, -d.step), () => input, `minus:${d.id}`);
     const raise = stepper(d, text('dial.raise', { name: d.label }), 'M3 8h10 M8 3v10', () => move(d, d.step), () => input, `plus:${d.id}`);
@@ -203,6 +204,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
           move(d, (digit - (Math.floor(d.value / place) % 10)) * place);
           if (i + 1 < d.digits) focusAt(i + 1);
         }
+        if (side === undefined && !locked) say(d);
       });
       let from = null;
       let before = 0;

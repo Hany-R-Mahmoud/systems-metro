@@ -5,6 +5,15 @@
 import { text } from './strings.js';
 
 const SLOP = 6; // px a pointer may wander and still be a tap
+const EDGE = { top: 48, bottom: 96 }; // how near an edge a carried piece scrolls; the foot also holds the sticky Run
+
+/** The nearest box, from `node` up, that has something to scroll up and down. */
+export function scrollerOf(node) {
+  for (let el = node; el; el = el.parentElement) {
+    if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el;
+  }
+  return null;
+}
 
 /**
  * @typedef {{ id: string, el: HTMLElement, external?: boolean }} Spot
@@ -110,8 +119,24 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     announce?.(text('play.picked', { name: nameOf(source.el) }));
   }
 
+  // runs every frame of a drag, so a piece held still at an edge keeps the scroller moving
+  function edgeScroll() {
+    if (!drag?.ghost) return;
+    const box = scrollerOf(root);
+    if (box) {
+      const { top, bottom } = box.getBoundingClientRect();
+      // only toward the edge the piece was carried to: picking one up at the foot must not scroll
+      const up = drag.atY <= drag.y ? top + EDGE.top - drag.atY : 0;
+      const down = drag.atY >= drag.y ? drag.atY - (bottom - EDGE.bottom) : 0;
+      if (up > 0) box.scrollTop -= Math.min(12, up / 4);
+      else if (down > 0) box.scrollTop += Math.min(12, down / 4);
+    }
+    drag.frame = requestAnimationFrame(edgeScroll);
+  }
+
   function endDrag() {
     if (!drag) return;
+    cancelAnimationFrame(drag.frame);
     drag.ghost?.remove();
     drag.el.classList.remove('sm-play-dragging');
     drag = null;
@@ -142,7 +167,9 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       root.append(ghost);
       drag.el.classList.add('sm-play-dragging');
       drag.ghost = ghost;
+      drag.frame = requestAnimationFrame(edgeScroll);
     }
+    drag.atY = e.clientY;
     drag.ghost.style.transform = `translate(${dx}px, ${dy}px)`;
   });
 

@@ -239,6 +239,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     mover.cancel();
     const last = history.pop();
     if (!last) return;
+    const was = placed[last.part];
+    const gone = [...was, ...last.list].find((id) => id && was.includes(id) !== last.list.includes(id));
     placed[last.part] = last.list;
     if (last.part !== part) {
       part = last.part;
@@ -247,7 +249,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     }
     draw();
     mover.refresh();
-    frame.announce(text('order.undone'));
+    frame.announce(gone ? text('play.undoneName', { name: byId(gone).label }) : text('order.undone'));
   }
 
   function onDrop(source, target) {

@@ -1,9 +1,10 @@
 // The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
 import { pieceSvg } from '../icons/pieces.js';
+import { scrollerOf } from './drag.js';
 import { checkFrames, playReplay } from './replay.js';
 import { addStrings, text } from './strings.js';
 
-addStrings({ 'play.openPlace': 'open place' });
+addStrings({ 'play.openPlace': 'open place', 'play.ran': 'Running your answer.', 'play.undone': 'Undone.', 'play.undoneName': 'Undone: {name}.' });
 
 const el = (tag, className, content) => {
   const node = document.createElement(tag);
@@ -180,7 +181,10 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   run.dataset.gaAction = 'run';
   run.addEventListener('click', () => {
     if (locked) return;
-    if (waiting.ready) return onRun?.();
+    if (waiting.ready) {
+      announce(text('play.ran')); // first, so what the template or the replay says wins
+      return onRun?.();
+    }
     const { part, message } = waiting;
     if (part !== undefined && parts.length > 1) go(part);
     if (message) {
@@ -195,6 +199,14 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   side.append(undo, run); // Undo stands beside Run on a phone
   root.append(head, work, side, live);
   host.append(root);
+
+  // a ruling beside or below takes room from the board: keep the answer in sight, not the question
+  const sized = new ResizeObserver(() => {
+    if (!locked || root.classList.contains('is-replay')) return;
+    const box = scrollerOf(root);
+    if (box) box.scrollTop += work.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  });
+  sized.observe(host);
 
   const setFlags = (values = {}) => {
     for (const [id, toggle] of flagButtons) if (id in values) toggle.setAttribute('aria-checked', String(Boolean(values[id])));
@@ -285,6 +297,6 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         if (id in expected) toggle.append(markIcon(now[id] === expected[id]));
       }
     },
-    destroy() { player?.stop(); clearTimeout(timer); root.remove(); },
+    destroy() { player?.stop(); clearTimeout(timer); sized.disconnect(); root.remove(); },
   };
 }
