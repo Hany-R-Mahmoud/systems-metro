@@ -1,6 +1,6 @@
 import { mountBoard } from '../../board/board.js';
 import { report } from '../../sim/model.js';
-import { compare, shorten } from './format.js';
+import { compare } from './format.js';
 
 const SHEET = new URL('./build.css', import.meta.url).href;
 
@@ -41,7 +41,7 @@ export function mount(el, { view, case: c, onSubmit }) {
   for (const fact of view.facts ?? []) {
     const item = make('div', 'bul-fact', facts);
     make('dt', '', item, fact.label);
-    make('dd', '', item, `${shorten(read(c, fact.path))} ${fact.unit ?? ''}`.trim());
+    make('dd', '', item, `${read(c, fact.path)} ${fact.unit ?? ''}`.trim());
   }
   const area = make('div', 'bul-area', root);
   const info = make('div', 'bul-info', root);
@@ -135,7 +135,7 @@ export function mount(el, { view, case: c, onSubmit }) {
 
   // What one of this part does, e.g. "Takes 500 req/s · Cost 40".
   function describe(p) {
-    const stats = (p.stats ?? []).map((s) => `${s.label} ${shorten(read(c, s.path))} ${s.unit ?? ''}`.trim());
+    const stats = (p.stats ?? []).map((s) => `${s.label} ${read(c, s.path)} ${s.unit ?? ''}`.trim());
     if (p.cost) stats.push(`Cost ${read(c, p.cost)}`);
     return stats.join(' · ');
   }
