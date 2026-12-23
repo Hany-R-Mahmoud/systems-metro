@@ -334,7 +334,7 @@
       "id": "K323",
       "kind": "fact",
       "boundary": "exact",
-      "statement": "Marking a response private bars shared caches, a CDN edge among them, from keeping it, so every request for it reaches the origin.",
+      "statement": "Marking a response private bars shared caches, a CDN edge among them, from keeping it, so every request that reaches an edge for it goes on to the origin.",
       "misconception": "An edge may keep any response until it goes stale.",
       "sourceId": "rfc9111-response-directives",
       "section": "5.2.2.7. private",

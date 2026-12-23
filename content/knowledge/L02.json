@@ -335,7 +335,7 @@
    "statement": "A stored reply to a POST cannot be used to answer a later POST. A fresh stored reply to a GET can answer a later GET for the same address without asking the server.",
    "misconception": "A cache can answer any call that only reads, whatever its method.",
    "sourceId": "rfc9110-l02",
-   "section": "9.3.3. POST",
+   "section": "9.3.1. GET; 9.3.3. POST",
    "dependsOn": []
   },
   {
