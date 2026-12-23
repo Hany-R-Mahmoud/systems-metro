@@ -12,6 +12,7 @@
 - 2026-12-23: spec, contract, amendment 1 and lead brief read.
 
 - 2026-12-23: gold oracles equal the gold keys, 0 differences in 41 cases (cache-aside 8, ttl-fresh 12, lru-evict 12, availability 9); re-run by the lead.
+- 2026-12-23: red-team done (`docs/red-team-d.md`); findings applied in `docs/plan-d.md` section 7. Views follow lead B's `docs/template-views.md` (f3f7479 on `lead/b-board`); the `play(c)` proposal is withdrawn.
 
 ## Rounds
 
@@ -31,7 +32,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Wave 1 running: gold oracles, check tool with gold `solve.js`, red-team (all in this worktree); rules and cards for L04 (`.worktrees/d-content-L04`) and L01 (`.worktrees/d-content-L01`).
-- Then: apply red-team, merge gold work into `d/L04`, L04 family writers, two reviewers, fix, `MERGE READY`.
-- Asked the dispatcher for a contract amendment: `play(c)` as the bridge between keys and templates (`docs/plan-d.md` section 3).
-- Lines unassigned: 2, 3, 5 to 12. Running: 4, 1. Merged: none.
+- Running: check tool with gold `solve.js` and views (this worktree); rules and cards for L04, L01, L02, L03, each in `.worktrees/d-content-<line>` on `d/<line>`.
+- Then per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`. Line 4 goes first at every step.
+- Views can only be tested when lead B's `game/src/play/answer.js` is on `main`.
+- Asked the dispatcher to confirm that lead C owns `content/families/rush-hour/` and `content/knowledge/model.json`.
+- Lines unassigned: 5 to 12. Running: 4, 1, 2, 3. Merged: none.
