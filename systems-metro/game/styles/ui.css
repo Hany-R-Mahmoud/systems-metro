@@ -112,7 +112,7 @@
 .sm-ui-play.is-ruled :is(.sm-play-run, .bul-run) { display: none; }
 /* under the sheet, the spent pieces give their room to the board and its marks */
 @media (max-width: 899px) {
-  .sm-ui-play.is-ruled :is(.sm-place .sm-play-tray, .sm-order-tray) { display: none; }
+  .sm-ui-play.is-ruled :is(.sm-place .sm-play-tray, .sm-order-tray, .sm-play-tray:has(> .sm-mark-sources)) { display: none; }
 }
 
 @media (min-width: 900px) {
