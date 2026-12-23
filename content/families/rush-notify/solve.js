@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,14 +22,15 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-notify') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-notify', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   // Half the seeds forbid repeats, so checking is the answer; the rest allow them and cannot afford it.
   const checked = random() < 0.5;
   const scenario = {
     model: 'notify',
-    eventsPerSecond: pick([20, 30, 40, 50]),
+    eventsPerSecond: pick(loads([20, 30, 40, 50], level)),
     receivers: pick([100, 150, 200]),
     repeatShare: checked ? pick(['0.05', '0.1', '0.2']) : pick(['0.01', '0.02']),
     sendMs: pick([40, 50, 60]),
@@ -67,7 +68,7 @@ export function generate(seed, tag = 'rush-notify') {
         { ...good, workers: good.workers + 5 },
       ]);
 
-  return {
+  const made = {
     id: `rush-notify-seed-${seed}`,
     tag,
     rules: ['K10', 'K1310', 'K1313', 'K1319'],
@@ -76,4 +77,5 @@ export function generate(seed, tag = 'rush-notify') {
     scenario,
     build: { ...build, workers: Math.max(1, build.workers) },
   };
+  return level ? harden(made, RANGES) : made;
 }

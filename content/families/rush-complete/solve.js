@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -24,12 +24,13 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-complete') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-complete', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   const scenario = {
     model: 'complete',
-    searchesPerSecond: pick([500, 600, 800, 1000, 1200, 1500]),
+    searchesPerSecond: pick(loads([500, 600, 800, 1000, 1200, 1500], level)),
     keystrokes: pick([4, 5, 6, 8]),
     indexGB: pick([100, 150, 200, 300, 400]),
     appMs: pick([5, 10, 15]),
@@ -79,7 +80,7 @@ export function generate(seed, tag = 'rush-complete') {
   ];
   if (cacheIsTheAnswer) breaks.push({ ...good, copies: copies + 2 });
 
-  return {
+  const made = {
     id: `rush-complete-seed-${seed}`,
     tag,
     rules: ['K11', 'K1312', 'K1317', 'K1319', 'K1320'],
@@ -88,4 +89,5 @@ export function generate(seed, tag = 'rush-complete') {
     scenario,
     build: pick(breaks),
   };
+  return level ? harden(made, RANGES) : made;
 }

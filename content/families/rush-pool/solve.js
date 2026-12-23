@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,15 +22,16 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-pool') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-pool', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   const app = { capacityRps: pick([400, 500, 800]), unitCost: pick([40, 50, 60]) };
   const db = { maxConnections: 0 };
   const targets = { budget: 0 };
   const scenario = {
     model: 'pool',
-    requestsPerSecond: pick([1000, 1500, 2000, 3000, 4000, 5000, 6000]),
+    requestsPerSecond: pick(loads([1000, 1500, 2000, 3000, 4000, 5000, 6000], level)),
     app,
     holdMs: pick([20, 30, 40, 50, 60, 80, 100]),
     spareShare: pick(['0.2', '0.25', '0.5']),
@@ -56,7 +57,7 @@ export function generate(seed, tag = 'rush-pool') {
   ].filter((b) => b.appServers >= 1 && b.appServers <= 20 && b.poolSize >= 5 && b.poolSize <= 200);
   const build = pick(broken.filter((b) => !report({ scenario }, b).pass));
 
-  return {
+  const made = {
     id: `rush-pool-seed-${seed}`,
     tag,
     rules: ['K10', 'K1302', 'K1303', 'K1319'],
@@ -65,4 +66,5 @@ export function generate(seed, tag = 'rush-pool') {
     scenario,
     build,
   };
+  return level ? harden(made, RANGES) : made;
 }

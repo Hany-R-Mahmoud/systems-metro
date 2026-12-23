@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -22,8 +22,9 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-feed') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-feed', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
   // Half the seeds have a star big enough that merging is the answer.
   const merge = random() < 0.5;
@@ -33,7 +34,7 @@ export function generate(seed, tag = 'rush-feed') {
     star: merge
       ? { postsPerSecond: pick(['0.05', '0.1']), followers: pick([2000000, 3000000, 5000000]) }
       : { postsPerSecond: pick(['0.01', '0.02']), followers: pick([500000, 1000000]) },
-    feedReadsPerSecond: pick([20000, 30000, 40000]),
+    feedReadsPerSecond: pick(loads([20000, 30000, 40000], level)),
     starsFollowed: pick([2, 3, 5]),
     worker: { writesPerSecond: pick([5000, 10000]), unitCost: pick([20, 30, 40]) },
     store: { capacityRps: pick([10000, 20000, 25000]), unitCost: pick([50, 60, 80]) },
@@ -64,7 +65,7 @@ export function generate(seed, tag = 'rush-feed') {
     { ...good, storeNodes: good.storeNodes + 4 },
   ]);
 
-  return {
+  const made = {
     id: `rush-feed-seed-${seed}`,
     tag,
     rules: ['K10', 'K1310', 'K1318', 'K1319'],
@@ -73,4 +74,5 @@ export function generate(seed, tag = 'rush-feed') {
     scenario,
     build: { ...build, workers: Math.max(1, build.workers), storeNodes: Math.max(1, build.storeNodes) },
   };
+  return level ? harden(made, RANGES) : made;
 }

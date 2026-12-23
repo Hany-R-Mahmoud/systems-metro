@@ -1,4 +1,4 @@
-import { findPass, report } from '../_model/model.js';
+import { findPass, harden, loads, report } from '../_model/model.js';
 
 export { judge, solve } from '../_model/model.js';
 
@@ -24,8 +24,9 @@ function randomFrom(seed) {
   };
 }
 
-export function generate(seed, tag = 'rush-files') {
-  const random = randomFrom(seed);
+export function generate(seed, tag = 'rush-files', level = 0) {
+  // Level 1 draws from its own stream, so it is not the level 0 case with a new budget.
+  const random = randomFrom(level ? ~seed : seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
 
   // Either the edge is what meets the read time, or traffic is small and the edge is not worth its price.
@@ -35,7 +36,7 @@ export function generate(seed, tag = 'rush-files') {
     storedTB: pick([50, 100, 200, 400]),
     copyLoss: pick(['0.01', '0.02', '0.05']),
     storage: { unitCost: pick([4, 5, 6, 8]) },
-    downloadGbps: pick(edgeIsTheAnswer ? [20, 40, 60, 80] : [4, 8, 10]),
+    downloadGbps: pick(loads(edgeIsTheAnswer ? [20, 40, 60, 80] : [4, 8, 10], level)),
     origin: { gbps: pick([10, 20]), latencyMs: pick([60, 80, 100, 120]), unitCost: pick([80, 100, 150]) },
     edge: {
       hitRatio: pick(['0.6', '0.7', '0.8', '0.9']),
@@ -72,7 +73,7 @@ export function generate(seed, tag = 'rush-files') {
       : [{ ...good, edge: true }, fewerCopies, fewerServers],
   );
 
-  return {
+  const made = {
     id: `rush-files-seed-${seed}`,
     tag,
     rules: ['K1314', 'K1315', 'K1316', 'K1319'],
@@ -81,4 +82,5 @@ export function generate(seed, tag = 'rush-files') {
     scenario,
     build,
   };
+  return level ? harden(made, RANGES) : made;
 }
