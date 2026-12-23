@@ -1,0 +1,246 @@
+{
+ "family": "pool-size",
+ "replay": "A seed varies the number of kinds, their names, call rates, call times and the spare share.",
+ "cases": [
+  {
+   "id": "pool-size-01",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 20,
+     "ms": 400
+    },
+    {
+     "id": "search",
+     "name": "Search",
+     "rate": 30,
+     "ms": 150
+    }
+   ],
+   "spare": 0,
+   "note": "Two kinds of call, no spare."
+  },
+  {
+   "id": "pool-size-02",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "rate": 8,
+     "ms": 500
+    },
+    {
+     "id": "maps",
+     "name": "Maps",
+     "rate": 25,
+     "ms": 200
+    }
+   ],
+   "spare": 0,
+   "note": "Boundary: products that are already whole."
+  },
+  {
+   "id": "pool-size-03",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 6,
+     "ms": 1500
+    },
+    {
+     "id": "search",
+     "name": "Search",
+     "rate": 90,
+     "ms": 30
+    },
+    {
+     "id": "photos",
+     "name": "Photos",
+     "rate": 3,
+     "ms": 400
+    }
+   ],
+   "spare": 0,
+   "note": "Tempting mistake: going by calls per second, or rounding down."
+  },
+  {
+   "id": "pool-size-04",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 25,
+     "ms": 200
+    },
+    {
+     "id": "search",
+     "name": "Search",
+     "rate": 35,
+     "ms": 100
+    },
+    {
+     "id": "mail",
+     "name": "Mail",
+     "rate": 4,
+     "ms": 2000
+    }
+   ],
+   "spare": 20,
+   "note": "Spare on top of the load."
+  },
+  {
+   "id": "pool-size-05",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "maps",
+     "name": "Maps",
+     "rate": 12,
+     "ms": 250
+    },
+    {
+     "id": "photos",
+     "name": "Photos",
+     "rate": 7,
+     "ms": 600
+    }
+   ],
+   "spare": 50,
+   "note": "A large spare share."
+  },
+  {
+   "id": "pool-size-06",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 16,
+     "ms": 250
+    },
+    {
+     "id": "search",
+     "name": "Search",
+     "rate": 50,
+     "ms": 120
+    }
+   ],
+   "spare": 25,
+   "note": "Spare that leaves one result whole."
+  },
+  {
+   "id": "pool-size-07",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "rate": 2,
+     "ms": 150
+    },
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 45,
+     "ms": 300
+    }
+   ],
+   "spare": 0,
+   "note": "A load far under one slot."
+  },
+  {
+   "id": "pool-size-08",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 14,
+     "ms": 350
+    },
+    {
+     "id": "search",
+     "name": "Search",
+     "rate": 60,
+     "ms": 80
+    },
+    {
+     "id": "mail",
+     "name": "Mail",
+     "rate": 5,
+     "ms": 1200
+    },
+    {
+     "id": "photos",
+     "name": "Photos",
+     "rate": 9,
+     "ms": 900
+    }
+   ],
+   "spare": 0,
+   "note": "Four kinds at once."
+  },
+  {
+   "id": "pool-size-09",
+   "tag": "pool-size",
+   "rules": [
+    "K915"
+   ],
+   "ask": "Set the smallest pool for each kind of call that holds its load.",
+   "kinds": [
+    {
+     "id": "maps",
+     "name": "Maps",
+     "rate": 40,
+     "ms": 225
+    },
+    {
+     "id": "pay",
+     "name": "Pay",
+     "rate": 3,
+     "ms": 700
+    }
+   ],
+   "spare": 10,
+   "note": "A small spare share that tips a result over."
+  }
+ ]
+}

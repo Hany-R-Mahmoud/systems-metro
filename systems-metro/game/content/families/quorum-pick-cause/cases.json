@@ -1,0 +1,12 @@
+{
+ "family": "quorum-pick-cause",
+ "replay": "Vary the reply times, how many copies are down, the number of reads and writes and the waiting allowed.",
+ "cases": [
+  {"id": "quorum-cause-01", "tag": "quorum-pick-cause", "rules": ["K619", "K620", "K621"], "ask": "Set R and W: reads surely see writes, both work with copies down, and the waiting fits.", "copies": [4, 6, 9, 20, 50], "n": 5, "down": 1, "reads": 10, "writes": 2, "maxWait": 200, "board": {"times": "4, 6, 9, 20, 50 ms"}, "note": "Tempting mistake: counting only the copies that are up."},
+  {"id": "quorum-cause-02", "tag": "quorum-pick-cause", "rules": ["K619", "K620", "K621"], "ask": "Set R and W: reads surely see writes, both work with copies down, and the waiting fits.", "copies": [3, 5, 8, 12, 40], "n": 5, "down": 1, "reads": 2, "writes": 10, "maxWait": 160, "board": {"times": "3, 5, 8, 12, 40 ms"}, "note": "Boundary: one choice takes exactly the waiting allowed."},
+  {"id": "quorum-cause-03", "tag": "quorum-pick-cause", "rules": ["K619", "K620", "K621"], "ask": "Set R and W: reads surely see writes, both work with copies down, and the waiting fits.", "copies": [2, 4, 7, 9, 15], "n": 5, "down": 2, "reads": 5, "writes": 5, "maxWait": 150, "board": {"times": "2, 4, 7, 9, 15 ms"}, "note": "Two copies down."},
+  {"id": "quorum-cause-04", "tag": "quorum-pick-cause", "rules": ["K619", "K620", "K621"], "ask": "Set R and W: reads surely see writes, both work with copies down, and the waiting fits.", "copies": [5, 6, 7, 30, 32], "n": 5, "down": 1, "reads": 6, "writes": 6, "maxWait": 250, "board": {"times": "5, 6, 7, 30, 32 ms"}, "note": "As many reads as writes, and two slow copies."},
+  {"id": "quorum-cause-05", "tag": "quorum-pick-cause", "rules": ["K619", "K620", "K621"], "ask": "Set R and W: reads surely see writes, both work with copies down, and the waiting fits.", "copies": [10, 11, 12, 13, 14], "n": 5, "down": 1, "reads": 20, "writes": 1, "maxWait": 260, "board": {"times": "10, 11, 12, 13, 14 ms"}, "note": "Close reply times and mostly reads."},
+  {"id": "quorum-cause-06", "tag": "quorum-pick-cause", "rules": ["K619", "K620", "K621"], "ask": "Set R and W: reads surely see writes, both work with copies down, and the waiting fits.", "copies": [2, 3, 25, 28, 60], "n": 5, "down": 1, "reads": 3, "writes": 8, "maxWait": 320, "board": {"times": "2, 3, 25, 28, 60 ms"}, "note": "One very slow copy."}
+ ]
+}

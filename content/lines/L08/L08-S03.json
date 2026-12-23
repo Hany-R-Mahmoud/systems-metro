@@ -55,6 +55,11 @@
    "family": "vector-order",
    "tag": "vector-order",
    "required": true
+  },
+  {
+    "family": "vector-order-cause",
+    "tag": "vector-order-cause",
+    "required": true
   }
  ]
 }

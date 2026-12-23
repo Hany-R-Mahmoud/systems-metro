@@ -1,0 +1,48 @@
+{
+ "family": "shed-reject",
+ "template": "mark",
+ "rules": [
+  "K924",
+  "K925",
+  "K926"
+ ],
+ "replay": "A seed varies the capacity, cheap answers on or off, and the number, levels and order of requests.",
+ "levels": "Cheap answers always on, and one unit of capacity is left over that must stay unused.",
+ "view": {
+  "facts": [
+   {
+    "label": "Server can do",
+    "value": "{$.capacity} units"
+   },
+   {
+    "label": "Full answer",
+    "value": "2 units"
+   },
+   {
+    "label": "Cheap answers",
+    "value": {
+     "$pick": "$.cheap",
+     "from": {
+      "true": "Low, Spare: 1 unit",
+      "false": "Off"
+     }
+    }
+   }
+  ],
+  "items": {
+   "$each": "$.requests",
+   "item": {
+    "id": "$item.id",
+    "label": {
+     "$pick": "$item.level",
+     "from": {
+      "must": "{$n} · Must",
+      "high": "{$n} · High",
+      "low": "{$n} · Low",
+      "spare": "{$n} · Spare"
+     }
+    }
+   }
+  }
+ }
+}

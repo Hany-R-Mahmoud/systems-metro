@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "breaker-state-01", "answer": {"parts": [["closed"], ["open"], ["open"], ["open"], ["half"], ["closed"]]}, "correct": true},
+  {"case": "breaker-state-boundary", "answer": {"parts": [["closed"], ["closed"], ["open"], ["open"], ["half"], ["closed"]]}, "correct": true},
+  {"case": "breaker-state-boundary", "answer": {"parts": [["closed"], ["open"], ["open"], ["open"], ["half"], ["closed"]]}, "correct": false},
+  {"case": "breaker-state-tempting", "answer": {"parts": [["closed"], ["open"], ["closed"], ["closed"], ["closed"], ["closed"]]}, "correct": false}
+ ]
+}

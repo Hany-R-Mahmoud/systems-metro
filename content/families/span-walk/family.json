@@ -1,0 +1,23 @@
+{
+ "family": "span-walk",
+ "template": "trace",
+ "rules": ["K1011", "K1012"],
+ "replay": "A seed varies the call tree of 4 to 6 spans, the services, the times and the order of the list.",
+ "levels": "Calls go three deep, and one parent calls the same service twice.",
+ "view": {
+  "facts": [{ "label": "Calls", "value": "one at a time" }],
+  "strips": [{ "label": "Spans, as collected", "items": { "$each": "$.spans", "item": { "label": "{$item.name} {$item.ms} ms", "sub": "at {$item.startMs}, {$item.by}" } } }],
+  "diagram": {
+   "nodes": [
+    { "id": "gw", "piece": "gateway", "label": "Gateway" },
+    { "id": "auth", "piece": "service", "label": "Auth" },
+    { "id": "orders", "piece": "service", "label": "Orders" },
+    { "id": "stock", "piece": "service", "label": "Stock" },
+    { "id": "pricing", "piece": "service", "label": "Pricing" },
+    { "id": "db", "piece": "database", "label": "Orders DB" }
+   ],
+   "links": "$.board.links"
+  },
+  "start": "gw"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "samples": [
+  {
+   "case": "failover-path-01",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "failover-path-03",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "failover-path-02",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "failover-path-03",
+   "answer": {
+    "parts": [
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "stby",
+      "router",
+      "client"
+     ],
+     [
+      "client",
+      "router",
+      "main",
+      "router",
+      "client"
+     ]
+    ]
+   },
+   "correct": false
+  }
+ ]
+}

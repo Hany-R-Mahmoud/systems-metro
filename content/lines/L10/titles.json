@@ -1,0 +1,10 @@
+{
+ "L10-S05": {
+  "title": "Alerts on symptoms",
+  "goal": "Decide what should page someone, and when an alert fires."
+ },
+ "L10-S07": {
+  "title": "Autoscaling signals",
+  "goal": "Pick a scaling signal and work out how many machines it asks for."
+ }
+}

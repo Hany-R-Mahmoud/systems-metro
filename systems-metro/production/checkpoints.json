@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "game": "systems-metro",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "production/evidence/target-set.json",
+      "revision": "17afd55bf6586f60eb205fd9317aeee2013b6eb4029980878a3f525b0f8c1766",
+      "verdict": "approve",
+      "note": "اعتمد الشكل",
+      "at": "2026-12-23T20:59:51.335Z",
+      "views": [
+        {
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "path": "production/evidence/style/play-1280.png",
+          "name": "target-1280x800-en.png",
+          "sha256": "864bd0876dec9a0b4715ae728e0dc8b4b4b6de5ceab9b181488cd1b7b6be28ba"
+        },
+        {
+          "locale": "en",
+          "width": 390,
+          "height": 844,
+          "path": "production/evidence/style/play-390.png",
+          "name": "target-390x844-en.png",
+          "sha256": "79a1b1cd39f03a017f0f72eefb6303c82e4b01251f03cf28c5cc87545cafe626"
+        }
+      ]
+    }
+  ]
+}

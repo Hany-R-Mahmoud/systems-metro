@@ -39,6 +39,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
 | D-1 (closed 2026-12-23) | 19 owner images missing | All 19 arrived in `main` 9307bf3 | Done |
+| D-1, batch 2 (closed 2026-12-23) | 154 images of amendment 5 | All 154 arrived in `main` 7bd69bc; 171 pictures in `art/index.json` | Done |
 
 ## Prompt findings
 1. `data/knowledge-rules.json` uses rule kinds `procedure`, `formula` and `model`; the Game-Anything schema allows only `skill` and `fact`. `design/knowledge.json` uses `skill`.
@@ -47,6 +48,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
+- Running: a-pics2 (`docs/briefs/a-pics2.md`) in `../a-shell-core`: every picture place checked with the real pictures, stills retaken. Then: look at each still, commit, merge, list picture fixes in the next note, open the greybox gate.
 - Owner images arrived (main 9307bf3), D-1 closed; a-art is merged: icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
 - For the owner: `line-13.png` has a drawing defect at the upper left of the ring (one track missing, ragged stubs, broken outline). It needs a new picture; the game uses it as it is until then.
 - At publish time `og:image` needs the full address.
@@ -55,8 +57,9 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - a-pics and a-offline are merged (ea62807): 59 of 59 unit checks. Places for batch 2, how to play, network-complete card, final replay order, offline pictures. Offline play of a station and the one-tap update were checked in the browser; a real phone and a deployed host were not.
 - a-polish is merged (111cc69, 61 of 61 unit checks): line sign on the play screen, ruling column and sheet, a failed replay still reaches the ruling, how-to rings, action ids. 16 stills are new and looked at; `play`, `ruling-*` and `rush-play` are old.
 - Template layout is lead B's alone (b-w14); the worker's trial overrides were taken out of `styles/ui.css`.
-- Waiting on owner: style, http://127.0.0.1:53159/, revision 17afd55bf6586f60eb205fd9317aeee2013b6eb4029980878a3f525b0f8c1766, still `systems-metro/production/evidence/style/` (28 stills). Playable copy: http://127.0.0.1:24724/game/index.html. Servers started by lead A (pid:address): 34768:127.0.0.1:53159 34770:127.0.0.1:24724 . Logs `.logs/gate-style.log`, `.logs/gate-play.log`.
-- On the verdict: `npx ga checkpoint systems-metro style --revision <rev> --verdict approve|revise --note "<exact words>"`, remove the line above, stop both servers by PID.
+- Style gate passed 2026-12-23. Owner's words, forwarded by the dispatcher: "اعتمد الشكل". Recorded in `systems-metro/production/checkpoints.json` against revision 17afd55bf6586f60eb205fd9317aeee2013b6eb4029980878a3f525b0f8c1766 (stills from before picture batch 2). The new stills are evidence only; they don't reopen it. Review server stopped; playable copy still on http://127.0.0.1:24724/game/index.html (pid 34770).
+- The page colour finding (`cream-palette`) is off for three files only, in `.impeccable/config.json`, on the owner's approval of the look.
+- Next gate: greybox, `npx ga checkpoint systems-metro greybox`, after a-pics2 is merged.
 - Font: the body text stays the device's own font; only the sign font (weight 600) is shipped. Nothing is downloaded.
 - After the gate, from `docs/worker-notes/a-gate.md`: phone build ruling covers the lower targets, arrow labels vanish when the board shrinks, build rulings are too long and repeat their source (A groups rules by source; C or D shortens), L13-S01 names parts differently on card and board (C), "A trip" breaks in two (B), "Not met" wraps and "at most 900 cost" (C).
 - a-clean is merged: stub and dev pages gone, build rulings name each failed target (`rulingLines`), the phone ruling shows when there is more text. Stations 1, 2 and the failing ruling of 9 were played.

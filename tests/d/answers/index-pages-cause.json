@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "index-cause-01", "answer": ["age", "name"], "correct": true },
+  { "case": "index-cause-01", "answer": ["city", "age"], "correct": false },
+  { "case": "index-cause-01", "answer": ["city", "age", "name"], "correct": false },
+  { "case": "index-cause-04", "answer": ["tag", "mail"], "correct": true },
+  { "case": "index-cause-05", "answer": ["city", "mail"], "correct": true },
+  { "case": "index-cause-05", "answer": ["city", "age"], "correct": false }
+ ]
+}

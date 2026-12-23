@@ -1,0 +1,54 @@
+{
+ "id": "L09-S02",
+ "card": {
+  "points": [
+   "A timeout stops a caller from waiting forever: once its wait on one call goes past that time, it gives up.",
+   "The wait includes network time as well as the server's work. Here a reply arriving exactly at the limit still counts.",
+   "Time the healthy calls. Set the timeout so that the only ones running past it are the share you are willing to lose.",
+   "Every call still waiting ties up a thread, a connection and some memory. A hung server keeps them tied up until the timeout ends."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "caller",
+     "piece": "service",
+     "label": "Caller"
+    },
+    {
+     "id": "server",
+     "piece": "service",
+     "label": "Server"
+    },
+    {
+     "id": "timer",
+     "piece": "clock",
+     "label": "Timeout"
+    }
+   ],
+   "links": [
+    {
+     "from": "caller",
+     "to": "server",
+     "label": "call"
+    },
+    {
+     "from": "timer",
+     "to": "caller",
+     "label": "give up"
+    }
+   ]
+  },
+  "rules": [
+   "K904",
+   "K905",
+   "K906"
+  ]
+ },
+ "steps": [
+  {
+   "family": "timeout-cut",
+   "tag": "timeout-cut",
+   "required": true
+  }
+ ]
+}

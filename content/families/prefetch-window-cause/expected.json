@@ -1,0 +1,8 @@
+{"family": "prefetch-window-cause", "answers": [
+  {"id": "prefetch-window-cause-01", "answer": {"limit": 3}, "accepts": [{"limit": 3}, {"limit": 4}], "belief": {"text": "The limit only has to cover the messages that one confirmation frees.", "answer": {"limit": 2}}, "extremes": [{"limit": 1}, {"limit": 12}], "rule": "K718"},
+  {"id": "prefetch-window-cause-02", "answer": {"limit": 3}, "accepts": [{"limit": 3}], "belief": {"text": "The limit only has to cover the messages that one confirmation frees.", "answer": {"limit": 2}}, "extremes": [{"limit": 1}, {"limit": 12}], "rule": "K718"},
+  {"id": "prefetch-window-cause-03", "answer": {"limit": 4}, "accepts": [{"limit": 4}, {"limit": 5}], "belief": {"text": "The limit only has to cover the messages that one confirmation frees.", "answer": {"limit": 3}}, "extremes": [{"limit": 1}, {"limit": 12}], "rule": "K718"},
+  {"id": "prefetch-window-cause-04", "answer": {"limit": 3}, "accepts": [{"limit": 3}, {"limit": 4}], "belief": {"text": "The limit only has to cover the messages that one confirmation frees.", "answer": {"limit": 2}}, "extremes": [{"limit": 1}, {"limit": 12}], "rule": "K718"},
+  {"id": "prefetch-window-cause-05", "answer": {"limit": 5}, "accepts": [{"limit": 5}], "belief": {"text": "The limit only has to cover the messages that one confirmation frees.", "answer": {"limit": 4}}, "extremes": [{"limit": 1}, {"limit": 12}], "rule": "K718"},
+  {"id": "prefetch-window-cause-06", "answer": {"limit": 3}, "accepts": [{"limit": 3}], "belief": {"text": "The limit only has to cover the messages that one confirmation frees.", "answer": {"limit": 2}}, "extremes": [{"limit": 1}, {"limit": 12}], "rule": "K718"}
+]}

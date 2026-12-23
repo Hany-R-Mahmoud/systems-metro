@@ -1,0 +1,16 @@
+{
+ "family": "percentile-bucket",
+ "template": "mark",
+ "rules": ["K1005", "K1007"],
+ "replay": "A seed varies the number of bands, their edges and counts, and the percentile.",
+ "levels": "Up to 20,000 requests, p99.9 too, and a running total that lands on the place or stops one short.",
+ "view": {
+  "facts": [
+   { "label": "Requests", "value": "{$.total}" },
+   { "label": "Find", "value": "p{$.percent}" },
+   { "label": "Each tile", "value": "only that band, not a running total" }
+  ],
+  "items": { "$each": "$.bands", "item": { "id": "$item.id", "label": "{$item.label}: {$item.count}" } },
+  "max": 1
+ }
+}

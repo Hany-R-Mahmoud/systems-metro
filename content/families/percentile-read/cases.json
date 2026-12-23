@@ -1,0 +1,32 @@
+{
+ "family": "percentile-read",
+ "replay": "A seed varies the request times.",
+ "cases": [
+  { "id": "percentile-read-01", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "times": [100, 300, 200, 500, 400, 700, 600, 900, 800, 1500], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-02", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "Boundary and tempting mistake: two slow requests among fast ones, and where p90 falls among ten.",
+    "times": [40, 60, 50, 900, 70, 50, 80, 60, 1500, 90], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-03", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "One very slow request among steady ones.",
+    "times": [200, 210, 220, 2400, 230, 190, 180, 200, 170, 200], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-04", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "Two equally slow requests.",
+    "times": [30, 30, 40, 1000, 30, 40, 1000, 30, 40, 60], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-05", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "The first time collected is the slowest.",
+    "times": [500, 80, 90, 100, 70, 110, 60, 120, 130, 140], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-06", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "One request far slower than all the others.",
+    "times": [90, 20, 80, 30, 70, 40, 60, 50, 10, 2550], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-07", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "Two requests far faster than the rest.",
+    "times": [700, 720, 680, 20, 710, 30, 690, 740, 730, 980], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-08", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, the p90 and the average of these request times.",
+    "note": "A wide spread.",
+    "times": [300, 250, 1800, 200, 350, 150, 1200, 400, 100, 250], "percents": [50, 90], "board": { "start": 0 } },
+  { "id": "percentile-read-09", "tag": "percentile-read", "rules": ["K1004", "K1005", "K1006"], "ask": "Set the p50, p90, p95 and the average of these request times.",
+    "note": "Twelve times, so the places do not come out whole.",
+    "times": [60, 50, 70, 40, 900, 80, 50, 60, 90, 70, 2000, 130], "percents": [50, 90, 95], "board": { "start": 0 } }
+ ]
+}

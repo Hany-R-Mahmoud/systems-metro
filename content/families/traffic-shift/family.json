@@ -1,0 +1,49 @@
+{
+ "family": "traffic-shift",
+ "template": "order",
+ "rules": [
+  "K1019",
+  "K1020"
+ ],
+ "replay": "Fixed flows: a seed picks the service, the release type, where a problem shows and the canary share.",
+ "levels": "Two releases, one blue-green and one canary, at least one of them with a problem.",
+ "view": {
+  "facts": "$.board.facts",
+  "tiles": [
+   {
+    "id": "start",
+    "label": "Start new set"
+   },
+   {
+    "id": "test",
+    "label": "Test it privately"
+   },
+   {
+    "id": "some",
+    "label": "Send it a share"
+   },
+   {
+    "id": "all",
+    "label": "Send all to new"
+   },
+   {
+    "id": "watch",
+    "label": "Watch and compare"
+   },
+   {
+    "id": "back",
+    "label": "Send all to old"
+   },
+   {
+    "id": "drop-old",
+    "label": "Remove old set"
+   },
+   {
+    "id": "drop-new",
+    "label": "Remove new set"
+   }
+  ],
+  "parts": "$.board.parts",
+  "expect": "$solved.answer"
+ }
+}
