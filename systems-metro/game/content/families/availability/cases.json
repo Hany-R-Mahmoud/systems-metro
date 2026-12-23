@@ -1,0 +1,181 @@
+{
+ "family": "availability",
+ "replay": "Vary 1 to 4 stages, 1 to 3 copies per stage, availabilities from 0.9 to 0.9999, and the target.",
+ "cases": [
+  {
+   "id": "avail-one",
+   "tag": "availability",
+   "rules": [
+    "K7"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.99",
+     "copies": 1
+    }
+   ],
+   "target": "0.99",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-series-two",
+   "tag": "availability",
+   "rules": [
+    "K7"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.99",
+     "copies": 1
+    },
+    {
+     "availability": "0.99",
+     "copies": 1
+    }
+   ],
+   "target": "0.99",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-series-three",
+   "tag": "availability",
+   "rules": [
+    "K7"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.999",
+     "copies": 1
+    },
+    {
+     "availability": "0.999",
+     "copies": 1
+    },
+    {
+     "availability": "0.999",
+     "copies": 1
+    }
+   ],
+   "target": "0.999",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-parallel-two",
+   "tag": "availability",
+   "rules": [
+    "K8"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.99",
+     "copies": 2
+    }
+   ],
+   "target": "0.999",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-parallel-three",
+   "tag": "availability",
+   "rules": [
+    "K8"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.9",
+     "copies": 3
+    }
+   ],
+   "target": "0.999",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-web-and-db",
+   "tag": "availability",
+   "rules": [
+    "K7",
+    "K8"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.99",
+     "copies": 2
+    },
+    {
+     "availability": "0.999",
+     "copies": 1
+    }
+   ],
+   "target": "0.999",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-three-tier",
+   "tag": "availability",
+   "rules": [
+    "K7",
+    "K8"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.99",
+     "copies": 3
+    },
+    {
+     "availability": "0.99",
+     "copies": 2
+    },
+    {
+     "availability": "0.999",
+     "copies": 2
+    }
+   ],
+   "target": "0.9995",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-weak-link",
+   "tag": "availability",
+   "rules": [
+    "K7",
+    "K8"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.9999",
+     "copies": 2
+    },
+    {
+     "availability": "0.95",
+     "copies": 1
+    }
+   ],
+   "target": "0.99",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  },
+  {
+   "id": "avail-exact-target",
+   "tag": "availability",
+   "rules": [
+    "K8"
+   ],
+   "ask": "What is the availability of the whole system, and does it meet the target?",
+   "stages": [
+    {
+     "availability": "0.9",
+     "copies": 2
+    }
+   ],
+   "target": "0.99",
+   "note": "Stages are in series. Copies in one stage are redundant and fail independently."
+  }
+ ]
+}

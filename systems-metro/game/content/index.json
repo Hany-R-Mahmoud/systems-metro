@@ -1,0 +1,909 @@
+{
+ "generator": "build-content",
+ "version": "2888c087ff549268",
+ "model": {
+  "label": "Simplified model"
+ },
+ "curriculum": {
+  "version": 1,
+  "note": "Original curriculum, ordered along the path of a request. Titles and goals are the writer's own wording. Each station needs at least one challenge family with answer keys; the content lead adds them under content/ in the build, never here.",
+  "play": {
+   "workshop": "Diagram Workshop: place, connect or fix pieces on the board.",
+   "journey": "Request Journey: move the request through its steps in order.",
+   "rush-hour": "Build Under Load: compose a system that meets load, budget and targets."
+  },
+  "lineCount": 13,
+  "stationCount": 114,
+  "lines": [
+   {
+    "id": "L01",
+    "name": "Network Line",
+    "colour": "blue",
+    "hex": "#2563EB",
+    "image": "line-01",
+    "about": "How a request finds a machine and talks to it.",
+    "stations": [
+     {
+      "id": "L01-S01",
+      "title": "Names to addresses",
+      "play": "journey",
+      "goal": "Follow a name lookup from the browser to the answer that holds the address."
+     },
+     {
+      "id": "L01-S02",
+      "title": "Layers and packets",
+      "play": "workshop",
+      "goal": "Place what each network layer adds around the data."
+     },
+     {
+      "id": "L01-S03",
+      "title": "TCP handshake and close",
+      "play": "journey",
+      "goal": "Order the messages that open and close a TCP connection."
+     },
+     {
+      "id": "L01-S04",
+      "title": "TCP or UDP",
+      "play": "workshop",
+      "goal": "Match traffic to the transport that fits its needs."
+     },
+     {
+      "id": "L01-S05",
+      "title": "HTTP request and response",
+      "play": "workshop",
+      "goal": "Assemble a request and its response from their parts."
+     },
+     {
+      "id": "L01-S06",
+      "title": "HTTP/1.1, HTTP/2, HTTP/3",
+      "play": "workshop",
+      "goal": "Sort what each HTTP version changed about connections and streams."
+     },
+     {
+      "id": "L01-S07",
+      "title": "TLS handshake",
+      "play": "journey",
+      "goal": "Order the steps that give both sides a shared key."
+     },
+     {
+      "id": "L01-S08",
+      "title": "WebSocket, SSE and long polling",
+      "play": "workshop",
+      "goal": "Pick the channel that fits who needs to speak and when."
+     },
+     {
+      "id": "L01-S09",
+      "title": "Opening a URL, end to end",
+      "play": "journey",
+      "goal": "Walk one request from the address bar to the rendered page."
+     }
+    ]
+   },
+   {
+    "id": "L02",
+    "name": "API Line",
+    "colour": "orange",
+    "hex": "#F97316",
+    "image": "line-02",
+    "about": "How two programs agree on requests and answers.",
+    "stations": [
+     {
+      "id": "L02-S01",
+      "title": "Resources and verbs",
+      "play": "workshop",
+      "goal": "Map actions on a resource to HTTP methods."
+     },
+     {
+      "id": "L02-S02",
+      "title": "Status code families",
+      "play": "workshop",
+      "goal": "Sort outcomes into the right status class."
+     },
+     {
+      "id": "L02-S03",
+      "title": "Safe and idempotent methods",
+      "play": "workshop",
+      "goal": "Say what a repeated request changes."
+     },
+     {
+      "id": "L02-S04",
+      "title": "Pagination: offset and cursor",
+      "play": "workshop",
+      "goal": "Fetch the next page while rows are being added."
+     },
+     {
+      "id": "L02-S05",
+      "title": "Versioning",
+      "play": "workshop",
+      "goal": "Change an API without breaking old clients."
+     },
+     {
+      "id": "L02-S06",
+      "title": "RPC and gRPC",
+      "play": "workshop",
+      "goal": "Compare calling a procedure with addressing a resource."
+     },
+     {
+      "id": "L02-S07",
+      "title": "GraphQL",
+      "play": "workshop",
+      "goal": "Shape one query that returns exactly the fields asked for."
+     },
+     {
+      "id": "L02-S08",
+      "title": "Rate limiting with a token bucket",
+      "play": "workshop",
+      "goal": "Decide which requests pass as tokens refill."
+     },
+     {
+      "id": "L02-S09",
+      "title": "Webhooks and polling",
+      "play": "journey",
+      "goal": "Follow an event from the sender to the receiver and its retry."
+     }
+    ]
+   },
+   {
+    "id": "L03",
+    "name": "Balancer Line",
+    "colour": "green",
+    "hex": "#16A34A",
+    "image": "line-03",
+    "about": "How traffic is spread over many machines.",
+    "stations": [
+     {
+      "id": "L03-S01",
+      "title": "Why spread load",
+      "play": "workshop",
+      "goal": "See what one overloaded machine does to everyone."
+     },
+     {
+      "id": "L03-S02",
+      "title": "Round robin and weights",
+      "play": "workshop",
+      "goal": "Assign each request by turn, with and without weights."
+     },
+     {
+      "id": "L03-S03",
+      "title": "Least connections",
+      "play": "workshop",
+      "goal": "Send each request to the server with the fewest open connections."
+     },
+     {
+      "id": "L03-S04",
+      "title": "Hashing and sticky sessions",
+      "play": "workshop",
+      "goal": "Keep one client on one server by hashing a key."
+     },
+     {
+      "id": "L03-S05",
+      "title": "Layer 4 and layer 7",
+      "play": "workshop",
+      "goal": "Sort routing decisions by what the balancer can see."
+     },
+     {
+      "id": "L03-S06",
+      "title": "Health checks",
+      "play": "journey",
+      "goal": "Follow a failing server out of rotation and back in."
+     },
+     {
+      "id": "L03-S07",
+      "title": "Reverse proxy and API gateway",
+      "play": "workshop",
+      "goal": "Place the jobs done at the edge before a request reaches a service."
+     },
+     {
+      "id": "L03-S08",
+      "title": "CDN edge",
+      "play": "journey",
+      "goal": "Follow a request to the nearest edge and back to the origin on a miss."
+     },
+     {
+      "id": "L03-S09",
+      "title": "Rush hour: size the fleet",
+      "play": "rush-hour",
+      "goal": "Add servers until the load fits the budget and the target."
+     }
+    ]
+   },
+   {
+    "id": "L04",
+    "name": "Cache Line",
+    "colour": "yellow",
+    "hex": "#FACC15",
+    "image": "line-04",
+    "about": "How answers are kept close to save work.",
+    "stations": [
+     {
+      "id": "L04-S01",
+      "title": "Where caches sit",
+      "play": "workshop",
+      "goal": "Place caches along the path from client to data store."
+     },
+     {
+      "id": "L04-S02",
+      "title": "Cache-aside read path",
+      "play": "journey",
+      "goal": "Order the steps of a read on a hit and on a miss."
+     },
+     {
+      "id": "L04-S03",
+      "title": "Write strategies",
+      "play": "workshop",
+      "goal": "Compare write-through, write-behind and write-around."
+     },
+     {
+      "id": "L04-S04",
+      "title": "Freshness and TTL",
+      "play": "workshop",
+      "goal": "Decide whether a stored response is still fresh."
+     },
+     {
+      "id": "L04-S05",
+      "title": "Eviction: least recently used",
+      "play": "workshop",
+      "goal": "Pick the key that leaves when the cache is full."
+     },
+     {
+      "id": "L04-S06",
+      "title": "Eviction: least frequently used and FIFO",
+      "play": "workshop",
+      "goal": "Compare which key leaves under each policy."
+     },
+     {
+      "id": "L04-S07",
+      "title": "Invalidation on update",
+      "play": "journey",
+      "goal": "Order the steps of an update so readers don't see old data for long."
+     },
+     {
+      "id": "L04-S08",
+      "title": "Stampede and its guards",
+      "play": "workshop",
+      "goal": "Stop many misses for one key from hitting the store at once."
+     },
+     {
+      "id": "L04-S09",
+      "title": "Rush hour: offload the database",
+      "play": "rush-hour",
+      "goal": "Add a cache and database nodes until the read load fits."
+     }
+    ]
+   },
+   {
+    "id": "L05",
+    "name": "Database Line",
+    "colour": "terracotta",
+    "hex": "#B45309",
+    "image": "line-05",
+    "about": "How data is stored, found and kept correct.",
+    "stations": [
+     {
+      "id": "L05-S01",
+      "title": "Tables, rows and keys",
+      "play": "workshop",
+      "goal": "Link rows through primary and foreign keys."
+     },
+     {
+      "id": "L05-S02",
+      "title": "Indexes",
+      "play": "workshop",
+      "goal": "Find a row through an index instead of a full scan."
+     },
+     {
+      "id": "L05-S03",
+      "title": "Transactions and ACID",
+      "play": "workshop",
+      "goal": "Say what each ACID property protects."
+     },
+     {
+      "id": "L05-S04",
+      "title": "Isolation levels",
+      "play": "workshop",
+      "goal": "Match each read anomaly to the level that prevents it."
+     },
+     {
+      "id": "L05-S05",
+      "title": "Normal forms and joins",
+      "play": "workshop",
+      "goal": "Split a table to remove repeated facts, then join it back."
+     },
+     {
+      "id": "L05-S06",
+      "title": "B-tree and LSM-tree engines",
+      "play": "workshop",
+      "goal": "Compare the read and write path of the two engine types."
+     },
+     {
+      "id": "L05-S07",
+      "title": "Document, key-value, column and graph stores",
+      "play": "workshop",
+      "goal": "Match a data shape to a store family."
+     },
+     {
+      "id": "L05-S08",
+      "title": "Write-ahead log and recovery",
+      "play": "journey",
+      "goal": "Order the steps that make a write survive a crash."
+     },
+     {
+      "id": "L05-S09",
+      "title": "Rush hour: connection pool",
+      "play": "rush-hour",
+      "goal": "Size a pool so requests don't wait and the database isn't flooded."
+     }
+    ]
+   },
+   {
+    "id": "L06",
+    "name": "Scale Line",
+    "colour": "teal",
+    "hex": "#0D9488",
+    "image": "line-06",
+    "about": "How data grows past one machine.",
+    "stations": [
+     {
+      "id": "L06-S01",
+      "title": "Scale up or scale out",
+      "play": "workshop",
+      "goal": "Compare a bigger machine with more machines."
+     },
+     {
+      "id": "L06-S02",
+      "title": "Leader and follower replication",
+      "play": "journey",
+      "goal": "Follow a write from the leader to its followers."
+     },
+     {
+      "id": "L06-S03",
+      "title": "Replication lag",
+      "play": "workshop",
+      "goal": "Spot a stale read and route it so a user reads their own write."
+     },
+     {
+      "id": "L06-S04",
+      "title": "Sharding by range and by hash",
+      "play": "workshop",
+      "goal": "Place keys on shards under each scheme."
+     },
+     {
+      "id": "L06-S05",
+      "title": "Consistent hashing",
+      "play": "workshop",
+      "goal": "Place keys on a ring and see what moves when a node joins."
+     },
+     {
+      "id": "L06-S06",
+      "title": "Quorum reads and writes",
+      "play": "workshop",
+      "goal": "Choose read and write counts that overlap."
+     },
+     {
+      "id": "L06-S07",
+      "title": "CAP and PACELC",
+      "play": "workshop",
+      "goal": "Say what a store gives up during a partition and otherwise."
+     },
+     {
+      "id": "L06-S08",
+      "title": "Consistency models",
+      "play": "workshop",
+      "goal": "Order models from strongest to weakest by what a reader may see."
+     },
+     {
+      "id": "L06-S09",
+      "title": "Rush hour: split the hot shard",
+      "play": "rush-hour",
+      "goal": "Rebalance shards until no node is over its limit."
+     }
+    ]
+   },
+   {
+    "id": "L07",
+    "name": "Message Line",
+    "colour": "magenta",
+    "hex": "#DB2777",
+    "image": "line-07",
+    "about": "How work is passed along without waiting.",
+    "stations": [
+     {
+      "id": "L07-S01",
+      "title": "Why queue",
+      "play": "workshop",
+      "goal": "See what a queue does when work arrives faster than it is done."
+     },
+     {
+      "id": "L07-S02",
+      "title": "Queue and publish-subscribe",
+      "play": "workshop",
+      "goal": "Compare one consumer per message with every subscriber getting a copy."
+     },
+     {
+      "id": "L07-S03",
+      "title": "Delivery guarantees",
+      "play": "workshop",
+      "goal": "Say how many times a message can arrive under each guarantee."
+     },
+     {
+      "id": "L07-S04",
+      "title": "Ordering and partitions",
+      "play": "workshop",
+      "goal": "Keep messages for one key in order across partitions."
+     },
+     {
+      "id": "L07-S05",
+      "title": "Consumer groups and offsets",
+      "play": "workshop",
+      "goal": "Track what each group has read and where it resumes."
+     },
+     {
+      "id": "L07-S06",
+      "title": "Backpressure",
+      "play": "workshop",
+      "goal": "Slow the sender when the receiver falls behind."
+     },
+     {
+      "id": "L07-S07",
+      "title": "Retries and dead-letter queue",
+      "play": "journey",
+      "goal": "Follow a failing message through its retries to the side queue."
+     },
+     {
+      "id": "L07-S08",
+      "title": "Transactional outbox",
+      "play": "journey",
+      "goal": "Order the steps that save a change and its message together."
+     },
+     {
+      "id": "L07-S09",
+      "title": "Rush hour: smooth the spike",
+      "play": "rush-hour",
+      "goal": "Size a queue and its workers so a burst drains in time."
+     }
+    ]
+   },
+   {
+    "id": "L08",
+    "name": "Coordination Line",
+    "colour": "purple",
+    "hex": "#7C3AED",
+    "image": "line-08",
+    "about": "How machines agree when clocks and networks fail.",
+    "stations": [
+     {
+      "id": "L08-S01",
+      "title": "Clocks that disagree",
+      "play": "workshop",
+      "goal": "See why wall-clock time can't order events across machines."
+     },
+     {
+      "id": "L08-S02",
+      "title": "Lamport clocks",
+      "play": "workshop",
+      "goal": "Stamp events so every cause comes before its effect."
+     },
+     {
+      "id": "L08-S03",
+      "title": "Vector clocks",
+      "play": "workshop",
+      "goal": "Tell whether two events are ordered or concurrent."
+     },
+     {
+      "id": "L08-S04",
+      "title": "Leader election",
+      "play": "journey",
+      "goal": "Follow nodes from a lost leader to a new one."
+     },
+     {
+      "id": "L08-S05",
+      "title": "Replicated log",
+      "play": "journey",
+      "goal": "Follow one entry from the leader to a committed state."
+     },
+     {
+      "id": "L08-S06",
+      "title": "Majority and split brain",
+      "play": "workshop",
+      "goal": "Count the votes that keep two leaders from both acting."
+     },
+     {
+      "id": "L08-S07",
+      "title": "Locks and fencing tokens",
+      "play": "workshop",
+      "goal": "Reject a late write from a holder whose lock expired."
+     },
+     {
+      "id": "L08-S08",
+      "title": "Two-phase commit",
+      "play": "journey",
+      "goal": "Order prepare and commit across participants."
+     },
+     {
+      "id": "L08-S09",
+      "title": "Sagas",
+      "play": "journey",
+      "goal": "Undo finished steps in order when a later step fails."
+     }
+    ]
+   },
+   {
+    "id": "L09",
+    "name": "Reliability Line",
+    "colour": "red",
+    "hex": "#DC2626",
+    "image": "line-09",
+    "about": "How a system keeps working when parts fail.",
+    "stations": [
+     {
+      "id": "L09-S01",
+      "title": "Ways to fail",
+      "play": "workshop",
+      "goal": "Sort failures by what the caller sees."
+     },
+     {
+      "id": "L09-S02",
+      "title": "Timeouts",
+      "play": "workshop",
+      "goal": "Set a timeout from the callee's response times."
+     },
+     {
+      "id": "L09-S03",
+      "title": "Retries, backoff and jitter",
+      "play": "workshop",
+      "goal": "Space retries so they don't arrive together."
+     },
+     {
+      "id": "L09-S04",
+      "title": "Circuit breaker",
+      "play": "workshop",
+      "goal": "Move a breaker between closed, open and half-open."
+     },
+     {
+      "id": "L09-S05",
+      "title": "Bulkheads",
+      "play": "workshop",
+      "goal": "Split a resource pool so one caller can't use it all."
+     },
+     {
+      "id": "L09-S06",
+      "title": "Redundancy and failover",
+      "play": "journey",
+      "goal": "Follow traffic from a failed node to its standby."
+     },
+     {
+      "id": "L09-S07",
+      "title": "Availability in series and in parallel",
+      "play": "workshop",
+      "goal": "Work out the availability of a chain and of redundant copies."
+     },
+     {
+      "id": "L09-S08",
+      "title": "Load shedding and graceful degradation",
+      "play": "workshop",
+      "goal": "Choose what to drop first when the system is over its limit."
+     },
+     {
+      "id": "L09-S09",
+      "title": "Rush hour: survive a zone loss",
+      "play": "rush-hour",
+      "goal": "Add redundancy until the target holds with one zone down."
+     }
+    ]
+   },
+   {
+    "id": "L10",
+    "name": "Observability Line",
+    "colour": "sky",
+    "hex": "#0EA5E9",
+    "image": "line-10",
+    "about": "How a running system is watched and changed safely.",
+    "stations": [
+     {
+      "id": "L10-S01",
+      "title": "Logs, metrics and traces",
+      "play": "workshop",
+      "goal": "Match a question to the signal that answers it."
+     },
+     {
+      "id": "L10-S02",
+      "title": "Percentiles and averages",
+      "play": "workshop",
+      "goal": "Read a latency distribution by its percentiles."
+     },
+     {
+      "id": "L10-S03",
+      "title": "SLI, SLO and error budget",
+      "play": "workshop",
+      "goal": "Work out how much failure a target still allows."
+     },
+     {
+      "id": "L10-S04",
+      "title": "Following a trace",
+      "play": "journey",
+      "goal": "Follow one request across services by its spans."
+     },
+     {
+      "id": "L10-S05",
+      "title": "Alerts on symptoms",
+      "play": "workshop",
+      "goal": "Tell an alert a user would feel from one about a cause."
+     },
+     {
+      "id": "L10-S06",
+      "title": "Rolling, blue-green and canary deploys",
+      "play": "journey",
+      "goal": "Order the steps of each rollout and its rollback."
+     },
+     {
+      "id": "L10-S07",
+      "title": "Autoscaling signals",
+      "play": "workshop",
+      "goal": "Pick the signal that should add or remove capacity."
+     },
+     {
+      "id": "L10-S08",
+      "title": "Capacity estimation",
+      "play": "workshop",
+      "goal": "Estimate requests, storage and bandwidth from daily users."
+     }
+    ]
+   },
+   {
+    "id": "L11",
+    "name": "Security Line",
+    "colour": "graphite",
+    "hex": "#4B5563",
+    "image": "line-11",
+    "about": "How a system knows who is asking and what they may do.",
+    "stations": [
+     {
+      "id": "L11-S01",
+      "title": "Authentication and authorization",
+      "play": "workshop",
+      "goal": "Separate proving identity from granting access."
+     },
+     {
+      "id": "L11-S02",
+      "title": "Storing passwords",
+      "play": "workshop",
+      "goal": "Store a password as a salted slow hash."
+     },
+     {
+      "id": "L11-S03",
+      "title": "Sessions and tokens",
+      "play": "workshop",
+      "goal": "Compare state kept on the server with state carried by the client."
+     },
+     {
+      "id": "L11-S04",
+      "title": "Signed tokens",
+      "play": "workshop",
+      "goal": "Check a token's signature, expiry and audience."
+     },
+     {
+      "id": "L11-S05",
+      "title": "OAuth 2.0 authorization code flow",
+      "play": "journey",
+      "goal": "Order the redirects and exchanges that give an app limited access."
+     },
+     {
+      "id": "L11-S06",
+      "title": "OpenID Connect",
+      "play": "journey",
+      "goal": "Add identity to the flow with an ID token."
+     },
+     {
+      "id": "L11-S07",
+      "title": "Encryption in transit and at rest",
+      "play": "workshop",
+      "goal": "Place where data is protected on the wire and on disk."
+     },
+     {
+      "id": "L11-S08",
+      "title": "Injection, XSS and CSRF",
+      "play": "workshop",
+      "goal": "Match each attack to the defence that stops it."
+     },
+     {
+      "id": "L11-S09",
+      "title": "Secrets and least privilege",
+      "play": "workshop",
+      "goal": "Give each service only the access it needs."
+     }
+    ]
+   },
+   {
+    "id": "L12",
+    "name": "Architecture Line",
+    "colour": "coral",
+    "hex": "#FB7185",
+    "image": "line-12",
+    "about": "How a system is split into parts that change on their own.",
+    "stations": [
+     {
+      "id": "L12-S01",
+      "title": "Monolith and modular monolith",
+      "play": "workshop",
+      "goal": "Draw boundaries inside one deployable."
+     },
+     {
+      "id": "L12-S02",
+      "title": "Service boundaries",
+      "play": "workshop",
+      "goal": "Split services so each owns its data."
+     },
+     {
+      "id": "L12-S03",
+      "title": "Synchronous and asynchronous calls",
+      "play": "workshop",
+      "goal": "Choose which calls must wait for an answer."
+     },
+     {
+      "id": "L12-S04",
+      "title": "Service discovery",
+      "play": "journey",
+      "goal": "Follow a caller from a service name to a live instance."
+     },
+     {
+      "id": "L12-S05",
+      "title": "Event-driven architecture",
+      "play": "journey",
+      "goal": "Follow one event to every service that reacts to it."
+     },
+     {
+      "id": "L12-S06",
+      "title": "CQRS",
+      "play": "workshop",
+      "goal": "Separate the write model from the read model."
+     },
+     {
+      "id": "L12-S07",
+      "title": "Event sourcing",
+      "play": "journey",
+      "goal": "Rebuild current state by replaying events in order."
+     },
+     {
+      "id": "L12-S08",
+      "title": "Serverless functions",
+      "play": "workshop",
+      "goal": "Say what the platform runs and scales for you, and what it costs you."
+     }
+    ]
+   },
+   {
+    "id": "L13",
+    "name": "Grand Interchange",
+    "colour": "white ring",
+    "hex": "#FFFFFF",
+    "image": "line-13",
+    "about": "Whole designs built under load from the pieces of every line.",
+    "stations": [
+     {
+      "id": "L13-S01",
+      "title": "URL shortener",
+      "play": "rush-hour",
+      "goal": "Serve redirects fast while new links are written."
+     },
+     {
+      "id": "L13-S02",
+      "title": "Rate limiter service",
+      "play": "rush-hour",
+      "goal": "Enforce limits across many servers."
+     },
+     {
+      "id": "L13-S03",
+      "title": "News feed",
+      "play": "rush-hour",
+      "goal": "Deliver posts to followers within the latency target."
+     },
+     {
+      "id": "L13-S04",
+      "title": "Chat",
+      "play": "rush-hour",
+      "goal": "Deliver messages in order to users who may be offline."
+     },
+     {
+      "id": "L13-S05",
+      "title": "Notification service",
+      "play": "rush-hour",
+      "goal": "Fan out notices without sending one twice."
+     },
+     {
+      "id": "L13-S06",
+      "title": "File storage and sharing",
+      "play": "rush-hour",
+      "goal": "Store large files and serve them from near the reader."
+     },
+     {
+      "id": "L13-S07",
+      "title": "Search autocomplete",
+      "play": "rush-hour",
+      "goal": "Answer each keystroke within the latency target."
+     },
+     {
+      "id": "L13-S08",
+      "title": "Video delivery",
+      "play": "rush-hour",
+      "goal": "Serve segments from the edge under peak load."
+     }
+    ]
+   }
+  ]
+ },
+ "stations": {},
+ "families": {
+  "availability": {
+   "template": "dial",
+   "tags": [
+    "availability"
+   ]
+  },
+  "cache-aside": {
+   "template": "order",
+   "tags": [
+    "cache-aside"
+   ]
+  },
+  "lru-evict": {
+   "template": "mark",
+   "tags": [
+    "lru-evict"
+   ]
+  },
+  "rush-hour": {
+   "template": "build",
+   "tags": [
+    "rush-hour"
+   ]
+  },
+  "ttl-fresh": {
+   "template": "mark",
+   "tags": [
+    "ttl-fresh"
+   ]
+  }
+ },
+ "rules": {
+  "K1": "knowledge/gold.json",
+  "K10": "knowledge/gold.json",
+  "K11": "knowledge/gold.json",
+  "K12": "knowledge/gold.json",
+  "K1301": "knowledge/L13.json",
+  "K1302": "knowledge/L13.json",
+  "K1303": "knowledge/L13.json",
+  "K1304": "knowledge/L13.json",
+  "K1305": "knowledge/L13.json",
+  "K1306": "knowledge/L13.json",
+  "K1307": "knowledge/L13.json",
+  "K1308": "knowledge/L13.json",
+  "K1309": "knowledge/L13.json",
+  "K1310": "knowledge/L13.json",
+  "K1311": "knowledge/L13.json",
+  "K1312": "knowledge/L13.json",
+  "K1313": "knowledge/L13.json",
+  "K1314": "knowledge/L13.json",
+  "K1315": "knowledge/L13.json",
+  "K1316": "knowledge/L13.json",
+  "K1317": "knowledge/L13.json",
+  "K1318": "knowledge/L13.json",
+  "K1319": "knowledge/L13.json",
+  "K1320": "knowledge/L13.json",
+  "K2": "knowledge/gold.json",
+  "K3": "knowledge/gold.json",
+  "K4": "knowledge/gold.json",
+  "K5": "knowledge/gold.json",
+  "K6": "knowledge/gold.json",
+  "K7": "knowledge/gold.json",
+  "K8": "knowledge/gold.json",
+  "K9": "knowledge/gold.json"
+ },
+ "sources": {
+  "aws-elasticache-strategies": "knowledge/gold.json",
+  "aws-wa-availability": "knowledge/gold.json",
+  "azure-cache-aside": "knowledge/gold.json",
+  "redis-eviction": "knowledge/gold.json",
+  "rfc9111": "knowledge/gold.json",
+  "systems-metro-model": "knowledge/L13.json"
+ }
+}
