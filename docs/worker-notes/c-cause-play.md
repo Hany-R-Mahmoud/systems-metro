@@ -214,3 +214,7 @@ Played 2026-12-23 the same way on `main` 17e7798: the 8 cause steps of lines 9 a
 ## Not checked (lines 9 and 10)
 
 Real taps and drags, keyboard only, reduced motion, Safari, Firefox, and the first steps (passed with the test hook). Other wrong answers than the tempting one.
+
+# Lines 11 and 12 (lead C)
+
+L11-S02, L11-S03 and L12-S08 played the same way, wrong and right at both sizes: `docs/worker-notes/c-cause-play-L1112.md`. Nothing blocks play. 11 points, 3 of them confusing: 6 fixed, among them all 3 confusing ones, 2 better, 3 left. For lead B, small: the card diagram of L11-S03 shows no link names at 1280x800, and not "issues token" at 390x844.
