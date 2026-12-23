@@ -40,7 +40,8 @@
 | w16 real shell, keyboard, motion, live region | 2 | 0 |
 | w13 board changes | 1 | 0 |
 | w17 line 4 findings and cause steps | 1 | 0 |
-| w18 lead C's board points | 2 (running) | 0 |
+| w18 lead C's board points | 2 | 0 |
+| w22 board keeps its arrangement, names and rings | 1 (running) | 0 |
 | w20 lead C's template points | 1 (running) | 0 |
 | w21 the last picture of a replay stays | 1 (running) | 0 |
 | w19 rest of line 4's cause steps | 1 | 0 |
@@ -63,8 +64,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- w19 is merged (its worktree goes once the worker has ended). Running side by side, files don't overlap: w18 (board points of lead C, the cut-off "Coordinator", its note file), w20 (lead C's template points, `docs/briefs/b-w20.md`). When one reports: review, commit on its branch, merge, remove its worktree. When all are in: run all of `tests/b` and the view check on every family, MERGE READY for the greybox gate.
-- w21 (`docs/briefs/b-w21.md`): the last frame of a replay waits for `Next`. Points 12, 13 and the ring of 14 from lead C went to w20. Still to place: point 15 (`L04-S09` loses the link name "request" when the board shrinks after the ruling), once `board/` is free.
+- w19 is merged (its worktree goes once the worker has ended). w18 is merged. Running side by side, files don't overlap: w20 (lead C's template points, `docs/briefs/b-w20.md`). When one reports: review, commit on its branch, merge, remove its worktree. When all are in: run all of `tests/b` and the view check on every family, MERGE READY for the greybox gate.
+- w21 (`docs/briefs/b-w21.md`): the last frame of a replay waits for `Next`. Points 12, 13 and the ring of 14 from lead C went to w20. w22 (`docs/briefs/b-w22.md`): the board keeps its arrangement, point 15 and rings; it does not hold up the MERGE READY for the greybox gate.
 - All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
 - Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
 - Lead C took the fix for the stepper that covers a name on the build board.
