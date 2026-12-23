@@ -1,5 +1,6 @@
 // node tests/b/families.check.mjs [family ...]: the first case of every non-build family on two phones with touch,
-// at the start, answered, in the replay and after reveal. Four pages side by side. One line per fault, exit 1 if any.
+// at the start, answered, in the replay and after reveal. A family with its own `judge` is played again with a wrong answer.
+// Four pages side by side. One line per fault, exit 1 if any.
 // --shots=<dir> also saves a picture of each state.
 import { readdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -13,7 +14,10 @@ const families = [];
 for (const f of (await readdir(root)).sort()) {
   if (f === '_model' || (only.length && !only.includes(f))) continue;
   const { template } = JSON.parse(await readFile(new URL(`${f}/family.json`, root)));
-  if (template !== 'build') families.push({ f, t: template });
+  if (template === 'build') continue;
+  families.push({ f, t: template });
+  const solver = await import(new URL(`${f}/solve.js`, root)).catch(() => null);
+  if (solver?.judge) families.push({ f, t: template, wrong: true });
 }
 
 /** Faults on the screen as it stands. Runs in the page. */
@@ -109,12 +113,23 @@ export function faults() {
   return [...out];
 }
 
+/** Faults in the ruling of a wrong answer. Runs in the page. */
+function wrongRuling() {
+  const out = [];
+  const { verdict } = window.__dev;
+  if (verdict?.correct !== false) out.push('is not called wrong');
+  if (!document.querySelector('#host .sm-play-mark')) out.push('no verdict on screen');
+  const key = document.querySelector('#host :is(.sm-mark-answer > *, .sm-mark-key, .sm-dial-answer:not(:empty), .sm-place-hint, .sm-order-key > *)');
+  if (verdict?.expected === undefined && key) out.push(`a right answer is shown: ${key.className}`);
+  return out;
+}
+
 const server = await startServer();
 const browser = await chromium.launch();
 const jobs = families.flatMap((family) => SIZES.map((size) => ({ ...family, size })));
 let bad = 0;
 
-async function look({ f, t, size }) {
+async function look({ f, t, size, wrong }) {
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
@@ -122,14 +137,14 @@ async function look({ f, t, size }) {
   const lines = [];
   const scan = async (state) => {
     await page.waitForTimeout(80);
-    if (shots) await page.screenshot({ path: `${shots}/${f}-${size.width}-${state}.png` });
-    for (const fault of await page.evaluate(faults)) lines.push(`${f} ${size.width}x${size.height} ${state}: ${fault}`);
+    if (shots) await page.screenshot({ path: `${shots}/${f}-${size.width}-${wrong ? 'wrong-' : ''}${state}.png` });
+    for (const fault of await page.evaluate(faults)) lines.push(`${f} ${size.width}x${size.height} ${wrong ? 'wrong ' : ''}${state}: ${fault}`);
   };
   try {
     await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t, f, real: '1', replay: '1' })}`);
     await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
     await scan('start');
-    await page.evaluate(() => window.__dev.handle.setAnswer(window.__dev.expected));
+    await page.evaluate((w) => window.__dev.handle.setAnswer(w ? window.__dev.wrong : window.__dev.expected), Boolean(wrong));
     await scan('answered');
     await page.evaluate(() => window.__dev.handle.submit());
     const next = page.locator('[data-ga-action="next"]');
@@ -138,7 +153,11 @@ async function look({ f, t, size }) {
       await next.tap();
     }
     await scan('revealed');
-    if (await page.evaluate(() => window.__dev.verdict?.correct) !== true) lines.push(`${f} ${size.width}x${size.height}: the right answer is not called right`);
+    if (!wrong) {
+      if (await page.evaluate(() => window.__dev.verdict?.correct) !== true) lines.push(`${f} ${size.width}x${size.height}: the right answer is not called right`);
+    } else {
+      for (const fault of await page.evaluate(wrongRuling)) lines.push(`${f} ${size.width}x${size.height} wrong answer: ${fault}`);
+    }
   } catch (err) {
     lines.push(`${f} ${size.width}x${size.height}: ${err.message.split('\n')[0]}`);
   }
@@ -156,5 +175,5 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 }));
 await browser.close();
 await server.close();
-console.log(`${families.length} families, ${bad} faults`);
+console.log(`${families.filter((x) => !x.wrong).length} families, ${families.filter((x) => x.wrong).length} also wrong, ${bad} faults`);
 process.exitCode = bad ? 1 : 0;

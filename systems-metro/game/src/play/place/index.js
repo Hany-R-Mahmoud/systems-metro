@@ -17,6 +17,7 @@ addStrings({
   'place.chosen': '{slot} chosen. Now choose a piece.',
   'place.need': 'Fill every platform first.',
   'place.rightPiece': 'right piece: {piece}',
+  'place.numbered': 'Number {n}, {name}',
 });
 
 const make = (tag, className, content) => {
@@ -70,6 +71,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   });
 
   const hints = new Map(); // slot id → the small right piece beside a wrong one
+  const numbers = new Map(); // slot id → the number it shares with its row in the list
   let board;
   try {
     board = mountBoard(frame.work, {
@@ -97,7 +99,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       let label = tile ? text('place.filled', { slot, piece: tile.label }) : text('place.empty', { slot });
       if (marks[id]) label += `, ${text(marks[id] === 'right' ? 'play.right' : 'play.wrong')}`;
       if (hints.has(id)) label += `, ${text('place.rightPiece', { piece: hints.get(id).textContent })}`;
-      return [id, label];
+      return [id, numbers.has(id) ? text('place.numbered', { n: numbers.get(id), name: label }) : label];
     }));
   }
 
@@ -246,6 +248,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   };
 
   function placeHints() {
+    for (const node of root.querySelectorAll('.sm-place-no')) node.remove();
+    numbers.clear();
     if (!hints.size) return;
     under.hidden = true;
     root.classList.remove('is-listed');
@@ -256,14 +260,18 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     }
     const fit = fitHints();
     under.replaceChildren(...(fit ? [] : [...hints].map(([id, hint]) => {
+      // a filled platform no longer shows its name, so it and its row carry the same number
+      const n = slots.indexOf(id) + 1;
+      numbers.set(id, n);
+      board.nodeEl(id).append(make('span', 'sm-place-no', String(n)));
       const row = make('li', 'sm-place-row');
-      row.append(make('span', 'sm-place-where', names.get(id)), hint);
+      row.append(make('span', 'sm-place-no', String(n)), make('span', 'sm-place-where', names.get(id)), hint);
       return row;
     })));
     under.hidden = fit;
     root.classList.toggle('is-listed', !fit);
     if (fit) return;
-    board.setState({});
+    board.setState({ names: slotNames() });
     for (const [id, hint] of hints) sizeHint(id, hint); // the platforms may have shrunk to make room
   }
 

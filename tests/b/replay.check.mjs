@@ -70,12 +70,22 @@ for (const size of ['phone', 'desktop']) {
       await page.evaluate(() => window.__dev.handle.setAnswer({ parts: [['B']] }));
       await start();
       assert.equal(await page.locator('.sm-replay-table tbody tr').count(), 4);
+      assert.equal(await page.locator('.sm-replay-table th').first().textContent(), 'Read');
       assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
       assert.deepEqual(await smallTargets(page), []);
       assert.deepEqual(await pageScroll(page), []);
       await shot('still-table');
       await page.getByRole('button', { name: 'Next' }).click();
       assert.deepEqual(await result(), { ended: true, skipped: false });
+    });
+
+    await t.test('still table without a place in the strip has no Read column', async () => {
+      await fresh('reduce');
+      await page.evaluate(() => { window.__run = window.__dev.handle.replay([{ holds: ['A'], note: 'A comes in' }]); });
+      assert.deepEqual(await page.locator('.sm-replay-table th').allTextContents(), ['Cache', 'What happened']);
+      assert.equal(await page.locator('.sm-replay-table tbody td').count(), 2);
+      await page.getByRole('button', { name: 'Next' }).click();
+      await result();
     });
 
     await t.test('no frames, a bad frame, and a result without expected', async () => {

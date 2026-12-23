@@ -1,11 +1,12 @@
 // node tests/b/keyboard.check.mjs [family ...]: each template answered with the keyboard alone at two sizes, with what
-// the live region says; then reduced motion (nothing moves) and touch drag near the edge of a short phone.
+// the live region says (a cause step also with a wrong answer); then reduced motion (nothing moves) and touch drag near the edge of a short phone.
 // One line per fault, exit 1 if any. --log also prints every sentence announced.
 import { chromium } from 'playwright';
 import { startServer } from './server.mjs';
 
 const ALL = [['mark', 'loss-stall'], ['mark', 'lru-evict-cause'], ['order', 'wrap-layers'], ['sort', 'transport-pick'],
-  ['dial', 'repeat-effect'], ['connect', 'hash-route'], ['mark', 'load-cascade'], ['trace', 'dns-lookup'], ['place', 'cache-place']];
+  ['dial', 'repeat-effect'], ['connect', 'hash-route'], ['mark', 'load-cascade'], ['trace', 'dns-lookup'], ['place', 'cache-place'],
+  ['dial', 'ttl-fresh-cause'], ['mark', 'evict-compare-cause'], ['dial', 'stampede-guard-cause']];
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const families = ALL.filter(([, f]) => !only.length || only.includes(f));
 const log = process.argv.includes('--log');
@@ -59,8 +60,8 @@ const focused = (page) => page.evaluate(() => {
 const names = (name, heard) => name.split(/[\s,.:]+/).some((w) => w && !/^(More|Less|Add|one|to|of)$/i.test(w) && heard.toLowerCase().includes(w.toLowerCase()))
   || heard.split(/[\s,.:]+/).some((w) => w.length > 2 && name.includes(w));
 
-async function play(t, f, size) {
-  const tag = `${f} ${size.width}x${size.height}`;
+async function play(t, f, size, wrong = false) {
+  const tag = `${f} ${size.width}x${size.height}${wrong ? ' wrong' : ''}`;
   const { context, page } = await open(t, f, { viewport: size, reducedMotion: 'reduce' });
   const fault = (message) => faults.push(`${tag}: ${message}`);
   const see = async (where) => {
@@ -130,7 +131,7 @@ async function play(t, f, size) {
     return name;
   };
 
-  const expected = await page.evaluate(() => window.__dev.expected);
+  const expected = await page.evaluate((w) => (w ? window.__dev.wrong : window.__dev.expected), wrong);
   const parts = expected.parts ?? [expected];
   let tried = false; // Undo and Escape once per screen
   for (const [n, part] of parts.entries()) {
@@ -233,7 +234,12 @@ async function play(t, f, size) {
   if (!ran && !after) fault('Run says nothing');
   if (log) console.log(tag, 'after run >', after);
   await see('after reveal');
-  if (await page.evaluate(() => window.__dev.verdict?.correct) !== true) fault('the keyboard answer is not right');
+  if (await page.evaluate(() => window.__dev.verdict?.correct) !== !wrong) fault(`the keyboard answer is not ${wrong ? 'wrong' : 'right'}`);
+  if (wrong) {
+    if (!await page.locator('#host .sm-play-mark').count()) fault('no verdict on screen');
+    const key = await page.locator('#host :is(.sm-mark-answer > *, .sm-mark-key, .sm-dial-answer:not(:empty), .sm-place-hint, .sm-order-key > *)').count();
+    if (key && await page.evaluate(() => window.__dev.verdict.expected === undefined)) fault('a right answer is shown');
+  }
   if (await page.evaluate(() => document.getAnimations().length)) fault('something moves after reveal');
   await context.close();
 }
@@ -301,6 +307,8 @@ async function drag() {
 
 for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
   await Promise.all(families.map(([t, f]) => play(t, f, size).catch((e) => faults.push(`${f} ${size.width}: ${e.message.split('\n')[0]}`))));
+  await Promise.all(families.filter(([, f]) => f.endsWith('-cause')).map(([t, f]) => play(t, f, size, true)
+    .catch((e) => faults.push(`${f} ${size.width} wrong: ${e.message.split('\n')[0]}`))));
 }
 if (!only.length) {
   await Promise.all([replayKeys(), drag(), ...families.slice(0, 2).map(([t, f]) => still(t, f))]);
