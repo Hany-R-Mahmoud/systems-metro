@@ -37,7 +37,11 @@ export function judge(c, answer) {
   const cents = kept * c.centsEach;
   const coldOk = cold <= c.maxCold;
   const costOk = cents <= c.budgetCents;
-  return { correct: coldOk && costOk, cold, coldOk, cents, costOk };
+  const notes = [
+    `${many(cold, 'cold start')}, ${c.maxCold || 'none'} allowed.`,
+    `Kept copies cost ${many(cents, 'cent')}, ${c.budgetCents} allowed.`,
+  ];
+  return { correct: coldOk && costOk, cold, coldOk, cents, costOk, notes };
 }
 
 export function solve(c) {
