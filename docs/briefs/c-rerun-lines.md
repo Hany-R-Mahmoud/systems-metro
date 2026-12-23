@@ -1,0 +1,10 @@
+Goal: lines 11 and 12 still play well after lead B's update changed `place`, `sort`, `mark`, `order`, `frame.js` and `play.css`. A rerun, not a new review.
+Worktree: the one the prompt names. Files you own there: `docs/reviews/rerun-L11-L12.md`, plus temporary scripts in `.logs/`. Edit nothing else.
+Read: `docs/reviews/recheck-L11-L12.md` (the last state and its known points), `tests/b/mount.mjs` (how to open, answer and submit), `docs/template-views.md` section 8 (replay).
+Steps:
+1. By script, open every written case and level 1 seeds 1 and 2 of all 32 families of both lines (`content/lines/L11/`, `L12/`) at both sizes of `mount.mjs`. Check: the expected answer is judged right, no page scroll, no cut text, no small or covered targets, no console errors.
+2. The three cause steps `crack-cost-cause`, `revoke-window-cause` and `warm-or-cold-cause`, every written case at both sizes: play the right answer, the belief answer and both extremes. The verdict matches `expected.json`; the replay runs to its end, shows the outcome the verdict names, and can be read; once each with reduced motion. Look yourself at one right and one wrong replay per family and size.
+3. Look yourself at one case per family that uses `place`, `sort`, `mark` or `order`, on the phone, before and after submitting.
+4. Say for each point the last recheck left open whether it is `fixed`, `same` or `worse`.
+Rules: no git commits, no sub-agents, no web. One simple command at a time with absolute paths. Long output to `.logs/`. Never `pkill` or kill by name: stop only a server you started, by its PID. Screenshots only in `/private/tmp/claude-502/s/850531324409/scratchpad/codex-debug-screenshots/rerun/`; delete only that subfolder at the end. If a hook or permission check blocks a command, retry it once later; if it fails again, stop that part and report the exact error. Step cap about 50 tool calls; if you reach it, write what remains and report.
+Report in 12 lines or fewer: screens opened and faults, each fault with family, case, size and whose file it is in, anything that blocks play, what was not checked.
