@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "[clarify reply]\nU1: من خلال تجربتنا في تحويل كتابين قبل كده إلى لعبة، عايزين نستفيد من التجربة اللي فاتت\nU2: اللعبة ممكن تبقى مختلفة طبعا، افكار جديدة ممكن نستخدمها، كذلك الديزاين سيستم هيبقى مختلف، الاسيتس هتبقى محتاجة برومبت مستقل بيها\nU3: كله يتمحور حوالين فكرة اللعبة وازاي نعملها\nU4: غير كده أنا موافق\nU5: إحنا مش هنعمل تجربة أولى، ممكن نبدأ التنفيذ كله على بعضه\nU6: الهدف إن أنا أتعلم وغيري يتعلم\nU7: أنا موافق إن إحنا ننفصل تمامًا عنهم وما ناخدش أي حاجة منهم عشان ما يحصلناش أي مشاكل مع الرخصة\nU8: أنت هتدّيني الvisual assets prompt وأنا هاعمل لها generate أيًا كان عددها\nU9: هنستخدم Opus وOpus كقائد، وتحت Opus هيبقى في 4 Opus تانيين، وتحت … كل واحد من ال4 دُولة هيبقى في 5 Sonnet 5.6 على reasoning high\nU10: إحنا عايزين التنفيذ يبقى شباتر كتير parallel في نفس الوقت\nU11: ممكن تحمّل شوية على الsubscription والtoken consumption بس هيبقى التنفيذ أسرع بكتير\nU12: توازي من الأول\nU13: خريطة مترو\nU14: اكتب باقي الحزمة",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "D1: A new game with its own ideas and its own design system, built with what the last game taught. Owner words: U2.",
+      "source": "user",
+      "quote": "اللعبة ممكن تبقى مختلفة طبعا، افكار جديدة ممكن نستخدمها، كذلك الديزاين سيستم هيبقى مختلف، الاسيتس هتبقى محتاجة برومبت مستقل بيها",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "D2: Nothing is taken from the repository first named. The game is separate from it; all text, diagrams, titles and lists are original work. Owner words: U7.",
+      "source": "user",
+      "quote": "أنا موافق إن إحنا ننفصل تمامًا عنهم وما ناخدش أي حاجة منهم عشان ما يحصلناش أي مشاكل مع الرخصة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "D3: Play: Diagram Workshop as the core, Request Journey, and Build Under Load as the last station of a line and all of line 13. Owner words: U4.",
+      "source": "user",
+      "quote": "غير كده أنا موافق",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "D4: Every station opens with a card: 3 to 6 points and a diagram. Owner words: U4.",
+      "source": "user",
+      "quote": "غير كده أنا موافق",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "D5: No pilot. The whole curriculum, 13 lines and 114 stations, is built in this run. Owner words: U5.",
+      "source": "user",
+      "quote": "إحنا مش هنعمل تجربة أولى، ممكن نبدأ التنفيذ كله على بعضه",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "D6: The world is a metro map. Owner words: U13.",
+      "source": "user",
+      "quote": "خريطة مترو",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "D7: The owner generates every image from visual-assets-prompt.md; plain grey shapes stand in until each arrives. Owner words: U8.",
+      "source": "user",
+      "quote": "أنت هتدّيني الvisual assets prompt وأنا هاعمل لها generate أيًا كان عددها",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "D8: Team: one Opus on top, four Opus leads under it, five Sonnet 5.6 workers at high effort under each lead. Owner words: U9.",
+      "source": "user",
+      "quote": "هنستخدم Opus وOpus كقائد، وتحت Opus هيبقى في 4 Opus تانيين، وتحت … كل واحد من ال4 دُولة هيبقى في 5 Sonnet 5.6 على reasoning high",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "D9: The four leads work in parallel from the start. Owner words: U12.",
+      "source": "user",
+      "quote": "توازي من الأول",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "D10: Higher token use is accepted for speed. Owner words: U11.",
+      "source": "user",
+      "quote": "ممكن تحمّل شوية على الsubscription والtoken consumption بس هيبقى التنفيذ أسرع بكتير",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R11",
+      "text": "D11: English only, on phone and desktop. Writer's assumption A1.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R12",
+      "text": "D12: No database, no sign-in, static output; progress per device with a transfer code; installable and offline. Writer's assumption A4.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R13",
+      "text": "Owner exception to product rule 1: every station opens with a card of 3 to 6 points and a diagram. It looks like part of the station, not a textbook page. Owner words (U4, said after this proposal): \"غير كده أنا موافق\".",
+      "source": "user",
+      "quote": "غير كده أنا موافق",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R14",
+      "text": "Owner exception to product rule 5 (art): owner images and grey shapes replace generated key art. The metro map and the diagram pieces are drawn in code and are normal interface. Owner words (U8): \"أنت هتدّيني الvisual assets prompt وأنا هاعمل لها generate أيًا كان عددها\".",
+      "source": "user",
+      "quote": "أنت هتدّيني الvisual assets prompt وأنا هاعمل لها generate أيًا كان عددها",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R15",
+      "text": "Product rule 5 holds for play: every challenge is played by moves on the board (place, drag, connect, order, trace, set a dial, build), never by picking from worded buttons. Card controls stay under eight letters. Follows from the play the owner agreed to in U4.",
+      "source": "user",
+      "quote": "غير كده أنا موافق",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R16",
+      "text": "A1: English only.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R17",
+      "text": "A2: The curriculum is the 13 lines and 114 stations in `curriculum.json`, ordered along the path of a request.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R18",
+      "text": "A3: Built with Game-Anything through the orchestrator workflow, as the last game was.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R19",
+      "text": "A4: Static output, no database, no sign-in; progress on each device with a transfer code; installable and playable offline.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R20",
+      "text": "A5: The working title is \"Systems Metro\". The owner may rename it at the concept gate.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R21",
+      "text": "A6: Workers start at five per lead; the dispatcher reports token use after the first hour so the owner can lower it.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R22",
+      "text": "A7: Build-only until the owner says publish. The host and the public name are chosen before any SEO work.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "azure-cache-aside",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "version": "read 2026-12-23",
+      "summary": "Cache-Aside pattern: read steps and the update rule. Used for K1, K2, K3.",
+      "scope": "public"
+    },
+    {
+      "id": "aws-elasticache-strategies",
+      "publisher": "Amazon Web Services, ElastiCache documentation",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+      "version": "read 2026-12-23",
+      "summary": "Caching strategies: lazy loading and write-through. Used for K2, K4.",
+      "scope": "public"
+    },
+    {
+      "id": "rfc9111",
+      "publisher": "IETF, RFC 9111 HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "version": "June 2022",
+      "summary": "Freshness: response_is_fresh = (freshness_lifetime > current_age). Used for K5.",
+      "scope": "public"
+    },
+    {
+      "id": "redis-eviction",
+      "publisher": "Redis documentation, Key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "version": "read 2026-12-23",
+      "summary": "Eviction policies; allkeys-lru evicts the least recently used keys. Used for K6.",
+      "scope": "public"
+    },
+    {
+      "id": "aws-wa-availability",
+      "publisher": "Amazon Web Services, Well-Architected Reliability Pillar",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html",
+      "version": "read 2026-12-23",
+      "summary": "Availability with hard dependencies (multiply) and with redundant components. Used for K7, K8.",
+      "scope": "public"
+    },
+    {
+      "id": "systems-metro-model",
+      "publisher": "This package: the Build Under Load model",
+      "file": "design/model.md",
+      "version": "1",
+      "summary": "A simplified steady-state model for read traffic. Not a measurement. Used for K9, K10, K11, K12.",
+      "scope": "public"
+    }
+  ]
+}
