@@ -52,7 +52,9 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - At publish time `og:image` needs the full address.
 - `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
 - a-core and a-core2 are merged: 53 of 53 unit checks. Amendment 4 is in the shell; the replay path has not run in a browser yet.
-- Running: a-pics (`.worktrees/a-shell-core`, `a/core`, port 4315): places for the second picture batch, how to play, the final replay signal. a-offline is merged: offline play of a station, the one-tap update and the button words were checked in the browser; a real phone and a deployed host were not.
+- a-pics and a-offline are merged (ea62807): 59 of 59 unit checks. Places for batch 2, how to play, network-complete card, final replay order, offline pictures. Offline play of a station and the one-tap update were checked in the browser; a real phone and a deployed host were not.
+- Running: a-gate (`.worktrees/a-shell-core`, `a/core`): style stills.
+- Small, later: `conductor-point` has no place yet (how to play opened from the menu); `mark` buttons carry no `data-ga-action` (lead B), so `__GA__` can't play those stations; a fresh save now passes through how to play, so journeys need that step.
 - Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
 - For lead D through the dispatcher: the L04-S05 card says "A read counts as a use" and "Follow every read", which gives away the case. The approved concept (section 4) leaves that to the board and the ruling. No family exports `replay` yet.
 - Tell the dispatcher that `node systems-metro/tools/build.mjs` can join its merge steps.
