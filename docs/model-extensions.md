@@ -9,7 +9,7 @@ Written by lead C. The base model is `data/contract.md` section 6 (rules K7 to K
 - `report(case, build)`: for every kind, base included, `{ values, checks: [{ id, ok, actual, limit, op, rule }], pass }`, with `op` `"<="` or `">="` and checks in the order listed below. The screen and the ruling read this.
 - `judge(case, answer)`: `{ correct, failed, report }`; `failed` holds the checks of `report` that are not ok.
 - Arithmetic is exact (fractions). Scenario inputs that are not integers are strings. **Every number in `values`, `actual` and `limit` is a decimal string in plain notation, counts and costs included.** Only the gold `solve` of the base model keeps integers.
-- A decimal that ends within 30 places is written exactly. Otherwise it is cut to 12 places: half up in `values`; in `actual`, down for `>=` checks and up for `<=` checks, so a failed check never reads as met. Checks always compare the exact fractions.
+- A decimal that ends is written exactly, however long. One that never ends is cut to 12 places: half up in `values`; in `actual`, down for `>=` checks and up for `<=` checks, so a failed check never reads as met. Checks always compare the exact fractions.
 - `cost` is, for every model, the sum over the build of count × `unitCost` of that part; a toggle counts once when on. Each model names the part of each build field. Fields without a part cost nothing.
 - For `report` of the base model, `values` holds the gold fields without the `*Ok` flags and `pass`.
 - `ceil`, `min`, `max` as usual. A build count is an integer of 0 or more. A toggle is `true` or `false`.
