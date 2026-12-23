@@ -1,0 +1,66 @@
+# Cause steps played: L1112 (L11-S02, L11-S03, L12-S08)
+
+Status: done. Looked and reported only; nothing fixed.
+
+Note on the brief: in L11-S02 and L11-S03 the cause step is the **third** step, not the second. The third was played. L12-S08's cause step is the second.
+
+## Can a new player tell (390x844, written before reading `expected.json`)
+| Step | Given | Asked | What a press does | Verdict |
+| --- | --- | --- | --- | --- |
+| L11-S02 cause (`crack-cause-01`) | Yes: six facts and a four-box drawing | Yes: set repeats, two limits | Slider "Repeats, thousands", Run | yes |
+| L11-S03 cause (`revoke-cause-01`) | Yes: five facts | Yes: set lifetime, two limits | Slider "Token lifetime" (min), Run | yes |
+| L12-S08 cause (`warm-cause-07`) | Mostly: "A copy that ends is free that second, and stays" reads two ways | Yes | Slider "Kept started", Run | mostly |
+
+## Ruling outcome sentences
+Seen for a wrong and a right answer at both sizes on all three: shown whole without scrolling, readable, true against `solve.js`, same numbers and units as the board and replay.
+
+| Step | Wrong | Right (new case after Retry) |
+| --- | --- | --- |
+| L11-S02 (answer 1, then 25) | "A login takes 10 ms, 300 ms allowed." "The thief needs 1 min, at least 20 min asked." | "A login takes 250 ms, 330 ms allowed." "The thief needs 9 min 22 s, at least 6 min asked." |
+| L11-S03 (120, then 78) | "A blocked user is out in 120 min at worst, 20 min allowed." "3 renewals in 8 h, 40 allowed." | "A blocked user is out in 80 min at worst, 86 min allowed." "18 renewals in 24 h, 19 allowed." |
+| L12-S08 (0, then 2) | "4 cold starts, 1 allowed." "Kept copies cost 0 cents, 12 allowed." | "0 cold starts, none allowed." "Kept copies cost 4 cents, 4 allowed." |
+
+## Longest thief time (L11-S02, 390x844, replay)
+- Shipped cases: `crack-cause-02`, 99 repeats, badge "247 min 30 s". Generated retry cases: `crack-cost-cause-seed-89`, 97 repeats, badge "3233 min 20 s".
+- Both badges: whole, one line, overlap nothing (label "Thief's copy" ends 1 px above the badge).
+- Opened on `tests/b/page.html?real=1&replay=1`; the seed case was added to `cases.json` by request interception.
+
+## Lead D (words, cases, `judge`)
+None (the brief puts faults in these three under Lead C).
+
+## Lead B (templates, board, replay drawing)
+None.
+
+## Lead A (shell, ruling sheet)
+None.
+
+## Lead C
+| Station | Size | What was seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| L11-S03 | both | Ruling rule: "With a refresh token the app can ask the authorization server for a new access token...". The card and board never explain refresh token, access token or authorization server; the board says "Token issuer" and "renewals". | `revoke-cause-01` and seed | confusing |
+| L12-S08 | both | "A copy that ends \| is free that second, and stays". "Ends" means finishes a request here, but the card says "every running copy is shut down in the end", so it can read as shut down, then "stays". | `warm-cause-07` | confusing |
+| L12-S08 | both | Ruling rules say "execution environment" and "provisioned concurrency"; card, ask, board and replay say "copy" and "kept started". Neither term is explained. | `warm-cause-07` | confusing |
+| L11-S02 | both | Rule says "for the attacker and for each login"; ask, board, replay and outcome sentences say "thief". | `crack-cause-01` | small |
+| L11-S02 | both | "try all words on all accounts" and "each account has its own" with "Accounts 1". | `crack-cause-01` | small |
+| L11-S02 | 390 | At the longest time the replay line wraps with "min" alone: "The thief needs 3233 min 20 s: at least 66 / min". | seed 89 | small |
+| L11-S03 | both | Replay limit has no unit: "Blocked user is out in 120 min: over 20", "within 86". The ruling says "20 min allowed". | `revoke-cause-01` and seed | small |
+| L12-S08 | both | Zero cold starts is written three ways: "no cold start" (ask), "Cold starts at most 0" (fact), "none allowed" (ruling). | seed 3099400715 | small |
+| L12-S08 | both | Last replay line "4 cold starts, 0 cents for kept copies" says neither over nor within, and no box gets a tick or cross. The L11 replays do both. | `warm-cause-07` | small |
+| L12-S08 | both | Replay wording: badge "4 cold" (cold what); "At 8 s a free copy takes it" and "a new one starts cold" never name the request or copy they mean. | `warm-cause-07` | small |
+| all three | both | Replay frames move on by themselves after about 0.5 to 0.8 s (L11 replays end in about 1.7 s). Hard to read at first sight; the ruling repeats the outcome. Shared replay behaviour, probably game-wide. | all | small |
+
+## Replay and ruling answers
+- L11-S02, L11-S03: the replay shows the failing number with a cross on the box that failed, and a tick on the one that held.
+- L12-S08: the replay shows 4 cold starts building up, without a verdict mark (see table).
+- Next worked: L11 goes to the line screen, L12 to the next step.
+
+## How it was run
+- `index.html?seed=1&hook=1`, Playwright Chromium, own static server on a free port (closed by each script). Arrived with `__sm.jump`; the ask screens were also reached by passing earlier steps with `__sm.finish()` and Next.
+- Answers set on the board's slider (value filled by script), Run, Retry and Next pressed as buttons.
+- No console or page errors. No page scroll, clipped or covered text, or target under 44 px seen.
+- Scripts are in `.logs/`.
+
+## Not played
+- The second steps of L11-S02 and L11-S03 (`crack-cost`, `revoke-window`): ask screen only, not cause steps.
+- Keyboard only, reduced motion in the real game, the "Step" and "Skip" buttons, sizes other than the two.
+- At 1280x800 the ask screen was not judged separately from the replay and ruling screens.
