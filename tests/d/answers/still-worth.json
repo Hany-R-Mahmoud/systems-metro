@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "still-worth-01",
+   "answer": {
+    "r1": "work",
+    "r2": "drop",
+    "r3": "work",
+    "r4": "drop",
+    "r5": "drop",
+    "r6": "work"
+   },
+   "correct": true
+  },
+  {
+   "case": "still-worth-02",
+   "answer": {
+    "r1": "work",
+    "r2": "drop",
+    "r3": "work",
+    "r4": "drop",
+    "r5": "work",
+    "r6": "drop"
+   },
+   "correct": true
+  },
+  {
+   "case": "still-worth-01",
+   "answer": {
+    "r1": "work",
+    "r2": "work",
+    "r3": "work",
+    "r4": "work",
+    "r5": "drop",
+    "r6": "work"
+   },
+   "correct": false
+  },
+  {
+   "case": "still-worth-02",
+   "answer": {
+    "r1": "drop",
+    "r2": "drop",
+    "r3": "work",
+    "r4": "drop",
+    "r5": "work",
+    "r6": "drop"
+   },
+   "correct": false
+  }
+ ]
+}

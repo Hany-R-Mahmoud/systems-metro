@@ -1,0 +1,37 @@
+{
+ "samples": [
+  {
+   "case": "pool-size-01",
+   "answer": {
+    "pay": 8,
+    "search": 5
+   },
+   "correct": true
+  },
+  {
+   "case": "pool-size-02",
+   "answer": {
+    "mail": 4,
+    "maps": 5
+   },
+   "correct": true
+  },
+  {
+   "case": "pool-size-01",
+   "answer": {
+    "pay": 20,
+    "search": 30
+   },
+   "correct": false
+  },
+  {
+   "case": "pool-size-03",
+   "answer": {
+    "pay": 9,
+    "search": 2,
+    "photos": 1
+   },
+   "correct": false
+  }
+ ]
+}

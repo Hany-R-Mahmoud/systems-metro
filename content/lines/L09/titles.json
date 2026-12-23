@@ -1,0 +1,10 @@
+{
+ "L09-S03": {
+  "title": "Retries, backoff and jitter",
+  "goal": "Time each retry, and send again only what is safe to repeat."
+ },
+ "L09-S06": {
+  "title": "Redundancy and failover",
+  "goal": "Follow traffic as servers fail, then bring in a standby database."
+ }
+}

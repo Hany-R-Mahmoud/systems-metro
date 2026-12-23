@@ -1,0 +1,14 @@
+{
+ "family": "timeout-cut",
+ "answers": [
+  { "id": "timeout-cut-01", "rule": "K904", "answer": ["c3", "c5"], "waits": [100, 170, 620, 220, 920, 320] },
+  { "id": "timeout-cut-boundary", "rule": "K904", "answer": ["c4", "c5", "c6"], "waits": [140, 340, 500, 520, 940, 2440] },
+  { "id": "timeout-cut-tempting", "rule": "K904", "answer": ["c1", "c4", "c6", "c7"], "waits": [330, 180, 300, 370, 120, 310, 1280] },
+  { "id": "timeout-cut-04", "rule": "K904", "answer": ["c2", "c4", "c6"], "waits": [250, 260, 40, 700, 240, 2000] },
+  { "id": "timeout-cut-05", "rule": "K904", "answer": ["c2", "c3", "c6"], "waits": [1000, 1010, 1140, 450, 850, 1150, 240] },
+  { "id": "timeout-cut-06", "rule": "K904", "answer": ["c1", "c5", "c6", "c8"], "waits": [210, 200, 80, 190, 560, 240, 150, 260] },
+  { "id": "timeout-cut-07", "rule": "K904", "answer": ["c1", "c2", "c4"], "waits": [5100, 850, 700, 810, 220, 790] },
+  { "id": "timeout-cut-08", "rule": "K904", "answer": ["c2", "c5", "c6"], "waits": [590, 610, 600, 250, 1000, 620, 500, 580] },
+  { "id": "timeout-cut-09", "rule": "K904", "answer": ["c1", "c3", "c6", "c9"], "waits": [1230, 1200, 1210, 130, 70, 2530, 930, 1130, 3030] }
+ ]
+}

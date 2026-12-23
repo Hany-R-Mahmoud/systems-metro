@@ -1,0 +1,128 @@
+{
+ "family": "failover-order",
+ "answers": [
+  {
+   "id": "failover-order-01",
+   "answer": [
+    "detect",
+    "fence",
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-02",
+   "answer": [
+    "fence",
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-03",
+   "answer": [
+    "detect",
+    "fence",
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-04",
+   "answer": [
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-05",
+   "answer": [
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-06",
+   "answer": [
+    "fence",
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-07",
+   "answer": [
+    "detect",
+    "fence",
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-08",
+   "answer": [
+    "promote",
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  },
+  {
+   "id": "failover-order-09",
+   "answer": [
+    "send",
+    "rebuild"
+   ],
+   "rules": [
+    "K920",
+    "K921",
+    "K922"
+   ]
+  }
+ ]
+}

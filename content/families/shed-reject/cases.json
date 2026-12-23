@@ -1,0 +1,385 @@
+{
+ "family": "shed-reject",
+ "replay": "A seed varies the capacity, cheap answers on or off, and the number, levels and order of requests.",
+ "cases": [
+  {
+   "id": "shed-reject-01",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 8,
+   "cheap": false,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "low"
+    },
+    {
+     "id": "r2",
+     "level": "must"
+    },
+    {
+     "id": "r3",
+     "level": "high"
+    },
+    {
+     "id": "r4",
+     "level": "spare"
+    },
+    {
+     "id": "r5",
+     "level": "must"
+    },
+    {
+     "id": "r6",
+     "level": "low"
+    }
+   ],
+   "note": "A mix of levels with more load than room."
+  },
+  {
+   "id": "shed-reject-02",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 12,
+   "cheap": false,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "high"
+    },
+    {
+     "id": "r2",
+     "level": "must"
+    },
+    {
+     "id": "r3",
+     "level": "low"
+    },
+    {
+     "id": "r4",
+     "level": "high"
+    },
+    {
+     "id": "r5",
+     "level": "must"
+    },
+    {
+     "id": "r6",
+     "level": "spare"
+    }
+   ],
+   "note": "Boundary: the load fits exactly."
+  },
+  {
+   "id": "shed-reject-03",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 8,
+   "cheap": false,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "spare"
+    },
+    {
+     "id": "r2",
+     "level": "low"
+    },
+    {
+     "id": "r3",
+     "level": "spare"
+    },
+    {
+     "id": "r4",
+     "level": "high"
+    },
+    {
+     "id": "r5",
+     "level": "low"
+    },
+    {
+     "id": "r6",
+     "level": "must"
+    },
+    {
+     "id": "r7",
+     "level": "must"
+    }
+   ],
+   "note": "Tempting mistake: turning away whatever arrived last."
+  },
+  {
+   "id": "shed-reject-04",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 7,
+   "cheap": true,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "low"
+    },
+    {
+     "id": "r2",
+     "level": "must"
+    },
+    {
+     "id": "r3",
+     "level": "high"
+    },
+    {
+     "id": "r4",
+     "level": "must"
+    },
+    {
+     "id": "r5",
+     "level": "spare"
+    },
+    {
+     "id": "r6",
+     "level": "high"
+    }
+   ],
+   "note": "Boundary: one unit left when a full answer is next."
+  },
+  {
+   "id": "shed-reject-05",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 10,
+   "cheap": true,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "spare"
+    },
+    {
+     "id": "r2",
+     "level": "must"
+    },
+    {
+     "id": "r3",
+     "level": "low"
+    },
+    {
+     "id": "r4",
+     "level": "high"
+    },
+    {
+     "id": "r5",
+     "level": "spare"
+    },
+    {
+     "id": "r6",
+     "level": "must"
+    },
+    {
+     "id": "r7",
+     "level": "low"
+    },
+    {
+     "id": "r8",
+     "level": "spare"
+    }
+   ],
+   "note": "Cheap answers switched on."
+  },
+  {
+   "id": "shed-reject-06",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 9,
+   "cheap": true,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "low"
+    },
+    {
+     "id": "r2",
+     "level": "must"
+    },
+    {
+     "id": "r3",
+     "level": "spare"
+    },
+    {
+     "id": "r4",
+     "level": "must"
+    },
+    {
+     "id": "r5",
+     "level": "high"
+    },
+    {
+     "id": "r6",
+     "level": "low"
+    }
+   ],
+   "note": "Cheap answers make everything fit."
+  },
+  {
+   "id": "shed-reject-07",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 6,
+   "cheap": false,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "high"
+    },
+    {
+     "id": "r2",
+     "level": "must"
+    },
+    {
+     "id": "r3",
+     "level": "must"
+    },
+    {
+     "id": "r4",
+     "level": "low"
+    },
+    {
+     "id": "r5",
+     "level": "must"
+    },
+    {
+     "id": "r6",
+     "level": "must"
+    }
+   ],
+   "note": "More Must requests than the server can take."
+  },
+  {
+   "id": "shed-reject-08",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 11,
+   "cheap": true,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "spare"
+    },
+    {
+     "id": "r2",
+     "level": "low"
+    },
+    {
+     "id": "r3",
+     "level": "high"
+    },
+    {
+     "id": "r4",
+     "level": "spare"
+    },
+    {
+     "id": "r5",
+     "level": "must"
+    },
+    {
+     "id": "r6",
+     "level": "high"
+    },
+    {
+     "id": "r7",
+     "level": "low"
+    },
+    {
+     "id": "r8",
+     "level": "must"
+    },
+    {
+     "id": "r9",
+     "level": "high"
+    }
+   ],
+   "note": "A long list with cheap answers on."
+  },
+  {
+   "id": "shed-reject-09",
+   "tag": "shed-reject",
+   "rules": [
+    "K924",
+    "K925",
+    "K926"
+   ],
+   "ask": "Tap every request the server turns away.",
+   "capacity": 8,
+   "cheap": false,
+   "requests": [
+    {
+     "id": "r1",
+     "level": "low"
+    },
+    {
+     "id": "r2",
+     "level": "high"
+    },
+    {
+     "id": "r3",
+     "level": "spare"
+    },
+    {
+     "id": "r4",
+     "level": "high"
+    },
+    {
+     "id": "r5",
+     "level": "must"
+    },
+    {
+     "id": "r6",
+     "level": "high"
+    },
+    {
+     "id": "r7",
+     "level": "must"
+    }
+   ],
+   "note": "Two arrivals inside one level compete for the last room."
+  }
+ ]
+}

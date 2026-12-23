@@ -1,0 +1,13 @@
+{
+ "family": "retry-call",
+ "answers": [
+  {"id": "retry-call-01", "rules": ["K909", "K910"], "answer": {"c1": "again", "c2": "stop", "c3": "again", "c4": "stop", "c5": "again", "c6": "stop"}},
+  {"id": "retry-call-boundary", "rules": ["K909", "K910"], "answer": {"c1": "stop", "c2": "again", "c3": "stop", "c4": "again", "c5": "stop", "c6": "again"}},
+  {"id": "retry-call-tempting", "rules": ["K909", "K910"], "answer": {"c1": "stop", "c2": "stop", "c3": "again", "c4": "again", "c5": "again", "c6": "again", "c7": "stop"}},
+  {"id": "retry-call-04", "rules": ["K909", "K910"], "answer": {"c1": "again", "c2": "stop", "c3": "again", "c4": "stop", "c5": "stop", "c6": "stop", "c7": "again"}},
+  {"id": "retry-call-05", "rules": ["K909", "K910"], "answer": {"c1": "again", "c2": "stop", "c3": "again", "c4": "stop", "c5": "again", "c6": "stop"}},
+  {"id": "retry-call-06", "rules": ["K909", "K910"], "answer": {"c1": "stop", "c2": "stop", "c3": "stop", "c4": "stop", "c5": "again", "c6": "again", "c7": "stop", "c8": "again"}},
+  {"id": "retry-call-07", "rules": ["K909", "K910"], "answer": {"c1": "stop", "c2": "again", "c3": "again", "c4": "stop", "c5": "stop", "c6": "again"}},
+  {"id": "retry-call-08", "rules": ["K909", "K910"], "answer": {"c1": "stop", "c2": "again", "c3": "stop", "c4": "again", "c5": "stop", "c6": "again", "c7": "stop", "c8": "stop"}}
+ ]
+}

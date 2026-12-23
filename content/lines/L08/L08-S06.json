@@ -66,6 +66,11 @@
    "required": true
   },
   {
+    "family": "quorum-size-cause",
+    "tag": "quorum-size-cause",
+    "required": true
+  },
+  {
    "family": "split-sides",
    "tag": "split-sides",
    "required": true
