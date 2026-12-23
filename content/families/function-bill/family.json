@@ -1,0 +1,56 @@
+{
+ "family": "function-bill",
+ "template": "dial",
+ "rules": [
+  "K1229"
+ ],
+ "replay": "A seed varies the requests, the run time, the memory and the price of GB-seconds.",
+ "levels": "The memory is never 1 GB, so it always changes the GB-seconds.",
+ "view": {
+  "facts": [
+   {
+    "label": "Requests",
+    "value": "{$.millions} million"
+   },
+   {
+    "label": "Each runs",
+    "value": "{$.ms} ms"
+   },
+   {
+    "label": "Memory",
+    "value": "{$.memoryMb} MB ({$.board.gb} GB)"
+   },
+   {
+    "label": "1000 GB-s cost",
+    "value": "$.board.price"
+   },
+   {
+    "label": "1M requests cost",
+    "value": "{$.centsPerMillion} cents"
+   },
+   {
+    "label": "Free allowance",
+    "value": "none"
+   }
+  ],
+  "dials": [
+   {
+    "id": "gbThousands",
+    "label": "GB-s, thousands",
+    "min": 0,
+    "max": 10000,
+    "step": 50,
+    "start": "$.board.start.gbThousands",
+    "piece": "clock"
+   },
+   {
+    "id": "cents",
+    "label": "Bill, cents",
+    "min": 0,
+    "max": 30000,
+    "step": 10,
+    "start": "$.board.start.cents"
+   }
+  ]
+ }
+}

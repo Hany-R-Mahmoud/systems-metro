@@ -1,0 +1,421 @@
+{
+ "family": "replay-state",
+ "cases": [
+  {
+   "id": "plain",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 10,
+   "snapshot": null,
+   "events": [
+    {
+     "kind": "book",
+     "n": 3
+    },
+    {
+     "kind": "book",
+     "n": 2
+    },
+    {
+     "kind": "free",
+     "n": 1
+    }
+   ],
+   "board": {
+    "values": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "lines": [
+     "1: book 3",
+     "2: book 2",
+     "3: free 1"
+    ],
+    "snapshot": "none"
+   },
+   "note": "A short stream."
+  },
+  {
+   "id": "undo-appended",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 20,
+   "snapshot": null,
+   "events": [
+    {
+     "kind": "book",
+     "n": 3
+    },
+    {
+     "kind": "book",
+     "n": 2
+    },
+    {
+     "kind": "free",
+     "n": 1
+    },
+    {
+     "kind": "undo",
+     "of": 2
+    }
+   ],
+   "board": {
+    "values": [
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "lines": [
+     "1: book 3",
+     "2: book 2",
+     "3: free 1",
+     "4: undo event 2"
+    ],
+    "snapshot": "none"
+   },
+   "note": "A stream that holds an undo."
+  },
+  {
+   "id": "trap-erase",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 30,
+   "snapshot": null,
+   "events": [
+    {
+     "kind": "book",
+     "n": 5
+    },
+    {
+     "kind": "book",
+     "n": 4
+    },
+    {
+     "kind": "undo",
+     "of": 1
+    },
+    {
+     "kind": "free",
+     "n": 2
+    }
+   ],
+   "board": {
+    "values": [
+     21,
+     25,
+     26,
+     28,
+     30
+    ],
+    "lines": [
+     "1: book 5",
+     "2: book 4",
+     "3: undo event 1",
+     "4: free 2"
+    ],
+    "snapshot": "none"
+   },
+   "note": "The tempting mistake: what an undone event does to the values."
+  },
+  {
+   "id": "from-snapshot",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 20,
+   "snapshot": {
+    "after": 2,
+    "value": 13
+   },
+   "events": [
+    {
+     "kind": "book",
+     "n": 4
+    },
+    {
+     "kind": "book",
+     "n": 3
+    },
+    {
+     "kind": "free",
+     "n": 2
+    },
+    {
+     "kind": "book",
+     "n": 1
+    }
+   ],
+   "board": {
+    "values": [
+     6,
+     7,
+     8,
+     9,
+     13,
+     14,
+     15,
+     16
+    ],
+    "lines": [
+     "1: book 4",
+     "2: book 3",
+     "3: free 2",
+     "4: book 1"
+    ],
+    "snapshot": "after event 2: 13"
+   },
+   "note": "A snapshot in the middle of the stream."
+  },
+  {
+   "id": "boundary-last-only",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 12,
+   "snapshot": {
+    "after": 2,
+    "value": 7
+   },
+   "events": [
+    {
+     "kind": "book",
+     "n": 2
+    },
+    {
+     "kind": "book",
+     "n": 3
+    },
+    {
+     "kind": "free",
+     "n": 1
+    }
+   ],
+   "board": {
+    "values": [
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "lines": [
+     "1: book 2",
+     "2: book 3",
+     "3: free 1"
+    ],
+    "snapshot": "after event 2: 7"
+   },
+   "note": "The boundary: the snapshot is just before the last event."
+  },
+  {
+   "id": "snapshot-and-undo",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 25,
+   "snapshot": {
+    "after": 3,
+    "value": 17
+   },
+   "events": [
+    {
+     "kind": "book",
+     "n": 6
+    },
+    {
+     "kind": "free",
+     "n": 2
+    },
+    {
+     "kind": "book",
+     "n": 4
+    },
+    {
+     "kind": "undo",
+     "of": 1
+    },
+    {
+     "kind": "book",
+     "n": 3
+    }
+   ],
+   "board": {
+    "values": [
+     11,
+     14,
+     17,
+     19,
+     20,
+     21,
+     23
+    ],
+    "lines": [
+     "1: book 6",
+     "2: free 2",
+     "3: book 4",
+     "4: undo event 1",
+     "5: book 3"
+    ],
+    "snapshot": "after event 3: 17"
+   },
+   "note": "An undo that reaches back past the snapshot."
+  },
+  {
+   "id": "undo-a-return",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 8,
+   "snapshot": null,
+   "events": [
+    {
+     "kind": "free",
+     "n": 4
+    },
+    {
+     "kind": "book",
+     "n": 5
+    },
+    {
+     "kind": "undo",
+     "of": 1
+    }
+   ],
+   "board": {
+    "values": [
+     3,
+     7,
+     11,
+     12
+    ],
+    "lines": [
+     "1: free 4",
+     "2: book 5",
+     "3: undo event 1"
+    ],
+    "snapshot": "none"
+   },
+   "note": "The undone event freed seats."
+  },
+  {
+   "id": "down-to-zero",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 5,
+   "snapshot": null,
+   "events": [
+    {
+     "kind": "book",
+     "n": 5
+    },
+    {
+     "kind": "free",
+     "n": 2
+    },
+    {
+     "kind": "book",
+     "n": 1
+    }
+   ],
+   "board": {
+    "values": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "lines": [
+     "1: book 5",
+     "2: free 2",
+     "3: book 1"
+    ],
+    "snapshot": "none"
+   },
+   "note": "The count reaches zero."
+  },
+  {
+   "id": "same-value-twice",
+   "tag": "replay-state",
+   "rules": [
+    "K1223",
+    "K1224",
+    "K1225"
+   ],
+   "ask": "Rebuild the count: give its value after each event you replay.",
+   "start": 10,
+   "snapshot": null,
+   "events": [
+    {
+     "kind": "book",
+     "n": 2
+    },
+    {
+     "kind": "free",
+     "n": 2
+    },
+    {
+     "kind": "book",
+     "n": 2
+    }
+   ],
+   "board": {
+    "values": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "lines": [
+     "1: book 2",
+     "2: free 2",
+     "3: book 2"
+    ],
+    "snapshot": "none"
+   },
+   "note": "A value that comes back."
+  }
+ ],
+ "replay": "A seed varies the free seats, three to six events with bookings, returns and undos, and the snapshot."
+}

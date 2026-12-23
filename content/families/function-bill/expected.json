@@ -1,0 +1,95 @@
+{
+ "family": "function-bill",
+ "answers": [
+  {
+   "id": "plain",
+   "answer": {
+    "gbThousands": 400,
+    "cents": 880
+   },
+   "rule": "K1229",
+   "runCents": 800,
+   "requestCents": 80
+  },
+  {
+   "id": "trap-no-memory",
+   "answer": {
+    "gbThousands": 3000,
+    "cents": 3100
+   },
+   "rule": "K1229",
+   "runCents": 3000,
+   "requestCents": 100
+  },
+  {
+   "id": "boundary-quiet-month",
+   "answer": {
+    "gbThousands": 0,
+    "cents": 0
+   },
+   "rule": "K1229",
+   "runCents": 0,
+   "requestCents": 0
+  },
+  {
+   "id": "one-gigabyte",
+   "answer": {
+    "gbThousands": 1000,
+    "cents": 1040
+   },
+   "rule": "K1229",
+   "runCents": 1000,
+   "requestCents": 40
+  },
+  {
+   "id": "short-runs",
+   "answer": {
+    "gbThousands": 500,
+    "cents": 1200
+   },
+   "rule": "K1229",
+   "runCents": 1000,
+   "requestCents": 200
+  },
+  {
+   "id": "long-runs",
+   "answer": {
+    "gbThousands": 1200,
+    "cents": 1360
+   },
+   "rule": "K1229",
+   "runCents": 1200,
+   "requestCents": 160
+  },
+  {
+   "id": "small-month",
+   "answer": {
+    "gbThousands": 200,
+    "cents": 420
+   },
+   "rule": "K1229",
+   "runCents": 400,
+   "requestCents": 20
+  },
+  {
+   "id": "middle",
+   "answer": {
+    "gbThousands": 750,
+    "cents": 1560
+   },
+   "rule": "K1229",
+   "runCents": 1500,
+   "requestCents": 60
+  },
+  {
+   "id": "largest",
+   "answer": {
+    "gbThousands": 10000,
+    "cents": 20200
+   },
+   "rule": "K1229",
+   "runCents": 20000,
+   "requestCents": 200
+  }
+ ]
+}

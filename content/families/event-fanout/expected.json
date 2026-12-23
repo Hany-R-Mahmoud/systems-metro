@@ -1,0 +1,226 @@
+{
+ "family": "event-fanout",
+ "answers": [
+  {
+   "id": "fan-all",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216"
+   ]
+  },
+  {
+   "id": "fan-filter",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ],
+     [
+      "pub",
+      "topic"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216",
+    "K1217"
+   ]
+  },
+  {
+   "id": "boundary-down-waits",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216",
+    "K1219"
+   ]
+  },
+  {
+   "id": "trap-one-taker",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-points",
+      "points"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216"
+   ]
+  },
+  {
+   "id": "two-instances",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail-b"
+     ],
+     [
+      "pub",
+      "topic"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218"
+   ]
+  },
+  {
+   "id": "mixed",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail-b"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218"
+   ]
+  },
+  {
+   "id": "pair-both-down",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-ship"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ],
+     [
+      "pub",
+      "topic"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1219"
+   ]
+  },
+  {
+   "id": "filtered-and-down",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ],
+     [
+      "pub",
+      "topic"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock"
+     ]
+    ]
+   },
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1219"
+   ]
+  }
+ ]
+}
