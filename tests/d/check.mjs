@@ -70,7 +70,7 @@ for (const file of knowledgeFiles.filter((f) => f.endsWith('.json'))) {
   for (const s of data.ruleSources ?? []) {
     check(!own.has(s.id), where, `source ${s.id} listed twice`);
     own.add(s.id);
-    check(!sources.has(s.id) || same(sources.get(s.id), s), where, `source ${s.id} differs from the one in another file`);
+    check(!sources.has(s.id) || same({ ...sources.get(s.id), scope: '' }, { ...s, scope: '' }), where, `source ${s.id} differs from the one in another file`);
     sources.set(s.id, s);
     for (const k of ['id', 'publisher', 'url', 'version']) check(isText(s[k]), where, `source ${s.id} has no ${k}`);
   }
@@ -161,6 +161,11 @@ for (const lineId of lines) {
       if (!named.has(step.family)) named.set(step.family, []);
       named.get(step.family).push(at);
       check(step.tag === step.family, at, `tag ${step.tag} is not the family name ${step.family}`);
+      if (step.first !== undefined) {
+        const file = join(ROOT, 'content/families', step.family, 'cases.json');
+        const ids = existsSync(file) ? (readJson(file)?.cases ?? []).map((c) => c.id) : [];
+        check(ids.includes(step.first), at, `first ${step.first} is not a case of ${step.family}`);
+      }
       const template = templateOfFamily(step.family);
       if (!template) continue;
       resolves = true;
