@@ -170,7 +170,7 @@ for (const size of Object.keys(SIZES)) {
   test(`moves that are refused, undo and Backspace ${size}`, () => withPage(CASES[2], size, async (page) => {
     const walk = async () => (await getAnswer(page)).parts[0];
     await page.locator('#host .sm-play-run').click({ force: true }); // aria-disabled, but it still answers
-    await said(page, 'at least one node');
+    await said(page, 'Part 1 is still empty');
     await node(page, 'root').click();
     await said(page, "can't go from Browser to Root server");
     assert.deepEqual(await walk(), ['browser']);

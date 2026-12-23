@@ -120,7 +120,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     tray.hidden = !tray.children.length;
     parts.forEach((_, i) => frame.setPartDone(i, full(i)));
     const open = parts.findIndex((_, i) => !full(i));
-    frame.setReady(open < 0 ? { ready: true } : { ready: false, part: open, message: text('sort.missing') });
+    frame.setReady(open < 0 ? { ready: true } : { ready: false, part: open, message: text('sort.missing'), partial: Object.keys(placed[open]).length > 0 });
   }
 
   function put(id, bin) {
