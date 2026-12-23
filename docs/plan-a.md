@@ -86,6 +86,9 @@ mountX(el, { game, content, t }) -> { update(state), destroy() }
 - When `save.isSaved()` is false or `save.issue()` is set, one plain line says progress isn't being saved; play goes on from the in-memory save. Import is refused then, with the reason.
 - Test hook (`?hook=1`): `window.__sm = { state, jump(stationId, step), finish(), finishAll() }`, on a scratch save. `finish()` submits the expected answer: from `judge(...).expected`, or for `build` the first entry of `accepts(c)`.
 
+- Amendment 4: a reopened, finished station passes `level` 1 to `generate(seed, tag, level)`; everything else passes 0. The ruling mounts only after the template says its replay ended; a family without `replay` goes straight to the ruling. A station can have two required steps: Next after the first ruling opens the second step.
+- Card into board: the shell animates it. On Start it measures the card's diagram panel, mounts the template at full size, and moves the play area from the panel's box to its own with a transform over `--t-move`. The template needs to do nothing. With reduced motion it is replaced at once.
+
 ## 7. Map
 - Two levels. **Map:** the whole network, all 13 lines and 114 rings, each line with its number and name; no station names. **Line view:** one line drawn large with every station's name, state and play kind; vertical on a phone, along a 45-degree-stepped line on desktop.
 - Routes: `world/routes.js` holds waypoints per line id on a grid (own drawing, not traced from a real network); stations are spaced along the route by the count in `curriculum.json`. A line without a route gets a straight fallback, so nothing breaks if the data grows. Line 13 is the ring; lines 1 to 12 each touch it.
