@@ -1,11 +1,12 @@
 // Browser check of the `build` template on every rush-* family.
 // Serve the worktree root first: python3 -m http.server 4731 --bind 127.0.0.1
-// Then: node tests/c/build-template.check.mjs [screenshot folder] [one width: 358, 390 or 1280]
+// Then: node tests/c/build-template.check.mjs [screenshot folder] [one width: 358, 390 or 1280] [one family]
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
-const PAGE = 'http://127.0.0.1:4731/systems-metro/game/src/sim/_dev/index.html';
-const SIZES = [[358, 620], [390, 844], [1280, 800]];
+const PAGE = 'http://127.0.0.1:4731/tests/c/build-page.html';
+// 390x788 is what the joined game leaves the template on a 390x844 phone, under its 56 px header.
+const SIZES = [[358, 620], [390, 844], [390, 788], [1280, 800]];
 const shots = process.argv[2];
 if (shots) mkdirSync(shots, { recursive: true });
 
@@ -51,7 +52,28 @@ function layoutFaults() {
       if (r.bottom > ra.bottom + 1 || r.top < ra.top - 1) out.push(`name outside its node ${name(a)}`);
     }
   });
+  // the control never covers what any node says, its own node included
+  for (const [control, rc] of all('.bul-stepper')) {
+    for (const [el, r] of all('.sm-board-label, .sm-board-tag, .sm-board-count, .sm-board-badge')) {
+      if (!control.contains(el) && cross(rc, r)) out.push(`the control covers ${name(el)} of ${name(el.closest('.sm-board-node'))}`);
+    }
+  }
   for (const [el, r] of all('button')) if (r.width < 43.5 || r.height < 43.5) out.push(`small target ${name(el)} ${r.width}x${r.height}`);
+  return out;
+}
+
+// Runs in the page: a hidden limit shows only after Run, and a check whose part is absent reads "Not used".
+function meterFaults(revealed) {
+  const out = [];
+  const build = window.game.getAnswer();
+  for (const [id, meta] of Object.entries(window.dev.meta())) {
+    const row = document.querySelector(`[data-check="${id}"]`);
+    const text = row.textContent;
+    const unused = Boolean(meta.needs) && !Number(build[meta.needs]);
+    if (unused !== text.includes('Not used')) out.push(`${id}: "Not used" is wrong: ${text}`);
+    if (meta.hideLimit && /at (least|most)/.test(text) !== revealed) out.push(`${id}: limit ${revealed ? 'missing after' : 'shown before'} Run`);
+  }
+  if (/at (least|most)/.test(document.querySelector('.bul-live').textContent)) out.push('the live region says a limit');
   return out;
 }
 
@@ -74,7 +96,7 @@ for (const [width, height] of SIZES.filter(([w]) => !process.argv[3] || w === Nu
   const names = await page.evaluate(() => window.dev.names);
   if (names.length < 1) note('no families found', where);
 
-  for (const family of names) {
+  for (const family of names.filter((n) => !process.argv[4] || n === process.argv[4])) {
     const ids = [...await page.evaluate((n) => window.dev.cases(n), family), 'seed-1', 'seed-2'];
     console.log(`.. ${width} ${family} (faults so far: ${faults.size})`);
     let shot = false;
@@ -83,7 +105,8 @@ for (const [width, height] of SIZES.filter(([w]) => !process.argv[3] || w === Nu
       const open = () => page.evaluate(([n, c]) => window.dev.open(n, c), [family, id]);
       const look = async (state) => {
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-        for (const fault of await page.evaluate(layoutFaults)) note(`${family}: ${fault}`, `${where} ${state}`);
+        const found = [...await page.evaluate(layoutFaults), ...await page.evaluate(meterFaults, state === 'after Run')];
+        for (const fault of found) note(`${family}: ${fault}`, `${where} ${state}`);
       };
       const run = async () => {
         await page.locator('.bul-run').click();
@@ -124,6 +147,19 @@ for (const [width, height] of SIZES.filter(([w]) => !process.argv[3] || w === Nu
       }
     }
   }
+
+  // As the joined game opens a station: mounted, first node focused, then the play area scales up.
+  // Placement runs again while it is scaled, and nothing runs after it ends.
+  where = `${width}x${height} scaling mount`;
+  await page.evaluate(async () => {
+    await window.dev.open('rush-pool', (await window.dev.cases('rush-pool'))[0]);
+    document.querySelector('button.sm-board-node').focus({ preventScroll: true });
+    await document.getElementById('play').animate(
+      [{ transformOrigin: '0 0', transform: 'translate(16px, 300px) scale(0.92, 0.8)' }, { transformOrigin: '0 0', transform: 'none' }],
+      { duration: 260, easing: 'ease' },
+    ).finished;
+  });
+  for (const fault of await page.evaluate(layoutFaults)) note(`rush-pool: ${fault}`, where);
 
   // Keyboard on the first family: up and down change the focused part, Enter switches a toggle.
   where = `${width}x${height} keyboard`;

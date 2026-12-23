@@ -207,7 +207,10 @@ function checkView(family, mod, c, solved, at) {
   }
   if (template === 'order') for (const tiles of trays.length ? trays : [bound.tiles]) some(tiles, 3, 8, 'tiles', 18);
   if (template === 'place') some(bound.tiles, 2, 8, 'tiles', 18);
-  if (template === 'sort') { some(bound.items, 3, 8, 'items', 18); some(bound.bins, 2, 5, 'bins', 24); }
+  if (template === 'sort') {
+    for (const part of bound.parts ?? [{}]) some(part.items ?? bound.items, 3, 8, 'items', 18);
+    some(bound.bins, 2, 5, 'bins', 24);
+  }
   if (template === 'mark') some(bound.items ?? bound.pickable ?? nodes, 1, 12, 'marks', 18);
   if (template === 'dial') some(bound.dials, 1, 6, 'dials', 24);
   if (mod.judge) return; // its right answers cannot be listed
@@ -220,7 +223,8 @@ function checkView(family, mod, c, solved, at) {
   const shown = cores[0]?.availability;
   if (shown !== undefined) check((Number(shown) >= Number(c.target)) === solved.meetsTarget, at, `${shown} crosses the target ${c.target}`);
   if (template !== 'dial') {
-    const ids = new Set([...(bound.tiles ?? []), ...trays.flat(), ...(bound.items ?? []), ...(bound.bins ?? []), ...nodes].map((x) => x.id));
+    const own = (bound.parts ?? []).flatMap((p) => p.items ?? []);
+    const ids = new Set([...(bound.tiles ?? []), ...trays.flat(), ...(bound.items ?? []), ...own, ...(bound.bins ?? []), ...nodes].map((x) => x.id));
     for (const id of leaves(cores)) check(ids.has(id), at, `the answer names ${id}, which is not on the screen`);
     return;
   }
@@ -280,23 +284,131 @@ function runViewChecker(target) {
 for (const target of stationFiles) runViewChecker(target);
 
 // ---- families ----
-function runOracle(family, cases) {
+function runOracle(family, cases, asked = []) {
   const file = join(ROOT, 'oracle/families', `${family}.py`);
   const where = rel(file);
   if (!check(existsSync(file), where, 'missing file')) return null;
   try {
     const out = execFileSync('python3', [file], {
-      input: JSON.stringify({ cases }), timeout: 60000, maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'],
+      input: JSON.stringify({ cases, answers: asked }), timeout: 180000, maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'],
     });
     const data = JSON.parse(out);
     check(data.family === family, where, `prints family ${data.family}`);
     const answers = new Map((data.answers ?? []).map((a) => [a.id, a]));
     check(data.answers?.length === cases.length && cases.every((c) => answers.has(c.id)), where, 'answer ids differ from the case ids');
-    return answers;
+    if (asked.length) check(data.verdicts?.length === asked.length, where, 'verdicts do not match the answers asked');
+    return { answers, verdicts: data.verdicts ?? [] };
   } catch (error) {
     fail(where, String(error.stderr?.toString().trim().split('\n').pop() || error.message));
     return null;
   }
+}
+
+// ---- cause steps, families with their own judge (plan section 8) ----
+const MOST = 2000; // every possible answer is tried when there are no more than this
+const MALFORMED = [undefined, null, {}, 'x', { parts: [] }, { parts: [null] }, { parts: [['?']] }];
+
+// Every list of up to max ids, shortest first. Without order each choice is listed once.
+function lists(ids, max, ordered, repeat) {
+  const out = [[]];
+  for (let i = 0; i < out.length && out.length <= MOST; i++) {
+    if (out[i].length >= max) continue;
+    const from = ordered || !out[i].length ? 0 : ids.indexOf(out[i].at(-1)) + (repeat ? 0 : 1);
+    for (const id of ids.slice(from)) if (repeat || !out[i].includes(id)) out.push([...out[i], id]);
+  }
+  return out;
+}
+
+// One pick from each list of values; null past MOST.
+const product = (choices) => choices.reduce((all, values) => (
+  all && all.length * values.length <= MOST ? all.flatMap((a) => values.map((v) => [...a, v])) : null), [[]]);
+
+// Every answer the template can return for the bound view; null past MOST.
+function allAnswers(template, bound) {
+  const nodes = bound.diagram?.nodes ?? [];
+  const idsOf = (items) => items.map((x) => x.id ?? x);
+  let parts;
+  if (template === 'mark') {
+    const ids = idsOf(bound.items ?? bound.pickable ?? nodes);
+    parts = (bound.parts ?? [{}]).map((p) => lists(ids, p.max ?? bound.max ?? (p.repeat ? MOST : ids.length), p.ordered, p.repeat));
+  } else if (template === 'connect') {
+    const ids = idsOf(nodes);
+    const pairs = ids.flatMap((a, i) => ids.filter((b, k) => (bound.directed === false ? k > i : k !== i)).map((b) => [a, b]));
+    parts = [lists(pairs, bound.max ?? pairs.length, false, false)];
+  } else if (template === 'place') {
+    const slots = nodes.filter((n) => n.slot).map((n) => n.id);
+    const picks = product(slots.map(() => idsOf(bound.tiles)));
+    parts = [picks && picks.filter((p) => bound.tiles.every((t) => p.filter((id) => id === t.id).length <= t.count))
+      .map((p) => Object.fromEntries(slots.map((s, i) => [s, p[i]])))];
+  } else if (template === 'dial') {
+    const picks = product(bound.dials.map((d) => Array.from({ length: Math.round((d.max - d.min) / d.step) + 1 },
+      (_, i) => (d.decimals ? (d.min + i * d.step).toFixed(d.decimals) : d.min + i * d.step))));
+    parts = [picks && picks.map((p) => Object.fromEntries(bound.dials.map((d, i) => [d.id, p[i]])))];
+  } else {
+    throw new Error(`cannot list the answers of template ${template}`);
+  }
+  if (parts.some((p) => !p || p.length > MOST)) return null;
+  if (bound.parts === undefined && !bound.flags.length) return parts[0];
+  const cores = product(parts);
+  const flags = product(bound.flags.map(() => [false, true]));
+  if (!cores || cores.length * flags.length > MOST) return null;
+  return cores.flatMap((p) => flags.map((f) => (bound.flags.length
+    ? { parts: p, flags: Object.fromEntries(bound.flags.map((x, i) => [x.id, f[i]])) }
+    : { parts: p })));
+}
+
+// One spelling per answer, so that lists whose order does not count compare equal.
+function spelling(template, bound) {
+  const core = (a, i) => {
+    if (template === 'mark' && !bound.parts?.[i]?.ordered) return [...a].sort();
+    if (template === 'connect') return a.map((p) => JSON.stringify(bound.directed === false ? [...p].sort() : p)).sort();
+    return a;
+  };
+  return (a) => JSON.stringify(canon(a?.parts ? { ...a, parts: a.parts.map(core) } : core(a, 0)));
+}
+
+// Oracle and judge agree, accepts is right and complete, the belief is wrong, extremes and share hold.
+function checkCause(family, meta, mod, cases, where, keyed) {
+  const bad = new Map(); // kind of failure -> the cases it happens on
+  const need = (ok, what, c) => { if (!ok) bad.set(what, [...(bad.get(what) ?? []), c.id]); };
+  const asked = [];
+  const plans = [];
+  cases.forEach((c, index) => guard(`${where} ${c.id}`, () => {
+    const { answer, belief, extremes } = mod.solve(c);
+    if (belief?.answer === undefined || !isList(extremes)) throw new Error('solve must give belief.answer and extremes');
+    const accepted = mod.accepts?.(c) ?? [];
+    const bound = views && meta?.view ? views.bindView(meta, c) : null;
+    const all = bound ? allAnswers(meta.template, bound) : null;
+    const answers = [answer, belief.answer, ...accepted, ...extremes, ...(all ?? [])];
+    plans.push({ c, accepted, extremes, bound, all, answers, from: asked.length });
+    for (const a of answers) asked.push({ case: index, answer: a });
+  }));
+  const oracle = runOracle(family, cases, asked);
+
+  const alwaysRight = []; // per extreme: right in every case so far
+  for (const { c, accepted, extremes, bound, all, answers, from } of plans) {
+    guard(`${where} ${c.id}`, () => {
+      const verdicts = answers.map((a) => mod.judge(c, a).correct);
+      if (oracle) need(verdicts.every((v, i) => v === oracle.verdicts[from + i]), 'judge differs from the oracle', c);
+      const [byAnswer, byBelief, ...rest] = verdicts;
+      const byAccepts = rest.splice(0, accepted.length);
+      const byExtremes = rest.splice(0, extremes.length);
+      need(byAnswer, 'the answer of solve is not right', c);
+      need(accepted.length > 0 && byAccepts.every(Boolean), 'accepts is empty or holds a wrong answer', c);
+      need(!byBelief, 'the belief answer is right', c);
+      need(extremes.length >= 2 && !byExtremes.every(Boolean), 'fewer than 2 extremes, or all of them right', c);
+      byExtremes.forEach((v, i) => { alwaysRight[i] = (alwaysRight[i] ?? true) && v; });
+      need(MALFORMED.every((a) => mod.judge(c, a).correct === false), 'judge takes a malformed answer', c);
+      if (!all) return;
+      const right = all.filter((_, i) => rest[i]); // what is left of the verdicts is all
+      need(right.length > 0 && right.length * 3 <= all.length, 'no possible answer is right, or over a third are', c);
+      const spell = spelling(meta.template, bound);
+      const listed = new Set(accepted.map(spell));
+      need(right.length <= 50 ? right.every((a) => listed.has(spell(a))) : listed.size >= 3, 'accepts misses right answers', c);
+    });
+  }
+  if (keyed) alwaysRight.forEach((always, i) => check(!always, where, `extreme ${i + 1} passes every case`));
+  for (const [what, ids] of bad) fail(where, `${what} on ${ids.length} cases, first ${ids[0]}`);
 }
 
 async function checkFamily(family) {
@@ -321,6 +433,7 @@ async function checkFamily(family) {
     check(meta.family === family, rel(metaPath), `family is ${meta.family}`);
     check(TEMPLATES.includes(meta.template), rel(metaPath), `unknown template ${meta.template}`);
     check(isText(meta.replay), rel(metaPath), 'no replay');
+    check(isText(meta.levels), rel(metaPath), 'no levels');
     check(isObject(meta.view) && Object.keys(meta.view).length > 0, rel(metaPath), 'no view');
     checkRules(meta.rules, rel(metaPath));
   }
@@ -329,7 +442,6 @@ async function checkFamily(family) {
   count.cases += cases.length;
   if (casesFile) {
     check(casesFile.family === family, `${where}/cases.json`, `family is ${casesFile.family}`);
-    check(cases.length >= 8, `${where}/cases.json`, `${cases.length} cases, at least 8 needed`);
     check(unique(cases.map((c) => c.id)), `${where}/cases.json`, 'case ids repeat');
   }
   for (const c of cases) {
@@ -351,7 +463,7 @@ async function checkFamily(family) {
     }
   }
 
-  const oracle = casesFile ? runOracle(family, cases) : null;
+  const oracle = casesFile ? runOracle(family, cases)?.answers : null;
   if (oracle && expectedFile) {
     for (const c of cases) check(same(oracle.get(c.id), expected.get(c.id)), `${where} ${c.id}`, 'oracle differs from expected.json');
   }
@@ -366,6 +478,9 @@ async function checkFamily(family) {
     }
   }
   if (mod && !check(['solve', 'generate'].every((n) => typeof mod[n] === 'function'), rel(solvePath), 'must export solve and generate')) mod = null;
+  const causes = typeof mod?.judge === 'function';
+  const needed = causes ? 6 : 8;
+  if (casesFile) check(cases.length >= needed, `${where}/cases.json`, `${cases.length} cases, at least ${needed} needed`);
   if (meta) checkSamples(family, meta, cases, mod);
   runViewChecker(dir);
   if (!mod) return;
@@ -380,44 +495,53 @@ async function checkFamily(family) {
     });
   }
 
-  const seeded = [];
-  const distinct = new Set();
-  for (let seed = 0; seed < SEEDS; seed++) {
-    const at = `${where} seed ${seed}`;
-    const c = guard(at, () => {
-      const made = mod.generate(seed);
-      check(same(made, mod.generate(seed, family)), at, 'generate is not repeatable, or the tag changes the case');
-      check(made.id === `${family}-seed-${seed}`, at, `id is ${made.id}`);
-      check(made.tag === family, at, `tag is ${made.tag}`);
-      return made;
-    });
-    if (!c) break;
-    seeded.push(c);
-    const { id, note, ask, ...inputs } = c;
-    distinct.add(JSON.stringify(canon(inputs)));
-  }
-  count.seeds += seeded.length;
-  const fixedPool = /fixed/i.test(meta?.replay ?? '');
-  const needed = Math.ceil((fixedPool ? 20 : 60) * Math.min(SEEDS, 200) / 200);
-  check(distinct.size >= needed, where, `${distinct.size} distinct generated cases, ${needed} needed${fixedPool ? '' : ' (20 if replay says the set of facts is "fixed")'}`);
+  if (causes) checkCause(family, meta, mod, cases, where, true);
 
-  const answers = seeded.length ? runOracle(family, seeded) : null;
-  // One line per kind of failure is enough over hundreds of seeds.
-  let differs = 0;
-  let first = '';
-  let viewOk = Boolean(views && meta);
-  for (const c of seeded) {
-    guard(`${where} ${c.id}`, () => {
-      const solved = mod.solve(c);
-      if (answers && !same({ id: c.id, ...solved }, answers.get(c.id))) { differs++; first ||= c.id; }
-      if (!viewOk) return;
-      const before = failures;
-      viewOk = false; // stays false if the view throws
-      checkView(meta, mod, c, solved, `${where} ${c.id}`);
-      viewOk = failures === before;
-    });
+  // Level 0 is a retry; level 1 is a reopened station, on half as many seeds.
+  for (const level of [0, 1]) {
+    const label = level ? `${where} level 1` : where;
+    const seeded = [];
+    const distinct = new Set();
+    for (let seed = 0; seed < (level ? Math.ceil(SEEDS / 2) : SEEDS); seed++) {
+      const at = `${label} seed ${seed}`;
+      const c = guard(at, () => {
+        const made = level ? mod.generate(seed, family, level) : mod.generate(seed);
+        check(same(made, mod.generate(seed, family, level)), at, 'generate is not repeatable, or the tag changes the case');
+        check(made.id === `${family}-seed-${seed}`, at, `id is ${made.id}`);
+        check(made.tag === family, at, `tag is ${made.tag}`);
+        return made;
+      });
+      if (!c) break;
+      seeded.push(c);
+      const { id, note, ask, ...inputs } = c;
+      distinct.add(JSON.stringify(canon(inputs)));
+    }
+    count.seeds += seeded.length;
+    if (!level) {
+      const fixedPool = /fixed/i.test(meta?.replay ?? '');
+      const varied = Math.ceil((fixedPool ? 20 : 60) * Math.min(SEEDS, 200) / 200);
+      check(distinct.size >= varied, where, `${distinct.size} distinct generated cases, ${varied} needed${fixedPool ? '' : ' (20 if replay says the set of facts is "fixed")'}`);
+    }
+
+    const answers = seeded.length ? runOracle(family, seeded)?.answers : null;
+    // One line per kind of failure is enough over hundreds of seeds.
+    let differs = 0;
+    let first = '';
+    let viewOk = Boolean(views && meta);
+    for (const c of seeded) {
+      guard(`${label} ${c.id}`, () => {
+        const solved = mod.solve(c);
+        if (answers && !same({ id: c.id, ...solved }, answers.get(c.id))) { differs++; first ||= c.id; }
+        if (!viewOk) return;
+        const before = failures;
+        viewOk = false; // stays false if the view throws
+        checkView(meta, mod, c, solved, `${label} ${c.id}`);
+        viewOk = failures === before;
+      });
+    }
+    check(differs === 0, label, `solve differs from the oracle on ${differs} seeds, first ${first}`);
+    if (causes) checkCause(family, meta, mod, seeded, label, false);
   }
-  check(differs === 0, where, `solve differs from the oracle on ${differs} seeds, first ${first}`);
 }
 
 const families = args.family ? [args.family]

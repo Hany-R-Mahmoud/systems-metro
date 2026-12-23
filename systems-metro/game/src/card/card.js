@@ -51,7 +51,7 @@ export function lineBand(className, line) {
   return band;
 }
 
-export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, art = [], picture, drawDiagram, onStart }) {
+export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, art = [], stand, picture, drawDiagram, onStart }) {
   const root = make('section', 'sm-card');
   lineColours(root, line);
   const head = make('header', 'sm-card-head');
@@ -87,6 +87,7 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     text.append(row);
   }
   text.append(list, more);
+  if (stand) text.append(stand);
   const panel = make('div', 'sm-card-diagram');
   let visual = null;
   let shot = null;
@@ -111,7 +112,7 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     entry.append(make('p', '', rule.statement), where);
     entries.append(entry);
   }
-  dialog.append(dialogTitle, entries, button('sm-card-btn', 'sources', t('card.close', 'Close'), () => dialog.close()));
+  dialog.append(dialogTitle, entries, button('sm-card-btn', 'close', t('card.close', 'Close'), () => dialog.close()));
 
   const actions = make('div', 'sm-card-actions');
   const open = button('sm-card-btn', 'sources', t('card.sources', 'Sources'), () => dialog.showModal());

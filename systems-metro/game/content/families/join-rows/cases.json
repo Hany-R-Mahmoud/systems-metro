@@ -1,0 +1,314 @@
+{
+ "family": "join-rows",
+ "replay": "A seed varies the customers, the orders and who owns each order.",
+ "cases": [
+  {
+   "id": "join-rows-01",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Amira",
+    "Bilal",
+    "Chen"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Amira"
+    },
+    {
+     "label": "o2",
+     "customer": "Chen"
+    },
+    {
+     "label": "o3",
+     "customer": "Chen"
+    }
+   ]
+  },
+  {
+   "id": "join-rows-jr-one-row-per-customer",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Amira",
+    "Bilal",
+    "Chen",
+    "Dana"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Amira"
+    },
+    {
+     "label": "o2",
+     "customer": "Amira"
+    },
+    {
+     "label": "o3",
+     "customer": "Chen"
+    },
+    {
+     "label": "o4",
+     "customer": "none"
+    }
+   ],
+   "note": "Tempting mistake: one row for each customer."
+  },
+  {
+   "id": "join-rows-jr-all-matched",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Amira",
+    "Bilal",
+    "Chen"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Bilal"
+    },
+    {
+     "label": "o2",
+     "customer": "Amira"
+    },
+    {
+     "label": "o3",
+     "customer": "Chen"
+    },
+    {
+     "label": "o4",
+     "customer": "Amira"
+    }
+   ],
+   "note": "Boundary: every customer has an order."
+  },
+  {
+   "id": "join-rows-04",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Dana",
+    "Eli"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Eli"
+    },
+    {
+     "label": "o2",
+     "customer": "none"
+    },
+    {
+     "label": "o3",
+     "customer": "none"
+    }
+   ]
+  },
+  {
+   "id": "join-rows-05",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Amira",
+    "Bilal",
+    "Chen",
+    "Dana",
+    "Eli"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Dana"
+    },
+    {
+     "label": "o2",
+     "customer": "Dana"
+    },
+    {
+     "label": "o3",
+     "customer": "Dana"
+    },
+    {
+     "label": "o4",
+     "customer": "Dana"
+    }
+   ]
+  },
+  {
+   "id": "join-rows-06",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Bilal",
+    "Chen"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Chen"
+    },
+    {
+     "label": "o2",
+     "customer": "Bilal"
+    },
+    {
+     "label": "o3",
+     "customer": "none"
+    },
+    {
+     "label": "o4",
+     "customer": "Chen"
+    },
+    {
+     "label": "o5",
+     "customer": "Chen"
+    }
+   ]
+  },
+  {
+   "id": "join-rows-07",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Amira",
+    "Chen",
+    "Dana",
+    "Eli"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "none"
+    },
+    {
+     "label": "o2",
+     "customer": "Eli"
+    },
+    {
+     "label": "o3",
+     "customer": "none"
+    }
+   ]
+  },
+  {
+   "id": "join-rows-08",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Amira",
+    "Bilal",
+    "Chen"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Amira"
+    },
+    {
+     "label": "o2",
+     "customer": "Amira"
+    },
+    {
+     "label": "o3",
+     "customer": "Bilal"
+    },
+    {
+     "label": "o4",
+     "customer": "Bilal"
+    },
+    {
+     "label": "o5",
+     "customer": "Bilal"
+    },
+    {
+     "label": "o6",
+     "customer": "Amira"
+    }
+   ]
+  },
+  {
+   "id": "join-rows-09",
+   "tag": "join-rows",
+   "ask": "Join Customers to Orders. Set the row count of the inner join and the left join.",
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "customers": [
+    "Bilal",
+    "Dana",
+    "Eli"
+   ],
+   "orders": [
+    {
+     "label": "o1",
+     "customer": "Dana"
+    },
+    {
+     "label": "o2",
+     "customer": "none"
+    },
+    {
+     "label": "o3",
+     "customer": "Eli"
+    },
+    {
+     "label": "o4",
+     "customer": "Bilal"
+    },
+    {
+     "label": "o5",
+     "customer": "Dana"
+    },
+    {
+     "label": "o6",
+     "customer": "none"
+    },
+    {
+     "label": "o7",
+     "customer": "Dana"
+    },
+    {
+     "label": "o8",
+     "customer": "Eli"
+    }
+   ]
+  }
+ ]
+}

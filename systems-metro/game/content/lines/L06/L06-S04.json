@@ -1,0 +1,69 @@
+{
+ "id": "L06-S04",
+ "card": {
+  "points": [
+   "Sharding splits the data so that each shard stores and serves only part of the keys.",
+   "By range: each shard owns a stretch of keys, so neighbours stay together and a span can need few shards.",
+   "By hash: a hash of the key picks the shard, which tends to scatter neighbouring keys.",
+   "A query for one exact key can go to one shard. Under hashing, a span's keys can be anywhere, so here every shard is asked."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "s1",
+     "piece": "database",
+     "label": "Shard 1"
+    },
+    {
+     "id": "s2",
+     "piece": "database",
+     "label": "Shard 2"
+    },
+    {
+     "id": "s3",
+     "piece": "database",
+     "label": "Shard 3"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "s1"
+    },
+    {
+     "from": "app",
+     "to": "s2",
+     "label": "pick by key"
+    },
+    {
+     "from": "app",
+     "to": "s3"
+    }
+   ]
+  },
+  "rules": [
+   "K613",
+   "K614",
+   "K615"
+  ]
+ },
+ "steps": [
+  {
+   "family": "shard-place",
+   "tag": "shard-place",
+   "required": true,
+   "first": "place-inside-ranges"
+  },
+  {
+   "family": "shard-reach",
+   "tag": "shard-reach",
+   "required": true,
+   "first": "reach-range-scheme"
+  }
+ ]
+}

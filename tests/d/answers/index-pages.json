@@ -1,0 +1,9 @@
+{
+ "samples": [
+  {"case":"ip-01","answer":{"parts":[{"scan":20,"index":7}],"flags":{"fewer":true}},"correct":true},
+  {"case":"ip-equal","answer":{"parts":[{"scan":20,"index":20}],"flags":{"fewer":false}},"correct":true},
+  {"case":"ip-index-not-worth-it","answer":{"parts":[{"scan":6,"index":8}],"flags":{"fewer":true}},"correct":false},
+  {"case":"ip-04","answer":{"parts":[{"scan":10,"index":10}],"flags":{"fewer":false}},"correct":false},
+  {"case":"ip-equal","answer":{"parts":[{"scan":20,"index":20}],"flags":{"fewer":true}},"correct":false}
+ ]
+}

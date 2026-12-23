@@ -9,8 +9,9 @@ Steps:
 2. Write the knowledge file: `ruleSources` and `rules`. Two to four rules per station. Reuse gold rules K1 to K12 by id where they apply; do not restate them.
 3. Write one station file per station: card, and `steps` naming its family or families. Skip the `rush-hour` station: lead C writes it.
 4. Write the design note: per family, the name, template, stations, rules, the case inputs with one worked example (inputs, view, answer), what a seed varies, the boundary case and the tempting mistake. Enough for another worker who hasn't read the sources to write the oracle. Give each rule its supporting evidence: the source section and a pointer of a few words, not a copied passage.
-5. Vary the templates across the line so a player doesn't meet the same one three times in a row. Use the station's `play`: `journey` stations use `trace` or `order`.
-6. Check every JSON file parses, every point is at most 160 characters, and every rule id, source id and piece resolves. `node tests/d/check.mjs --line <line>` helps if it is there; it will report families that aren't written yet.
+5. Plan section 8 lists the stations of your line that get a cause step. For each, find the rule that supports it and add a design to the note: goal, limits, one worked case with its right answers, the tempting belief and its answer, and the extremes. If no allowed source supports it, say so and leave it out.
+6. Vary the templates across the line so a player doesn't meet the same one three times in a row. Use the station's `play`: `journey` stations use `trace` or `order`.
+7. Check every JSON file parses, every point is at most 160 characters, and every rule id, source id and piece resolves. `node tests/d/check.mjs --line <line>` helps if it is there; it will report families that aren't written yet.
 Rules: no git commits, no sub-agents. One simple command at a time with absolute paths. Never `pkill` or kill by name. Step cap about 60 tool calls; if you reach it, write what remains in the design note and report.
 Done when: every station of the line except the `rush-hour` one has a card with 3 to 6 points and a diagram, every rule has a source you opened, and every family has a design.
 Report in 12 lines or fewer: rules, sources, families per station, stations whose title or goal you corrected and why, open issues.

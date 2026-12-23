@@ -36,5 +36,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- Running: c-screen (`../c-sim-build`): `hideLimit`, `needs`, `ruling.js`, limiter and zones diagrams, test page out of the game folder.
-- Then the last MERGE READY and `DONE: C`; ask the dispatcher for lines of content.
+- MERGE READY sent: control fix (cause: scaled rects mixed with unscaled offsets while the shell grows the board; now divided by the scale), `hideLimit`, `needs`, `rulingLines`, limiter and zones diagrams, test page moved to `tests/c/`, gold summary, K7 and K11 notes. Template check 536 case screens at 4 sizes, 0 faults; logic checks re-run after the merge, 0 faults.
+- Known, not fixed: a long meter wraps "Met" to a second line.
+- The dispatcher runs `tools/build.mjs` after the merge, so the game gets the two diagrams.
+- Lead A to call `rulingLines` in `ui/play-host.js` (asked in the shared note `c-sim-interfaces.md`).
+- After the merge: content lines L11 and L12 whole, taken from lead D (brief `docs/briefs/c-lines.md` on top of the `d-*.md` briefs). One worktree per line, `c/L11` and `c/L12`. Order: rules writer (web, `general-purpose`), two family writers, two reviewers (web), one fix round. Cause steps of L11-S02, L11-S03, L12-S08 wait for the owner.

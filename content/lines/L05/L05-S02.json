@@ -1,0 +1,59 @@
+{
+ "id": "L05-S02",
+ "card": {
+  "points": [
+   "An index is a way to reach the rows you want without reading the whole table.",
+   "If no index suits a search, every row of the table has to be checked.",
+   "In this game, a B-tree lookup reads one index page per level, then one table page per matching row.",
+   "Writes to an indexed table do extra work, because the index must stay up to date."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "index",
+     "piece": "search",
+     "label": "Index"
+    },
+    {
+     "id": "table",
+     "piece": "database",
+     "label": "Table"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "index",
+     "label": "look up key"
+    },
+    {
+     "from": "index",
+     "to": "table",
+     "label": "row pages"
+    },
+    {
+     "from": "app",
+     "to": "table",
+     "label": "full scan"
+    }
+   ]
+  },
+  "rules": [
+   "K503",
+   "K504",
+   "K505"
+  ]
+ },
+ "steps": [
+  {
+   "family": "index-pages",
+   "tag": "index-pages",
+   "required": true
+  }
+ ]
+}

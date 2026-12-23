@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "ring-join-plain", "answer": { "parts": [{ "k10": "a", "k30": "b", "k60": "c", "k90": "a" }, { "k10": "a", "k30": "b", "k60": "d", "k90": "a" }] }, "correct": true },
+  { "case": "ring-nearest-node", "answer": { "parts": [{ "k5": "a", "k20": "b", "k40": "c", "k60": "c", "k80": "a" }, { "k5": "a", "k20": "b", "k40": "d", "k60": "c", "k80": "a" }] }, "correct": true },
+  { "case": "ring-nearest-node", "answer": { "parts": [{ "k5": "a", "k20": "b", "k40": "c", "k60": "c", "k80": "a" }, { "k5": "a", "k20": "b", "k40": "d", "k60": "d", "k80": "a" }] }, "correct": false },
+  { "case": "ring-wraps-past-top", "answer": { "parts": [{ "k90": "c", "k70": "c", "k10": "a", "k50": "c" }, { "k90": "d", "k70": "d", "k10": "a", "k50": "c" }] }, "correct": false }
+ ]
+}

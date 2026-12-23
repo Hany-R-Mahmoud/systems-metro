@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "lru-cause-01", "answer": { "parts": [["A"]] }, "correct": true },
+  { "case": "lru-cause-01", "answer": { "parts": [["C", "A"]] }, "correct": true },
+  { "case": "lru-cause-01", "answer": { "parts": [[]] }, "correct": false },
+  { "case": "lru-cause-01", "answer": { "parts": [["B"]] }, "correct": false },
+  { "case": "lru-cause-03", "answer": { "parts": [["B"]] }, "correct": true },
+  { "case": "lru-cause-03", "answer": { "parts": [["A"]] }, "correct": false }
+ ]
+}

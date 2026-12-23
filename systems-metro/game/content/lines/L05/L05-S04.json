@@ -1,0 +1,61 @@
+{
+ "id": "L05-S04",
+ "card": {
+  "points": [
+   "The isolation level limits what a transaction can see of others running beside it.",
+   "A dirty read sees another transaction's uncommitted data. By the SQL standard, Read Committed and above forbid it.",
+   "A nonrepeatable read finds a row changed on a second look. Repeatable Read and above forbid it.",
+   "A phantom changes a search's rows; a serialization anomaly fits no one-at-a-time order. By the standard, only Serializable surely stops either.",
+   "In PostgreSQL, Read Committed takes a new view per query; Repeatable Read keeps its first one."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "a",
+     "piece": "client",
+     "label": "Reader"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    },
+    {
+     "id": "b",
+     "piece": "client",
+     "label": "Writer"
+    }
+   ],
+   "links": [
+    {
+     "from": "a",
+     "to": "db",
+     "label": "reads twice"
+    },
+    {
+     "from": "b",
+     "to": "db",
+     "label": "writes"
+    }
+   ]
+  },
+  "rules": [
+   "K510",
+   "K511",
+   "K512",
+   "K513"
+  ]
+ },
+ "steps": [
+  {
+   "family": "anomaly-level",
+   "tag": "anomaly-level",
+   "required": true
+  },
+  {
+   "family": "snapshot-read",
+   "tag": "snapshot-read",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "family": "join-rows",
+ "answers": [
+  {
+   "id": "join-rows-01",
+   "answer": {
+    "inner": 3,
+    "left": 4
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": [
+    "Bilal"
+   ]
+  },
+  {
+   "id": "join-rows-jr-one-row-per-customer",
+   "answer": {
+    "inner": 3,
+    "left": 5
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": [
+    "Bilal",
+    "Dana"
+   ]
+  },
+  {
+   "id": "join-rows-jr-all-matched",
+   "answer": {
+    "inner": 4,
+    "left": 4
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": []
+  },
+  {
+   "id": "join-rows-04",
+   "answer": {
+    "inner": 1,
+    "left": 2
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": [
+    "Dana"
+   ]
+  },
+  {
+   "id": "join-rows-05",
+   "answer": {
+    "inner": 4,
+    "left": 8
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": [
+    "Amira",
+    "Bilal",
+    "Chen",
+    "Eli"
+   ]
+  },
+  {
+   "id": "join-rows-06",
+   "answer": {
+    "inner": 4,
+    "left": 4
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": []
+  },
+  {
+   "id": "join-rows-07",
+   "answer": {
+    "inner": 1,
+    "left": 4
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": [
+    "Amira",
+    "Chen",
+    "Dana"
+   ]
+  },
+  {
+   "id": "join-rows-08",
+   "answer": {
+    "inner": 6,
+    "left": 7
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": [
+    "Chen"
+   ]
+  },
+  {
+   "id": "join-rows-09",
+   "answer": {
+    "inner": 6,
+    "left": 6
+   },
+   "rules": [
+    "K516",
+    "K517"
+   ],
+   "unmatched": []
+  }
+ ]
+}
