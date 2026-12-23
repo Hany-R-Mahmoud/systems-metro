@@ -131,6 +131,18 @@
      "from": "app",
      "to": "db",
      "label": "query"
+    },
+    {
+     "from": "zones",
+     "to": "app",
+     "label": "holds",
+     "dashed": true
+    },
+    {
+     "from": "zones",
+     "to": "db",
+     "label": "holds",
+     "dashed": true
     }
    ]
   }

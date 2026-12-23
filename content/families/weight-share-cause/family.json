@@ -1,0 +1,16 @@
+{
+ "family": "weight-share-cause",
+ "template": "dial",
+ "rules": ["K305"],
+ "replay": "A seed varies the number of servers, the shares asked and the limit on the total weight.",
+ "levels": "Four servers, one that must get nothing, and a limit that only the smallest weights fit.",
+ "view": {
+  "facts": [
+   { "label": "Policy", "value": "Weighted turns" },
+   { "label": "Weights add up to", "value": "at most {$.limit}" },
+   { "label": "A share is", "value": "of all requests, over whole cycles" }
+  ],
+  "strips": [{ "label": "Share each server must get", "items": { "$each": "$.servers", "item": { "label": "Server {$item.id}", "sub": "{$item.share}" } } }],
+  "dials": { "$each": "$.servers", "item": { "id": "$item.id", "label": "Weight of {$item.id}", "min": 0, "max": "$.limit", "step": 1, "piece": "service" } }
+ }
+}

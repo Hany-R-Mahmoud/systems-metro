@@ -1,0 +1,74 @@
+{
+ "id": "L08-S06",
+ "card": {
+  "points": [
+   "Requiring a majority keeps a split cluster from having two leaders that can both commit writes.",
+   "A majority is half of all members, rounded down, plus one. The cluster works while no more than the rest are lost.",
+   "After a network split, only a side holding a majority of all members can go on accepting writes.",
+   "A cut-off old leader may still think it leads, but it cannot get new entries committed."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "old",
+     "piece": "service",
+     "label": "Old leader"
+    },
+    {
+     "id": "n2",
+     "piece": "service",
+     "label": "Node 2"
+    },
+    {
+     "id": "n3",
+     "piece": "service",
+     "label": "Node 3"
+    },
+    {
+     "id": "n4",
+     "piece": "service",
+     "label": "Node 4"
+    },
+    {
+     "id": "new",
+     "piece": "service",
+     "label": "New leader"
+    }
+   ],
+   "links": [
+    {
+     "from": "old",
+     "to": "n2",
+     "label": "heartbeat"
+    },
+    {
+     "from": "new",
+     "to": "n3",
+     "label": "heartbeat"
+    },
+    {
+     "from": "new",
+     "to": "n4",
+     "label": "heartbeat"
+    }
+   ]
+  },
+  "rules": [
+   "K817",
+   "K818",
+   "K819"
+  ]
+ },
+ "steps": [
+  {
+   "family": "quorum-size",
+   "tag": "quorum-size",
+   "required": true
+  },
+  {
+   "family": "split-sides",
+   "tag": "split-sides",
+   "required": true
+  }
+ ]
+}

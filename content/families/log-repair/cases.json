@@ -1,0 +1,633 @@
+{
+ "family": "log-repair",
+ "cases": [
+  {
+   "id": "log-repair-01",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    1,
+    2,
+    3,
+    3
+   ],
+   "follower": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 5"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 5"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "log-repair-02",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    1,
+    2,
+    4,
+    4
+   ],
+   "follower": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 5"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 5"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 6"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "Tempting mistake: a follower log that runs past the end of the leader log."
+  },
+  {
+   "id": "log-repair-03",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "follower": [
+    1,
+    2,
+    3
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 5"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 6"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 3"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "Boundary: the follower is shorter than the leader."
+  },
+  {
+   "id": "log-repair-04",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    4,
+    4,
+    4
+   ],
+   "follower": [
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 4"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 5"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "Only the first slot is shared."
+  },
+  {
+   "id": "log-repair-05",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    2,
+    2,
+    3,
+    5
+   ],
+   "follower": [
+    2,
+    2,
+    3,
+    4,
+    4
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 2",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 5",
+        "sub": "slot 4"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 2",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 5"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "The logs part near the end."
+  },
+  {
+   "id": "log-repair-06",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    1,
+    3,
+    3
+   ],
+   "follower": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 4"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 5"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 6"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 7"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "A much longer follower log."
+  },
+  {
+   "id": "log-repair-07",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    2,
+    5,
+    5,
+    5,
+    5
+   ],
+   "follower": [
+    1,
+    2,
+    3,
+    3,
+    4,
+    4
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 5",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 5",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 5",
+        "sub": "slot 5"
+       },
+       {
+        "label": "term 5",
+        "sub": "slot 6"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 5"
+       },
+       {
+        "label": "term 4",
+        "sub": "slot 6"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "Two logs of the same length."
+  },
+  {
+   "id": "log-repair-08",
+   "tag": "log-repair",
+   "rules": [
+    "K815",
+    "K816"
+   ],
+   "ask": "Add the slots the leader tries to match, in turn, then those the follower drops.",
+   "leader": [
+    1,
+    1,
+    1,
+    3,
+    3,
+    3
+   ],
+   "follower": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "board": {
+    "strips": [
+     {
+      "label": "Leader's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 4"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 5"
+       },
+       {
+        "label": "term 3",
+        "sub": "slot 6"
+       }
+      ]
+     },
+     {
+      "label": "Follower's log",
+      "items": [
+       {
+        "label": "term 1",
+        "sub": "slot 1"
+       },
+       {
+        "label": "term 1",
+        "sub": "slot 2"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 3"
+       },
+       {
+        "label": "term 2",
+        "sub": "slot 4"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "A short follower with entries of another term."
+  }
+ ]
+}

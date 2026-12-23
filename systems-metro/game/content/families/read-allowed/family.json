@@ -1,0 +1,20 @@
+{
+ "family": "read-allowed",
+ "template": "mark",
+ "rules": ["K626", "K627", "K628", "K610", "K612"],
+ "replay": "A seed varies the two keys, the values, the ages, the bound and the results.",
+ "levels": "Two more promises about this reader, and a write one minute either side of the bound.",
+ "view": {
+  "facts": { "$concat": [
+   [
+    { "label": "At the start", "value": "$.board.start" },
+    { "label": "Each key shows", "value": "its newest write that the read includes, else the start value" },
+    { "label": "Bounded means", "value": "writes over {$.bound} min old must show" }
+   ],
+   "$.board.reader"
+  ] },
+  "strips": [{ "label": "Writes, oldest first", "items": "$.board.writes" }],
+  "items": { "$each": "$.items", "item": { "id": "$item.id", "label": "{$item.a} · {$item.b}" } },
+  "parts": { "$each": "$.models", "item": { "label": { "$pick": "$item", "from": { "strong": "Strong", "eventual": "Eventual", "prefix": "Consistent prefix", "bounded": "Bounded staleness", "own": "Read your writes", "monotonic": "Monotonic reads" } } } }
+ }
+}

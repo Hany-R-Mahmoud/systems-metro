@@ -1,0 +1,10 @@
+{
+ "samples": [
+  { "case": "bucket-gate-cause-01", "answer": { "size": 6, "refill": 3 }, "correct": true },
+  { "case": "bucket-gate-cause-01", "answer": { "size": 10, "refill": 1 }, "correct": true },
+  { "case": "bucket-gate-cause-01", "answer": { "size": 6, "refill": 6 }, "correct": false },
+  { "case": "bucket-gate-cause-01", "answer": { "size": 6, "refill": 1 }, "correct": false },
+  { "case": "bucket-gate-cause-05", "answer": { "size": 3, "refill": 2 }, "correct": true },
+  { "case": "bucket-gate-cause-05", "answer": { "size": 9, "refill": 1 }, "correct": false }
+ ]
+}

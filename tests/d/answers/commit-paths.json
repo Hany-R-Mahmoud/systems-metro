@@ -1,0 +1,87 @@
+{
+ "samples": [
+  {
+   "case": "commit-paths-02",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ],
+     [
+      "prepared",
+      "waits"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "commit-paths-03",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "aborts"
+     ],
+     [
+      "no",
+      "aborts"
+     ],
+     [
+      "aborts"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "commit-paths-02",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "commit-paths-05",
+   "answer": {
+    "parts": [
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "prepared",
+      "commits"
+     ],
+     [
+      "no",
+      "aborts"
+     ]
+    ]
+   },
+   "correct": false
+  }
+ ]
+}

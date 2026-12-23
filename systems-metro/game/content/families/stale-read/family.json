@@ -1,0 +1,18 @@
+{
+ "family": "stale-read",
+ "template": "sort",
+ "rules": ["K605", "K609"],
+ "replay": "A seed varies each follower's delay and the reads.",
+ "levels": "Two writes, three values, and a read made while a follower is still behind the second write.",
+ "view": {
+  "facts": [
+   { "label": "Writes on leader", "value": "$.board.writes" },
+   { "label": "F1 shows a write", "value": "{$.lags.f1} ms later" },
+   { "label": "F2 shows a write", "value": "{$.lags.f2} ms later" },
+   { "label": "F3 shows a write", "value": "{$.lags.f3} ms later" }
+  ],
+  "bins": "$.board.bins",
+  "items": "$.board.items",
+  "expect": "$solved.answer"
+ }
+}

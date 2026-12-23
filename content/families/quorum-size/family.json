@@ -1,0 +1,38 @@
+{
+ "family": "quorum-size",
+ "template": "dial",
+ "rules": [
+  "K817"
+ ],
+ "replay": "A seed varies the cluster size from 3 to 25 and how many members are stopped.",
+ "levels": "An even cluster size with at least one member stopped.",
+ "view": {
+  "facts": [
+   {
+    "label": "Members",
+    "value": "{$.members}"
+   },
+   {
+    "label": "Stopped now",
+    "value": "{$.stopped}"
+   }
+  ],
+  "dials": [
+   {
+    "id": "need",
+    "label": "Majority",
+    "min": 0,
+    "max": 25,
+    "start": "$.members"
+   },
+   {
+    "id": "more",
+    "label": "Can still lose",
+    "min": 0,
+    "max": 25,
+    "start": "$.members"
+   }
+  ],
+  "expect": "$solved.answer"
+ }
+}

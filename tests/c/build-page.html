@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>build template test page</title>
+<link rel="stylesheet" href="../../systems-metro/game/src/board/board.css">
+<link rel="stylesheet" href="../../systems-metro/game/src/play/build/build.css">
+<style>
+  :root {
+    --tile: #F7F5EF; --ink: #14213D; --concrete: #8D99AE; --pale: #E5E7EB;
+    --line-01: #2563EB; --line-02: #F97316; --line-03: #16A34A; --line-04: #FACC15; --line-05: #B45309;
+    --line-06: #0D9488; --line-07: #DB2777; --line-08: #7C3AED; --line-09: #DC2626; --line-10: #0EA5E9;
+    --line-11: #4B5563; --line-12: #FB7185; --line-13: #FFFFFF;
+  }
+  html, body { margin: 0; font-family: system-ui, sans-serif; background: var(--tile); color: var(--ink); }
+  #play { height: 100dvh; --line: var(--line-01); }
+  #list { padding: 16px; }
+  #list a { display: inline-block; margin: 0 8px 8px 0; min-height: 24px; }
+</style>
+<!-- Serve the worktree root. ?family=rush-hour&case=<case id or seed-N> opens one case. -->
+<body>
+<nav id="list"></nav>
+<div id="play" hidden></div>
+<script type="module">
+  import { mount } from '../../systems-metro/game/src/play/build/index.js';
+  import { judge } from '../../systems-metro/game/src/play/answer.js';
+  import { installAdapter } from '../../systems-metro/game/src/ga-adapter.js';
+
+  installAdapter({ content: { stations: {} } }); // window.__GA__: the check plays by name through it
+
+  const base = '../../content/families/';
+  const listing = await (await fetch(base)).text();
+  const names = [...listing.matchAll(/href="(rush-[^"/]+)\/"/g)].map((m) => m[1]);
+  const loaded = new Map();
+
+  async function load(name) {
+    if (!loaded.has(name)) {
+      const json = async (file) => (await fetch(`${base}${name}/${file}`)).json();
+      const [family, { cases }, module] = await Promise.all([json('family.json'), json('cases.json'), import(`${base}${name}/solve.js`)]);
+      loaded.set(name, { family, cases, module });
+    }
+    return loaded.get(name);
+  }
+
+  let game;
+  let now;
+  async function open(name, id) {
+    const { family, cases, module } = await load(name);
+    const found = id?.startsWith('seed-') ? module.generate(Number(id.slice(5))) : cases.find((c) => c.id === id) ?? cases[0];
+    game?.destroy();
+    const play = document.getElementById('play');
+    play.hidden = false;
+    document.getElementById('list').hidden = true;
+    window.submitted = [];
+    now = { family, module, case: found };
+    game = window.game = mount(play, { family, view: family.view, case: found, onSubmit: (answer) => {
+      window.submitted.push(answer);
+      game.reveal(judge({ ...now, answer })); // as the shell does after Run
+    } });
+  }
+
+  window.dev = {
+    names,
+    open,
+    cases: async (name) => (await load(name)).cases.map((c) => c.id),
+    accepted: () => now.module.accepts(now.case)[0],
+    starting: () => now.case.build,
+    meta: () => now.family.view.checks,
+    judge: (answer) => judge({ ...now, answer }).correct,
+  };
+
+  const query = new URLSearchParams(location.search);
+  if (query.has('family')) await open(query.get('family'), query.get('case'));
+  else {
+    const list = document.getElementById('list');
+    for (const name of names) {
+      const row = list.appendChild(document.createElement('p'));
+      row.appendChild(document.createElement('strong')).textContent = `${name} `;
+      for (const id of [...await window.dev.cases(name), 'seed-1', 'seed-2']) {
+        const link = row.appendChild(document.createElement('a'));
+        link.href = `?family=${name}&case=${id}`;
+        link.textContent = id;
+      }
+    }
+  }
+  window.ready = true;
+</script>
+</html>

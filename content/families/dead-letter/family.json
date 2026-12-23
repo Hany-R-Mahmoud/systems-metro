@@ -1,0 +1,24 @@
+{
+ "family": "dead-letter",
+ "template": "trace",
+ "rules": ["K720", "K721"],
+ "replay": "A seed varies the receive limit and how often each message fails.",
+ "levels": "A limit of 2 and three messages, one just under the limit and one at it.",
+ "view": {
+  "facts": { "$concat": [
+   [{ "label": "Receive limit", "value": "{$.tries}" }],
+   { "$each": "$.parts", "item": { "label": "{$item.label}", "value": "$item.says" } }
+  ] },
+  "diagram": {
+   "nodes": [
+    { "id": "queue", "piece": "queue", "label": "Queue" },
+    { "id": "worker", "piece": "worker", "label": "Worker" },
+    { "id": "done", "piece": "database", "label": "Done" },
+    { "id": "dlq", "piece": "queue", "label": "Dead letters" }
+   ],
+   "links": [{ "from": "queue", "to": "worker" }, { "from": "worker", "to": "done" }, { "from": "queue", "to": "dlq" }]
+  },
+  "start": "queue",
+  "parts": { "$each": "$.parts", "item": { "label": "$item.label", "start": "queue" } }
+ }
+}

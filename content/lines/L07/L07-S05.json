@@ -1,0 +1,78 @@
+{
+  "id": "L07-S05",
+  "card": {
+    "points": [
+      "A consumer group lets several workers share a topic and remember how far they have read.",
+      "A group hands each partition to a single member, as evenly as it can here. If a member stops, the rest take over.",
+      "Every group gets all the messages and keeps its own place in each partition.",
+      "A restarted or replacement member begins reading at the record numbered by the committed offset.",
+      "Members here commit a record only after they have finished working on it."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "log",
+          "piece": "queue",
+          "label": "Partitions"
+        },
+        {
+          "id": "mail",
+          "piece": "worker",
+          "label": "Mail group"
+        },
+        {
+          "id": "audit",
+          "piece": "worker",
+          "label": "Audit group"
+        },
+        {
+          "id": "offsets",
+          "piece": "database",
+          "label": "Offsets"
+        }
+      ],
+      "links": [
+        {
+          "from": "log",
+          "to": "mail",
+          "label": "read"
+        },
+        {
+          "from": "log",
+          "to": "audit",
+          "label": "read"
+        },
+        {
+          "from": "mail",
+          "to": "offsets",
+          "label": "commit"
+        },
+        {
+          "from": "audit",
+          "to": "offsets",
+          "label": "commit"
+        }
+      ]
+    },
+    "rules": [
+      "K704",
+      "K707",
+      "K713",
+      "K714",
+      "K715",
+      "K727"
+    ]
+  },
+  "steps": [
+    {
+      "family": "group-share",
+      "tag": "group-share",
+      "required": true
+    },
+    {
+      "family": "offset-resume",
+      "tag": "offset-resume",
+      "required": true
+    }
+  ]
+}

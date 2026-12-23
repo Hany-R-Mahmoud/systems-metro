@@ -1,0 +1,21 @@
+{
+ "family": "column-home",
+ "template": "sort",
+ "rules": [
+  "K514",
+  "K515"
+ ],
+ "replay": "Three fixed sets of columns: a seed picks the set, the columns and their order.",
+ "levels": "Six columns, one of them the column that links two tables, and one fact about a fact.",
+ "view": {
+  "facts": "$.board.facts",
+  "bins": "$.board.bins",
+  "items": {
+   "$each": "$.items",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  }
+ }
+}

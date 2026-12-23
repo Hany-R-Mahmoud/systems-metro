@@ -1,0 +1,25 @@
+{
+ "family": "fanout-count",
+ "template": "dial",
+ "rules": [
+  "K704",
+  "K705"
+ ],
+ "replay": "A seed varies the message count, the services, their workers and when each one joins.",
+ "levels": "Four services, one joining after the last message, plus a total.",
+ "view": {
+  "facts": "$.board.facts",
+  "dials": {
+   "$each": "$.dials",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label",
+    "min": 0,
+    "max": 80,
+    "step": 1,
+    "start": "$item.start",
+    "piece": "worker"
+   }
+  }
+ }
+}

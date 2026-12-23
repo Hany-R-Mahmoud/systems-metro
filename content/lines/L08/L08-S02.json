@@ -1,0 +1,61 @@
+{
+ "id": "L08-S02",
+ "card": {
+  "points": [
+   "A Lamport clock is a plain counter that numbers events so a cause gets a smaller number than its effect.",
+   "An event happened before another if a chain of steps on one process, or of sent messages, leads from it to the other.",
+   "A process adds 1 for each event, and every message carries the number it was sent with.",
+   "A receive is numbered 1 more than the larger of the receiver's last number and the message's number.",
+   "To line up all events, sort by number and settle equal numbers by a ranking of processes agreed beforehand."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "p",
+     "piece": "service",
+     "label": "Dam gauge"
+    },
+    {
+     "id": "q",
+     "piece": "service",
+     "label": "Mill gauge"
+    },
+    {
+     "id": "r",
+     "piece": "service",
+     "label": "Pier gauge"
+    }
+   ],
+   "links": [
+    {
+     "from": "p",
+     "to": "q",
+     "label": "number 3"
+    },
+    {
+     "from": "q",
+     "to": "r",
+     "label": "number 5"
+    }
+   ]
+  },
+  "rules": [
+   "K803",
+   "K804",
+   "K805",
+   "K806"
+  ]
+ },
+ "steps": [
+  {
+   "family": "lamport-stamp",
+   "tag": "lamport-stamp",
+   "required": true
+  },
+  {
+   "family": "lamport-order",
+   "tag": "lamport-order",
+   "required": true
+  }
+ ]
+}

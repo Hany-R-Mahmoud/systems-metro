@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"ac-01","answer":{"M1":"never","M2":"twice","M3":"once","M4":"once"},"correct":true},
+  {"case":"ac-02-saved-id","answer":{"M1":"never","M2":"twice","M3":"once","M4":"once","M5":"once"},"correct":true},
+  {"case":"ac-04-tempting-confirm-first-not-always-lost","answer":{"M1":"never","M2":"never","M3":"never","M4":"once"},"correct":false},
+  {"case":"ac-02-saved-id","answer":{"M1":"never","M2":"twice","M3":"once","M4":"once","M5":"twice"},"correct":false}
+ ]
+}

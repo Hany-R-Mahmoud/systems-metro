@@ -1,0 +1,10 @@
+{
+  "L07-S03": {
+    "title": "Delivery guarantees",
+    "goal": "Say how often a message's work gets done when a worker crashes."
+  },
+  "L07-S04": {
+    "title": "Ordering and partitions",
+    "goal": "Keep one key's messages in order when a topic has several partitions."
+  }
+}

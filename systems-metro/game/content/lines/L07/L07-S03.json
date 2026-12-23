@@ -1,0 +1,66 @@
+{
+  "id": "L07-S03",
+  "card": {
+    "points": [
+      "Delivery rules settle what a crash can cost: work that goes missing, or work that is done again.",
+      "A confirmed message is not delivered again. An unconfirmed one is delivered again after its worker dies.",
+      "A worker is built to do one of these first: confirm the message, or do the work.",
+      "A worker can save each message id in the same transaction as the work, and skip an id it finds saved.",
+      "A saved id expires a set time after it was written. A copy that arrives later than that is treated as new."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "queue",
+          "piece": "queue",
+          "label": "Queue"
+        },
+        {
+          "id": "worker",
+          "piece": "worker",
+          "label": "Worker"
+        },
+        {
+          "id": "ids",
+          "piece": "database",
+          "label": "Done ids"
+        }
+      ],
+      "links": [
+        {
+          "from": "queue",
+          "to": "worker",
+          "label": "deliver"
+        },
+        {
+          "from": "worker",
+          "to": "queue",
+          "label": "confirm"
+        },
+        {
+          "from": "worker",
+          "to": "ids",
+          "label": "save id"
+        }
+      ]
+    },
+    "rules": [
+      "K706",
+      "K707",
+      "K708",
+      "K709"
+    ]
+  },
+  "steps": [
+    {
+      "family": "ack-crash",
+      "tag": "ack-crash",
+      "required": true
+    },
+    {
+      "family": "dedup-window",
+      "tag": "dedup-window",
+      "required": true
+    }
+  ]
+}

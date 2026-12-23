@@ -1,0 +1,123 @@
+{
+ "family": "lamport-order",
+ "answers": [
+  {
+   "id": "lamport-order-01",
+   "answer": [
+    "b",
+    "d",
+    "a",
+    "c",
+    "e"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-02",
+   "answer": [
+    "d",
+    "b",
+    "c",
+    "a",
+    "e",
+    "f"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-03",
+   "answer": [
+    "f",
+    "b",
+    "a",
+    "c",
+    "d",
+    "e"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-04",
+   "answer": [
+    "d",
+    "e",
+    "c",
+    "b",
+    "a",
+    "f"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-05",
+   "answer": [
+    "e",
+    "b",
+    "c",
+    "a",
+    "d"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-06",
+   "answer": [
+    "c",
+    "a",
+    "e",
+    "b",
+    "f",
+    "d",
+    "g"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-07",
+   "answer": [
+    "a",
+    "e",
+    "d",
+    "c",
+    "b"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  },
+  {
+   "id": "lamport-order-08",
+   "answer": [
+    "f",
+    "d",
+    "b",
+    "a",
+    "c",
+    "e"
+   ],
+   "rules": [
+    "K805",
+    "K806"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "samples": [
+  {
+   "case": "log-commit-02",
+   "answer": [
+    "client",
+    "leader",
+    "f3",
+    "leader",
+    "f2",
+    "leader",
+    "client"
+   ],
+   "correct": true
+  },
+  {
+   "case": "log-commit-08",
+   "answer": [
+    "client",
+    "leader",
+    "f1",
+    "leader",
+    "f5",
+    "leader",
+    "f2",
+    "leader",
+    "client"
+   ],
+   "correct": true
+  },
+  {
+   "case": "log-commit-02",
+   "answer": [
+    "client",
+    "leader",
+    "f1",
+    "leader",
+    "f3",
+    "leader",
+    "client"
+   ],
+   "correct": false
+  },
+  {
+   "case": "log-commit-08",
+   "answer": [
+    "client",
+    "leader",
+    "f1",
+    "leader",
+    "f5",
+    "leader",
+    "client"
+   ],
+   "correct": false
+  }
+ ]
+}

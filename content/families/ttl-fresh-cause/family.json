@@ -1,0 +1,23 @@
+{
+ "family": "ttl-fresh-cause",
+ "template": "dial",
+ "rules": ["K5", "K408"],
+ "replay": "A seed varies the request times, when the item changes, how long old data is allowed and the trips allowed.",
+ "levels": "8 to 11 requests, the item changes twice, and at most 6 lifetimes work.",
+ "view": {
+  "facts": [
+   { "label": "Trips allowed", "value": "{$.maxTrips}" },
+   { "label": "Old data allowed", "value": "up to {$.oldFor} s after a change" },
+   { "label": "Item changes at", "value": "$.board.changes" },
+   { "label": "Cache at 0 s", "value": "empty" },
+   { "label": "A trip", "value": "takes no time; the copy's age is 0 again, changed or not" }
+  ],
+  "strips": [{ "label": "Requests arrive", "items": { "$each": "$.requests", "item": { "label": "{$item} s" } } }],
+  "diagram": {
+   "nodes": [{ "id": "client", "piece": "client", "label": "Client" }, { "id": "cache", "piece": "cache", "label": "Cache" }, { "id": "origin", "piece": "service", "label": "Origin" }],
+   "links": [{ "from": "client", "to": "cache" }, { "from": "cache", "to": "origin" }]
+  },
+  "dials": [{ "id": "lifetime", "label": "Lifetime", "piece": "cache", "min": 1, "max": 60, "step": 1, "start": 1, "unit": "s" }],
+  "replay": { "strip": 0 }
+ }
+}
