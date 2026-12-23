@@ -6,12 +6,12 @@
   "K1224",
   "K1225"
  ],
- "replay": "A seed varies the free seats, three to six events with bookings, returns and undos, and the snapshot.",
+ "replay": "A seed varies the free lockers, three to six events with bookings, returns and undos, and the snapshot.",
  "levels": "A snapshot, and an undo after it of an event from before it.",
  "view": {
   "facts": [
    {
-    "label": "Free seats at start",
+    "label": "Free lockers at start",
     "value": "{$.start}"
    },
    {
@@ -34,7 +34,7 @@
    "$each": "$.board.values",
    "item": {
     "id": "v{$item}",
-    "label": "{$item}"
+    "label": "{$item} free"
    }
   },
   "repeat": true

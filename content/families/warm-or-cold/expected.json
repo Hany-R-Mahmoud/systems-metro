@@ -8,7 +8,8 @@
     "t1": "cold",
     "t2": "throttled",
     "t6": "warm",
-    "t7": "warm"
+    "t7": "warm",
+    "t8": "throttled"
    },
    "rules": [
     "K1227",
@@ -34,10 +35,10 @@
    "answer": {
     "t0": "cold",
     "t1": "cold",
-    "t2": "cold",
     "t3": "warm",
     "t4": "warm",
-    "t5": "warm"
+    "t5": "cold",
+    "t6": "warm"
    },
    "rules": [
     "K1227"
@@ -47,10 +48,10 @@
    "id": "steady",
    "answer": {
     "t0": "cold",
-    "t1": "cold",
-    "t2": "throttled",
-    "t4": "warm",
+    "t3": "cold",
     "t5": "warm",
+    "t6": "throttled",
+    "t7": "warm",
     "t9": "warm"
    },
    "rules": [
@@ -80,9 +81,10 @@
     "t1": "cold",
     "t2": "cold",
     "t3": "throttled",
-    "t4": "throttled",
     "t8": "warm",
-    "t9": "warm"
+    "t9": "warm",
+    "t10": "warm",
+    "t11": "throttled"
    },
    "rules": [
     "K1227",

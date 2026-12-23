@@ -16,7 +16,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "0.5",
     "price": "2 cents"
@@ -38,7 +38,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "2",
     "price": "1 cent"
@@ -60,7 +60,7 @@
    "board": {
     "start": {
      "gbThousands": 500,
-     "cents": 1000
+     "dollars": "10.00"
     },
     "gb": "1",
     "price": "2 cents"
@@ -82,7 +82,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "1",
     "price": "1 cent"
@@ -104,7 +104,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "0.5",
     "price": "2 cents"
@@ -126,7 +126,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "0.5",
     "price": "1 cent"
@@ -148,7 +148,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "2",
     "price": "2 cents"
@@ -170,7 +170,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "0.5",
     "price": "2 cents"
@@ -192,7 +192,7 @@
    "board": {
     "start": {
      "gbThousands": 0,
-     "cents": 0
+     "dollars": "0.00"
     },
     "gb": "2",
     "price": "2 cents"

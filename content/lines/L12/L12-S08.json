@@ -6,7 +6,7 @@
       "Each running copy takes one request at a time. A free copy is reused. If none is free, a new one starts, which adds delay.",
       "There is a limit on how many copies run at once. When it is used up, more requests are throttled.",
       "You pay for each request, and for run time multiplied by the memory given to the function.",
-      "A copy is kept for a while and then shut down, so do not count on anything it holds."
+      "Store anything that must last outside the function: every running copy is shut down in the end."
     ],
     "diagram": {
       "nodes": [
@@ -64,7 +64,8 @@
       "K1227",
       "K1228",
       "K1229",
-      "K1230"
+      "K1230",
+      "K1231"
     ]
   },
   "steps": [

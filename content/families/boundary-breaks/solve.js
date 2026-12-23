@@ -1,4 +1,4 @@
-const ASK = 'Sort each use of another module.';
+const ASK = 'Sort each use of another module. Shop: Bill.charge means Shop calls Bill.';
 // name: [table, its functions]
 const MODULES = {
   Shop: ['carts', ['quote', 'hold', 'refund']],
@@ -18,6 +18,13 @@ function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+// Items listed grouped or alternating by answer give the answer away.
+const lined = (bins) => {
+  const k = new Set(bins).size;
+  return k > 1 && k < bins.length
+    && (bins.every((b, i) => b === bins[i % k]) || bins.filter((b, i) => b !== bins[i - 1]).length === k);
+};
 
 export function solve(c) {
   const offers = new Map(c.modules.map((m) => [m.name, m.offers]));
@@ -65,6 +72,7 @@ export function generate(seed, tag = 'boundary-breaks', level = 0) {
   let uses;
   const poor = () => {
     const bins = Object.values(solve({ modules, uses }).answer);
+    if (lined(bins)) return true;
     if (!bins.includes('keeps') || !bins.includes('breaks')) return true;
     return level === 1 && !(uses.some((u) => u.kind === 'read')
       && uses.some((u) => u.kind === 'call' && !modules.find((m) => m.name === u.module).offers.includes(u.target)));

@@ -177,9 +177,7 @@
     {
      "id": "shop",
      "keeps": "orders",
-     "needs": [
-      "prices"
-     ]
+     "needs": []
     },
     {
      "id": "catalog",
@@ -237,7 +235,7 @@
      },
      {
       "label": "Shop needs",
-      "value": "orders, prices"
+      "value": "orders"
      },
      {
       "label": "Catalog keeps",
@@ -614,9 +612,7 @@
     {
      "id": "billing",
      "keeps": "bills",
-     "needs": [
-      "emails"
-     ]
+     "needs": []
     },
     {
      "id": "mail",
@@ -699,7 +695,7 @@
      },
      {
       "label": "Billing needs",
-      "value": "bills, emails"
+      "value": "bills"
      },
      {
       "label": "Mail keeps",

@@ -1,6 +1,6 @@
 const ASK = 'For each service, follow the event as far as its copy gets.';
 const KINDS = ['paid', 'shipped', 'cancelled'];
-const NAMES = ['Mail', 'Stock', 'Audit', 'Stats', 'Points', 'Ship', 'Bill'];
+const NAMES = ['Mail', 'Stock', 'Audit', 'Stats', 'Ship', 'Bill'];
 
 function mulberry32(a) {
   return () => {
@@ -37,7 +37,7 @@ function board(subs) {
   const down = [];
   for (const sub of subs) {
     const q = `q-${sub.id}`;
-    nodes.push({ id: q, piece: 'queue', label: `${sub.name} sub`, tag: sub.takes === null ? 'all' : sub.takes[0] });
+    nodes.push({ id: q, piece: 'queue', label: `${sub.name} sub`, tag: sub.takes === null ? 'all' : sub.takes[0].replace('cancelled', 'cancel') });
     links.push({ from: 'topic', to: q, oneWay: true, dashed: true });
     sub.instances.forEach((inst, n) => {
       const label = sub.instances.length === 1 ? sub.name : `${sub.name} ${'AB'[n]}`;

@@ -8,7 +8,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 10,
    "lagS": 3,
    "changes": [
@@ -46,7 +46,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 10,
    "lagS": 3,
    "changes": [
@@ -84,7 +84,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 20,
    "lagS": 5,
    "changes": [
@@ -117,7 +117,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 8,
    "lagS": 6,
    "changes": [
@@ -155,7 +155,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 3,
    "lagS": 2,
    "changes": [
@@ -189,7 +189,7 @@
      "6 s: book 1"
     ]
    },
-   "note": "One booking asks for more seats than are free: what a refused change does to the two stores."
+   "note": "One booking asks for more lockers than are free: what a refused change does to the two stores."
   },
   {
    "id": "returns",
@@ -198,7 +198,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 5,
    "lagS": 4,
    "changes": [
@@ -227,7 +227,7 @@
      "9 s: free 1"
     ]
    },
-   "note": "Seats are freed as well as booked."
+   "note": "Lockers are freed as well as booked."
   },
   {
    "id": "later-change",
@@ -236,7 +236,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 30,
    "lagS": 2,
    "changes": [
@@ -274,7 +274,7 @@
     "K1221",
     "K1222"
    ],
-   "ask": "Set the free seats each store shows at the read.",
+   "ask": "Set the free lockers each store shows at the read.",
    "start": 15,
    "lagS": 4,
    "changes": [
@@ -311,5 +311,5 @@
    "note": "Several changes around the read."
   }
  ],
- "replay": "A seed varies the free seats, the lag, three to five bookings and returns, and the time of the read."
+ "replay": "A seed varies the free lockers, the lag, three to five bookings and returns, and the time of the read."
 }

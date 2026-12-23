@@ -14,7 +14,8 @@ export function solve(c) {
   const gbThousands = (c.millions * c.ms * c.memoryMb) / 1024;
   const runCents = gbThousands * c.centsPerThousandGbS;
   const requestCents = c.millions * c.centsPerMillion;
-  return { answer: { gbThousands, cents: runCents + requestCents }, rule: 'K1229', runCents, requestCents };
+  const dollars = ((runCents + requestCents) / 100).toFixed(2);
+  return { answer: { gbThousands, dollars }, rule: 'K1229', runCents, requestCents };
 }
 
 export function generate(seed, tag = 'function-bill', level = 0) {
@@ -29,7 +30,7 @@ export function generate(seed, tag = 'function-bill', level = 0) {
     centsPerMillion: 20,
     board: {
       // A dial never starts on its answer: with no requests both answers are 0.
-      start: millions ? { gbThousands: 0, cents: 0 } : { gbThousands: 500, cents: 1000 },
+      start: millions ? { gbThousands: 0, dollars: '0.00' } : { gbThousands: 500, dollars: '10.00' },
       gb: { 512: '0.5', 1024: '1', 2048: '2' }[memoryMb],
       price: `${centsPerThousandGbS} ${centsPerThousandGbS === 1 ? 'cent' : 'cents'}`,
     },

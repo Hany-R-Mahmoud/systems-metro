@@ -15,6 +15,13 @@ function mulberry32(a) {
   };
 }
 
+// Items listed grouped or alternating by answer give the answer away.
+const lined = (bins) => {
+  const k = new Set(bins).size;
+  return k > 1 && k < bins.length
+    && (bins.every((b, i) => b === bins[i % k]) || bins.filter((b, i) => b !== bins[i - 1]).length === k);
+};
+
 export function solve(c) {
   const answer = Object.fromEntries(c.items.map((i) => [i.id, WRITES.includes(i.label) ? 'write' : 'read']));
   return { answer, rules: ['K1220', 'K1221'] };
@@ -38,8 +45,10 @@ export function generate(seed, tag = 'cqrs-route', level = 0) {
   // At least two of each kind, the rest from either.
   const nWrites = 2 + int(size - 3);
   const have = (list) => fixed.filter((x) => list.includes(x)).length;
-  const labels = shuffled([...fixed, ...writes.slice(0, nWrites - have(WRITES)),
-    ...reads.slice(0, size - nWrites - have(READS))]);
+  const chosen = [...fixed, ...writes.slice(0, nWrites - have(WRITES)),
+    ...reads.slice(0, size - nWrites - have(READS))];
+  let labels;
+  do labels = shuffled(chosen); while (lined(labels.map((x) => WRITES.includes(x))));
   return {
     id: `cqrs-route-seed-${seed}`, tag, rules: ['K1220', 'K1221'], ask: ASK,
     items: labels.map((label) => ({ id: label.toLowerCase().replaceAll(' ', '-'), label })),

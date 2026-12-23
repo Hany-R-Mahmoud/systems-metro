@@ -44,12 +44,12 @@
     "piece": "clock"
    },
    {
-    "id": "cents",
-    "label": "Bill, cents",
+    "id": "dollars",
+    "label": "Bill, dollars",
     "min": 0,
-    "max": 30000,
-    "step": 10,
-    "start": "$.board.start.cents"
+    "max": 300,
+    "decimals": 2,
+    "start": "$.board.start.dollars"
    }
   ]
  }

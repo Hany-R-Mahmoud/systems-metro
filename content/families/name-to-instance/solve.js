@@ -24,12 +24,13 @@ export function solve(c) {
 
 const podName = (p) => `Pod ${p.id.slice(-1).toUpperCase()}`;
 
+// Pods stand between Caller and Service IP, so the two sets of lines never share a path.
 export function board(c) {
   const nodes = [
     { id: 'app', piece: 'client', label: 'Caller', at: [0, 1] },
-    { id: 'dns', piece: 'dns', label: 'DNS', at: [1, 0] },
-    { id: 'svc', piece: 'balancer', label: 'Service IP', at: [1, 2] },
-    ...c.pods.map((p, i) => ({ id: p.id, piece: 'service', label: podName(p), tag: `app ${p.app}`, at: [2, i] })),
+    { id: 'dns', piece: 'dns', label: 'DNS', at: [0, 0] },
+    { id: 'svc', piece: 'balancer', label: 'Service IP', at: [2, 1] },
+    ...c.pods.map((p, i) => ({ id: p.id, piece: 'service', label: podName(p), tag: `app ${p.app}`, at: [1, i] })),
   ];
   const links = [
     { from: 'app', to: 'dns' },

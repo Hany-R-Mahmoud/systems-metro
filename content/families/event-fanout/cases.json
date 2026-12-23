@@ -823,7 +823,7 @@
       "id": "q-audit",
       "piece": "queue",
       "label": "Audit sub",
-      "tag": "cancelled"
+      "tag": "cancel"
      },
      {
       "id": "audit",
@@ -980,7 +980,7 @@
       "id": "q-stats",
       "piece": "queue",
       "label": "Stats sub",
-      "tag": "cancelled"
+      "tag": "cancel"
      },
      {
       "id": "stats",
@@ -1119,7 +1119,7 @@
       "id": "q-audit",
       "piece": "queue",
       "label": "Audit sub",
-      "tag": "cancelled"
+      "tag": "cancel"
      },
      {
       "id": "audit",

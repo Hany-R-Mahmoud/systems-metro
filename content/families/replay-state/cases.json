@@ -9,7 +9,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 10,
    "snapshot": null,
    "events": [
@@ -51,7 +51,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 20,
    "snapshot": null,
    "events": [
@@ -98,7 +98,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 30,
    "snapshot": null,
    "events": [
@@ -145,7 +145,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 20,
    "snapshot": {
     "after": 2,
@@ -198,7 +198,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 12,
    "snapshot": {
     "after": 2,
@@ -243,7 +243,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 25,
    "snapshot": {
     "after": 3,
@@ -300,7 +300,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 8,
    "snapshot": null,
    "events": [
@@ -331,7 +331,7 @@
     ],
     "snapshot": "none"
    },
-   "note": "The undone event freed seats."
+   "note": "The undone event freed lockers."
   },
   {
    "id": "down-to-zero",
@@ -341,7 +341,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 5,
    "snapshot": null,
    "events": [
@@ -373,7 +373,7 @@
     ],
     "snapshot": "none"
    },
-   "note": "The count reaches zero."
+   "note": "A short stream of bookings and returns."
   },
   {
    "id": "same-value-twice",
@@ -383,7 +383,7 @@
     "K1224",
     "K1225"
    ],
-   "ask": "Rebuild the count: give its value after each event you replay.",
+   "ask": "Count the free lockers: give the number after each event you replay.",
    "start": 10,
    "snapshot": null,
    "events": [
@@ -414,8 +414,8 @@
     ],
     "snapshot": "none"
    },
-   "note": "A value that comes back."
+   "note": "A short stream of bookings and returns."
   }
  ],
- "replay": "A seed varies the free seats, three to six events with bookings, returns and undos, and the snapshot."
+ "replay": "A seed varies the free lockers, three to six events with bookings, returns and undos, and the snapshot."
 }

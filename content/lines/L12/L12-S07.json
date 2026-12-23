@@ -2,11 +2,11 @@
   "id": "L12-S07",
   "card": {
     "points": [
-      "Event sourcing keeps every change made to a thing, so you can see how it got here and rebuild its state.",
+      "Event sourcing keeps every change made to a thing, and rebuilds its current state from them.",
       "Each change is appended to that thing's stream. Replaying the stream in order gives the current state.",
-      "Stored events are not edited. To undo one, a new event is appended that reverses its effect.",
-      "A snapshot saves the state at one point. Rebuilding starts there and replays only what came after.",
-      "If the stream changed after a writer read it, that writer's append is rejected and it has to read again."
+      "Nothing already in the stream is altered. An unwanted change is cancelled out by adding one more event after it.",
+      "To save time, the state can be stored partway along the stream. A rebuild picks up from that stored value and skips everything older.",
+      "A writer who has fallen behind, because another event got in after its read, is turned away and must look again."
     ],
     "diagram": {
       "nodes": [

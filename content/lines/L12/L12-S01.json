@@ -2,11 +2,11 @@
   "id": "L12-S01",
   "card": {
     "points": [
-      "A monolith is one application shipped as one unit. Modules divide it inside, so one part can change with less risk to the rest.",
+      "A monolith is one application shipped as one unit. A modular monolith also has boundaries inside it, between its modules.",
       "Each module lists what other modules may call: its public interface. The rest of its code is its own business.",
       "Each module also owns its data. Others ask the module for it and leave its tables alone.",
       "Modules are not separate deployments. The whole application is still built and shipped together.",
-      "Parts of one application call each other directly. Split them into services and each call crosses a network that can be slow or fail."
+      "Inside one application a call never leaves the program. Separate the two parts and it must travel over a network, where it can drag or get lost."
     ],
     "diagram": {
       "nodes": [

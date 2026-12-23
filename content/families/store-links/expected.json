@@ -49,10 +49,6 @@
      "shop-db"
     ],
     [
-     "shop",
-     "catalog"
-    ],
-    [
      "catalog",
      "catalog-db"
     ],
@@ -164,10 +160,6 @@
     [
      "billing",
      "billing-db"
-    ],
-    [
-     "billing",
-     "users"
     ],
     [
      "mail",

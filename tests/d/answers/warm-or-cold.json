@@ -7,7 +7,8 @@
     "t1": "cold",
     "t2": "throttled",
     "t6": "warm",
-    "t7": "warm"
+    "t7": "warm",
+    "t8": "throttled"
    },
    "correct": true
   },
@@ -27,10 +28,10 @@
    "answer": {
     "t0": "cold",
     "t1": "cold",
-    "t2": "cold",
     "t3": "cold",
     "t4": "cold",
-    "t5": "cold"
+    "t5": "cold",
+    "t6": "cold"
    },
    "correct": false
   },
@@ -52,7 +53,8 @@
     "t1": "cold",
     "t2": "warm",
     "t6": "warm",
-    "t7": "warm"
+    "t7": "warm",
+    "t8": "throttled"
    },
    "correct": false
   }

@@ -2,11 +2,11 @@
   "id": "L12-S05",
   "card": {
     "points": [
-      "Events let one service announce that something happened without knowing who cares about it.",
-      "The publisher sends the event to a topic. Every subscription on the topic gets its own copy.",
+      "With events, a service reports something that just happened, and every subscription receives it.",
+      "An event is posted to a topic, and the topic puts a separate copy into every subscription.",
       "A subscription can have a filter, and then only matching events go into it.",
       "Instances that share one subscription split the work: each event goes to only one of them.",
-      "A copy for a subscriber that is down stays waiting. The publisher and the other subscribers carry on."
+      "While a subscriber is down, its copies queue up for later. Nobody else has to stop."
     ],
     "diagram": {
       "nodes": [

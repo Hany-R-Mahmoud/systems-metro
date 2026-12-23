@@ -2,11 +2,11 @@
   "id": "L12-S02",
   "card": {
     "points": [
-      "Service boundaries decide which service holds which data, so each one can change without breaking the others.",
+      "Service boundaries decide which service holds which data: each service keeps its own.",
       "A service has a data store that only it reads and writes. Other services get that data by calling it.",
       "For each kind of data, one service is the source of truth: here, the one that records its changes. A copy elsewhere may lag.",
       "Services may run on one database server, as long as each keeps to its own tables.",
-      "If two services have to talk all the time to get anything done, the line between them may be in the wrong place."
+      "Constant chatter between two services is a warning sign that they were split in the wrong spot."
     ],
     "diagram": {
       "nodes": [

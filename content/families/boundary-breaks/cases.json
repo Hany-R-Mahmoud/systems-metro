@@ -9,7 +9,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Bill",
@@ -36,18 +36,18 @@
      "target": "charge"
     },
     {
-     "id": "u2",
-     "by": "Shop",
-     "kind": "call",
-     "module": "Tax",
-     "target": "rate"
-    },
-    {
      "id": "u3",
      "by": "Ship",
      "kind": "read",
      "module": "Tax",
      "target": "rates"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Tax",
+     "target": "rate"
     },
     {
      "id": "u4",
@@ -89,12 +89,12 @@
       "label": "Shop: Bill.charge"
      },
      {
-      "id": "u2",
-      "label": "Shop: Tax.rate"
-     },
-     {
       "id": "u3",
       "label": "Ship reads rates"
+     },
+     {
+      "id": "u2",
+      "label": "Shop: Tax.rate"
      },
      {
       "id": "u4",
@@ -114,7 +114,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Bill",
@@ -219,7 +219,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Bill",
@@ -330,7 +330,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Shop",
@@ -461,7 +461,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Tax",
@@ -567,7 +567,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Bill",
@@ -593,18 +593,18 @@
      "target": "refund"
     },
     {
-     "id": "u2",
-     "by": "Web",
-     "kind": "call",
-     "module": "Shop",
-     "target": "refund"
-    },
-    {
      "id": "u3",
      "by": "Tax",
      "kind": "call",
      "module": "Shop",
      "target": "quote"
+    },
+    {
+     "id": "u2",
+     "by": "Web",
+     "kind": "call",
+     "module": "Shop",
+     "target": "refund"
     },
     {
      "id": "u4",
@@ -647,12 +647,12 @@
       "label": "Web: Bill.refund"
      },
      {
-      "id": "u2",
-      "label": "Web: Shop.refund"
-     },
-     {
       "id": "u3",
       "label": "Tax: Shop.quote"
+     },
+     {
+      "id": "u2",
+      "label": "Web: Shop.refund"
      },
      {
       "id": "u4",
@@ -672,7 +672,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Stock",
@@ -788,7 +788,7 @@
     "K1202",
     "K1203"
    ],
-   "ask": "Sort each use of another module.",
+   "ask": "Sort each use of another module. Shop: Bill.charge means Shop calls Bill.",
    "modules": [
     {
      "name": "Bill",

@@ -5,13 +5,13 @@
   "K1221",
   "K1222"
  ],
- "replay": "A seed varies the free seats, the lag, three to five bookings and returns, and the time of the read.",
- "levels": "At least one booking asks for more seats than are free, so the write model refuses it.",
+ "replay": "A seed varies the free lockers, the lag, three to five bookings and returns, and the time of the read.",
+ "levels": "At least one booking asks for more lockers than are free, so the write model refuses it.",
  "view": {
   "facts": [
    {
     "label": "Free at 0 s",
-    "value": "{$.start} seats"
+    "value": "{$.start} lockers"
    },
    {
     "label": "Read store lags",
@@ -22,11 +22,11 @@
     "value": "{$.readAtS} s"
    },
    {
-    "label": "Change lands there",
+    "label": "A change reaches the read store",
     "value": "exactly {$.lagS} s later"
    },
    {
-    "label": "Below 0 seats",
+    "label": "Below 0 lockers",
     "value": "refused"
    }
   ],

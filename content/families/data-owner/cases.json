@@ -39,17 +39,6 @@
      ]
     },
     {
-     "id": "carts",
-     "name": "carts",
-     "writer": "shop",
-     "readers": [
-      {
-       "service": "shop",
-       "perMin": 50
-      }
-     ]
-    },
-    {
      "id": "reviews",
      "name": "reviews",
      "writer": "catalog",
@@ -61,6 +50,17 @@
       {
        "service": "stats",
        "perMin": 5
+      }
+     ]
+    },
+    {
+     "id": "carts",
+     "name": "carts",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 50
       }
      ]
     }
@@ -91,10 +91,10 @@
       "label": "Catalog: prices"
      },
      {
-      "label": "Shop: carts"
+      "label": "Catalog: reviews"
      },
      {
-      "label": "Catalog: reviews"
+      "label": "Shop: carts"
      }
     ],
     "reads": [
@@ -105,13 +105,13 @@
       "label": "Shop: prices 300"
      },
      {
-      "label": "Shop: carts 50"
-     },
-     {
       "label": "Shop: reviews 20"
      },
      {
       "label": "Stats: reviews 5"
+     },
+     {
+      "label": "Shop: carts 50"
      }
     ]
    }
@@ -240,6 +240,17 @@
    ],
    "tables": [
     {
+     "id": "users",
+     "name": "users",
+     "writer": "shop",
+     "readers": [
+      {
+       "service": "billing",
+       "perMin": 100
+      }
+     ]
+    },
+    {
      "id": "prices",
      "name": "prices",
      "writer": "catalog",
@@ -255,28 +266,6 @@
      ]
     },
     {
-     "id": "bills",
-     "name": "bills",
-     "writer": "billing",
-     "readers": [
-      {
-       "service": "shop",
-       "perMin": 300
-      }
-     ]
-    },
-    {
-     "id": "users",
-     "name": "users",
-     "writer": "shop",
-     "readers": [
-      {
-       "service": "billing",
-       "perMin": 100
-      }
-     ]
-    },
-    {
      "id": "orders",
      "name": "orders",
      "writer": "shop",
@@ -284,6 +273,17 @@
       {
        "service": "billing",
        "perMin": 50
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "name": "bills",
+     "writer": "billing",
+     "readers": [
+      {
+       "service": "shop",
+       "perMin": 300
       }
      ]
     }
@@ -309,19 +309,22 @@
     ],
     "writes": [
      {
-      "label": "Catalog: prices"
-     },
-     {
-      "label": "Billing: bills"
-     },
-     {
       "label": "Shop: users"
      },
      {
+      "label": "Catalog: prices"
+     },
+     {
       "label": "Shop: orders"
+     },
+     {
+      "label": "Billing: bills"
      }
     ],
     "reads": [
+     {
+      "label": "Billing: users 100"
+     },
      {
       "label": "Shop: prices 900"
      },
@@ -329,13 +332,10 @@
       "label": "Catalog: prices 5"
      },
      {
-      "label": "Shop: bills 300"
-     },
-     {
-      "label": "Billing: users 100"
-     },
-     {
       "label": "Billing: orders 50"
+     },
+     {
+      "label": "Shop: bills 300"
      }
     ]
    }
@@ -376,17 +376,6 @@
      ]
     },
     {
-     "id": "carts",
-     "name": "carts",
-     "writer": "users",
-     "readers": [
-      {
-       "service": "users",
-       "perMin": 50
-      }
-     ]
-    },
-    {
      "id": "prices",
      "name": "prices",
      "writer": "billing",
@@ -394,6 +383,17 @@
       {
        "service": "billing",
        "perMin": 5
+      }
+     ]
+    },
+    {
+     "id": "carts",
+     "name": "carts",
+     "writer": "users",
+     "readers": [
+      {
+       "service": "users",
+       "perMin": 50
       }
      ]
     }
@@ -419,10 +419,10 @@
       "label": "Billing: bills"
      },
      {
-      "label": "Users: carts"
+      "label": "Billing: prices"
      },
      {
-      "label": "Billing: prices"
+      "label": "Users: carts"
      }
     ],
     "reads": [
@@ -433,10 +433,10 @@
       "label": "Users: bills 10"
      },
      {
-      "label": "Users: carts 50"
+      "label": "Billing: prices 5"
      },
      {
-      "label": "Billing: prices 5"
+      "label": "Users: carts 50"
      }
     ]
    }

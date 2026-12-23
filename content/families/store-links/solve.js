@@ -62,7 +62,9 @@ export function generate(seed, tag = 'store-links', level = 0) {
       keeps: words[i],
       needs: words.filter((w, j) => j !== i && random() < 0.45),
     }));
-  } while (across() < (level === 1 ? 2 : 1));
+    // Two services that need each other would stack their remove buttons on the board.
+  } while (across() < (level === 1 ? 2 : 1)
+    || services.some((a) => services.some((b) => a.needs.includes(b.keeps) && b.needs.includes(a.keeps))));
   const c = { id: `store-links-seed-${seed}`, tag, rules: ['K1205', 'K1206'], ask: ASK, services };
   return { ...c, board: board(c) };
 }

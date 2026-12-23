@@ -12,6 +12,13 @@ function mulberry32(a) {
   };
 }
 
+// Items listed grouped or alternating by answer give the answer away.
+const lined = (bins) => {
+  const k = new Set(bins).size;
+  return k > 1 && k < bins.length
+    && (bins.every((b, i) => b === bins[i % k]) || bins.filter((b, i) => b !== bins[i - 1]).length === k);
+};
+
 export function solve(c) {
   return { answer: Object.fromEntries(c.tables.map((t) => [t.id, t.writer])), rules: ['K1205', 'K1207'] };
 }
@@ -40,17 +47,15 @@ export function generate(seed, tag = 'data-owner', level = 0) {
   const tempting = () => tables.filter((t) => t.readers.length
     && t.readers.reduce((a, b) => (b.perMin > a.perMin ? b : a)).service !== t.writer).length;
   do {
-    tables = names.map((name) => {
-      const count = 1 + int(2);
-      const rates = take(RATES, count);
-      return {
-        id: name,
-        name,
-        writer: ids[int(ids.length)],
-        readers: take(ids, count).map((service, i) => ({ service, perMin: rates[i] })),
-      };
-    });
-  } while (tempting() < (level === 1 ? 2 : 1) || new Set(tables.map((t) => t.writer)).size < 2);
+    // One reader per table: more chips do not fit the phone tray.
+    tables = names.map((name) => ({
+      id: name,
+      name,
+      writer: ids[int(ids.length)],
+      readers: [{ service: ids[int(ids.length)], perMin: RATES[int(RATES.length)] }],
+    }));
+  } while (tempting() < (level === 1 ? 2 : 1) || new Set(tables.map((t) => t.writer)).size < 2
+    || lined(tables.map((t) => t.writer)));
   const c = { id: `data-owner-seed-${seed}`, tag, rules: ['K1205', 'K1207'], ask: ASK, services, tables };
   return { ...c, board: board(c) };
 }

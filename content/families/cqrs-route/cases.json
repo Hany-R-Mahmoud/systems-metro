@@ -19,12 +19,12 @@
      "label": "Show my bookings"
     },
     {
-     "id": "pay-the-invoice",
-     "label": "Pay the invoice"
-    },
-    {
      "id": "count-free-seats",
      "label": "Count free seats"
+    },
+    {
+     "id": "pay-the-invoice",
+     "label": "Pay the invoice"
     },
     {
      "id": "cancel-booking",
@@ -119,12 +119,12 @@
      "label": "Mark all as read"
     },
     {
-     "id": "read-the-reviews",
-     "label": "Read the reviews"
-    },
-    {
      "id": "leave-a-review",
      "label": "Leave a review"
+    },
+    {
+     "id": "read-the-reviews",
+     "label": "Read the reviews"
     },
     {
      "id": "find-a-playlist",
@@ -147,24 +147,24 @@
    "ask": "Send each request to the model that handles it.",
    "items": [
     {
-     "id": "view-the-voucher",
-     "label": "View the voucher"
-    },
-    {
      "id": "use-a-voucher",
      "label": "Use a voucher"
+    },
+    {
+     "id": "view-the-voucher",
+     "label": "View the voucher"
     },
     {
      "id": "preview-the-total",
      "label": "Preview the total"
     },
     {
-     "id": "check-out-cart",
-     "label": "Check out cart"
-    },
-    {
      "id": "download-receipt",
      "label": "Download receipt"
+    },
+    {
+     "id": "check-out-cart",
+     "label": "Check out cart"
     }
    ],
    "note": "Looking at something and using it."
@@ -183,24 +183,24 @@
      "label": "List open orders"
     },
     {
-     "id": "cancel-booking",
-     "label": "Cancel booking"
-    },
-    {
      "id": "see-order-status",
      "label": "See order status"
+    },
+    {
+     "id": "cancel-booking",
+     "label": "Cancel booking"
     },
     {
      "id": "pay-the-invoice",
      "label": "Pay the invoice"
     },
     {
-     "id": "download-receipt",
-     "label": "Download receipt"
-    },
-    {
      "id": "hold-a-seat",
      "label": "Hold a seat"
+    },
+    {
+     "id": "download-receipt",
+     "label": "Download receipt"
     },
     {
      "id": "check-the-price",

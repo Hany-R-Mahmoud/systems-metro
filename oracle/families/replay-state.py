@@ -4,7 +4,7 @@ import sys
 
 
 def change(events, event):
-    """What one stored event does to the count of free seats."""
+    """What one stored event does to the count of free lockers."""
     if event["kind"] == "undo":  # a new event that reverses an old one (K1224)
         return -change(events, events[event["of"] - 1])
     return -event["n"] if event["kind"] == "book" else event["n"]

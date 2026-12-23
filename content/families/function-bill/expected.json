@@ -5,7 +5,7 @@
    "id": "plain",
    "answer": {
     "gbThousands": 400,
-    "cents": 880
+    "dollars": "8.80"
    },
    "rule": "K1229",
    "runCents": 800,
@@ -15,7 +15,7 @@
    "id": "trap-no-memory",
    "answer": {
     "gbThousands": 3000,
-    "cents": 3100
+    "dollars": "31.00"
    },
    "rule": "K1229",
    "runCents": 3000,
@@ -25,7 +25,7 @@
    "id": "boundary-quiet-month",
    "answer": {
     "gbThousands": 0,
-    "cents": 0
+    "dollars": "0.00"
    },
    "rule": "K1229",
    "runCents": 0,
@@ -35,7 +35,7 @@
    "id": "one-gigabyte",
    "answer": {
     "gbThousands": 1000,
-    "cents": 1040
+    "dollars": "10.40"
    },
    "rule": "K1229",
    "runCents": 1000,
@@ -45,7 +45,7 @@
    "id": "short-runs",
    "answer": {
     "gbThousands": 500,
-    "cents": 1200
+    "dollars": "12.00"
    },
    "rule": "K1229",
    "runCents": 1000,
@@ -55,7 +55,7 @@
    "id": "long-runs",
    "answer": {
     "gbThousands": 1200,
-    "cents": 1360
+    "dollars": "13.60"
    },
    "rule": "K1229",
    "runCents": 1200,
@@ -65,7 +65,7 @@
    "id": "small-month",
    "answer": {
     "gbThousands": 200,
-    "cents": 420
+    "dollars": "4.20"
    },
    "rule": "K1229",
    "runCents": 400,
@@ -75,7 +75,7 @@
    "id": "middle",
    "answer": {
     "gbThousands": 750,
-    "cents": 1560
+    "dollars": "15.60"
    },
    "rule": "K1229",
    "runCents": 1500,
@@ -85,7 +85,7 @@
    "id": "largest",
    "answer": {
     "gbThousands": 10000,
-    "cents": 20200
+    "dollars": "202.00"
    },
    "rule": "K1229",
    "runCents": 20000,

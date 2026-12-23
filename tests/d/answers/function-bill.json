@@ -4,7 +4,7 @@
    "case": "plain",
    "answer": {
     "gbThousands": 400,
-    "cents": 880
+    "dollars": "8.80"
    },
    "correct": true
   },
@@ -12,7 +12,7 @@
    "case": "boundary-quiet-month",
    "answer": {
     "gbThousands": 0,
-    "cents": 0
+    "dollars": "0.00"
    },
    "correct": true
   },
@@ -20,7 +20,7 @@
    "case": "trap-no-memory",
    "answer": {
     "gbThousands": 1500,
-    "cents": 1600
+    "dollars": "16.00"
    },
    "correct": false
   },
@@ -28,7 +28,7 @@
    "case": "plain",
    "answer": {
     "gbThousands": 400,
-    "cents": 800
+    "dollars": "8.00"
    },
    "correct": false
   }

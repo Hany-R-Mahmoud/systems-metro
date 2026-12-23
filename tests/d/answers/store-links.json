@@ -1,7 +1,7 @@
 {
  "samples": [
   {"case": "sl-01", "answer": [["catalog", "catalog-db"], ["shop", "catalog"], ["shop", "shop-db"]], "correct": true},
-  {"case": "boundary-one-server", "answer": [["shop", "shop-db"], ["shop", "catalog"], ["catalog", "catalog-db"], ["catalog", "shop"]], "correct": true},
+  {"case": "boundary-one-server", "answer": [["shop", "shop-db"], ["catalog", "catalog-db"], ["catalog", "shop"]], "correct": true},
   {"case": "trap-reach-in", "answer": [["billing", "billing-db"], ["billing", "shop-db"], ["shop", "shop-db"]], "correct": false},
   {"case": "sl-01", "answer": [["shop", "shop-db"], ["catalog", "shop"], ["catalog", "catalog-db"]], "correct": false},
   {"case": "boundary-one-server", "answer": [["shop", "shop-db"], ["shop", "catalog-db"], ["catalog", "catalog-db"], ["catalog", "shop-db"]], "correct": false}

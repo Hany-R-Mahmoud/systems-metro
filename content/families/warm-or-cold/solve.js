@@ -27,6 +27,13 @@ function walk({ limit, durationS, arrivals }) {
   return { bins, justFreed };
 }
 
+// Items listed grouped or alternating by answer give the answer away.
+const lined = (bins) => {
+  const k = new Set(bins).size;
+  return k > 1 && k < bins.length
+    && (bins.every((b, i) => b === bins[i % k]) || bins.filter((b, i) => b !== bins[i - 1]).length === k);
+};
+
 export function solve(c) {
   const { bins } = walk(c);
   const answer = Object.fromEntries(c.arrivals.map((t, i) => [`t${t}`, bins[i]]));
@@ -45,7 +52,8 @@ export function generate(seed, tag = 'warm-or-cold', level = 0) {
     const arrivals = Array.from({ length: 5 + int(4) }, (_, i) => (i ? (t += 1 + int(durationS)) : 0));
     c = { limit, durationS, arrivals };
     out = walk(c);
-  } while (level === 1 ? !out.bins.includes('throttled') || !out.justFreed : new Set(out.bins).size < 2);
+  } while (lined(out.bins)
+    || (level === 1 ? !out.bins.includes('throttled') || !out.justFreed : new Set(out.bins).size < 2));
   return {
     id: `warm-or-cold-seed-${seed}`, tag, rules: ['K1227', 'K1228'], ask: ASK, ...c,
     board: { limit: `${c.limit} ${c.limit === 1 ? 'copy' : 'copies'}` }, note: 'Requests arriving over time.',

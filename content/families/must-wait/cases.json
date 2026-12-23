@@ -16,6 +16,11 @@
    ],
    "calls": [
     {
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
      "id": "pay",
      "service": "Pay",
      "gives": "approval"
@@ -24,11 +29,6 @@
      "id": "seats",
      "service": "Seats",
      "gives": "seat"
-    },
-    {
-     "id": "mail",
-     "service": "Mail",
-     "gives": "receipt"
     },
     {
      "id": "stats",
@@ -45,16 +45,16 @@
     ],
     "items": [
      {
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
       "id": "pay",
       "label": "Pay: approval"
      },
      {
       "id": "seats",
       "label": "Seats: seat"
-     },
-     {
-      "id": "mail",
-      "label": "Mail: receipt"
      },
      {
       "id": "stats",
@@ -76,11 +76,6 @@
    ],
    "calls": [
     {
-     "id": "pay",
-     "service": "Pay",
-     "gives": "approval"
-    },
-    {
      "id": "mail",
      "service": "Mail",
      "gives": "receipt"
@@ -89,6 +84,11 @@
      "id": "stats",
      "service": "Stats",
      "gives": "count"
+    },
+    {
+     "id": "pay",
+     "service": "Pay",
+     "gives": "approval"
     },
     {
      "id": "audit",
@@ -111,16 +111,16 @@
     ],
     "items": [
      {
-      "id": "pay",
-      "label": "Pay: approval"
-     },
-     {
       "id": "mail",
       "label": "Mail: receipt"
      },
      {
       "id": "stats",
       "label": "Stats: count"
+     },
+     {
+      "id": "pay",
+      "label": "Pay: approval"
      },
      {
       "id": "audit",
@@ -142,19 +142,19 @@
    ],
    "calls": [
     {
-     "id": "seats",
-     "service": "Seats",
-     "gives": "seat"
-    },
-    {
-     "id": "bank",
-     "service": "Bank",
-     "gives": "transfer"
+     "id": "tax",
+     "service": "Tax",
+     "gives": "record"
     },
     {
      "id": "mail",
      "service": "Mail",
      "gives": "receipt"
+    },
+    {
+     "id": "seats",
+     "service": "Seats",
+     "gives": "seat"
     },
     {
      "id": "stats",
@@ -172,16 +172,16 @@
     ],
     "items": [
      {
-      "id": "seats",
-      "label": "Seats: seat"
-     },
-     {
-      "id": "bank",
-      "label": "Bank: transfer"
+      "id": "tax",
+      "label": "Tax: record"
      },
      {
       "id": "mail",
       "label": "Mail: receipt"
+     },
+     {
+      "id": "seats",
+      "label": "Seats: seat"
      },
      {
       "id": "stats",
@@ -205,6 +205,11 @@
    ],
    "calls": [
     {
+     "id": "audit",
+     "service": "Audit",
+     "gives": "record"
+    },
+    {
      "id": "price",
      "service": "Price",
      "gives": "quote"
@@ -215,19 +220,14 @@
      "gives": "total"
     },
     {
-     "id": "ship",
-     "service": "Ship",
-     "gives": "date"
-    },
-    {
-     "id": "audit",
-     "service": "Audit",
-     "gives": "record"
-    },
-    {
      "id": "search",
      "service": "Search",
      "gives": "index"
+    },
+    {
+     "id": "ship",
+     "service": "Ship",
+     "gives": "date"
     }
    ],
    "board": {
@@ -239,6 +239,10 @@
     ],
     "items": [
      {
+      "id": "audit",
+      "label": "Audit: record"
+     },
+     {
       "id": "price",
       "label": "Price: quote"
      },
@@ -247,16 +251,12 @@
       "label": "Tax: total"
      },
      {
-      "id": "ship",
-      "label": "Ship: date"
-     },
-     {
-      "id": "audit",
-      "label": "Audit: record"
-     },
-     {
       "id": "search",
       "label": "Search: index"
+     },
+     {
+      "id": "ship",
+      "label": "Ship: date"
      }
     ]
    }
@@ -274,11 +274,6 @@
    ],
    "calls": [
     {
-     "id": "door",
-     "service": "Door",
-     "gives": "code"
-    },
-    {
      "id": "mail",
      "service": "Mail",
      "gives": "receipt"
@@ -287,6 +282,11 @@
      "id": "club",
      "service": "Club",
      "gives": "points"
+    },
+    {
+     "id": "door",
+     "service": "Door",
+     "gives": "code"
     },
     {
      "id": "stats",
@@ -308,16 +308,16 @@
     ],
     "items": [
      {
-      "id": "door",
-      "label": "Door: code"
-     },
-     {
       "id": "mail",
       "label": "Mail: receipt"
      },
      {
       "id": "club",
       "label": "Club: points"
+     },
+     {
+      "id": "door",
+      "label": "Door: code"
      },
      {
       "id": "stats",
@@ -344,6 +344,11 @@
    ],
    "calls": [
     {
+     "id": "audit",
+     "service": "Audit",
+     "gives": "record"
+    },
+    {
      "id": "pay",
      "service": "Pay",
      "gives": "approval"
@@ -352,11 +357,6 @@
      "id": "mail",
      "service": "Mail",
      "gives": "receipt"
-    },
-    {
-     "id": "audit",
-     "service": "Audit",
-     "gives": "record"
     },
     {
      "id": "club",
@@ -374,16 +374,16 @@
     ],
     "items": [
      {
+      "id": "audit",
+      "label": "Audit: record"
+     },
+     {
       "id": "pay",
       "label": "Pay: approval"
      },
      {
       "id": "mail",
       "label": "Mail: receipt"
-     },
-     {
-      "id": "audit",
-      "label": "Audit: record"
      },
      {
       "id": "club",
@@ -401,24 +401,24 @@
    ],
    "ask": "Sort each call: wait for it, or send a message.",
    "shows": [
-    "transfer",
+    "date",
     "total"
    ],
    "calls": [
     {
-     "id": "bank",
-     "service": "Bank",
-     "gives": "transfer"
+     "id": "mail",
+     "service": "Mail",
+     "gives": "receipt"
+    },
+    {
+     "id": "ship",
+     "service": "Ship",
+     "gives": "date"
     },
     {
      "id": "tax",
      "service": "Tax",
      "gives": "total"
-    },
-    {
-     "id": "mail",
-     "service": "Mail",
-     "gives": "receipt"
     },
     {
      "id": "search",
@@ -430,21 +430,21 @@
     "facts": [
      {
       "label": "The reply shows",
-      "value": "transfer, total"
+      "value": "date, total"
      }
     ],
     "items": [
      {
-      "id": "bank",
-      "label": "Bank: transfer"
+      "id": "mail",
+      "label": "Mail: receipt"
+     },
+     {
+      "id": "ship",
+      "label": "Ship: date"
      },
      {
       "id": "tax",
       "label": "Tax: total"
-     },
-     {
-      "id": "mail",
-      "label": "Mail: receipt"
      },
      {
       "id": "search",
@@ -469,6 +469,11 @@
    ],
    "calls": [
     {
+     "id": "stats",
+     "service": "Stats",
+     "gives": "count"
+    },
+    {
      "id": "price",
      "service": "Price",
      "gives": "quote"
@@ -479,6 +484,11 @@
      "gives": "total"
     },
     {
+     "id": "club",
+     "service": "Club",
+     "gives": "points"
+    },
+    {
      "id": "pay",
      "service": "Pay",
      "gives": "approval"
@@ -487,16 +497,6 @@
      "id": "seats",
      "service": "Seats",
      "gives": "seat"
-    },
-    {
-     "id": "stats",
-     "service": "Stats",
-     "gives": "count"
-    },
-    {
-     "id": "club",
-     "service": "Club",
-     "gives": "points"
     }
    ],
    "board": {
@@ -508,6 +508,10 @@
     ],
     "items": [
      {
+      "id": "stats",
+      "label": "Stats: count"
+     },
+     {
       "id": "price",
       "label": "Price: quote"
      },
@@ -516,20 +520,16 @@
       "label": "Tax: total"
      },
      {
+      "id": "club",
+      "label": "Club: points"
+     },
+     {
       "id": "pay",
       "label": "Pay: approval"
      },
      {
       "id": "seats",
       "label": "Seats: seat"
-     },
-     {
-      "id": "stats",
-      "label": "Stats: count"
-     },
-     {
-      "id": "club",
-      "label": "Club: points"
      }
     ]
    }

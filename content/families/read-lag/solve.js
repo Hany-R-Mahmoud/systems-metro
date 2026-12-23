@@ -1,4 +1,4 @@
-const ASK = 'Set the free seats each store shows at the read.';
+const ASK = 'Set the free lockers each store shows at the read.';
 
 function mulberry32(a) {
   return () => {

@@ -1,4 +1,4 @@
-const ASK = 'Rebuild the count: give its value after each event you replay.';
+const ASK = 'Count the free lockers: give the number after each event you replay.';
 
 function mulberry32(a) {
   return () => {
