@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play check page</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/systems-metro/game/styles/tokens.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--tile); color: var(--ink); font-family: var(--font-ui); }
+  header { height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 3px solid var(--ink); }
+  header strong { white-space: nowrap; }
+  header output { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 13px var(--font-mono); }
+  #host { height: calc(100vh - 56px); box-sizing: border-box; padding: 12px 16px 16px; }
+</style>
+</head>
+<body>
+<header><strong id="title">Check</strong><output data-test="result"></output></header>
+<main id="host"></main>
+<script type="module">
+  import { judge, expectedFor, plain } from '/systems-metro/game/src/play/answer.js';
+
+  const query = new URLSearchParams(location.search);
+  const t = query.get('t') ?? 'dummy';
+  const f = query.get('f') ?? 'dummy';
+  const out = document.querySelector('[data-test="result"]');
+  const name = /^[a-z0-9-]+$/;
+
+  const json = async (url) => {
+    const res = await fetch(url);
+    return res.ok ? res.json() : null;
+  };
+  const css = async (href) => {
+    if (!(await fetch(href, { method: 'HEAD' })).ok) return;
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+    await new Promise((done) => { link.onload = done; document.head.append(link); });
+  };
+
+  try {
+    if (!name.test(t) || !name.test(f)) throw new Error('bad t or f');
+    const file = await json(`/tests/b/views/${f}.json`);
+    if (!file) throw new Error(`no tests/b/views/${f}.json`);
+    // a gold family reads the package data; a made one carries `cases` and `expected` in its view file
+    const cases = file.cases ?? (await json(`/data/cases/${f}.json`)).cases;
+    const answers = file.expected ?? (await json(`/data/expected/${f}.json`)).answers;
+    const c = query.has('c') ? cases.find((x) => x.id === query.get('c')) : cases[0];
+    if (!c) throw new Error(`no case ${query.get('c')}`);
+    const module = { solve: (x) => { const { id, ...rest } = answers.find((a) => a.id === x.id); return rest; } };
+    const src = '/systems-metro/game/src';
+    const dir = t === 'dummy' ? '/tests/b/dummy' : `${src}/play/${t}`;
+    for (const href of [`${src}/board/board.css`, `${src}/play/play.css`, `${dir}/${t}.css`]) await css(href);
+    const { mount } = await import(`${dir}/index.js`);
+    const host = document.getElementById('host');
+    const family = { family: f, template: file.template, view: file.view };
+    const dev = {
+      submits: [],
+      verdict: null,
+      shell: [...document.body.children],
+      expected: plain(expectedFor(family, c, module.solve(c))),
+    };
+    dev.handle = mount(host, {
+      family,
+      view: file.view,
+      case: c,
+      onSubmit(answer) {
+        dev.submits.push(structuredClone(answer));
+        dev.verdict = judge({ family, module, case: c, answer });
+        out.textContent = `${dev.verdict.correct ? 'correct' : 'wrong'} ${JSON.stringify(answer)}`;
+        dev.handle.reveal(dev.verdict.expected);
+      },
+    });
+    window.__dev = dev;
+    document.getElementById('title').textContent = `${t} ${c.id}`;
+  } catch (err) {
+    out.textContent = `error ${err.message}`;
+    console.error(err);
+  }
+</script>
+</body>
+</html>
