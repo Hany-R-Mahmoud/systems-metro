@@ -47,6 +47,8 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
+- Owner images arrived (main 9307bf3): D-1 closed. Running: a-art (`.worktrees/a-shell-art`, branch `a/art`, port 4316): icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
+- `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
 - a-core is merged (921adf4): 49 of 49 unit checks, spec-check lint and the assets check pass, no retired-theme words left.
 - Running: a-core2 (`.worktrees/a-shell-core`, branch `a/core`): amendment 4 in the shell, the card diagram, and the screens not yet tried.
 - Then the style gate. It needs lead B's `mark` template and lead D's L04-S05 on `main`; until then the play screen can only show the stub or `rush-hour`.
