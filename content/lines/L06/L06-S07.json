@@ -5,7 +5,7 @@
    "CAP and PACELC name what a replicated store gives up, both when the network splits and when it is healthy.",
    "While copies cannot reach each other, the store must lose some availability or some consistency.",
    "Some stores need more than half the copies. After a split, only a side that large keeps serving.",
-   "A store that favours answering replies on both sides of a split, so some answers can be out of date.",
+   "A store that puts answering first replies on both sides of a split, so some answers can be out of date.",
    "With no split, waiting for other copies keeps them in step but adds delay. Replying first leaves them behind."
   ],
   "diagram": {

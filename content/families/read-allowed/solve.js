@@ -1,6 +1,6 @@
 const ASK = 'For each promise, tap every result the read may return.';
 const BASE = ['strong', 'eventual', 'prefix', 'bounded'];
-const NAMES = [['Seats', '$'], ['Stock', '$'], ['Home', 'Away'], ['Cars', 'Bikes'], ['Gold', 'Iron']];
+const NAMES = [['Seats', '$'], ['Stock', '$'], ['Cups', 'Pens'], ['Cars', 'Bikes'], ['Gold', 'Iron']];
 const rulesFor = (models) => (models.includes('own') ? ['K626', 'K627', 'K628', 'K610', 'K612'] : ['K626', 'K627', 'K628']);
 
 function mulberry32(a) {
@@ -92,7 +92,7 @@ export function generate(seed, tag = 'read-allowed', level = 0) {
     const board = {
       start: `${start.a} · ${start.b}`,
       writes: writes.map((w) => ({ label: w.value, sub: `#${w.n}, ${w.minutesAgo} min ago` })),
-      reader: level ? [{ label: 'This reader', value: `made write #${ownWrites[0]}, has seen #${seenWrites[0]}` }] : [],
+      reader: level ? [{ label: 'This reader', value: `made write #${ownWrites[0]}; an earlier read showed #${seenWrites[0]} (not always the ones before it)` }] : [],
     };
     return { id: `read-allowed-seed-${seed}`, tag, rules: rulesFor(models), ask: ASK, ...c, items, board };
   }

@@ -8,7 +8,7 @@
   "facts": { "$concat": [
    [
     { "label": "At the start", "value": "$.board.start" },
-    { "label": "A read reflects", "value": "any set of writes, or none; newest per key" },
+    { "label": "Each key shows", "value": "its newest write that the read includes, else the start value" },
     { "label": "Bounded means", "value": "writes over {$.bound} min old must show" }
    ],
    "$.board.reader"

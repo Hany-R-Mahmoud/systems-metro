@@ -4,7 +4,7 @@
   "points": [
    "Consistent hashing spreads keys over nodes so that adding or removing one moves only some of them.",
    "Nodes and keys sit on one ring of numbers, where the highest is followed by the lowest.",
-   "A key belongs to the first node met going clockwise from the key."
+   "From a key's spot, move clockwise: the node you reach first owns that key."
   ],
   "diagram": {
    "nodes": [

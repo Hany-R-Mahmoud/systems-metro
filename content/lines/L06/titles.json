@@ -1,6 +1,10 @@
 {
+ "L06-S05": {
+  "title": "Consistent hashing",
+  "goal": "Place keys on a ring and see what moves when a node joins or leaves."
+ },
  "L06-S08": {
   "title": "Consistency models",
-  "goal": "Mark which results each guarantee lets a reader see, from strong to eventual."
+  "goal": "Mark which results each guarantee lets a reader see."
  }
 }

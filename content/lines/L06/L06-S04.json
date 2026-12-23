@@ -5,7 +5,7 @@
    "Sharding splits the data so that each shard stores and serves only part of the keys.",
    "By range: each shard owns a stretch of keys, so neighbours stay together and a span can need few shards.",
    "By hash: a hash of the key picks the shard, which tends to scatter neighbouring keys.",
-   "A query for one exact key can go to one shard. Under hashing, a query for a span of keys is sent to every shard."
+   "A query for one exact key can go to one shard. Under hashing, a span's keys can be anywhere, so here every shard is asked."
   ],
   "diagram": {
    "nodes": [

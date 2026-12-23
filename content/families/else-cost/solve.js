@@ -1,4 +1,4 @@
-const ASK = 'No fault now. Set the time to OK, and say if a copy may still be behind.';
+const ASK = 'No fault now. Set the time to OK, and say if a copy may not show the change yet.';
 const RULES = ['K621', 'K625'];
 
 function mulberry32(a) {

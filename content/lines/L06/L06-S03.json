@@ -2,7 +2,7 @@
  "id": "L06-S03",
  "card": {
   "points": [
-   "Followers can take reads off the leader, but a new write reaches them only after a delay.",
+   "A follower receives each change after a delay, so a read from it can miss a new write for a while.",
    "For a short while, the leader and a follower can answer the same question differently.",
    "Read your writes is the promise that your own changes are there when you next look.",
    "A follower applies changes in the leader's order, so its log position shows which writes it holds.",

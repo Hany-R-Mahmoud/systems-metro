@@ -3,7 +3,7 @@
  "card": {
   "points": [
    "With N copies, you choose how many must reply before a write (W) or a read (R) counts as done.",
-   "A write is sent to every copy. W only says how many replies to wait for.",
+   "Whatever W is, the write is sent to every copy; W is just the number of answers needed to call it done.",
    "If R + W is more than N, a read hears from at least one copy that took the latest successful write.",
    "An operation is only as fast as the slowest reply it has to wait for.",
    "A higher count can cost time, and the operation fails when too few copies can reply."

@@ -11,7 +11,7 @@
    { "label": "Must survive", "value": { "$pick": "$.spare", "from": { "0": "no failed machine", "1": "1 machine failing", "2": "2 machines failing" } } },
    { "label": "During change", "value": { "$pick": "$.noStop", "from": { "true": "no stop allowed", "false": "a stop is fine" } } },
    { "label": "A swap", "value": "stops the service; growing doesn't" },
-   { "label": "Logins", "value": { "$pick": "$.sessionInMemory", "from": { "true": "kept in memory: 1 machine only", "false": "any server serves" } } }
+   { "label": "Logins", "value": { "$pick": "$.sessionInMemory", "from": { "true": "kept in one server's memory", "false": "any server serves" } } }
   ],
   "items": { "$each": "$.board.plans", "item": { "id": "$item.id", "label": "$item.label", "piece": "service" } },
   "expect": "$solved.answer"
