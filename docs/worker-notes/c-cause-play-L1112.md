@@ -64,3 +64,28 @@ None.
 - The second steps of L11-S02 and L11-S03 (`crack-cost`, `revoke-window`): ask screen only, not cause steps.
 - Keyboard only, reduced motion in the real game, the "Step" and "Skip" buttons, sizes other than the two.
 - At 1280x800 the ask screen was not judged separately from the replay and ruling screens.
+
+## After the fixes (merge `0ee1c1f`)
+Seen on `tests/b/page.html?real=1` at 390x844 and 1280x800: `warm-cause-07` (0, then 3), `warm-cause-06` (no cold start allowed; 10, then 2), `revoke-cause-01` (120, then 12), `warm-or-cold` case `plain` (board only). The card was seen in the real game with the source `L11-S03.json` served in place of the built one.
+
+| # | Point | Now |
+| --- | --- | --- |
+| 1 | L11-S03 refresh token never explained | fixed: the new card point reads well and fits at both sizes (at 390 it is on the second page, behind "More"). Rule K1118 read in source only |
+| 2 | L12-S08 "A copy that ends" | fixed |
+| 3 | L12-S08 "execution environment", "provisioned concurrency" | fixed, read in source only; K1232 keeps "(provisioned concurrency)" after the plain words |
+| 4 | L11-S02 "attacker" and "thief" | fixed, K1107 read in source only |
+| 5 | L11-S02 "all accounts" with "Accounts 1" | left |
+| 6 | L11-S02 "min" alone on the longest replay line | left (not looked at again) |
+| 7 | L11-S03 replay limit without unit | fixed: "over 20 min", "within 20 min" |
+| 8 | L12-S08 zero cold starts written several ways | better: fact and ruling note say "none allowed"; the ask says "no cold start", the replay "0 cold starts: within 0" |
+| 9 | L12-S08 last replay line has no verdict | fixed: over or within for both, tick or cross on Platform and Copies |
+| 10 | L12-S08 replay wording | better: the request is named; the badge still says "4 cold" |
+| 11 | Replay frames move fast | left |
+
+Replay lines were whole, and no tick or cross overlapped a badge, a count or a name. No page errors.
+
+New, both small:
+- Lead C, L12-S08 cause, 390: the fact label "A copy that finishes" wraps into a narrow column beside its two-line value. Whole, but awkward. The call step's shorter fact fits on one line.
+- Lead B, L11-S03 card diagram (not looked at before, so it may not come from the fixes): no link names at 1280; at 390 "ID or token" and "look up ID" show, "issues token" does not.
+
+Not seen: the ruling sheet with the new rule texts (needs built content).
