@@ -4,8 +4,8 @@
   height: 100%;
   overflow: auto; /* only needed under zoom or very short screens */
   display: grid;
-  grid-template: "label" auto "facts" auto "area" minmax(180px, 1fr) "part" auto "meters" auto "run" auto / minmax(0, 1fr);
-  gap: 6px;
+  grid-template: "top" auto "facts" auto "area" minmax(170px, 1fr) "part" auto "meters" auto "run" auto / minmax(0, 1fr);
+  gap: 4px;
   padding: 8px;
   background: var(--tile);
   color: var(--ink);
@@ -13,45 +13,41 @@
 }
 .bul-root * { box-sizing: border-box; }
 .bul-root p, .bul-root dl, .bul-root dd, .bul-root ul { margin: 0; padding: 0; }
-.bul-label { grid-area: label; justify-self: start; padding: 2px 8px !important; border: 2px solid var(--ink); border-radius: 6px; font-size: 13px; font-weight: 700; }
-.bul-facts { grid-area: facts; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-content: start; }
-.bul-fact { background: var(--pale); border-radius: 6px; padding: 2px 8px; }
-.bul-fact dt { font-size: 12px; }
-.bul-fact dd { font-size: 14px; font-weight: 700; }
+.bul-top { grid-area: top; display: grid; gap: 3px; justify-items: start; }
+.bul-label { padding: 1px 8px !important; border: 2px solid var(--ink); border-radius: 6px; font-size: 12px; font-weight: 700; }
+.bul-ask { font-size: 14px; font-weight: 700; }
+.bul-facts { grid-area: facts; display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
+.bul-fact { display: flex; flex-wrap: wrap; column-gap: 4px; background: var(--pale); border-radius: 6px; padding: 1px 8px; font-size: 13px; }
+.bul-fact dd { font-weight: 700; }
 
-.bul-area { grid-area: area; position: relative; min-height: 0; overflow: hidden; }
-.bul-svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
-.bul-link { stroke: var(--concrete); stroke-width: 4; }
-.bul-node { cursor: pointer; outline: none; }
-.bul-node rect { fill: var(--tile); stroke: var(--ink); stroke-width: 2; }
-.bul-node text { fill: var(--ink); text-anchor: middle; }
-.bul-title { font-size: 13px; font-weight: 700; }
-.bul-value { font-size: 17px; font-weight: 700; }
-.bul-note { font-size: 11px; }
-.bul-fixed { cursor: default; }
-.bul-fixed rect { fill: var(--pale); }
-.bul-empty rect { stroke-dasharray: 7 5; fill: var(--pale); }
-.bul-selected rect { stroke-width: 5; }
-.bul-node:focus-visible rect { stroke: var(--line-01); stroke-width: 5; }
-.bul-locked .bul-node { cursor: default; }
+.bul-area { grid-area: area; position: relative; min-height: 0; }
+.bul-area > .sm-board { position: absolute; inset: 0; min-height: 0; touch-action: manipulation; }
+.bul-locked .bul-area button.sm-board-node { cursor: default; }
+/* small nodes: whole words on each line, and the copy count in the corner, clear of the name */
+.bul-area > .sm-board.is-small .sm-board-node { font-size: 11px; padding-inline: 0; }
+.bul-area .sm-board-count { top: -9px; }
+.bul-area .sm-board-texts { z-index: 1; } /* a selected node's ring must not cut a link name */
 
-.bul-stepper { position: absolute; display: flex; gap: 8px; }
-.bul-info { grid-area: part; min-height: 30px; font-size: 12px; line-height: 15px; }
-.bul-info[hidden] { display: none; }
+.bul-stepper { position: absolute; z-index: 2; display: flex; gap: 8px; }
+.bul-stepper.is-docked { position: static; }
 .bul-stepper[hidden] { display: none; }
+/* The dock keeps its room when empty, so moving the controls never resizes the diagram. */
+.bul-info { grid-area: part; display: flex; align-items: center; gap: 6px; min-height: 45px; }
+.bul-about { flex: 1; min-width: 0; font-size: 12px; line-height: 15px; }
+.bul-dock { flex: none; width: 104px; height: 44px; }
 .bul-step, .bul-run { font: inherit; font-weight: 700; border: 2px solid var(--ink); border-radius: 10px; cursor: pointer; touch-action: manipulation; }
 .bul-step { width: 48px; height: 44px; font-size: 24px; line-height: 1; background: var(--ink); color: var(--tile); }
 .bul-root [aria-disabled="true"].bul-step, .bul-root [aria-disabled="true"].bul-run { background: var(--pale); color: var(--ink); border-style: dashed; cursor: default; }
 .bul-step:focus-visible, .bul-run:focus-visible { outline: 3px solid var(--line-01); outline-offset: 2px; }
 
-.bul-meters { grid-area: meters; list-style: none; display: grid; gap: 4px; align-content: start; }
-.bul-meter { display: flex; flex-wrap: wrap; column-gap: 6px; align-items: center; padding: 2px 8px; border: 2px solid var(--line-09); border-radius: 6px; }
+.bul-meters { grid-area: meters; list-style: none; display: grid; gap: 3px; align-content: start; }
+.bul-meter { display: flex; flex-wrap: wrap; column-gap: 6px; align-items: center; padding: 1px 8px; border: 2px solid var(--line-09); border-radius: 6px; }
 .bul-meter.bul-ok { border-color: var(--line-03); }
 .bul-revealed .bul-meter { border-width: 4px; padding-block: 0; }
 /* Shape carries the state as well as colour: triangle for not met, circle for met. */
 .bul-mark { width: 14px; height: 13px; background: var(--line-09); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .bul-ok .bul-mark { height: 14px; background: var(--line-03); clip-path: circle(50%); }
-.bul-name { font-size: 14px; font-weight: 700; }
+.bul-name { font-size: 13px; font-weight: 700; }
 .bul-state { order: 1; margin-left: auto; font-size: 13px; }
 .bul-numbers { font-size: 12px; overflow-wrap: anywhere; }
 
@@ -60,11 +56,10 @@
 
 @container (min-width: 800px) {
   .bul-root {
-    grid-template: "label label" auto "facts meters" auto "area meters" minmax(0, 1fr) "part run" auto / minmax(0, 1fr) 360px;
+    grid-template: "top top" auto "facts meters" auto "area meters" minmax(0, 1fr) "part run" auto / minmax(0, 1fr) 360px;
     column-gap: 20px;
     padding: 16px 24px;
   }
-  .bul-facts { grid-template-columns: repeat(4, 1fr); }
   .bul-meters { gap: 8px; }
   .bul-meter { padding: 8px 10px; }
 }
