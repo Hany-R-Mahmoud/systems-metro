@@ -1,0 +1,10 @@
+{
+  "L03-S04": {
+    "title": "Hashing and sticky sessions",
+    "goal": "Keep a client on one server with a cookie or a hash, and see when that breaks."
+  },
+  "L03-S08": {
+    "title": "CDN edge",
+    "goal": "Follow a request to the lowest-delay edge and back, via the origin on a miss."
+  }
+}
