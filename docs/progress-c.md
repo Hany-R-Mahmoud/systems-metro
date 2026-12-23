@@ -36,11 +36,10 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- On `main`: specs C1 to C3, lines 11 and 12, their three cause steps, and `judge` notes (what the answer caused) in all three.
-- Ready on `lead/c-sim`: K1123 cites RFC 9846; browser reruns after lead B's update (`docs/reviews/rerun-L11-L12.md`: 664 screens, nothing blocks play; `docs/worker-notes/c-play.md`: 536 case screens, 0 faults); the 12 cause steps of lines 2, 3, 5, 6, 7 and 8 played (`docs/worker-notes/c-cause-play.md`: nothing blocks play).
-- Running: L11-S02, L11-S03 and L12-S08 played in the real game, with the new ruling sentences and the longest thief time on a phone (branch `c/play-L1112`).
-- Then: the 8 cause steps of lines 9 and 10, when the dispatcher says they are on `main` (brief `docs/briefs/c-cause-play.md`).
-- Known, not lead C's files: the points for lead B in the shared note `c-sim-interfaces.md`.
+- On `main`: specs C1 to C3, lines 11 and 12 with their three cause steps, the browser reruns, and the findings from playing 12 cause steps.
+- Ready on `lead/c-sim`, `MERGE READY` sent: findings from the 8 cause steps of lines 9 and 10, a sample of the ruling sentences, and lead C's own three (`docs/worker-notes/c-cause-play.md`, `c-cause-play-L1112.md`); plainer words in L11-S03 and L12-S08 and in rules K1107, K1118, K1227 and K1232.
+- Not seen on a screen: the ruling with those four rule texts, and the last label change in `warm-or-cold-cause` ("After a request"). They need the content built on `main`.
+- Known, not lead C's files: the points for lead B in the shared note `c-sim-interfaces.md`, and the lists per lead in `c-cause-play.md`.
 - Update the K1130 link when draft-ietf-httpbis-rfc6265bis is published as an RFC.
 - Not checked: real finger drags, a screen reader, Safari, Firefox.
-- Last: the final note, ending `DONE: C`.
+- Last: the final note, ending `DONE: C`, once this is merged.
