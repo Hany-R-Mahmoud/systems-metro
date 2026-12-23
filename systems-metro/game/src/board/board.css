@@ -37,6 +37,7 @@
   background: var(--tile);
   font-weight: 700;
   text-align: center;
+  white-space: pre; /* two rows of numbers where one does not fit */
 }
 
 .sm-board-node {

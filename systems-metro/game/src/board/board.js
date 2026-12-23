@@ -7,6 +7,8 @@ const MARKS = { right: 'M3 9l4 4 8-9', wrong: 'M4 4l10 10M14 4L4 14' };
 const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
 const blank = () => ({ slots: {}, links: [], selected: [], token: null, path: [], marks: {}, badges: {}, load: {}, off: [], lost: {}, counts: {}, names: {}, locked: false });
 const CUT = 44; // side of a Remove button
+const TIE = 13; // a Remove button this far from every other link reads as its own link's
+const AT = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9]; // where on a link to try a badge or a button
 let boards = 0;
 let ruler; // made at first use: node checks import this file without a page
 
@@ -80,24 +82,46 @@ function beforeHeads(points, room) {
   return [...kept, [end.x, end.y]];
 }
 
+// points every 2 px along a link, to ask how near a spot is to it
+function trail(points) {
+  const long = points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - points[i][0], p[1] - points[i][1]), 0);
+  const n = Math.max(1, Math.ceil(long / 2));
+  return Array.from({ length: n + 1 }, (_, i) => along(points, i / n));
+}
+const gapTo = (dots, { x, y }) => dots.reduce((min, q) => Math.min(min, Math.hypot(q.x - x, q.y - y)), Infinity);
+
 // A Remove button never covers a node or another one: on its link if there is room, else the free spot nearest to it.
-function cutSpot(result, on, spots, width, height) {
+// It takes a part of its link that no other link passes near, leaning away from a twin if it has to.
+function cutSpot(result, on, others, spots, width, height) {
   const r = CUT / 2;
   const free = ({ x, y }) => x >= r && y >= r && x <= width - r && y <= height - r
     && !Object.values(result.nodes).some((n) => Math.abs(x - n.x) < result.nodeSize / 2 + r && Math.abs(y - n.y) < result.nodeHeight / 2 + r)
     && !spots.some((q) => Math.abs(x - q.x) < CUT && Math.abs(y - q.y) < CUT);
-  const onLink = on.find(free);
-  if (onLink) return { x: onLink.x, y: onLink.y, from: onLink };
-  let best = null;
-  for (let y = r; y <= height - r; y += 4) {
-    for (let x = r; x <= width - r; x += 4) {
-      for (const from of on) {
-        const far = Math.hypot(from.x - x, from.y - y);
-        if ((!best || far < best.far) && free({ x, y })) best = { x, y, from, far };
-      }
+  const tied = (p) => free(p) && gapTo(others, p) >= TIE;
+  for (const lean of [0, 6, -6]) {
+    for (const from of on) {
+      const spot = { x: from.x - from.dy * lean, y: from.y + from.dx * lean };
+      if (tied(spot)) return { ...spot, from };
     }
   }
-  return best;
+  // the nearest spot off the link that passes `ok`, with the point of the link it hangs from
+  const search = (froms, ok) => {
+    let best = null;
+    for (let y = r; y <= height - r; y += 4) {
+      for (let x = r; x <= width - r; x += 4) {
+        for (const from of froms) {
+          const far = Math.hypot(from.x - x, from.y - y);
+          if ((!best || far < best.far) && ok({ x, y })) best = { x, y, from, far };
+        }
+      }
+    }
+    return best;
+  };
+  // no room on a part of its own (a crossing): beside it, with the thin line from such a part
+  const aside = search(on.filter((p) => gapTo(others, p) >= TIE), tied);
+  if (aside && aside.far <= 60) return aside;
+  const onLink = on.find(free);
+  return onLink ? { x: onLink.x, y: onLink.y, from: onLink } : search(on, free);
 }
 
 // A static board is as tall as its drawing: moves everything up and returns that height.
@@ -307,7 +331,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     });
   }
 
-  function drawPath(result) {
+  function drawPath(result, width, height) {
     const steps = new Map(); // link → step numbers, so a walk there and back shares one pill
     for (let i = 1; i < state.path.length; i++) {
       const [a, b] = [state.path[i - 1], state.path[i]];
@@ -328,27 +352,60 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
         return [box(tip[0], tip[1], 26, 26)];
       }),
     ];
+    const shown = result.links.filter((l) => !l.drawn || drawn(l) || steps.has(l));
+    const trails = new Map(shown.map((l) => [l, trail(l.points)]));
     for (const [link, numbers] of steps) {
       const oneWay = !link.drawn && data.links[result.links.indexOf(link)].oneWay;
       const walk = line(link.drawn ? link.points : beforeHeads(link.points, oneWay ? 19 : 13));
       shape('path', { class: 'sm-board-edge is-walk', d: walk }, wires);
       shape('path', { class: 'sm-board-walk', d: walk }, wires);
-      const width = numbers.join(' ').length * 7 + 11;
-      const free = (p) => !taken.some((q) => Math.abs(p.x - q.x) * 2 < q.w + width && Math.abs(p.y - q.y) * 2 < q.h + 17);
-      const on = [0.5, 0.3, 0.7, 0.15, 0.85].map((t) => along(link.points, t));
-      // a short link with a label has no free part: the pill goes beside it
-      const beside = [1, -1, 2, -2].flatMap((side) => on.slice(0, 3).map((p) => ({ x: p.x - p.dy * side * 18, y: p.y + p.dx * side * 18 })));
-      const spot = [...on, ...beside].find(free) ?? on[0];
-      taken.push(box(spot.x, spot.y, width, 17));
+      const others = shown.filter((l) => l !== link).flatMap((l) => trails.get(l));
+      // one row of numbers, or more where the gap is narrower than the row
+      const rows = [...new Set([1, 2, 3, 4].map((r) => Math.ceil(numbers.length / r)))].map((per) => {
+        const lines = [];
+        for (let i = 0; i < numbers.length; i += per) lines.push(numbers.slice(i, i + per).join(' '));
+        return { text: lines.join('\n'), w: Math.max(...lines.map((x) => x.length)) * 7 + 11, h: 2 + 15 * lines.length };
+      });
+      const spotsFor = ({ w, h }) => {
+        const on = AT.map((t) => along(link.points, t));
+        // no free part on the link: the pill goes beside it
+        const beside = [1, -1, 1.6, -1.6].flatMap((side) => on.slice(0, 5).map((p) => {
+          const reach = side * (Math.abs(p.dy) * (w / 2 + 3) + Math.abs(p.dx) * (h / 2 + 3));
+          return { x: p.x - p.dy * reach, y: p.y + p.dx * reach, off: Math.abs(reach) };
+        }));
+        return [...on, ...beside];
+      };
+      const fits = ({ x, y }, { w, h }) => x - w / 2 >= 0 && x + w / 2 <= width && y - h / 2 >= 0 && y + h / 2 <= height
+        && !taken.some((q) => Math.abs(x - q.x) * 2 < q.w + w && Math.abs(y - q.y) * 2 < q.h + h);
+      // its own line only: no other link runs under the pill, and one set beside is nearer its own than any other
+      const own = (p, { w, h }) => !others.some((q) => Math.abs(q.x - p.x) <= w / 2 + 1 && Math.abs(q.y - p.y) <= h / 2 + 1)
+        && (p.off === undefined || gapTo(others, p) > p.off);
+      let best = null;
+      for (const test of [(p, r) => fits(p, r) && own(p, r), fits]) {
+        for (const row of rows) {
+          const spot = spotsFor(row).find((p) => test(p, row));
+          if (spot) { best = { ...spot, ...row }; break; }
+        }
+        if (best) break;
+      }
+      // shortcut: with no free spot at all the pill sits on the middle of its link, held inside the board.
+      if (!best) {
+        const mid = along(link.points, 0.5);
+        const row = rows.at(-1);
+        best = { ...row, x: Math.min(width - row.w / 2, Math.max(row.w / 2, mid.x)), y: Math.min(height - row.h / 2, Math.max(row.h / 2, mid.y)) };
+      }
+      taken.push(box(best.x, best.y, best.w, best.h));
       const pill = html('span', 'sm-board-step', texts);
-      pill.textContent = numbers.join(' ');
-      place(pill, spot.x, spot.y);
+      pill.textContent = best.text;
+      place(pill, best.x, best.y);
     }
   }
 
   function drawCuts(result, width, height) {
     const wanted = new Set();
     const spots = [];
+    const shown = result.links.filter((l) => !l.drawn || drawn(l));
+    const trails = new Map(onLink ? shown.map((l) => [l, trail(l.points)]) : []);
     for (const link of onLink && state.interactive !== false ? result.links : []) {
       if (!link.drawn || !drawn(link)) continue;
       const { from, to } = link;
@@ -364,15 +421,15 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
         cuts.set(key, button);
       }
       button.setAttribute('aria-label', say('board.remove', { from: name(from), to: name(to) }));
-      const on = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].map((t) => along(link.points, t));
-      const spot = cutSpot(result, on, spots, width, height);
+      const on = AT.map((t) => along(link.points, t));
+      const spot = cutSpot(result, on, shown.filter((l) => l !== link).flatMap((l) => trails.get(l)), spots, width, height);
       // shortcut: a box with no free 44 px leaves the link without a button (Backspace in `connect` still removes).
       button.hidden = !spot;
       if (!spot) continue;
       spots.push(spot);
       place(button, spot.x, spot.y);
       // off its link: a thin line says which one it removes
-      if (Math.hypot(spot.x - spot.from.x, spot.y - spot.from.y) > 4) {
+      if (Math.hypot(spot.x - spot.from.x, spot.y - spot.from.y) > 7) {
         shape('path', { class: 'sm-board-leader', d: line([[spot.x, spot.y], [spot.from.x, spot.from.y]]) }, wires);
       }
     }
@@ -475,7 +532,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     wires.setAttribute('viewBox', `0 0 ${width} ${height}`);
     drawZones(result);
     drawLinks(result);
-    drawPath(result);
+    drawPath(result, width, height);
     drawCuts(result, width, height);
 
     const at = result.nodes[state.token];

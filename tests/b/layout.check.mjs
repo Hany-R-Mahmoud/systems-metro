@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { layout, normalise } from '../../systems-metro/game/src/board/layout.js';
+import { along, layout, normalise } from '../../systems-metro/game/src/board/layout.js';
+import { bindView } from '../../systems-metro/game/src/play/answer.js';
 
 const n = (id, piece, label, extra) => ({ id, piece, label, ...extra });
 const l = (from, to, label, extra) => ({ from, to, ...(label && { label }), ...extra });
@@ -108,6 +110,28 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   test('nine unlinked nodes and a star of nine still fit', () => {
     checkBox({ nodes: DIAGRAMS.nine.nodes }, 358, 360);
     checkBox({ nodes: DIAGRAMS.nine.nodes, links: DIAGRAMS.nine.nodes.slice(1).map((x) => l('c', x.id)) }, 358, 360);
+  });
+
+  test('a link stays 10 px from a box that is not its own', () => {
+    const json = (path) => JSON.parse(readFileSync(new URL(`../../content/families/${path}`, import.meta.url), 'utf8'));
+    for (const f of ['saga-walk', 'outbox-reach', 'rush-complete', 'wait-time']) {
+      const family = json(`${f}/family.json`);
+      for (const c of json(`${f}/cases.json`).cases) {
+        for (const [width, height] of [[390, 400], [358, 420], [650, 420]]) {
+          const out = layout(bindView(family, c).diagram, { width, height });
+          for (const link of out.links) {
+            for (let t = 0; t <= 1; t += 0.005) {
+              const p = along(link.points, t);
+              for (const [id, node] of Object.entries(out.nodes)) {
+                if (id === link.from || id === link.to) continue;
+                const gap = Math.hypot(Math.max(0, Math.abs(p.x - node.x) - out.nodeSize / 2), Math.max(0, Math.abs(p.y - node.y) - out.nodeHeight / 2));
+                assert.ok(gap >= 9.5, `${c.id} ${width}x${height}: ${link.from}>${link.to} passes ${gap.toFixed(1)} px from ${id}`);
+              }
+            }
+          }
+        }
+      }
+    }
   });
 
   test('a bad diagram throws with the path', () => {

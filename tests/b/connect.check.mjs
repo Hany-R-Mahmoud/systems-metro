@@ -234,3 +234,44 @@ test('refusals and taking back', async () => {
     assert.equal(await page.locator('.sm-board-cut, button.sm-board-node').count(), 0, 'locked');
   } finally { await dev.close(); }
 });
+
+// Real family: each remove button has only its own link under it, also with a link each way and a shared trunk.
+test('a remove button belongs to one link by sight', async () => {
+  const answers = [
+    [['users', 'billing'], ['billing', 'users'], ['mail', 'users'], ['mail', 'billing'], ['users', 'mail']],
+    [['mail', 'users-db'], ['mail', 'billing-db'], ['users', 'mail-db'], ['users', 'billing'], ['users', 'billing-db']],
+  ];
+  for (const viewport of [SIZES.phone, { width: 358, height: 620 }]) {
+    const dev = await open('connect-nine', 'phone');
+    try {
+      const { page } = dev;
+      await page.setViewportSize(viewport);
+      await page.goto(new URL('page.html?real=1&t=connect&f=store-links&c=sl-07', page.url()).href);
+      await page.waitForFunction(() => window.__dev?.handle);
+      for (const answer of answers) {
+        await setAnswer(page, answer);
+        const faults = await page.evaluate(() => {
+          const board = document.querySelector('#host .sm-board');
+          const frame = board.getBoundingClientRect();
+          const wires = [...board.querySelectorAll('path.sm-board-link.is-drawn')];
+          const cuts = [...board.querySelectorAll('button.sm-board-cut')].map((el) => [el.dataset.key, el.getBoundingClientRect()]);
+          return cuts.flatMap(([name, r], i) => {
+            const x = r.x + r.width / 2 - frame.x;
+            const y = r.y + r.height / 2 - frame.y;
+            const under = wires.filter((path) => {
+              for (let at = 0; at <= path.getTotalLength(); at += 2) {
+                const p = path.getPointAtLength(at);
+                if (Math.hypot(p.x - x, p.y - y) < 11) return true;
+              }
+              return false;
+            });
+            const out = under.length > 1 ? [`${name} over ${under.length} lines`] : [];
+            if (cuts.slice(i + 1).some(([, s]) => r.left < s.right - 1 && r.right > s.left + 1 && r.top < s.bottom - 1 && r.bottom > s.top + 1)) out.push(`${name} on another button`);
+            return out;
+          });
+        });
+        assert.deepEqual(faults, [], `${viewport.width}`);
+      }
+    } finally { await dev.close(); }
+  }
+});

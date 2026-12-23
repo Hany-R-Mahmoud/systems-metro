@@ -186,3 +186,40 @@ for (const size of Object.keys(SIZES)) {
     assert.deepEqual(await walk(), ['browser']);
   }));
 }
+
+// Real family: every badge is inside the board, on no other badge, and only one line runs under it.
+test('badges on real walks are whole and each belongs to one line', async () => {
+  for (const viewport of [SIZES.phone, { width: 358, height: 620 }]) {
+    const dev = await openDev({ t: 'trace', f: 'trace-cache-read' });
+    try {
+      const { page } = dev;
+      await page.setViewportSize(viewport);
+      for (const [f, c] of [['code-flow', 'cf-code-used'], ['code-flow', 'cf-refresh-refused'], ['webhook-retry', 'webhook-retry-lost-then-down']]) {
+        await page.goto(new URL(`page.html?real=1&t=trace&f=${f}&c=${c}`, page.url()).href);
+        await page.waitForFunction(() => window.__dev?.handle);
+        const faults = await page.evaluate(() => {
+          window.__dev.handle.setAnswer(window.__dev.expected);
+          const board = document.querySelector('#host .sm-board');
+          const frame = board.getBoundingClientRect();
+          const wires = [...board.querySelectorAll('path.sm-board-link')];
+          const pills = [...board.querySelectorAll('.sm-board-step')].map((el) => [el.textContent, el.getBoundingClientRect()]);
+          return pills.flatMap(([name, r], i) => {
+            const out = [];
+            if (r.left < frame.left - 0.5 || r.right > frame.right + 0.5 || r.top < frame.top - 0.5 || r.bottom > frame.bottom + 0.5) out.push(`${name} cut off`);
+            if (pills.slice(i + 1).some(([, s]) => r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top)) out.push(`${name} on another badge`);
+            const under = wires.filter((path) => {
+              for (let at = 0; at <= path.getTotalLength(); at += 2) {
+                const p = path.getPointAtLength(at);
+                if (p.x > r.left - frame.left && p.x < r.right - frame.left && p.y > r.top - frame.top && p.y < r.bottom - frame.top) return true;
+              }
+              return false;
+            });
+            if (under.length > 1) out.push(`${name} over ${under.length} lines`);
+            return out;
+          });
+        });
+        assert.deepEqual(faults, [], `${c} ${viewport.width}`);
+      }
+    } finally { await dev.close(); }
+  }
+});
