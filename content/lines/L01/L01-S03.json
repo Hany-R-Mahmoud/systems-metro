@@ -1,0 +1,57 @@
+{
+ "id": "L01-S03",
+ "card": {
+  "points": [
+   "A TCP connection lets two programs exchange bytes reliably. It opens and closes with a set exchange of messages.",
+   "Opening takes three messages: SYN from the caller, SYN-ACK back, then ACK.",
+   "Each side picks its own first number. Data bytes, SYN and FIN use up numbers. An ACK names the next number expected.",
+   "Each direction closes by itself with a FIN and an ACK, so the other side can still send for a while.",
+   "The side that closed first waits a while (TIME-WAIT) before it forgets the connection.",
+   "ACK numbers are easy to get wrong by one. Count what the answered message used up."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "cli",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "srv",
+     "piece": "service",
+     "label": "Server"
+    }
+   ],
+   "links": [
+    {
+     "from": "cli",
+     "to": "srv",
+     "label": "SYN"
+    },
+    {
+     "from": "srv",
+     "to": "cli",
+     "label": "SYN-ACK"
+    },
+    {
+     "from": "cli",
+     "to": "srv",
+     "label": "ACK"
+    }
+   ]
+  },
+  "rules": [
+   "K107",
+   "K108",
+   "K109",
+   "K110"
+  ]
+ },
+ "steps": [
+  {
+   "family": "tcp-exchange",
+   "tag": "tcp-exchange",
+   "required": true
+  }
+ ]
+}

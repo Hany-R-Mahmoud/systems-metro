@@ -1,0 +1,466 @@
+{
+ "ruleSources": [
+  {
+   "id": "rfc1034",
+   "publisher": "IETF, RFC 1034 Domain Names: Concepts and Facilities",
+   "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+   "version": "November 1987",
+   "summary": "Resolvers, referrals and cached records.",
+   "scope": "K101, K102, K103"
+  },
+  {
+   "id": "rfc1122",
+   "publisher": "IETF, RFC 1122 Requirements for Internet Hosts",
+   "url": "https://www.rfc-editor.org/rfc/rfc1122.html",
+   "version": "October 1989",
+   "summary": "The layers and the names of their units.",
+   "scope": "K104"
+  },
+  {
+   "id": "rfc791",
+   "publisher": "IETF, RFC 791 Internet Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+   "version": "September 1981",
+   "summary": "How headers are added and replaced along a path.",
+   "scope": "K105, K106"
+  },
+  {
+   "id": "rfc9293",
+   "publisher": "IETF, RFC 9293 Transmission Control Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+   "version": "August 2022",
+   "summary": "Opening, numbering, closing and delivery in TCP.",
+   "scope": "K107, K108, K109, K110, K111"
+  },
+  {
+   "id": "rfc8085",
+   "publisher": "IETF, RFC 8085 UDP Usage Guidelines",
+   "url": "https://www.rfc-editor.org/rfc/rfc8085.html",
+   "version": "March 2017",
+   "summary": "What UDP leaves to the application.",
+   "scope": "K112, K113"
+  },
+  {
+   "id": "rfc9112",
+   "publisher": "IETF, RFC 9112 HTTP/1.1",
+   "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+   "version": "June 2022",
+   "summary": "Message format, body length, persistent connections.",
+   "scope": "K114, K115, K117, K118, K131"
+  },
+  {
+   "id": "rfc9110",
+   "publisher": "IETF, RFC 9110 HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "version": "June 2022",
+   "summary": "Status codes.",
+   "scope": "K116"
+  },
+  {
+   "id": "rfc9114",
+   "publisher": "IETF, RFC 9114 HTTP/3",
+   "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+   "version": "June 2022",
+   "summary": "How HTTP/2 and HTTP/3 behave when a packet is lost.",
+   "scope": "K119, K120, K121"
+  },
+  {
+   "id": "rfc8446",
+   "publisher": "IETF, RFC 8446 TLS 1.3",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+   "version": "August 2018",
+   "summary": "Handshake messages, resumption and early data.",
+   "scope": "K122, K123, K124, K125"
+  },
+  {
+   "id": "rfc6455",
+   "publisher": "IETF, RFC 6455 The WebSocket Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+   "version": "December 2011",
+   "summary": "Handshake and two-way data.",
+   "scope": "K126"
+  },
+  {
+   "id": "whatwg-sse",
+   "publisher": "WHATWG, HTML Standard: Server-sent events",
+   "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+   "version": "read 2026-12-23",
+   "summary": "Event streams and reconnection.",
+   "scope": "K127"
+  },
+  {
+   "id": "rfc6202",
+   "publisher": "IETF, RFC 6202 Long Polling and Streaming in HTTP",
+   "url": "https://www.rfc-editor.org/rfc/rfc6202.html",
+   "version": "April 2011",
+   "summary": "Long polling, streaming and intermediaries.",
+   "scope": "K128, K129"
+  },
+  {
+   "id": "rfc9111-serving",
+   "publisher": "IETF, RFC 9111 HTTP Caching",
+   "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+   "version": "June 2022",
+   "summary": "When a cache may answer by itself.",
+   "scope": "K130"
+  },
+  {
+   "id": "whatwg-links",
+   "publisher": "WHATWG, HTML Standard: Links",
+   "url": "https://html.spec.whatwg.org/multipage/links.html",
+   "version": "read 2026-12-23",
+   "summary": "Linked style sheets are further resources.",
+   "scope": "K132"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K101",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A device hands a name lookup to a recursive resolver. The resolver does the further asking and returns an answer or an error.",
+   "misconception": "The browser itself visits the root and the other name servers one by one.",
+   "sourceId": "rfc1034",
+   "section": "5.3.1. Stub resolvers",
+   "dependsOn": []
+  },
+  {
+   "id": "K102",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "With nothing cached, the resolver is referred from the root servers to the top-level domain's servers, then to the domain's servers, which give the address. This game uses three levels and leaves out aliases.",
+   "misconception": "The root server knows the address of every name.",
+   "sourceId": "rfc1034",
+   "section": "4.3.2. Algorithm",
+   "dependsOn": [
+    "K101"
+   ]
+  },
+  {
+   "id": "K103",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A cached DNS record may be used until its time to live runs out. The resolver starts from the closest name server it still has cached. This game treats a record whose age has reached its TTL as expired.",
+   "misconception": "Every lookup starts at the root.",
+   "sourceId": "rfc1034",
+   "section": "5.3.3. Algorithm",
+   "dependsOn": [
+    "K102"
+   ]
+  },
+  {
+   "id": "K104",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "On the way out each lower layer puts its header in front: transport around the data, internet around the segment, link around the packet. This game shows headers only, no link trailer.",
+   "misconception": "The application's data goes first on the wire and the headers follow it.",
+   "sourceId": "rfc1122",
+   "section": "1.3.3. Terminology",
+   "dependsOn": []
+  },
+  {
+   "id": "K105",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "The IP header names the final destination host. The link header names only the next device on the current link. This game assumes no address translation.",
+   "misconception": "While the packet is on the way to a router, the router is its IP destination.",
+   "sourceId": "rfc791",
+   "section": "2.2. Model of Operation",
+   "dependsOn": [
+    "K104"
+   ]
+  },
+  {
+   "id": "K106",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A router removes the arriving link header, lowers the IP time to live by at least one and adds a new link header for the next link. The IP addresses stay, since this game has no address translation.",
+   "misconception": "One link header travels from the sender all the way to the destination.",
+   "sourceId": "rfc791",
+   "section": "2.2. Model of Operation",
+   "dependsOn": [
+    "K105"
+   ]
+  },
+  {
+   "id": "K107",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A TCP connection opens with three segments: the caller sends SYN, the listener answers SYN-ACK, and the caller sends ACK.",
+   "misconception": "One request and one reply are enough to open a connection.",
+   "sourceId": "rfc9293",
+   "section": "3.5. Establishing a Connection",
+   "dependsOn": []
+  },
+  {
+   "id": "K108",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "The acknowledgment number is the next sequence number expected. Each data byte uses one number, and SYN and FIN use one each. Each side chooses its own starting number.",
+   "misconception": "An ACK repeats the sequence number that was just received.",
+   "sourceId": "rfc9293",
+   "section": "3.4. Sequence Numbers",
+   "dependsOn": []
+  },
+  {
+   "id": "K109",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Each direction of a TCP connection closes separately with a FIN that the other side acknowledges. After one FIN, the other side may still send data.",
+   "misconception": "The first FIN stops data in both directions at once.",
+   "sourceId": "rfc9293",
+   "section": "3.6.1. Half-Closed Connections",
+   "dependsOn": [
+    "K108"
+   ]
+  },
+  {
+   "id": "K110",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "The side that closed first stays in TIME-WAIT for twice the maximum segment lifetime before it forgets the connection.",
+   "misconception": "The connection is gone as soon as the last ACK is sent.",
+   "sourceId": "rfc9293",
+   "section": "3.6.1. Half-Closed Connections",
+   "dependsOn": [
+    "K109"
+   ]
+  },
+  {
+   "id": "K111",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "TCP gives programs a reliable byte stream delivered in order: missing data is sent again, and later bytes wait for it.",
+   "misconception": "TCP hands over each piece as soon as it arrives, in whatever order.",
+   "sourceId": "rfc9293",
+   "section": "2.2. Key TCP Concepts",
+   "dependsOn": []
+  },
+  {
+   "id": "K112",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "UDP does not resend, reorder or remove duplicates, and does not control congestion; an application that needs any of these must add it or use another transport. This game sends traffic that needs every byte in order over TCP.",
+   "misconception": "UDP is a faster TCP with the same delivery promises.",
+   "sourceId": "rfc8085",
+   "section": "3.3. Reliability Guidelines",
+   "dependsOn": []
+  },
+  {
+   "id": "K113",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "Multicast and broadcast, where one datagram reaches many receivers, are normally carried over UDP. This game never sends them over TCP.",
+   "misconception": "One TCP connection can deliver the same send to many receivers.",
+   "sourceId": "rfc8085",
+   "section": "4. Multicast UDP Usage Guidelines",
+   "dependsOn": []
+  },
+  {
+   "id": "K114",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "An HTTP/1.1 message is a start line, then header lines, then one empty line, then an optional body.",
+   "misconception": "The body can follow the last header line directly.",
+   "sourceId": "rfc9112",
+   "section": "2.1. Message Format",
+   "dependsOn": []
+  },
+  {
+   "id": "K115",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A request line holds the method, the target and the version. An HTTP/1.1 request must also send a Host header.",
+   "misconception": "The server can tell which site is meant from the path alone.",
+   "sourceId": "rfc9112",
+   "section": "3.2. Request Target",
+   "dependsOn": [
+    "K114"
+   ]
+  },
+  {
+   "id": "K116",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "The status code states the outcome: 200 succeeded, 201 created something new, 204 succeeded with no content to send, 404 nothing found for the target.",
+   "misconception": "Every successful request is answered with 200 and a body.",
+   "sourceId": "rfc9110",
+   "section": "15. Status Codes",
+   "dependsOn": []
+  },
+  {
+   "id": "K117",
+   "kind": "formula",
+   "boundary": "exact",
+   "statement": "Content-Length is the body's size in bytes. A 204 or 304 response, and any response to HEAD, ends at the empty line with no body.",
+   "misconception": "Content-Length counts the header lines too.",
+   "sourceId": "rfc9112",
+   "section": "6.3. Message Body Length",
+   "dependsOn": [
+    "K114"
+   ]
+  },
+  {
+   "id": "K118",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "HTTP/1.1 can reuse a connection for several requests, and responses come back in the order the requests were sent. A delayed response holds up those behind it on that connection.",
+   "misconception": "The server may send back whichever response is ready first.",
+   "sourceId": "rfc9112",
+   "section": "9.3.2. Pipelining",
+   "dependsOn": []
+  },
+  {
+   "id": "K119",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "HTTP/2 runs many streams on one TCP connection. TCP delivers in order, so a lost packet holds back every stream with data at or after the gap. Data before the gap is already delivered.",
+   "misconception": "Separate HTTP/2 streams cannot delay one another.",
+   "sourceId": "rfc9114",
+   "section": "1.1. Prior Versions of HTTP",
+   "dependsOn": [
+    "K111"
+   ]
+  },
+  {
+   "id": "K120",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "HTTP/3 runs over QUIC, where each request has its own stream. A lost packet holds back only the streams whose data it carried. This game leaves out header compression and sending rate.",
+   "misconception": "HTTP/3 loses no packets.",
+   "sourceId": "rfc9114",
+   "section": "2. HTTP/3 Protocol Overview",
+   "dependsOn": [
+    "K119"
+   ]
+  },
+  {
+   "id": "K121",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "QUIC runs over UDP and combines the transport setup with the TLS 1.3 handshake, so a new connection is ready sooner than TCP followed by TLS.",
+   "misconception": "HTTP/3 gives up encryption to be faster.",
+   "sourceId": "rfc9114",
+   "section": "1.2. Delegation to QUIC",
+   "dependsOn": []
+  },
+  {
+   "id": "K122",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "In a full TLS 1.3 handshake: ClientHello; ServerHello; the server's EncryptedExtensions, Certificate, CertificateVerify and Finished; the client's Finished; then the client's data. No client certificate here.",
+   "misconception": "The client can send its request before it has checked who the server is, at no risk.",
+   "sourceId": "rfc8446",
+   "section": "2. Protocol Overview",
+   "dependsOn": []
+  },
+  {
+   "id": "K123",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The two hello messages carry key shares, from which both sides derive the same keys. The secret key is never sent, and the handshake messages after ServerHello are encrypted.",
+   "misconception": "The client makes the secret key and sends it to the server.",
+   "sourceId": "rfc8446",
+   "section": "2. Protocol Overview",
+   "dependsOn": []
+  },
+  {
+   "id": "K124",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "When a TLS 1.3 session resumes with a pre-shared key that authenticates the server, the server sends no Certificate and no CertificateVerify.",
+   "misconception": "Every handshake sends the certificate again.",
+   "sourceId": "rfc8446",
+   "section": "2.2. Resumption and Pre-Shared Key (PSK)",
+   "dependsOn": [
+    "K122"
+   ]
+  },
+  {
+   "id": "K125",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "0-RTT early data goes with the client's first message under a pre-shared key. It has no protection against being replayed.",
+   "misconception": "Early data is as safe as data sent after the handshake.",
+   "sourceId": "rfc8446",
+   "section": "2.3. 0-RTT Data",
+   "dependsOn": [
+    "K124"
+   ]
+  },
+  {
+   "id": "K126",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A WebSocket starts as an HTTP upgrade request. After the server accepts, either side can send messages at any time on the same connection.",
+   "misconception": "The server can only send when the client has asked.",
+   "sourceId": "rfc6455",
+   "section": "1.2. Protocol Overview",
+   "dependsOn": []
+  },
+  {
+   "id": "K127",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Server-sent events are one HTTP response of type text/event-stream that carries messages from server to client only. The browser reconnects by itself and can report the last event ID it saw.",
+   "misconception": "The client can send messages back on the event stream.",
+   "sourceId": "whatwg-sse",
+   "section": "9.2 Server-sent events",
+   "dependsOn": []
+  },
+  {
+   "id": "K128",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "In long polling the server holds a request until there is news or a timeout, sends a complete response, and the client then sends a new request.",
+   "misconception": "The client asks on a fixed timer and the server answers at once.",
+   "sourceId": "rfc6202",
+   "section": "2.1. Definition",
+   "dependsOn": []
+  },
+  {
+   "id": "K129",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "An intermediary may hold a response until it is complete, so streaming fails through it. A long poll finishes each response, so this game counts it as getting through.",
+   "misconception": "If the server sends a partial response, the client receives it at once.",
+   "sourceId": "rfc6202",
+   "section": "3.2. HTTP Streaming Issues",
+   "dependsOn": [
+    "K128"
+   ]
+  },
+  {
+   "id": "K130",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A browser cache or a CDN node may answer with a fresh stored response without contacting the server. If its copy is not fresh, it asks the next server to confirm or replace it. This game has no special cache headers.",
+   "misconception": "A browser always asks the server before using a stored copy.",
+   "sourceId": "rfc9111-serving",
+   "section": "4. Constructing Responses from Caches",
+   "dependsOn": [
+    "K5"
+   ]
+  },
+  {
+   "id": "K131",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "A connection that is still open can carry the next request with no new setup. A new HTTPS connection over TCP needs TCP and TLS setup first.",
+   "misconception": "Every file on a page needs a new connection.",
+   "sourceId": "rfc9112",
+   "section": "9.3. Persistence",
+   "dependsOn": []
+  },
+  {
+   "id": "K132",
+   "kind": "fact",
+   "boundary": "simplified",
+   "statement": "A style sheet linked by a page is a separate resource that the browser requests, so showing one page usually takes more than one request.",
+   "misconception": "The first response holds everything the page needs.",
+   "sourceId": "whatwg-links",
+   "section": "4.6.8.23 Link type \"stylesheet\"",
+   "dependsOn": []
+  }
+ ]
+}
