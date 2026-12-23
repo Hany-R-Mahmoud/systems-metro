@@ -1,0 +1,15 @@
+{
+ "family": "page-load",
+ "answers": [
+  {"id":"load-01","answer":["br","bc","br","cdn","web","cdn","br"],"rules":["K5","K130","K103"]},
+  {"id":"load-02-fresh-in-browser","answer":["br","bc","br"],"rules":["K5","K130"]},
+  {"id":"load-03-boundary-copy-age-equals-life","answer":["br","bc","br","cdn","br"],"rules":["K5","K130","K103"]},
+  {"id":"load-04-boundary-address-age-equals-ttl","answer":["br","bc","br","dns","br","cdn","br"],"rules":["K5","K130","K103","K101"]},
+  {"id":"load-05-nothing-stored","answer":["br","bc","br","dns","br","cdn","web","cdn","br"],"rules":["K5","K130","K103","K101"]},
+  {"id":"load-06-address-still-valid","answer":["br","bc","br","cdn","web","cdn","br"],"rules":["K5","K130","K103"]},
+  {"id":"load-07","answer":["br","bc","br"],"rules":["K5","K130"]},
+  {"id":"load-08","answer":["br","bc","br","cdn","br"],"rules":["K5","K130","K103"]},
+  {"id":"load-09","answer":["br","bc","br","dns","br","cdn","web","cdn","br"],"rules":["K5","K130","K103","K101"]},
+  {"id":"load-10","answer":["br","bc","br","dns","br","cdn","br"],"rules":["K5","K130","K103","K101"]}
+ ]
+}
