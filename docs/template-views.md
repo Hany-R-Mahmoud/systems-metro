@@ -346,14 +346,14 @@ Example frames for `lru-evict`, room for 2, reads A, B, A, C:
 
 What the player sees:
 1. Run locks the answer. The shelf or the board takes the play area; the strip stays above it. The controls are "Step" and "Skip".
-2. The frames play by themselves in about 4 seconds in all, from 280 to 800 ms each, with a short hold before something is pushed out of a full shelf. Step moves on by one and stops the automatic play. Skip goes to the end.
+2. The frames play by themselves in about 4 seconds in all, from 280 to 800 ms each, with a short hold before something is pushed out of a full shelf. Step moves on by one and stops the automatic play. Skip goes to the end. The last frame stays until the player moves on: "Step" becomes "Next" in the same place and "Skip" goes away.
 3. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next".
 
 The signal for the shell: `handle.replay(frames)` returns a promise.
 
 | It resolves with | When |
 |---|---|
-| `{ ended: true, skipped: false }` | The last frame has been shown, stepped to, or the still table was left with "Next". Also at once when `frames` is missing or empty |
+| `{ ended: true, skipped: false }` | The player pressed "Next", on the last frame or under the still table. Also at once when `frames` is missing or empty |
 | `{ ended: true, skipped: true }` | The player pressed Skip |
 | `{ ended: false, skipped: false }` | `destroy()` ran first. Show no ruling |
 

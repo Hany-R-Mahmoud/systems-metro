@@ -1,5 +1,6 @@
 // node tests/b/families.check.mjs [family ...]: the first case of every non-build family on two phones with touch,
 // at the start, answered, in the replay and after reveal. A family with its own `judge` is played again with a wrong answer.
+// Then every frame of every moving replay (every case), and a made one with a shelf of 12 and long names.
 // Four pages side by side. One line per fault, exit 1 if any.
 // --shots=<dir> also saves a picture of each state.
 import { readdir, readFile } from 'node:fs/promises';
@@ -15,8 +16,13 @@ for (const f of (await readdir(root)).sort()) {
   if (f === '_model' || (only.length && !only.includes(f))) continue;
   const { template } = JSON.parse(await readFile(new URL(`${f}/family.json`, root)));
   if (template === 'build') continue;
-  families.push({ f, t: template });
   const solver = await import(new URL(`${f}/solve.js`, root)).catch(() => null);
+  let ids = [];
+  if (solver?.replay) {
+    const { cases } = JSON.parse(await readFile(new URL(`${f}/cases.json`, root)));
+    ids = cases.map((c) => c.id);
+  }
+  families.push({ f, t: template, ids });
   if (solver?.judge) families.push({ f, t: template, wrong: true });
 }
 
@@ -124,9 +130,114 @@ function wrongRuling() {
   return out;
 }
 
+/** Steps through a moving replay. All in one task, so the automatic play cannot run in between. Runs in the page. */
+function walk(handle, frames, leaversSeen) {
+  const out = new Set();
+  const $ = (q) => [...document.querySelectorAll(`#host ${q}`)];
+  const box = (el) => el.getBoundingClientRect();
+  const within = (r, f) => r.top >= f.top - 2 && r.bottom <= f.bottom + 2 && r.left >= f.left - 2 && r.right <= f.right + 2;
+  // the screen as every box around `el` that cuts or scrolls leaves it
+  const room = (el) => {
+    let [top, bottom, left, right] = [0, innerHeight, 0, innerWidth];
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      if (getComputedStyle(a).overflowY === 'visible') continue;
+      const r = box(a);
+      [top, bottom, left, right] = [Math.max(top, r.top), Math.min(bottom, r.bottom), Math.max(left, r.left), Math.min(right, r.right)];
+    }
+    return { top, bottom, left, right };
+  };
+  const inSight = (el) => within(box(el), room(el));
+  // what of a tile is painted
+  const seen = (el) => {
+    const [r, f] = [box(el), room(el)];
+    return { top: Math.max(r.top, f.top), bottom: Math.min(r.bottom, f.bottom), left: Math.max(r.left, f.left), right: Math.min(r.right, f.right) };
+  };
+  handle.replay(frames);
+  for (let state = 1; state <= 40; state += 1) {
+    for (const a of document.getAnimations()) a.finish();
+    const last = !$('[data-ga-action="step"]').length;
+    const where = last ? 'last frame' : `state ${state}`;
+    const tiles = $('.sm-replay-tile').filter((el) => box(el).width);
+    tiles.forEach((a, i) => {
+      const p = seen(a);
+      const name = a.textContent;
+      for (const b of tiles.slice(i + 1)) {
+        const q = seen(b);
+        if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 2) out.add(`${where}: tile "${name}" covers "${b.textContent}"`);
+      }
+      if (a.scrollWidth > a.clientWidth + 1 || a.scrollHeight > a.clientHeight + 1) out.add(`${where}: tile "${name}" is too small for what it holds`);
+      const text = a.lastElementChild?.firstChild ?? a.firstChild;
+      const range = document.createRange();
+      for (const word of (text?.data ?? '').matchAll(/\S+/g)) {
+        range.setStart(text, word.index);
+        range.setEnd(text, word.index + word[0].length);
+        if (range.getClientRects().length > 1) out.add(`${where}: word "${word[0]}" broken`);
+      }
+    });
+    const must = ['.sm-replay-shelf', '.sm-replay-note', '.sm-replay-button', '.sm-replay-board'];
+    if (last && leaversSeen) must.push('.sm-replay-out .sm-replay-tile');
+    for (const el of $(must.join())) {
+      if (getComputedStyle(el).visibility !== 'hidden' && !inSight(el)) out.add(`${where}: ${el.className} "${el.textContent.slice(0, 20)}" out of sight`);
+    }
+    for (const el of $('.sm-replay-board :is(.sm-board-node, .sm-board-badge, .sm-board-count, .sm-board-tag, .sm-board-step, .sm-board-token)')) {
+      if (box(el).width && !(inSight(el) && within(box(el), box(el.closest('.sm-replay-board'))))) out.add(`${where}: board ${el.classList[0]} "${el.textContent.slice(0, 20)}" cut`);
+    }
+    if (last) break;
+    $('[data-ga-action="step"]')[0].click();
+  }
+  document.querySelector('#host [data-ga-action="next"]')?.click();
+  return [...out];
+}
+
+/** Every frame of a case's replay, for each answer its solver can name; with no family, the made one. */
+async function every({ f, t, c: id, size }) {
+  const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' });
+  await context.addInitScript({ content: `window.__walk = ${walk}` });
+  const page = await context.newPage();
+  const name = `${f ? `${f} ${id}` : 'made shelf'} ${size.width}x${size.height}`;
+  const lines = [];
+  try {
+    await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t, f: f ?? 'prefetch-window-cause', real: '1', ...(id ? { c: id } : {}) })}`);
+    await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+    const found = await page.evaluate(async ([family, caseId]) => {
+      const { expected, wrong, handle } = window.__dev;
+      if (!family) {
+        handle.destroy();
+        const { mountFrame } = await import('/systems-metro/game/src/play/frame.js');
+        const words = ['Payment service', 'Notification', 'Search', 'Inventory', 'Sessions', 'Shipping', 'Catalogue', 'Reporting', 'Accounts', 'Messaging', 'Analytics', 'Checkout'];
+        const items = [...words, ...words].map((label, i) => ({ id: `i${i}`, label }));
+        const [a, b] = [items.slice(0, 12), items.slice(12)].map((part) => part.map((x) => x.id));
+        const made = mountFrame(document.getElementById('host'), { bound: { ask: 'What is held?', items, replay: { room: 12, label: 'Buffer', ends: ['Oldest', 'Newest'] }, facts: [], strips: [] } });
+        const frames = [a, [], a, b, b.slice(5), a.slice(0, 1)].map((holds, i) => ({ holds, note: `Step ${i + 1}` }));
+        return window.__walk(made, frames, false);
+      }
+      const solver = await import(`/content/families/${family}/solve.js`);
+      const c = (await (await fetch(`/content/families/${family}/cases.json`)).json()).cases.find((x) => x.id === caseId);
+      const solved = solver.solve(c);
+      const answers = [expected, wrong, solved.belief?.answer, ...(solved.extremes ?? [])].filter(Boolean);
+      const out = [];
+      for (const answer of new Map(answers.map((x) => [JSON.stringify(x), x])).values()) {
+        handle.setAnswer(answer);
+        out.push(...window.__walk(handle, solver.replay(c, answer), true));
+      }
+      return [...new Set(out)];
+    }, [f, id]);
+    // the first few of a kind say enough
+    lines.push(...found.slice(0, 5).map((x) => `${name} ${x}`));
+    if (found.length > 5) lines.push(`${name} and ${found.length - 5} more`);
+  } catch (err) {
+    lines.push(`${name}: ${err.message.split('\n')[0]}`);
+  }
+  await context.close();
+  return lines;
+}
+
 const server = await startServer();
 const browser = await chromium.launch();
 const jobs = families.flatMap((family) => SIZES.map((size) => ({ ...family, size })));
+const moving = families.filter((x) => !x.wrong).flatMap((x) => x.ids.map((c) => ({ f: x.f, t: x.t, c })));
+if (!only.length) moving.push({ t: 'dial' });
+jobs.push(...moving.flatMap((x) => SIZES.map((size) => ({ ...x, size, frames: true }))));
 let bad = 0;
 
 async function look({ f, t, size, wrong }) {
@@ -168,12 +279,12 @@ async function look({ f, t, size, wrong }) {
 
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let job = jobs.shift(); job; job = jobs.shift()) {
-    const lines = await look(job);
+    const lines = await (job.frames ? every(job) : look(job));
     bad += lines.length;
     if (lines.length) console.log(lines.join('\n'));
   }
 }));
 await browser.close();
 await server.close();
-console.log(`${families.filter((x) => !x.wrong).length} families, ${families.filter((x) => x.wrong).length} also wrong, ${bad} faults`);
+console.log(`${families.filter((x) => !x.wrong).length} families, ${families.filter((x) => x.wrong).length} also wrong, ${moving.length} replays frame by frame, ${bad} faults`);
 process.exitCode = bad ? 1 : 0;

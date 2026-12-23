@@ -36,7 +36,7 @@ for (const size of ['phone', 'desktop']) {
     const result = () => page.evaluate(() => window.__run);
     const note = () => page.locator('.sm-replay-note').textContent();
 
-    await t.test('Step stops the automatic play and reaches the end', async () => {
+    await t.test('Step stops the automatic play; Next on the last frame ends', async () => {
       await fresh();
       await start();
       const step = page.getByRole('button', { name: 'Step' });
@@ -46,7 +46,27 @@ for (const size of ['phone', 'desktop']) {
       assert.equal(await note(), at);
       await step.click();
       await step.click();
+      // the same button, in the same place and size, now says Next and has the focus; Skip is gone
+      const main = page.locator('.sm-replay-button.is-main');
+      const was = await main.boundingBox();
+      await step.click();
+      const next = page.getByRole('button', { name: 'Next' });
+      assert.deepEqual(await next.boundingBox(), was);
+      assert.equal(await next.getAttribute('data-ga-action'), 'next');
+      assert.equal(await next.evaluate((el) => el === document.activeElement), true);
+      assert.equal(await page.getByRole('button', { name: 'Skip' }).count(), 0);
+      assert.equal(await page.locator('[data-ga-action="skip"], [data-ga-action="step"]').count(), 0);
+      await next.click();
       assert.deepEqual(await result(), { ended: true, skipped: false });
+    });
+
+    await t.test('a replay of one frame starts with Next; destroy on it shows no ruling', async () => {
+      await fresh();
+      await page.evaluate(() => { window.__run = window.__dev.handle.replay([{ holds: ['A'], note: 'A comes in' }]); });
+      assert.equal(await page.locator('[data-ga-action="next"]').count(), 1);
+      assert.equal(await page.locator('[data-ga-action="skip"], [data-ga-action="step"]').count(), 0);
+      await page.evaluate(() => window.__dev.handle.destroy());
+      assert.deepEqual(await result(), { ended: false, skipped: false });
     });
 
     await t.test('Skip', async () => {
@@ -103,7 +123,7 @@ for (const size of ['phone', 'desktop']) {
     });
 
     // last, because the fake clock stays on the page; it makes the 3 to 5 seconds independent of machine load
-    await t.test('plays to the end in 3 to 5 seconds, then reveal', async () => {
+    await t.test('plays to the last frame in 3 to 5 seconds and stays until Next', async () => {
       await page.clock.install();
       await fresh();
       await page.clock.pauseAt(Date.now() + 60_000);
@@ -128,8 +148,19 @@ for (const size of ['phone', 'desktop']) {
       assert.equal((await page.locator('.sm-replay-pair.is-landed .sm-replay-tile').allTextContents()).join(' '), 'B B');
       await shot('replay-leaves');
       assert.deepEqual(await pageScroll(page), []);
+      // nothing ends by itself and nothing more is said
+      await page.clock.runFor(100); // the live region writes a moment after the note
+      await page.evaluate(() => {
+        window.__said = [];
+        new MutationObserver(() => window.__said.push(document.querySelector('.sm-play-live').textContent))
+          .observe(document.querySelector('.sm-play-live'), { childList: true, characterData: true, subtree: true });
+      });
+      await page.clock.runFor(30_000);
       assert.equal(await ended(), null);
-      await page.clock.runFor(2000);
+      assert.equal(await note(), 'C is new: B leaves');
+      assert.deepEqual(await page.evaluate(() => window.__said), []);
+      assert.equal(await page.locator('.sm-play-live').textContent(), 'C is new: B leaves');
+      await page.getByRole('button', { name: 'Next' }).click();
       assert.deepEqual(await ended(), { ended: true, skipped: false });
       assert.equal(await page.locator('.sm-replay').count(), 0);
       assert.equal(await page.locator('.sm-play-strip-item.is-lit').count(), 0);
@@ -174,7 +205,7 @@ for (const size of ['phone', 'desktop']) {
     assert.equal(await board.locator('[data-id="store"] .sm-board-badge').textContent(), '40 ms');
     assert.equal(await board.locator('.sm-board-node.is-off').count(), 0);
     assert.equal((await at()).token, 'store');
-    await step.click();
+    await page.getByRole('button', { name: 'Next' }).click();
     assert.deepEqual(await page.evaluate(() => window.__run), { ended: true, skipped: false });
     assert.equal(await board.count(), 0);
     assert.deepEqual(dev.errors, []);

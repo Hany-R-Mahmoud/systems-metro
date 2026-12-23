@@ -207,8 +207,16 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     return push;
   });
   if (shelfUsed) {
+    // a big shelf has lower tiles and leavers without frames, so that all of it fits a phone
+    const many = view.room > 5;
+    box.classList.toggle('is-many', many);
+    const words = frames.flatMap((f) => f.holds ?? []).flatMap((id) => nameOf(id).split(/\s+/));
+    const word = Math.max(0, ...words.map((w) => w.length));
+    // no slot is narrower than the longest word it has to show; up to three letters are set large
+    const slot = Math.max(48, word > 3 ? word * 7 + 14 : word * (many ? 13 : 22) + 12);
+    box.style.setProperty('--slot', `${slot}px`);
     const wrap = make('div', 'sm-replay-shelfbox');
-    const width = `calc(${view.room} * 84px + ${view.room - 1} * 6px + 18px)`;
+    const width = `calc(${view.room} * ${Math.max(84, slot)}px + ${view.room - 1} * 6px + 18px)`;
     incoming = make('div', 'sm-replay-incoming');
     shelf = make('div', 'sm-replay-shelf');
     shelf.setAttribute('role', 'img');
@@ -221,6 +229,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     // no row for a newcomer or a leaver when no frame has one: a short phone needs the height
     wrap.append(...(full ? [incoming] : []), shelf, ends, make('p', 'sm-replay-label', label));
     outRow = make('div', 'sm-replay-out');
+    if (many) outRow.append(make('span', 'sm-replay-caption is-all', text('replay.left')));
     for (let i = 0; i < Math.max(1, asked?.length ?? 0); i++) addPair(asked?.[i]);
     stage.append(wrap, ...(asked || frames.some((f) => f.leaves.length) ? [outRow] : []));
   }
@@ -265,9 +274,10 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
         spot.replaceChildren(node);
         pair.classList.add('is-landed');
         // the newest pair is always in sight, even when the pairs don't all fit
-        const under = pair.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom;
-        if (under > 0) stage.scrollTop += under;
-        show();
+        for (const scroller of [outRow, stage]) {
+          const under = pair.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom;
+          if (under > 0) scroller.scrollTop += under;
+        }
         if (was.has(id)) fly(node, was.get(id), 420, 'cubic-bezier(.5, 0, .7, 1.25)');
       }
       shown.clear();
@@ -289,8 +299,19 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     // after a push the key is seen first and the line read second
     if (pushed) note.animate([{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 600 });
     announce(f.note);
-    if (index === frames.length - 1) wait(Math.max(per, pushed ? 1100 : 800), () => end(false));
+    if (index === frames.length - 1) rest();
     else if (auto) wait(per, next);
+    show();
+  }
+
+  // the last picture stays until the player moves on: Step turns into Next, Skip goes but keeps its room
+  function rest() {
+    const focused = box.contains(document.activeElement) || (hadFocus && document.activeElement === document.body);
+    step.textContent = text('replay.next');
+    step.dataset.gaAction = 'next';
+    delete skip.dataset.gaAction;
+    skip.style.visibility = 'hidden';
+    if (focused) step.focus();
   }
 
   function next() {
@@ -305,6 +326,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     note.textContent = '';
     pending = commit;
     wait(hold, commit);
+    show();
     return undefined;
   }
 
@@ -315,7 +337,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     if (index >= frames.length - 1) return end(false);
     return next();
   });
-  control('replay.skip', '', () => end(true));
+  const skip = control('replay.skip', '', () => end(true));
   step.focus();
   next();
   show();
