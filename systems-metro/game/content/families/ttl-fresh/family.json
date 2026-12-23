@@ -3,6 +3,7 @@
  "template": "mark",
  "rules": ["K5"],
  "replay": "A seed varies the freshness lifetime and the current age, including the equal case.",
+ "levels": "The age is within one second of a lifetime of a minute or more.",
  "view": {
   "ask": "Tap the first part that may answer without asking further on.",
   "facts": [
