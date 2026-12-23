@@ -1,0 +1,18 @@
+{
+  "family": "connect-small",
+  "template": "connect",
+  "view": {
+    "diagram": {
+      "nodes": [
+        { "id": "client", "piece": "client", "label": "Client" },
+        { "id": "service", "piece": "service", "label": "Service" },
+        { "id": "cache", "piece": "cache", "label": "Cache" },
+        { "id": "database", "piece": "database", "label": "Database" }
+      ]
+    },
+    "max": 4,
+    "expect": "$solved.links"
+  },
+  "cases": [{ "id": "connect-small-01", "ask": "The service tries the cache, then the database. Draw each call, from caller to called." }],
+  "expected": [{ "id": "connect-small-01", "links": [["client", "service"], ["service", "cache"], ["service", "database"]] }]
+}
