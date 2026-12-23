@@ -2,7 +2,7 @@
 
 For lead D, who writes the `view` object in each `family.json`, and lead A, who mounts templates and judges answers. Owner: lead B. Version 3, 2026-12-23, after contract amendment 4. Later versions only add fields.
 
-New in version 3: the replay after Run (section 8), cause steps (section 9), the card that becomes the board (section 10), `entry` in strips, and one tray instead of two in the `lru-evict` example. Nothing from version 2 was removed. The code for these follows; until it is on `main`, a view that uses `replay`, `opens` or `entry` binds and is judged, but these fields draw nothing.
+New in version 3: the replay after Run (section 8), cause steps (section 9), the card that becomes the board (section 10), `entry` in strips, and one tray instead of two in the `lru-evict` example. Nothing from version 2 was removed. The code for these follows; until it is on `main`, a view that uses `replay` or `entry` binds and is judged, but these fields draw nothing.
 
 ## 1. How it fits together
 
@@ -17,7 +17,7 @@ Lead A:
 ```js
 import { judge } from './play/answer.js';
 // family = the parsed family.json; module = the family's solve.js
-const handle = mount(el, { family, view: family.view, case: c, from, async onSubmit(answer) {
+const handle = mount(el, { family, view: family.view, case: c, async onSubmit(answer) {
   const result = judge({ family, module, case: c, answer });   // { correct, expected, parts, flags }
   const { ended } = await handle.replay(module.replay?.(c, answer));   // section 8; at once without frames
   if (!ended) return;                      // the template was destroyed while it played
@@ -83,7 +83,6 @@ There is no other logic. If a view needs more, put the derived value in the case
 | `facts` | `[{ "label", "value" }]` | Up to 6 short facts from the case |
 | `strips` | `[{ "label", "items": [{ "label", "sub", "entry" }] }]` | A sequence shown in order, such as key accesses. Up to 2 strips of 12. An item is either text (`label`) or an open place (`entry`, section 9) |
 | `replay` | `{ "strip", "room", "label", "ends", "named" }` | How the replay is drawn (section 8) |
-| `opens` | id of a node on the station card | The play area grows out of that node on Start (section 10) |
 | `diagram` | as in contract section 3.2, plus section 6 below | Needed by `trace`, `place`, `connect`; optional elsewhere |
 | `flags` | `[{ "id", "label", "piece", "start" }]` | Up to 3 switches the player turns on or off beside the main move. `start` defaults to false |
 | `parts` | list, see `order`, `trace`, `mark`, `sort` | Up to 6. The player moves between them on a row of numbered stops |
@@ -221,7 +220,6 @@ Gold example, `lru-evict`, as the approved concept plays it: one row, one questi
   "items": { "$each": { "$unique": "$.accesses" }, "item": { "id": "$item", "label": "$item" } },
   "parts": [{ "label": "Leaves", "ordered": true, "repeat": true }],
   "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"] },
-  "opens": "cache",
   "expect": { "parts": ["$solved.evicted"] }
 }
 ```
@@ -385,8 +383,7 @@ Example, `lru-evict-cause`: three slots, reads A, B, C, up to two reads of the p
   }],
   "items": { "$each": { "$unique": "$.before" }, "item": { "id": "$item", "label": "$item" } },
   "parts": [{ "label": "Your reads", "ordered": true, "repeat": true, "max": "$.add" }],
-  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"], "named": "$.target" },
-  "opens": "cache"
+  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Just read"], "named": "$.target" }
 }
 ```
 
@@ -396,21 +393,14 @@ The family's `judge` returns `{ correct }`, and may add `expected`, `parts` or `
 
 ## 10. From card to board
 
-The card's diagram becomes the play board on Start. For lead A:
+The card draws its diagram with `mountBoard` and `interactive: false`. On Start it becomes the play board. Lead A's shell does this; templates and views need no field for it.
 
-```js
-import { mountBoard } from './board/board.js';
-const card = mountBoard(cardEl, { diagram: station.card.diagram, interactive: false, label: station.title });
-// on Start:
-const from = card.rects();               // { nodeId: { x, y, width, height } }, in viewport px
-const handle = mount(playEl, { family, view, case: c, from, onSubmit });
-card.destroy();                          // in the same frame, so nothing blinks
-```
+1. The shell measures the card's diagram panel.
+2. It mounts the template at its full size.
+3. It moves the play area from the panel's box to its own with a CSS transform, in about 260 ms. With reduced motion it swaps at once.
 
-- `playEl` must be in the page and have its size when `mount` runs.
-- A node of the step's `diagram` with the same id as a card node starts at the card's place and moves to its own in 300 ms. Other nodes fade in.
-- A view without a `diagram`, or whose nodes share no id with the card, can name one card node in `opens`: the play area grows out of it. `lru-evict` opens from the card's `cache` node.
-- Without `from`, or with reduced motion, everything is simply there.
-- Only the first step after the card gets `from`. The shell folds the card's points away itself.
+What every template keeps to for this:
+- `mount` draws its first frame at once and at the final size. It has no entry animation of its own.
+- Code that runs inside `mount` measures with layout sizes (`clientWidth`, `offsetWidth`), never with `getBoundingClientRect`, because the area is scaled at that moment. Code that runs later, on a press or a drag, may use either.
 
-For lead D: use the same node ids in a station's card and in its steps wherever the same part is meant. That is all it takes.
+For lead D: use the same node ids, pieces and labels in a station's card and in its steps wherever the same part is meant, so the player sees one drawing.
