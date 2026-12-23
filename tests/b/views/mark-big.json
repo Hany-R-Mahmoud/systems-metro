@@ -1,0 +1,22 @@
+{
+  "family": "mark-big",
+  "template": "mark",
+  "view": {
+    "facts": [{ "label": "Load", "value": "900 rps" }, { "label": "Room", "value": "4 copies" }, { "label": "Zones", "value": "2" }],
+    "items": [
+      { "id": "i1", "label": "Sessions", "piece": "cache" }, { "id": "i2", "label": "Orders", "piece": "database" },
+      { "id": "i3", "label": "Thumbnails", "piece": "store" }, { "id": "i4", "label": "Search words", "piece": "search" },
+      { "id": "i5", "label": "Emails", "piece": "queue" }, { "id": "i6", "label": "Reports", "piece": "worker" },
+      { "id": "i7", "label": "Passwords", "piece": "lock" }, { "id": "i8", "label": "Page files", "piece": "cdn" },
+      { "id": "i9", "label": "Metrics", "piece": "monitor" }, { "id": "i10", "label": "Time limits", "piece": "clock" },
+      { "id": "i11", "label": "Names", "piece": "dns" }, { "id": "i12", "label": "API routes", "piece": "gateway" }
+    ],
+    "parts": [
+      { "label": "First", "ordered": true }, { "label": "Again", "repeat": true }, { "label": "One only", "max": 1 },
+      { "label": "Two in order", "ordered": true, "max": 2 }, { "label": "Kept" }, { "label": "Dropped" }
+    ],
+    "flags": [{ "id": "safe", "label": "Safe to retry", "piece": "lock" }]
+  },
+  "cases": [{ "id": "big-1", "ask": "Mark what belongs in each tray. Some cards belong in more than one." }],
+  "expected": [{ "id": "big-1", "answer": { "parts": [["i2", "i1", "i3"], ["i5", "i5"], ["i7"], ["i9", "i10"], ["i4", "i6"], ["i8"]], "flags": { "safe": true } } }]
+}
