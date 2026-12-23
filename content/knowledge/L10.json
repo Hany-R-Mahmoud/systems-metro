@@ -1,0 +1,416 @@
+{
+  "ruleSources": [
+    {
+      "id": "otel-primer-l10",
+      "publisher": "OpenTelemetry documentation",
+      "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+      "version": "read 2026-12-23",
+      "summary": "What metrics, logs and distributed traces each record.",
+      "scope": "K1001, K1002, K1003"
+    },
+    {
+      "id": "cloudwatch-statistics-l10",
+      "publisher": "Amazon Web Services, CloudWatch User Guide",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html",
+      "version": "read 2026-12-23",
+      "summary": "Meaning of the average and percentile statistics.",
+      "scope": "K1004, K1005, K1007"
+    },
+    {
+      "id": "sre-slo-l10",
+      "publisher": "Google, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "version": "read 2026-12-23",
+      "summary": "Objectives as bounds on an indicator; why spreads beat averages.",
+      "scope": "K1006, K1010"
+    },
+    {
+      "id": "sre-workbook-slo-l10",
+      "publisher": "Google, The Site Reliability Workbook",
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "version": "read 2026-12-23",
+      "summary": "Indicators as good over total events, and the error budget.",
+      "scope": "K1008, K1009"
+    },
+    {
+      "id": "dapper-l10",
+      "publisher": "Google Research, Dapper tracing paper (Sigelman et al.)",
+      "url": "https://research.google.com/archive/papers/dapper-2010-1.pdf",
+      "version": "2010-04",
+      "summary": "Traces as trees of timed spans linked by parent ids.",
+      "scope": "K1011, K1012, K1013"
+    },
+    {
+      "id": "sre-monitoring-l10",
+      "publisher": "Google, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "version": "read 2026-12-23",
+      "summary": "Symptoms and causes, and what deserves a page.",
+      "scope": "K1014, K1015"
+    },
+    {
+      "id": "prometheus-alerting-l10",
+      "publisher": "Prometheus documentation",
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+      "version": "read 2026-12-23",
+      "summary": "How an alert waits for its condition to hold before firing.",
+      "scope": "K1016"
+    },
+    {
+      "id": "k8s-deployment-l10",
+      "publisher": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "version": "read 2026-12-23",
+      "summary": "Rolling update limits and rolling back a deployment.",
+      "scope": "K1017, K1018"
+    },
+    {
+      "id": "aws-ecs-bluegreen-l10",
+      "publisher": "Amazon Web Services, ECS Developer Guide",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/blue-green-deployment-how-it-works.html",
+      "version": "read 2026-12-23",
+      "summary": "Phases of a blue/green deployment, rollback included.",
+      "scope": "K1019"
+    },
+    {
+      "id": "sre-canary-l10",
+      "publisher": "Google, The Site Reliability Workbook",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "version": "read 2026-12-23",
+      "summary": "A partial, checked release that is continued or undone.",
+      "scope": "K1020"
+    },
+    {
+      "id": "k8s-hpa-l10",
+      "publisher": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+      "version": "read 2026-12-23",
+      "summary": "How the autoscaler turns readings into a replica count.",
+      "scope": "K1022, K1023"
+    },
+    {
+      "id": "aws-target-tracking-l10",
+      "publisher": "Amazon Web Services, EC2 Auto Scaling User Guide",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+      "version": "read 2026-12-23",
+      "summary": "Which metrics can steer scaling, target values and warm-up.",
+      "scope": "K1021, K1024"
+    },
+    {
+      "id": "sre-nalsd-l10",
+      "publisher": "Google, The Site Reliability Workbook",
+      "url": "https://sre.google/workbook/non-abstract-design/",
+      "version": "read 2026-12-23",
+      "summary": "Worked sizing arithmetic for traffic, storage and network.",
+      "scope": "K1025, K1026, K1027"
+    },
+    {
+      "id": "sre-cascading-failures",
+      "publisher": "Google, Site Reliability Engineering book",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "version": "read 2026-12-23",
+      "summary": "Overload, queues and how failures spread between servers.",
+      "scope": "K301, K302, K303"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1001",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "A metric is a number measured or added up over a stretch of time, such as a request rate or how busy a machine is. It answers how much, how often and whether that is changing. The game's metrics keep nothing about any single request.",
+      "misconception": "A dashboard number can tell what happened to one particular request.",
+      "sourceId": "otel-primer-l10",
+      "section": "Reliability and metrics",
+      "dependsOn": []
+    },
+    {
+      "id": "K1002",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "A log is a timestamped message that a service writes about something that happened. It holds the details that service saw at that moment. The game's logs are not tied together into one request's route.",
+      "misconception": "One service's log shows the whole journey of a request through the system.",
+      "sourceId": "otel-primer-l10",
+      "section": "Logs",
+      "dependsOn": []
+    },
+    {
+      "id": "K1003",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A distributed trace records the route one request took through the services, as timed steps called spans. It answers where that request went and where its time was spent.",
+      "misconception": "A trace is just a larger log file, or a total over many requests.",
+      "sourceId": "otel-primer-l10",
+      "section": "Distributed traces",
+      "dependsOn": []
+    },
+    {
+      "id": "K1004",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "The average of a set of response times is their total divided by how many there are.",
+      "misconception": "The average is the time in the middle of the sorted list.",
+      "sourceId": "cloudwatch-statistics-l10",
+      "section": "CloudWatch statistics definitions",
+      "dependsOn": []
+    },
+    {
+      "id": "K1005",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "A percentile places a value within the whole set: p90 marks where about 90 in 100 values lie at or under it. The game uses the nearest rank method: sort from smallest, then take the value at position N percent of the count, rounded up. Other tools may interpolate.",
+      "misconception": "p90 is 90 percent of the slowest time, or the ninetieth value whatever the count.",
+      "sourceId": "cloudwatch-statistics-l10",
+      "section": "CloudWatch statistics definitions",
+      "dependsOn": []
+    },
+    {
+      "id": "K1006",
+      "kind": "comparison",
+      "boundary": "exact",
+      "statement": "An average can hide a slow tail: a small share of very slow requests may barely show in it. The median describes a typical request and high percentiles describe the slow end.",
+      "misconception": "A good average means users are getting fast answers.",
+      "sourceId": "sre-slo-l10",
+      "section": "Aggregation",
+      "dependsOn": []
+    },
+    {
+      "id": "K1007",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "With only a count for each time band, add the counts from the fastest band upward. The pN value lies in the first band where the running total reaches N percent of all requests, rounded up.",
+      "misconception": "The p99 is always in the slowest band, or in the band holding 1 percent of requests.",
+      "sourceId": "cloudwatch-statistics-l10",
+      "section": "CloudWatch statistics definitions",
+      "dependsOn": [
+        "K1005"
+      ]
+    },
+    {
+      "id": "K1008",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "A service level indicator can be written as good events divided by all events. What makes an event good is stated in advance, for example no server error and fast enough.",
+      "misconception": "Any request that got a success code is good, however long it took.",
+      "sourceId": "sre-workbook-slo-l10",
+      "section": "What to Measure: Using SLIs",
+      "dependsOn": []
+    },
+    {
+      "id": "K1009",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "The error budget is 100 percent minus the objective. In events, it is that share of all events in the period: a 99.5 percent objective over 40,000 requests allows 200 bad ones.",
+      "misconception": "The budget is a fixed number of errors, the same at any traffic.",
+      "sourceId": "sre-workbook-slo-l10",
+      "section": "Reliability Targets and Error Budgets",
+      "dependsOn": [
+        "K1008"
+      ]
+    },
+    {
+      "id": "K1010",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "An objective with a lower bound is met while the indicator is at or above it. So bad events up to and including the whole budget still meet it, and one more misses it.",
+      "misconception": "Using up the budget exactly already breaks the objective.",
+      "sourceId": "sre-slo-l10",
+      "section": "Objectives",
+      "dependsOn": [
+        "K1009"
+      ]
+    },
+    {
+      "id": "K1011",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A trace is a tree of spans. Each span is one piece of work with a start, an end and the id of the span that caused it; the one with no parent is the root, where the request began.",
+      "misconception": "The order in which spans arrive at the collector is the order in which they ran.",
+      "sourceId": "dapper-l10",
+      "section": "2.1 Trace trees and spans",
+      "dependsOn": []
+    },
+    {
+      "id": "K1012",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A child span is work its parent asked for, so follow parent links, not the list order. In the game a parent makes its calls one at a time in start-time order, and each reply returns to it before the next call.",
+      "misconception": "After one service finishes, the request passes straight on to the next span's service.",
+      "sourceId": "dapper-l10",
+      "section": "2.1 Trace trees and spans",
+      "dependsOn": [
+        "K1011"
+      ]
+    },
+    {
+      "id": "K1013",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "In the game a span stays open while it waits for its calls, and those calls don't overlap. Its own time is its duration minus the durations of its direct children.",
+      "misconception": "The longest span is the service that wasted the most time.",
+      "sourceId": "dapper-l10",
+      "section": "2.1 Trace trees and spans",
+      "dependsOn": [
+        "K1011"
+      ]
+    },
+    {
+      "id": "K1014",
+      "kind": "comparison",
+      "boundary": "exact",
+      "statement": "A symptom is what is going wrong as seen from outside; a cause is the reason it happens. Monitoring should be able to show both.",
+      "misconception": "A busy processor is itself a failure that users notice.",
+      "sourceId": "sre-monitoring-l10",
+      "section": "Symptoms Versus Causes",
+      "dependsOn": []
+    },
+    {
+      "id": "K1015",
+      "kind": "comparison",
+      "boundary": "simplified",
+      "statement": "Page a person when the problem is urgent, needs action, and is hurting users or is about to. A cause earns a page only when harm from it is certain and very near; in the game everything else waits.",
+      "misconception": "Every unusual reading on any machine should wake someone.",
+      "sourceId": "sre-monitoring-l10",
+      "section": "Tying These Principles Together",
+      "dependsOn": [
+        "K1014"
+      ]
+    },
+    {
+      "id": "K1016",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "An alert with a wait fires only after its condition has held at every check for that long, counted from the first check where it held. A check where it does not hold starts the wait over. The game checks once a minute, and a reading equal to the limit is not above it.",
+      "misconception": "A wait of 3 minutes means three bad readings, in a row or not.",
+      "sourceId": "prometheus-alerting-l10",
+      "section": "Defining alerting rules",
+      "dependsOn": []
+    },
+    {
+      "id": "K1017",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A rolling update swaps old copies for new ones in batches. One limit says how many copies above the wanted number may run, another how many may be missing. With no extra copy allowed, old ones stop first; with none allowed missing, new ones start and become ready first.",
+      "misconception": "A rolling update starts all new copies at once, then stops all old ones.",
+      "sourceId": "k8s-deployment-l10",
+      "section": "Rolling Update Deployment",
+      "dependsOn": []
+    },
+    {
+      "id": "K1018",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Rolling back a rolling update is another rolling update, toward the previous version. A rollout that stops making progress is reported, not undone by itself. In the game the same limits apply both ways.",
+      "misconception": "A failed rollout always restores the old version by itself, in one step.",
+      "sourceId": "k8s-deployment-l10",
+      "section": "Rolling Back a Deployment",
+      "dependsOn": [
+        "K1017"
+      ]
+    },
+    {
+      "id": "K1019",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Blue/green: a new set of copies starts beside the old one, is tested before real traffic reaches it, then takes over the traffic and is watched. If all is well the old set is removed. If trouble shows, traffic stays with or returns to the old set, and in the game the new set is then removed.",
+      "misconception": "Blue/green updates the running copies in place, so going back means installing again.",
+      "sourceId": "aws-ecs-bluegreen-l10",
+      "section": "Amazon ECS blue/green service deployments workflow",
+      "dependsOn": []
+    },
+    {
+      "id": "K1020",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A canary gives the new version a small part of real traffic for a limited time and compares it with the old. If it looks good the rollout goes on; if not it is rolled back. The game moves everyone in one step after a good canary, and removes whichever set is no longer used.",
+      "misconception": "A canary is a private test that no real user touches.",
+      "sourceId": "sre-canary-l10",
+      "section": "A Roll Forward Deployment Versus a Simple Canary Deployment",
+      "dependsOn": []
+    },
+    {
+      "id": "K1021",
+      "kind": "comparison",
+      "boundary": "simplified",
+      "statement": "A signal can steer autoscaling when it says how busy each machine is and moves in proportion: twice the machines at the same load halves it, and twice the load on the same machines doubles it. A total across the whole group does not do this.",
+      "misconception": "Anything that rises when traffic rises is a good scaling signal.",
+      "sourceId": "aws-target-tracking-l10",
+      "section": "Choose metrics",
+      "dependsOn": []
+    },
+    {
+      "id": "K1022",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "The autoscaler wants current copies times the current reading divided by the target, rounded up. It changes nothing when that ratio of reading to target is within 0.1 of 1, its default tolerance.",
+      "misconception": "Round to the nearest whole machine, or react to every small gap from the target.",
+      "sourceId": "k8s-hpa-l10",
+      "section": "Algorithm details",
+      "dependsOn": []
+    },
+    {
+      "id": "K1023",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "With several signals, each gives its own wanted count and the largest is used. The result stays between the configured minimum and maximum.",
+      "misconception": "The autoscaler averages what the signals ask for.",
+      "sourceId": "k8s-hpa-l10",
+      "section": "Algorithm details",
+      "dependsOn": [
+        "K1022"
+      ]
+    },
+    {
+      "id": "K1024",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "A newly started machine needs warm-up time before it counts, so a target is set as high as possible while leaving room for a sudden rise. In the game new machines serve nothing until ready, and the machines already running must carry a sudden jump alone.",
+      "misconception": "Autoscaling makes spare room unnecessary, so the target can sit at full capacity.",
+      "sourceId": "aws-target-tracking-l10",
+      "section": "Define target value",
+      "dependsOn": []
+    },
+    {
+      "id": "K1025",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "The average rate per second is the count for a day divided by 86,400, the seconds in a day.",
+      "misconception": "A day's requests divided by 1,000 or by 3,600 gives the rate per second.",
+      "sourceId": "sre-nalsd-l10",
+      "section": "Calculations",
+      "dependsOn": []
+    },
+    {
+      "id": "K1026",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "Storage needed is items added per day times the size of each, times the days kept, times the number of copies. The game ignores indexes, compression and other overhead.",
+      "misconception": "Keeping three copies changes reliability but not the disk space.",
+      "sourceId": "sre-nalsd-l10",
+      "section": "Calculations",
+      "dependsOn": []
+    },
+    {
+      "id": "K1027",
+      "kind": "formula",
+      "boundary": "exact",
+      "statement": "Bytes per second on a link are requests per second times bytes per request; multiply by 8 for bits per second. The game uses decimal units: 1 KB is 1,000 bytes, and each larger unit is 1,000 of the one before.",
+      "misconception": "A megabyte per second and a megabit per second are the same.",
+      "sourceId": "sre-nalsd-l10",
+      "section": "Calculations",
+      "dependsOn": []
+    },
+    {
+      "id": "K1028",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Plan capacity for the busiest rate, not the daily average. In the game the peak rate is the average times a factor the case gives, and each part must cover the peak; covering it exactly is enough.",
+      "misconception": "Enough machines for the average rate is enough machines.",
+      "sourceId": "sre-cascading-failures",
+      "section": "Perform capacity planning",
+      "dependsOn": [
+        "K1025"
+      ]
+    }
+  ]
+}

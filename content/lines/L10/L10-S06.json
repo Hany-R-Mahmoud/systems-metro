@@ -1,0 +1,72 @@
+{
+  "id": "L10-S06",
+  "card": {
+    "points": [
+      "A rollout puts a new version into service while keeping a way back.",
+      "Rolling: replace copies in batches, within limits on extra and missing copies. A new copy counts only once it is ready.",
+      "To undo a rolling update, roll the previous version out the same way. A stuck rollout does not undo itself.",
+      "Blue-green: start a second set, test it privately, move all traffic, watch. Drop the old set if fine; else go back.",
+      "Canary: start the new set, give it a small share of real traffic, compare. Good: move all, drop the old. Bad: go back.",
+      "Going back means all traffic on the old set, and the new set removed."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "lb",
+          "piece": "balancer",
+          "label": "Balancer"
+        },
+        {
+          "id": "old",
+          "piece": "service",
+          "label": "Old version"
+        },
+        {
+          "id": "new",
+          "piece": "service",
+          "label": "New version"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "lb",
+          "label": "requests"
+        },
+        {
+          "from": "lb",
+          "to": "old",
+          "label": "traffic"
+        },
+        {
+          "from": "lb",
+          "to": "new",
+          "label": "traffic"
+        }
+      ]
+    },
+    "rules": [
+      "K1017",
+      "K1018",
+      "K1019",
+      "K1020"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rolling-batches",
+      "tag": "rolling-batches",
+      "required": true
+    },
+    {
+      "family": "traffic-shift",
+      "tag": "traffic-shift",
+      "required": true
+    }
+  ]
+}

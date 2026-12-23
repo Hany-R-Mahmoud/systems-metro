@@ -1,0 +1,61 @@
+{
+  "id": "L10-S02",
+  "card": {
+    "points": [
+      "Response times vary from request to request. A few summary numbers describe the whole spread.",
+      "The average is all the times added up, divided by how many there are.",
+      "p90 marks the time that 90 in 100 stay within. Here: sort fastest first and take place 90% of the count, rounded up.",
+      "With counts per time band, add from the fastest band until you reach that many requests: the percentile is in that band.",
+      "p50 shows a typical request and a high percentile shows the slow end. An average can hide that slow end."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "mon",
+          "piece": "monitor",
+          "label": "Timings"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "app",
+          "label": "requests"
+        },
+        {
+          "from": "app",
+          "to": "mon",
+          "label": "times"
+        }
+      ]
+    },
+    "rules": [
+      "K1004",
+      "K1005",
+      "K1006",
+      "K1007"
+    ]
+  },
+  "steps": [
+    {
+      "family": "percentile-read",
+      "tag": "percentile-read",
+      "required": true
+    },
+    {
+      "family": "percentile-bucket",
+      "tag": "percentile-bucket",
+      "required": true
+    }
+  ]
+}

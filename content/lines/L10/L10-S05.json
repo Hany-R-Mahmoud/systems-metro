@@ -1,0 +1,70 @@
+{
+  "id": "L10-S05",
+  "card": {
+    "points": [
+      "Alerts bring a person in when the system needs one, without waking them for nothing.",
+      "A symptom is what is going wrong as users meet it. A cause is why it happens inside the system.",
+      "Page someone when action is urgent and users are hurt now, or certain to be very soon. Everything else waits.",
+      "An alert has a limit and a wait. It fires when checks stay above the limit for the whole wait, counted from the first one.",
+      "A check that is not above the limit starts the wait again."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "mon",
+          "piece": "monitor",
+          "label": "Checks"
+        },
+        {
+          "id": "oncall",
+          "piece": "client",
+          "label": "On call"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "app",
+          "label": "requests"
+        },
+        {
+          "from": "app",
+          "to": "mon",
+          "label": "readings"
+        },
+        {
+          "from": "mon",
+          "to": "oncall",
+          "label": "page"
+        }
+      ]
+    },
+    "rules": [
+      "K1014",
+      "K1015",
+      "K1016"
+    ]
+  },
+  "steps": [
+    {
+      "family": "alert-symptom",
+      "tag": "alert-symptom",
+      "required": true
+    },
+    {
+      "family": "alert-timer",
+      "tag": "alert-timer",
+      "required": true
+    }
+  ]
+}

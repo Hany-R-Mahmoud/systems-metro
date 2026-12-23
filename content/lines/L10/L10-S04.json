@@ -1,0 +1,59 @@
+{
+  "id": "L10-S04",
+  "card": {
+    "points": [
+      "A trace shows how one request moved through many services, so you can find where its time went.",
+      "Each piece of work is a span with a start time, a length and a parent. The span with no parent is where the request entered.",
+      "A child span is a call its parent made. Here calls go one at a time by start time, each replying before the next.",
+      "A span stays open while it waits for its calls. Its own time is its length minus the lengths of its direct children."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "gw",
+          "piece": "gateway",
+          "label": "Gateway"
+        },
+        {
+          "id": "orders",
+          "piece": "service",
+          "label": "Orders"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Orders DB"
+        }
+      ],
+      "links": [
+        {
+          "from": "gw",
+          "to": "orders",
+          "label": "calls"
+        },
+        {
+          "from": "orders",
+          "to": "db",
+          "label": "calls"
+        }
+      ]
+    },
+    "rules": [
+      "K1011",
+      "K1012",
+      "K1013"
+    ]
+  },
+  "steps": [
+    {
+      "family": "span-walk",
+      "tag": "span-walk",
+      "required": true
+    },
+    {
+      "family": "slow-span",
+      "tag": "slow-span",
+      "required": true
+    }
+  ]
+}

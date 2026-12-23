@@ -1,0 +1,69 @@
+{
+  "id": "L10-S01",
+  "card": {
+    "points": [
+      "A running system reports on itself, so you can ask what happened without changing it.",
+      "A metric is a number counted or measured over time, across many requests: rates, totals, how busy a machine is.",
+      "A log is a timestamped message a service writes about one event, with the details it saw.",
+      "A trace follows one request through the services it touched and times each step."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "users",
+          "piece": "client",
+          "label": "Users"
+        },
+        {
+          "id": "web",
+          "piece": "service",
+          "label": "Web"
+        },
+        {
+          "id": "pay",
+          "piece": "service",
+          "label": "Payments"
+        },
+        {
+          "id": "mon",
+          "piece": "monitor",
+          "label": "Signals"
+        }
+      ],
+      "links": [
+        {
+          "from": "users",
+          "to": "web",
+          "label": "requests"
+        },
+        {
+          "from": "web",
+          "to": "pay",
+          "label": "calls"
+        },
+        {
+          "from": "web",
+          "to": "mon",
+          "label": "reports"
+        },
+        {
+          "from": "pay",
+          "to": "mon",
+          "label": "reports"
+        }
+      ]
+    },
+    "rules": [
+      "K1001",
+      "K1002",
+      "K1003"
+    ]
+  },
+  "steps": [
+    {
+      "family": "signal-pick",
+      "tag": "signal-pick",
+      "required": true
+    }
+  ]
+}
