@@ -1,0 +1,8 @@
+{ "samples": [
+  {"case": "offset-resume-cause-01", "answer": {"parts": [[], ["r12", "r14"]]}, "correct": true},
+  {"case": "offset-resume-cause-03", "answer": {"parts": [[], ["r21", "r25", "r26"]]}, "correct": true},
+  {"case": "offset-resume-cause-01", "answer": {"parts": [["r12", "r14"], []]}, "correct": false},
+  {"case": "offset-resume-cause-01", "answer": {"parts": [[], ["r11", "r14"]]}, "correct": false},
+  {"case": "offset-resume-cause-04", "answer": {"parts": [[], ["r7", "r8", "r9", "r10"]]}, "correct": true},
+  {"case": "offset-resume-cause-06", "answer": {"parts": [["r5"], ["r3"]]}, "correct": false}
+]}

@@ -1,0 +1,8 @@
+{ "samples": [
+  {"case": "prefetch-window-cause-01", "answer": {"limit": 3}, "correct": true},
+  {"case": "prefetch-window-cause-01", "answer": {"limit": 4}, "correct": true},
+  {"case": "prefetch-window-cause-03", "answer": {"limit": 5}, "correct": true},
+  {"case": "prefetch-window-cause-03", "answer": {"limit": 3}, "correct": false},
+  {"case": "prefetch-window-cause-01", "answer": {"limit": 5}, "correct": false},
+  {"case": "prefetch-window-cause-05", "answer": {"limit": 4}, "correct": false}
+]}
