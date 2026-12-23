@@ -15,7 +15,7 @@
    },
    {
     "label": "Cold starts",
-    "value": "at most {$.maxCold}"
+    "value": "$.board.cold"
    },
    {
     "label": "A kept copy costs",
@@ -30,8 +30,8 @@
     "value": "only kept copies are started"
    },
    {
-    "label": "A copy that ends",
-    "value": "is free that second, and stays"
+    "label": "After a request",
+    "value": "its copy is free that second, and stays"
    }
   ],
   "strips": [
