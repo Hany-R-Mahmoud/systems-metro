@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "lru-02", "answer": { "parts": [["B"], ["A", "C"]] }, "correct": true },
+  { "case": "lru-06", "answer": { "parts": [["A", "B", "C", "D", "A"], ["D", "C", "B"]] }, "correct": true },
+  { "case": "lru-02", "answer": { "parts": [["A"], ["B", "C"]] }, "correct": false },
+  { "case": "lru-06", "answer": { "parts": [["B", "A", "C", "D", "A"], ["B", "C", "D"]] }, "correct": false }
+ ]
+}

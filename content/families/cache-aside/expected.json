@@ -1,0 +1,189 @@
+{
+ "family": "cache-aside",
+ "answers": [
+  {
+   "id": "aside-read-hit",
+   "ops": [
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    }
+   ],
+   "cachedAtEnd": true
+  },
+  {
+   "id": "aside-read-miss",
+   "ops": [
+    {
+     "op": "read",
+     "result": "miss",
+     "steps": [
+      "read-cache",
+      "read-store",
+      "add-to-cache",
+      "return"
+     ],
+     "rule": "K2"
+    }
+   ],
+   "cachedAtEnd": true
+  },
+  {
+   "id": "aside-miss-then-hit",
+   "ops": [
+    {
+     "op": "read",
+     "result": "miss",
+     "steps": [
+      "read-cache",
+      "read-store",
+      "add-to-cache",
+      "return"
+     ],
+     "rule": "K2"
+    },
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    }
+   ],
+   "cachedAtEnd": true
+  },
+  {
+   "id": "aside-update",
+   "ops": [
+    {
+     "op": "update",
+     "steps": [
+      "write-store",
+      "invalidate-cache"
+     ],
+     "orderMatters": true,
+     "rule": "K3"
+    }
+   ],
+   "cachedAtEnd": false
+  },
+  {
+   "id": "aside-update-then-read",
+   "ops": [
+    {
+     "op": "update",
+     "steps": [
+      "write-store",
+      "invalidate-cache"
+     ],
+     "orderMatters": true,
+     "rule": "K3"
+    },
+    {
+     "op": "read",
+     "result": "miss",
+     "steps": [
+      "read-cache",
+      "read-store",
+      "add-to-cache",
+      "return"
+     ],
+     "rule": "K2"
+    }
+   ],
+   "cachedAtEnd": true
+  },
+  {
+   "id": "aside-read-update-read-read",
+   "ops": [
+    {
+     "op": "read",
+     "result": "miss",
+     "steps": [
+      "read-cache",
+      "read-store",
+      "add-to-cache",
+      "return"
+     ],
+     "rule": "K2"
+    },
+    {
+     "op": "update",
+     "steps": [
+      "write-store",
+      "invalidate-cache"
+     ],
+     "orderMatters": true,
+     "rule": "K3"
+    },
+    {
+     "op": "read",
+     "result": "miss",
+     "steps": [
+      "read-cache",
+      "read-store",
+      "add-to-cache",
+      "return"
+     ],
+     "rule": "K2"
+    },
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    }
+   ],
+   "cachedAtEnd": true
+  },
+  {
+   "id": "through-update",
+   "ops": [
+    {
+     "op": "update",
+     "steps": [
+      "write-store",
+      "write-cache"
+     ],
+     "orderMatters": false,
+     "rule": "K4"
+    }
+   ],
+   "cachedAtEnd": true
+  },
+  {
+   "id": "through-update-then-read",
+   "ops": [
+    {
+     "op": "update",
+     "steps": [
+      "write-store",
+      "write-cache"
+     ],
+     "orderMatters": false,
+     "rule": "K4"
+    },
+    {
+     "op": "read",
+     "result": "hit",
+     "steps": [
+      "read-cache",
+      "return"
+     ],
+     "rule": "K1"
+    }
+   ],
+   "cachedAtEnd": true
+  }
+ ]
+}

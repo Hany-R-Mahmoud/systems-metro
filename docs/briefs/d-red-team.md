@@ -1,0 +1,5 @@
+Read-only review of lead D's plan. Work in: /Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/d-content
+Read `docs/plan-d.md`, `docs/leads/d-content.md`, `docs/leads/COMMON.md`, `data/contract.md`, `docs/contract-amendments.md`, `data/curriculum.json`, and sections 5, 6, 7 and Verification of `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/library/collections/system-design-metro-game/main-prompt.md`.
+Find what will break: a plan rule that contradicts the contract or the gold keys, a gold board in section 4 whose right answer is ambiguous or can't be played, a station of lines 1 to 12 whose goal can't be tested with the seven templates and their limits (list the hard ones with a better family idea), an oracle check that would pass even when both sides are wrong, two workers writing one file, and anything the done bar needs that the plan lacks.
+Write `docs/red-team-d.md`: one finding per line, with the plan section, the problem and the fix. Edit no other file. No web, no commits, no sub-agents.
+Report in 10 lines or fewer.
