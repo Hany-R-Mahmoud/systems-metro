@@ -1,3 +1,13 @@
+const asked = new Set();
+
+// Tells the worker once that a line was opened, so it can save that line's pictures.
+export function saveLine(id) {
+  if (asked.has(id)) return;
+  asked.add(id);
+  // Never resolves without a registration (?hook=1, no support): then nothing is saved.
+  globalThis.navigator?.serviceWorker?.ready.then((r) => r.active?.postMessage({ type: 'line', id }));
+}
+
 // Registers sw.js and shows the update bar. A new version only waits; nothing changes until the player taps.
 // Never reads or writes the save.
 

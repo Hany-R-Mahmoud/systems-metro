@@ -1,0 +1,13 @@
+{
+ "family": "shared-cache-answer",
+ "answers": [
+  {"id": "shared-cache-answer-mixed", "answer": ["get-menu", "get-hours"], "rules": ["K222", "K5", "K221"], "why": {"get-menu": "fresh", "post-menu-get": "not a GET", "get-stock": "stale", "get-hours": "fresh", "post-cart-add": "not a GET", "get-price": "no copy"}},
+  {"id": "shared-cache-answer-age-equals-life", "answer": ["get-menu"], "rules": ["K222", "K5", "K221"], "why": {"get-price": "stale", "get-menu": "fresh", "get-stock": "stale", "post-stock-get": "not a GET", "get-hours": "no copy"}},
+  {"id": "shared-cache-answer-grpc-only-reads", "answer": ["get-hours"], "rules": ["K222", "K5", "K221"], "why": {"post-menu-get": "not a GET", "post-stock-get": "not a GET", "get-hours": "fresh", "get-menu": "stale", "post-cart-add": "not a GET"}},
+  {"id": "shared-cache-answer-missing-copies", "answer": ["get-stock", "get-hours"], "rules": ["K222", "K5", "K221"], "why": {"get-menu": "no copy", "get-stock": "fresh", "post-menu-get": "not a GET", "get-price": "no copy", "get-hours": "fresh", "post-stock-get": "not a GET"}},
+  {"id": "shared-cache-answer-four-fresh", "answer": ["get-menu", "get-stock", "get-hours", "get-price"], "rules": ["K222", "K5", "K221"], "why": {"get-menu": "fresh", "get-stock": "fresh", "get-hours": "fresh", "post-cart-add": "not a GET", "get-price": "fresh"}},
+  {"id": "shared-cache-answer-mostly-stale", "answer": ["get-hours"], "rules": ["K222", "K5", "K221"], "why": {"get-menu": "stale", "get-stock": "stale", "get-hours": "fresh", "post-menu-get": "not a GET", "get-price": "stale"}},
+  {"id": "shared-cache-answer-young-posts", "answer": ["get-price"], "rules": ["K222", "K5", "K221"], "why": {"post-cart-add": "not a GET", "get-price": "fresh", "post-stock-get": "not a GET", "get-stock": "stale", "post-menu-get": "not a GET"}},
+  {"id": "shared-cache-answer-long-lives", "answer": ["get-hours", "get-stock"], "rules": ["K222", "K5", "K221"], "why": {"get-hours": "fresh", "get-menu": "stale", "get-stock": "fresh", "get-price": "stale", "post-menu-get": "not a GET", "post-cart-add": "not a GET"}}
+ ]
+}

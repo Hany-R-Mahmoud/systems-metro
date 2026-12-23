@@ -1,0 +1,616 @@
+{
+ "family": "least-conn",
+ "replay": "Vary the open counts and the order in which requests arrive and connections close.",
+ "cases": [
+  {
+   "id": "least-conn-01",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 3
+    },
+    {
+     "id": "b",
+     "open": 6
+    },
+    {
+     "id": "c",
+     "open": 8
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "close": "c",
+     "count": 6
+    },
+    {
+     "arrive": "R3"
+    }
+   ],
+   "board": {
+    "open": "A 3 \u00b7 B 6 \u00b7 C 8",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "C closes",
+      "sub": "6"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "id": "least-conn-02",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 4
+    },
+    {
+     "id": "b",
+     "open": 2
+    },
+    {
+     "id": "c",
+     "open": 5
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "close": "a",
+     "count": 2
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "close": "c",
+     "count": 4
+    },
+    {
+     "arrive": "R3"
+    },
+    {
+     "arrive": "R4"
+    }
+   ],
+   "board": {
+    "open": "A 4 \u00b7 B 2 \u00b7 C 5",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "A closes",
+      "sub": "2"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "C closes",
+      "sub": "4"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     },
+     {
+      "label": "R4",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ]
+   },
+   "note": "Tests choosing by open connections rather than by turn."
+  },
+  {
+   "id": "least-conn-03",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 2
+    },
+    {
+     "id": "b",
+     "open": 4
+    },
+    {
+     "id": "c",
+     "open": 9
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "close": "c",
+     "count": 8
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "arrive": "R3"
+    }
+   ],
+   "board": {
+    "open": "A 2 \u00b7 B 4 \u00b7 C 9",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "C closes",
+      "sub": "8"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   },
+   "note": "Boundary: closes turn the busiest server into the least busy."
+  },
+  {
+   "id": "least-conn-04",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 0
+    },
+    {
+     "id": "b",
+     "open": 3
+    },
+    {
+     "id": "c",
+     "open": 5
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "arrive": "R3"
+    },
+    {
+     "close": "b",
+     "count": 3
+    },
+    {
+     "arrive": "R4"
+    }
+   ],
+   "board": {
+    "open": "A 0 \u00b7 B 3 \u00b7 C 5",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     },
+     {
+      "label": "B closes",
+      "sub": "3"
+     },
+     {
+      "label": "R4",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ]
+   }
+  },
+  {
+   "id": "least-conn-05",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 5
+    },
+    {
+     "id": "b",
+     "open": 9
+    },
+    {
+     "id": "c",
+     "open": 7
+    }
+   ],
+   "events": [
+    {
+     "close": "b",
+     "count": 6
+    },
+    {
+     "arrive": "R1"
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "close": "a",
+     "count": 2
+    },
+    {
+     "arrive": "R3"
+    }
+   ],
+   "board": {
+    "open": "A 5 \u00b7 B 9 \u00b7 C 7",
+    "strip": [
+     {
+      "label": "B closes",
+      "sub": "6"
+     },
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "A closes",
+      "sub": "2"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "id": "least-conn-06",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 2
+    },
+    {
+     "id": "b",
+     "open": 5
+    },
+    {
+     "id": "c",
+     "open": 8
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "close": "b",
+     "count": 4
+    },
+    {
+     "arrive": "R3"
+    },
+    {
+     "arrive": "R4"
+    },
+    {
+     "close": "c",
+     "count": 7
+    },
+    {
+     "arrive": "R5"
+    },
+    {
+     "arrive": "R6"
+    }
+   ],
+   "board": {
+    "open": "A 2 \u00b7 B 5 \u00b7 C 8",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "B closes",
+      "sub": "4"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     },
+     {
+      "label": "R4",
+      "sub": "arrives"
+     },
+     {
+      "label": "C closes",
+      "sub": "7"
+     },
+     {
+      "label": "R5",
+      "sub": "arrives"
+     },
+     {
+      "label": "R6",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6"
+    ]
+   }
+  },
+  {
+   "id": "least-conn-07",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 1
+    },
+    {
+     "id": "b",
+     "open": 2
+    },
+    {
+     "id": "c",
+     "open": 10
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "close": "b",
+     "count": 2
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "arrive": "R3"
+    },
+    {
+     "close": "a",
+     "count": 2
+    },
+    {
+     "arrive": "R4"
+    }
+   ],
+   "board": {
+    "open": "A 1 \u00b7 B 2 \u00b7 C 10",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "B closes",
+      "sub": "2"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     },
+     {
+      "label": "A closes",
+      "sub": "2"
+     },
+     {
+      "label": "R4",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ]
+   }
+  },
+  {
+   "id": "least-conn-08",
+   "tag": "least-conn",
+   "rules": [
+    "K306",
+    "K307"
+   ],
+   "ask": "Tap the server that gets each new request.",
+   "servers": [
+    {
+     "id": "a",
+     "open": 10
+    },
+    {
+     "id": "b",
+     "open": 4
+    },
+    {
+     "id": "c",
+     "open": 6
+    }
+   ],
+   "events": [
+    {
+     "arrive": "R1"
+    },
+    {
+     "close": "c",
+     "count": 3
+    },
+    {
+     "arrive": "R2"
+    },
+    {
+     "arrive": "R3"
+    },
+    {
+     "close": "a",
+     "count": 9
+    },
+    {
+     "arrive": "R4"
+    }
+   ],
+   "board": {
+    "open": "A 10 \u00b7 B 4 \u00b7 C 6",
+    "strip": [
+     {
+      "label": "R1",
+      "sub": "arrives"
+     },
+     {
+      "label": "C closes",
+      "sub": "3"
+     },
+     {
+      "label": "R2",
+      "sub": "arrives"
+     },
+     {
+      "label": "R3",
+      "sub": "arrives"
+     },
+     {
+      "label": "A closes",
+      "sub": "9"
+     },
+     {
+      "label": "R4",
+      "sub": "arrives"
+     }
+    ],
+    "arrivals": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ]
+   }
+  }
+ ]
+}

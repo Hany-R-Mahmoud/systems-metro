@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "sticky-cookie-02", "answer": { "R1": "a", "R2": "new", "R3": "new", "R4": "new", "R5": "c" }, "correct": true },
+  { "case": "sticky-cookie-03", "answer": { "R1": "new", "R2": "a", "R3": "b", "R4": "new", "R5": "c" }, "correct": true },
+  { "case": "sticky-cookie-02", "answer": { "R1": "a", "R2": "new", "R3": "b", "R4": "new", "R5": "c" }, "correct": false },
+  { "case": "sticky-cookie-03", "answer": { "R1": "a", "R2": "a", "R3": "b", "R4": "b", "R5": "c" }, "correct": false }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "shared-cache-answer-mixed", "answer": ["get-hours", "get-menu"], "correct": true},
+  {"case": "shared-cache-answer-grpc-only-reads", "answer": ["get-hours"], "correct": true},
+  {"case": "shared-cache-answer-grpc-only-reads", "answer": ["post-menu-get", "post-stock-get", "get-hours"], "correct": false},
+  {"case": "shared-cache-answer-age-equals-life", "answer": ["get-price", "get-menu", "get-stock"], "correct": false}
+ ]
+}

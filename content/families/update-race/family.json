@@ -3,6 +3,7 @@
  "template": "order",
  "rules": ["K3", "K411", "K412"],
  "replay": "A seed varies the writer's order, whether the key is cached, and every duration and the reader's start.",
+ "levels": "The reader always reads the old value and fills within 3 ms of the delete.",
  "view": {
   "facts": [
    { "label": "Cached at start", "value": { "$pick": "$.cachedAtStart", "from": { "true": "Yes", "false": "No" } } },

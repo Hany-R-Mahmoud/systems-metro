@@ -1,0 +1,140 @@
+{
+ "family": "cdn-path",
+ "template": "trace",
+ "rules": [
+  "K5",
+  "K321",
+  "K322",
+  "K323"
+ ],
+ "replay": "A seed varies the edge delays and copy ages, the lifetime, the gaps between 2 or 3 requests and whether the response is private.",
+ "levels": "Always 3 requests for a public response, one of them arriving when the copy's age equals the lifetime.",
+ "view": {
+  "facts": [
+   {
+    "label": "Fresh for",
+    "value": "{$.lifetime} s"
+   },
+   {
+    "label": "Private",
+    "value": {
+     "$pick": "$.private",
+     "from": {
+      "true": "Yes",
+      "false": "No"
+     }
+    }
+   },
+   {
+    "label": "Copy at A",
+    "value": {
+     "$pick": "$.edges.0.age",
+     "from": {
+      "null": "none",
+      "else": "age {$.edges.0.age} s"
+     }
+    }
+   },
+   {
+    "label": "Copy at B",
+    "value": {
+     "$pick": "$.edges.1.age",
+     "from": {
+      "null": "none",
+      "else": "age {$.edges.1.age} s"
+     }
+    }
+   },
+   {
+    "label": "Copy at C",
+    "value": {
+     "$pick": "$.edges.2.age",
+     "from": {
+      "null": "none",
+      "else": "age {$.edges.2.age} s"
+     }
+    }
+   }
+  ],
+  "diagram": {
+   "nodes": {
+    "$concat": [
+     [
+      {
+       "id": "user",
+       "piece": "client",
+       "label": "User",
+       "at": [
+        0,
+        1
+       ]
+      }
+     ],
+     {
+      "$each": "$.edges",
+      "item": {
+       "id": "$item.id",
+       "piece": "cdn",
+       "label": "Edge {$item.id}",
+       "tag": "{$item.latencyMs} ms",
+       "at": [
+        1,
+        "$index"
+       ]
+      }
+     },
+     [
+      {
+       "id": "origin",
+       "piece": "service",
+       "label": "Origin",
+       "at": [
+        2,
+        1
+       ]
+      }
+     ]
+    ]
+   },
+   "links": [
+    {
+     "from": "user",
+     "to": "A"
+    },
+    {
+     "from": "A",
+     "to": "origin"
+    },
+    {
+     "from": "user",
+     "to": "B"
+    },
+    {
+     "from": "B",
+     "to": "origin"
+    },
+    {
+     "from": "user",
+     "to": "C"
+    },
+    {
+     "from": "C",
+     "to": "origin"
+    }
+   ]
+  },
+  "parts": {
+   "$each": "$.after",
+   "item": {
+    "label": {
+     "$pick": "$index",
+     "from": {
+      "0": "First request",
+      "else": "{$item} s later"
+     }
+    },
+    "start": "user"
+   }
+  }
+ }
+}

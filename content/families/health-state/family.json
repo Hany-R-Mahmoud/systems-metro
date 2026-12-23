@@ -1,0 +1,57 @@
+{
+ "family": "health-state",
+ "template": "order",
+ "rules": [
+  "K315",
+  "K316"
+ ],
+ "replay": "A seed varies both thresholds and a string of 6 to 10 checks that takes the server out at least once.",
+ "levels": "Out after 3 or 4 fails and back after 2 or 3 passes, 12 checks, with a fail run one short, a removal and a return.",
+ "view": {
+  "facts": [
+   {
+    "label": "Out after",
+    "value": "{$.fall} fails"
+   },
+   {
+    "label": "Back after",
+    "value": "{$.rise} passes"
+   },
+   {
+    "label": "At start",
+    "value": "In"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Checks, first to last",
+    "items": {
+     "$each": "$.checks",
+     "item": {
+      "label": "$item",
+      "sub": "{$n}"
+     }
+    }
+   }
+  ],
+  "tiles": [
+   {
+    "id": "stays-in",
+    "label": "Stays in"
+   },
+   {
+    "id": "goes-out",
+    "label": "Taken out"
+   },
+   {
+    "id": "stays-out",
+    "label": "Stays out"
+   },
+   {
+    "id": "comes-back",
+    "label": "Put back"
+   }
+  ],
+  "repeat": true
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "L02-S08",
+ "card": {
+  "points": [
+   "A rate limit keeps a caller from swamping a service while still letting a short burst through.",
+   "Picture a bucket of tokens. It has a fixed maximum, and tokens are added back at a set rate.",
+   "The price of a request is one token. When the bucket is empty, the request is turned away.",
+   "A full bucket wastes its top-ups, so however long you stay quiet, your next burst is no bigger than the bucket.",
+   "HTTP reports too many requests with status 429, and the reply may say how long to wait.",
+   "Tokens are easy to overcount: a long pause never leaves more than a full bucket."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "client",
+     "label": "Caller"
+    },
+    {
+     "id": "gate",
+     "piece": "gateway",
+     "label": "Limiter"
+    },
+    {
+     "id": "tick",
+     "piece": "clock",
+     "label": "Refill"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "API"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "gate",
+     "label": "requests"
+    },
+    {
+     "from": "tick",
+     "to": "gate",
+     "label": "add tokens"
+    },
+    {
+     "from": "gate",
+     "to": "api",
+     "label": "has a token"
+    }
+   ]
+  },
+  "rules": [
+   "K225",
+   "K226",
+   "K227"
+  ]
+ },
+ "steps": [
+  {
+   "family": "bucket-gate",
+   "tag": "bucket-gate",
+   "required": true
+  }
+ ]
+}

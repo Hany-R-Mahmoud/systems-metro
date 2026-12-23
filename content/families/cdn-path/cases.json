@@ -1,0 +1,319 @@
+{
+ "family": "cdn-path",
+ "replay": "A seed varies the edge delays and copy ages, the lifetime, the gaps between 2 or 3 requests and whether the response is private.",
+ "cases": [
+  {
+   "id": "cdn-path-01",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 60,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 70,
+     "age": null
+    },
+    {
+     "id": "B",
+     "latencyMs": 25,
+     "age": null
+    },
+    {
+     "id": "C",
+     "latencyMs": 40,
+     "age": null
+    }
+   ],
+   "after": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "cdn-path-02",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 60,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 80,
+     "age": 10
+    },
+    {
+     "id": "B",
+     "latencyMs": 20,
+     "age": null
+    },
+    {
+     "id": "C",
+     "latencyMs": 45,
+     "age": 5
+    }
+   ],
+   "after": [
+    0,
+    30,
+    30
+   ],
+   "note": "Tests edge choice when a copy sits at a different edge."
+  },
+  {
+   "id": "cdn-path-03-boundary",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 100,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 30,
+     "age": 70
+    },
+    {
+     "id": "B",
+     "latencyMs": 55,
+     "age": null
+    },
+    {
+     "id": "C",
+     "latencyMs": 90,
+     "age": null
+    }
+   ],
+   "after": [
+    0,
+    30
+   ],
+   "note": "Boundary: a copy whose age equals its lifetime."
+  },
+  {
+   "id": "cdn-path-04",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 300,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 15,
+     "age": null
+    },
+    {
+     "id": "B",
+     "latencyMs": 60,
+     "age": 5
+    },
+    {
+     "id": "C",
+     "latencyMs": 90,
+     "age": 10
+    }
+   ],
+   "after": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "cdn-path-05-private",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 60,
+   "private": true,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 35,
+     "age": null
+    },
+    {
+     "id": "B",
+     "latencyMs": 50,
+     "age": null
+    },
+    {
+     "id": "C",
+     "latencyMs": 20,
+     "age": null
+    }
+   ],
+   "after": [
+    0,
+    10
+   ],
+   "note": "Tests how the private mark affects caching at the edge."
+  },
+  {
+   "id": "cdn-path-06",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 30,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 40,
+     "age": null
+    },
+    {
+     "id": "B",
+     "latencyMs": 70,
+     "age": 5
+    },
+    {
+     "id": "C",
+     "latencyMs": 12,
+     "age": 45
+    }
+   ],
+   "after": [
+    0,
+    10,
+    40
+   ]
+  },
+  {
+   "id": "cdn-path-07",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 600,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 10,
+     "age": 100
+    },
+    {
+     "id": "B",
+     "latencyMs": 30,
+     "age": null
+    },
+    {
+     "id": "C",
+     "latencyMs": 55,
+     "age": null
+    }
+   ],
+   "after": [
+    0,
+    60,
+    120
+   ]
+  },
+  {
+   "id": "cdn-path-08",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 500,
+   "private": true,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 65,
+     "age": null
+    },
+    {
+     "id": "B",
+     "latencyMs": 15,
+     "age": null
+    },
+    {
+     "id": "C",
+     "latencyMs": 40,
+     "age": null
+    }
+   ],
+   "after": [
+    0,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "cdn-path-09",
+   "tag": "cdn-path",
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ],
+   "ask": "Move each request to where it is answered, and back to the user.",
+   "lifetime": 50,
+   "private": false,
+   "edges": [
+    {
+     "id": "A",
+     "latencyMs": 80,
+     "age": 1
+    },
+    {
+     "id": "B",
+     "latencyMs": 30,
+     "age": 20
+    },
+    {
+     "id": "C",
+     "latencyMs": 95,
+     "age": null
+    }
+   ],
+   "after": [
+    0,
+    40
+   ]
+  }
+ ]
+}

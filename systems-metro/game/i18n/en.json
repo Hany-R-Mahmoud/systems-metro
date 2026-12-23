@@ -4,10 +4,12 @@
   "app.failedHint": "Check the connection, then try again.",
   "app.unavailable": "This screen isn't available yet.",
   "app.screenFailed": "This screen couldn't be opened.",
+  "app.offline": "The game needs a connection the first time it opens.",
 
   "nav.back": "Back",
   "nav.map": "Map",
   "nav.menu": "Menu",
+  "nav.install": "Install",
 
   "title.about": "A metro map of how systems work. Read a station, then try it on a board.",
   "title.start": "Start",
@@ -36,6 +38,8 @@
   "card.closed": "This station isn't open yet.",
 
   "play.run": "Run",
+  "play.step": "Step",
+  "play.skip": "Skip",
   "play.undo": "Undo",
   "play.facts": "Facts",
   "play.stops": "Parts",

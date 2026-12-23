@@ -1,0 +1,16 @@
+{
+ "family": "rr-turns",
+ "template": "sort",
+ "rules": ["K304", "K307"],
+ "replay": "A seed varies the number of servers, whose turn it is and how long each request takes.",
+ "levels": "Four or five servers, eight requests, and the turn starts part way down the list.",
+ "view": {
+  "facts": [
+   { "label": "Policy", "value": "Round robin" },
+   { "label": "Weights", "value": "All equal" },
+   { "label": "Next turn", "value": "Server {$.next}" }
+  ],
+  "bins": { "$each": "$.servers", "item": { "id": "$item", "label": "Server {$item}", "piece": "service" } },
+  "items": { "$each": "$.requests", "item": { "id": "$item.id", "label": "{$item.id} · {$item.seconds} s" } }
+ }
+}

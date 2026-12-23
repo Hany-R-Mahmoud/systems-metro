@@ -1,0 +1,64 @@
+{
+  "id": "L03-S07",
+  "card": {
+    "points": [
+      "A gateway, a kind of reverse proxy, gives clients one address and passes each request on to the right service.",
+      "Clients only ever see the gateway, so you can relocate or divide the services without touching a single client.",
+      "Jobs every service needs alike can be done there once: ending TLS, checking the caller, limiting rates, logging.",
+      "Some jobs sound like shared checks but need one service's own data. Those stay inside that service."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "piece": "client",
+          "label": "Client"
+        },
+        {
+          "id": "gw",
+          "piece": "gateway",
+          "label": "Gateway"
+        },
+        {
+          "id": "orders",
+          "piece": "service",
+          "label": "Orders"
+        },
+        {
+          "id": "users",
+          "piece": "service",
+          "label": "Accounts"
+        }
+      ],
+      "links": [
+        {
+          "from": "client",
+          "to": "gw",
+          "label": "one address"
+        },
+        {
+          "from": "gw",
+          "to": "orders",
+          "label": "/orders"
+        },
+        {
+          "from": "gw",
+          "to": "users",
+          "label": "/accounts"
+        }
+      ]
+    },
+    "rules": [
+      "K318",
+      "K319",
+      "K320"
+    ]
+  },
+  "steps": [
+    {
+      "family": "edge-jobs",
+      "tag": "edge-jobs",
+      "required": true
+    }
+  ]
+}

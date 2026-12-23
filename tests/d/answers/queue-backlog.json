@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "queue-backlog-01", "answer": { "backlog": 600, "waitSeconds": 6 }, "correct": true },
+  { "case": "queue-backlog-02", "answer": { "backlog": 0, "waitSeconds": 0 }, "correct": true },
+  { "case": "queue-backlog-01", "answer": { "backlog": 2600, "waitSeconds": 26 }, "correct": false },
+  { "case": "queue-backlog-04", "answer": { "backlog": 1800, "waitSeconds": 1 }, "correct": false }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "samples": [
+  {
+   "case": "grpc-shape-01-plain",
+   "answer": {
+    "a": "u",
+    "b": "ss",
+    "c": "cs",
+    "d": "bi",
+    "e": "u"
+   },
+   "correct": true
+  },
+  {
+   "case": "grpc-shape-02-big-message-boundary",
+   "answer": {
+    "a": "u",
+    "b": "cs",
+    "c": "ss",
+    "d": "bi",
+    "e": "u"
+   },
+   "correct": true
+  },
+  {
+   "case": "grpc-shape-03-direction-mistake",
+   "answer": {
+    "a": "cs",
+    "b": "ss",
+    "c": "cs",
+    "d": "ss",
+    "e": "bi"
+   },
+   "correct": false
+  },
+  {
+   "case": "grpc-shape-02-big-message-boundary",
+   "answer": {
+    "a": "bi",
+    "b": "cs",
+    "c": "ss",
+    "d": "bi",
+    "e": "u"
+   },
+   "correct": false
+  }
+ ]
+}

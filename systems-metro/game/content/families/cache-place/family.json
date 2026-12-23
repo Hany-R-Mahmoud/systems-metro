@@ -3,6 +3,7 @@
  "template": "place",
  "rules": ["K401", "K402", "K403", "K404", "K1"],
  "replay": "A seed varies which item of each sort is drawn from a fixed pool of 20, and the tile order.",
+ "levels": "same",
  "view": {
   "facts": { "$each": "$.items", "item": { "label": "$item.name", "value": "$item.note" } },
   "diagram": {

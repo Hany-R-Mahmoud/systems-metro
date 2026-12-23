@@ -9,6 +9,7 @@ import { lineDone, states, suggestedLine } from './seq/station.js';
 import { h, optional } from './ui/dom.js';
 import { frame } from './ui/frame.js';
 import { mountNotice } from './ui/notice.js';
+import { mountOffline, offerInstall } from './ui/offline.js';
 import { mountPlay } from './ui/play-host.js';
 import { mountTopbar } from './ui/topbar.js';
 import { mountLine } from './world/line.js';
@@ -43,6 +44,7 @@ async function boot() {
     content = await loadContent(at('../content/').href);
   } catch (error) {
     console.warn(error);
+    if (!navigator.onLine) return mountOffline(app, t);
     mountNotice(app, {
       title: t('app.failed', "The game couldn't load."),
       text: t('app.failedHint', 'Check the connection, then try again.'),
@@ -128,6 +130,7 @@ async function boot() {
     backing = false;
   };
   const bar = mountTopbar(app, { t, onBack: goBack, onAction: (action) => game.act(action) });
+  offerInstall(app.querySelector('#sm-ui-menu'), t);
   const screen = h('div', { class: 'sm-ui-screen' });
   app.append(screen);
 
@@ -183,6 +186,7 @@ async function boot() {
         t,
       });
       el.querySelector('h1').tabIndex = -1;
+      load('./ui/update.js').then((m) => m?.saveLine(line.id));
       return { update: () => view.update(statesNow()), destroy: () => view.destroy() };
     },
 
