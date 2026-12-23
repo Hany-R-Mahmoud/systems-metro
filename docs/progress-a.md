@@ -39,6 +39,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
 | D-1 (closed 2026-12-23) | 19 owner images missing | All 19 arrived in `main` 9307bf3 | Done |
+| D-1, batch 2 (closed 2026-12-23) | 154 images of amendment 5 | All 154 arrived in `main` 7bd69bc; 171 pictures in `art/index.json` | Done |
 
 ## Prompt findings
 1. `data/knowledge-rules.json` uses rule kinds `procedure`, `formula` and `model`; the Game-Anything schema allows only `skill` and `fact`. `design/knowledge.json` uses `skill`.
@@ -47,6 +48,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
+- Running: a-pics2 (`docs/briefs/a-pics2.md`) in `../a-shell-core`: every picture place checked with the real pictures, stills retaken. Then: look at each still, commit, merge, stop the old gate page, run `ga checkpoint systems-metro style` again (new revision), send the updated gate note.
 - Owner images arrived (main 9307bf3), D-1 closed; a-art is merged: icons, share image, `art/index.json` written by the build. A second image batch may come as a contract amendment; pictures are found by file name.
 - For the owner: `line-13.png` has a drawing defect at the upper left of the ring (one track missing, ragged stubs, broken outline). It needs a new picture; the game uses it as it is until then.
 - At publish time `og:image` needs the full address.
