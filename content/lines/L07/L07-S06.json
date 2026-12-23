@@ -1,0 +1,66 @@
+{
+  "id": "L07-S06",
+  "card": {
+    "points": [
+      "Backpressure means the receiver controls how much may come, however quick the sender is.",
+      "A receiver asks for items. The source here sends what it has at once, but never more in total than was asked.",
+      "Each new request adds to what was asked for and not yet sent.",
+      "A prefetch limit caps the unconfirmed messages a queue has pushed out. Here, as space opens, the oldest waiting ones go at once.",
+      "A confirmation covers one message, or, if flagged so, that message and all unconfirmed ones before it."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "source",
+          "piece": "service",
+          "label": "Source"
+        },
+        {
+          "id": "queue",
+          "piece": "queue",
+          "label": "Queue"
+        },
+        {
+          "id": "worker",
+          "piece": "worker",
+          "label": "Receiver"
+        }
+      ],
+      "links": [
+        {
+          "from": "source",
+          "to": "queue",
+          "label": "send"
+        },
+        {
+          "from": "queue",
+          "to": "worker",
+          "label": "push"
+        },
+        {
+          "from": "worker",
+          "to": "queue",
+          "label": "ask, confirm"
+        }
+      ]
+    },
+    "rules": [
+      "K716",
+      "K717",
+      "K718",
+      "K719"
+    ]
+  },
+  "steps": [
+    {
+      "family": "demand-credit",
+      "tag": "demand-credit",
+      "required": true
+    },
+    {
+      "family": "prefetch-window",
+      "tag": "prefetch-window",
+      "required": true
+    }
+  ]
+}

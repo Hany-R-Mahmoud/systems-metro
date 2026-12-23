@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "dead-letter-03", "answer": { "parts": [["queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "queue", "dlq"]] }, "correct": true },
+  { "case": "dead-letter-06", "answer": { "parts": [["queue", "worker", "queue", "worker", "queue", "dlq"], ["queue", "worker", "done"]] }, "correct": true },
+  { "case": "dead-letter-03", "answer": { "parts": [["queue", "worker", "queue", "worker", "done"], ["queue", "worker", "queue", "worker", "queue", "worker", "done"]] }, "correct": false },
+  { "case": "dead-letter-06", "answer": { "parts": [["queue", "dlq"], ["queue", "worker", "done"]] }, "correct": false }
+ ]
+}

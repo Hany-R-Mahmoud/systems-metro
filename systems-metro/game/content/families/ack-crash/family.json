@@ -1,0 +1,36 @@
+{
+ "family": "ack-crash",
+ "template": "sort",
+ "rules": [
+  "K706",
+  "K707",
+  "K708"
+ ],
+ "replay": "A seed varies the number of messages, the step order, when each worker dies and whether ids are saved.",
+ "levels": "Six messages, including a crash between steps with and without a saved id.",
+ "view": {
+  "facts": "$.board.facts",
+  "strips": "$.board.strips",
+  "bins": [
+   {
+    "id": "never",
+    "label": "Never done"
+   },
+   {
+    "id": "once",
+    "label": "Done once"
+   },
+   {
+    "id": "twice",
+    "label": "Done twice"
+   }
+  ],
+  "items": {
+   "$each": "$.messages",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.id"
+   }
+  }
+ }
+}

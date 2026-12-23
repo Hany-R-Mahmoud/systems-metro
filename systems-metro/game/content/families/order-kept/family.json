@@ -1,0 +1,16 @@
+{
+ "family": "order-kept",
+ "template": "mark",
+ "rules": [
+  "K710",
+  "K711",
+  "K712"
+ ],
+ "replay": "A seed varies the partition count, whether it grows, the keys and the pairs.",
+ "levels": "The topic always grows, with same-key pairs that move and stay and a different-key pair that holds.",
+ "view": {
+  "facts": "$.board.facts",
+  "strips": "$.board.strips",
+  "items": "$.board.pairs"
+ }
+}

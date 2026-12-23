@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "offset-resume-01", "answer": { "parts": [["r4", "r5", "r6"]] }, "correct": true },
+  { "case": "offset-resume-02", "answer": { "parts": [[]] }, "correct": true },
+  { "case": "offset-resume-01", "answer": { "parts": [["r5", "r6"]] }, "correct": false },
+  { "case": "offset-resume-05", "answer": { "parts": [["r6", "r7", "r8"]] }, "correct": false }
+ ]
+}
