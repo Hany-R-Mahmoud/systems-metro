@@ -147,9 +147,9 @@ for (const size of Object.keys(SIZES)) {
     const dev = await openDev({ t: 'mark', f: 'lru-evict', c: 'lru-02', size });
     const slots = () => dev.page.locator('.sm-mark-slot').allTextContents();
     try {
-      assert.deepEqual(await slots(), ['1'], 'one open place, however many keys leave');
+      assert.deepEqual(await slots(), [''], 'one open place without a number, however many keys leave');
       await dev.page.click(src('B'));
-      assert.deepEqual(await slots(), ['2']);
+      assert.deepEqual(await slots(), ['']);
       await open(dev, 'mark-big', 'big-1');
       const two = dev.page.locator('.sm-mark-tray:nth-child(4) .sm-mark-slot');
       assert.deepEqual(await two.allTextContents(), ['1', '2'], 'max draws numbered places');

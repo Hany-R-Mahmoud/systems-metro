@@ -129,6 +129,7 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
   const end = (skipped) => finish({ ended: true, skipped });
   const control = (name, className, onClick) => {
     const button = make('button', `sm-replay-button ${className}`, text(name));
+    button.dataset.gaAction = name.slice('replay.'.length);
     button.addEventListener('click', onClick);
     controls.append(button);
     return button;
@@ -253,6 +254,9 @@ export function playReplay({ root, bound, frames, called, board, light, placeNam
         const node = tile(id);
         spot.replaceChildren(node);
         pair.classList.add('is-landed');
+        // the newest pair is always in sight, even when the pairs don't all fit
+        const under = pair.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom;
+        if (under > 0) stage.scrollTop += under;
         if (was.has(id)) fly(node, was.get(id), 420, 'cubic-bezier(.5, 0, .7, 1.25)');
       }
       shown.clear();

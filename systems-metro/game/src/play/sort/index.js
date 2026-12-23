@@ -61,6 +61,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     const box = make('div', 'sm-sort-bin');
     box.dataset.bin = bin.id;
     const sign = make('button', 'sm-sort-sign');
+    sign.dataset.gaAction = `place:${bin.id}`;
     sign.append(...icon(bin.piece), make('span', 'sm-sort-name', bin.label));
     const inside = make('div', 'sm-sort-inside');
     inside.setAttribute('role', 'group');
@@ -80,11 +81,13 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   tray.addEventListener('click', (e) => { if (e.target === tray) mover.press('tray'); });
   const home = make('button', 'sm-sort-home', text('sort.back'));
   home.dataset.group = 'home';
+  home.dataset.gaAction = 'return';
   frame.trayEl.append(tray);
 
   const items = lists.map((list) => list.map((item) => {
     const node = make('button', 'sm-sort-item');
     node.dataset.item = item.id;
+    node.dataset.gaAction = `item:${item.id}`;
     const name = make('span', 'sm-sort-name', item.label);
     node.append(...icon(item.piece), name);
     return { id: item.id, label: item.label, el: node, name };

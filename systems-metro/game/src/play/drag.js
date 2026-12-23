@@ -137,7 +137,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
       const ghost = drag.el.cloneNode(true);
       ghost.classList.add('sm-play-ghost');
       ghost.setAttribute('aria-hidden', 'true');
-      for (const name of ['id', 'data-test', 'tabindex']) ghost.removeAttribute(name);
+      for (const name of ['id', 'data-test', 'data-ga-action', 'tabindex']) ghost.removeAttribute(name);
       Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
       root.append(ghost);
       drag.el.classList.add('sm-play-dragging');

@@ -8,6 +8,7 @@ const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], Arro
 const blank = () => ({ slots: {}, links: [], selected: [], token: null, path: [], marks: {}, badges: {}, load: {}, off: [], lost: {}, counts: {}, names: {}, locked: false });
 const CUT = 44; // side of a Remove button
 let boards = 0;
+let ruler; // made at first use: node checks import this file without a page
 
 // The board's own words. The shell replaces them by key with `setStrings`; board/ never imports play/.
 const defaults = {
@@ -155,6 +156,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     box.dataset.key = id;
     if (press) {
       box.type = 'button';
+      box.dataset.gaAction = `node:${id}`;
       box.addEventListener('click', (event) => onNode?.(id, event));
     }
     const item = { box };
@@ -357,6 +359,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
         button = html('button', 'sm-board-cut', layer);
         button.type = 'button';
         button.dataset.key = key;
+        button.dataset.gaAction = `link:${from}:${to}`;
         button.addEventListener('click', (event) => onLink([from, to], event));
         cuts.set(key, button);
       }
@@ -387,6 +390,17 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     for (const b of buttons()) b.tabIndex = b === button ? 0 : -1;
   }
 
+  // what the layout needs to know about the drawing: copies and the longest word of a name
+  function shaped() {
+    ruler ??= document.createElement('canvas').getContext('2d');
+    ruler.font = `12px ${getComputedStyle(root).fontFamily}`;
+    const words = data.nodes.flatMap((n) => String(face(n).text).split(/\s+/));
+    return {
+      diagram: { ...data, nodes: data.nodes.map((n) => ({ ...n, count: state.counts[n.id] ?? n.count })) },
+      word: Math.ceil(Math.max(...words.map((w) => ruler.measureText(w).width))) + 6,
+    };
+  }
+
   function render() {
     const width = root.clientWidth || 358;
     const hadFocus = root.contains(document.activeElement);
@@ -394,8 +408,9 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     const walked = state.path.slice(1).map((b, i) => [state.path[i], b])
       .filter(([a, b]) => !known.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     let height = selfSized ? (width < 480 ? Math.max(width + 1, 360) : 479) : root.clientHeight || 360;
-    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0 };
-    const result = layout(data, { ...drawnAt, extra: [...state.links, ...walked] });
+    const { diagram, word } = shaped();
+    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected] };
+    const result = layout(diagram, { ...drawnAt, extra: [...state.links, ...walked] });
     drawnAt.orientation = root.dataset.orientation = result.orientation;
     // a box not laid out yet says nothing about the shape
     if (keepOrientation && root.clientWidth) turn = result.orientation;
@@ -418,6 +433,9 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       box.style.width = `${result.nodeSize}px`;
       box.style.height = `${result.nodeHeight}px`;
       place(box, x - result.nodeSize / 2, y - result.nodeHeight / 2);
+      const { label } = items.get(node.id);
+      box.classList.remove('is-tight');
+      box.classList.toggle('is-tight', label.scrollWidth > label.clientWidth);
     }
 
     wires.replaceChildren();
@@ -500,7 +518,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     },
     nodeEl: (id) => items.get(id)?.box ?? null,
     /** Routes of `links` as this board would draw them (not for a static board, which crops). */
-    routes: (links) => layout(data, { ...drawnAt, extra: links }).links.filter((l) => l.drawn),
+    routes: (links) => layout(shaped().diagram, { ...drawnAt, extra: links }).links.filter((l) => l.drawn),
     /** Node id under a point in client coordinates, or null. */
     pointToNode(x, y) {
       for (const [id, { box }] of items) {

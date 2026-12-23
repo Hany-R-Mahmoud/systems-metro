@@ -67,11 +67,10 @@
 .sm-play .sm-play-ghost { position: fixed; z-index: 10; margin: 0; pointer-events: none; box-shadow: none; }
 
 @media (min-width: 701px) {
-  .sm-play { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'head head' 'work side'; gap: 12px 20px; }
-  .sm-play-head { grid-area: head; }
-  .sm-play-work { grid-area: work; }
-  .sm-play-side { grid-area: side; }
-  .sm-play-side .sm-play-run { margin-top: auto; }
+  /* one column: ask, work, tray and Run stand close together on one left edge */
+  .sm-play { gap: 12px; }
+  .sm-play .sm-play-run { width: min(100%, 320px); align-self: flex-start; }
+  .sm-play .sm-play-verdict { align-self: flex-start; padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sm-play * , .sm-play *::before, .sm-play *::after { transition: none !important; animation: none !important; }

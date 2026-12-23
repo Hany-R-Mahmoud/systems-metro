@@ -62,6 +62,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const tray = [...tiles.values()].map((tile) => {
     const node = make('button', 'sm-place-tile');
     node.dataset.tile = tile.id;
+    node.dataset.gaAction = `item:${tile.id}`;
     const left = make('span', 'sm-place-left');
     node.append(...(tile.piece ? [pieceSvg(tile.piece)] : []), make('span', 'sm-place-name', tile.label), left);
     list.append(node);
@@ -211,7 +212,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     for (const [id, hint] of hints) {
       const node = board.nodeEl(id);
       const n = node.getBoundingClientRect();
-      Object.assign(hint.style, { left: '0px', top: '0px' });
+      // the right piece is drawn at the size of the platform it belongs on
+      Object.assign(hint.style, { left: '0px', top: '0px', minWidth: `${n.width}px`, minHeight: `${n.height}px` });
       const { width: w, height: h } = hint.getBoundingClientRect();
       const [cx, cy] = [n.x + (n.width - w) / 2, n.y + (n.height - h) / 2];
       const below = [cx, n.bottom + 3];

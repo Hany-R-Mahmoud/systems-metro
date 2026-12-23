@@ -98,6 +98,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     buttons = tilesOf(part).map((tile) => {
       const button = make('button', 'sm-order-tile');
       button.dataset.tile = tile.id;
+      button.dataset.gaAction = `item:${tile.id}`;
       face(button, tile);
       button.append(make('span', 'sm-order-out', text('order.takeOut')));
       // a tap sends the tile to the next free stop; while a placed tile is held, the mover takes it back instead
@@ -133,6 +134,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       const tile = byId(id);
       const button = make('button', 'sm-order-tile');
       button.dataset.tile = id;
+      button.dataset.gaAction = `take:${i}`;
       face(button, tile);
       const vars = { n: i + 1, name: tile.label };
       if (marked) {
@@ -146,6 +148,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     });
     if (!locked) {
       const open = make('button', 'sm-order-open');
+      open.dataset.gaAction = `place:${items.length}`;
       open.setAttribute('aria-label', text('order.empty', { n: items.length + 1 }));
       items.push(open);
     }

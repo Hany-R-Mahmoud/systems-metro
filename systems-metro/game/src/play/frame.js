@@ -119,6 +119,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     line.setAttribute('aria-label', text('play.stops'));
     parts.forEach((part, i) => {
       const stop = button('sm-play-stop');
+      stop.dataset.gaAction = `part:${i}`;
       stop.append(el('span', 'sm-play-ring'));
       stop.addEventListener('click', () => go(i));
       stops.push(stop);
@@ -145,6 +146,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   for (const flag of bound.flags ?? []) {
     const toggle = button('sm-play-flag');
     toggle.dataset.flag = flag.id;
+    toggle.dataset.gaAction = `flag:${flag.id}`;
     toggle.setAttribute('role', 'switch');
     toggle.setAttribute('aria-checked', String(Boolean(flag.start)));
     const knob = el('span', 'sm-play-switch');
@@ -169,11 +171,13 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   note.hidden = true;
   const undo = button('sm-play-undo', text('play.undo'));
   undo.hidden = true;
+  undo.dataset.gaAction = 'undo';
   let onUndo = null;
   undo.addEventListener('click', () => { if (!locked) onUndo?.(); });
 
   let waiting = { ready: true };
   const run = button('sm-play-run', text('play.run'));
+  run.dataset.gaAction = 'run';
   run.addEventListener('click', () => {
     if (locked) return;
     if (waiting.ready) return onRun?.();

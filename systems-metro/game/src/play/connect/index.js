@@ -118,6 +118,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const observer = new MutationObserver(paint);
   observer.observe(boardEl.querySelector('.sm-board-wires'), { childList: true });
 
+  // with no link on the board a resize changes nothing the observer above sees; made after the board's own, so it runs last
+  const resized = new ResizeObserver(paint);
+  resized.observe(boardEl);
+
   function hover(id) {
     for (const n of diagram.nodes) board.nodeEl(n.id).classList.toggle('sm-connect-target', n.id === id);
   }
@@ -209,6 +213,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     destroy() {
       abort.abort();
       observer.disconnect();
+      resized.disconnect();
       mover.destroy();
       board.destroy();
       frame.destroy();
