@@ -6,8 +6,7 @@
    "The first digit is the class. A client that meets an unfamiliar code can still act on that digit.",
    "2xx: your request was taken on. 3xx: the next move is yours, such as a new address or your own stored copy.",
    "4xx: the server sees the fault on the caller's side.",
-   "5xx: the server owns up. Something broke on its side, or this is a job it cannot do.",
-   "It is easy to sort by how bad an outcome sounds. Ask instead where the fault lies or what happens next."
+   "5xx: the server owns up. Something broke on its side, or this is a job it cannot do."
   ],
   "diagram": {
    "nodes": [
