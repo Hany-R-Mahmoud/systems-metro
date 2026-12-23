@@ -1,0 +1,20 @@
+{
+ "family": "scale-signal",
+ "template": "mark",
+ "rules": [
+  "K1021"
+ ],
+ "replay": "A seed picks 5 to 7 signals from a fixed pool of 14 and sets their readings.",
+ "levels": "Always a group total and the traffic share among at least two usable signals.",
+ "view": {
+  "facts": [
+   {
+    "label": "Items show",
+    "value": "readings at 2 machines"
+   }
+  ],
+  "strips": "$.board.strips",
+  "items": "$.board.items",
+  "expect": "$solved.answer"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "family": "alert-timer",
+ "template": "mark",
+ "rules": [
+  "K1016"
+ ],
+ "replay": "A seed varies the limit, the wait and 8 to 12 readings; about one case in six never fires.",
+ "levels": "A wait of 4 minutes, a run one check too short and a reading equal to the limit inside the high stretch.",
+ "view": {
+  "facts": [
+   {
+    "label": "Limit",
+    "value": "{$.limit}% errors"
+   },
+   {
+    "label": "Wait",
+    "value": "{$.wait} minutes"
+   },
+   {
+    "label": "Checks",
+    "value": "one a minute"
+   }
+  ],
+  "items": "$.board.items",
+  "max": 1,
+  "expect": "$solved.answer"
+ }
+}
