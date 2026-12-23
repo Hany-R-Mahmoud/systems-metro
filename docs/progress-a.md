@@ -19,9 +19,11 @@
 - 2026-12-23: wave 2 started: a-card, a-screens. Next free slot: a-pwa.
 - 2026-12-23: concept scored 10 of 16 (round 1), revised, second scoring running. Merged: content build tool, loader, case picker, metro map and line view. 36 of 36 unit checks pass. The lead looked at the map's screenshots at 1280×800 and 390×844.
 - 2026-12-23: merged title, card, ruling, line complete, progress, Credits, manifest, service worker and update notice as modules. 44 of 44 unit checks pass. The lead looked at the card, ruling, title, line-complete, progress and Credits screenshots. Not joined into a game yet: that is a-core.
+- 2026-12-23: concept, round 3: 13 of 16. The total passes; the rubric's extra rule (criterion 3, real decisions, must be 2) doesn't: it is 1. Three rounds are the limit, so it goes to the owner as it is. The lead then fixed two details the scorer named: a single read of A is accepted, and a wrong sentence about journeys is gone.
+- Waiting on owner: concept, no page (text gate), `systems-metro/design/concept.md`, commit in the gate note.
 
 ## Rounds
-- a-save 1, a-redteam 1, a-concept 2, a-score 1, a-build 1, a-map 1, a-card 1, a-screens 1, a-pwa 1.
+- a-save 1, a-redteam 1, a-concept 3, a-score 3, a-build 1, a-map 1, a-card 1, a-screens 1, a-pwa 1, a-tidy 1.
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -50,7 +52,7 @@ Waiting for the concept gate, no action yet:
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Running: a-score2 (here), a-core and a-tidy (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree.
+- Waiting for the owner's words on the concept gate. Record them in `design/concept.md` and `requirements.json`, then remove the waiting line.
+- Running: a-core (own worktree).
 - After a-core: run `node systems-metro/tools/build.mjs` without committing `game/content/` or `game/sw.js` (delete them again before merging `main`), then prepare the style gate.
-- OWNER GATE concept when the score is in.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.

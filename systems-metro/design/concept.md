@@ -75,7 +75,7 @@ Where a station has a surprise, the card shows the parts and the plain rule and 
 | 0:55 | Wrong call | Tap Run | Replay: A is read again, then C arrives and B drops out beside the called A |
 | 1:00 | Ruling | Read, then tap Retry | "A read counts as a use, so the key unused the longest leaves. This game models exact LRU." Source: Redis documentation, Key eviction. B left |
 | 1:10 | A generated case, for example three slots; reads A, B, C, A, D | Tap B, then Run | The replay shows B leaving; the call holds |
-| 1:25 | Cause it: three slots; reads A, B, C, two empty slots, D; "Add two reads so that B leaves" | Tap Next; tap A and C into the slots, then Run | The replay shows B dropping out |
+| 1:25 | Cause it: three slots; reads A, B, C, two empty slots, D; "Add up to two reads so that B leaves" | Tap Next; tap A and C into the slots, then Run | The replay shows B dropping out |
 | 1:55 | Done | Tap Next | The ruling closes; the station is finished |
 
 There is no fail state; a wrong attempt costs nothing but the next try. The first move is always one thing: one ordered row of taps.
@@ -90,7 +90,7 @@ The requests in the strip light up one at a time. After each one the slots show 
 
 **Call it, then cause it.** Where a rule allows, a station's first step asks what will happen. Its second step gives the outcome and asks the player to cause it. Several answers can be right, so the family judges them (`accepts(c)` or `judge`, contract amendment 2). A second step's goal must fail for the tempting wrong belief.
 
-L04-S05, "Pick the key that leaves": the first step asks exactly that. The second: "Add two reads so that B leaves" (three slots; reads A, B, C, your two from A, B or C, then D). Only A A, A C and C A work. A player who thinks the oldest key leaves can't pass, because for them A always leaves.
+L04-S05, "Pick the key that leaves": the first step asks exactly that. The second: "Add up to two reads so that B leaves" (three slots; reads A, B, C, your two from A, B or C, then D). Only A, A A, A C and C A work. A player who thinks the oldest key leaves can't pass, because for them A always leaves.
 
 - **Gets a second step:** a rule with something the player can change to move the outcome, such as eviction, expiry, limits, counts or timeouts.
 - **One step only:** a plain fact or name (status code families, what each HTTP version changed), a fixed order (opening a connection), and Build Under Load, where building already is causing.
@@ -101,7 +101,7 @@ Two more with a real trade:
 
 The three kinds of play:
 - **Diagram Workshop: fixing a drawing with your hands.** L04-S01 "Where caches sit": drag cache pieces into the empty slots of a path from client to data store. A puzzle that clicks into place; the ruling says why a slot was wrong.
-- **Request Journey: you are the request.** L01-S09 "Opening a URL, end to end": move the request from the address bar through each part until the page is drawn. One wrong turn strands you. Some journeys watch from outside: L01-S03 orders the messages two machines send to open and close a connection.
+- **Request Journey: you are the request.** L01-S09 "Opening a URL, end to end": move the request from the address bar through each part until the page is drawn. Some journeys watch from outside: L01-S03 orders the messages two machines send to open and close a connection.
 - **Build Under Load: a trade with no free option.** L04-S09 "Rush hour: offload the database": add a cache and database nodes, watch load, latency, cost and availability against the targets, then press Run. Everything must hold at once. It is marked "Simplified model".
 
 In all three the player moves things on the board. Nobody picks an answer from a row of worded buttons.
@@ -185,5 +185,31 @@ Changes that would raise the lowest scores:
 3. **Describe two shots and let the sign react (6).** In section 4, name the first screenshot (the 13-line map) and the payoff shot (the eviction), and light the station's ring on the sign as a winning replay ends.
 4. **Ask for a new method on a second visit (8).** A reopened workshop station changes the limit (another key to push out, or one read fewer), not only the seed; also say where the pass count for "each time it is passed" comes from, since neither the save nor `generate(seed, tag)` carries it.
 5. **Give the replay and the cause step a way to be built (5, 7).** `mark` as documented has no cache slots, replay or frames export, so ask for a contract amendment. The cause step needs `accepts(c)` and its own ask, strips and tray taken from the case. The 1:10 row is only an example, because Retry deals a generated case.
+
+Verdict: revise
+
+### Round 3
+
+Scored afresh. The place criterion is judged inside the owner's limits. The walk of `lru-02` matches the key, and the example stations match `data/curriculum.json`.
+
+| # | Criterion | Round 1 | Round 2 | Round 3 | Evidence |
+|---|---|---|---|---|---|
+| 1 | Experience target | 2 | 2 | 2 | "I was sure the oldest one goes. It stayed, because I had read it again" is a moment a player would retell. |
+| 2 | Dynamics chain | 2 | 2 | 2 | Both targets have a cause and something to film: a wrong call then a different one, and parts added and removed before Run. |
+| 3 | Real decisions | 1 | 1 | 1 | Call steps and one-step stations have one right answer, and in the quorum and timeout examples as written the largest allowed setting always wins. |
+| 4 | Knowledge in the rules | 1 | 1 | 1 | The eviction goal now passes nothing in a first-in-first-out cache, but maxing the quorum or timeout wins without knowing the rule, and plain facts and fixed orders are quizzes or the procedure itself. |
+| 5 | Feedback and first minute | 1 | 2 | 2 | The first move is one row of taps, and the replay shows the cause before any ruling words. |
+| 6 | Place, cast and screenshot | 1 | 1 | 2 | Within the limits the station sign is the place, the ring in its band fills on a win, and the first screenshot and payoff shot are described. |
+| 7 | Fun to watch | 1 | 1 | 2 | A watcher can call the key before Run, and the replay holds, then drops the leaving key beside the called one. |
+| 8 | Replay | 1 | 1 | 1 | A revisit changes sizes and limits but the method that won still wins, and nothing asks the player back to a ticked station. |
+| | **Total** | **10** | **11** | **13 of 16** | The total reaches 13 with no zero, but criterion 3 must score 2. |
+
+Changes that would raise the lowest scores:
+
+1. **Make "set it to the maximum" fail (3, 4).** Quorum, five nodes: the two counts add to at most 6 and reads work with two nodes down, so 2 and 4 or 3 and 3 pass and 4 and 4 does not. Timeouts: waiting calls hold a small worker pool, so the caller's whole limit runs it dry.
+2. **Make one-step stations a judgement (3, 4).** Sort or order concrete situations, not the card's own words, with at least one where the tempting belief gives a different answer. At least 28 of the 114 goals are to order, sort, match, link or the like.
+3. **Ask the reverse on a revisit (8).** For example "remove one read so that B stays", or the cheapest build that still passes at a higher load. `generate(seed, tag)` cannot tell a revisit from a retry, so lead A must pass that in.
+4. **Close the cause step (3, 5).** Put the reads in a tray under the strip (`ordered`, `repeat`, `max: 2`), not in gaps inside it, and accept the single read A too, which also makes B leave. Both steps share one family view, so ask, strips, tray and `expect` come from the case, and `expect` holds a passing answer. Drop "One wrong turn strands you": `trace` is judged on Run.
+5. **Ask for the amendment before the mock-up is promised as buildable (5, 7).** `replay(c)`, the cache slots that open from the card and a replay-finished signal (so the ruling waits) are not in `docs/template-views.md` or amendments 1 to 3. Without them criteria 5 and 7 would not hold in the build.
 
 Verdict: revise
