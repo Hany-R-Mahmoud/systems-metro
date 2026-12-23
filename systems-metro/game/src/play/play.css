@@ -29,6 +29,7 @@
 .sm-play .sm-play-strip-items { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; }
 .sm-play-strip-item { display: flex; flex-direction: column; align-items: center; min-width: 26px; padding: 2px 6px; border: 2px solid var(--ink); border-radius: 4px; font-weight: 700; font-size: 13px; }
 .sm-play-strip-item small { font-weight: 400; font-size: 13px; }
+.sm-play-strip-item.is-open { position: relative; min-width: 34px; min-height: 24px; box-sizing: border-box; border-style: dashed; }
 
 .sm-play-stops { display: flex; align-items: center; gap: 10px; }
 .sm-play-line { display: flex; }
@@ -57,20 +58,33 @@
 .sm-play .sm-play-run { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-play-run[aria-disabled='true'] { background: var(--pale); color: var(--ink); border-style: dashed; }
 
-.sm-play-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sm-play-live, .sm-play-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .sm-play-source { touch-action: none; user-select: none; -webkit-user-select: none; }
 .sm-play .sm-play-picked { box-shadow: 0 0 0 3px var(--tile), 0 0 0 6px var(--ink); }
 .sm-play-target { outline: 2px dashed var(--ink); outline-offset: 2px; }
 .sm-play .sm-play-dragging { opacity: 0.35; }
-.sm-play .sm-play-ghost { position: fixed; z-index: 10; margin: 0; pointer-events: none; box-shadow: none; }
+.sm-play .sm-play-ghost { position: fixed !important; z-index: 10; margin: 0; pointer-events: none; box-shadow: none; }
+
+@media (max-width: 700px) {
+  /* a short phone scrolls the whole screen instead of squeezing the board: nothing is cut, Run stays at the foot */
+  .sm-play.sm-play:not(.is-replay) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(min-content, 1fr) auto; grid-auto-rows: max-content; overflow: hidden auto; scroll-padding-bottom: 64px; }
+  .sm-play:not(.is-replay) > *, .sm-play:not(.is-replay) > .sm-play-side > * { grid-column: 1 / -1; }
+  .sm-play:not(.is-replay) > .sm-play-side { display: contents; }
+  .sm-play:not(.is-replay) > .sm-play-work { min-height: 240px; }
+  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo { grid-column: 1; align-self: end; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
+  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-run { grid-column: 2; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
+  .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo[hidden] ~ .sm-play-run { grid-column: 1 / -1; }
+  /* inside the shell the screen grows and the shell's board is the one scroller */
+  .sm-ui-play .sm-play.sm-play:not(.is-replay) { height: auto; min-height: 100%; overflow: visible; }
+  .sm-ui-play .sm-ui-play-board { scroll-padding-bottom: 64px; }
+}
 
 @media (min-width: 701px) {
-  .sm-play { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'head head' 'work side'; gap: 12px 20px; }
-  .sm-play-head { grid-area: head; }
-  .sm-play-work { grid-area: work; }
-  .sm-play-side { grid-area: side; }
-  .sm-play-side .sm-play-run { margin-top: auto; }
+  /* one column: ask, work, tray and Run stand close together on one left edge */
+  .sm-play { gap: 12px; }
+  .sm-play .sm-play-run { width: min(100%, 320px); align-self: flex-start; }
+  .sm-play .sm-play-verdict { align-self: flex-start; padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sm-play * , .sm-play *::before, .sm-play *::after { transition: none !important; animation: none !important; }

@@ -130,3 +130,43 @@ for (const size of ['phone', 'desktop']) {
     assert.deepEqual(dev.errors, []);
   });
 }
+
+for (const size of ['phone', 'desktop']) {
+  test(`replay with board frames on trace, ${size}`, async (t) => {
+    const dev = await openDev({ t: 'trace', f: 'trace-cache-read', size, replay: true });
+    t.after(dev.close);
+    const { page } = dev;
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => { window.__run = window.__dev.handle.replay(window.__dev.frames); });
+    const step = page.getByRole('button', { name: 'Step' });
+    await step.click(); // stops the automatic play on frame 2
+    const board = page.locator('.sm-replay-board');
+    const at = () => page.evaluate(() => {
+      const root = document.querySelector('.sm-replay-board');
+      const token = root.querySelector('.sm-board-token').getBoundingClientRect();
+      const under = [...root.querySelectorAll('.sm-board-node')].find((n) => {
+        const r = n.getBoundingClientRect();
+        return Math.hypot(r.x - token.x - 9, r.y - token.y - 9) < 12;
+      });
+      return { token: under?.dataset.id, pills: [...root.querySelectorAll('.sm-board-step')].map((n) => n.textContent) };
+    });
+    await page.waitForTimeout(300);
+    assert.deepEqual(await at(), { token: 'cache', pills: ['1'] });
+    assert.equal(await board.locator('[data-id="cache"].is-off').count(), 1);
+    await step.click();
+    await page.waitForTimeout(300);
+    assert.deepEqual(await at(), { token: 'app', pills: ['1 2'] });
+    if (folder) await page.screenshot({ path: join(folder, `board-replay-half-${size}.png`) });
+    assert.deepEqual(await smallTargets(page), []);
+    assert.deepEqual(await pageScroll(page), []);
+    await step.click();
+    await page.waitForTimeout(300);
+    assert.equal(await board.locator('[data-id="store"] .sm-board-badge').textContent(), '40 ms');
+    assert.equal(await board.locator('.sm-board-node.is-off').count(), 0);
+    assert.equal((await at()).token, 'store');
+    await step.click();
+    assert.deepEqual(await page.evaluate(() => window.__run), { ended: true, skipped: false });
+    assert.equal(await board.count(), 0);
+    assert.deepEqual(dev.errors, []);
+  });
+}
