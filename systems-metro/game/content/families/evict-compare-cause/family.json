@@ -1,0 +1,26 @@
+{
+ "family": "evict-compare-cause",
+ "template": "mark",
+ "rules": ["K6", "K409"],
+ "replay": "A seed varies the key letters, the uses before the player's reads, the number of reads and the two keys to drop.",
+ "levels": "Three reads, the key LRU must drop is not yet the oldest, and at most 3 lists of reads work.",
+ "view": {
+  "facts": [
+   { "label": "Room for", "value": "{$.capacity} keys" },
+   { "label": "Two caches", "value": "same uses, one LRU, one LFU" },
+   { "label": "LFU counts", "value": "every use since the key came in" },
+   { "label": "LFU tie", "value": "the key used longest ago leaves" }
+  ],
+  "strips": [{
+   "label": "Uses, first to last",
+   "items": { "$concat": [
+    { "$each": "$.before", "item": { "label": "$item" } },
+    { "$each": { "$range": "$.add" }, "item": { "entry": "$index" } },
+    { "$each": "$.after", "item": { "label": "$item" } }
+   ] }
+  }],
+  "items": { "$each": { "$unique": "$.before" }, "item": { "id": "$item", "label": "$item" } },
+  "parts": [{ "label": "Your reads", "ordered": true, "repeat": true, "max": "$.add" }],
+  "replay": { "room": "$.capacity", "label": "Cache", "ends": ["Leaves next", "Safe"] }
+ }
+}

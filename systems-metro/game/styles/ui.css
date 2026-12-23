@@ -120,31 +120,6 @@
   .sm-ui-play-body { flex-direction: row; gap: var(--gap-5); }
   .sm-ui-play-side { width: 360px; max-height: none; }
 }
-.sm-ui-stub {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap-4);
-  padding: var(--gap-4);
-  text-align: center;
-}
-.sm-ui-stub h1 { font-size: var(--fs-lg); }
-.sm-ui-stub-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap-2);
-  width: 100%;
-  max-width: 560px;
-  min-height: calc(var(--touch) + 2 * var(--gap-2));
-  margin: 0;
-  padding: var(--gap-2);
-  border: var(--stroke) dashed var(--concrete);
-  border-radius: var(--radius);
-  list-style-position: inside;
-}
-.sm-ui-stub-row li { list-style: none; }
-
 /* Pictures found by name. Their size comes from here or from their attributes, so nothing jumps. */
 .sm-pic { display: block; flex: none; max-width: 100%; object-fit: cover; border-radius: var(--radius); }
 .sm-pic[hidden] { display: none; }

@@ -1,0 +1,9 @@
+{
+ "samples": [
+  { "case": "sgc-01", "answer": { "waitLimitMs": 300 }, "correct": true },
+  { "case": "sgc-01", "answer": { "waitLimitMs": 400 }, "correct": false },
+  { "case": "sgc-01", "answer": { "waitLimitMs": 290 }, "correct": false },
+  { "case": "sgc-02", "answer": { "waitLimitMs": 220 }, "correct": true },
+  { "case": "sgc-02", "answer": { "waitLimitMs": 1000 }, "correct": false }
+ ]
+}

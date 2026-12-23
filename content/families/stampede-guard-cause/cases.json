@@ -1,0 +1,12 @@
+{
+ "family": "stampede-guard-cause",
+ "replay": "Vary the arrival times, how long the first and later reads take, the time allowed and the reads allowed.",
+ "cases": [
+  {"id": "sgc-01", "tag": "stampede-guard-cause", "rules": ["K413", "K414", "K415"], "ask": "Set the lock's wait limit: at most 3 database reads, no later caller over 400 ms.", "fetchMs": 600, "readMs": 100, "maxCallerMs": 400, "maxReads": 3, "arrivalsMs": [0, 50, 150, 300, 450, 700], "note": "The first case: the tempting belief is that the limit can equal the time allowed."},
+  {"id": "sgc-02", "tag": "stampede-guard-cause", "rules": ["K413", "K414", "K415"], "ask": "Set the lock's wait limit: at most 3 database reads, no later caller over 350 ms.", "fetchMs": 500, "readMs": 100, "maxCallerMs": 350, "maxReads": 3, "arrivalsMs": [0, 100, 200, 280, 360, 420], "note": "A short range of limits works."},
+  {"id": "sgc-03", "tag": "stampede-guard-cause", "rules": ["K413", "K414", "K415"], "ask": "Set the lock's wait limit: at most 5 database reads, no later caller over 500 ms.", "fetchMs": 800, "readMs": 200, "maxCallerMs": 500, "maxReads": 5, "arrivalsMs": [0, 40, 90, 400, 500, 600, 850], "note": "Two early callers cannot wait for the copy."},
+  {"id": "sgc-04", "tag": "stampede-guard-cause", "rules": ["K413", "K414", "K415"], "ask": "Set the lock's wait limit: at most 2 database reads, no later caller over 260 ms.", "fetchMs": 400, "readMs": 50, "maxCallerMs": 260, "maxReads": 2, "arrivalsMs": [0, 20, 210, 260, 300], "note": "Boundary: a caller whose wait equals the limit still waits."},
+  {"id": "sgc-05", "tag": "stampede-guard-cause", "rules": ["K413", "K414", "K415"], "ask": "Set the lock's wait limit: at most 4 database reads, no later caller over 600 ms.", "fetchMs": 900, "readMs": 300, "maxCallerMs": 600, "maxReads": 4, "arrivalsMs": [0, 100, 250, 500, 620, 700, 800], "note": "A caller's own read is slow."},
+  {"id": "sgc-06", "tag": "stampede-guard-cause", "rules": ["K413", "K414", "K415"], "ask": "Set the lock's wait limit: at most 4 database reads, no later caller over 150 ms.", "fetchMs": 300, "readMs": 40, "maxCallerMs": 150, "maxReads": 4, "arrivalsMs": [0, 30, 60, 170, 200, 240], "note": "Short times."}
+ ]
+}
