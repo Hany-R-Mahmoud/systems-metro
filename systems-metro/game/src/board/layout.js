@@ -461,9 +461,15 @@ function route(link, nodes, w, h, used, width, height, side, drawn) {
 /** The free w by h spot nearest to a link, no farther than `reach` from it, or undefined. */
 export function freeSpot(points, w, h, width, height, ok, reach) {
   const dots = samples(points);
+  // only the part of the board within reach of the link, on the same 2 px grid
+  const from = (half, least) => half + Math.max(0, Math.floor((least - reach - half) / 2) * 2);
+  const xs = dots.map((q) => q.x);
+  const ys = dots.map((q) => q.y);
+  const right = Math.min(width - w / 2, Math.max(...xs) + reach);
+  const bottom = Math.min(height - h / 2, Math.max(...ys) + reach);
   let best;
-  for (let y = h / 2; y <= height - h / 2; y += 2) {
-    for (let x = w / 2; x <= width - w / 2; x += 2) {
+  for (let y = from(h / 2, Math.min(...ys)); y <= bottom; y += 2) {
+    for (let x = from(w / 2, Math.min(...xs)); x <= right; x += 2) {
       let far = Infinity;
       for (const q of dots) far = Math.min(far, Math.hypot(q.x - x, q.y - y));
       if (far <= reach && !(far >= best?.far) && ok(x, y)) best = { x, y, far };
@@ -472,36 +478,96 @@ export function freeSpot(points, w, h, width, height, ok, reach) {
   return best;
 }
 
-// A free spot on the link for its label: off nodes and other labels, then off other links.
-function labelSpot(link, text, boxes, taken, used, width, height, reach) {
-  const w = Math.min(text.length * 6.8 + 8, 110);
-  const h = 17;
-  let best = null;
-  for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
-    const p = along(link.points, t);
-    for (const off of [0, 1, -1, 2, -2]) {
-      // beside the line: far enough that the box clears it
-      const reach = off * (Math.abs(p.dy) * (w / 2 + 3) + Math.abs(p.dx) * (h / 2 + 3));
-      const x = clamp(p.x - p.dy * reach / (off ? 1 : Infinity), w / 2, width - w / 2);
-      const y = clamp(p.y + p.dx * reach / (off ? 1 : Infinity), h / 2, height - h / 2);
-      const box = { x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 };
-      if (boxes.some((r) => overlaps(box, r)) || taken.some((r) => overlaps(box, r))) continue;
-      const crossed = used.some((q) => q.link !== link && inside(box, [q.x, q.y]));
-      const cost = (crossed ? 3 : 0) + Math.abs(off) + Math.abs(t - 0.5) * 2;
-      if (!best || cost < best.cost) best = { cost, box, x: round(x), y: round(y) };
+// The boxes of the arrow heads board.js draws on a link: at its end, one more behind for one way, one at its start for both ways.
+function headBoxes(points, { both, oneWay }) {
+  const at = (t, sign, back) => {
+    const p = along(points, t);
+    const [dx, dy] = [p.dx * sign, p.dy * sign];
+    const [x, y] = [p.x - dx * back, p.y - dy * back];
+    const xs = [x, x - dx * 7 - dy * 5, x - dx * 7 + dy * 5];
+    const ys = [y, y - dy * 7 + dx * 5, y - dy * 7 - dx * 5];
+    return { x0: Math.min(...xs) - 1.5, y0: Math.min(...ys) - 1.5, x1: Math.max(...xs) + 1.5, y1: Math.max(...ys) + 1.5 };
+  };
+  return [at(1, 1, 0), ...(oneWay ? [at(1, 1, 6)] : []), ...(both ? [at(0, -1, 0)] : [])];
+}
+
+// The boxes a link's text can take: on one line, or on two split where the longer one is shortest.
+function shapes(text, measure) {
+  const sized = (lines) => ({ text: lines.join('\n'), w: Math.ceil(Math.max(...lines.map(measure))) + 8, h: 2 + 15 * lines.length });
+  const words = text.split(' ');
+  const two = words.slice(1).map((_, i) => sized([words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')])).sort((a, b) => a.w - b.w);
+  return [sized([text]), ...two.slice(0, 1)];
+}
+
+const boxAt = (x, y, { w, h }) => ({ x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 });
+
+// A spot for a link's label, off nodes, other labels and arrow heads. In this order: on or right beside the link
+// on one line, then on two, then farther off where it is still nearest its own link, and only then across another link.
+function labelSpot(link, sizes, boxes, taken, used, width, height, reach) {
+  const others = used.filter((q) => q.link !== link);
+  const free = (box) => !boxes.some((r) => overlaps(box, r)) && !taken.some((r) => overlaps(box, r));
+  const crossed = (box) => others.some((q) => inside(box, [q.x, q.y]));
+  const done = (x, y, size, across) => ({ x: round(x), y: round(y), ...size, across, box: boxAt(x, y, size) });
+  // the usual places: along the link and beside it
+  const usual = (size, across) => {
+    let best = null;
+    for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
+      const p = along(link.points, t);
+      for (const off of [0, 1, -1, 2, -2]) {
+        // beside the line: far enough that the box clears it
+        const aside = off * (Math.abs(p.dy) * (size.w / 2 + 3) + Math.abs(p.dx) * (size.h / 2 + 3));
+        const x = clamp(p.x - (off ? p.dy * aside : 0), size.w / 2, width - size.w / 2);
+        const y = clamp(p.y + (off ? p.dx * aside : 0), size.h / 2, height - size.h / 2);
+        const box = boxAt(x, y, size);
+        if (!free(box) || (!across && crossed(box))) continue;
+        const cost = Math.abs(off) + Math.abs(t - 0.5) * 2 + (across && crossed(box) ? 3 : 0);
+        if (!best || cost < best.cost) best = { cost, x, y };
+      }
+    }
+    return best && done(best.x, best.y, size, across);
+  };
+  const near = (size, far, across) => {
+    // past the usual distance a label must not be nearer another link than its own
+    const own = (x, y) => {
+      const from = (list) => list.reduce((min, q) => Math.min(min, Math.hypot(q.x - x, q.y - y)), Infinity);
+      return from(used.filter((q) => q.link === link)) <= from(others);
+    };
+    const ok = (x, y) => free(boxAt(x, y, size)) && (across || !crossed(boxAt(x, y, size))) && (far <= reach || own(x, y));
+    const spot = freeSpot(link.points, size.w, size.h, width, height, ok, far);
+    return spot && done(spot.x, spot.y, size, across);
+  };
+  for (const across of [false, true]) {
+    for (const step of [
+      ...sizes.flatMap((size) => [() => usual(size, across), () => near(size, reach, across)]),
+      ...sizes.map((size) => () => near(size, reach * 2, across)),
+    ]) {
+      const spot = step();
+      if (spot) return spot;
     }
   }
-  // no room at the usual places: any free spot beside the link, off other links if one is
-  if (!best) {
-    const boxAt = (x, y) => ({ x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 });
-    const free = (x, y) => ![...boxes, ...taken].some((r) => overlaps(boxAt(x, y), r));
-    const clear = (x, y) => free(x, y) && !used.some((q) => q.link !== link && inside(boxAt(x, y), [q.x, q.y]));
-    const spot = freeSpot(link.points, w, h, width, height, clear, reach) ?? freeSpot(link.points, w, h, width, height, free, reach);
-    if (spot) best = { box: boxAt(spot.x, spot.y), x: round(spot.x), y: round(spot.y) };
+  return null;
+}
+
+// Places every label. One that finds no clean spot goes first on the next try; the best try stays.
+function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, measure) {
+  let order = wanted.map((l, i) => i).filter((i) => wanted[i].label);
+  const sizes = new Map(order.map((i) => [i, shapes(String(wanted[i].label), measure)]));
+  let best;
+  for (let tries = 0; tries < 4; tries++) {
+    const taken = [...fixed];
+    const spots = new Map();
+    for (const i of order) {
+      const spot = labelSpot(links[i], sizes.get(i), boxes, taken, used, width, height, reach);
+      spots.set(i, spot);
+      if (spot) taken.push(spot.box);
+    }
+    const bad = order.filter((i) => !spots.get(i) || spots.get(i).across);
+    const cost = bad.reduce((sum, i) => sum + (spots.get(i) ? 1 : 100), 0);
+    if (!best || cost < best.cost) best = { cost, spots };
+    if (!bad.length) break;
+    order = [...bad, ...order.filter((i) => !bad.includes(i))];
   }
-  if (!best) return null;
-  taken.push(best.box);
-  return { x: best.x, y: best.y };
+  for (const [i, spot] of best.spots) if (spot) links[i].label = { x: spot.x, y: spot.y, w: spot.w, h: spot.h, text: spot.text };
 }
 
 /**
@@ -510,12 +576,13 @@ function labelSpot(link, text, boxes, taken, used, width, height, reach) {
  *   `extra` links are routed but never move nodes; `drop` pairs of the diagram are left out of `links`; `orientation` is otherwise chosen from the box; `clear` is the least gap between nodes.
  *   `word` is the width the longest word of a name needs; links stop outside the rings of `ringed` nodes.
  *   `keep` is an earlier result's `cells` and `orientation`, used again while it fits; `badges` are the texts under nodes.
+ *   `measure` gives the drawn width of a link label's line.
  * @returns {{orientation: 'row'|'column', cells: Object<string, number[]>, nodeSize: number, nodeHeight: number,
  *   nodes: Object<string, {x: number, y: number}>,
- *   links: {from: string, to: string, points: number[][], label: {x: number, y: number}|null, drawn?: boolean}[],
+ *   links: {from: string, to: string, points: number[][], label: {x: number, y: number, w: number, h: number, text: string}|null, drawn?: boolean}[],
  *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
  */
-export function layout(diagram, { width, height, extra = [], drop = [], orientation: only, clear = 0, word = 0, ringed = [], keep, badges = {} }) {
+export function layout(diagram, { width, height, extra = [], drop = [], orientation: only, clear = 0, word = 0, ringed = [], keep, badges = {}, measure = (text) => text.length * 6.8 }) {
   const d = normalise(diagram);
   // zone frames need room for their name above the nodes
   const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
@@ -610,8 +677,8 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
       height: Math.max(0, Math.min(height - 1, Math.max(...member.map((r) => r.y1)) + 6) - y),
     };
   });
-  wanted.forEach((l, i) => {
-    if (l.label) links[i].label = labelSpot(links[i], String(l.label), boxes, taken, used, width, height, h / 2 + 20);
-  });
+  // an arrow head is never under a label
+  boxes.push(...links.flatMap((l, i) => headBoxes(l.points, wanted[i])));
+  labelSpots(wanted, links, boxes, taken, used, width, height, h / 2 + 20, measure);
   return { cells, orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
 }
