@@ -269,7 +269,13 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
-    reveal(expected) {
+    replay(frames) {
+      lock();
+      const inSlots = Object.fromEntries(slots.map((id) => [id, tiles.get(placed[id]) ?? null]));
+      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { slots: inSlots } });
+    },
+    reveal(expected, result) {
+      if (expected === undefined) { lock(); frame.judged(result); return; }
       key = plain(expected);
       const want = wrapped ? key.parts[0] : key;
       lock();

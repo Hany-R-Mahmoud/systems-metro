@@ -1,0 +1,86 @@
+{
+ "family": "lru-evict-cause",
+ "answers": [
+  {
+   "id": "lru-cause-01",
+   "answer": { "parts": [["A"]] },
+   "accepts": [{ "parts": [["A"]] }, { "parts": [["A", "A"]] }, { "parts": [["A", "C"]] }, { "parts": [["C", "A"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-02",
+   "answer": { "parts": [["A", "B"]] },
+   "accepts": [{ "parts": [["A", "B"]] }, { "parts": [["B", "A"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-03",
+   "answer": { "parts": [["B"]] },
+   "accepts": [{ "parts": [["B"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-04",
+   "answer": { "parts": [["A"]] },
+   "accepts": [{ "parts": [["A"]] }, { "parts": [["A", "A"]] }, { "parts": [["A", "B"]] }, { "parts": [["B", "A"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-05",
+   "answer": { "parts": [["A"]] },
+   "accepts": [{ "parts": [["A"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-06",
+   "answer": { "parts": [["A"]] },
+   "accepts": [
+    { "parts": [["A"]] },
+    { "parts": [["A", "A"]] }, { "parts": [["A", "C"]] }, { "parts": [["C", "A"]] },
+    { "parts": [["A", "A", "A"]] }, { "parts": [["A", "A", "C"]] }, { "parts": [["A", "C", "A"]] },
+    { "parts": [["A", "C", "C"]] }, { "parts": [["B", "A", "C"]] }, { "parts": [["B", "C", "A"]] },
+    { "parts": [["C", "A", "A"]] }, { "parts": [["C", "A", "C"]] }, { "parts": [["C", "C", "A"]] }
+   ],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B", "C"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-07",
+   "answer": { "parts": [["A", "B"]] },
+   "accepts": [{ "parts": [["A", "B"]] }, { "parts": [["B", "A"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-08",
+   "answer": { "parts": [["C", "D"]] },
+   "accepts": [{ "parts": [["C", "D"]] }, { "parts": [["D", "C"]] }],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B"]] }],
+   "rule": "K6"
+  },
+  {
+   "id": "lru-cause-09",
+   "answer": { "parts": [["B", "C", "D"]] },
+   "accepts": [
+    { "parts": [["B", "C", "D"]] }, { "parts": [["B", "D", "C"]] }, { "parts": [["C", "B", "D"]] },
+    { "parts": [["C", "D", "B"]] }, { "parts": [["D", "B", "C"]] }, { "parts": [["D", "C", "B"]] }
+   ],
+   "belief": { "text": "The key that was added first leaves, however recently it was read.", "answer": { "parts": [[]] } },
+   "extremes": [{ "parts": [[]] }, { "parts": [["A", "B", "C"]] }],
+   "rule": "K6"
+  }
+ ]
+}

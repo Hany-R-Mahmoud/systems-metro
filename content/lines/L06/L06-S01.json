@@ -1,0 +1,78 @@
+{
+ "id": "L06-S01",
+ "card": {
+  "points": [
+   "Scaling gives a service room for more work: a bigger machine (up) or more machines side by side (out).",
+   "A machine frequently has to go offline for a while to get a new size.",
+   "Depending on the app and how traffic reaches it, new machines can be added with no break in service.",
+   "With several smaller machines, one failure takes away only that machine's share of the capacity.",
+   "Adding machines only works when it does not matter which one a user lands on. In this game, a login kept in one server's memory means one machine only."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Users"
+    },
+    {
+     "id": "balancer",
+     "piece": "balancer",
+     "label": "Balancer"
+    },
+    {
+     "id": "s1",
+     "piece": "service",
+     "label": "Server 1"
+    },
+    {
+     "id": "s2",
+     "piece": "service",
+     "label": "Server 2"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "balancer"
+    },
+    {
+     "from": "balancer",
+     "to": "s1"
+    },
+    {
+     "from": "balancer",
+     "to": "s2",
+     "label": "added"
+    },
+    {
+     "from": "s1",
+     "to": "db"
+    },
+    {
+     "from": "s2",
+     "to": "db"
+    }
+   ]
+  },
+  "rules": [
+   "K601",
+   "K602",
+   "K603",
+   "K604"
+  ]
+ },
+ "steps": [
+  {
+   "family": "scale-plans",
+   "tag": "scale-plans",
+   "required": true,
+   "first": "plan-plain-failure"
+  }
+ ]
+}

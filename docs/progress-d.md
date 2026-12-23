@@ -31,9 +31,10 @@
 ## Rounds
 - L04: rules 1, families 1, reviews 1, fix 1, levels and replay 1.
 - L01, L02, L03: rules 1, families 1, reviews 1, fix 1.
-- L05: rules 1, families 1, reviews 1 (running).
-- L06: rules 1, families 1 (running).
-- L07, L08: rules 1 (running).
+- L05: rules 1, families 1, reviews 1, fix 1.
+- L06: rules 1, families 1, reviews 1, fix 1.
+- L07: rules 1, families 1, reviews 1 (running).
+- L08: rules 1, families 1 (running).
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -55,12 +56,13 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
-- Lines 1 to 4: call steps reviewed, fixed and merged into `lead/d-content`.
-- Running: L05 fact review (`d-content-L05`), L06 families a (`d-content-L06`) and b (`d-content-L06b`), L07 rules (`d-content-L07`), L08 rules (`d-content-L08`).
-- Waiting for slots, in this order: L05 originality review, then its fix; L06 reviews; families for L07 and L08; rules for lines 9 and 10, then 11 and 12.
+- Lines 1 to 6: call steps reviewed, fixed and merged into `lead/d-content`.
+- Running: L04 cause tool and first cause step (`d-content-L04`), L07 fact and originality reviews (`d-content-L07`), L08 families a (`d-content-L08`) and b (`d-content-L08b`).
+- Waiting for slots, in this order: L07 fix; the other line 4 cause steps; L08 reviews; rules for lines 9 and 10; cause steps of lines 2 and 3.
 - Per line: commit rules, merge `lead/d-content` in, two family writers, two reviewers, fix, check tool, merge, `MERGE READY`.
 - Cards: parts and the plain rule only; the tempting case is left to the board (concept, section 4). Done on lines 1 to 5; writers of later lines are told.
-- `view.replay` stays out of `lru-evict` and `evict-compare` until lead B's `check-view.mjs` accepts it; their `solve.js` already exports `replay`.
+- `lru-evict` and `evict-compare` have `view.replay`. A family that exports `replay` must have the field (amendment 6).
 - Cause steps (amendment 4): plan section 8, 27 stations. The hook's timeout error was fixed at its source, and the plan was then written the normal way, with the hook running. Order: `docs/briefs/d-cause-tool.md` in `d-content-L04` (check tool, `lru-evict-cause`), then `docs/briefs/d-cause.md` for L04-S04, S06, S08, then lines 2 and 3, then later lines after their reviews. Those of lines 11 and 12 come last.
-- Lines not started: 9 to 12. Lines 11 and 12 are offered to lead C as whole lines (rules, cards, call families, reviews, fixes); lead D keeps 9 and 10, the briefs, the source rules and the check tool.
+- Lines not started: 9 and 10. Lines 11 and 12 belong to lead C (amendment 6), except the cause steps of L11-S02, L11-S03 and L12-S08.
+- The hook failed once with "Child failed" on 2026-12-23; the retry passed. The earlier timeout error has not come back.
 - Cards or rulings that use K7 (L09-S07) say that the product holds when parts fail independently. The gold text stays.

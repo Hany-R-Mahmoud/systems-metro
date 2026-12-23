@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case":"plan-counts-every-machine","answer":["b"],"correct":true},
+  {"case":"plan-exact-after-failure","answer":["f","c"],"correct":true},
+  {"case":"plan-counts-every-machine","answer":["a","b","c"],"correct":false},
+  {"case":"plan-exact-after-failure","answer":["f"],"correct":false}
+ ]
+}
