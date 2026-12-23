@@ -22,6 +22,8 @@ export function compare({ actual, limit, op, ok }) {
   const texts = [String(actual), String(limit)];
   const most = Math.max(...texts.map((t) => fraction(t).length));
   let places = Math.max(...texts.map(usual));
+  // a chance stays within 9 characters, unless that would hide the miss
+  if (texts.every((t) => t.startsWith('0.'))) places = Math.min(places, 7);
   const at = () => texts.map((t) => cut(t, places, op === '<='));
   let shown = at();
   while (!ok && shown[0] === shown[1] && places < most) {

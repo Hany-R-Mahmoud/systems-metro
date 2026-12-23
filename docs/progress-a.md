@@ -53,7 +53,10 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 - `game/content/` and `game/sw.js` are tracked now and only the dispatcher commits them: put them back before every commit here.
 - a-core and a-core2 are merged: 53 of 53 unit checks. Amendment 4 is in the shell; the replay path has not run in a browser yet.
 - a-pics and a-offline are merged (ea62807): 59 of 59 unit checks. Places for batch 2, how to play, network-complete card, final replay order, offline pictures. Offline play of a station and the one-tap update were checked in the browser; a real phone and a deployed host were not.
-- Running: a-gate (`.worktrees/a-shell-core`, `a/core`, port 4315), relaunched on 388a7f7: style stills. Then look at every still, fix, `ga checkpoint systems-metro style`, gate note. `lru-evict` has `replay` now; the templates can't play it until lead B's next merge.
+- a-polish is merged (111cc69, 61 of 61 unit checks): line sign on the play screen, ruling column and sheet, a failed replay still reaches the ruling, how-to rings, action ids. 16 stills are new and looked at; `play`, `ruling-*` and `rush-play` are old.
+- Template layout is lead B's alone (b-w14); the worker's trial overrides were taken out of `styles/ui.css`.
+- The style gate opens only after two merges on `main` (the dispatcher's call): `view.replay` in `lru-evict` and `evict-compare` (lead D), and b-w14 (lead B). Then retake `play`, `ruling-*`, `rush-play`, add `replay`, look, and run `ga checkpoint systems-metro style`.
+- Running: a-clean (`docs/briefs/a-clean.md`): stub and dev pages out, line 4 played by hand.
 - Small, later: `conductor-point` has no place yet (how to play opened from the menu); `mark` buttons carry no `data-ga-action` (lead B), so `__GA__` can't play those stations; a fresh save now passes through how to play, so journeys need that step.
 - Then the style gate: `mark` and L04-S05 are on `main` (1ed0a12). Brief `docs/briefs/a-gate.md`: a worker takes the stills, the lead looks at them, small fixes, then `ga checkpoint systems-metro style`.
 - For lead D through the dispatcher: the L04-S05 card says "A read counts as a use" and "Follow every read", which gives away the case. The approved concept (section 4) leaves that to the board and the ruling. No family exports `replay` yet.

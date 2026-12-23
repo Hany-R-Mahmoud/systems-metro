@@ -2,13 +2,16 @@
 import { button, h } from './dom.js';
 import { picture } from './frame.js';
 
-export function mountHowto(el, { t, onDone }) {
-  const panel = (n, title, text) => h('li', { class: 'sm-howto-panel' },
-    picture(`howto-${n}`, { width: 1200, height: 900 }) ?? '',
-    h('div', {}, h('h2', {}, title), h('p', {}, text)));
+export function mountHowto(el, { t, fromMenu, onDone }) {
+  // The list is already numbered for a screen reader; the ring is the drawn number.
+  const panel = (n, title, text) => h('li', { class: 'sm-howto-step' },
+    h('span', { class: 'sm-howto-ring', 'aria-hidden': 'true' }, String(n)),
+    h('div', { class: 'sm-howto-panel' },
+      picture(`howto-${n}`, { width: 1200, height: 900 }) ?? '',
+      h('div', {}, h('h2', {}, title), h('p', {}, text))));
   const root = h('section', { class: 'sm-howto' },
     h('header', { class: 'sm-howto-head' },
-      picture('conductor-wave', { width: 768, height: 768 }) ?? '',
+      picture(fromMenu ? 'conductor-point' : 'conductor-wave', { fallback: 'conductor-wave', width: 768, height: 768 }) ?? '',
       h('h1', { tabindex: '-1' }, t('nav.howto', 'How to play'))),
     h('ol', { class: 'sm-howto-panels' },
       panel(1, t('howto.read.title', 'Read the sign'),

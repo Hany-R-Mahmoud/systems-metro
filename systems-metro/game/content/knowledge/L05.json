@@ -1,0 +1,435 @@
+{
+ "ruleSources": [
+  {
+   "id": "pg-constraints",
+   "publisher": "PostgreSQL documentation, Constraints",
+   "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+   "version": "read 2026-12-23",
+   "summary": "What primary keys and foreign keys require.",
+   "scope": "K501, K502"
+  },
+  {
+   "id": "pg-indexes-intro",
+   "publisher": "PostgreSQL documentation, Indexes, Introduction",
+   "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+   "version": "read 2026-12-23",
+   "summary": "Finding rows with and without an index, and what an index costs.",
+   "scope": "K503"
+  },
+  {
+   "id": "pg-btree",
+   "publisher": "PostgreSQL documentation, B-Tree Indexes",
+   "url": "https://www.postgresql.org/docs/current/btree.html",
+   "version": "read 2026-12-23",
+   "summary": "Levels of pages in a B-tree index.",
+   "scope": "K504"
+  },
+  {
+   "id": "pg-index-usage",
+   "publisher": "PostgreSQL documentation, Examining Index Usage",
+   "url": "https://www.postgresql.org/docs/current/indexes-examine.html",
+   "version": "read 2026-12-23",
+   "summary": "When using an index is not worth it.",
+   "scope": "K505"
+  },
+  {
+   "id": "pg-glossary",
+   "publisher": "PostgreSQL documentation, Glossary",
+   "url": "https://www.postgresql.org/docs/current/glossary.html",
+   "version": "read 2026-12-23",
+   "summary": "Definitions of the four ACID properties.",
+   "scope": "K506, K507, K508, K509"
+  },
+  {
+   "id": "pg-isolation",
+   "publisher": "PostgreSQL documentation, Transaction Isolation",
+   "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+   "version": "read 2026-12-23",
+   "summary": "Read phenomena, the level table and what each level sees.",
+   "scope": "K510, K511, K512, K513"
+  },
+  {
+   "id": "kent-normal-forms",
+   "publisher": "William Kent, A Simple Guide to Five Normal Forms in Relational Database Theory, Communications of the ACM 26(2)",
+   "url": "https://bkent.net/Doc/simple5.htm",
+   "version": "February 1983",
+   "summary": "Second and third normal form and why repeats hurt.",
+   "scope": "K514, K515"
+  },
+  {
+   "id": "pg-joins",
+   "publisher": "PostgreSQL documentation, Table Expressions",
+   "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+   "version": "read 2026-12-23",
+   "summary": "Inner and left outer joins.",
+   "scope": "K516, K517"
+  },
+  {
+   "id": "oneil-lsm",
+   "publisher": "O'Neil, Cheng, Gawlick and O'Neil, The Log-Structured Merge-Tree, Acta Informatica (peer-reviewed)",
+   "url": "https://www.cs.umb.edu/~poneil/lsmtree.pdf",
+   "version": "1996",
+   "summary": "Disk work of a B-tree insert compared with an LSM-tree.",
+   "scope": "K518"
+  },
+  {
+   "id": "osdi06-bigtable",
+   "publisher": "Google, Bigtable: A Distributed Storage System for Structured Data, USENIX OSDI 2006 (peer-reviewed)",
+   "url": "https://research.google.com/archive/bigtable-osdi06.pdf",
+   "version": "2006",
+   "summary": "Commit log, memtable, sorted files, merged reads, deletion entries and Bloom filters.",
+   "scope": "K519, K520, K521"
+  },
+  {
+   "id": "azure-data-models",
+   "publisher": "Microsoft, Azure Architecture Center, Understand data models",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+   "version": "read 2026-12-23",
+   "summary": "Data shape and access pattern of each store family.",
+   "scope": "K522, K523, K524, K525"
+  },
+  {
+   "id": "pg-wal-readme",
+   "publisher": "PostgreSQL source tree, transam README",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/master/src/backend/access/transam/README",
+   "version": "read 2026-12-23",
+   "summary": "A page's log record is flushed before the page is written.",
+   "scope": "K526"
+  },
+  {
+   "id": "pg-wal-async",
+   "publisher": "PostgreSQL documentation, Asynchronous Commit",
+   "url": "https://www.postgresql.org/docs/current/wal-async-commit.html",
+   "version": "read 2026-12-23",
+   "summary": "When success is reported and what a crash can lose.",
+   "scope": "K527, K529"
+  },
+  {
+   "id": "pg-wal-config",
+   "publisher": "PostgreSQL documentation, WAL Configuration",
+   "url": "https://www.postgresql.org/docs/current/wal-configuration.html",
+   "version": "read 2026-12-23",
+   "summary": "Checkpoints and where recovery starts.",
+   "scope": "K528"
+  }
+ ],
+ "rules": [
+  {
+   "id": "K501",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A primary key is a column, or a set of columns, that picks out one row: no two rows may have the same value in it, and it may never be left empty.",
+   "misconception": "Two rows may share a primary key value if their other columns differ.",
+   "sourceId": "pg-constraints",
+   "section": "5.5.4. Primary Keys",
+   "dependsOn": []
+  },
+  {
+   "id": "K502",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A foreign key may hold only a value that some row of the table it points at has as its key. Several rows may point at one row. An empty value points nowhere and passes unless the column forbids empty values.",
+   "misconception": "A foreign key value may appear on only one row, or can never be empty.",
+   "sourceId": "pg-constraints",
+   "section": "5.5.5. Foreign Keys",
+   "dependsOn": [
+    "K501"
+   ]
+  },
+  {
+   "id": "K503",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "When no index suits a search, every row of the table has to be checked. An index spares that work, at a price: writes cost more, since the index has to stay up to date with the table.",
+   "misconception": "An index speeds up reads and costs nothing else.",
+   "sourceId": "pg-indexes-intro",
+   "section": "11.1. Introduction",
+   "dependsOn": []
+  },
+  {
+   "id": "K504",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "A B-tree index is a tree of pages: upper pages point one level down and the bottom pages point to rows. This game counts one index page per level, then one table page for each matching row.",
+   "misconception": "A lookup through an index reads one page, the row itself.",
+   "sourceId": "pg-btree",
+   "section": "65.1.4.1. B-Tree Structure",
+   "dependsOn": []
+  },
+  {
+   "id": "K505",
+   "kind": "comparison",
+   "boundary": "simplified",
+   "statement": "Having an index does not mean using it pays. A table that fits in very few pages is cheaper to read straight through. In this game, compare the pages each way reads.",
+   "misconception": "Once an index exists, going through it is always cheaper.",
+   "sourceId": "pg-index-usage",
+   "section": "11.12. Examining Index Usage",
+   "dependsOn": [
+    "K503",
+    "K504"
+   ]
+  },
+  {
+   "id": "K506",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Atomicity: a transaction counts as one indivisible step, so the database keeps every operation in it or not a single one. A crash partway through leaves nothing half-done to be seen after recovery.",
+   "misconception": "A crash halfway keeps the steps that had already run.",
+   "sourceId": "pg-glossary",
+   "section": "Atomicity",
+   "dependsOn": []
+  },
+  {
+   "id": "K507",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Consistency: whatever constraints you declare, the stored data keeps obeying them. A commit that would leave one broken is refused, and the whole transaction is rolled back.",
+   "misconception": "Consistency means every reader sees the newest value.",
+   "sourceId": "pg-glossary",
+   "section": "Consistency",
+   "dependsOn": []
+  },
+  {
+   "id": "K508",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Isolation: until a transaction commits, whatever it has changed stays hidden from the others running alongside it.",
+   "misconception": "Others see each change as soon as the statement has run.",
+   "sourceId": "pg-glossary",
+   "section": "Isolation",
+   "dependsOn": []
+  },
+  {
+   "id": "K509",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "Durability: a crash or a failure cannot take back what a transaction has committed.",
+   "misconception": "A committed change can vanish if the server restarts right away.",
+   "sourceId": "pg-glossary",
+   "section": "Durability",
+   "dependsOn": []
+  },
+  {
+   "id": "K510",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A dirty read is seeing what another transaction wrote but has not committed. By the SQL standard, Read Uncommitted may allow it, and every level from Read Committed upward forbids it.",
+   "misconception": "Only Serializable stops a transaction from seeing uncommitted data.",
+   "sourceId": "pg-isolation",
+   "section": "13.2. Transaction Isolation",
+   "dependsOn": []
+  },
+  {
+   "id": "K511",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A nonrepeatable read goes like this: you read a row, another transaction changes it and commits, and your next look at that row shows the change. By the SQL standard, Repeatable Read and Serializable forbid it.",
+   "misconception": "Read Committed keeps a row the same for the whole transaction.",
+   "sourceId": "pg-isolation",
+   "section": "13.2. Transaction Isolation",
+   "dependsOn": []
+  },
+  {
+   "id": "K512",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A phantom read is running a search again and getting a different set of rows. A serialization anomaly is a joint result that no one-at-a-time order could give. By the SQL standard, only Serializable is sure to prevent either.",
+   "misconception": "By the standard, Repeatable Read already rules out every anomaly.",
+   "sourceId": "pg-isolation",
+   "section": "13.2. Transaction Isolation",
+   "dependsOn": []
+  },
+  {
+   "id": "K513",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "In PostgreSQL, Read Committed gives each query a fresh view, fixed as that query starts. Repeatable Read fixes one view as the transaction's first query starts and keeps it for all later ones. Neither level shows other transactions' uncommitted work.",
+   "misconception": "Under Repeatable Read the view is fixed at BEGIN, or moves with each query.",
+   "sourceId": "pg-isolation",
+   "section": "13.2.1. Read Committed Isolation Level; 13.2.2. Repeatable Read Isolation Level",
+   "dependsOn": [
+    "K510"
+   ]
+  },
+  {
+   "id": "K514",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Second and third normal form ask every non-key column to describe exactly what the full key stands for. A column that really describes only part of a two-column key, or a different non-key column, moves out to a table keyed by that thing.",
+   "misconception": "Any column that is correct for a row can stay in that table.",
+   "sourceId": "kent-normal-forms",
+   "section": "3 Second and Third Normal Forms",
+   "dependsOn": [
+    "K501"
+   ]
+  },
+  {
+   "id": "K515",
+   "kind": "comparison",
+   "boundary": "exact",
+   "statement": "Repeating one fact on many rows means every copy must be changed together, copies can come to disagree, and the fact is lost if no row is left to carry it. Splitting removes the repeats, but some reads must then combine two tables.",
+   "misconception": "Splitting a table has no cost and repeating a fact has no risk.",
+   "sourceId": "kent-normal-forms",
+   "section": "3.1 Second Normal Form",
+   "dependsOn": [
+    "K514"
+   ]
+  },
+  {
+   "id": "K516",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "An inner join gives one result row for every matching pair: a row with two partners appears twice, and a row with no partner is left out.",
+   "misconception": "A join returns as many rows as the first table has.",
+   "sourceId": "pg-joins",
+   "section": "7.2.1.1. Joined Tables",
+   "dependsOn": [
+    "K502"
+   ]
+  },
+  {
+   "id": "K517",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "In a left outer join no left-table row is lost: matched ones come out as in an inner join, and each unmatched one still gets a row, with the right-hand columns empty.",
+   "misconception": "A left join gives exactly one row for each left-table row.",
+   "sourceId": "pg-joins",
+   "section": "7.2.1.1. Joined Tables",
+   "dependsOn": [
+    "K516"
+   ]
+  },
+  {
+   "id": "K518",
+   "kind": "model",
+   "boundary": "simplified",
+   "statement": "In a B-tree, changing an entry means rewriting the leaf page where its key lives, after walking down the tree to find it. With keys spread at random, writes seldom share a page. This game counts one page write for each update.",
+   "misconception": "A B-tree collects writes in memory and adds them as a new file.",
+   "sourceId": "oneil-lsm",
+   "section": "3.2 Comparison of LSM-tree and B-tree I/O Costs",
+   "dependsOn": [
+    "K504"
+   ]
+  },
+  {
+   "id": "K519",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "An LSM-tree store appends a write to a commit log, then adds it to a sorted table in memory. When that table grows full it is written to disk as a new sorted file. A sorted file is never edited in place.",
+   "misconception": "A new value is written over the old one inside the existing file.",
+   "sourceId": "osdi06-bigtable",
+   "section": "4 Building Blocks; 5.3 Tablet Serving; 5.4 Compactions",
+   "dependsOn": []
+  },
+  {
+   "id": "K520",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "An LSM read combines the memory table and the sorted files: the newest entry for a key wins, and a deletion entry hides older values. This game checks memory, then files from newest to oldest, and stops at the first entry for the key.",
+   "misconception": "The oldest file holds the original value, so a read answers from it.",
+   "sourceId": "osdi06-bigtable",
+   "section": "5.3 Tablet Serving; 5.4 Compactions",
+   "dependsOn": [
+    "K519"
+   ]
+  },
+  {
+   "id": "K521",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A Bloom filter kept for a sorted file can tell a read that the file does not hold a key, so the file is skipped. Otherwise the file might hold it and still has to be checked.",
+   "misconception": "A filter that says maybe proves the key is in the file.",
+   "sourceId": "osdi06-bigtable",
+   "section": "6 Refinements, Bloom filters",
+   "dependsOn": [
+    "K520"
+   ]
+  },
+  {
+   "id": "K522",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A key-value store finds each value by its unique key and usually reads or replaces the value as a whole. It suits lookups where the key is already known.",
+   "misconception": "A key-value store is the natural choice for searching by fields inside values.",
+   "sourceId": "azure-data-models",
+   "section": "Key-value data stores",
+   "dependsOn": []
+  },
+  {
+   "id": "K523",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "A document store keeps records with named and nested fields, which may differ from record to record, and can index and search several of those fields.",
+   "misconception": "Every document in a collection needs the same columns.",
+   "sourceId": "azure-data-models",
+   "section": "Document data stores",
+   "dependsOn": []
+  },
+  {
+   "id": "K524",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "In a column-family store (wide-column is another name), related columns are bundled into families and a row need not fill them all. That fits large, wide data read one bundle at a time, such as device readings.",
+   "misconception": "A column-family store is a relational table with more columns.",
+   "sourceId": "azure-data-models",
+   "section": "Column-family data stores",
+   "dependsOn": []
+  },
+  {
+   "id": "K525",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "In a graph store, each thing is a node and each relationship between two things is an edge. It suits questions that follow relationships for a varying number of steps.",
+   "misconception": "Any data with a relationship in it needs a graph store.",
+   "sourceId": "azure-data-models",
+   "section": "Graph data stores",
+   "dependsOn": []
+  },
+  {
+   "id": "K526",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Write-ahead rule: the log record comes first. Before a changed page goes to the data files, that record must be on permanent storage; if it is not there yet, the log is flushed first.",
+   "misconception": "The data page goes to disk first and the log records it afterwards.",
+   "sourceId": "pg-wal-readme",
+   "section": "Write-Ahead Log Coding",
+   "dependsOn": []
+  },
+  {
+   "id": "K527",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "A commit reported under the normal, synchronous setting is safe from a crash, because its log records were already on disk when the success message went out. Its data pages may still be unwritten.",
+   "misconception": "Success is reported only after the data pages are on disk.",
+   "sourceId": "pg-wal-async",
+   "section": "28.4. Asynchronous Commit",
+   "dependsOn": [
+    "K526"
+   ]
+  },
+  {
+   "id": "K528",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "The last checkpoint tells recovery where in the log to begin redoing changes after a crash. Whatever changed before the checkpoint needs no redo, because the data files already hold it. This game treats a change and its commit as one log record, flushed together.",
+   "misconception": "A change missing from the data files at the crash is gone.",
+   "sourceId": "pg-wal-config",
+   "section": "28.5. WAL Configuration",
+   "dependsOn": [
+    "K526"
+   ]
+  },
+  {
+   "id": "K529",
+   "kind": "fact",
+   "boundary": "exact",
+   "statement": "With asynchronous commit, success is reported before the log reaches disk. A crash in that gap loses the transaction, although the database itself stays consistent.",
+   "misconception": "Any commit reported as successful survives a crash.",
+   "sourceId": "pg-wal-async",
+   "section": "28.4. Asynchronous Commit",
+   "dependsOn": [
+    "K527"
+   ]
+  }
+ ]
+}

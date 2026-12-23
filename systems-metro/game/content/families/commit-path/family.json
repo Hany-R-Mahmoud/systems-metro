@@ -1,0 +1,31 @@
+{
+ "family": "commit-path",
+ "template": "trace",
+ "rules": ["K605", "K606", "K607"],
+ "replay": "A fixed set of facts: a seed varies the mode, the priority order and which followers are down.",
+ "levels": "Always synchronous with the first listed follower down, and often the second too.",
+ "view": {
+  "facts": [
+   { "label": "Mode", "value": { "$pick": "$.mode", "from": { "async": "asynchronous", "sync": "synchronous, waits for one" } } },
+   { "label": "Priority", "value": "$.board.priority" },
+   { "label": "Down", "value": "$.board.down" }
+  ],
+  "diagram": {
+   "nodes": [
+    { "id": "client", "piece": "client", "label": "Client" },
+    { "id": "leader", "piece": "database", "label": "Leader" },
+    { "id": "f1", "piece": "replica", "label": "Follower 1", "tag": "$.board.tags.f1?" },
+    { "id": "f2", "piece": "replica", "label": "Follower 2", "tag": "$.board.tags.f2?" },
+    { "id": "f3", "piece": "replica", "label": "Follower 3", "tag": "$.board.tags.f3?" }
+   ],
+   "links": [
+    { "from": "client", "to": "leader" },
+    { "from": "leader", "to": "f1" },
+    { "from": "leader", "to": "f2" },
+    { "from": "leader", "to": "f3" }
+   ]
+  },
+  "start": "client",
+  "expect": "$solved.answer"
+ }
+}

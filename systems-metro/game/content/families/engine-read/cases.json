@@ -1,0 +1,957 @@
+{
+ "family": "engine-read",
+ "replay": "A seed varies the engine, the key, the page ranges or the file contents and filters.",
+ "cases": [
+  {
+   "id": "engine-read-01",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K504"
+   ],
+   "engine": "btree",
+   "key": 57,
+   "pages": [
+    {
+     "tile": "root",
+     "lo": 1,
+     "hi": 80
+    },
+    {
+     "tile": "in1",
+     "lo": 1,
+     "hi": 40
+    },
+    {
+     "tile": "in2",
+     "lo": 41,
+     "hi": 80
+    },
+    {
+     "tile": "lf1",
+     "lo": 1,
+     "hi": 20
+    },
+    {
+     "tile": "lf2",
+     "lo": 21,
+     "hi": 40
+    },
+    {
+     "tile": "lf3",
+     "lo": 41,
+     "hi": 60
+    },
+    {
+     "tile": "lf4",
+     "lo": 61,
+     "hi": 80
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "B-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 57"
+     }
+    ],
+    "items": [
+     {
+      "id": "root",
+      "label": "Root",
+      "piece": "store"
+     },
+     {
+      "id": "in1",
+      "label": "Inner 1-40",
+      "piece": "store"
+     },
+     {
+      "id": "in2",
+      "label": "Inner 41-80",
+      "piece": "store"
+     },
+     {
+      "id": "lf1",
+      "label": "Leaf 1-20",
+      "piece": "store"
+     },
+     {
+      "id": "lf2",
+      "label": "Leaf 21-40",
+      "piece": "store"
+     },
+     {
+      "id": "lf3",
+      "label": "Leaf 41-60",
+      "piece": "store"
+     },
+     {
+      "id": "lf4",
+      "label": "Leaf 61-80",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-er-read-everything",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K520",
+    "K521"
+   ],
+   "engine": "lsm",
+   "key": 7,
+   "memtable": [
+    3,
+    9
+   ],
+   "files": [
+    {
+     "tile": "f3",
+     "filter": "no",
+     "keys": [
+      12,
+      30
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f2",
+     "filter": "maybe",
+     "keys": [
+      2,
+      8
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f1",
+     "filter": "maybe",
+     "keys": [
+      7,
+      12
+     ],
+     "deleted": []
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "LSM-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 7"
+     },
+     {
+      "label": "Memtable",
+      "value": "holds 3, 9"
+     },
+     {
+      "label": "File 3 (newest)",
+      "value": "filter says no"
+     },
+     {
+      "label": "File 2",
+      "value": "filter says maybe; holds 2, 8"
+     },
+     {
+      "label": "File 1",
+      "value": "filter says maybe; holds 7, 12"
+     }
+    ],
+    "items": [
+     {
+      "id": "mem",
+      "label": "Memtable",
+      "piece": "cache"
+     },
+     {
+      "id": "f3",
+      "label": "File 3",
+      "piece": "store"
+     },
+     {
+      "id": "f2",
+      "label": "File 2",
+      "piece": "store"
+     },
+     {
+      "id": "f1",
+      "label": "File 1",
+      "piece": "store"
+     }
+    ]
+   },
+   "note": "Tempting mistake: reading places that the lookup has no need to open."
+  },
+  {
+   "id": "engine-read-er-deleted-on-top",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K520",
+    "K521"
+   ],
+   "engine": "lsm",
+   "key": 42,
+   "memtable": [
+    5,
+    61
+   ],
+   "files": [
+    {
+     "tile": "f3",
+     "filter": "maybe",
+     "keys": [
+      17
+     ],
+     "deleted": [
+      42
+     ]
+    },
+    {
+     "tile": "f2",
+     "filter": "no",
+     "keys": [
+      11,
+      90
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f1",
+     "filter": "maybe",
+     "keys": [
+      42,
+      70
+     ],
+     "deleted": []
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "LSM-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 42"
+     },
+     {
+      "label": "Memtable",
+      "value": "holds 5, 61"
+     },
+     {
+      "label": "File 3 (newest)",
+      "value": "filter says maybe; holds 17, and 42 as deleted"
+     },
+     {
+      "label": "File 2",
+      "value": "filter says no"
+     },
+     {
+      "label": "File 1",
+      "value": "filter says maybe; holds 42, 70"
+     }
+    ],
+    "items": [
+     {
+      "id": "mem",
+      "label": "Memtable",
+      "piece": "cache"
+     },
+     {
+      "id": "f3",
+      "label": "File 3",
+      "piece": "store"
+     },
+     {
+      "id": "f2",
+      "label": "File 2",
+      "piece": "store"
+     },
+     {
+      "id": "f1",
+      "label": "File 1",
+      "piece": "store"
+     }
+    ]
+   },
+   "note": "Boundary: the newest entry for the key is a deletion."
+  },
+  {
+   "id": "engine-read-04",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K520",
+    "K521"
+   ],
+   "engine": "lsm",
+   "key": 33,
+   "memtable": [
+    12,
+    33
+   ],
+   "files": [
+    {
+     "tile": "f3",
+     "filter": "maybe",
+     "keys": [
+      4,
+      50
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f2",
+     "filter": "no",
+     "keys": [
+      21,
+      77
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f1",
+     "filter": "maybe",
+     "keys": [
+      33,
+      80
+     ],
+     "deleted": []
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "LSM-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 33"
+     },
+     {
+      "label": "Memtable",
+      "value": "holds 12, 33"
+     },
+     {
+      "label": "File 3 (newest)",
+      "value": "filter says maybe; holds 4, 50"
+     },
+     {
+      "label": "File 2",
+      "value": "filter says no"
+     },
+     {
+      "label": "File 1",
+      "value": "filter says maybe; holds 33, 80"
+     }
+    ],
+    "items": [
+     {
+      "id": "mem",
+      "label": "Memtable",
+      "piece": "cache"
+     },
+     {
+      "id": "f3",
+      "label": "File 3",
+      "piece": "store"
+     },
+     {
+      "id": "f2",
+      "label": "File 2",
+      "piece": "store"
+     },
+     {
+      "id": "f1",
+      "label": "File 1",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-05",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K520",
+    "K521"
+   ],
+   "engine": "lsm",
+   "key": 64,
+   "memtable": [
+    9,
+    27
+   ],
+   "files": [
+    {
+     "tile": "f3",
+     "filter": "no",
+     "keys": [
+      13,
+      52
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f2",
+     "filter": "no",
+     "keys": [
+      30,
+      95
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f1",
+     "filter": "maybe",
+     "keys": [
+      64,
+      88
+     ],
+     "deleted": []
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "LSM-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 64"
+     },
+     {
+      "label": "Memtable",
+      "value": "holds 9, 27"
+     },
+     {
+      "label": "File 3 (newest)",
+      "value": "filter says no"
+     },
+     {
+      "label": "File 2",
+      "value": "filter says no"
+     },
+     {
+      "label": "File 1",
+      "value": "filter says maybe; holds 64, 88"
+     }
+    ],
+    "items": [
+     {
+      "id": "mem",
+      "label": "Memtable",
+      "piece": "cache"
+     },
+     {
+      "id": "f3",
+      "label": "File 3",
+      "piece": "store"
+     },
+     {
+      "id": "f2",
+      "label": "File 2",
+      "piece": "store"
+     },
+     {
+      "id": "f1",
+      "label": "File 1",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-06",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K504"
+   ],
+   "engine": "btree",
+   "key": 31,
+   "pages": [
+    {
+     "tile": "root",
+     "lo": 1,
+     "hi": 60
+    },
+    {
+     "tile": "in1",
+     "lo": 1,
+     "hi": 30
+    },
+    {
+     "tile": "in2",
+     "lo": 31,
+     "hi": 60
+    },
+    {
+     "tile": "lf1",
+     "lo": 1,
+     "hi": 15
+    },
+    {
+     "tile": "lf2",
+     "lo": 16,
+     "hi": 30
+    },
+    {
+     "tile": "lf3",
+     "lo": 31,
+     "hi": 45
+    },
+    {
+     "tile": "lf4",
+     "lo": 46,
+     "hi": 60
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "B-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 31"
+     }
+    ],
+    "items": [
+     {
+      "id": "root",
+      "label": "Root",
+      "piece": "store"
+     },
+     {
+      "id": "in1",
+      "label": "Inner 1-30",
+      "piece": "store"
+     },
+     {
+      "id": "in2",
+      "label": "Inner 31-60",
+      "piece": "store"
+     },
+     {
+      "id": "lf1",
+      "label": "Leaf 1-15",
+      "piece": "store"
+     },
+     {
+      "id": "lf2",
+      "label": "Leaf 16-30",
+      "piece": "store"
+     },
+     {
+      "id": "lf3",
+      "label": "Leaf 31-45",
+      "piece": "store"
+     },
+     {
+      "id": "lf4",
+      "label": "Leaf 46-60",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-07",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K504"
+   ],
+   "engine": "btree",
+   "key": 48,
+   "pages": [
+    {
+     "tile": "root",
+     "lo": 1,
+     "hi": 96
+    },
+    {
+     "tile": "in1",
+     "lo": 1,
+     "hi": 48
+    },
+    {
+     "tile": "in2",
+     "lo": 49,
+     "hi": 96
+    },
+    {
+     "tile": "lf1",
+     "lo": 1,
+     "hi": 24
+    },
+    {
+     "tile": "lf2",
+     "lo": 25,
+     "hi": 48
+    },
+    {
+     "tile": "lf3",
+     "lo": 49,
+     "hi": 72
+    },
+    {
+     "tile": "lf4",
+     "lo": 73,
+     "hi": 96
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "B-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 48"
+     }
+    ],
+    "items": [
+     {
+      "id": "root",
+      "label": "Root",
+      "piece": "store"
+     },
+     {
+      "id": "in1",
+      "label": "Inner 1-48",
+      "piece": "store"
+     },
+     {
+      "id": "in2",
+      "label": "Inner 49-96",
+      "piece": "store"
+     },
+     {
+      "id": "lf1",
+      "label": "Leaf 1-24",
+      "piece": "store"
+     },
+     {
+      "id": "lf2",
+      "label": "Leaf 25-48",
+      "piece": "store"
+     },
+     {
+      "id": "lf3",
+      "label": "Leaf 49-72",
+      "piece": "store"
+     },
+     {
+      "id": "lf4",
+      "label": "Leaf 73-96",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-08",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K520",
+    "K521"
+   ],
+   "engine": "lsm",
+   "key": 55,
+   "memtable": [
+    2,
+    71
+   ],
+   "files": [
+    {
+     "tile": "f3",
+     "filter": "maybe",
+     "keys": [
+      10,
+      66
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f2",
+     "filter": "no",
+     "keys": [
+      23,
+      81
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f1",
+     "filter": "maybe",
+     "keys": [
+      40,
+      58
+     ],
+     "deleted": []
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "LSM-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 55"
+     },
+     {
+      "label": "Memtable",
+      "value": "holds 2, 71"
+     },
+     {
+      "label": "File 3 (newest)",
+      "value": "filter says maybe; holds 10, 66"
+     },
+     {
+      "label": "File 2",
+      "value": "filter says no"
+     },
+     {
+      "label": "File 1",
+      "value": "filter says maybe; holds 40, 58"
+     }
+    ],
+    "items": [
+     {
+      "id": "mem",
+      "label": "Memtable",
+      "piece": "cache"
+     },
+     {
+      "id": "f3",
+      "label": "File 3",
+      "piece": "store"
+     },
+     {
+      "id": "f2",
+      "label": "File 2",
+      "piece": "store"
+     },
+     {
+      "id": "f1",
+      "label": "File 1",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-09",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K520",
+    "K521"
+   ],
+   "engine": "lsm",
+   "key": 19,
+   "memtable": [
+    44,
+    70
+   ],
+   "files": [
+    {
+     "tile": "f3",
+     "filter": "maybe",
+     "keys": [
+      6,
+      25
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f2",
+     "filter": "maybe",
+     "keys": [
+      19,
+      31
+     ],
+     "deleted": []
+    },
+    {
+     "tile": "f1",
+     "filter": "maybe",
+     "keys": [
+      19,
+      50
+     ],
+     "deleted": []
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "LSM-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 19"
+     },
+     {
+      "label": "Memtable",
+      "value": "holds 44, 70"
+     },
+     {
+      "label": "File 3 (newest)",
+      "value": "filter says maybe; holds 6, 25"
+     },
+     {
+      "label": "File 2",
+      "value": "filter says maybe; holds 19, 31"
+     },
+     {
+      "label": "File 1",
+      "value": "filter says maybe; holds 19, 50"
+     }
+    ],
+    "items": [
+     {
+      "id": "mem",
+      "label": "Memtable",
+      "piece": "cache"
+     },
+     {
+      "id": "f3",
+      "label": "File 3",
+      "piece": "store"
+     },
+     {
+      "id": "f2",
+      "label": "File 2",
+      "piece": "store"
+     },
+     {
+      "id": "f1",
+      "label": "File 1",
+      "piece": "store"
+     }
+    ]
+   }
+  },
+  {
+   "id": "engine-read-10",
+   "tag": "engine-read",
+   "ask": "Tap what this lookup reads, in order, until it has its answer.",
+   "rules": [
+    "K504"
+   ],
+   "engine": "btree",
+   "key": 9,
+   "pages": [
+    {
+     "tile": "root",
+     "lo": 1,
+     "hi": 40
+    },
+    {
+     "tile": "in1",
+     "lo": 1,
+     "hi": 20
+    },
+    {
+     "tile": "in2",
+     "lo": 21,
+     "hi": 40
+    },
+    {
+     "tile": "lf1",
+     "lo": 1,
+     "hi": 10
+    },
+    {
+     "tile": "lf2",
+     "lo": 11,
+     "hi": 20
+    },
+    {
+     "tile": "lf3",
+     "lo": 21,
+     "hi": 30
+    },
+    {
+     "tile": "lf4",
+     "lo": 31,
+     "hi": 40
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Engine",
+      "value": "B-tree"
+     },
+     {
+      "label": "Look up",
+      "value": "key 9"
+     }
+    ],
+    "items": [
+     {
+      "id": "root",
+      "label": "Root",
+      "piece": "store"
+     },
+     {
+      "id": "in1",
+      "label": "Inner 1-20",
+      "piece": "store"
+     },
+     {
+      "id": "in2",
+      "label": "Inner 21-40",
+      "piece": "store"
+     },
+     {
+      "id": "lf1",
+      "label": "Leaf 1-10",
+      "piece": "store"
+     },
+     {
+      "id": "lf2",
+      "label": "Leaf 11-20",
+      "piece": "store"
+     },
+     {
+      "id": "lf3",
+      "label": "Leaf 21-30",
+      "piece": "store"
+     },
+     {
+      "id": "lf4",
+      "label": "Leaf 31-40",
+      "piece": "store"
+     }
+    ]
+   }
+  }
+ ]
+}
