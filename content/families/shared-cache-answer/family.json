@@ -1,0 +1,31 @@
+{
+ "family": "shared-cache-answer",
+ "template": "mark",
+ "rules": [
+  "K222",
+  "K5",
+  "K221"
+ ],
+ "replay": "A seed picks 5 or 6 calls, their methods and paths, and how old each stored copy is against its life.",
+ "view": {
+  "facts": [
+   {
+    "label": "Cache",
+    "value": "shared, in front of the service"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Calls arriving now",
+    "items": "$.board.calls"
+   }
+  ],
+  "items": {
+   "$each": "$.calls",
+   "item": {
+    "id": "$item.id",
+    "label": "{$item.method} {$item.path}"
+   }
+  }
+ }
+}

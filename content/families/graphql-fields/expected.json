@@ -1,0 +1,14 @@
+{
+ "family": "graphql-fields",
+ "answers": [
+  {"id": "graphql-fields-total-and-buyer", "answer": ["order", "order-total", "order-buyer", "order-buyer-name"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-one-deep-value", "answer": ["book", "book-author", "book-author-city"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-only-leaves-is-wrong", "answer": ["trip", "trip-stops", "trip-stops-city", "trip-stops-time"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-top-values", "answer": ["order", "order-id", "order-status"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-part-of-an-object", "answer": ["order", "order-items", "order-items-title"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-three-branches", "answer": ["book", "book-title", "book-author", "book-author-name", "book-reviews", "book-reviews-stars"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-whole-driver", "answer": ["trip", "trip-date", "trip-fare", "trip-driver", "trip-driver-name", "trip-driver-rating"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-four-values", "answer": ["order", "order-total", "order-buyer", "order-buyer-email", "order-items", "order-items-title", "order-items-price"], "rules": ["K223", "K224"]},
+  {"id": "graphql-fields-year-and-reviews", "answer": ["book", "book-year", "book-reviews", "book-reviews-text"], "rules": ["K223", "K224"]}
+ ]
+}
