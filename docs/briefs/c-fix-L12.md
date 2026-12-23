@@ -8,5 +8,8 @@ Lead's decisions:
 4. K1215 and S04 point 5 say that DNS gives the listed instances only. K1231 is added as the fact review words it; the reviewer opened its source.
 5. Every other finding of the fact review is applied as written there.
 6. Board findings: apply those whose fix is in the family's own files. For a cause in a template or the board, change nothing and list it in your notes under "For lead B".
+7. Board findings decided: `data-owner` generates one reader per table (written cases may keep more if they fit the phone). `function-bill` asks for dollars with two decimals, if the dial template shows them as digit wheels; the oracle, keys and answer files follow. `store-links` has no two services that need each other, in cases and in `generate`, until lead B parts the remove buttons. `replay-state` tiles read "7 free".
+8. `boundary-breaks`: keep the short labels ("Shop: Bill.charge") and explain them in the ask, as the board review says, instead of the longer label of the fact review.
+9. Item order: no written case and no generated case lists its items grouped or alternating by answer. Check it over seeds 0 to 199 for every `sort` family of the line.
 Also run seeds 0 to 99 at level 1 against the oracle for each family you changed.
-Step cap about 80 tool calls.
+Step cap about 100 tool calls.
