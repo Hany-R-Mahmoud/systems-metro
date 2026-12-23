@@ -87,7 +87,7 @@ test('setState then getState gives the same state for every key', async () => {
     diagram: DIAGRAMS.cycle, slots: { app: { id: 't', piece: 'cache', label: 'Cache' }, q: null }, links: [['app', 'w']],
     selected: ['q'], token: 'w', path: ['app', 'q', 'w'], marks: { app: 'right', q: 'wrong', w: 'missed' },
     badges: { db: '40 ms' }, load: { db: 1.5 }, off: ['back'], lost: { app: 1 }, interactive: ['app', 'db'], counts: { app: 3 },
-    names: { db: 'Platform 1' }, locked: false,
+    names: { db: 'Platform 1' }, locked: false, drop: [['q', 'w']],
   };
   const got = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, next);
   assert.deepEqual(got, next);
@@ -412,6 +412,32 @@ test('a link name stays, a selection ring covers no name, a walk badge stays off
   await page.evaluate(() => window.board.setState({ path: ['pub', 'topic', 'q-mail', 'mail'] }));
   assert.equal(await page.locator('.sm-board-step').count(), 3);
   assert.deepEqual(await covered('.sm-board-step'), []);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('dropped links are not drawn, the nodes stay, and an empty list brings them back', async () => {
+  const { page, errors } = await open();
+  const diagram = { nodes: ['a', 'b', 'c'].map((id) => ({ id, label: id })), links: [{ from: 'a', to: 'b', label: 'old' }, { from: 'b', to: 'c' }] };
+  await mount(page, diagram);
+  const look = (state) => page.evaluate((state) => {
+    window.board.setState(state);
+    const all = (s) => [...window.host.querySelectorAll(s)];
+    return {
+      lines: all('.sm-board-link').length,
+      names: all('.sm-board-link-name').map((x) => x.textContent),
+      nodes: all('.sm-board-node').map((x) => x.style.transform || `${x.style.left} ${x.style.top}`),
+      said: window.host.querySelector('.sm-board-sr').textContent,
+    };
+  }, state);
+  const before = await look({});
+  // written the other way round: not a match
+  assert.equal((await look({ drop: [['b', 'a']] })).lines, 2);
+  const dropped = await look({ drop: [['a', 'b']] });
+  assert.deepEqual([dropped.lines, dropped.names, dropped.nodes], [1, [], before.nodes]);
+  assert.notEqual(dropped.said, before.said);
+  assert.equal((await look({ links: [['a', 'b']] })).lines, 2, 'the drop is kept, and never takes a drawn link');
+  assert.deepEqual(await look({ drop: [], links: [] }), before);
   assert.deepEqual(errors, []);
   await page.close();
 });

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { along, layout, normalise } from '../../systems-metro/game/src/board/layout.js';
 import { bindView } from '../../systems-metro/game/src/play/answer.js';
@@ -70,6 +70,68 @@ function checkBox(diagram, width, height, extra) {
   });
   return out;
 }
+
+// Links that lie on top of each other: under 5 px apart and running the same way for 6 px or more.
+// Two links with a shared end node may share the part that starts at that node.
+export function stacked(out) {
+  const dots = out.links.map(({ points }) => {
+    const long = points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - points[i][0], p[1] - points[i][1]), 0);
+    const count = Math.max(1, Math.ceil(long));
+    return Array.from({ length: count + 1 }, (_, i) => along(points, i / count));
+  });
+  const faults = [];
+  out.links.forEach((a, i) => out.links.forEach((b, j) => {
+    if (i === j || [b.from, b.to].every((id) => id === a.from || id === a.to)) return;
+    const near = (p) => dots[j].some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 5);
+    const on = (p) => dots[j].some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 5 && Math.abs(q.dx * p.dy - q.dy * p.dx) < 0.2);
+    // how far the trunk from a shared node reaches along `list`
+    const trunk = (list) => {
+      let k = list.slice(0, 8).findIndex(near);
+      if (k < 0) return 0;
+      while (k < list.length && near(list[k])) k++;
+      return k;
+    };
+    const shared = (id) => id === b.from || id === b.to;
+    const first = shared(a.from) ? trunk(dots[i]) : 0;
+    const last = dots[i].length - (shared(a.to) ? trunk([...dots[i]].reverse()) : 0);
+    let run = 0;
+    let worst = 0;
+    for (const p of dots[i].slice(first, Math.max(first, last))) worst = Math.max(worst, run = on(p) ? run + 1 : 0);
+    if (worst >= 6) faults.push(`${a.from}>${a.to}${a.drawn ? ' (drawn)' : ''} on ${b.from}>${b.to} for ${worst} px`);
+  }));
+  return faults;
+}
+
+// Every family's diagrams with links: the written cases and a few generated ones. A family the player
+// draws on also gets each missing link, one at a time.
+export async function linked(seeds = 6) {
+  const root = new URL('../../systems-metro/game/content/families/', import.meta.url);
+  const all = [];
+  for (const name of readdirSync(root).sort()) {
+    const file = (f) => new URL(`${name}/${f}`, root);
+    if (!existsSync(file('family.json'))) continue;
+    const family = JSON.parse(readFileSync(file('family.json'), 'utf8'));
+    if (!family.view?.diagram) continue;
+    const cases = JSON.parse(readFileSync(file('cases.json'), 'utf8')).cases;
+    const { generate } = existsSync(file('solve.js')) ? await import(file('solve.js')) : {};
+    for (let seed = 1; generate && seed <= seeds; seed++) cases.push({ ...generate(seed, name, 1), id: `${name}-seed${seed}` });
+    for (const c of cases) {
+      const { diagram } = bindView(family, c);
+      const draws = family.template === 'connect';
+      const links = normalise(diagram).links;
+      if (!links.length && !draws) continue;
+      const ids = diagram.nodes.map((x) => x.id);
+      const free = !draws ? [] : ids.flatMap((from, i) => ids.slice(i + 1).map((to) => [from, to]))
+        .filter(([x, y]) => !links.some((q) => (q.from === x && q.to === y) || (q.from === y && q.to === x)));
+      const word = Math.ceil(Math.max(...diagram.nodes.flatMap((x) => String(x.label ?? x.id).split(/\s+/)).map((w) => w.length * 6.6))) + 6;
+      all.push({ id: c.id, diagram, word, clear: draws ? 46 : 0, extras: [[], ...free.map((pair) => [pair])] });
+    }
+  }
+  return all;
+}
+
+// board boxes in the real shell at viewports 358, 390 and 1280, and a lower and a narrower desktop one
+const BOXES = [[326, 300], [358, 386], [326, 420], [358, 420], [650, 420], [1040, 460]];
 
 // board.check.mjs imports DIAGRAMS; the tests run only when this file is the one started.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -148,6 +210,41 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const link of out.links.filter((x) => x.label)) {
       for (const id of ['app', 'db']) {
         assert.ok(!overlap(box(link.label, 20, 15), box(out.nodes[id], out.nodeSize + 14, out.nodeHeight + 14)), `${link.from}>${link.to} on the ring of ${id}`);
+      }
+    }
+  });
+
+  test('links with no shared node never lie on each other', async () => {
+    const faults = [];
+    for (const { id, diagram, word, clear, extras } of await linked()) {
+      for (const [width, height] of BOXES) {
+        for (const extra of extras) {
+          for (const fault of stacked(layout(diagram, { width, height, extra, word, clear }))) faults.push(`${id} ${width}x${height}: ${fault}`);
+        }
+      }
+    }
+    if (process.env.STACKED) console.log(faults.join('\n'));
+    assert.equal(faults.length, 0, `${faults.length} stacked: ${faults.slice(0, 8).join('; ')}`);
+  });
+
+  test('a badge under every node stays inside the board and off its neighbours', () => {
+    for (const count of [5, 9]) {
+      const diagram = { nodes: app.slice(0, count), links: app.slice(1, count).map((x, i) => l(app[i].id, x.id)) };
+      const badges = Object.fromEntries(diagram.nodes.map((x) => [x.id, '[2,0,3]']));
+      for (const [width, height] of [[358, 250], [358, 355]]) {
+        const bare = layout(diagram, { width, height });
+        const out = layout(diagram, { width, height, badges });
+        const where = `${count} nodes at ${width}x${height}`;
+        assert.deepEqual(out.cells, bare.cells, `${where}: same cells`);
+        // the badge as drawn: 48 by 18 px, its bottom 12 px under the node
+        const drawn = Object.entries(out.nodes).map(([id, c]) => [id, box({ x: c.x, y: c.y + out.nodeHeight / 2 + 3 }, 48, 18)]);
+        drawn.forEach(([id, a], i) => {
+          assert.ok(a.x0 >= 0 && a.x1 <= width && a.y1 <= height, `${where}: the badge of ${id} is cut`);
+          assert.ok(Math.hypot(out.nodes[id].x - bare.nodes[id].x, out.nodes[id].y - bare.nodes[id].y) <= 16, `${where}: ${id} jumped`);
+          for (const [other, b] of drawn.slice(i + 1)) {
+            assert.ok(!overlap({ x0: a.x0 - 1.5, y0: a.y0, x1: a.x1 + 1.5, y1: a.y1 }, { x0: b.x0 - 1.5, y0: b.y0, x1: b.x1 + 1.5, y1: b.y1 }), `${where}: ${id} touches ${other}`);
+          }
+        });
       }
     }
   });
