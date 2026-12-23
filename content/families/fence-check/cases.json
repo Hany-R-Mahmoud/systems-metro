@@ -1,0 +1,548 @@
+{
+ "family": "fence-check",
+ "cases": [
+  {
+   "id": "fence-check-01",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 6,
+   "holders": {
+    "A": 7,
+    "B": 8,
+    "C": 9
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "A"
+    },
+    {
+     "id": "w2",
+     "by": "B"
+    },
+    {
+     "id": "w3",
+     "by": "A"
+    },
+    {
+     "id": "w4",
+     "by": "C"
+    },
+    {
+     "id": "w5",
+     "by": "B"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: A, number 7"
+     },
+     {
+      "id": "w2",
+      "label": "2: B, number 8"
+     },
+     {
+      "id": "w3",
+      "label": "3: A, number 7"
+     },
+     {
+      "id": "w4",
+      "label": "4: C, number 9"
+     },
+     {
+      "id": "w5",
+      "label": "5: B, number 8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fence-check-02",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 6,
+   "holders": {
+    "A": 7,
+    "B": 8,
+    "C": 9
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "A"
+    },
+    {
+     "id": "w2",
+     "by": "A"
+    },
+    {
+     "id": "w3",
+     "by": "B"
+    },
+    {
+     "id": "w4",
+     "by": "A"
+    },
+    {
+     "id": "w5",
+     "by": "B"
+    },
+    {
+     "id": "w6",
+     "by": "C"
+    },
+    {
+     "id": "w7",
+     "by": "B"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: A, number 7"
+     },
+     {
+      "id": "w2",
+      "label": "2: A, number 7"
+     },
+     {
+      "id": "w3",
+      "label": "3: B, number 8"
+     },
+     {
+      "id": "w4",
+      "label": "4: A, number 7"
+     },
+     {
+      "id": "w5",
+      "label": "5: B, number 8"
+     },
+     {
+      "id": "w6",
+      "label": "6: C, number 9"
+     },
+     {
+      "id": "w7",
+      "label": "7: B, number 8"
+     }
+    ]
+   },
+   "note": "Tempting mistake: refusing every write that is not from C."
+  },
+  {
+   "id": "fence-check-03",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 7,
+   "holders": {
+    "A": 7,
+    "B": 8,
+    "C": 9
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "A"
+    },
+    {
+     "id": "w2",
+     "by": "A"
+    },
+    {
+     "id": "w3",
+     "by": "C"
+    },
+    {
+     "id": "w4",
+     "by": "B"
+    },
+    {
+     "id": "w5",
+     "by": "A"
+    },
+    {
+     "id": "w6",
+     "by": "C"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: A, number 7"
+     },
+     {
+      "id": "w2",
+      "label": "2: A, number 7"
+     },
+     {
+      "id": "w3",
+      "label": "3: C, number 9"
+     },
+     {
+      "id": "w4",
+      "label": "4: B, number 8"
+     },
+     {
+      "id": "w5",
+      "label": "5: A, number 7"
+     },
+     {
+      "id": "w6",
+      "label": "6: C, number 9"
+     }
+    ]
+   },
+   "note": "Boundary: a number equal to the newest seen."
+  },
+  {
+   "id": "fence-check-04",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 11,
+   "holders": {
+    "A": 12,
+    "B": 13,
+    "C": 14
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "A"
+    },
+    {
+     "id": "w2",
+     "by": "B"
+    },
+    {
+     "id": "w3",
+     "by": "B"
+    },
+    {
+     "id": "w4",
+     "by": "C"
+    },
+    {
+     "id": "w5",
+     "by": "A"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: A, number 12"
+     },
+     {
+      "id": "w2",
+      "label": "2: B, number 13"
+     },
+     {
+      "id": "w3",
+      "label": "3: B, number 13"
+     },
+     {
+      "id": "w4",
+      "label": "4: C, number 14"
+     },
+     {
+      "id": "w5",
+      "label": "5: A, number 12"
+     }
+    ]
+   },
+   "note": "Old holders write before C does."
+  },
+  {
+   "id": "fence-check-05",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 3,
+   "holders": {
+    "A": 4,
+    "B": 5,
+    "C": 6
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "C"
+    },
+    {
+     "id": "w2",
+     "by": "A"
+    },
+    {
+     "id": "w3",
+     "by": "B"
+    },
+    {
+     "id": "w4",
+     "by": "C"
+    },
+    {
+     "id": "w5",
+     "by": "A"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: C, number 6"
+     },
+     {
+      "id": "w2",
+      "label": "2: A, number 4"
+     },
+     {
+      "id": "w3",
+      "label": "3: B, number 5"
+     },
+     {
+      "id": "w4",
+      "label": "4: C, number 6"
+     },
+     {
+      "id": "w5",
+      "label": "5: A, number 4"
+     }
+    ]
+   },
+   "note": "C writes first."
+  },
+  {
+   "id": "fence-check-06",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 20,
+   "holders": {
+    "A": 21,
+    "B": 22,
+    "C": 23
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "B"
+    },
+    {
+     "id": "w2",
+     "by": "A"
+    },
+    {
+     "id": "w3",
+     "by": "A"
+    },
+    {
+     "id": "w4",
+     "by": "C"
+    },
+    {
+     "id": "w5",
+     "by": "B"
+    },
+    {
+     "id": "w6",
+     "by": "C"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: B, number 22"
+     },
+     {
+      "id": "w2",
+      "label": "2: A, number 21"
+     },
+     {
+      "id": "w3",
+      "label": "3: A, number 21"
+     },
+     {
+      "id": "w4",
+      "label": "4: C, number 23"
+     },
+     {
+      "id": "w5",
+      "label": "5: B, number 22"
+     },
+     {
+      "id": "w6",
+      "label": "6: C, number 23"
+     }
+    ]
+   },
+   "note": "B arrives first."
+  },
+  {
+   "id": "fence-check-07",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 8,
+   "holders": {
+    "A": 10,
+    "B": 11,
+    "C": 12
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "A"
+    },
+    {
+     "id": "w2",
+     "by": "B"
+    },
+    {
+     "id": "w3",
+     "by": "A"
+    },
+    {
+     "id": "w4",
+     "by": "B"
+    },
+    {
+     "id": "w5",
+     "by": "C"
+    },
+    {
+     "id": "w6",
+     "by": "B"
+    },
+    {
+     "id": "w7",
+     "by": "A"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: A, number 10"
+     },
+     {
+      "id": "w2",
+      "label": "2: B, number 11"
+     },
+     {
+      "id": "w3",
+      "label": "3: A, number 10"
+     },
+     {
+      "id": "w4",
+      "label": "4: B, number 11"
+     },
+     {
+      "id": "w5",
+      "label": "5: C, number 12"
+     },
+     {
+      "id": "w6",
+      "label": "6: B, number 11"
+     },
+     {
+      "id": "w7",
+      "label": "7: A, number 10"
+     }
+    ]
+   },
+   "note": "All three holders take turns."
+  },
+  {
+   "id": "fence-check-08",
+   "tag": "fence-check",
+   "rules": [
+    "K823",
+    "K822"
+   ],
+   "ask": "All writes arrive after C took the lock. Sort what the store does with each.",
+   "seen": 1,
+   "holders": {
+    "A": 2,
+    "B": 3,
+    "C": 4
+   },
+   "writes": [
+    {
+     "id": "w1",
+     "by": "A"
+    },
+    {
+     "id": "w2",
+     "by": "A"
+    },
+    {
+     "id": "w3",
+     "by": "B"
+    },
+    {
+     "id": "w4",
+     "by": "A"
+    },
+    {
+     "id": "w5",
+     "by": "B"
+    }
+   ],
+   "board": {
+    "items": [
+     {
+      "id": "w1",
+      "label": "1: A, number 2"
+     },
+     {
+      "id": "w2",
+      "label": "2: A, number 2"
+     },
+     {
+      "id": "w3",
+      "label": "3: B, number 3"
+     },
+     {
+      "id": "w4",
+      "label": "4: A, number 2"
+     },
+     {
+      "id": "w5",
+      "label": "5: B, number 3"
+     }
+    ]
+   },
+   "note": "C has not written yet."
+  }
+ ]
+}

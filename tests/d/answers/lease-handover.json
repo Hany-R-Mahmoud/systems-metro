@@ -1,0 +1,38 @@
+{
+ "samples": [
+  {
+   "case": "lease-handover-02",
+   "answer": {
+    "end": 23,
+    "b": 23
+   },
+   "correct": true
+  },
+  {
+   "case": "lease-handover-07",
+   "answer": {
+    "end": 17,
+    "b": 17,
+    "c": 27
+   },
+   "correct": true
+  },
+  {
+   "case": "lease-handover-02",
+   "answer": {
+    "end": 10,
+    "b": 18
+   },
+   "correct": false
+  },
+  {
+   "case": "lease-handover-07",
+   "answer": {
+    "end": 17,
+    "b": 17,
+    "c": 17
+   },
+   "correct": false
+  }
+ ]
+}

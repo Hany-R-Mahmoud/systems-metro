@@ -1,0 +1,101 @@
+{
+ "family": "clock-interval",
+ "answers": [
+  {
+   "id": "clock-interval-01",
+   "answer": {
+    "P1": "x",
+    "P2": "unsure",
+    "P3": "y",
+    "P4": "unsure",
+    "P5": "x",
+    "P6": "y"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-02",
+   "answer": {
+    "P1": "unsure",
+    "P2": "x",
+    "P3": "unsure",
+    "P4": "y",
+    "P5": "unsure",
+    "P6": "x"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-03",
+   "answer": {
+    "P1": "unsure",
+    "P2": "x",
+    "P3": "y",
+    "P4": "unsure",
+    "P5": "y",
+    "P6": "x"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-04",
+   "answer": {
+    "P1": "x",
+    "P2": "unsure",
+    "P3": "y",
+    "P4": "unsure",
+    "P5": "unsure",
+    "P6": "y"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-05",
+   "answer": {
+    "P1": "unsure",
+    "P2": "unsure",
+    "P3": "x",
+    "P4": "y",
+    "P5": "x",
+    "P6": "unsure"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-06",
+   "answer": {
+    "P1": "y",
+    "P2": "unsure",
+    "P3": "x",
+    "P4": "y",
+    "P5": "unsure",
+    "P6": "unsure"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-07",
+   "answer": {
+    "P1": "x",
+    "P2": "unsure",
+    "P3": "y",
+    "P4": "x",
+    "P5": "unsure",
+    "P6": "y"
+   },
+   "rule": "K802"
+  },
+  {
+   "id": "clock-interval-08",
+   "answer": {
+    "P1": "unsure",
+    "P2": "x",
+    "P3": "y",
+    "P4": "x",
+    "P5": "unsure",
+    "P6": "unsure"
+   },
+   "rule": "K802"
+  }
+ ]
+}

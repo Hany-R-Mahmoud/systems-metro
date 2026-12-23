@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "vector-order-01",
+   "answer": {
+    "P1": "a-first",
+    "P2": "concurrent",
+    "P3": "a-first",
+    "P4": "b-first",
+    "P5": "concurrent",
+    "P6": "concurrent"
+   },
+   "correct": true
+  },
+  {
+   "case": "vector-order-02",
+   "answer": {
+    "P1": "a-first",
+    "P2": "b-first",
+    "P3": "a-first",
+    "P4": "b-first",
+    "P5": "concurrent",
+    "P6": "concurrent"
+   },
+   "correct": true
+  },
+  {
+   "case": "vector-order-01",
+   "answer": {
+    "P1": "a-first",
+    "P2": "concurrent",
+    "P3": "a-first",
+    "P4": "b-first",
+    "P5": "b-first",
+    "P6": "concurrent"
+   },
+   "correct": false
+  },
+  {
+   "case": "vector-order-01",
+   "answer": {
+    "P1": "a-first",
+    "P2": "b-first",
+    "P3": "a-first",
+    "P4": "b-first",
+    "P5": "concurrent",
+    "P6": "concurrent"
+   },
+   "correct": false
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "family": "quorum-size",
+ "cases": [
+  {
+   "id": "quorum-size-01",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 5,
+   "stopped": 0
+  },
+  {
+   "id": "quorum-size-02",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 6,
+   "stopped": 1,
+   "note": "Tempting mistake: taking half for a majority."
+  },
+  {
+   "id": "quorum-size-03",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 4,
+   "stopped": 1,
+   "note": "Boundary: an even cluster with a member already stopped."
+  },
+  {
+   "id": "quorum-size-04",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 7,
+   "stopped": 2,
+   "note": "Members already stopped."
+  },
+  {
+   "id": "quorum-size-05",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 3,
+   "stopped": 0,
+   "note": "The smallest cluster here."
+  },
+  {
+   "id": "quorum-size-06",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 12,
+   "stopped": 0,
+   "note": "An even cluster."
+  },
+  {
+   "id": "quorum-size-07",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 9,
+   "stopped": 4,
+   "note": "Many members stopped."
+  },
+  {
+   "id": "quorum-size-08",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 10,
+   "stopped": 4,
+   "note": "An even cluster with many stopped."
+  },
+  {
+   "id": "quorum-size-09",
+   "tag": "quorum-size",
+   "rules": [
+    "K817"
+   ],
+   "ask": "Set the majority, and how many more members the cluster can lose and still work.",
+   "members": 25,
+   "stopped": 3,
+   "note": "A large cluster."
+  }
+ ]
+}
