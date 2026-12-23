@@ -43,6 +43,8 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: merged `lead/b-board` `7d2db91` (replay after Run, `mark` first). Build tool exit 0; `main` at `fbf09b4` with amendment 6 (lines 11 and 12 to lead C, `data-ga-action` on every control, `replay` view field required with the export). Open: `lru-evict` `view` lacks its `replay` field, so the L04-S05 replay throws until lead D's next merge.
 - 2026-12-23, dispatcher's call: the style gate opens after lead B's layout job (`docs/briefs/b-w14.md`, lead A's five screen findings) is on `main`.
 - 2026-12-23: lead D started the 27 cause steps (plan in `docs/plan-d.md` section 8); it no longer waits on the owner. No hook timeout error reported since the fix.
+- 2026-12-23: merged `lead/d-content` `ade99f9` (line 5, `replay` view fields on `lru-evict` and `evict-compare`, first cause step on L04-S05), `lead/a-shell` `ee04388` (polished screens, ruling column and sheet, a failed replay still gives the ruling; 61 unit checks pass by lead A), `lead/c-sim` `89f91d3` (control fix, `rulingLines`). Build tool exit 0: 64 stations, 79 families, 192 rules; output at `b52042f`. Style gate now waits only for lead B's layout job.
+- 2026-12-23: a worker of lead C ('Add control names to build') waits on a permission prompt in lead C's session; the owner answers it there. Lead C not messaged while it waits; it has not been told of `b52042f`.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
