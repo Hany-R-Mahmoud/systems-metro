@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "916ae662e13c4ad1",
+ "version": "b63f64b1087c8dde",
  "model": {
   "label": "Simplified model"
  },
@@ -1535,6 +1535,11 @@
     "family": "crack-cost",
     "tag": "crack-cost",
     "required": true
+   },
+   {
+    "family": "crack-cost-cause",
+    "tag": "crack-cost-cause",
+    "required": true
    }
   ],
   "L11-S03": [
@@ -1546,6 +1551,11 @@
    {
     "family": "revoke-window",
     "tag": "revoke-window",
+    "required": true
+   },
+   {
+    "family": "revoke-window-cause",
+    "tag": "revoke-window-cause",
     "required": true
    }
   ],
@@ -1684,6 +1694,11 @@
    {
     "family": "warm-or-cold",
     "tag": "warm-or-cold",
+    "required": true
+   },
+   {
+    "family": "warm-or-cold-cause",
+    "tag": "warm-or-cold-cause",
     "required": true
    },
    {
@@ -1886,6 +1901,12 @@
    "template": "dial",
    "tags": [
     "crack-cost"
+   ]
+  },
+  "crack-cost-cause": {
+   "template": "dial",
+   "tags": [
+    "crack-cost-cause"
    ]
   },
   "csrf-lands": {
@@ -2320,6 +2341,12 @@
     "revoke-window"
    ]
   },
+  "revoke-window-cause": {
+   "template": "dial",
+   "tags": [
+    "revoke-window-cause"
+   ]
+  },
   "ring-place": {
    "template": "sort",
    "tags": [
@@ -2590,6 +2617,12 @@
     "warm-or-cold"
    ]
   },
+  "warm-or-cold-cause": {
+   "template": "dial",
+   "tags": [
+    "warm-or-cold-cause"
+   ]
+  },
   "webhook-retry": {
    "template": "trace",
    "tags": [
@@ -2713,6 +2746,7 @@
   "K123": "knowledge/L01.json",
   "K1230": "knowledge/L12.json",
   "K1231": "knowledge/L12.json",
+  "K1232": "knowledge/L12.json",
   "K124": "knowledge/L01.json",
   "K125": "knowledge/L01.json",
   "K126": "knowledge/L01.json",
@@ -3013,7 +3047,6 @@
   "kent-normal-forms": "knowledge/L05.json",
   "lamport-time-clocks": "knowledge/L08.json",
   "mattern-vector-time": "knowledge/L08.json",
-  "mdn-set-cookie-l11": "knowledge/L11.json",
   "mongodb-hashed-sharding": "knowledge/L06.json",
   "mongodb-ranged-sharding": "knowledge/L06.json",
   "nginx-proxy-cache": "knowledge/L04.json",
@@ -3046,6 +3079,7 @@
   "rfc5861": "knowledge/L04.json",
   "rfc6202": "knowledge/L01.json",
   "rfc6265-l11": "knowledge/L11.json",
+  "rfc6265bis-l11": "knowledge/L11.json",
   "rfc6455": "knowledge/L01.json",
   "rfc6585-l02": "knowledge/L02.json",
   "rfc6749-l11": "knowledge/L11.json",

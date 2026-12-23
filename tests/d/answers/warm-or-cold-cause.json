@@ -1,0 +1,13 @@
+{
+ "samples": [
+  {"case": "warm-cause-01", "answer": {"kept": 2}, "correct": true},
+  {"case": "warm-cause-01", "answer": {"kept": 0}, "correct": false},
+  {"case": "warm-cause-01", "answer": {"kept": 3}, "correct": false},
+  {"case": "warm-cause-01", "answer": {"kept": 1}, "correct": false},
+  {"case": "warm-cause-02", "answer": {"kept": 2}, "correct": true},
+  {"case": "warm-cause-02", "answer": {"kept": 3}, "correct": false},
+  {"case": "warm-cause-04", "answer": {"kept": 5}, "correct": true},
+  {"case": "warm-cause-04", "answer": {"kept": 2}, "correct": false},
+  {"case": "warm-cause-03", "answer": {"kept": 0}, "correct": false}
+ ]
+}

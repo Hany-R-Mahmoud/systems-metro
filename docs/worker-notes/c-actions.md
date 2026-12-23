@@ -14,7 +14,7 @@
 - Real game, `L04-S09` at 390x844, played with `window.__GA__.step`: ruling ok, the control covered no
   text in any state before Run, it is hidden after Run, and pressing the controls then changed nothing.
 
-## Open
-- After Run the locked `run` and `node:*` controls stay in `legalActions` (they are `aria-disabled`,
-  not `disabled`, so focus stays reachable). Pressing them does nothing.
-- Names lead B gives board nodes were not tested: `board.js` has none on this branch.
+## Since then
+- After Run the locked `run` and `node:*` controls carry no name, so they are not in `legalActions`
+  (still `aria-disabled`, not `disabled`, so focus stays reachable).
+- Lead B's board names (`node:<id>`) were checked in `c-play.md`.

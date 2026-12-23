@@ -93,8 +93,8 @@
       "publisher": "Amazon Web Services, Lambda pricing page",
       "url": "https://aws.amazon.com/lambda/pricing/",
       "version": "read 2026-12-23",
-      "summary": "Charges per request and per GB-second.",
-      "scope": "K1229"
+      "summary": "Charges per request, per GB-second and for copies kept started in advance.",
+      "scope": "K1229, K1232"
     },
     {
       "id": "aws-lambda-environment",
@@ -422,6 +422,16 @@
       "misconception": "You must add servers yourself when more requests arrive.",
       "sourceId": "aws-lambda-intro",
       "section": "What is AWS Lambda?",
+      "dependsOn": []
+    },
+    {
+      "id": "K1232",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "With provisioned concurrency, copies are started ahead of demand, so a request landing on one waits for no start. You pay while they are kept, busy or idle.",
+      "misconception": "Copies kept ready cost nothing until a request reaches them.",
+      "sourceId": "aws-lambda-pricing",
+      "section": "Provisioned Concurrency Pricing",
       "dependsOn": []
     }
   ]

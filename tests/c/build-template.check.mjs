@@ -73,8 +73,13 @@ function naming() {
       if (name) faults.push(`locked control still named: ${name}`);
       continue;
     }
-    if (!name) faults.push(`control with no name: ${el.className}`);
-    else if (names.includes(name)) faults.push(`name used twice: ${name}`);
+    const atLimit = el.matches('.bul-step') && el.getAttribute('aria-disabled') === 'true';
+    if (!name) {
+      if (!atLimit) faults.push(`control with no name: ${el.className}`);
+      continue;
+    }
+    if (atLimit) faults.push(`step button at its limit still named: ${name}`);
+    if (names.includes(name)) faults.push(`name used twice: ${name}`);
     names.push(name);
   }
   return { faults, names: names.sort() };
@@ -96,13 +101,17 @@ function playByName(target) {
     if (!same(before, answer())) faults.push(`${node}: picking it changed the build`);
     const picked = [...document.querySelectorAll('.sm-board-node.is-selected')].map((el) => el.dataset.gaAction);
     if (!same(picked, [node])) faults.push(`${node}: not selected, got ${picked}`);
-    if (!listed().includes('plus') || !listed().includes('minus')) faults.push(`${node}: no plus or minus`);
-    let way = 'plus';
-    step(way);
-    if (same(before, answer())) step(way = 'minus');
-    const field = Object.keys(target).find((k) => answer()[k] !== before[k]);
+    const ways = listed().filter((id) => id === 'plus' || id === 'minus');
+    let field;
+    for (const way of ways) {
+      step(way);
+      const changed = Object.keys(target).find((k) => answer()[k] !== before[k]);
+      if (!changed) faults.push(`${node}: ${way} is offered and changes nothing`);
+      field ??= changed;
+      window.game.setAnswer(before); // each is tried from the same build
+    }
     if (!field) {
-      faults.push(`${node}: plus and minus change nothing`);
+      faults.push(`${node}: no plus or minus that changes the build`);
       continue;
     }
     played.add(field);

@@ -64,6 +64,12 @@
    "family": "revoke-window",
    "tag": "revoke-window",
    "required": true
-  }
- ]
+  },
+    {
+      "family": "revoke-window-cause",
+      "tag": "revoke-window-cause",
+      "required": true,
+      "first": "revoke-cause-01"
+    }
+  ]
 }
