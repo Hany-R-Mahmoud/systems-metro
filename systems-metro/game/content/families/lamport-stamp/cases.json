@@ -1,0 +1,664 @@
+{
+ "family": "lamport-stamp",
+ "replay": "A seed varies the three starting numbers, who does each step and where the messages go.",
+ "cases": [
+  {
+   "id": "lamport-stamp-01",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 4,
+    "Mill": 1,
+    "Pier": 9
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Dam",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Mill"
+    },
+    {
+     "id": "e3",
+     "proc": "Mill",
+     "gets": "m1"
+    },
+    {
+     "id": "e4",
+     "proc": "Mill",
+     "sends": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "Pier",
+     "gets": "m2"
+    },
+    {
+     "id": "e6",
+     "proc": "Dam"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "4"
+     },
+     {
+      "label": "Mill last used",
+      "value": "1"
+     },
+     {
+      "label": "Pier last used",
+      "value": "9"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Dam sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Mill does a step"
+     },
+     {
+      "id": "e3",
+      "label": "3 Mill gets m1"
+     },
+     {
+      "id": "e4",
+      "label": "4 Mill sends m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 Pier gets m2"
+     },
+     {
+      "id": "e6",
+      "label": "6 Dam does a step"
+     }
+    ]
+   },
+   "note": "Tempting mistake: going by the message alone, or by the receiver alone."
+  },
+  {
+   "id": "lamport-stamp-02",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 2,
+    "Mill": 20,
+    "Pier": 5
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Dam",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Mill",
+     "gets": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "Pier",
+     "sends": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Dam",
+     "gets": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "Mill"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "2"
+     },
+     {
+      "label": "Mill last used",
+      "value": "20"
+     },
+     {
+      "label": "Pier last used",
+      "value": "5"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Dam sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Mill gets m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 Pier sends m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Dam gets m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 Mill does a step"
+     }
+    ]
+   },
+   "note": "Boundary: a receiver already far ahead of the message."
+  },
+  {
+   "id": "lamport-stamp-03",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 15,
+    "Mill": 3,
+    "Pier": 1
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Dam",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Mill"
+    },
+    {
+     "id": "e3",
+     "proc": "Mill",
+     "gets": "m1"
+    },
+    {
+     "id": "e4",
+     "proc": "Mill",
+     "sends": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "Pier",
+     "gets": "m2"
+    },
+    {
+     "id": "e6",
+     "proc": "Pier"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "15"
+     },
+     {
+      "label": "Mill last used",
+      "value": "3"
+     },
+     {
+      "label": "Pier last used",
+      "value": "1"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Dam sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Mill does a step"
+     },
+     {
+      "id": "e3",
+      "label": "3 Mill gets m1"
+     },
+     {
+      "id": "e4",
+      "label": "4 Mill sends m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 Pier gets m2"
+     },
+     {
+      "id": "e6",
+      "label": "6 Pier does a step"
+     }
+    ]
+   },
+   "note": "Receivers far behind the message."
+  },
+  {
+   "id": "lamport-stamp-04",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 6,
+    "Mill": 7,
+    "Pier": 0
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Dam",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Mill",
+     "gets": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "Pier",
+     "sends": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Mill",
+     "gets": "m2"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "6"
+     },
+     {
+      "label": "Mill last used",
+      "value": "7"
+     },
+     {
+      "label": "Pier last used",
+      "value": "0"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Dam sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Mill gets m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 Pier sends m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Mill gets m2"
+     }
+    ]
+   },
+   "note": "Boundary: a receiver level with the message's number."
+  },
+  {
+   "id": "lamport-stamp-05",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 0,
+    "Mill": 0,
+    "Pier": 0
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Dam"
+    },
+    {
+     "id": "e2",
+     "proc": "Dam",
+     "sends": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "Pier",
+     "gets": "m1"
+    },
+    {
+     "id": "e4",
+     "proc": "Mill"
+    },
+    {
+     "id": "e5",
+     "proc": "Pier",
+     "sends": "m2"
+    },
+    {
+     "id": "e6",
+     "proc": "Mill",
+     "gets": "m2"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "0"
+     },
+     {
+      "label": "Mill last used",
+      "value": "0"
+     },
+     {
+      "label": "Pier last used",
+      "value": "0"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Dam does a step"
+     },
+     {
+      "id": "e2",
+      "label": "2 Dam sends m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 Pier gets m1"
+     },
+     {
+      "id": "e4",
+      "label": "4 Mill does a step"
+     },
+     {
+      "id": "e5",
+      "label": "5 Pier sends m2"
+     },
+     {
+      "id": "e6",
+      "label": "6 Mill gets m2"
+     }
+    ]
+   },
+   "note": "All three start from nothing."
+  },
+  {
+   "id": "lamport-stamp-06",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 8,
+    "Mill": 2,
+    "Pier": 11
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Mill",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Pier",
+     "gets": "m1"
+    },
+    {
+     "id": "e3",
+     "proc": "Pier",
+     "sends": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Dam",
+     "gets": "m2"
+    },
+    {
+     "id": "e5",
+     "proc": "Dam",
+     "sends": "m3"
+    },
+    {
+     "id": "e6",
+     "proc": "Mill",
+     "gets": "m3"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "8"
+     },
+     {
+      "label": "Mill last used",
+      "value": "2"
+     },
+     {
+      "label": "Pier last used",
+      "value": "11"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Mill sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Pier gets m1"
+     },
+     {
+      "id": "e3",
+      "label": "3 Pier sends m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Dam gets m2"
+     },
+     {
+      "id": "e5",
+      "label": "5 Dam sends m3"
+     },
+     {
+      "id": "e6",
+      "label": "6 Mill gets m3"
+     }
+    ]
+   },
+   "note": "A chain of three messages."
+  },
+  {
+   "id": "lamport-stamp-07",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 1,
+    "Mill": 1,
+    "Pier": 1
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Dam",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Mill",
+     "sends": "m2"
+    },
+    {
+     "id": "e3",
+     "proc": "Dam",
+     "gets": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Mill",
+     "gets": "m1"
+    },
+    {
+     "id": "e5",
+     "proc": "Pier"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "1"
+     },
+     {
+      "label": "Mill last used",
+      "value": "1"
+     },
+     {
+      "label": "Pier last used",
+      "value": "1"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Dam sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Mill sends m2"
+     },
+     {
+      "id": "e3",
+      "label": "3 Dam gets m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Mill gets m1"
+     },
+     {
+      "id": "e5",
+      "label": "5 Pier does a step"
+     }
+    ]
+   },
+   "note": "Two messages that cross."
+  },
+  {
+   "id": "lamport-stamp-08",
+   "tag": "lamport-stamp",
+   "rules": [
+    "K803",
+    "K804"
+   ],
+   "ask": "Set the Lamport number of each event.",
+   "start": {
+    "Dam": 9,
+    "Mill": 3,
+    "Pier": 5
+   },
+   "events": [
+    {
+     "id": "e1",
+     "proc": "Pier",
+     "sends": "m1"
+    },
+    {
+     "id": "e2",
+     "proc": "Dam",
+     "sends": "m2"
+    },
+    {
+     "id": "e3",
+     "proc": "Mill",
+     "gets": "m2"
+    },
+    {
+     "id": "e4",
+     "proc": "Mill",
+     "gets": "m1"
+    },
+    {
+     "id": "e5",
+     "proc": "Pier"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Dam last used",
+      "value": "9"
+     },
+     {
+      "label": "Mill last used",
+      "value": "3"
+     },
+     {
+      "label": "Pier last used",
+      "value": "5"
+     }
+    ],
+    "events": [
+     {
+      "id": "e1",
+      "label": "1 Pier sends m1"
+     },
+     {
+      "id": "e2",
+      "label": "2 Dam sends m2"
+     },
+     {
+      "id": "e3",
+      "label": "3 Mill gets m2"
+     },
+     {
+      "id": "e4",
+      "label": "4 Mill gets m1"
+     },
+     {
+      "id": "e5",
+      "label": "5 Pier does a step"
+     }
+    ]
+   },
+   "note": "A message that arrives after a later one."
+  }
+ ]
+}

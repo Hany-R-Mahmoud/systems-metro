@@ -1,0 +1,21 @@
+{
+ "family": "saga-walk",
+ "template": "trace",
+ "rules": [
+  "K827",
+  "K828",
+  "K829"
+ ],
+ "replay": "A seed varies which services take part, which step is the pivot and where the failure is.",
+ "levels": "Five steps, a pivot in every case, and the failure at the pivot or the step right after it.",
+ "view": {
+  "facts": "$.board.facts",
+  "strips": "$.board.strips",
+  "diagram": {
+   "nodes": "$.board.nodes",
+   "links": "$.board.links"
+  },
+  "start": "saga",
+  "expect": "$solved.answer"
+ }
+}

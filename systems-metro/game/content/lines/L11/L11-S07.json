@@ -1,0 +1,71 @@
+{
+ "id": "L11-S07",
+ "card": {
+  "points": [
+   "Data needs protection on the wire and where it is stored, and each protection covers only some places.",
+   "TLS protects one connection between its two ends. A balancer that ends HTTPS reads the request; the next hop needs its own TLS.",
+   "Encryption at rest protects disks and backups. The database still decrypts for anyone allowed to query it.",
+   "A value the app encrypts before sending stays unreadable to the database and to everything that stores it.",
+   "Envelope encryption: a data key locks the data, a wrapping key locks the data key. Any wrapping key with a copy can open it."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "user",
+     "piece": "client",
+     "label": "User"
+    },
+    {
+     "id": "lb",
+     "piece": "balancer",
+     "label": "Balancer"
+    },
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "lb",
+     "label": "TLS"
+    },
+    {
+     "from": "lb",
+     "to": "app",
+     "label": "next hop"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "next hop"
+    }
+   ]
+  },
+  "rules": [
+   "K1123",
+   "K1124",
+   "K1125",
+   "K1126"
+  ]
+ },
+ "steps": [
+  {
+   "family": "exposed-spots",
+   "tag": "exposed-spots",
+   "required": true
+  },
+  {
+   "family": "key-reach",
+   "tag": "key-reach",
+   "required": true
+  }
+ ]
+}

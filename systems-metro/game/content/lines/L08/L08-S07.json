@@ -1,0 +1,71 @@
+{
+ "id": "L08-S07",
+ "card": {
+  "points": [
+   "A lock with a lease is meant to let one client at a time use something, and frees itself if that client goes quiet.",
+   "Renewing in time starts the lease again. Unrenewed, it runs out and the lock can go to another client.",
+   "A holder that paused may still think it has the lock after the service has given it away.",
+   "Each time the lock is taken, its number goes up. The holder sends that number with every write.",
+   "The store refuses a number older than the newest it has seen, and remembers any newer one."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "worker",
+     "piece": "worker",
+     "label": "Workers"
+    },
+    {
+     "id": "lock",
+     "piece": "lock",
+     "label": "Lock service"
+    },
+    {
+     "id": "timer",
+     "piece": "clock",
+     "label": "Lease timer"
+    },
+    {
+     "id": "files",
+     "piece": "store",
+     "label": "File server"
+    }
+   ],
+   "links": [
+    {
+     "from": "worker",
+     "to": "lock",
+     "label": "ask and renew"
+    },
+    {
+     "from": "lock",
+     "to": "timer",
+     "label": "times a lease"
+    },
+    {
+     "from": "worker",
+     "to": "files",
+     "label": "write + number"
+    }
+   ]
+  },
+  "rules": [
+   "K820",
+   "K821",
+   "K822",
+   "K823"
+  ]
+ },
+ "steps": [
+  {
+   "family": "lease-handover",
+   "tag": "lease-handover",
+   "required": true
+  },
+  {
+   "family": "fence-check",
+   "tag": "fence-check",
+   "required": true
+  }
+ ]
+}

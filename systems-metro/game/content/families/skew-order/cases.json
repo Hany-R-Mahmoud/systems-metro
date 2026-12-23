@@ -1,0 +1,814 @@
+{
+ "family": "skew-order",
+ "replay": "A seed varies the number of machines, their clock errors, who sends to whom and the travel times.",
+ "cases": [
+  {
+   "id": "skew-order-01",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": 40
+    },
+    {
+     "id": "B",
+     "error": -20
+    },
+    {
+     "id": "C",
+     "error": 0
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "B",
+     "sent": 100,
+     "travel": 15
+    },
+    {
+     "id": "M2",
+     "from": "B",
+     "to": "A",
+     "sent": 200,
+     "travel": 15
+    },
+    {
+     "id": "M3",
+     "from": "A",
+     "to": "C",
+     "sent": 300,
+     "travel": 50
+    },
+    {
+     "id": "M4",
+     "from": "C",
+     "to": "B",
+     "sent": 400,
+     "travel": 15
+    },
+    {
+     "id": "M5",
+     "from": "A",
+     "to": "C",
+     "sent": 500,
+     "travel": 30
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "40 ms fast"
+     },
+     {
+      "label": "Clock B",
+      "value": "20 ms slow"
+     },
+     {
+      "label": "Clock C",
+      "value": "exact"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to B",
+      "sub": "sent 100, takes 15"
+     },
+     {
+      "id": "M2",
+      "label": "M2 B to A",
+      "sub": "sent 200, takes 15"
+     },
+     {
+      "id": "M3",
+      "label": "M3 A to C",
+      "sub": "sent 300, takes 50"
+     },
+     {
+      "id": "M4",
+      "label": "M4 C to B",
+      "sub": "sent 400, takes 15"
+     },
+     {
+      "id": "M5",
+      "label": "M5 A to C",
+      "sub": "sent 500, takes 30"
+     }
+    ]
+   },
+   "note": "Tempting mistake: judging by which clock is slower and leaving out the travel time."
+  },
+  {
+   "id": "skew-order-02",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": 30
+    },
+    {
+     "id": "B",
+     "error": -30
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "B",
+     "sent": 100,
+     "travel": 55
+    },
+    {
+     "id": "M2",
+     "from": "A",
+     "to": "B",
+     "sent": 300,
+     "travel": 65
+    },
+    {
+     "id": "M3",
+     "from": "B",
+     "to": "A",
+     "sent": 500,
+     "travel": 55
+    },
+    {
+     "id": "M4",
+     "from": "A",
+     "to": "B",
+     "sent": 700,
+     "travel": 5
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "30 ms fast"
+     },
+     {
+      "label": "Clock B",
+      "value": "30 ms slow"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to B",
+      "sub": "sent 100, takes 55"
+     },
+     {
+      "id": "M2",
+      "label": "M2 A to B",
+      "sub": "sent 300, takes 65"
+     },
+     {
+      "id": "M3",
+      "label": "M3 B to A",
+      "sub": "sent 500, takes 55"
+     },
+     {
+      "id": "M4",
+      "label": "M4 A to B",
+      "sub": "sent 700, takes 5"
+     }
+    ]
+   },
+   "note": "Boundary: the clock gap is 5 ms more or less than the travel time."
+  },
+  {
+   "id": "skew-order-03",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": 20
+    },
+    {
+     "id": "B",
+     "error": -60
+    },
+    {
+     "id": "C",
+     "error": 50
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "B",
+     "sent": 100,
+     "travel": 95
+    },
+    {
+     "id": "M2",
+     "from": "C",
+     "to": "A",
+     "sent": 200,
+     "travel": 25
+    },
+    {
+     "id": "M3",
+     "from": "C",
+     "to": "B",
+     "sent": 300,
+     "travel": 125
+    },
+    {
+     "id": "M4",
+     "from": "A",
+     "to": "B",
+     "sent": 400,
+     "travel": 45
+    },
+    {
+     "id": "M5",
+     "from": "B",
+     "to": "C",
+     "sent": 500,
+     "travel": 5
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "20 ms fast"
+     },
+     {
+      "label": "Clock B",
+      "value": "60 ms slow"
+     },
+     {
+      "label": "Clock C",
+      "value": "50 ms fast"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to B",
+      "sub": "sent 100, takes 95"
+     },
+     {
+      "id": "M2",
+      "label": "M2 C to A",
+      "sub": "sent 200, takes 25"
+     },
+     {
+      "id": "M3",
+      "label": "M3 C to B",
+      "sub": "sent 300, takes 125"
+     },
+     {
+      "id": "M4",
+      "label": "M4 A to B",
+      "sub": "sent 400, takes 45"
+     },
+     {
+      "id": "M5",
+      "label": "M5 B to C",
+      "sub": "sent 500, takes 5"
+     }
+    ]
+   },
+   "note": "A long trip against a large clock gap."
+  },
+  {
+   "id": "skew-order-04",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": 0
+    },
+    {
+     "id": "B",
+     "error": -10
+    },
+    {
+     "id": "C",
+     "error": 10
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "B",
+     "sent": 100,
+     "travel": 15
+    },
+    {
+     "id": "M2",
+     "from": "C",
+     "to": "B",
+     "sent": 200,
+     "travel": 15
+    },
+    {
+     "id": "M3",
+     "from": "A",
+     "to": "B",
+     "sent": 300,
+     "travel": 5
+    },
+    {
+     "id": "M4",
+     "from": "B",
+     "to": "A",
+     "sent": 400,
+     "travel": 5
+    },
+    {
+     "id": "M5",
+     "from": "C",
+     "to": "A",
+     "sent": 500,
+     "travel": 5
+    },
+    {
+     "id": "M6",
+     "from": "C",
+     "to": "A",
+     "sent": 600,
+     "travel": 25
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "exact"
+     },
+     {
+      "label": "Clock B",
+      "value": "10 ms slow"
+     },
+     {
+      "label": "Clock C",
+      "value": "10 ms fast"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to B",
+      "sub": "sent 100, takes 15"
+     },
+     {
+      "id": "M2",
+      "label": "M2 C to B",
+      "sub": "sent 200, takes 15"
+     },
+     {
+      "id": "M3",
+      "label": "M3 A to B",
+      "sub": "sent 300, takes 5"
+     },
+     {
+      "id": "M4",
+      "label": "M4 B to A",
+      "sub": "sent 400, takes 5"
+     },
+     {
+      "id": "M5",
+      "label": "M5 C to A",
+      "sub": "sent 500, takes 5"
+     },
+     {
+      "id": "M6",
+      "label": "M6 C to A",
+      "sub": "sent 600, takes 25"
+     }
+    ]
+   },
+   "note": "Small clock errors against short trips."
+  },
+  {
+   "id": "skew-order-05",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": -50
+    },
+    {
+     "id": "B",
+     "error": 30
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "B",
+     "sent": 100,
+     "travel": 5
+    },
+    {
+     "id": "M2",
+     "from": "B",
+     "to": "A",
+     "sent": 200,
+     "travel": 75
+    },
+    {
+     "id": "M3",
+     "from": "B",
+     "to": "A",
+     "sent": 300,
+     "travel": 85
+    },
+    {
+     "id": "M4",
+     "from": "B",
+     "to": "A",
+     "sent": 400,
+     "travel": 25
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "50 ms slow"
+     },
+     {
+      "label": "Clock B",
+      "value": "30 ms fast"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to B",
+      "sub": "sent 100, takes 5"
+     },
+     {
+      "id": "M2",
+      "label": "M2 B to A",
+      "sub": "sent 200, takes 75"
+     },
+     {
+      "id": "M3",
+      "label": "M3 B to A",
+      "sub": "sent 300, takes 85"
+     },
+     {
+      "id": "M4",
+      "label": "M4 B to A",
+      "sub": "sent 400, takes 25"
+     }
+    ]
+   },
+   "note": "The same two clocks in both directions."
+  },
+  {
+   "id": "skew-order-06",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": 80
+    },
+    {
+     "id": "B",
+     "error": -80
+    },
+    {
+     "id": "C",
+     "error": 0
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "C",
+     "sent": 100,
+     "travel": 75
+    },
+    {
+     "id": "M2",
+     "from": "C",
+     "to": "B",
+     "sent": 200,
+     "travel": 85
+    },
+    {
+     "id": "M3",
+     "from": "A",
+     "to": "B",
+     "sent": 300,
+     "travel": 155
+    },
+    {
+     "id": "M4",
+     "from": "B",
+     "to": "C",
+     "sent": 400,
+     "travel": 5
+    },
+    {
+     "id": "M5",
+     "from": "C",
+     "to": "A",
+     "sent": 500,
+     "travel": 15
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "80 ms fast"
+     },
+     {
+      "label": "Clock B",
+      "value": "80 ms slow"
+     },
+     {
+      "label": "Clock C",
+      "value": "exact"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to C",
+      "sub": "sent 100, takes 75"
+     },
+     {
+      "id": "M2",
+      "label": "M2 C to B",
+      "sub": "sent 200, takes 85"
+     },
+     {
+      "id": "M3",
+      "label": "M3 A to B",
+      "sub": "sent 300, takes 155"
+     },
+     {
+      "id": "M4",
+      "label": "M4 B to C",
+      "sub": "sent 400, takes 5"
+     },
+     {
+      "id": "M5",
+      "label": "M5 C to A",
+      "sub": "sent 500, takes 15"
+     }
+    ]
+   },
+   "note": "The widest clock gap."
+  },
+  {
+   "id": "skew-order-07",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": 0
+    },
+    {
+     "id": "B",
+     "error": 40
+    },
+    {
+     "id": "C",
+     "error": -40
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "B",
+     "to": "A",
+     "sent": 100,
+     "travel": 35
+    },
+    {
+     "id": "M2",
+     "from": "A",
+     "to": "C",
+     "sent": 200,
+     "travel": 35
+    },
+    {
+     "id": "M3",
+     "from": "B",
+     "to": "C",
+     "sent": 300,
+     "travel": 75
+    },
+    {
+     "id": "M4",
+     "from": "C",
+     "to": "B",
+     "sent": 400,
+     "travel": 5
+    },
+    {
+     "id": "M5",
+     "from": "A",
+     "to": "B",
+     "sent": 500,
+     "travel": 5
+    },
+    {
+     "id": "M6",
+     "from": "B",
+     "to": "C",
+     "sent": 600,
+     "travel": 85
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "exact"
+     },
+     {
+      "label": "Clock B",
+      "value": "40 ms fast"
+     },
+     {
+      "label": "Clock C",
+      "value": "40 ms slow"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 B to A",
+      "sub": "sent 100, takes 35"
+     },
+     {
+      "id": "M2",
+      "label": "M2 A to C",
+      "sub": "sent 200, takes 35"
+     },
+     {
+      "id": "M3",
+      "label": "M3 B to C",
+      "sub": "sent 300, takes 75"
+     },
+     {
+      "id": "M4",
+      "label": "M4 C to B",
+      "sub": "sent 400, takes 5"
+     },
+     {
+      "id": "M5",
+      "label": "M5 A to B",
+      "sub": "sent 500, takes 5"
+     },
+     {
+      "id": "M6",
+      "label": "M6 B to C",
+      "sub": "sent 600, takes 85"
+     }
+    ]
+   },
+   "note": "Three different clocks, six messages."
+  },
+  {
+   "id": "skew-order-08",
+   "tag": "skew-order",
+   "rules": [
+    "K801"
+   ],
+   "ask": "Tap each message the log, sorted by stamp, shows arriving before it was sent.",
+   "machines": [
+    {
+     "id": "A",
+     "error": -20
+    },
+    {
+     "id": "B",
+     "error": -20
+    },
+    {
+     "id": "C",
+     "error": 60
+    }
+   ],
+   "messages": [
+    {
+     "id": "M1",
+     "from": "A",
+     "to": "B",
+     "sent": 100,
+     "travel": 5
+    },
+    {
+     "id": "M2",
+     "from": "B",
+     "to": "A",
+     "sent": 200,
+     "travel": 5
+    },
+    {
+     "id": "M3",
+     "from": "C",
+     "to": "A",
+     "sent": 300,
+     "travel": 75
+    },
+    {
+     "id": "M4",
+     "from": "C",
+     "to": "B",
+     "sent": 400,
+     "travel": 85
+    },
+    {
+     "id": "M5",
+     "from": "A",
+     "to": "C",
+     "sent": 500,
+     "travel": 15
+    }
+   ],
+   "board": {
+    "clocks": [
+     {
+      "label": "Clock A",
+      "value": "20 ms slow"
+     },
+     {
+      "label": "Clock B",
+      "value": "20 ms slow"
+     },
+     {
+      "label": "Clock C",
+      "value": "60 ms fast"
+     }
+    ],
+    "messages": [
+     {
+      "id": "M1",
+      "label": "M1 A to B",
+      "sub": "sent 100, takes 5"
+     },
+     {
+      "id": "M2",
+      "label": "M2 B to A",
+      "sub": "sent 200, takes 5"
+     },
+     {
+      "id": "M3",
+      "label": "M3 C to A",
+      "sub": "sent 300, takes 75"
+     },
+     {
+      "id": "M4",
+      "label": "M4 C to B",
+      "sub": "sent 400, takes 85"
+     },
+     {
+      "id": "M5",
+      "label": "M5 A to C",
+      "sub": "sent 500, takes 15"
+     }
+    ]
+   },
+   "note": "Two clocks that are wrong by the same amount."
+  }
+ ]
+}

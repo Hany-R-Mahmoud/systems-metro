@@ -1,0 +1,773 @@
+{
+ "family": "wait-time",
+ "replay": "Vary the times, which calls are waited for and which service is down.",
+ "cases": [
+  {
+   "id": "wt-01",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 30,
+   "sendMs": 5,
+   "calls": [
+    {
+     "id": "stock",
+     "label": "Stock",
+     "ms": 40,
+     "waits": true
+    },
+    {
+     "id": "pay",
+     "label": "Pay",
+     "ms": 200,
+     "waits": true
+    },
+    {
+     "id": "mail",
+     "label": "Mail",
+     "ms": 300,
+     "waits": false
+    }
+   ],
+   "down": "mail",
+   "board": {
+    "start": {
+     "replyMs": 0
+    },
+    "down": "Mail",
+    "own": "30 ms",
+    "send": "5 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "tag": "40 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Pay",
+      "tag": "200 ms",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "tag": "300 ms",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "stock",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "pay",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "mail",
+      "label": "message",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-waited-down",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 20,
+   "sendMs": 10,
+   "calls": [
+    {
+     "id": "pay",
+     "label": "Pay",
+     "ms": 150,
+     "waits": true
+    },
+    {
+     "id": "stats",
+     "label": "Stats",
+     "ms": 80,
+     "waits": false
+    }
+   ],
+   "down": "pay",
+   "note": "Tests which service is the one that is down.",
+   "board": {
+    "start": {
+     "replyMs": 0
+    },
+    "down": "Pay",
+    "own": "20 ms",
+    "send": "10 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Pay",
+      "tag": "150 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "stats",
+      "piece": "service",
+      "label": "Stats",
+      "tag": "80 ms",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "pay",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "stats",
+      "label": "message",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-adds-mail",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 50,
+   "sendMs": 5,
+   "calls": [
+    {
+     "id": "pay",
+     "label": "Pay",
+     "ms": 100,
+     "waits": true
+    },
+    {
+     "id": "mail",
+     "label": "Mail",
+     "ms": 600,
+     "waits": false
+    }
+   ],
+   "down": "mail",
+   "note": "Tests a slow receiver of a message.",
+   "board": {
+    "start": {
+     "replyMs": 500
+    },
+    "down": "Mail",
+    "own": "50 ms",
+    "send": "5 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Pay",
+      "tag": "100 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "tag": "600 ms",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "pay",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "mail",
+      "label": "message",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wt-04",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 10,
+   "sendMs": 5,
+   "calls": [
+    {
+     "id": "stock",
+     "label": "Stock",
+     "ms": 100,
+     "waits": true
+    },
+    {
+     "id": "pay",
+     "label": "Pay",
+     "ms": 300,
+     "waits": true
+    }
+   ],
+   "down": "stock",
+   "note": "Tests calls that are all waited for.",
+   "board": {
+    "start": {
+     "replyMs": 0
+    },
+    "down": "Stock",
+    "own": "10 ms",
+    "send": "5 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "tag": "100 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Pay",
+      "tag": "300 ms",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "stock",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "pay",
+      "label": "wait",
+      "dashed": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "wt-05",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 40,
+   "sendMs": 10,
+   "calls": [
+    {
+     "id": "mail",
+     "label": "Mail",
+     "ms": 200,
+     "waits": false
+    },
+    {
+     "id": "stats",
+     "label": "Stats",
+     "ms": 100,
+     "waits": false
+    }
+   ],
+   "down": "stats",
+   "board": {
+    "start": {
+     "replyMs": 300
+    },
+    "down": "Stats",
+    "own": "40 ms",
+    "send": "10 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "tag": "200 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "stats",
+      "piece": "service",
+      "label": "Stats",
+      "tag": "100 ms",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "mail",
+      "label": "message",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "stats",
+      "label": "message",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wt-06",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 25,
+   "sendMs": 5,
+   "calls": [
+    {
+     "id": "search",
+     "label": "Search",
+     "ms": 60,
+     "waits": true
+    },
+    {
+     "id": "audit",
+     "label": "Audit",
+     "ms": 90,
+     "waits": false
+    },
+    {
+     "id": "points",
+     "label": "Points",
+     "ms": 120,
+     "waits": true
+    },
+    {
+     "id": "mail",
+     "label": "Mail",
+     "ms": 250,
+     "waits": false
+    }
+   ],
+   "down": "points",
+   "board": {
+    "start": {
+     "replyMs": 500
+    },
+    "down": "Points",
+    "own": "25 ms",
+    "send": "5 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "search",
+      "piece": "service",
+      "label": "Search",
+      "tag": "60 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "audit",
+      "piece": "service",
+      "label": "Audit",
+      "tag": "90 ms",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "points",
+      "piece": "service",
+      "label": "Points",
+      "tag": "120 ms",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "tag": "250 ms",
+      "at": [
+       1,
+       3
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "search",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "audit",
+      "label": "message",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "points",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "mail",
+      "label": "message",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wt-07",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 15,
+   "sendMs": 15,
+   "calls": [
+    {
+     "id": "seats",
+     "label": "Seats",
+     "ms": 45,
+     "waits": true
+    },
+    {
+     "id": "pay",
+     "label": "Pay",
+     "ms": 220,
+     "waits": true
+    },
+    {
+     "id": "stats",
+     "label": "Stats",
+     "ms": 30,
+     "waits": false
+    },
+    {
+     "id": "mail",
+     "label": "Mail",
+     "ms": 400,
+     "waits": false
+    }
+   ],
+   "down": "mail",
+   "board": {
+    "start": {
+     "replyMs": 100
+    },
+    "down": "Mail",
+    "own": "15 ms",
+    "send": "15 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "seats",
+      "piece": "service",
+      "label": "Seats",
+      "tag": "45 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Pay",
+      "tag": "220 ms",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "stats",
+      "piece": "service",
+      "label": "Stats",
+      "tag": "30 ms",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "tag": "400 ms",
+      "at": [
+       1,
+       3
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "seats",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "pay",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "stats",
+      "label": "message",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "mail",
+      "label": "message",
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wt-08",
+   "tag": "wait-time",
+   "rules": [
+    "K1210",
+    "K1211"
+   ],
+   "ask": "Set the reply time with all up. Does it still work with the named one down?",
+   "ownMs": 35,
+   "sendMs": 5,
+   "calls": [
+    {
+     "id": "stock",
+     "label": "Stock",
+     "ms": 80,
+     "waits": false
+    },
+    {
+     "id": "pay",
+     "label": "Pay",
+     "ms": 240,
+     "waits": true
+    },
+    {
+     "id": "seats",
+     "label": "Seats",
+     "ms": 65,
+     "waits": true
+    }
+   ],
+   "down": "stock",
+   "board": {
+    "start": {
+     "replyMs": 0
+    },
+    "down": "Stock",
+    "own": "35 ms",
+    "send": "5 ms",
+    "nodes": [
+     {
+      "id": "app",
+      "piece": "service",
+      "label": "Checkout",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "tag": "80 ms",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "pay",
+      "piece": "service",
+      "label": "Pay",
+      "tag": "240 ms",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "seats",
+      "piece": "service",
+      "label": "Seats",
+      "tag": "65 ms",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "stock",
+      "label": "message",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "pay",
+      "label": "wait",
+      "dashed": false
+     },
+     {
+      "from": "app",
+      "to": "seats",
+      "label": "wait",
+      "dashed": false
+     }
+    ]
+   }
+  }
+ ]
+}

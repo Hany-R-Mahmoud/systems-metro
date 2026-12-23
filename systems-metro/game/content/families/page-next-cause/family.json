@@ -1,0 +1,22 @@
+{
+ "family": "page-next-cause",
+ "template": "mark",
+ "rules": ["K212"],
+ "replay": "A seed varies the row ids, the page size (2 or 3), the number of changes and the row to repeat or skip.",
+ "levels": "Three rows a page, the row is two places from where it must end up, and both changes are needed.",
+ "view": {
+  "facts": [
+   { "label": "Method", "value": "Offset: page 2 skips {$.pageSize} rows" },
+   { "label": "Page size", "value": "{$.pageSize} rows" },
+   { "label": "Your changes", "value": "after page 1, before page 2" },
+   { "label": "Goal word", "value": "$.means" }
+  ],
+  "strips": [{ "label": "List at page 1, newest first", "items": { "$each": "$.list", "item": { "label": "{$item}" } } }],
+  "items": { "$concat": [
+   { "$each": { "$range": 2 }, "item": { "id": "new{$n}", "label": "Add new row {$n}" } },
+   { "$each": "$.list", "item": { "id": "r{$item}", "label": "Delete row {$item}" } }
+  ] },
+  "max": "$.changes",
+  "replay": { "room": "$.pageSize", "label": "Page 2", "ends": ["First", "Last"] }
+ }
+}

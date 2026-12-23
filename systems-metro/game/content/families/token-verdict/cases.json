@@ -1,0 +1,516 @@
+{
+ "family": "token-verdict",
+ "replay": "A seed varies which checks fail, why the signature fails and the times.",
+ "cases": [
+  {
+   "id": "token-01-other-api",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "orders",
+   "trustedKey": "K1",
+   "now": 0,
+   "leeway": 0,
+   "token": {
+    "alg": "RS256",
+    "key": "K1",
+    "edited": null,
+    "aud": "billing",
+    "ends": 5
+   },
+   "note": "Tempting mistake: a good signature",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "orders; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:00, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "billing"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:05"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-02-good",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "orders",
+   "trustedKey": "K1",
+   "now": 10,
+   "leeway": 0,
+   "token": {
+    "alg": "RS256",
+    "key": "K1",
+    "edited": null,
+    "aud": "orders",
+    "ends": 25
+   },
+   "note": "A token to check from top to bottom.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "orders; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:10, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "orders"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:25"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-03-boundary-now",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "orders",
+   "trustedKey": "K1",
+   "now": 30,
+   "leeway": 0,
+   "token": {
+    "alg": "RS256",
+    "key": "K1",
+    "edited": null,
+    "aud": "orders",
+    "ends": 30
+   },
+   "note": "Boundary: the end time is this very minute, with no slack.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "orders; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:30, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "orders"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-04-within-slack",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "billing",
+   "trustedKey": "K2",
+   "now": 20,
+   "leeway": 2,
+   "token": {
+    "alg": "RS256",
+    "key": "K2",
+    "edited": null,
+    "aud": "billing",
+    "ends": 19
+   },
+   "note": "The API allows a little slack.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "billing; trusts RS256 with key K2"
+     },
+     {
+      "label": "Time now",
+      "value": "12:20, slack 2 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K2"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "billing"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:19"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-05-other-key",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "search",
+   "trustedKey": "K1",
+   "now": 40,
+   "leeway": 0,
+   "token": {
+    "alg": "RS256",
+    "key": "K2",
+    "edited": null,
+    "aud": "search",
+    "ends": 50
+   },
+   "note": "Signed with a different key.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "search; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:40, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K2"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "search"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:50"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-06-no-algorithm",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "photos",
+   "trustedKey": "K1",
+   "now": 5,
+   "leeway": 0,
+   "token": {
+    "alg": "none",
+    "key": "K1",
+    "edited": null,
+    "aud": "photos",
+    "ends": 15
+   },
+   "note": "A token that says it needs no signature.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "photos; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:05, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "no algorithm: not signed"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "photos"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:15"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-07-other-algorithm",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "orders",
+   "trustedKey": "K1",
+   "now": 20,
+   "leeway": 0,
+   "token": {
+    "alg": "HS256",
+    "key": "K1",
+    "edited": null,
+    "aud": "orders",
+    "ends": 12
+   },
+   "note": "The token names a different algorithm.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "orders; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:20, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "HS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "orders"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:12"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-08-edited",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "billing",
+   "trustedKey": "K1",
+   "now": 22,
+   "leeway": 0,
+   "token": {
+    "alg": "RS256",
+    "key": "K1",
+    "edited": "audience",
+    "aud": "billing",
+    "ends": 35
+   },
+   "note": "A field was changed after signing.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "billing; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:22, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "audience edited"
+     },
+     {
+      "label": "Token is for",
+      "value": "billing"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:35"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-09-three",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "search",
+   "trustedKey": "K2",
+   "now": 18,
+   "leeway": 0,
+   "token": {
+    "alg": "RS256",
+    "key": "K1",
+    "edited": null,
+    "aud": "photos",
+    "ends": 8
+   },
+   "note": "Each of the three checks needs a look.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "search; trusts RS256 with key K2"
+     },
+     {
+      "label": "Time now",
+      "value": "12:18, slack 0 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "photos"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:08"
+     }
+    ]
+   }
+  },
+  {
+   "id": "token-10-slack-edge",
+   "tag": "token-verdict",
+   "rules": [
+    "K1111",
+    "K1112",
+    "K1113",
+    "K1114"
+   ],
+   "ask": "Tap every check this token fails. If it fails none, switch on Accept.",
+   "api": "orders",
+   "trustedKey": "K1",
+   "now": 25,
+   "leeway": 3,
+   "token": {
+    "alg": "RS256",
+    "key": "K1",
+    "edited": null,
+    "aud": "orders",
+    "ends": 22
+   },
+   "note": "The end time and the slack meet near this minute.",
+   "board": {
+    "facts": [
+     {
+      "label": "This API",
+      "value": "orders; trusts RS256 with key K1"
+     },
+     {
+      "label": "Time now",
+      "value": "12:25, slack 3 min"
+     },
+     {
+      "label": "Signed with",
+      "value": "RS256, key K1"
+     },
+     {
+      "label": "Since signing",
+      "value": "unchanged"
+     },
+     {
+      "label": "Token is for",
+      "value": "orders"
+     },
+     {
+      "label": "Token ends",
+      "value": "12:22"
+     }
+    ]
+   }
+  }
+ ]
+}

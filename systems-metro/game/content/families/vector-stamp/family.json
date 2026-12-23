@@ -1,0 +1,39 @@
+{
+ "family": "vector-stamp",
+ "rules": [
+  "K807"
+ ],
+ "template": "dial",
+ "replay": "A seed varies all nine counts, the sender and the receiver.",
+ "levels": "A relay: the first send is given, and the count travels through a second process to a third.",
+ "view": {
+  "facts": {
+   "$concat": [
+    [
+     {
+      "label": "Order in [ ]",
+      "value": "Dam, Mill, Pier counts"
+     }
+    ],
+    "$.board.facts"
+   ]
+  },
+  "strips": [
+   {
+    "label": "Events",
+    "items": "$.board.strip"
+   }
+  ],
+  "dials": {
+   "$each": "$.board.dials",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label",
+    "min": 0,
+    "max": 30,
+    "start": "$item.start"
+   }
+  },
+  "expect": "$solved.answer"
+ }
+}

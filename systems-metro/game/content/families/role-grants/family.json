@@ -1,0 +1,13 @@
+{
+ "family": "role-grants",
+ "template": "mark",
+ "rules": [
+  "K1104"
+ ],
+ "replay": "A seed varies the roles, what each grants, and which zero to three of them the user holds.",
+ "levels": "The two held roles share an action, and an Admin role that is not held grants things the user cannot do.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.actions"
+ }
+}

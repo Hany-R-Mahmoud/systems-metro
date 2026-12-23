@@ -1,0 +1,32 @@
+{
+ "family": "key-reach",
+ "template": "sort",
+ "rules": [
+  "K1126"
+ ],
+ "replay": "A seed varies the files, the wrapping keys on each and what happens to the keys.",
+ "levels": "Two of the three wrapping keys are lost or stolen.",
+ "view": {
+  "facts": [
+   {
+    "label": "Stored with a file",
+    "value": "its own data key; each key named locks its own copy of it"
+   },
+   {
+    "label": "Event",
+    "value": "{$.board.event}"
+   }
+  ],
+  "bins": [
+   {
+    "id": "open",
+    "label": "Can be opened"
+   },
+   {
+    "id": "shut",
+    "label": "Stays shut"
+   }
+  ],
+  "items": "$.board.items"
+ }
+}
