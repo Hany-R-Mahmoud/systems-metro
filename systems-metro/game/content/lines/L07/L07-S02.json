@@ -1,0 +1,63 @@
+{
+  "id": "L07-S02",
+  "card": {
+    "points": [
+      "A topic lets one announcement reach several services, each doing its own job with it.",
+      "Every group of workers that subscribes gets its own copy of each message.",
+      "Inside one group, each message is handled by just one worker, so the workers share the load.",
+      "In this game, nothing sent before a subscription existed ever arrives on it."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "sender",
+          "piece": "service",
+          "label": "Orders"
+        },
+        {
+          "id": "topic",
+          "piece": "queue",
+          "label": "Topic"
+        },
+        {
+          "id": "email",
+          "piece": "worker",
+          "label": "Email group"
+        },
+        {
+          "id": "billing",
+          "piece": "worker",
+          "label": "Billing group"
+        }
+      ],
+      "links": [
+        {
+          "from": "sender",
+          "to": "topic",
+          "label": "publish"
+        },
+        {
+          "from": "topic",
+          "to": "email",
+          "label": "a copy"
+        },
+        {
+          "from": "topic",
+          "to": "billing",
+          "label": "a copy"
+        }
+      ]
+    },
+    "rules": [
+      "K704",
+      "K705"
+    ]
+  },
+  "steps": [
+    {
+      "family": "fanout-count",
+      "tag": "fanout-count",
+      "required": true
+    }
+  ]
+}
