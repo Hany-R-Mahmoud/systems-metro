@@ -49,14 +49,16 @@ function options(c) {
   return free.flatMap((s) => free.filter((r) => gauge(r) !== gauge(s) && tick(r) > tick(s)).map((r) => [s.id, r.id]));
 }
 
+const nameIn = (c, id) => c.events.find((e) => e.id === id).label;
+
 // How the three named events stand to each other.
 function notesOf(c, v) {
-  const name = (id) => c.events.find((e) => e.id === id).label;
+  const name = (id) => nameIn(c, id);
   const { order: [a, b], apart } = c.goal;
   const tied = [a, b].filter((id) => linked(v, apart, id));
   return [
-    `${name(a)} and ${name(b)} are ${linked(v, a, b) ? 'ordered' : 'concurrent'}.`,
-    tied.length ? `${name(apart)} is ordered with ${tied.map(name).join(' and ')}.` : `${name(apart)} is concurrent with both.`,
+    `${name(a)} and ${name(b)} are ${linked(v, a, b) ? 'linked' : 'concurrent'}.`,
+    tied.length ? `${name(apart)} is linked to ${tied.map(name).join(' and ')}.` : `${name(apart)} is concurrent with both.`,
   ];
 }
 
@@ -70,6 +72,58 @@ export function judge(c, answer) {
   }
   const v = vectors(c.events, [...sent(c), [from, to]]);
   return { correct: goalMet(c, v), allowed: true, ordered: linked(v, ...c.goal.order), notes: notesOf(c, v) };
+}
+
+// The new message, each vector it raises in tick order, then how the three named events stand.
+export function replay(c, answer) {
+  const message = Array.isArray(answer) && answer.length === 1 && Array.isArray(answer[0]) ? answer[0] : null;
+  const result = judge(c, answer);
+  if (message && !result.allowed) {
+    const marks = Object.fromEntries(message.filter((id) => c.events.some((e) => e.id === id)).map((id) => [id, 'wrong']));
+    return [{ board: { marks }, note: 'That message is not allowed here' }];
+  }
+  const name = (id) => nameIn(c, id);
+  const old = vectors(c.events, sent(c));
+  const v = message ? vectors(c.events, [...sent(c), message]) : old;
+  const show = (x) => `[${x.join(',')}]`;
+  const badges = {};
+  const frames = [];
+  if (message) {
+    const [from, to] = message;
+    badges[from] = show(v[from]);
+    frames.push({ board: { token: from, badges: { ...badges } }, note: `${name(from)} sends ${show(v[from])} to ${name(to)}` });
+  } else {
+    frames.push({ board: { badges: {} }, note: 'No message added: every vector stays' });
+  }
+  for (const e of [...c.events].sort((x, y) => tick(x) - tick(y))) {
+    if (show(v[e.id]) === show(old[e.id])) continue;
+    badges[e.id] = show(v[e.id]);
+    frames.push({ board: { token: e.id, badges: { ...badges } }, note: `${e.label}: ${show(old[e.id])} becomes ${show(v[e.id])}` });
+  }
+  const { order: [a, b], apart } = c.goal;
+  const marks = {};
+  const compare = (x, y) => {
+    const [first, second] = before(v[y], v[x]) ? [y, x] : [x, y];
+    badges[x] = show(v[x]);
+    badges[y] = show(v[y]);
+    return linked(v, x, y) ? `${name(first)} ${show(v[first])} happened before ${name(second)} ${show(v[second])}`
+      : `${name(x)} ${show(v[x])} and ${name(y)} ${show(v[y])}: concurrent`;
+  };
+  const add = (note, x, y) => frames.push({ board: { token: null, badges: { ...badges }, marks: { ...marks, [x]: marks[x], [y]: marks[y] } }, note });
+  let note = compare(a, b);
+  marks[a] = marks[b] = linked(v, a, b) ? 'right' : 'wrong';
+  add(note, a, b);
+  marks[apart] = 'right';
+  for (const other of [a, b]) {
+    note = compare(apart, other);
+    if (linked(v, apart, other)) marks[apart] = 'wrong';
+    add(note, apart, other);
+  }
+  let verdict = `${name(a)}, ${name(b)} linked; ${name(apart)} concurrent`;
+  if (!linked(v, a, b)) verdict = `${name(a)} and ${name(b)} are still concurrent`;
+  else if (marks[apart] === 'wrong') verdict = `${name(apart)} is no longer concurrent with both`;
+  frames.push({ board: { marks: { ...marks, ...(!result.correct && !Object.values(marks).includes('wrong') && { [apart]: 'wrong' }) } }, note: verdict });
+  return frames;
 }
 
 // Under the belief, a message tells the receiver about the sender's own gauge and nothing else.
@@ -106,7 +160,7 @@ function build(ticks, messages, [a, b, apart], seed, tag) {
   const v = vectors(events, messages);
   for (const e of events) e.vector = `[${v[e.id].join(',')}]`;
   const name = (id) => events.find((e) => e.id === id).label;
-  const ask = `Add one message: order ${name(a)} and ${name(b)}, and keep ${name(apart)} concurrent with both.`;
+  const ask = `Add one message: ${name(a)} happens before ${name(b)}, or after it; ${name(apart)} stays concurrent with both.`;
   return { id: `vector-order-cause-seed-${seed}`, tag, rules: RULES, ask, events, messages: messages.map(([from, to]) => ({ from, to })), goal: { order: [a, b], apart }, limits: { messages: 1 } };
 }
 

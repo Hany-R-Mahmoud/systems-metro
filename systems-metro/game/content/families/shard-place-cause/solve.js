@@ -1,7 +1,7 @@
 // Cause step of K613: set the range starts so no shard is over its share and one span stays on one shard.
 const BELIEF = 'Ranges of equal width give every shard an equal share.';
 const RULES = ['K613'];
-const ASK = 'Set where S2 and S3 start: no shard over its share, and the query asks one shard.';
+const ASK = 'Set where Shard 2 and Shard 3 start: no shard over its share, and the query asks one shard.';
 const LAST = 39; // the highest key; the dials in family.json end here
 const EQUAL = { from2: 13, from3: 27 };
 
@@ -16,19 +16,21 @@ function mulberry32(a) {
 
 const shardOf = (key, { from2, from3 }) => (key < from2 ? 0 : key < from3 ? 1 : 2);
 const asked = (c, set) => Array.from({ length: shardOf(c.span.to, set) - shardOf(c.span.from, set) + 1 }, (_, i) => shardOf(c.span.from, set) + i);
+const nameOf = (i) => `Shard ${i + 1}`;
+const inList = (names) => (names.length < 2 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 const inDial = (v) => Number.isInteger(v) && v >= 1 && v <= LAST;
 
 export function judge(c, answer) {
   const { from2, from3 } = answer ?? {};
   if (!inDial(from2) || !inDial(from3)) return { correct: false };
-  if (from2 >= from3) return { correct: false, notes: ['S3 has to start above S2.'] };
+  if (from2 >= from3) return { correct: false, notes: ['Shard 3 has to start above Shard 2.'] };
   const held = [0, 0, 0];
   for (const key of c.keys) held[shardOf(key, answer)]++;
-  const names = asked(c, answer).map((i) => `S${i + 1}`);
+  const names = asked(c, answer).map(nameOf);
   const split = names.length > 1;
   const notes = [
-    `S1, S2 and S3 hold ${held[0]}, ${held[1]} and ${held[2]} keys; at most ${c.share} each.`,
-    split ? `The query asks ${names.length} shards: ${names.join(', ')}.` : `The query asks one shard, ${names[0]}.`,
+    `Shard 1, Shard 2, Shard 3 hold ${held.join(', ')} keys; at most ${c.share} each.`,
+    split ? `The query asks ${inList(names)}.` : `The query asks one shard, ${names[0]}.`,
   ];
   return { correct: !split && held.every((n) => n <= c.share), held, split, notes };
 }
@@ -57,7 +59,7 @@ export function solve(c) {
 export const accepts = (c) => solve(c).accepts;
 
 export function replay(c, answer) {
-  const set = { from2: answer?.from2 ?? 1, from3: answer?.from3 ?? 1 };
+  const set = { from2: answer?.from2 ?? 1, from3: answer?.from3 ?? 2 };
   const held = [0, 0, 0];
   const board = () => ({
     badges: Object.fromEntries(held.map((n, i) => [`s${i + 1}`, `${n} of ${c.share}`])),
@@ -69,14 +71,18 @@ export function replay(c, answer) {
     return {
       at,
       board: { token: `s${i + 1}`, ...board() },
-      note: `Key ${key} goes to S${i + 1}${held[i] > c.share ? ': over its share' : ''}`,
+      note: `Key ${key} goes to ${nameOf(i)}${held[i] > c.share ? ': over its share' : ''}`,
     };
   });
-  const names = set.from2 < set.from3 ? asked(c, set).map((i) => `S${i + 1}`) : null;
-  frames.push({
-    board: board(),
-    note: names ? `Query ${c.span.from} to ${c.span.to} asks ${names.join(' and ')}` : 'S3 has to start above S2',
-  });
+  const names = asked(c, set).map(nameOf);
+  const over = held.flatMap((n, i) => (n > c.share ? [nameOf(i)] : []));
+  const split = names.length > 1;
+  const end = set.from2 >= set.from3 ? 'Shard 3 has to start above Shard 2'
+    : over.length && split ? `${inList(over)} over share; query asks ${names.length} shards`
+      : over.length ? `Over share: ${inList(over)}`
+        : split ? `Query ${c.span.from} to ${c.span.to} asks ${inList(names)}`
+          : `All within share; the query asks only ${names[0]}`;
+  frames.push({ board: board(), note: end });
   return frames;
 }
 

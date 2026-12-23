@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "0ca9b66af5760f18",
+ "version": "b24902e975a48545",
  "model": {
   "label": "Simplified model"
  },
@@ -3665,7 +3665,6 @@
   "rfc791": "knowledge/L01.json",
   "rfc8018-l11": "knowledge/L11.json",
   "rfc8085": "knowledge/L01.json",
-  "rfc8446": "knowledge/L01.json",
   "rfc8725-l11": "knowledge/L11.json",
   "rfc9106-l11": "knowledge/L11.json",
   "rfc9110": "knowledge/L01.json",
@@ -3678,6 +3677,7 @@
   "rfc9112": "knowledge/L01.json",
   "rfc9114": "knowledge/L01.json",
   "rfc9293": "knowledge/L01.json",
+  "rfc9846": "knowledge/L01.json",
   "rfc9846-l11": "knowledge/L11.json",
   "route53-failover": "knowledge/L09.json",
   "route53-health-status": "knowledge/L09.json",

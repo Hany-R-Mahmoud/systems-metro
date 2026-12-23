@@ -1,6 +1,6 @@
 const GROUPS = [['mail', 'Mail'], ['audit', 'Audit']];
-const ONE = 'A member of this group dies. Tap any records its replacement handles a second time.';
-const TWO = 'A member dies in each group. Tap any records each replacement handles a second time.';
+const ONE = 'A consumer of this group dies. Tap any messages its replacement handles a second time.';
+const TWO = 'A consumer dies in each group. Tap any messages each replacement handles a second time.';
 
 function mulberry32(a) {
   return () => {

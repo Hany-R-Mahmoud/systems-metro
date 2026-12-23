@@ -60,6 +60,7 @@
    {
     "id": "limit",
     "label": "Prefetch limit",
+    "unit": "messages",
     "min": 1,
     "max": "$.limits.max",
     "step": 1,
