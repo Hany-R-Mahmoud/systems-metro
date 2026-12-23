@@ -1,5 +1,5 @@
 // Template of game/sw.js. tools/build-sw.mjs fills the placeholders; never edit the generated file.
-const VERSION = 'ed746f0d31fda2b9';
+const VERSION = '6432cf4efacf38cb';
 const FILES = [
  "art/cast-conductor.webp",
  "art/conductor-cheer.webp",
@@ -101,6 +101,9 @@ const FILES = [
  "content/families/cqrs-route/cases.json",
  "content/families/cqrs-route/family.json",
  "content/families/cqrs-route/solve.js",
+ "content/families/crack-cost-cause/cases.json",
+ "content/families/crack-cost-cause/family.json",
+ "content/families/crack-cost-cause/solve.js",
  "content/families/crack-cost/cases.json",
  "content/families/crack-cost/family.json",
  "content/families/crack-cost/solve.js",
@@ -317,6 +320,9 @@ const FILES = [
  "content/families/retry-order/cases.json",
  "content/families/retry-order/family.json",
  "content/families/retry-order/solve.js",
+ "content/families/revoke-window-cause/cases.json",
+ "content/families/revoke-window-cause/family.json",
+ "content/families/revoke-window-cause/solve.js",
  "content/families/revoke-window/cases.json",
  "content/families/revoke-window/family.json",
  "content/families/revoke-window/solve.js",
@@ -452,6 +458,9 @@ const FILES = [
  "content/families/wal-commit/cases.json",
  "content/families/wal-commit/family.json",
  "content/families/wal-commit/solve.js",
+ "content/families/warm-or-cold-cause/cases.json",
+ "content/families/warm-or-cold-cause/family.json",
+ "content/families/warm-or-cold-cause/solve.js",
  "content/families/warm-or-cold/cases.json",
  "content/families/warm-or-cold/family.json",
  "content/families/warm-or-cold/solve.js",
