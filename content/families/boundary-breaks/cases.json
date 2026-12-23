@@ -1,0 +1,927 @@
+{
+ "family": "boundary-breaks",
+ "replay": "Vary the modules, what each offers, and the calls, reads and writes between them.",
+ "cases": [
+  {
+   "id": "bb-01",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Bill",
+     "offers": [
+      "charge",
+      "refund"
+     ],
+     "table": "bills"
+    },
+    {
+     "name": "Tax",
+     "offers": [
+      "rate"
+     ],
+     "table": "rates"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Bill",
+     "target": "charge"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Tax",
+     "target": "rate"
+    },
+    {
+     "id": "u3",
+     "by": "Ship",
+     "kind": "read",
+     "module": "Tax",
+     "target": "rates"
+    },
+    {
+     "id": "u4",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Tax",
+     "target": "round"
+    },
+    {
+     "id": "u5",
+     "by": "Shop",
+     "kind": "write",
+     "module": "Bill",
+     "target": "bills"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Bill offers",
+      "value": "charge, refund"
+     },
+     {
+      "label": "Bill's table",
+      "value": "bills"
+     },
+     {
+      "label": "Tax offers",
+      "value": "rate"
+     },
+     {
+      "label": "Tax's table",
+      "value": "rates"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Shop: Bill.charge"
+     },
+     {
+      "id": "u2",
+      "label": "Shop: Tax.rate"
+     },
+     {
+      "id": "u3",
+      "label": "Ship reads rates"
+     },
+     {
+      "id": "u4",
+      "label": "Shop: Tax.round"
+     },
+     {
+      "id": "u5",
+      "label": "Shop writes bills"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-read-only",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Bill",
+     "offers": [
+      "charge"
+     ],
+     "table": "bills"
+    },
+    {
+     "name": "Stock",
+     "offers": [
+      "hold"
+     ],
+     "table": "stock"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Shop",
+     "kind": "read",
+     "module": "Bill",
+     "target": "bills"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Bill",
+     "target": "charge"
+    },
+    {
+     "id": "u3",
+     "by": "Ship",
+     "kind": "call",
+     "module": "Stock",
+     "target": "hold"
+    },
+    {
+     "id": "u4",
+     "by": "Web",
+     "kind": "read",
+     "module": "Stock",
+     "target": "stock"
+    },
+    {
+     "id": "u5",
+     "by": "Web",
+     "kind": "call",
+     "module": "Stock",
+     "target": "hold"
+    }
+   ],
+   "note": "Tests a read that changes nothing.",
+   "board": {
+    "facts": [
+     {
+      "label": "Bill offers",
+      "value": "charge"
+     },
+     {
+      "label": "Bill's table",
+      "value": "bills"
+     },
+     {
+      "label": "Stock offers",
+      "value": "hold"
+     },
+     {
+      "label": "Stock's table",
+      "value": "stock"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Shop reads bills"
+     },
+     {
+      "id": "u2",
+      "label": "Shop: Bill.charge"
+     },
+     {
+      "id": "u3",
+      "label": "Ship: Stock.hold"
+     },
+     {
+      "id": "u4",
+      "label": "Web reads stock"
+     },
+     {
+      "id": "u5",
+      "label": "Web: Stock.hold"
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-shared-db",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Bill",
+     "offers": [
+      "charge",
+      "refund"
+     ],
+     "table": "bills"
+    },
+    {
+     "name": "Tax",
+     "offers": [
+      "rate"
+     ],
+     "table": "rates"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Shop",
+     "kind": "write",
+     "module": "Bill",
+     "target": "bills"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "read",
+     "module": "Tax",
+     "target": "rates"
+    },
+    {
+     "id": "u3",
+     "by": "Bill",
+     "kind": "call",
+     "module": "Tax",
+     "target": "rate"
+    },
+    {
+     "id": "u4",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Bill",
+     "target": "refund"
+    },
+    {
+     "id": "u5",
+     "by": "Tax",
+     "kind": "write",
+     "module": "Bill",
+     "target": "bills"
+    }
+   ],
+   "shared": true,
+   "note": "Tests tables that sit in one database, inside one app.",
+   "board": {
+    "facts": [
+     {
+      "label": "Bill offers",
+      "value": "charge, refund"
+     },
+     {
+      "label": "Bill's table",
+      "value": "bills"
+     },
+     {
+      "label": "Tax offers",
+      "value": "rate"
+     },
+     {
+      "label": "Tax's table",
+      "value": "rates"
+     },
+     {
+      "label": "All modules",
+      "value": "one app, one db"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Shop writes bills"
+     },
+     {
+      "id": "u2",
+      "label": "Shop reads rates"
+     },
+     {
+      "id": "u3",
+      "label": "Bill: Tax.rate"
+     },
+     {
+      "id": "u4",
+      "label": "Shop: Bill.refund"
+     },
+     {
+      "id": "u5",
+      "label": "Tax writes bills"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bb-04",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Shop",
+     "offers": [
+      "quote"
+     ],
+     "table": "carts"
+    },
+    {
+     "name": "Web",
+     "offers": [
+      "rate",
+      "hold"
+     ],
+     "table": "pages"
+    },
+    {
+     "name": "Ship",
+     "offers": [
+      "quote"
+     ],
+     "table": "boxes"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Web",
+     "kind": "call",
+     "module": "Shop",
+     "target": "quote"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Web",
+     "target": "hold"
+    },
+    {
+     "id": "u3",
+     "by": "Ship",
+     "kind": "call",
+     "module": "Web",
+     "target": "quote"
+    },
+    {
+     "id": "u4",
+     "by": "Web",
+     "kind": "call",
+     "module": "Ship",
+     "target": "hold"
+    },
+    {
+     "id": "u5",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Ship",
+     "target": "quote"
+    },
+    {
+     "id": "u6",
+     "by": "Web",
+     "kind": "read",
+     "module": "Shop",
+     "target": "carts"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Shop offers",
+      "value": "quote"
+     },
+     {
+      "label": "Shop's table",
+      "value": "carts"
+     },
+     {
+      "label": "Web offers",
+      "value": "rate, hold"
+     },
+     {
+      "label": "Web's table",
+      "value": "pages"
+     },
+     {
+      "label": "Ship offers",
+      "value": "quote"
+     },
+     {
+      "label": "Ship's table",
+      "value": "boxes"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Web: Shop.quote"
+     },
+     {
+      "id": "u2",
+      "label": "Shop: Web.hold"
+     },
+     {
+      "id": "u3",
+      "label": "Ship: Web.quote"
+     },
+     {
+      "id": "u4",
+      "label": "Web: Ship.hold"
+     },
+     {
+      "id": "u5",
+      "label": "Shop: Ship.quote"
+     },
+     {
+      "id": "u6",
+      "label": "Web reads carts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bb-05",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Tax",
+     "offers": [
+      "rate",
+      "quote"
+     ],
+     "table": "rates"
+    },
+    {
+     "name": "Bill",
+     "offers": [
+      "charge"
+     ],
+     "table": "bills"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Tax",
+     "target": "rate"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Tax",
+     "target": "quote"
+    },
+    {
+     "id": "u3",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Tax",
+     "target": "round"
+    },
+    {
+     "id": "u4",
+     "by": "Web",
+     "kind": "call",
+     "module": "Bill",
+     "target": "charge"
+    },
+    {
+     "id": "u5",
+     "by": "Web",
+     "kind": "call",
+     "module": "Bill",
+     "target": "refund"
+    }
+   ],
+   "note": "Tests calls only.",
+   "board": {
+    "facts": [
+     {
+      "label": "Tax offers",
+      "value": "rate, quote"
+     },
+     {
+      "label": "Tax's table",
+      "value": "rates"
+     },
+     {
+      "label": "Bill offers",
+      "value": "charge"
+     },
+     {
+      "label": "Bill's table",
+      "value": "bills"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Shop: Tax.rate"
+     },
+     {
+      "id": "u2",
+      "label": "Shop: Tax.quote"
+     },
+     {
+      "id": "u3",
+      "label": "Shop: Tax.round"
+     },
+     {
+      "id": "u4",
+      "label": "Web: Bill.charge"
+     },
+     {
+      "id": "u5",
+      "label": "Web: Bill.refund"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bb-06",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Bill",
+     "offers": [
+      "refund"
+     ],
+     "table": "bills"
+    },
+    {
+     "name": "Shop",
+     "offers": [
+      "quote"
+     ],
+     "table": "carts"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Web",
+     "kind": "call",
+     "module": "Bill",
+     "target": "refund"
+    },
+    {
+     "id": "u2",
+     "by": "Web",
+     "kind": "call",
+     "module": "Shop",
+     "target": "refund"
+    },
+    {
+     "id": "u3",
+     "by": "Tax",
+     "kind": "call",
+     "module": "Shop",
+     "target": "quote"
+    },
+    {
+     "id": "u4",
+     "by": "Tax",
+     "kind": "call",
+     "module": "Bill",
+     "target": "round"
+    },
+    {
+     "id": "u5",
+     "by": "Tax",
+     "kind": "call",
+     "module": "Bill",
+     "target": "refund"
+    }
+   ],
+   "note": "Tests one function name in two modules.",
+   "board": {
+    "facts": [
+     {
+      "label": "Bill offers",
+      "value": "refund"
+     },
+     {
+      "label": "Bill's table",
+      "value": "bills"
+     },
+     {
+      "label": "Shop offers",
+      "value": "quote"
+     },
+     {
+      "label": "Shop's table",
+      "value": "carts"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Web: Bill.refund"
+     },
+     {
+      "id": "u2",
+      "label": "Web: Shop.refund"
+     },
+     {
+      "id": "u3",
+      "label": "Tax: Shop.quote"
+     },
+     {
+      "id": "u4",
+      "label": "Tax: Bill.round"
+     },
+     {
+      "id": "u5",
+      "label": "Tax: Bill.refund"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bb-07",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Stock",
+     "offers": [
+      "hold",
+      "round"
+     ],
+     "table": "stock"
+    },
+    {
+     "name": "Ship",
+     "offers": [
+      "rate"
+     ],
+     "table": "boxes"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Shop",
+     "kind": "write",
+     "module": "Stock",
+     "target": "stock"
+    },
+    {
+     "id": "u2",
+     "by": "Shop",
+     "kind": "call",
+     "module": "Stock",
+     "target": "hold"
+    },
+    {
+     "id": "u3",
+     "by": "Ship",
+     "kind": "call",
+     "module": "Stock",
+     "target": "round"
+    },
+    {
+     "id": "u4",
+     "by": "Bill",
+     "kind": "write",
+     "module": "Ship",
+     "target": "boxes"
+    },
+    {
+     "id": "u5",
+     "by": "Stock",
+     "kind": "call",
+     "module": "Ship",
+     "target": "rate"
+    },
+    {
+     "id": "u6",
+     "by": "Stock",
+     "kind": "call",
+     "module": "Ship",
+     "target": "hold"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Stock offers",
+      "value": "hold, round"
+     },
+     {
+      "label": "Stock's table",
+      "value": "stock"
+     },
+     {
+      "label": "Ship offers",
+      "value": "rate"
+     },
+     {
+      "label": "Ship's table",
+      "value": "boxes"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Shop writes stock"
+     },
+     {
+      "id": "u2",
+      "label": "Shop: Stock.hold"
+     },
+     {
+      "id": "u3",
+      "label": "Ship: Stock.round"
+     },
+     {
+      "id": "u4",
+      "label": "Bill writes boxes"
+     },
+     {
+      "id": "u5",
+      "label": "Stock: Ship.rate"
+     },
+     {
+      "id": "u6",
+      "label": "Stock: Ship.hold"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bb-08",
+   "tag": "boundary-breaks",
+   "rules": [
+    "K1202",
+    "K1203"
+   ],
+   "ask": "Sort each use of another module.",
+   "modules": [
+    {
+     "name": "Bill",
+     "offers": [
+      "charge",
+      "refund"
+     ],
+     "table": "bills"
+    },
+    {
+     "name": "Tax",
+     "offers": [
+      "rate"
+     ],
+     "table": "rates"
+    },
+    {
+     "name": "Stock",
+     "offers": [
+      "hold"
+     ],
+     "table": "stock"
+    }
+   ],
+   "uses": [
+    {
+     "id": "u1",
+     "by": "Stock",
+     "kind": "call",
+     "module": "Tax",
+     "target": "rate"
+    },
+    {
+     "id": "u2",
+     "by": "Tax",
+     "kind": "call",
+     "module": "Bill",
+     "target": "charge"
+    },
+    {
+     "id": "u3",
+     "by": "Bill",
+     "kind": "call",
+     "module": "Stock",
+     "target": "round"
+    },
+    {
+     "id": "u4",
+     "by": "Tax",
+     "kind": "read",
+     "module": "Bill",
+     "target": "bills"
+    },
+    {
+     "id": "u5",
+     "by": "Stock",
+     "kind": "call",
+     "module": "Bill",
+     "target": "refund"
+    },
+    {
+     "id": "u6",
+     "by": "Bill",
+     "kind": "read",
+     "module": "Stock",
+     "target": "stock"
+    },
+    {
+     "id": "u7",
+     "by": "Tax",
+     "kind": "call",
+     "module": "Stock",
+     "target": "hold"
+    }
+   ],
+   "board": {
+    "facts": [
+     {
+      "label": "Bill offers",
+      "value": "charge, refund"
+     },
+     {
+      "label": "Bill's table",
+      "value": "bills"
+     },
+     {
+      "label": "Tax offers",
+      "value": "rate"
+     },
+     {
+      "label": "Tax's table",
+      "value": "rates"
+     },
+     {
+      "label": "Stock offers",
+      "value": "hold"
+     },
+     {
+      "label": "Stock's table",
+      "value": "stock"
+     }
+    ],
+    "items": [
+     {
+      "id": "u1",
+      "label": "Stock: Tax.rate"
+     },
+     {
+      "id": "u2",
+      "label": "Tax: Bill.charge"
+     },
+     {
+      "id": "u3",
+      "label": "Bill: Stock.round"
+     },
+     {
+      "id": "u4",
+      "label": "Tax reads bills"
+     },
+     {
+      "id": "u5",
+      "label": "Stock: Bill.refund"
+     },
+     {
+      "id": "u6",
+      "label": "Bill reads stock"
+     },
+     {
+      "id": "u7",
+      "label": "Tax: Stock.hold"
+     }
+    ]
+   }
+  }
+ ]
+}

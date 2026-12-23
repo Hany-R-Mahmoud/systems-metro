@@ -1,0 +1,797 @@
+{
+ "family": "store-links",
+ "replay": "Vary the services, what each keeps and what each needs.",
+ "cases": [
+  {
+   "id": "sl-01",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "shop",
+     "keeps": "orders",
+     "needs": [
+      "prices"
+     ]
+    },
+    {
+     "id": "catalog",
+     "keeps": "prices",
+     "needs": []
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "shop-db",
+      "piece": "database",
+      "label": "Shop data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "catalog-db",
+      "piece": "database",
+      "label": "Catalog data",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Shop keeps",
+      "value": "orders"
+     },
+     {
+      "label": "Shop needs",
+      "value": "orders, prices"
+     },
+     {
+      "label": "Catalog keeps",
+      "value": "prices"
+     },
+     {
+      "label": "Catalog needs",
+      "value": "prices"
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-reach-in",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "billing",
+     "keeps": "bills",
+     "needs": [
+      "orders"
+     ]
+    },
+    {
+     "id": "shop",
+     "keeps": "orders",
+     "needs": []
+    }
+   ],
+   "note": "Tests a need for data that another service holds.",
+   "board": {
+    "nodes": [
+     {
+      "id": "billing",
+      "piece": "service",
+      "label": "Billing",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "billing-db",
+      "piece": "database",
+      "label": "Billing data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "shop-db",
+      "piece": "database",
+      "label": "Shop data",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Billing keeps",
+      "value": "bills"
+     },
+     {
+      "label": "Billing needs",
+      "value": "bills, orders"
+     },
+     {
+      "label": "Shop keeps",
+      "value": "orders"
+     },
+     {
+      "label": "Shop needs",
+      "value": "orders"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-one-server",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "shop",
+     "keeps": "orders",
+     "needs": [
+      "prices"
+     ]
+    },
+    {
+     "id": "catalog",
+     "keeps": "prices",
+     "needs": [
+      "orders"
+     ]
+    }
+   ],
+   "oneServer": true,
+   "note": "Tests two stores that run on one server.",
+   "board": {
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "shop-db",
+      "piece": "database",
+      "label": "Shop data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "catalog-db",
+      "piece": "database",
+      "label": "Catalog data",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Shop keeps",
+      "value": "orders"
+     },
+     {
+      "label": "Shop needs",
+      "value": "orders, prices"
+     },
+     {
+      "label": "Catalog keeps",
+      "value": "prices"
+     },
+     {
+      "label": "Catalog needs",
+      "value": "prices, orders"
+     },
+     {
+      "label": "Both stores",
+      "value": "one server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sl-04",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "shop",
+     "keeps": "orders",
+     "needs": [
+      "prices",
+      "emails"
+     ]
+    },
+    {
+     "id": "catalog",
+     "keeps": "prices",
+     "needs": []
+    },
+    {
+     "id": "users",
+     "keeps": "emails",
+     "needs": []
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "shop-db",
+      "piece": "database",
+      "label": "Shop data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "catalog-db",
+      "piece": "database",
+      "label": "Catalog data",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "users",
+      "piece": "service",
+      "label": "Users",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "users-db",
+      "piece": "database",
+      "label": "Users data",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Shop keeps",
+      "value": "orders"
+     },
+     {
+      "label": "Shop needs",
+      "value": "orders, prices, emails"
+     },
+     {
+      "label": "Catalog keeps",
+      "value": "prices"
+     },
+     {
+      "label": "Catalog needs",
+      "value": "prices"
+     },
+     {
+      "label": "Users keeps",
+      "value": "emails"
+     },
+     {
+      "label": "Users needs",
+      "value": "emails"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sl-05",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "shop",
+     "keeps": "orders",
+     "needs": []
+    },
+    {
+     "id": "stock",
+     "keeps": "counts",
+     "needs": [
+      "orders"
+     ]
+    },
+    {
+     "id": "mail",
+     "keeps": "drafts",
+     "needs": [
+      "orders"
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "shop-db",
+      "piece": "database",
+      "label": "Shop data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "stock-db",
+      "piece": "database",
+      "label": "Stock data",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "mail-db",
+      "piece": "database",
+      "label": "Mail data",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Shop keeps",
+      "value": "orders"
+     },
+     {
+      "label": "Shop needs",
+      "value": "orders"
+     },
+     {
+      "label": "Stock keeps",
+      "value": "counts"
+     },
+     {
+      "label": "Stock needs",
+      "value": "counts, orders"
+     },
+     {
+      "label": "Mail keeps",
+      "value": "drafts"
+     },
+     {
+      "label": "Mail needs",
+      "value": "drafts, orders"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sl-06",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "shop",
+     "keeps": "orders",
+     "needs": [
+      "counts"
+     ]
+    },
+    {
+     "id": "stock",
+     "keeps": "counts",
+     "needs": [
+      "prices"
+     ]
+    },
+    {
+     "id": "catalog",
+     "keeps": "prices",
+     "needs": []
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "shop-db",
+      "piece": "database",
+      "label": "Shop data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "stock-db",
+      "piece": "database",
+      "label": "Stock data",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "catalog-db",
+      "piece": "database",
+      "label": "Catalog data",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Shop keeps",
+      "value": "orders"
+     },
+     {
+      "label": "Shop needs",
+      "value": "orders, counts"
+     },
+     {
+      "label": "Stock keeps",
+      "value": "counts"
+     },
+     {
+      "label": "Stock needs",
+      "value": "counts, prices"
+     },
+     {
+      "label": "Catalog keeps",
+      "value": "prices"
+     },
+     {
+      "label": "Catalog needs",
+      "value": "prices"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sl-07",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "users",
+     "keeps": "emails",
+     "needs": [
+      "bills"
+     ]
+    },
+    {
+     "id": "billing",
+     "keeps": "bills",
+     "needs": [
+      "emails"
+     ]
+    },
+    {
+     "id": "mail",
+     "keeps": "drafts",
+     "needs": [
+      "emails",
+      "bills"
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "users",
+      "piece": "service",
+      "label": "Users",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "users-db",
+      "piece": "database",
+      "label": "Users data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "billing",
+      "piece": "service",
+      "label": "Billing",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "billing-db",
+      "piece": "database",
+      "label": "Billing data",
+      "at": [
+       2,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "mail-db",
+      "piece": "database",
+      "label": "Mail data",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Users keeps",
+      "value": "emails"
+     },
+     {
+      "label": "Users needs",
+      "value": "emails, bills"
+     },
+     {
+      "label": "Billing keeps",
+      "value": "bills"
+     },
+     {
+      "label": "Billing needs",
+      "value": "bills, emails"
+     },
+     {
+      "label": "Mail keeps",
+      "value": "drafts"
+     },
+     {
+      "label": "Mail needs",
+      "value": "drafts, emails, bills"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sl-08",
+   "tag": "store-links",
+   "rules": [
+    "K1205",
+    "K1206"
+   ],
+   "ask": "Draw links from whoever asks to whoever is asked, so every need is met.",
+   "services": [
+    {
+     "id": "catalog",
+     "keeps": "prices",
+     "needs": []
+    },
+    {
+     "id": "mail",
+     "keeps": "drafts",
+     "needs": [
+      "prices"
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "catalog",
+      "piece": "service",
+      "label": "Catalog",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "catalog-db",
+      "piece": "database",
+      "label": "Catalog data",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "mail-db",
+      "piece": "database",
+      "label": "Mail data",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "label": "Catalog keeps",
+      "value": "prices"
+     },
+     {
+      "label": "Catalog needs",
+      "value": "prices"
+     },
+     {
+      "label": "Mail keeps",
+      "value": "drafts"
+     },
+     {
+      "label": "Mail needs",
+      "value": "drafts, prices"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "family": "wait-time",
+ "answers": [
+  {
+   "id": "wt-01",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 275
+     }
+    ],
+    "flags": {
+     "works": true
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "boundary-waited-down",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 180
+     }
+    ],
+    "flags": {
+     "works": false
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "trap-adds-mail",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 155
+     }
+    ],
+    "flags": {
+     "works": true
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "wt-04",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 410
+     }
+    ],
+    "flags": {
+     "works": false
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "wt-05",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 60
+     }
+    ],
+    "flags": {
+     "works": true
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "wt-06",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 215
+     }
+    ],
+    "flags": {
+     "works": false
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "wt-07",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 310
+     }
+    ],
+    "flags": {
+     "works": true
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  },
+  {
+   "id": "wt-08",
+   "answer": {
+    "parts": [
+     {
+      "replyMs": 345
+     }
+    ],
+    "flags": {
+     "works": true
+    }
+   },
+   "rules": [
+    "K1210",
+    "K1211"
+   ]
+  }
+ ]
+}
