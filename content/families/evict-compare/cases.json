@@ -1,0 +1,14 @@
+{
+ "family": "evict-compare",
+ "replay": "A seed varies the capacity, the order keys arrive and the reads before the new key.",
+ "cases": [
+  {"id": "ec-fifo-just-read", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 3, "accesses": ["A", "B", "C", "B", "B", "C", "A", "D"], "keys": ["A", "B", "C"]},
+  {"id": "ec-lfu-tie", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 3, "accesses": ["A", "B", "C", "A", "A", "C", "B", "D"], "keys": ["A", "B", "C"]},
+  {"id": "ec-all-differ-four", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 4, "accesses": ["A", "B", "C", "D", "B", "B", "C", "D", "A", "E"], "keys": ["A", "B", "C", "D"]},
+  {"id": "ec-two-reads", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 3, "accesses": ["C", "A", "B", "C", "A", "D"], "keys": ["A", "B", "C"]},
+  {"id": "ec-heavy-key-lru", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 3, "accesses": ["B", "A", "C", "A", "A", "A", "C", "B", "C", "B", "D"], "keys": ["A", "B", "C"]},
+  {"id": "ec-fifo-just-read-four", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 4, "accesses": ["D", "B", "A", "C", "B", "A", "D", "E"], "keys": ["A", "B", "C", "D"]},
+  {"id": "ec-every-key-tied", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 3, "accesses": ["C", "B", "A", "A", "A", "B", "B", "C", "C", "D"], "keys": ["A", "B", "C"]},
+  {"id": "ec-full-strip", "tag": "evict-compare", "rules": ["K6", "K409", "K410"], "ask": "The last use needs room. Which key does each policy drop?", "capacity": 4, "accesses": ["B", "D", "C", "A", "B", "B", "C", "D", "C", "A", "A", "E"], "keys": ["A", "B", "C", "D"]}
+ ]
+}

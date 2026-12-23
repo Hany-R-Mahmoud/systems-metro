@@ -1,0 +1,14 @@
+{
+ "family": "write-outcome",
+ "answers": [
+  {"id": "wo-written-again-after-flush", "answer": {"A": "lost", "B": "db", "C": "lost", "D": "cache"}, "rule": "K405"},
+  {"id": "wo-flush-just-before-wipe", "answer": {"A": "db", "B": "db", "C": "cache"}, "rule": "K405"},
+  {"id": "wo-behind-no-wipe", "answer": {"A": "both", "B": "both", "C": "cache"}, "rule": "K405"},
+  {"id": "wo-behind-read-after-loss", "answer": {"A": "lost", "B": "db", "C": "both"}, "rule": "K405"},
+  {"id": "wo-behind-rewritten-after-wipe", "answer": {"A": "both", "B": "lost", "C": "cache"}, "rule": "K405"},
+  {"id": "wo-through-wipe-between", "answer": {"A": "db", "B": "db", "C": "both"}, "rule": "K4"},
+  {"id": "wo-through-read-after-wipe", "answer": {"A": "both", "B": "both", "C": "db"}, "rule": "K4"},
+  {"id": "wo-around-read-fills", "answer": {"A": "db", "B": "both", "C": "db"}, "rule": "K406"},
+  {"id": "wo-around-wipe-after-read", "answer": {"A": "db", "B": "db", "C": "both"}, "rule": "K406"}
+ ]
+}

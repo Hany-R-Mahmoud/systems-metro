@@ -1,6 +1,22 @@
 {
  "ruleSources": [
   {
+   "id": "azure-cache-aside",
+   "publisher": "Microsoft, Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+   "version": "read 2026-12-23",
+   "summary": "Cache-Aside pattern: read steps and the update rule.",
+   "scope": "K1, K2, K3"
+  },
+  {
+   "id": "rfc9111",
+   "publisher": "IETF, RFC 9111 HTTP Caching",
+   "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+   "version": "June 2022",
+   "summary": "Freshness: response_is_fresh = (freshness_lifetime > current_age).",
+   "scope": "K5"
+  },
+  {
    "id": "cloudfront-delivery",
    "publisher": "Amazon Web Services, CloudFront Developer Guide",
    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
