@@ -1,0 +1,18 @@
+{
+  "family": "ttl-fresh",
+  "template": "mark",
+  "view": {
+    "ask": "Tap the first part that may answer without asking further on.",
+    "facts": [
+      { "label": "Fresh for", "value": "{$.freshnessLifetimeSeconds} s" },
+      { "label": "Age now", "value": "{$.currentAgeSeconds} s" }
+    ],
+    "diagram": {
+      "nodes": [{ "id": "client", "piece": "client", "label": "Client" }, { "id": "cache", "piece": "cache", "label": "Cache" }, { "id": "origin", "piece": "service", "label": "Origin" }],
+      "links": [{ "from": "client", "to": "cache" }, { "from": "cache", "to": "origin" }]
+    },
+    "pickable": ["cache", "origin"],
+    "max": 1,
+    "expect": { "$pick": "$solved.fresh", "from": { "true": ["cache"], "false": ["origin"] } }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "family": "availability",
+  "template": "dial",
+  "view": {
+    "ask": "Set the availability of the whole system to 4 places. Does it meet the target?",
+    "facts": [{ "label": "Target", "value": "$.target" }],
+    "diagram": {
+      "nodes": { "$each": "$.stages", "item": { "id": "stage-{$n}", "piece": "service", "label": "{$item.availability}", "count": "$item.copies" } },
+      "chain": true
+    },
+    "dials": [{ "id": "availability", "label": "Availability", "min": 0, "max": 1, "decimals": 4 }],
+    "flags": [{ "id": "meetsTarget", "label": "Meets the target", "piece": "monitor" }],
+    "expect": {
+      "parts": [{ "availability": { "$round": "$solved.availability", "decimals": 4 } }],
+      "flags": { "meetsTarget": "$solved.meetsTarget" }
+    }
+  }
+}

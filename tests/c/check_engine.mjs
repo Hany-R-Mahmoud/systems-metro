@@ -1,18 +1,19 @@
 // node tests/c/check_engine.mjs                     compares solve() and judge() with every rush-* answer key
-// node tests/c/check_engine.mjs --seeds <family> <n> prints [{ seed, case, answer }]
+// node tests/c/check_engine.mjs --seeds <family> <n> prints [{ seed, case, answer, accepts }];
+// `accepts` is the family's accepts(case), each entry as { build, correct } from judge().
 import { readFileSync, readdirSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 
 const families = new URL('../../content/families/', import.meta.url);
 const load = (family) => import(new URL(`${family}/solve.js`, families));
 const read = (family, file) => JSON.parse(readFileSync(new URL(`${family}/${file}`, families), 'utf8'));
-
 if (process.argv[2] === '--seeds') {
   const [family, n] = process.argv.slice(3);
-  const { generate, solve } = await load(family);
+  const { generate, solve, judge, accepts } = await load(family);
   const rows = Array.from({ length: Number(n) }, (_, i) => {
     const made = generate(i + 1);
-    return { seed: i + 1, case: made, answer: solve(made) };
+    const listed = accepts(made).map((build) => ({ build, correct: judge(made, build).correct }));
+    return { seed: i + 1, case: made, answer: solve(made), accepts: listed };
   });
   console.log(JSON.stringify(rows));
 } else {
