@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { hashSeed, pickCase } from '../../systems-metro/game/src/seq/pick.js';
+
+const cases = [{ id: 'a', tag: 't' }, { id: 'b', tag: 't' }, { id: 'c', tag: 'u' }];
+const family = { cases, generate: (seed, tag) => ({ id: `g${seed}`, tag: seed % 7 === 0 ? tag : 'other' }) };
+
+test('hashSeed is stable, unsigned and separates its parts', () => {
+  assert.equal(hashSeed('L04-S05', 0, 1, 9), hashSeed('L04-S05', 0, 1, 9));
+  assert.notEqual(hashSeed('a', 'bc'), hashSeed('ab', 'c'));
+  assert.ok(Number.isInteger(hashSeed('x')) && hashSeed('x') >= 0 && hashSeed('x') < 2 ** 32);
+});
+
+test('first attempt takes the named case, else a written case with the tag', () => {
+  assert.equal(pickCase(family, 't', 0, 0).id, 'a');
+  assert.equal(pickCase(family, 't', 1, 0).id, 'b');
+  assert.equal(pickCase(family, 't', 0, 0, 'b').id, 'b');
+  assert.equal(pickCase(family, 't', 0, 0, 'gone').id, 'a');
+  assert.equal(pickCase(family, 'u', 5, 0).id, 'c');
+  assert.throws(() => pickCase(family, 'none', 0, 0), /No case/);
+});
+
+test('later attempts generate with the tag, try the next seed, then fall back', () => {
+  assert.equal(pickCase(family, 't', 8, 1, 'a').id, 'g14');
+  let calls = 0;
+  const never = { cases, generate: () => { calls += 1; return { tag: 'other' }; } };
+  assert.equal(pickCase(never, 'u', 3, 2).id, 'c');
+  assert.equal(calls, 200);
+});

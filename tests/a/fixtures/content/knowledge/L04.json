@@ -1,0 +1,13 @@
+{
+  "ruleSources": [{ "id": "fixture-source", "url": "https://example.org/adding" }],
+  "rules": [
+    {
+      "id": "K499",
+      "statement": "Fixture rule: add the numbers in the box.",
+      "section": "Adding",
+      "boundary": "exact",
+      "misconception": "Only the first number counts.",
+      "sourceId": "fixture-source"
+    }
+  ]
+}
