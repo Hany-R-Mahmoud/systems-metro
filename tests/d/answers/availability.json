@@ -1,0 +1,9 @@
+{
+ "samples": [
+  { "case": "avail-series-two", "answer": { "parts": [{ "availability": "0.9801" }], "flags": { "meetsTarget": false } }, "correct": true },
+  { "case": "avail-web-and-db", "answer": { "parts": [{ "availability": "0.9989" }], "flags": { "meetsTarget": false } }, "correct": true },
+  { "case": "avail-exact-target", "answer": { "parts": [{ "availability": "0.9900" }], "flags": { "meetsTarget": true } }, "correct": true },
+  { "case": "avail-series-two", "answer": { "parts": [{ "availability": "0.9900" }], "flags": { "meetsTarget": true } }, "correct": false },
+  { "case": "avail-exact-target", "answer": { "parts": [{ "availability": "0.9900" }], "flags": { "meetsTarget": false } }, "correct": false }
+ ]
+}

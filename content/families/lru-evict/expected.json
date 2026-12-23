@@ -1,0 +1,165 @@
+{
+ "family": "lru-evict",
+ "answers": [
+  {
+   "hits": 0,
+   "misses": 3,
+   "evicted": [
+    "A"
+   ],
+   "leastToMostRecent": [
+    "B",
+    "C"
+   ],
+   "id": "lru-01"
+  },
+  {
+   "hits": 1,
+   "misses": 3,
+   "evicted": [
+    "B"
+   ],
+   "leastToMostRecent": [
+    "A",
+    "C"
+   ],
+   "id": "lru-02"
+  },
+  {
+   "hits": 1,
+   "misses": 4,
+   "evicted": [
+    "B"
+   ],
+   "leastToMostRecent": [
+    "C",
+    "A",
+    "D"
+   ],
+   "id": "lru-03"
+  },
+  {
+   "hits": 3,
+   "misses": 4,
+   "evicted": [
+    "A"
+   ],
+   "leastToMostRecent": [
+    "B",
+    "C",
+    "D"
+   ],
+   "id": "lru-04"
+  },
+  {
+   "hits": 1,
+   "misses": 2,
+   "evicted": [
+    "A"
+   ],
+   "leastToMostRecent": [
+    "B"
+   ],
+   "id": "lru-05"
+  },
+  {
+   "hits": 0,
+   "misses": 8,
+   "evicted": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "leastToMostRecent": [
+    "B",
+    "C",
+    "D"
+   ],
+   "id": "lru-06"
+  },
+  {
+   "hits": 1,
+   "misses": 5,
+   "evicted": [
+    "D"
+   ],
+   "leastToMostRecent": [
+    "C",
+    "A",
+    "B",
+    "F"
+   ],
+   "id": "lru-07"
+  },
+  {
+   "hits": 3,
+   "misses": 6,
+   "evicted": [
+    "F",
+    "A"
+   ],
+   "leastToMostRecent": [
+    "C",
+    "B",
+    "F",
+    "D"
+   ],
+   "id": "lru-08"
+  },
+  {
+   "hits": 5,
+   "misses": 5,
+   "evicted": [
+    "A"
+   ],
+   "leastToMostRecent": [
+    "B",
+    "C",
+    "F",
+    "E"
+   ],
+   "id": "lru-09"
+  },
+  {
+   "hits": 3,
+   "misses": 3,
+   "evicted": [],
+   "leastToMostRecent": [
+    "A",
+    "D",
+    "C"
+   ],
+   "id": "lru-10"
+  },
+  {
+   "hits": 1,
+   "misses": 5,
+   "evicted": [
+    "B",
+    "C"
+   ],
+   "leastToMostRecent": [
+    "A",
+    "E",
+    "B"
+   ],
+   "id": "lru-11"
+  },
+  {
+   "hits": 3,
+   "misses": 5,
+   "evicted": [
+    "D"
+   ],
+   "leastToMostRecent": [
+    "B",
+    "F",
+    "E",
+    "A"
+   ],
+   "id": "lru-12"
+  }
+ ]
+}

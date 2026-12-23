@@ -31,17 +31,16 @@ const cmp = (a, b) => {
 };
 const ceil = (a) => fraction(a.n / a.d + (a.n > 0n && a.n % a.d ? 1n : 0n), 1n);
 
-// Plain decimal notation: exact if it ends within `limit` places, else cut to 12 places
+// Plain decimal notation: exact if it ends, however long, else cut to 12 places
 // ('half' rounds half up, 'down' and 'up' round toward the named side).
-export function dec(value, mode = 'half', limit = 30) {
+export function dec(value, mode = 'half') {
   const { n, d } = num(value);
   let rest = d;
   let twos = 0;
   let fives = 0;
   for (; rest % 2n === 0n; twos++) rest /= 2n;
   for (; rest % 5n === 0n; fives++) rest /= 5n;
-  const length = Math.max(twos, fives);
-  const k = rest === 1n && length <= limit ? length : 12;
+  const k = rest === 1n ? Math.max(twos, fives) : 12;
   const scaled = (n < 0n ? -n : n) * 10n ** BigInt(k);
   const over = scaled % d;
   const bump = mode === 'half' ? over * 2n >= d : over !== 0n && (mode === 'up') === n > 0n;
@@ -63,7 +62,8 @@ const check = (id, actual, op, limit, rule) => ({
 // K8: a stage is up if at least one of its independent copies is up.
 const stage = (availability, copies) => sub(1, pow(sub(1, availability), copies));
 
-function base({ requestsPerSecond: rps, app, db, cache, targets }, build) {
+function base({ requestsPerSecond: rps, app, db, cache, targets }, { appServers = 0, dbNodes = 0, cache: cached }) {
+  const build = { appServers, dbNodes, cache: cached };
   const hit = build.cache ? num(cache.hitRatio) : num(0);
   const miss = sub(1, hit);
   const dbRead = mul(rps, miss); // K9
@@ -96,8 +96,261 @@ function base({ requestsPerSecond: rps, app, db, cache, targets }, build) {
   };
 }
 
-// One entry per scenario.model: (scenario, build) => { values, checks }, all numbers still exact.
-const KINDS = { base };
+const max = (a, b) => num(cmp(a, b) >= 0 ? a : b);
+const on = (toggle) => (toggle ? 1 : 0);
+// Each line is [count, part]; a toggle counts once when on.
+const total = (...lines) => lines.reduce((sum, [count, part]) => add(sum, mul(count, part.unitCost)), num(0));
+const budget = (cost, targets) => check('budget', cost, '<=', targets.budget, 'K1319');
+
+function fleet({ requestsPerSecond: rps, small: s, large: l, targets }, { small = 0, large = 0 }) {
+  const capacityRps = add(mul(small, s.capacityRps), mul(large, l.capacityRps));
+  const biggest = [[small, s], [large, l]]
+    .filter(([count]) => count > 0)
+    .reduce((top, [, part]) => max(top, part.capacityRps), num(0));
+  const afterLossRps = sub(capacityRps, biggest);
+  const cost = total([small, s], [large, l]);
+  return {
+    values: { capacityRps, afterLossRps, cost },
+    checks: [
+      check('capacity', capacityRps, '>=', rps, 'K10'),
+      check('oneDown', afterLossRps, '>=', rps, 'K1301'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function pool({ requestsPerSecond: rps, app, holdMs, spareShare, db, targets }, { appServers = 0, poolSize = 0 }) {
+  const connectionsNeeded = ceil(mul(div(mul(rps, holdMs), 1000), add(1, spareShare)));
+  const openConnections = mul(appServers, poolSize);
+  const appCapacityRps = mul(appServers, app.capacityRps);
+  const cost = total([appServers, app]);
+  return {
+    values: { connectionsNeeded, openConnections, appCapacityRps, cost },
+    checks: [
+      check('capacity', appCapacityRps, '>=', rps, 'K10'),
+      check('enough', openConnections, '>=', connectionsNeeded, 'K1302'),
+      check('dbLimit', openConnections, '<=', db.maxConnections, 'K1303'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function shards({ ordinaryRps, hot, shard, readMs, gatherMs, targets }, { shards: count = 0, hotParts = 0 }) {
+  const partsOnOne = ceil(div(hotParts, count));
+  const perPart = add(div(hot.writesPerSecond, hotParts), hot.readsPerSecond);
+  const hottestShardRps = add(div(ordinaryRps, count), mul(partsOnOne, perPart));
+  const hotReadMs = add(readMs, mul(sub(hotParts, 1), gatherMs));
+  const cost = total([count, shard]);
+  return {
+    values: { hottestShardRps, hotReadMs, cost },
+    checks: [
+      check('shardLoad', hottestShardRps, '<=', shard.capacityRps, 'K1305'),
+      check('latency', hotReadMs, '<=', targets.hotReadMs, 'K1305'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function burst({ normalRps, burstRps, burstSeconds, worker, queue, targets }, { workers = 0, queueBlocks = 0 }) {
+  const workRps = mul(workers, worker.rps);
+  const backlog = max(0, mul(sub(burstRps, workRps), burstSeconds));
+  const queueHolds = mul(queueBlocks, queue.blockSize);
+  let drainSeconds = num(0);
+  if (cmp(backlog, 0) > 0) drainSeconds = cmp(workRps, normalRps) > 0 ? div(backlog, sub(workRps, normalRps)) : 'never';
+  const cost = total([workers, worker], [queueBlocks, queue]);
+  return {
+    values: { workRps, backlog, queueHolds, drainSeconds, cost },
+    checks: [
+      check('keepsUp', workRps, '>=', normalRps, 'K10'),
+      check('queueFits', backlog, '<=', queueHolds, 'K1306'),
+      drainSeconds === 'never'
+        ? { id: 'drain', ok: false, actual: 'never', limit: num(targets.drainSeconds), op: '<=', rule: 'K1307' }
+        : check('drain', drainSeconds, '<=', targets.drainSeconds, 'K1307'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function zones({ requestsPerSecond: rps, app, db, zone, targets }, { zones: count = 0, appServers = 0, dbCopies = 0 }) {
+  const left = (copies) => sub(copies, ceil(div(copies, count)));
+  const appLeft = left(appServers);
+  const dbLeft = left(dbCopies);
+  const appLeftRps = mul(appLeft, app.capacityRps);
+  const dbLeftRps = mul(dbLeft, db.capacityRps);
+  const cost = total([count, zone], [appServers, app], [dbCopies, db]);
+  return {
+    values: { appLeft, dbLeft, appLeftRps, dbLeftRps, cost },
+    checks: [
+      check('appZoneDown', appLeftRps, '>=', rps, 'K1308'),
+      check('dbZoneDown', dbLeftRps, '>=', rps, 'K1308'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function shortener(S, { appServers = 0, dbCopies = 0, cache: cached }) {
+  const { readsPerSecond: reads, writesPerSecond: writes, app, db, cache, targets } = S;
+  const hit = num(cached ? cache.hitRatio : 0);
+  const miss = sub(1, hit);
+  const dbReadRps = mul(reads, miss);
+  const dbNodeRps = add(writes, dbCopies > 0 ? div(dbReadRps, dbCopies) : dbReadRps);
+  const redirectMs = add(app.latencyMs, add(mul(hit, cache.latencyMs), mul(miss, db.latencyMs)));
+  const cost = total([appServers, app], [dbCopies, db], [on(cached), cache]);
+  const dbLoad = check('dbLoad', dbNodeRps, '<=', db.capacityRps, 'K1304');
+  return {
+    values: { dbReadRps, dbNodeRps, redirectMs, cost },
+    checks: [
+      check('appCapacity', mul(appServers, app.capacityRps), '>=', add(reads, writes), 'K10'),
+      { ...dbLoad, ok: dbLoad.ok && dbCopies > 0 },
+      check('latency', redirectMs, '<=', targets.redirectMs, 'K11'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function limiter(S, { servers = 0, storeNodes = 0, batch = 0 }) {
+  const { requestsPerSecond: rps, limiter: server, store, targets } = S;
+  const storeRps = div(rps, batch);
+  const overshoot = mul(servers, sub(batch, 1));
+  const addedMs = add(server.latencyMs, div(store.latencyMs, batch));
+  const cost = total([servers, server], [storeNodes, store]);
+  return {
+    values: { storeRps, overshoot, addedMs, cost },
+    checks: [
+      check('serverCapacity', mul(servers, server.capacityRps), '>=', rps, 'K10'),
+      check('storeCapacity', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K10'),
+      check('latency', addedMs, '<=', targets.addedMs, 'K1309'),
+      check('overshoot', overshoot, '<=', targets.overshoot, 'K1309'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function feed(S, { workers = 0, storeNodes = 0, mergeStars }) {
+  const { ordinary, star, feedReadsPerSecond: reads, starsFollowed, worker, store, readMs, mergeMs, targets } = S;
+  const starWrites = mergeStars ? 0 : mul(star.postsPerSecond, star.followers);
+  const feedWritesPerSecond = add(mul(ordinary.postsPerSecond, ordinary.followers), starWrites);
+  const storeRps = add(feedWritesPerSecond, mul(reads, add(1, mergeStars ? starsFollowed : 0)));
+  const feedMs = add(readMs, mergeStars ? mergeMs : 0);
+  const cost = total([workers, worker], [storeNodes, store]);
+  return {
+    values: { feedWritesPerSecond, storeRps, feedMs, cost },
+    checks: [
+      check('workers', mul(workers, worker.writesPerSecond), '>=', feedWritesPerSecond, 'K1310'),
+      check('store', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K10'),
+      check('latency', feedMs, '<=', targets.feedMs, 'K1318'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function chat(S, { gateways = 0, partitions = 0, workers = 0, storeNodes = 0 }) {
+  const { connections, messagesPerSecond: messages, gateway, partition, worker, store, targets } = S;
+  const deliveryRps = mul(workers, worker.messagesPerSecond);
+  const heldMessages = mul(mul(messages, S.offlineShare), S.keepSeconds);
+  const cost = total([gateways, gateway], [partitions, partition], [workers, worker], [storeNodes, store]);
+  return {
+    values: { deliveryRps, heldMessages, cost },
+    checks: [
+      check('connections', mul(gateways, gateway.connections), '>=', connections, 'K1312'),
+      check('delivery', deliveryRps, '>=', messages, 'K10'),
+      check('ordered', workers, '<=', partitions, 'K1311'),
+      check('offline', mul(storeNodes, store.messages), '>=', heldMessages, 'K1312'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function notify(S, { workers = 0, recordNodes = 0 }) {
+  const { eventsPerSecond, receivers, repeatShare, sendMs, checkMs, worker, record, targets } = S;
+  const checked = recordNodes > 0;
+  const noticesPerSecond = mul(eventsPerSecond, receivers);
+  const attemptsPerSecond = mul(noticesPerSecond, add(1, repeatShare));
+  const workMs = checked
+    ? add(mul(attemptsPerSecond, checkMs), mul(noticesPerSecond, sendMs))
+    : mul(attemptsPerSecond, sendMs);
+  const workerMs = mul(mul(workers, worker.slots), 1000);
+  const repeatsPerSecond = checked ? num(0) : mul(noticesPerSecond, repeatShare);
+  const cost = total([workers, worker], [recordNodes, record]);
+  return {
+    values: { noticesPerSecond, attemptsPerSecond, workMs, workerMs, repeatsPerSecond, cost },
+    checks: [
+      check('workers', workerMs, '>=', workMs, 'K1310'),
+      checked
+        ? check('record', mul(recordNodes, record.capacityRps), '>=', attemptsPerSecond, 'K10')
+        : check('record', 0, '>=', 0, 'K10'),
+      check('repeats', repeatsPerSecond, '<=', targets.repeatsPerSecond, 'K1313'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function files(S, { copies = 0, originServers = 0, edge: edged }) {
+  const { storedTB, copyLoss, storage, downloadGbps, origin, edge, targets } = S;
+  const hit = num(edged ? edge.hitRatio : 0);
+  const miss = sub(1, hit);
+  const totalTB = mul(storedTB, copies);
+  const keepChance = sub(1, pow(copyLoss, copies));
+  const originGbps = mul(downloadGbps, miss);
+  const readMs = add(mul(hit, edge.latencyMs), mul(miss, origin.latencyMs));
+  const cost = total([totalTB, storage], [originServers, origin], [on(edged), edge]);
+  return {
+    values: { totalTB, keepChance, originGbps, readMs, cost },
+    checks: [
+      check('keep', keepChance, '>=', targets.keepChance, 'K1314'),
+      check('origin', mul(originServers, origin.gbps), '>=', originGbps, 'K1315'),
+      check('latency', readMs, '<=', targets.readMs, 'K1316'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function complete(S, { shards: count = 0, copies = 0, cache: cached }) {
+  const { searchesPerSecond, keystrokes, indexGB, appMs, node, cache, targets } = S;
+  const hit = num(cached ? cache.hitRatio : 0);
+  const miss = sub(1, hit);
+  const requestsPerSecond = mul(searchesPerSecond, keystrokes);
+  const indexRps = mul(requestsPerSecond, miss);
+  const shardGB = div(indexGB, count);
+  const nodeRps = div(indexRps, mul(count, copies));
+  const answerMs = add(appMs, add(mul(hit, cache.latencyMs), mul(miss, node.latencyMs)));
+  const availability = pow(stage(node.availability, copies), count);
+  const cost = total([mul(count, copies), node], [on(cached), cache]);
+  return {
+    values: { requestsPerSecond, indexRps, shardGB, nodeRps, answerMs, availability, cost },
+    checks: [
+      check('memory', shardGB, '<=', node.memoryGB, 'K1312'),
+      check('load', nodeRps, '<=', node.capacityRps, 'K1317'),
+      check('latency', answerMs, '<=', targets.answerMs, 'K11'),
+      check('availability', availability, '>=', targets.availability, 'K1320'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function video(S, { edgeSites = 0, shield: shielded, originServers = 0 }) {
+  const { viewers, bitrateMbps, edge, shield, origin, targets } = S;
+  const hit = num(edgeSites > 0 ? edge.hitRatio : 0);
+  const middle = num(shielded ? shield.hitRatio : 0);
+  const demandGbps = div(mul(viewers, bitrateMbps), 1000);
+  const originGbps = mul(mul(demandGbps, sub(1, hit)), sub(1, middle));
+  const missMs = add(mul(middle, shield.latencyMs), mul(sub(1, middle), origin.latencyMs));
+  const segmentMs = add(mul(hit, edge.latencyMs), mul(sub(1, hit), missMs));
+  const cost = total([edgeSites, edge], [on(shielded), shield], [originServers, origin]);
+  return {
+    values: { demandGbps, originGbps, segmentMs, cost },
+    checks: [
+      check('edge', mul(edgeSites, edge.gbps), '>=', demandGbps, 'K1315'),
+      check('origin', mul(originServers, origin.gbps), '>=', originGbps, 'K1315'),
+      check('latency', segmentMs, '<=', targets.segmentMs, 'K1316'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+// One entry per scenario.model: (scenario, build) => { values, checks }, all numbers still exact
+// (except the string "never" for a backlog that never drains).
+const KINDS = { base, fleet, pool, shards, burst, zones, shortener, limiter, feed, chat, notify, files, complete, video };
 
 const kindOf = (c) => c.scenario.model ?? 'base';
 
@@ -109,12 +362,13 @@ function run(c, build) {
 
 export function report(c, build = c.build) {
   const { values, checks } = run(c, build);
+  const text = (value, mode) => (value === 'never' ? value : dec(value, mode));
   return {
-    values: Object.fromEntries(Object.entries(values).map(([name, value]) => [name, dec(value)])),
+    values: Object.fromEntries(Object.entries(values).map(([name, value]) => [name, text(value)])),
     // A rounded `actual` leans away from the limit, so a failed check never reads as met.
     checks: checks.map((one) => ({
       ...one,
-      actual: dec(one.actual, one.op === '>=' ? 'down' : 'up'),
+      actual: text(one.actual, one.op === '>=' ? 'down' : 'up'),
       limit: dec(one.limit),
     })),
     pass: checks.every((one) => one.ok),
@@ -126,22 +380,49 @@ export function solve(c) {
   const ok = Object.fromEntries(checks.map((one) => [one.id, one.ok]));
   const pass = checks.every((one) => one.ok);
   if (kindOf(c) !== 'base') return { values: report(c).values, checks: ok, pass };
-  // The base gold keys keep integers and are exact beyond 30 places.
-  const exact = (value) => dec(value, 'half', Infinity);
-  const whole = (value) => (value.d === 1n ? Number(value.n) : exact(value));
+  // The base gold keys keep integers.
+  const whole = (value) => (value.d === 1n ? Number(value.n) : dec(value));
   return {
-    dbReadRps: exact(values.dbReadRps),
+    dbReadRps: dec(values.dbReadRps),
     appServersNeeded: whole(values.appServersNeeded),
     dbNodesNeeded: whole(values.dbNodesNeeded),
     capacityOk: ok.appCapacity && ok.dbCapacity,
-    meanLatencyMs: exact(values.meanLatencyMs),
+    meanLatencyMs: dec(values.meanLatencyMs),
     latencyOk: ok.latency,
     cost: whole(values.cost),
     budgetOk: ok.budget,
-    availability: exact(values.availability),
+    availability: dec(values.availability),
     availabilityOk: ok.availability,
     pass,
   };
+}
+
+// The first build inside `ranges` that passes, or null.
+// ranges: { field: [min, max, step] } for a count, { field: [false, true] } for a toggle.
+export function findPass(c, ranges) {
+  const fields = Object.entries(ranges).map(([field, range]) => {
+    if (typeof range[0] === 'boolean') return [field, range];
+    const [min, top, step = 1] = range;
+    return [field, Array.from({ length: Math.floor((top - min) / step) + 1 }, (_, i) => min + i * step)];
+  });
+  // Fields not chosen yet stay at their lowest value.
+  const build = Object.fromEntries(fields.map(([field, values]) => [field, values[0]]));
+  const search = (at) => {
+    const [field, values] = fields[at];
+    for (const value of values) {
+      build[field] = value;
+      const { checks } = run(c, build);
+      // Cost never falls as a part grows (unit costs are 0 or more), so higher values are over budget too.
+      if (!checks.find((one) => one.id === 'budget').ok) break;
+      if (at + 1 < fields.length) {
+        const found = search(at + 1);
+        if (found) return found;
+      } else if (checks.every((one) => one.ok)) return { ...build };
+    }
+    build[field] = values[0];
+    return null;
+  };
+  return search(0);
 }
 
 export function judge(c, answer) {
