@@ -38,6 +38,11 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: hook diagnosis corrected: the fractional timeout comes from `claude-runtime.cjs` (`timeLeft`, line 608, with `performance.timeOrigin` at line 1452), not `central-hook.cjs` line 633. Reproduced in Node (`ERR_OUT_OF_RANGE`). Not edited; waits for the owner's confirmation of the corrected file.
 - 2026-12-23: lead D will not start the cause steps on an approval relayed by the dispatcher; it waits for the owner's answer in its own session.
 - 2026-12-23, 20:01 Cairo: all four leads stopped on the 5-hour usage limit (reset 20:00). Resume message sent to each lead after the reset. Usage to that point (`owf.py usage`): 4 lead sessions, 80 workers, 110.5M lead tokens, 127.0M worker tokens, 92.9% cached re-reads, $120 at API prices (a-shell $28, b-board $23, c-sim $23, d-content $45). Lead average context 233k to 277k.
+- 2026-12-23: merged `lead/a-shell` `aceb47f` (how-to-play screen, second-batch picture places, network-complete card) and `lead/d-content` `b1ff2b7` (cards on lines 1 to 3 no longer give answers away). Build tool exit 0 both times: 48 stations, 55 families, 135 rules; output at `e392498`.
+- 2026-12-23, hook fix, owner's word "عدّله": `~/.codex/hooks/claude-runtime.cjs` line 608 now returns `Math.min(limit, Math.floor(left))`. Checks: `node --check` pass; `RTK_DISABLED=1 node --test claude-runtime-*.test.cjs` 66 of 66 pass. New SHA-256 `cd66df169ec8ed5a0c3cddac1f55a209e02ccae1521adac072363cb9261152fc`. `core-baseline.json` lists this file and was not updated: that and the approval record in `~/.claude/harness/approvals/` are the owner's.
+- 2026-12-23: merged `lead/b-board` `7d2db91` (replay after Run, `mark` first). Build tool exit 0; `main` at `fbf09b4` with amendment 6 (lines 11 and 12 to lead C, `data-ga-action` on every control, `replay` view field required with the export). Open: `lru-evict` `view` lacks its `replay` field, so the L04-S05 replay throws until lead D's next merge.
+- 2026-12-23, dispatcher's call: the style gate opens after lead B's layout job (`docs/briefs/b-w14.md`, lead A's five screen findings) is on `main`.
+- 2026-12-23: lead D started the 27 cause steps (plan in `docs/plan-d.md` section 8); it no longer waits on the owner. No hook timeout error reported since the fix.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -82,6 +87,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Leads A, B, C, D: contract section 4 gives one answer per template while gold keys hold several facts, and `build` has many right answers. Settled in amendment 2.
 - Lead A: `generate(seed)` could not be told the step's tag. Settled in amendment 2.
 - Lead D: K1 to K4 don't say what a write-through read does on a miss; no gold case has one.
+- Lead C: K7 has `boundary: "exact"`, which holds only when parts fail independently; K11 leaves out the cache lookup time on a miss. Gold text kept during the run; cards and rulings state the condition. Fix in the package after the run.
 - Package: the image table in `visual-assets-prompt.md` has columns File and Shape, not File and Size, so `owf.py assets-scan` and `assets-convert` can't read it. Images were checked by hand (names and ratios all match) and converted with `cwebp`.
 
 ## Next
