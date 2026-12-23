@@ -1,0 +1,54 @@
+{
+ "id": "L04-S02",
+ "card": {
+  "points": [
+   "Cache-aside lets an app answer repeat reads without asking the database every time.",
+   "Every read looks in the cache first.",
+   "Found, a hit: the app returns the item and leaves the database alone.",
+   "Not found, a miss: the app reads the database, puts the item in the cache, then returns it.",
+   "A miss is not finished when the database answers. Think about what the next read should find."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "app",
+     "piece": "service",
+     "label": "App"
+    },
+    {
+     "id": "cache",
+     "piece": "cache",
+     "label": "Cache"
+    },
+    {
+     "id": "db",
+     "piece": "database",
+     "label": "Database"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "cache",
+     "label": "look, then fill"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "on a miss"
+    }
+   ]
+  },
+  "rules": [
+   "K1",
+   "K2"
+  ]
+ },
+ "steps": [
+  {
+   "family": "cache-aside",
+   "tag": "cache-aside",
+   "required": true
+  }
+ ]
+}
