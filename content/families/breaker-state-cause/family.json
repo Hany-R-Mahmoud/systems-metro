@@ -10,6 +10,7 @@
    { "label": "Opens", "value": "on the failure that hits limit" },
    { "label": "Good calls", "value": "do not lower the count" },
    { "label": "Each run", "value": "starts closed, count 0" },
+   { "label": "Blip", "value": "a brief fault that soon passes" },
    { "label": "Outage goal", "value": "open by failure {$.goal.openBy} at latest" }
   ],
   "strips": [
