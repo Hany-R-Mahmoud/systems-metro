@@ -1,0 +1,53 @@
+# Systems Metro — dispatcher progress
+
+Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/library/collections/system-design-metro-game`
+
+## Tasks
+- [x] Dispatcher: folder, Game-Anything install, contract commit, four worktrees
+- [ ] Four leads started
+- [ ] A0 to A3
+- [ ] B1 to B3
+- [ ] C1 to C3
+- [ ] D1
+- [ ] Line 4 slice on `main`; the owner plays it
+- [ ] D2 to D5, shared among the leads as engines finish
+- [ ] Fact review and originality review for every line
+- [ ] One full verification on `main`, one fix round per failure group
+- [ ] OWNER GATE 4 on the whole game; one fix round; report
+
+## Phase notes
+- 2026-12-23: folder prepared from the package (15 data files). Game-Anything 0.1.1 installed at `7c16186727f937c0a5867d16f800a1b27e39d1a5`; `npx ga doctor`: headless runtime PASS, Playwright Chromium present. Images: 0 of 19.
+- 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
+
+## Leads
+
+| Lead | Worktree | Branch | Progress file |
+|---|---|---|---|
+| A, Shell | `.worktrees/a-shell` | `lead/a-shell` | `docs/progress-a.md` |
+| B, Board | `.worktrees/b-board` | `lead/b-board` | `docs/progress-b.md` |
+| C, Simulator | `.worktrees/c-sim` | `lead/c-sim` | `docs/progress-c.md` |
+| D, Content | `.worktrees/d-content` | `lead/d-content` | `docs/progress-d.md` |
+
+## Merges
+
+| Date | Branch | Commit | Note |
+|---|---|---|---|
+
+## Executor notes
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
+Database: none
+Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
+- Team shape differs from the workflow's one lead per product: four leads, one per area, as `main-prompt.md` section 2 and `data/contract.md` say. Amendments: `docs/contract-amendments.md`.
+- The dispatcher session runs on Fable 5.2 at effort high; leads are started on Opus 5.6.
+
+## Appendix D — Deferred blockers
+
+| # | Blocker | Evidence | Unlock |
+|---|---|---|---|
+| D-1 | 19 owner images missing | `assets/` absent | The owner generates them from `visual-assets-prompt.md` |
+
+## Prompt findings
+
+## Next
+- Wait for lead notes. Merge on `MERGE READY`. Forward owner gate verdicts to lead A.
+- After the first hour: `owf.py usage` on the build folder, numbers to the owner.

@@ -1,0 +1,9 @@
+node_modules
+.ga-tmp
+.agents
+.claude
+.codebuddy
+.logs
+.worktrees
+systems-metro/qa/shots/
+.DS_Store

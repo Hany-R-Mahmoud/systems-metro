@@ -1,0 +1,225 @@
+{
+ "family": "lru-evict",
+ "replay": "Vary the capacity (1 to 4) and a sequence of 3 to 10 key accesses.",
+ "cases": [
+  {
+   "id": "lru-01",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 2,
+   "accesses": [
+    "A",
+    "B",
+    "C"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-02",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 2,
+   "accesses": [
+    "A",
+    "B",
+    "A",
+    "C"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-03",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 3,
+   "accesses": [
+    "A",
+    "B",
+    "C",
+    "A",
+    "D"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-04",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 3,
+   "accesses": [
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-05",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 1,
+   "accesses": [
+    "A",
+    "A",
+    "B"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-06",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 3,
+   "accesses": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-07",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 4,
+   "accesses": [
+    "D",
+    "C",
+    "A",
+    "A",
+    "B",
+    "F"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-08",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 4,
+   "accesses": [
+    "F",
+    "C",
+    "C",
+    "A",
+    "C",
+    "D",
+    "B",
+    "F",
+    "D"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-09",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 4,
+   "accesses": [
+    "F",
+    "A",
+    "B",
+    "E",
+    "E",
+    "F",
+    "F",
+    "C",
+    "F",
+    "E"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-10",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 4,
+   "accesses": [
+    "D",
+    "C",
+    "A",
+    "C",
+    "D",
+    "C"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-11",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 3,
+   "accesses": [
+    "B",
+    "C",
+    "A",
+    "A",
+    "E",
+    "B"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  },
+  {
+   "id": "lru-12",
+   "tag": "lru-evict",
+   "rules": [
+    "K6"
+   ],
+   "ask": "Which keys leave the cache, in what order, and which keys remain?",
+   "capacity": 4,
+   "accesses": [
+    "D",
+    "B",
+    "E",
+    "E",
+    "F",
+    "F",
+    "E",
+    "A"
+   ],
+   "note": "Each access reads the key; on a miss the key is loaded into the cache."
+  }
+ ]
+}
