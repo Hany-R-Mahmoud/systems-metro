@@ -1,0 +1,16 @@
+{
+  "family": "sort-two",
+  "template": "sort",
+  "view": {
+    "bins": [{ "id": "safe", "label": "Safe to repeat", "piece": "cache" }, { "id": "unsafe", "label": "Not safe", "piece": "database" }],
+    "items": [
+      { "id": "get", "label": "Read a page", "piece": "client" },
+      { "id": "post", "label": "Place an order", "piece": "service" },
+      { "id": "put", "label": "Set a name", "piece": "service" },
+      { "id": "add", "label": "Add one like", "piece": "database" }
+    ],
+    "expect": "$solved.bins"
+  },
+  "cases": [{ "id": "retry", "ask": "A reply was lost. Sort each request by whether it can be sent again." }],
+  "expected": [{ "id": "retry", "bins": { "get": "safe", "post": "unsafe", "put": "safe", "add": "unsafe" } }]
+}
