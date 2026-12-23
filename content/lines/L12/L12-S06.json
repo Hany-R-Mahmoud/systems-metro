@@ -1,0 +1,84 @@
+{
+  "id": "L12-S06",
+  "card": {
+    "points": [
+      "CQRS uses one model for changing data and another for reading it, so each can be shaped for its job.",
+      "A command asks for a change. A query returns data and changes nothing.",
+      "The write model checks the business rules before it saves a change.",
+      "The read model serves data already shaped for the screens that ask for it.",
+      "The two can use separate stores. The read store then catches up after a change, so for a while it is out of date."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "user",
+          "piece": "client",
+          "label": "User"
+        },
+        {
+          "id": "write",
+          "piece": "service",
+          "label": "Write model"
+        },
+        {
+          "id": "read",
+          "piece": "service",
+          "label": "Read model"
+        },
+        {
+          "id": "write-db",
+          "piece": "database",
+          "label": "Write store"
+        },
+        {
+          "id": "read-db",
+          "piece": "database",
+          "label": "Read store"
+        }
+      ],
+      "links": [
+        {
+          "from": "user",
+          "to": "write",
+          "label": "command"
+        },
+        {
+          "from": "user",
+          "to": "read",
+          "label": "query"
+        },
+        {
+          "from": "write",
+          "to": "write-db"
+        },
+        {
+          "from": "read",
+          "to": "read-db"
+        },
+        {
+          "from": "write-db",
+          "to": "read-db",
+          "label": "updates",
+          "dashed": true
+        }
+      ]
+    },
+    "rules": [
+      "K1220",
+      "K1221",
+      "K1222"
+    ]
+  },
+  "steps": [
+    {
+      "family": "cqrs-route",
+      "tag": "cqrs-route",
+      "required": true
+    },
+    {
+      "family": "read-lag",
+      "tag": "read-lag",
+      "required": true
+    }
+  ]
+}

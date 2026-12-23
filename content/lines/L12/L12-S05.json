@@ -1,0 +1,89 @@
+{
+  "id": "L12-S05",
+  "card": {
+    "points": [
+      "Events let one service announce that something happened without knowing who cares about it.",
+      "The publisher sends the event to a topic. Every subscription on the topic gets its own copy.",
+      "A subscription can have a filter, and then only matching events go into it.",
+      "Instances that share one subscription split the work: each event goes to only one of them.",
+      "A copy for a subscriber that is down stays waiting. The publisher and the other subscribers carry on."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "pub",
+          "piece": "service",
+          "label": "Orders"
+        },
+        {
+          "id": "topic",
+          "piece": "queue",
+          "label": "Topic"
+        },
+        {
+          "id": "q-mail",
+          "piece": "queue",
+          "label": "Mail sub"
+        },
+        {
+          "id": "q-stock",
+          "piece": "queue",
+          "label": "Stock sub"
+        },
+        {
+          "id": "mail",
+          "piece": "worker",
+          "label": "Mail"
+        },
+        {
+          "id": "stock",
+          "piece": "worker",
+          "label": "Stock"
+        }
+      ],
+      "links": [
+        {
+          "from": "pub",
+          "to": "topic",
+          "label": "event",
+          "dashed": true
+        },
+        {
+          "from": "topic",
+          "to": "q-mail",
+          "label": "copy",
+          "dashed": true
+        },
+        {
+          "from": "topic",
+          "to": "q-stock",
+          "label": "copy",
+          "dashed": true
+        },
+        {
+          "from": "q-mail",
+          "to": "mail",
+          "dashed": true
+        },
+        {
+          "from": "q-stock",
+          "to": "stock",
+          "dashed": true
+        }
+      ]
+    },
+    "rules": [
+      "K1216",
+      "K1217",
+      "K1218",
+      "K1219"
+    ]
+  },
+  "steps": [
+    {
+      "family": "event-fanout",
+      "tag": "event-fanout",
+      "required": true
+    }
+  ]
+}

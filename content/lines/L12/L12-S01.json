@@ -1,0 +1,76 @@
+{
+  "id": "L12-S01",
+  "card": {
+    "points": [
+      "A monolith is one application shipped as one unit. Modules divide it inside, so one part can change with less risk to the rest.",
+      "Each module lists what other modules may call: its public interface. The rest of its code is its own business.",
+      "Each module also owns its data. Others ask the module for it and leave its tables alone.",
+      "Modules are not separate deployments. The whole application is still built and shipped together.",
+      "Parts of one application call each other directly. Split them into services and each call crosses a network that can be slow or fail."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "orders",
+          "piece": "service",
+          "label": "Orders"
+        },
+        {
+          "id": "billing",
+          "piece": "service",
+          "label": "Billing"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "One database"
+        }
+      ],
+      "links": [
+        {
+          "from": "orders",
+          "to": "billing",
+          "label": "public call"
+        },
+        {
+          "from": "orders",
+          "to": "db",
+          "label": "own tables"
+        },
+        {
+          "from": "billing",
+          "to": "db",
+          "label": "own tables"
+        }
+      ],
+      "zones": [
+        {
+          "id": "app",
+          "label": "One app",
+          "nodes": [
+            "orders",
+            "billing"
+          ]
+        }
+      ]
+    },
+    "rules": [
+      "K1201",
+      "K1202",
+      "K1203",
+      "K1204"
+    ]
+  },
+  "steps": [
+    {
+      "family": "boundary-breaks",
+      "tag": "boundary-breaks",
+      "required": true
+    },
+    {
+      "family": "release-unit",
+      "tag": "release-unit",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "L12-S08",
+  "card": {
+    "points": [
+      "With serverless functions you hand over code, and the platform runs the servers and adds copies as requests arrive.",
+      "Each running copy takes one request at a time. A free copy is reused. If none is free, a new one starts, which adds delay.",
+      "There is a limit on how many copies run at once. When it is used up, more requests are throttled.",
+      "You pay for each request, and for run time multiplied by the memory given to the function.",
+      "A copy is kept for a while and then shut down, so do not count on anything it holds."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "callers",
+          "piece": "client",
+          "label": "Callers"
+        },
+        {
+          "id": "platform",
+          "piece": "gateway",
+          "label": "Platform"
+        },
+        {
+          "id": "env-1",
+          "piece": "worker",
+          "label": "Copy 1"
+        },
+        {
+          "id": "env-2",
+          "piece": "worker",
+          "label": "Copy 2"
+        },
+        {
+          "id": "data",
+          "piece": "database",
+          "label": "Kept data"
+        }
+      ],
+      "links": [
+        {
+          "from": "callers",
+          "to": "platform",
+          "label": "requests"
+        },
+        {
+          "from": "platform",
+          "to": "env-1"
+        },
+        {
+          "from": "platform",
+          "to": "env-2"
+        },
+        {
+          "from": "env-1",
+          "to": "data"
+        },
+        {
+          "from": "env-2",
+          "to": "data"
+        }
+      ]
+    },
+    "rules": [
+      "K1227",
+      "K1228",
+      "K1229",
+      "K1230"
+    ]
+  },
+  "steps": [
+    {
+      "family": "warm-or-cold",
+      "tag": "warm-or-cold",
+      "required": true
+    },
+    {
+      "family": "function-bill",
+      "tag": "function-bill",
+      "required": true
+    }
+  ]
+}

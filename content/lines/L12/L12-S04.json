@@ -1,0 +1,74 @@
+{
+  "id": "L12-S04",
+  "card": {
+    "points": [
+      "Service discovery lets a caller use one fixed name while the instances behind it come and go.",
+      "The service keeps a list of the instances whose labels match its selector.",
+      "An instance that fails its readiness check is taken off that list.",
+      "Normally DNS turns the name into one virtual address, and traffic sent there is passed on to a listed instance.",
+      "A headless service has no virtual address. DNS gives the instances' own addresses and the caller picks one."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "piece": "client",
+          "label": "Caller"
+        },
+        {
+          "id": "dns",
+          "piece": "dns",
+          "label": "DNS"
+        },
+        {
+          "id": "svc",
+          "piece": "balancer",
+          "label": "Service IP"
+        },
+        {
+          "id": "pod-a",
+          "piece": "service",
+          "label": "Pod A"
+        },
+        {
+          "id": "pod-b",
+          "piece": "service",
+          "label": "Pod B"
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "dns",
+          "label": "name"
+        },
+        {
+          "from": "app",
+          "to": "svc",
+          "label": "request"
+        },
+        {
+          "from": "svc",
+          "to": "pod-a"
+        },
+        {
+          "from": "svc",
+          "to": "pod-b"
+        }
+      ]
+    },
+    "rules": [
+      "K1212",
+      "K1213",
+      "K1214",
+      "K1215"
+    ]
+  },
+  "steps": [
+    {
+      "family": "name-to-instance",
+      "tag": "name-to-instance",
+      "required": true
+    }
+  ]
+}
