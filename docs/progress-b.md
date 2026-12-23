@@ -79,6 +79,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - w27 (`docs/briefs/b-w27.md`): the player steps every picture, "See it again" from the ruling. Before the gate. MERGE READY names the actions `step`, `skip`, `next`, `replay` and the timing for leads A and C.
 - For lead D after our merge: `prefetch-window-cause` first frame `room: limit`; `page-next-cause` `view.replay.out: "Not on page 2"`; `ring-place-cause` a first frame with `token`, `links`, `drop`, `badges` (see section 8 of `docs/template-views.md`).
 - After the gate, in `mark` (L07-S05): a view field `total`, the most marks in all trays together; each tray's counter then reads "0 of 2 in all", and at the limit every tray is full. Needs `mark/index.js`, `check-view.mjs`, `docs/template-views.md`. Lead D then replaces the two `max` of `offset-resume-cause` by `"total": "$.limits.saves"`.
+- After the gate: the label search in `board/layout.js` takes 211 ms for the diagram of L02-S06 at 1000x420 (next slowest 25 ms, median 0.4 ms); bring it under 50 ms.
+- A worker's run of `trace` and `connect` sat idle for 16 minutes once (night of 23 to 24 December), passed on rerun; cause not found, perhaps the process limit reached at 00:04:50. Watch for it in the full rerun.
 - After the gate: the 10 small points of lines 2 to 8 and the 9 of lines 9 and 10 in `docs/worker-notes/c-cause-play.md` (lead B's tables).
 - Full rerun only with a load average under 20 (`uptime`): lead D's check timed out once under load.
 - Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
