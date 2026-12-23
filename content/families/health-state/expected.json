@@ -1,0 +1,157 @@
+{
+ "family": "health-state",
+ "answers": [
+  {
+   "id": "health-state-01",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "comes-back",
+    "stays-in"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-02-run-broken",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "comes-back"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-03-boundary",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "comes-back"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-04",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-05",
+   "answer": [
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "comes-back"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-06",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "stays-out",
+    "comes-back",
+    "stays-in",
+    "stays-in"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-07",
+   "answer": [
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "comes-back",
+    "stays-in",
+    "goes-out"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-08",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "stays-out"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  },
+  {
+   "id": "health-state-09",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out"
+   ],
+   "rules": [
+    "K315",
+    "K316"
+   ]
+  }
+ ]
+}

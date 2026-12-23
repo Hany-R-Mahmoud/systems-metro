@@ -1,0 +1,92 @@
+{
+ "family": "weight-share",
+ "answers": [
+  {
+   "id": "weight-share-01",
+   "answer": {
+    "A": 10,
+    "B": 2,
+    "C": 2
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-02",
+   "answer": {
+    "A": 15,
+    "B": 10,
+    "C": 0
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-03",
+   "answer": {
+    "A": 15,
+    "B": 5
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-04",
+   "answer": {
+    "A": 10,
+    "B": 15,
+    "C": 25
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-05",
+   "answer": {
+    "A": 16,
+    "B": 0,
+    "C": 4,
+    "D": 12
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-06",
+   "answer": {
+    "A": 15,
+    "B": 15,
+    "C": 6
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-07",
+   "answer": {
+    "A": 12,
+    "B": 6,
+    "C": 3
+   },
+   "rules": [
+    "K305"
+   ]
+  },
+  {
+   "id": "weight-share-08",
+   "answer": {
+    "A": 9,
+    "B": 36
+   },
+   "rules": [
+    "K305"
+   ]
+  }
+ ]
+}

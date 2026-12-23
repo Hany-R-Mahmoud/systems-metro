@@ -1,0 +1,91 @@
+{
+ "samples": [
+  {
+   "case": "cdn-path-01",
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "user"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "cdn-path-03-boundary",
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "A",
+      "user"
+     ],
+     [
+      "user",
+      "A",
+      "origin",
+      "A",
+      "user"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "cdn-path-02",
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "C",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "cdn-path-05-private",
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "C",
+      "origin",
+      "C",
+      "user"
+     ],
+     [
+      "user",
+      "C",
+      "user"
+     ]
+    ]
+   },
+   "correct": false
+  }
+ ]
+}

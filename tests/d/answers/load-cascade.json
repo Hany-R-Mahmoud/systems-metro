@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "load-cascade-03", "answer": ["d", "b", "c"], "correct": true },
+  { "case": "load-cascade-02", "answer": [], "correct": true },
+  { "case": "load-cascade-03", "answer": ["b"], "correct": false },
+  { "case": "load-cascade-02", "answer": ["b"], "correct": false }
+ ]
+}

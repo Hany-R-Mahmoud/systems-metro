@@ -1,0 +1,40 @@
+{
+ "samples": [
+  {
+   "case": "health-route-01",
+   "answer": [
+    "client",
+    "lb",
+    "C"
+   ],
+   "correct": true
+  },
+  {
+   "case": "health-route-03-boundary-all-out",
+   "answer": [
+    "client",
+    "lb",
+    "B"
+   ],
+   "correct": true
+  },
+  {
+   "case": "health-route-02-idle-but-out",
+   "answer": [
+    "client",
+    "lb",
+    "A"
+   ],
+   "correct": false
+  },
+  {
+   "case": "health-route-01",
+   "answer": [
+    "client",
+    "lb",
+    "B"
+   ],
+   "correct": false
+  }
+ ]
+}
