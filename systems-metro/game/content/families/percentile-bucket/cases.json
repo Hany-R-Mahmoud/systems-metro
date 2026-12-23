@@ -1,0 +1,28 @@
+{
+ "family": "percentile-bucket",
+ "replay": "A seed varies the bands, their counts and the percentile.",
+ "cases": [
+  { "id": "percentile-bucket-01", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p95 value.", "percent": "95", "total": 1000,
+    "bands": [{ "id": "b1", "label": "≤100 ms", "count": 800 }, { "id": "b2", "label": "≤300 ms", "count": 120 }, { "id": "b3", "label": "≤1 s", "count": 60 }, { "id": "b4", "label": ">1 s", "count": 20 }] },
+  { "id": "percentile-bucket-02", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p99 value.", "percent": "99", "total": 1000,
+    "note": "Boundary: where a running total lands on the place that is looked for.",
+    "bands": [{ "id": "b1", "label": "≤100 ms", "count": 930 }, { "id": "b2", "label": "≤300 ms", "count": 40 }, { "id": "b3", "label": "≤1 s", "count": 20 }, { "id": "b4", "label": ">1 s", "count": 10 }] },
+  { "id": "percentile-bucket-03", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p99 value.", "percent": "99", "total": 1000,
+    "note": "Tempting mistake: going to the slow end for a high percentile.",
+    "bands": [{ "id": "b1", "label": "≤100 ms", "count": 990 }, { "id": "b2", "label": "≤300 ms", "count": 6 }, { "id": "b3", "label": "≤1 s", "count": 3 }, { "id": "b4", "label": ">1 s", "count": 1 }] },
+  { "id": "percentile-bucket-04", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p95 value.", "percent": "95", "total": 2000,
+    "note": "A running total that stops just short.",
+    "bands": [{ "id": "b1", "label": "≤50 ms", "count": 1500 }, { "id": "b2", "label": "≤200 ms", "count": 399 }, { "id": "b3", "label": "≤500 ms", "count": 61 }, { "id": "b4", "label": "≤2 s", "count": 30 }, { "id": "b5", "label": ">2 s", "count": 10 }] },
+  { "id": "percentile-bucket-05", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p95 value.", "percent": "95", "total": 1000,
+    "bands": [{ "id": "b1", "label": "≤100 ms", "count": 600 }, { "id": "b2", "label": "≤300 ms", "count": 350 }, { "id": "b3", "label": "≤1 s", "count": 30 }, { "id": "b4", "label": ">1 s", "count": 20 }] },
+  { "id": "percentile-bucket-06", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p99 value.", "percent": "99", "total": 2000,
+    "note": "A heavy slow end.",
+    "bands": [{ "id": "b1", "label": "≤100 ms", "count": 1200 }, { "id": "b2", "label": "≤300 ms", "count": 500 }, { "id": "b3", "label": "≤1 s", "count": 200 }, { "id": "b4", "label": ">1 s", "count": 100 }] },
+  { "id": "percentile-bucket-07", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p99 value.", "percent": "99", "total": 1000,
+    "note": "A thin slow end of two bands.",
+    "bands": [{ "id": "b1", "label": "≤200 ms", "count": 500 }, { "id": "b2", "label": "≤500 ms", "count": 300 }, { "id": "b3", "label": "≤1 s", "count": 195 }, { "id": "b4", "label": "≤3 s", "count": 4 }, { "id": "b5", "label": ">3 s", "count": 1 }] },
+  { "id": "percentile-bucket-08", "tag": "percentile-bucket", "rules": ["K1005", "K1007"], "ask": "Tap the time band that holds the p99.9 value.", "percent": "99.9", "total": 12000,
+    "note": "A percentile with a decimal.",
+    "bands": [{ "id": "b1", "label": "≤100 ms", "count": 11000 }, { "id": "b2", "label": "≤300 ms", "count": 900 }, { "id": "b3", "label": "≤1 s", "count": 87 }, { "id": "b4", "label": ">1 s", "count": 13 }] }
+ ]
+}

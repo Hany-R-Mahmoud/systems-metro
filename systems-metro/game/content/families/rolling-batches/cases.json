@@ -1,0 +1,15 @@
+{
+ "family": "rolling-batches",
+ "replay": "A seed picks copies, limits and the undo point from a fixed set.",
+ "cases": [
+  {"id":"roll-01","tag":"rolling-batches","rules":["K1017"],"ask":"Order every step until only the new version runs.","copies":3,"extra":1,"missing":0,"badAfter":null,"board":{"size":1,"undo":"never"}},
+  {"id":"roll-02","tag":"rolling-batches","rules":["K1017","K1018"],"ask":"Order every step until only the old version runs.","copies":4,"extra":0,"missing":2,"badAfter":1,"board":{"size":2,"undo":"after batch 1"},"note":"The team turns back part way."},
+  {"id":"roll-03-boundary","tag":"rolling-batches","rules":["K1017"],"ask":"Order every step until only the new version runs.","copies":5,"extra":2,"missing":0,"badAfter":null,"board":{"size":2,"undo":"never"},"note":"Boundary: the copies do not divide evenly into batches."},
+  {"id":"roll-04-tempting","tag":"rolling-batches","rules":["K1017"],"ask":"Order every step until only the new version runs.","copies":6,"extra":0,"missing":2,"badAfter":null,"board":{"size":2,"undo":"never"},"note":"Tempting mistake: starting before stopping."},
+  {"id":"roll-05-tempting-undo","tag":"rolling-batches","rules":["K1017","K1018"],"ask":"Order every step until only the old version runs.","copies":8,"extra":3,"missing":0,"badAfter":2,"board":{"size":3,"undo":"after batch 2"},"note":"Tempting mistake: going on after the team turns back."},
+  {"id":"roll-06","tag":"rolling-batches","rules":["K1017","K1018"],"ask":"Order every step until only the old version runs.","copies":7,"extra":0,"missing":3,"badAfter":1,"board":{"size":3,"undo":"after batch 1"}},
+  {"id":"roll-07","tag":"rolling-batches","rules":["K1017"],"ask":"Order every step until only the new version runs.","copies":4,"extra":1,"missing":0,"badAfter":null,"board":{"size":1,"undo":"never"}},
+  {"id":"roll-08","tag":"rolling-batches","rules":["K1017","K1018"],"ask":"Order every step until only the old version runs.","copies":8,"extra":0,"missing":3,"badAfter":2,"board":{"size":3,"undo":"after batch 2"}},
+  {"id":"roll-09","tag":"rolling-batches","rules":["K1017","K1018"],"ask":"Order every step until only the old version runs.","copies":5,"extra":1,"missing":0,"badAfter":2,"board":{"size":1,"undo":"after batch 2"}}
+ ]
+}

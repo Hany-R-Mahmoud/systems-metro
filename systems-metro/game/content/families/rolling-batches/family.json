@@ -1,0 +1,58 @@
+{
+ "family": "rolling-batches",
+ "template": "order",
+ "rules": [
+  "K1017",
+  "K1018"
+ ],
+ "replay": "A seed picks from a fixed set of 84 settings: copies, which limit is zero, batch size and when the team undoes.",
+ "levels": "The team always turns back, after one batch or two, with more than two batches of copies.",
+ "view": {
+  "facts": [
+   {
+    "label": "Copies",
+    "value": "{$.copies}"
+   },
+   {
+    "label": "Batch size",
+    "value": "{$.board.size}"
+   },
+   {
+    "label": "Extra allowed",
+    "value": "{$.extra}"
+   },
+   {
+    "label": "May be missing",
+    "value": "{$.missing}"
+   },
+   {
+    "label": "Team undoes",
+    "value": "$.board.undo"
+   }
+  ],
+  "tiles": [
+   {
+    "id": "add-new",
+    "label": "Add new batch"
+   },
+   {
+    "id": "drop-old",
+    "label": "Stop old batch"
+   },
+   {
+    "id": "ready",
+    "label": "Wait till ready"
+   },
+   {
+    "id": "add-old",
+    "label": "Add old batch"
+   },
+   {
+    "id": "drop-new",
+    "label": "Stop new batch"
+   }
+  ],
+  "repeat": true,
+  "expect": "$solved.answer"
+ }
+}

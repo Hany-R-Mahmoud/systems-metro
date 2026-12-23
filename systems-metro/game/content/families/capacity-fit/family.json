@@ -1,0 +1,18 @@
+{
+ "family": "capacity-fit",
+ "template": "mark",
+ "rules": [
+  "K10",
+  "K1025",
+  "K1026",
+  "K1027",
+  "K1028"
+ ],
+ "replay": "A seed varies the estimate, the server size and the plan; 0 to 3 parts are too small.",
+ "levels": "One planned part equals its need exactly and another is just under it.",
+ "view": {
+  "facts": "$.board.facts",
+  "items": "$.board.items",
+  "expect": "$solved.answer"
+ }
+}

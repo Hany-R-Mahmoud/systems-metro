@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "6650451f4fd900cf",
+ "version": "2426d2719e6322c1",
  "model": {
   "label": "Simplified model"
  },
@@ -627,7 +627,7 @@
       "id": "L10-S05",
       "title": "Alerts on symptoms",
       "play": "workshop",
-      "goal": "Tell an alert a user would feel from one about a cause."
+      "goal": "Decide what should page someone, and when an alert fires."
      },
      {
       "id": "L10-S06",
@@ -639,7 +639,7 @@
       "id": "L10-S07",
       "title": "Autoscaling signals",
       "play": "workshop",
-      "goal": "Pick the signal that should add or remove capacity."
+      "goal": "Pick a scaling signal and work out how many machines it asks for."
      },
      {
       "id": "L10-S08",
@@ -1629,6 +1629,97 @@
     "required": true
    }
   ],
+  "L10-S01": [
+   {
+    "family": "signal-pick",
+    "tag": "signal-pick",
+    "required": true
+   }
+  ],
+  "L10-S02": [
+   {
+    "family": "percentile-read",
+    "tag": "percentile-read",
+    "required": true
+   },
+   {
+    "family": "percentile-bucket",
+    "tag": "percentile-bucket",
+    "required": true
+   }
+  ],
+  "L10-S03": [
+   {
+    "family": "good-events",
+    "tag": "good-events",
+    "required": true
+   },
+   {
+    "family": "error-budget",
+    "tag": "error-budget",
+    "required": true
+   }
+  ],
+  "L10-S04": [
+   {
+    "family": "span-walk",
+    "tag": "span-walk",
+    "required": true
+   },
+   {
+    "family": "slow-span",
+    "tag": "slow-span",
+    "required": true
+   }
+  ],
+  "L10-S05": [
+   {
+    "family": "alert-symptom",
+    "tag": "alert-symptom",
+    "required": true
+   },
+   {
+    "family": "alert-timer",
+    "tag": "alert-timer",
+    "required": true
+   }
+  ],
+  "L10-S06": [
+   {
+    "family": "rolling-batches",
+    "tag": "rolling-batches",
+    "required": true
+   },
+   {
+    "family": "traffic-shift",
+    "tag": "traffic-shift",
+    "required": true
+   }
+  ],
+  "L10-S07": [
+   {
+    "family": "scale-count",
+    "tag": "scale-count",
+    "required": true
+   },
+   {
+    "family": "scale-signal",
+    "tag": "scale-signal",
+    "required": true
+   }
+  ],
+  "L10-S08": [
+   {
+    "family": "load-estimate",
+    "tag": "load-estimate",
+    "required": true
+   },
+   {
+    "family": "capacity-fit",
+    "tag": "capacity-fit",
+    "required": true
+   }
+  ],
   "L11-S01": [
    {
     "family": "access-verdict",
@@ -1899,6 +1990,18 @@
     "ack-crash"
    ]
   },
+  "alert-symptom": {
+   "template": "sort",
+   "tags": [
+    "alert-symptom"
+   ]
+  },
+  "alert-timer": {
+   "template": "mark",
+   "tags": [
+    "alert-timer"
+   ]
+  },
   "anomaly-level": {
    "template": "sort",
    "tags": [
@@ -1969,6 +2072,12 @@
    "template": "place",
    "tags": [
     "cache-place"
+   ]
+  },
+  "capacity-fit": {
+   "template": "mark",
+   "tags": [
+    "capacity-fit"
    ]
   },
   "cdn-path": {
@@ -2103,6 +2212,12 @@
     "engine-write"
    ]
   },
+  "error-budget": {
+   "template": "dial",
+   "tags": [
+    "error-budget"
+   ]
+  },
   "event-arrival": {
    "template": "order",
    "tags": [
@@ -2167,6 +2282,12 @@
    "template": "dial",
    "tags": [
     "function-bill"
+   ]
+  },
+  "good-events": {
+   "template": "mark",
+   "tags": [
+    "good-events"
    ]
   },
   "grant-trim": {
@@ -2301,6 +2422,12 @@
     "load-cascade"
    ]
   },
+  "load-estimate": {
+   "template": "dial",
+   "tags": [
+    "load-estimate"
+   ]
+  },
   "log-commit": {
    "template": "trace",
    "tags": [
@@ -2413,6 +2540,18 @@
    "template": "sort",
    "tags": [
     "partition-pick"
+   ]
+  },
+  "percentile-bucket": {
+   "template": "mark",
+   "tags": [
+    "percentile-bucket"
+   ]
+  },
+  "percentile-read": {
+   "template": "dial",
+   "tags": [
+    "percentile-read"
    ]
   },
   "pool-admit": {
@@ -2559,6 +2698,12 @@
     "role-grants"
    ]
   },
+  "rolling-batches": {
+   "template": "order",
+   "tags": [
+    "rolling-batches"
+   ]
+  },
   "rr-turns": {
    "template": "sort",
    "tags": [
@@ -2655,10 +2800,22 @@
     "saga-walk"
    ]
   },
+  "scale-count": {
+   "template": "dial",
+   "tags": [
+    "scale-count"
+   ]
+  },
   "scale-plans": {
    "template": "mark",
    "tags": [
     "scale-plans"
+   ]
+  },
+  "scale-signal": {
+   "template": "mark",
+   "tags": [
+    "scale-signal"
    ]
   },
   "secret-reach": {
@@ -2697,16 +2854,34 @@
     "shed-reject"
    ]
   },
+  "signal-pick": {
+   "template": "sort",
+   "tags": [
+    "signal-pick"
+   ]
+  },
   "skew-order": {
    "template": "mark",
    "tags": [
     "skew-order"
    ]
   },
+  "slow-span": {
+   "template": "trace",
+   "tags": [
+    "slow-span"
+   ]
+  },
   "snapshot-read": {
    "template": "dial",
    "tags": [
     "snapshot-read"
+   ]
+  },
+  "span-walk": {
+   "template": "trace",
+   "tags": [
+    "span-walk"
    ]
   },
   "split-sides": {
@@ -2785,6 +2960,12 @@
    "template": "mark",
    "tags": [
     "token-verdict"
+   ]
+  },
+  "traffic-shift": {
+   "template": "order",
+   "tags": [
+    "traffic-shift"
    ]
   },
   "transport-pick": {
@@ -2887,8 +3068,37 @@
  "rules": {
   "K1": "knowledge/gold.json",
   "K10": "knowledge/gold.json",
+  "K1001": "knowledge/L10.json",
+  "K1002": "knowledge/L10.json",
+  "K1003": "knowledge/L10.json",
+  "K1004": "knowledge/L10.json",
+  "K1005": "knowledge/L10.json",
+  "K1006": "knowledge/L10.json",
+  "K1007": "knowledge/L10.json",
+  "K1008": "knowledge/L10.json",
+  "K1009": "knowledge/L10.json",
   "K101": "knowledge/L01.json",
+  "K1010": "knowledge/L10.json",
+  "K1011": "knowledge/L10.json",
+  "K1012": "knowledge/L10.json",
+  "K1013": "knowledge/L10.json",
+  "K1014": "knowledge/L10.json",
+  "K1015": "knowledge/L10.json",
+  "K1016": "knowledge/L10.json",
+  "K1017": "knowledge/L10.json",
+  "K1018": "knowledge/L10.json",
+  "K1019": "knowledge/L10.json",
   "K102": "knowledge/L01.json",
+  "K1020": "knowledge/L10.json",
+  "K1021": "knowledge/L10.json",
+  "K1022": "knowledge/L10.json",
+  "K1023": "knowledge/L10.json",
+  "K1024": "knowledge/L10.json",
+  "K1025": "knowledge/L10.json",
+  "K1026": "knowledge/L10.json",
+  "K1027": "knowledge/L10.json",
+  "K1028": "knowledge/L10.json",
+  "K1029": "knowledge/L10.json",
   "K103": "knowledge/L01.json",
   "K104": "knowledge/L01.json",
   "K105": "knowledge/L01.json",
@@ -3241,6 +3451,7 @@
   "aws-db-encryption-l11": "knowledge/L11.json",
   "aws-distributed-challenges": "knowledge/L09.json",
   "aws-ec2-throttling-l02": "knowledge/L02.json",
+  "aws-ecs-bluegreen-l10": "knowledge/L10.json",
   "aws-elasticache-strategies": "knowledge/gold.json",
   "aws-encryption-sdk-l11": "knowledge/L11.json",
   "aws-iam-best-l11": "knowledge/L11.json",
@@ -3250,11 +3461,13 @@
   "aws-lambda-pricing": "knowledge/L12.json",
   "aws-lambda-scaling": "knowledge/L12.json",
   "aws-nlb-intro": "knowledge/L03.json",
+  "aws-opensearch-sizing-l10": "knowledge/L10.json",
   "aws-outbox-pattern": "knowledge/L07.json",
   "aws-reliability-principles": "knowledge/L06.json",
   "aws-sdk-retry": "knowledge/L09.json",
   "aws-sqs-dlq": "knowledge/L07.json",
   "aws-sqs-visibility": "knowledge/L07.json",
+  "aws-target-tracking-l10": "knowledge/L10.json",
   "aws-timeouts-retries": "knowledge/L09.json",
   "aws-wa-availability": "knowledge/gold.json",
   "aws-wa-hard-dependencies": "knowledge/L09.json",
@@ -3280,7 +3493,9 @@
   "cassandra-unavailable": "knowledge/L06.json",
   "chubby-osdi06": "knowledge/L08.json",
   "cloudfront-delivery": "knowledge/L04.json",
+  "cloudwatch-statistics-l10": "knowledge/L10.json",
   "coherence-caching": "knowledge/L04.json",
+  "dapper-l10": "knowledge/L10.json",
   "django-csrf-l11": "knowledge/L11.json",
   "django-passwords-l11": "knowledge/L11.json",
   "django-security-l11": "knowledge/L11.json",
@@ -3300,7 +3515,10 @@
   "haproxy-config-3-0": "knowledge/L03.json",
   "hystrix-configuration": "knowledge/L09.json",
   "hystrix-how-it-works": "knowledge/L09.json",
+  "k8s-deployment-l10": "knowledge/L10.json",
   "k8s-dns": "knowledge/L12.json",
+  "k8s-hpa-l10": "knowledge/L10.json",
+  "k8s-hpa-walkthrough-l10": "knowledge/L10.json",
   "k8s-probes": "knowledge/L12.json",
   "k8s-rbac-l11": "knowledge/L11.json",
   "k8s-secrets-l11": "knowledge/L11.json",
@@ -3311,6 +3529,7 @@
   "kafka-ops-4-4": "knowledge/L07.json",
   "kent-normal-forms": "knowledge/L05.json",
   "lamport-time-clocks": "knowledge/L08.json",
+  "logz-trace-graph-l10": "knowledge/L10.json",
   "mattern-vector-time": "knowledge/L08.json",
   "mongodb-hashed-sharding": "knowledge/L06.json",
   "mongodb-ranged-sharding": "knowledge/L06.json",
@@ -3319,6 +3538,7 @@
   "oidc-core-l11": "knowledge/L11.json",
   "oneil-lsm": "knowledge/L05.json",
   "osdi06-bigtable": "knowledge/L05.json",
+  "otel-primer-l10": "knowledge/L10.json",
   "pacemaker-fencing": "knowledge/L09.json",
   "paystack-webhooks-polling-l02": "knowledge/L02.json",
   "pg-btree": "knowledge/L05.json",
@@ -3335,6 +3555,8 @@
   "postgresql-hot-standby": "knowledge/L06.json",
   "postgresql-standby": "knowledge/L06.json",
   "postgresql-wal-config": "knowledge/L06.json",
+  "prometheus-alerting-l10": "knowledge/L10.json",
+  "prometheus-functions-l10": "knowledge/L10.json",
   "rabbitmq-confirms": "knowledge/L07.json",
   "rabbitmq-maxlength": "knowledge/L07.json",
   "raft-paper": "knowledge/L08.json",
@@ -3376,8 +3598,13 @@
   "slack-pagination-l02": "knowledge/L02.json",
   "spanner-osdi12": "knowledge/L08.json",
   "spanner-truetime-docs": "knowledge/L08.json",
+  "sre-canary-l10": "knowledge/L10.json",
   "sre-cascading-failures": "knowledge/L03.json",
   "sre-handling-overload": "knowledge/L09.json",
+  "sre-monitoring-l10": "knowledge/L10.json",
+  "sre-nalsd-l10": "knowledge/L10.json",
+  "sre-slo-l10": "knowledge/L10.json",
+  "sre-workbook-slo-l10": "knowledge/L10.json",
   "stripe-webhooks-l02": "knowledge/L02.json",
   "systems-metro-model": "knowledge/L13.json",
   "terry-baseball": "knowledge/L06.json",
