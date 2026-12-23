@@ -20,6 +20,7 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 - 2026-12-23: all four leads reported. Oracles equal the gold keys with 0 differences (lead C: 18 cases; lead D: 41 cases). Contract amendment 2 committed at `6b35a47`.
 - 2026-12-23: contract amendment 3 at `44bdab0` (optional `first` on a step, `accepts(c)` for `build` families, generated content committed only by the dispatcher). Load average 24 with four leads and about 20 workers.
 - 2026-12-23: for the fact review: lead D's line 1 workers read extracts of some RFCs, so section numbers need checking; K129 holds an interpretation the source does not state.
+- 2026-12-23: for the full verification (lead A): Game-Anything has no 'no characters' option, so one check expects idle motion; `ga.json` says no number meters but Build Under Load shows them. Lead D: root `package.json` has no `"type": "module"`, so Node warns on each `solve.js`; left as is, because that file is Game-Anything's install file.
 - 2026-12-23, owner decisions: leads at effort high ("كمّل على high"); downloads approved ("نزّل"); launch without changing the workflow skill ("شغّل من غيره").
 
 ## Leads
@@ -39,6 +40,9 @@ Package: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/li
 | 2026-12-23 | `lead/a-shell` | `778d9cb` | Clarify files, Game-Anything scaffold, skeleton, colour tokens |
 | 2026-12-23 | `lead/b-board` | `1fa9a6a` | Plan review applied, template views version 2 (documents) |
 | 2026-12-23 | `lead/c-sim` | `5aac6e4` | C1: base model engine, oracle, `rush-hour` family; engine equals oracle on 9 gold cases and 200 seeds |
+| 2026-12-23 | `lead/d-content` | `fe68c65` | Gold rules K1 to K12, four gold families with `solve.js` and views, oracles, check tool (41 cases, 800 seeds, 0 failures by lead D) |
+| 2026-12-23 | `lead/b-board` | `4e27006` | B1: diagram board and 17 pieces; 21 checks pass by lead B; not yet seen on full screens |
+| 2026-12-23 | `lead/c-sim` | `1ce6cd2` | `build` template on a test page, extension oracle, model work to date |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23

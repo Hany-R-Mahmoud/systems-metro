@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "fresh-02", "answer": ["cache"], "correct": true },
+  { "case": "fresh-03", "answer": ["origin"], "correct": true },
+  { "case": "fresh-03", "answer": ["cache"], "correct": false },
+  { "case": "fresh-06", "answer": ["origin"], "correct": false }
+ ]
+}
