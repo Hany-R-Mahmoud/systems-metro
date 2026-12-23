@@ -1,0 +1,15 @@
+{
+ "family": "else-cost",
+ "replay": "A seed varies the save time, the round trips, the number of followers and what the leader waits for.",
+ "cases": [
+  {"id": "wait-every-copy", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 5, "rtts": [90, 20, 180, 35], "wait": "all", "board": {"followers": 4, "rtts": "90, 20, 180, 35 ms"}, "note": "The leader waits for all followers."},
+  {"id": "wait-adds-round-trips", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 5, "rtts": [90, 20, 180, 35], "wait": "majority", "board": {"followers": 4, "rtts": "90, 20, 180, 35 ms"}, "note": "Tempting mistake: the followers answer side by side."},
+  {"id": "wait-majority-even-copies", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 10, "rtts": [60, 25, 40], "wait": "majority", "board": {"followers": 3, "rtts": "60, 25, 40 ms"}, "note": "Boundary: an even number of copies."},
+  {"id": "wait-leader-only", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 5, "rtts": [30, 80, 15], "wait": "none", "board": {"followers": 3, "rtts": "30, 80, 15 ms"}, "note": "The leader waits for no follower."},
+  {"id": "wait-all-three", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 10, "rtts": [45, 15, 70], "wait": "all", "board": {"followers": 3, "rtts": "45, 15, 70 ms"}, "note": "Three followers, all awaited."},
+  {"id": "wait-majority-close", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 15, "rtts": [55, 50, 200, 250], "wait": "majority", "board": {"followers": 4, "rtts": "55, 50, 200, 250 ms"}, "note": "Two round trips close together."},
+  {"id": "wait-slow-leader-disk", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 40, "rtts": [20, 10, 30, 25], "wait": "none", "board": {"followers": 4, "rtts": "20, 10, 30, 25 ms"}, "note": "A slow save on the leader and quick followers."},
+  {"id": "wait-all-one-far", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 10, "rtts": [20, 25, 300], "wait": "all", "board": {"followers": 3, "rtts": "20, 25, 300 ms"}, "note": "One follower is far away."},
+  {"id": "wait-majority-one-far", "tag": "else-cost", "rules": ["K621", "K625"], "ask": "No fault now. Set the time to OK, and say if a copy may still be behind.", "leaderSave": 20, "rtts": [300, 35, 25], "wait": "majority", "board": {"followers": 3, "rtts": "300, 35, 25 ms"}, "note": "One far follower under a majority."}
+ ]
+}

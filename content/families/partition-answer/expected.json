@@ -1,0 +1,14 @@
+{
+ "family": "partition-answer",
+ "answers": [
+  {"id": "cut-majority-store", "answer": {"r1": "latest", "r3": "latest", "r4": "refused", "r5": "refused"}, "rules": ["K622", "K623"]},
+  {"id": "cut-small-side-has-latest", "answer": {"r1": "old", "r2": "old", "r4": "latest", "r5": "latest"}, "rules": ["K622", "K624"]},
+  {"id": "cut-no-majority", "answer": {"r1": "refused", "r3": "refused", "r4": "refused", "r5": "refused"}, "rules": ["K622", "K623"]},
+  {"id": "cut-available-plain", "answer": {"r1": "latest", "r3": "old", "r4": "latest", "r5": "old"}, "rules": ["K622", "K624"]},
+  {"id": "cut-larger-side-second", "answer": {"r1": "refused", "r2": "latest", "r4": "latest", "r5": "refused"}, "rules": ["K622", "K623"]},
+  {"id": "cut-one-alone", "answer": {"r2": "latest", "r4": "latest", "r5": "refused", "r1": "latest"}, "rules": ["K622", "K623"]},
+  {"id": "cut-one-alone-writes", "answer": {"r1": "old", "r2": "latest", "r3": "old", "r5": "old"}, "rules": ["K622", "K624"]},
+  {"id": "cut-even-halves", "answer": {"r1": "refused", "r2": "refused", "r4": "refused", "r6": "refused"}, "rules": ["K622", "K623"]},
+  {"id": "cut-three-sides", "answer": {"r1": "old", "r3": "latest", "r4": "latest", "r5": "old"}, "rules": ["K622", "K624"]}
+ ]
+}

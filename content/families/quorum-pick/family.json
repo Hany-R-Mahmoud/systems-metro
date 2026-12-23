@@ -1,0 +1,20 @@
+{
+ "family": "quorum-pick",
+ "template": "dial",
+ "rules": ["K619", "K620", "K621"],
+ "replay": "A seed varies the number of copies, their reply times, the limits and the busier side.",
+ "levels": "Reads have a time limit too, a copy is down, and each limit sits exactly on a reply time.",
+ "view": {
+  "facts": [
+   { "label": "Copies", "value": "{$.n}, all asked at once" },
+   { "label": "Reply times", "value": "$.board.times" },
+   { "label": "Writes", "value": "done within {$.writeLimit} ms" },
+   { "label": "Reads", "value": "$.board.reads" },
+   { "label": "Busier side", "value": "$.busy" }
+  ],
+  "dials": [
+   { "id": "r", "label": "R: read replies", "min": 1, "max": "$.n", "step": 1, "start": 1 },
+   { "id": "w", "label": "W: write replies", "min": 1, "max": "$.n", "step": 1, "start": 1 }
+  ]
+ }
+}

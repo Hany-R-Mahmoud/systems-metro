@@ -1,0 +1,8 @@
+{
+ "samples": [
+  { "case": "quorum-one-down", "answer": { "r": 3, "w": 3 }, "correct": true },
+  { "case": "quorum-forgets-down-copy", "answer": { "r": 4, "w": 2 }, "correct": true },
+  { "case": "quorum-forgets-down-copy", "answer": { "r": 4, "w": 1 }, "correct": false },
+  { "case": "quorum-reply-at-limit", "answer": { "r": 4, "w": 2 }, "correct": false }
+ ]
+}

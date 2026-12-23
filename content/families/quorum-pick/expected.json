@@ -1,0 +1,14 @@
+{
+ "family": "quorum-pick",
+ "answers": [
+  {"id": "quorum-one-down", "answer": {"r": 3, "w": 3}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-forgets-down-copy", "answer": {"r": 4, "w": 2}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-reply-at-limit", "answer": {"r": 3, "w": 3}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-one-slow", "answer": {"r": 2, "w": 4}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-three-copies", "answer": {"r": 2, "w": 2}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-two-down", "answer": {"r": 3, "w": 3}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-two-slow", "answer": {"r": 4, "w": 2}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-read-limit", "answer": {"r": 2, "w": 4}, "rules": ["K619", "K620", "K621"]},
+  {"id": "quorum-tight-read-limit", "answer": {"r": 3, "w": 3}, "rules": ["K619", "K620", "K621"]}
+ ]
+}
