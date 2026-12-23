@@ -137,3 +137,25 @@ Until an image exists its place is a plain grey rectangle. The Conductor never s
 | Keyboard play | Every piece, key and station can be reached and used by keyboard, with a visible focus |
 
 ## Scores
+
+| # | Criterion | Score (0-2) | Evidence |
+|---|---|---|---|
+| 1 | Experience target | 2 | Section 1 gives a moment a player would retell: "I was sure the oldest one goes. It stayed, because I had read it again." |
+| 2 | Dynamics chain | 2 | Both targets have a cause and something to film: a wrong call then a changed call, and parts added and removed before Run. |
+| 3 | Real decisions | 1 | The worked case has one right order that follows directly from the rule, and only the Build Under Load stations (14 of 114 in the curriculum) describe a trade with several passing answers. |
+| 4 | Knowledge in the rules | 1 | The card says "Every read counts as a use" just before the case that turns on it, so the first challenge is recall and apply. |
+| 5 | Feedback and first minute | 1 | The replay shows the cause of a loss, but the first move asks for two things at once (which keys stay, and in what order), and the `mark` template as documented has no replay. |
+| 6 | Place, cast and screenshot | 1 | The metro map and station sign are a setting, but the play screen is slots and keys with no one reacting, and no first screenshot is described. |
+| 7 | Fun to watch | 1 | A watcher can call which key leaves, but the peak is one letter leaving a two-slot box and nothing around it reacts. |
+| 8 | Replay | 1 | "Each retry has a new seed that changes sizes and order" is variety in content; a cheaper or sturdier build is offered for Build Under Load only, with nothing that asks for it. |
+| | **Total** | **10 of 16** | Pass needs 13, no zero, and 2 on criterion 3. |
+
+Changes that would raise the lowest scores:
+
+1. **Turn the question round (3, 8).** After the first call, deal a goal instead of a prediction: "Add up to two reads so that B survives and A leaves." The player fills an ordered tray (`mark`, `ordered`, `repeat`, `max`) and the family's `judge` accepts any sequence that works. Write in section 5 that every family has such a goal case, not only LRU.
+2. **Let the board teach the deciding rule (4, 1).** The L04-S05 card says the longest unused key leaves but not that a read counts as use; the replay shows it and the ruling names it. Require a re-read in the first case and in every generated one, because all gold cases share one tag and `lru-01` has none.
+3. **Specify the replay (5, 7).** Requests enter one at a time, a hit slides to the safe end, there is a short hold before a full cache pushes a key out, and reduced motion shows the steps as a still strip. Ask lead B to add it to `mark`, and ask the first move as one thing: "Line up the keys still inside, next to leave first."
+4. **Put people on the board (6, 7).** Each request is a rider waiting on the platform, the cache is the seats, and the key pushed out steps off. Use drawn pieces, not the Conductor, and describe the first screenshot and the payoff shot in section 4.
+5. **Make a second visit ask for another strategy (8).** A reopened Build Under Load station lowers the budget or raises the load so that the last passing build no longer passes. No score is shown or kept.
+
+Verdict: revise
