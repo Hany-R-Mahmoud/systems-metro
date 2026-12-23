@@ -10,7 +10,7 @@ const PLAY = {
 const STATE_WORD = { new: 'not started', seen: 'card seen', done: 'done' };
 const STEP = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 
-export function mountLine(el, { line, states = {}, onStation, frame = null, t = fallbackT }) {
+export function mountLine(el, { line, states = {}, onStation, frame = null, banner = null, thumbs = {}, t = fallbackT }) {
   const root = html('div', { class: 'world-line' });
   root.style.setProperty('--line', lineColour(line));
   root.style.setProperty('--line-text', lineText(line));
@@ -20,7 +20,11 @@ export function mountLine(el, { line, states = {}, onStation, frame = null, t = 
   const head = html('h1', { class: 'line-head' },
     html('span', { class: 'num' }, String(lineNumber(line))),
     html('span', {}, line.name));
-  if (frame) root.append(html('div', { class: 'line-frame' }, frame));
+  if (banner) {
+    banner.classList.add('line-banner');
+    root.classList.add('has-banner');
+    root.append(banner);
+  } else if (frame) root.append(html('div', { class: 'line-frame' }, frame));
   root.append(html('div', { class: 'line-main' }, head, list));
   el.append(root);
 
@@ -67,6 +71,11 @@ export function mountLine(el, { line, states = {}, onStation, frame = null, t = 
           html('span', { class: 'title' }, station.title),
           html('span', { class: 'kind' }, shape, word)),
       );
+      const thumb = thumbs[station.id];
+      if (thumb) {
+        thumb.width = thumb.height = Math.min(wide ? 56 : 40, row - 12);
+        button.append(thumb);
+      }
       button.addEventListener('click', () => onStation?.(station.id));
       return button;
     });
