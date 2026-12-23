@@ -1,0 +1,85 @@
+{
+ "family": "webhook-retry",
+ "template": "trace",
+ "rules": [
+  "K229",
+  "K230",
+  "K231"
+ ],
+ "replay": "A seed varies the try limit (2 to 4), what happens on each try and whether the event id is already stored.",
+ "view": {
+  "facts": [
+   {
+    "label": "Sender tries",
+    "value": "at most {$.maxTries} times"
+   },
+   {
+    "label": "This event id",
+    "value": {
+     "$pick": "$.seenBefore",
+     "from": {
+      "true": "already stored",
+      "false": "new"
+     }
+    }
+   },
+   {
+    "label": "Id check",
+    "value": "one visit checks and saves"
+   },
+   {
+    "label": "Reply leaves",
+    "value": "after the receiver is done"
+   },
+   {
+    "label": "Every try",
+    "value": "ends back at the sender"
+   }
+  ],
+  "strips": [
+   {
+    "label": "What happens",
+    "items": "$.board.tries"
+   }
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "sender",
+     "piece": "service",
+     "label": "Sender"
+    },
+    {
+     "id": "receiver",
+     "piece": "gateway",
+     "label": "Receiver"
+    },
+    {
+     "id": "seen",
+     "piece": "database",
+     "label": "Seen ids"
+    },
+    {
+     "id": "queue",
+     "piece": "queue",
+     "label": "Work queue"
+    }
+   ],
+   "links": [
+    {
+     "from": "sender",
+     "to": "receiver"
+    },
+    {
+     "from": "receiver",
+     "to": "seen"
+    },
+    {
+     "from": "receiver",
+     "to": "queue"
+    }
+   ]
+  },
+  "start": "sender"
+ }
+}

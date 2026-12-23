@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "bucket-gate-burst-then-pause", "answer": {"r1": "pass", "r2": "pass", "r3": "no", "r4": "pass", "r5": "no", "r6": "pass", "r7": "pass", "r8": "no"}, "correct": true},
+  {"case": "bucket-gate-long-pause", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "pass", "r5": "no"}, "correct": true},
+  {"case": "bucket-gate-long-pause", "answer": {"r1": "pass", "r2": "pass", "r3": "pass", "r4": "pass", "r5": "pass"}, "correct": false},
+  {"case": "bucket-gate-token-just-landed", "answer": {"r1": "pass", "r2": "no", "r3": "no", "r4": "pass", "r5": "no"}, "correct": false}
+ ]
+}
