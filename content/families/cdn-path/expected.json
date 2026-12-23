@@ -1,0 +1,307 @@
+{
+ "family": "cdn-path",
+ "answers": [
+  {
+   "id": "cdn-path-01",
+   "edge": "B",
+   "hits": [
+    false,
+    true
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-02",
+   "edge": "B",
+   "hits": [
+    false,
+    true,
+    false
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-03-boundary",
+   "edge": "A",
+   "hits": [
+    true,
+    false
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "A",
+      "user"
+     ],
+     [
+      "user",
+      "A",
+      "origin",
+      "A",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-04",
+   "edge": "A",
+   "hits": [
+    false,
+    true
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "A",
+      "origin",
+      "A",
+      "user"
+     ],
+     [
+      "user",
+      "A",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-05-private",
+   "edge": "C",
+   "hits": [
+    false,
+    false
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "C",
+      "origin",
+      "C",
+      "user"
+     ],
+     [
+      "user",
+      "C",
+      "origin",
+      "C",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-06",
+   "edge": "C",
+   "hits": [
+    false,
+    true,
+    false
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "C",
+      "origin",
+      "C",
+      "user"
+     ],
+     [
+      "user",
+      "C",
+      "user"
+     ],
+     [
+      "user",
+      "C",
+      "origin",
+      "C",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-07",
+   "edge": "A",
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "A",
+      "user"
+     ],
+     [
+      "user",
+      "A",
+      "user"
+     ],
+     [
+      "user",
+      "A",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-08",
+   "edge": "B",
+   "hits": [
+    false,
+    false,
+    false
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  },
+  {
+   "id": "cdn-path-09",
+   "edge": "B",
+   "hits": [
+    true,
+    false
+   ],
+   "answer": {
+    "parts": [
+     [
+      "user",
+      "B",
+      "user"
+     ],
+     [
+      "user",
+      "B",
+      "origin",
+      "B",
+      "user"
+     ]
+    ]
+   },
+   "rules": [
+    "K5",
+    "K321",
+    "K322",
+    "K323"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "family": "edge-jobs",
+ "replay": "A seed picks 6 to 8 jobs from a fixed pool of 16, with at least two for each bin.",
+ "cases": [
+  {
+   "id": "edge-jobs-01",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Check login token",
+     "needs": "every-service"
+    },
+    {
+     "id": "i2",
+     "label": "Price the cart",
+     "needs": "own-data"
+    },
+    {
+     "id": "i3",
+     "label": "End TLS",
+     "needs": "every-service"
+    },
+    {
+     "id": "i4",
+     "label": "Sam sees order 7?",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Log every request",
+     "needs": "every-service"
+    },
+    {
+     "id": "i6",
+     "label": "Reserve a seat",
+     "needs": "own-data"
+    }
+   ]
+  },
+  {
+   "id": "edge-jobs-02-order-data",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Sam sees order 7?",
+     "needs": "own-data"
+    },
+    {
+     "id": "i2",
+     "label": "Check login token",
+     "needs": "every-service"
+    },
+    {
+     "id": "i3",
+     "label": "Limit request rate",
+     "needs": "every-service"
+    },
+    {
+     "id": "i4",
+     "label": "Apply a discount",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Add request ID",
+     "needs": "every-service"
+    },
+    {
+     "id": "i6",
+     "label": "Check stock level",
+     "needs": "own-data"
+    }
+   ],
+   "note": "Tempting mistake: putting 'Sam sees order 7?' at the gateway as if it were a login check."
+  },
+  {
+   "id": "edge-jobs-03-boundary",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Route by path",
+     "needs": "every-service"
+    },
+    {
+     "id": "i2",
+     "label": "Work out order tax",
+     "needs": "own-data"
+    },
+    {
+     "id": "i3",
+     "label": "Count all requests",
+     "needs": "every-service"
+    },
+    {
+     "id": "i4",
+     "label": "Approve a refund",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Charge the order",
+     "needs": "own-data"
+    },
+    {
+     "id": "i6",
+     "label": "End TLS",
+     "needs": "every-service"
+    }
+   ],
+   "note": "Boundary: routing by path reads the request and is still the gateway's own job."
+  },
+  {
+   "id": "edge-jobs-04",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Reject bad API key",
+     "needs": "every-service"
+    },
+    {
+     "id": "i2",
+     "label": "Check stock level",
+     "needs": "own-data"
+    },
+    {
+     "id": "i3",
+     "label": "Route by path",
+     "needs": "every-service"
+    },
+    {
+     "id": "i4",
+     "label": "Price the cart",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Limit request rate",
+     "needs": "every-service"
+    },
+    {
+     "id": "i6",
+     "label": "Reserve a seat",
+     "needs": "own-data"
+    },
+    {
+     "id": "i7",
+     "label": "Log every request",
+     "needs": "every-service"
+    }
+   ]
+  },
+  {
+   "id": "edge-jobs-05",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Add request ID",
+     "needs": "every-service"
+    },
+    {
+     "id": "i2",
+     "label": "End TLS",
+     "needs": "every-service"
+    },
+    {
+     "id": "i3",
+     "label": "Charge the order",
+     "needs": "own-data"
+    },
+    {
+     "id": "i4",
+     "label": "Approve a refund",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Check login token",
+     "needs": "every-service"
+    },
+    {
+     "id": "i6",
+     "label": "Count all requests",
+     "needs": "every-service"
+    },
+    {
+     "id": "i7",
+     "label": "Apply a discount",
+     "needs": "own-data"
+    },
+    {
+     "id": "i8",
+     "label": "Sam sees order 7?",
+     "needs": "own-data"
+    }
+   ]
+  },
+  {
+   "id": "edge-jobs-06",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Work out order tax",
+     "needs": "own-data"
+    },
+    {
+     "id": "i2",
+     "label": "Reserve a seat",
+     "needs": "own-data"
+    },
+    {
+     "id": "i3",
+     "label": "Price the cart",
+     "needs": "own-data"
+    },
+    {
+     "id": "i4",
+     "label": "Check stock level",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Route by path",
+     "needs": "every-service"
+    },
+    {
+     "id": "i6",
+     "label": "Add request ID",
+     "needs": "every-service"
+    }
+   ]
+  },
+  {
+   "id": "edge-jobs-07",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "End TLS",
+     "needs": "every-service"
+    },
+    {
+     "id": "i2",
+     "label": "Limit request rate",
+     "needs": "every-service"
+    },
+    {
+     "id": "i3",
+     "label": "Reject bad API key",
+     "needs": "every-service"
+    },
+    {
+     "id": "i4",
+     "label": "Log every request",
+     "needs": "every-service"
+    },
+    {
+     "id": "i5",
+     "label": "Charge the order",
+     "needs": "own-data"
+    },
+    {
+     "id": "i6",
+     "label": "Apply a discount",
+     "needs": "own-data"
+    }
+   ]
+  },
+  {
+   "id": "edge-jobs-08",
+   "tag": "edge-jobs",
+   "rules": [
+    "K318",
+    "K319",
+    "K320"
+   ],
+   "ask": "Put each job at the gateway or in a service.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "Count all requests",
+     "needs": "every-service"
+    },
+    {
+     "id": "i2",
+     "label": "Reject bad API key",
+     "needs": "every-service"
+    },
+    {
+     "id": "i3",
+     "label": "Approve a refund",
+     "needs": "own-data"
+    },
+    {
+     "id": "i4",
+     "label": "Check stock level",
+     "needs": "own-data"
+    },
+    {
+     "id": "i5",
+     "label": "Work out order tax",
+     "needs": "own-data"
+    },
+    {
+     "id": "i6",
+     "label": "Check login token",
+     "needs": "every-service"
+    },
+    {
+     "id": "i7",
+     "label": "Price the cart",
+     "needs": "own-data"
+    }
+   ]
+  }
+ ]
+}

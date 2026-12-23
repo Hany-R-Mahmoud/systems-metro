@@ -1,0 +1,278 @@
+{
+ "family": "health-route",
+ "replay": "A seed varies both thresholds, 4 to 6 checks for each of 3 servers and their open connections.",
+ "cases": [
+  {
+   "id": "health-route-01",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 2,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 6,
+     "checks": "P P P P"
+    },
+    {
+     "id": "B",
+     "open": 2,
+     "checks": "P P F F"
+    },
+    {
+     "id": "C",
+     "open": 4,
+     "checks": "P P P P"
+    }
+   ]
+  },
+  {
+   "id": "health-route-02-idle-but-out",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 3,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 1,
+     "checks": "P F F F P"
+    },
+    {
+     "id": "B",
+     "open": 5,
+     "checks": "P P P P P"
+    },
+    {
+     "id": "C",
+     "open": 3,
+     "checks": "F F P F F"
+    }
+   ],
+   "note": "Tempting mistake: picking A, which has the fewest open but is out after one pass back."
+  },
+  {
+   "id": "health-route-03-boundary-all-out",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 2,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 7,
+     "checks": "F F P F"
+    },
+    {
+     "id": "B",
+     "open": 3,
+     "checks": "P F F F"
+    },
+    {
+     "id": "C",
+     "open": 5,
+     "checks": "F F F F"
+    }
+   ],
+   "note": "Boundary: with every server out, all of them get requests again."
+  },
+  {
+   "id": "health-route-04",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 3,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 2,
+     "checks": "P P F F F"
+    },
+    {
+     "id": "B",
+     "open": 8,
+     "checks": "P P P P P"
+    },
+    {
+     "id": "C",
+     "open": 5,
+     "checks": "P P P F F"
+    }
+   ]
+  },
+  {
+   "id": "health-route-05",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 2,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 1,
+     "checks": "F F P P F"
+    },
+    {
+     "id": "B",
+     "open": 4,
+     "checks": "P P P P P"
+    },
+    {
+     "id": "C",
+     "open": 6,
+     "checks": "P P P P P"
+    }
+   ]
+  },
+  {
+   "id": "health-route-06",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 2,
+   "rise": 3,
+   "servers": [
+    {
+     "id": "A",
+     "open": 1,
+     "checks": "F F P P F"
+    },
+    {
+     "id": "B",
+     "open": 9,
+     "checks": "P P P P P"
+    },
+    {
+     "id": "C",
+     "open": 4,
+     "checks": "P F P F P"
+    }
+   ]
+  },
+  {
+   "id": "health-route-07",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 2,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 1,
+     "checks": "P P F F"
+    },
+    {
+     "id": "B",
+     "open": 2,
+     "checks": "F F F P"
+    },
+    {
+     "id": "C",
+     "open": 9,
+     "checks": "P F P F"
+    }
+   ]
+  },
+  {
+   "id": "health-route-08",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 2,
+   "rise": 3,
+   "servers": [
+    {
+     "id": "A",
+     "open": 5,
+     "checks": "P P P P P P"
+    },
+    {
+     "id": "B",
+     "open": 2,
+     "checks": "F F P P P F"
+    },
+    {
+     "id": "C",
+     "open": 7,
+     "checks": "P P P P P P"
+    }
+   ]
+  },
+  {
+   "id": "health-route-09",
+   "tag": "health-route",
+   "rules": [
+    "K306",
+    "K315",
+    "K316",
+    "K317"
+   ],
+   "ask": "Move the request to the server that gets it now.",
+   "fall": 3,
+   "rise": 2,
+   "servers": [
+    {
+     "id": "A",
+     "open": 6,
+     "checks": "F F P F F P"
+    },
+    {
+     "id": "B",
+     "open": 2,
+     "checks": "F P F P F P"
+    },
+    {
+     "id": "C",
+     "open": 4,
+     "checks": "P P P P P P"
+    }
+   ]
+  }
+ ]
+}

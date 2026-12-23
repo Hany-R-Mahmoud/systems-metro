@@ -1,0 +1,305 @@
+{
+ "family": "hash-route",
+ "replay": "A seed varies the number of servers (2 to 4), which one is down, and the hashes of 3 to 5 clients.",
+ "cases": [
+  {
+   "id": "hash-route-01",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "down": null,
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 7
+    },
+    {
+     "id": "k2",
+     "hash": 11
+    },
+    {
+     "id": "k3",
+     "hash": 15
+    }
+   ]
+  },
+  {
+   "id": "hash-route-02-server-down",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "down": "C",
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 17
+    },
+    {
+     "id": "k2",
+     "hash": 9
+    },
+    {
+     "id": "k3",
+     "hash": 22
+    },
+    {
+     "id": "k4",
+     "hash": 8
+    }
+   ],
+   "note": "Tempting mistake: still dividing by 4 and moving only the clients of C."
+  },
+  {
+   "id": "hash-route-03-boundary",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "down": null,
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 8
+    },
+    {
+     "id": "k2",
+     "hash": 12
+    },
+    {
+     "id": "k3",
+     "hash": 13
+    }
+   ],
+   "note": "Boundary: a hash that divides exactly goes to position 0."
+  },
+  {
+   "id": "hash-route-04",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B"
+   ],
+   "down": null,
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 10
+    },
+    {
+     "id": "k2",
+     "hash": 7
+    },
+    {
+     "id": "k3",
+     "hash": 21
+    },
+    {
+     "id": "k4",
+     "hash": 14
+    }
+   ]
+  },
+  {
+   "id": "hash-route-05",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "down": "A",
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 6
+    },
+    {
+     "id": "k2",
+     "hash": 9
+    },
+    {
+     "id": "k3",
+     "hash": 14
+    },
+    {
+     "id": "k4",
+     "hash": 25
+    },
+    {
+     "id": "k5",
+     "hash": 30
+    }
+   ]
+  },
+  {
+   "id": "hash-route-06",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "down": null,
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 6
+    },
+    {
+     "id": "k2",
+     "hash": 9
+    },
+    {
+     "id": "k3",
+     "hash": 14
+    },
+    {
+     "id": "k4",
+     "hash": 25
+    },
+    {
+     "id": "k5",
+     "hash": 30
+    }
+   ]
+  },
+  {
+   "id": "hash-route-07",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "down": "D",
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 5
+    },
+    {
+     "id": "k2",
+     "hash": 6
+    },
+    {
+     "id": "k3",
+     "hash": 7
+    }
+   ]
+  },
+  {
+   "id": "hash-route-08",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "down": "A",
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 3
+    },
+    {
+     "id": "k2",
+     "hash": 4
+    },
+    {
+     "id": "k3",
+     "hash": 5
+    },
+    {
+     "id": "k4",
+     "hash": 12
+    },
+    {
+     "id": "k5",
+     "hash": 19
+    }
+   ]
+  },
+  {
+   "id": "hash-route-09",
+   "tag": "hash-route",
+   "rules": [
+    "K308",
+    "K309"
+   ],
+   "ask": "Connect each client to the server its key lands on.",
+   "servers": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "down": "B",
+   "clients": [
+    {
+     "id": "k1",
+     "hash": 31
+    },
+    {
+     "id": "k2",
+     "hash": 45
+    },
+    {
+     "id": "k3",
+     "hash": 23
+    }
+   ]
+  }
+ ]
+}

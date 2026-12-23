@@ -1,0 +1,416 @@
+{
+ "family": "lb-layer",
+ "replay": "A seed picks 6 to 8 routing rules from a fixed pool of 18, with at least one for each bin.",
+ "cases": [
+  {
+   "id": "lb-layer-01",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "TCP port 5432",
+     "scheme": "tcp",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "HTTPS client IP",
+     "scheme": "https",
+     "needs": "address"
+    },
+    {
+     "id": "i3",
+     "label": "HTTP path /images",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "HTTP header beta",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i5",
+     "label": "HTTPS path /cart",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i6",
+     "label": "HTTPS cookie beta",
+     "scheme": "https",
+     "needs": "request"
+    }
+   ]
+  },
+  {
+   "id": "lb-layer-02",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "UDP port 53",
+     "scheme": "udp",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "HTTP host api",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i3",
+     "label": "HTTPS method POST",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "HTTP client IP",
+     "scheme": "http",
+     "needs": "address"
+    },
+    {
+     "id": "i5",
+     "label": "HTTP query v=2",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i6",
+     "label": "HTTPS to port 443",
+     "scheme": "https",
+     "needs": "address"
+    }
+   ]
+  },
+  {
+   "id": "lb-layer-03-boundary",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "HTTPS client IP",
+     "scheme": "https",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "HTTPS path /cart",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i3",
+     "label": "HTTP method POST",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "HTTPS to port 443",
+     "scheme": "https",
+     "needs": "address"
+    },
+    {
+     "id": "i5",
+     "label": "HTTPS query v=2",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i6",
+     "label": "TCP port 25",
+     "scheme": "tcp",
+     "needs": "address"
+    },
+    {
+     "id": "i7",
+     "label": "HTTP path /images",
+     "scheme": "http",
+     "needs": "request"
+    }
+   ],
+   "note": "Boundary: HTTPS routed by client address needs only layer 4."
+  },
+  {
+   "id": "lb-layer-04-encrypted",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "HTTPS to port 443",
+     "scheme": "https",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "HTTPS header beta",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i3",
+     "label": "HTTPS client IP",
+     "scheme": "https",
+     "needs": "address"
+    },
+    {
+     "id": "i4",
+     "label": "HTTPS method POST",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i5",
+     "label": "HTTP header beta",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i6",
+     "label": "UDP source IP",
+     "scheme": "udp",
+     "needs": "address"
+    }
+   ],
+   "note": "Tempting mistake: ending TLS for a rule only because the traffic is encrypted."
+  },
+  {
+   "id": "lb-layer-05",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "HTTP port 8080",
+     "scheme": "http",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "HTTP host api",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i3",
+     "label": "HTTPS cookie beta",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "TCP port 25",
+     "scheme": "tcp",
+     "needs": "address"
+    },
+    {
+     "id": "i5",
+     "label": "HTTP query v=2",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i6",
+     "label": "HTTPS query v=2",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i7",
+     "label": "UDP port 53",
+     "scheme": "udp",
+     "needs": "address"
+    },
+    {
+     "id": "i8",
+     "label": "HTTP method POST",
+     "scheme": "http",
+     "needs": "request"
+    }
+   ]
+  },
+  {
+   "id": "lb-layer-06",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "TCP port 5432",
+     "scheme": "tcp",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "UDP source IP",
+     "scheme": "udp",
+     "needs": "address"
+    },
+    {
+     "id": "i3",
+     "label": "HTTP header beta",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "HTTPS header beta",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i5",
+     "label": "HTTP client IP",
+     "scheme": "http",
+     "needs": "address"
+    },
+    {
+     "id": "i6",
+     "label": "HTTPS path /cart",
+     "scheme": "https",
+     "needs": "request"
+    }
+   ]
+  },
+  {
+   "id": "lb-layer-07",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "HTTP path /images",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i2",
+     "label": "HTTPS path /cart",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i3",
+     "label": "HTTP method POST",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "HTTPS method POST",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i5",
+     "label": "HTTP client IP",
+     "scheme": "http",
+     "needs": "address"
+    },
+    {
+     "id": "i6",
+     "label": "HTTPS client IP",
+     "scheme": "https",
+     "needs": "address"
+    }
+   ]
+  },
+  {
+   "id": "lb-layer-08",
+   "tag": "lb-layer",
+   "rules": [
+    "K312",
+    "K313",
+    "K314"
+   ],
+   "ask": "Sort each routing rule by the least the balancer must do to apply it.",
+   "items": [
+    {
+     "id": "i1",
+     "label": "HTTP port 8080",
+     "scheme": "http",
+     "needs": "address"
+    },
+    {
+     "id": "i2",
+     "label": "HTTPS to port 443",
+     "scheme": "https",
+     "needs": "address"
+    },
+    {
+     "id": "i3",
+     "label": "HTTP query v=2",
+     "scheme": "http",
+     "needs": "request"
+    },
+    {
+     "id": "i4",
+     "label": "HTTPS cookie beta",
+     "scheme": "https",
+     "needs": "request"
+    },
+    {
+     "id": "i5",
+     "label": "UDP port 53",
+     "scheme": "udp",
+     "needs": "address"
+    },
+    {
+     "id": "i6",
+     "label": "TCP port 5432",
+     "scheme": "tcp",
+     "needs": "address"
+    },
+    {
+     "id": "i7",
+     "label": "HTTP host api",
+     "scheme": "http",
+     "needs": "request"
+    }
+   ]
+  }
+ ]
+}

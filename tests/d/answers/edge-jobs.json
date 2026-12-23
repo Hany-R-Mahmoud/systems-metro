@@ -1,0 +1,52 @@
+{
+ "samples": [
+  {
+   "case": "edge-jobs-01",
+   "answer": {
+    "i1": "gateway",
+    "i2": "service",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "service"
+   },
+   "correct": true
+  },
+  {
+   "case": "edge-jobs-02-order-data",
+   "answer": {
+    "i1": "service",
+    "i2": "gateway",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "service"
+   },
+   "correct": true
+  },
+  {
+   "case": "edge-jobs-02-order-data",
+   "answer": {
+    "i1": "gateway",
+    "i2": "gateway",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "service"
+   },
+   "correct": false
+  },
+  {
+   "case": "edge-jobs-01",
+   "answer": {
+    "i1": "gateway",
+    "i2": "service",
+    "i3": "gateway",
+    "i4": "service",
+    "i5": "gateway",
+    "i6": "gateway"
+   },
+   "correct": false
+  }
+ ]
+}
