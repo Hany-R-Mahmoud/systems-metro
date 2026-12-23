@@ -1,0 +1,45 @@
+// node tests/c/check_engine.mjs                     compares solve() and judge() with every rush-* answer key
+// node tests/c/check_engine.mjs --seeds <family> <n> prints [{ seed, case, answer }]
+import { readFileSync, readdirSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+
+const families = new URL('../../content/families/', import.meta.url);
+const load = (family) => import(new URL(`${family}/solve.js`, families));
+const read = (family, file) => JSON.parse(readFileSync(new URL(`${family}/${file}`, families), 'utf8'));
+
+if (process.argv[2] === '--seeds') {
+  const [family, n] = process.argv.slice(3);
+  const { generate, solve } = await load(family);
+  const rows = Array.from({ length: Number(n) }, (_, i) => {
+    const made = generate(i + 1);
+    return { seed: i + 1, case: made, answer: solve(made) };
+  });
+  console.log(JSON.stringify(rows));
+} else {
+  let cases = 0;
+  let bad = 0;
+  for (const family of readdirSync(families).filter((name) => name.startsWith('rush-'))) {
+    const { solve, judge } = await load(family);
+    const { answers } = read(family, 'expected.json');
+    const list = read(family, 'cases.json').cases;
+    if (list.length !== answers.length) {
+      bad++;
+      console.error(`${family}: ${list.length} cases, ${answers.length} answers`);
+    }
+    for (const one of list) {
+      cases++;
+      const want = answers.find((answer) => answer.id === one.id);
+      const got = { ...solve(one), id: one.id };
+      if (!isDeepStrictEqual(got, want)) {
+        bad++;
+        console.error(`${family}/${one.id}\n  got  ${JSON.stringify(got)}\n  want ${JSON.stringify(want)}`);
+      }
+      if (judge(one, one.build).correct !== want?.pass) {
+        bad++;
+        console.error(`${family}/${one.id}: judge() disagrees with the key on pass`);
+      }
+    }
+  }
+  console.log(`${cases} cases, ${bad} mismatches`);
+  if (bad || !cases) process.exit(1);
+}
