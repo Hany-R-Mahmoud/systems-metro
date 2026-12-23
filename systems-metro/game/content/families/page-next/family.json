@@ -1,0 +1,17 @@
+{
+ "family": "page-next",
+ "template": "order",
+ "rules": ["K212", "K213"],
+ "replay": "A seed varies the row ids, page size, method, and the rows added or deleted between the two requests.",
+ "levels": "Three rows a page, rows both added and deleted, and page 2 is never the original second page.",
+ "view": {
+  "facts": [
+   { "label": "Method", "value": { "$pick": "$.method", "from": { "offset": "Offset", "cursor": "Cursor" } } },
+   { "label": "Page size", "value": "{$.pageSize} rows" },
+   { "label": "Then added on top", "value": "$.board.added" },
+   { "label": "Then deleted", "value": "$.board.removed" }
+  ],
+  "strips": [{ "label": "List at page 1, newest first", "items": { "$each": "$.list", "item": { "label": "{$item}" } } }],
+  "tiles": { "$each": "$.board.tiles", "item": { "id": "r{$item}", "label": "Row {$item}" } }
+ }
+}

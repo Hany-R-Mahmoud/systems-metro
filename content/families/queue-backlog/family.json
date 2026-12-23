@@ -1,0 +1,19 @@
+{
+ "family": "queue-backlog",
+ "template": "dial",
+ "rules": ["K301", "K302"],
+ "replay": "A seed varies the server's capacity, the arrival rate and how long it lasts.",
+ "levels": "A calm period below capacity comes first, and its spare capacity is not saved up.",
+ "view": {
+  "facts": [
+   { "label": "Server finishes", "value": "{$.capacity} a second" },
+   { "label": "Requests arriving", "value": "$.board.arriving" },
+   { "label": "For", "value": "$.board.lasting" },
+   { "label": "Line at start", "value": "Empty" }
+  ],
+  "dials": [
+   { "id": "backlog", "label": "Requests in line", "min": 0, "max": 5000, "step": 10, "start": "$.board.start.backlog", "piece": "queue" },
+   { "id": "waitSeconds", "label": "New request waits", "min": 0, "max": 60, "step": 1, "start": "$.board.start.waitSeconds", "unit": "s", "piece": "clock" }
+  ]
+ }
+}

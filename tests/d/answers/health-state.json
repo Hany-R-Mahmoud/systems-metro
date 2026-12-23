@@ -1,0 +1,58 @@
+{
+ "samples": [
+  {
+   "case": "health-state-01",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "comes-back",
+    "stays-in"
+   ],
+   "correct": true
+  },
+  {
+   "case": "health-state-02-run-broken",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "comes-back"
+   ],
+   "correct": true
+  },
+  {
+   "case": "health-state-02-run-broken",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "stays-out",
+    "stays-out",
+    "stays-out",
+    "comes-back"
+   ],
+   "correct": false
+  },
+  {
+   "case": "health-state-01",
+   "answer": [
+    "stays-in",
+    "stays-in",
+    "goes-out",
+    "comes-back",
+    "stays-in",
+    "stays-in"
+   ],
+   "correct": false
+  }
+ ]
+}

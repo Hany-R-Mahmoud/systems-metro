@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "graphql-fields-total-and-buyer", "answer": ["order", "order-total", "order-buyer", "order-buyer-name"], "correct": true},
+  {"case": "graphql-fields-one-deep-value", "answer": ["book-author-city", "book-author", "book"], "correct": true},
+  {"case": "graphql-fields-only-leaves-is-wrong", "answer": ["trip-stops-city", "trip-stops-time"], "correct": false},
+  {"case": "graphql-fields-part-of-an-object", "answer": ["order", "order-items", "order-items-title", "order-items-price"], "correct": false}
+ ]
+}

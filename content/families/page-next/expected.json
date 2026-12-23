@@ -1,0 +1,109 @@
+{
+ "family": "page-next",
+ "answers": [
+  {
+   "id": "page-next-01-plain",
+   "answer": [
+    "r15",
+    "r14"
+   ],
+   "rules": [
+    "K212"
+   ]
+  },
+  {
+   "id": "page-next-02-offset-repeats",
+   "answer": [
+    "r16",
+    "r15"
+   ],
+   "rules": [
+    "K212"
+   ]
+  },
+  {
+   "id": "page-next-03-cursor-holds",
+   "answer": [
+    "r14",
+    "r13"
+   ],
+   "rules": [
+    "K213"
+   ]
+  },
+  {
+   "id": "page-next-04-no-change-boundary",
+   "answer": [
+    "r27",
+    "r26",
+    "r25"
+   ],
+   "rules": [
+    "K212"
+   ]
+  },
+  {
+   "id": "page-next-05-no-change-cursor",
+   "answer": [
+    "r27",
+    "r26",
+    "r25"
+   ],
+   "rules": [
+    "K213"
+   ]
+  },
+  {
+   "id": "page-next-06-offset-delete",
+   "answer": [
+    "r13",
+    "r12"
+   ],
+   "rules": [
+    "K212"
+   ]
+  },
+  {
+   "id": "page-next-07-cursor-delete",
+   "answer": [
+    "r14",
+    "r13"
+   ],
+   "rules": [
+    "K213"
+   ]
+  },
+  {
+   "id": "page-next-08-cursor-row-gone",
+   "answer": [
+    "r42",
+    "r41",
+    "r40"
+   ],
+   "rules": [
+    "K213"
+   ]
+  },
+  {
+   "id": "page-next-09-add-and-delete",
+   "answer": [
+    "r26",
+    "r24",
+    "r23"
+   ],
+   "rules": [
+    "K212"
+   ]
+  },
+  {
+   "id": "page-next-10-delete-below",
+   "answer": [
+    "r53",
+    "r52"
+   ],
+   "rules": [
+    "K213"
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@
    "A browser cache serves one user. A shared cache, such as a CDN, reuses one copy for many users.",
    "A CDN answers from an edge location near the user and asks your servers only when it has no fresh copy.",
    "A service can keep database results in its own cache and skip the database when it finds one.",
-   "Check the label first: private stays out of shared caches, and no-store is kept by no cache at all."
+   "A reply can carry a label: private lets only the user's own cache keep it, and no-store lets no cache keep it."
   ],
   "diagram": {
    "nodes": [

@@ -1,0 +1,155 @@
+{
+ "family": "load-cascade",
+ "answers": [
+  {
+   "id": "load-cascade-01",
+   "answer": [
+    "b",
+    "c"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "b"
+    ],
+    [
+     "c"
+    ]
+   ]
+  },
+  {
+   "id": "load-cascade-02",
+   "answer": [],
+   "rules": [
+    "K303"
+   ],
+   "rounds": []
+  },
+  {
+   "id": "load-cascade-03",
+   "answer": [
+    "b",
+    "c",
+    "d"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "b"
+    ],
+    [
+     "c"
+    ],
+    [
+     "d"
+    ]
+   ]
+  },
+  {
+   "id": "load-cascade-04",
+   "answer": [],
+   "rules": [
+    "K303"
+   ],
+   "rounds": []
+  },
+  {
+   "id": "load-cascade-05",
+   "answer": [
+    "b"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "load-cascade-06",
+   "answer": [
+    "a",
+    "b"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "b"
+    ],
+    [
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "load-cascade-07",
+   "answer": [
+    "b",
+    "c",
+    "d"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "c"
+    ],
+    [
+     "b"
+    ],
+    [
+     "d"
+    ]
+   ]
+  },
+  {
+   "id": "load-cascade-08",
+   "answer": [
+    "b",
+    "c",
+    "d"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "c"
+    ],
+    [
+     "b"
+    ],
+    [
+     "d"
+    ]
+   ]
+  },
+  {
+   "id": "load-cascade-09",
+   "answer": [
+    "b",
+    "c"
+   ],
+   "rules": [
+    "K303"
+   ],
+   "rounds": [
+    [
+     "b"
+    ],
+    [
+     "c"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "family": "edge-jobs",
+ "template": "sort",
+ "rules": [
+  "K318",
+  "K319",
+  "K320"
+ ],
+ "replay": "A seed picks 6 to 8 jobs from a fixed pool of 16, with at least two for each bin.",
+ "levels": "Always 8 jobs, at least three for each bin, with path routing and the order permission check in every case.",
+ "view": {
+  "bins": [
+   {
+    "id": "gateway",
+    "label": "At the gateway",
+    "piece": "gateway"
+   },
+   {
+    "id": "service",
+    "label": "In the service",
+    "piece": "service"
+   }
+  ],
+  "items": {
+   "$each": "$.items",
+   "item": {
+    "id": "$item.id",
+    "label": "$item.label"
+   }
+  }
+ }
+}

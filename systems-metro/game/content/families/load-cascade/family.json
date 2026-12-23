@@ -1,0 +1,15 @@
+{
+ "family": "load-cascade",
+ "template": "mark",
+ "rules": ["K303"],
+ "replay": "A seed varies the number of servers, their capacities, the total load and which one stops.",
+ "levels": "Six servers, failures in at least two rounds, and a survivor whose share equals its capacity.",
+ "view": {
+  "facts": [
+   { "label": "Total load", "value": "{$.total} a second" },
+   { "label": "Split", "value": "Evenly" }
+  ],
+  "diagram": { "nodes": "$.board.nodes", "links": "$.board.links" },
+  "pickable": "$.board.pickable"
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "family": "grpc-shape",
+ "answers": [
+  {
+   "id": "grpc-shape-01-plain",
+   "answer": {
+    "a": "u",
+    "b": "ss",
+    "c": "cs",
+    "d": "bi",
+    "e": "u"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-02-big-message-boundary",
+   "answer": {
+    "a": "u",
+    "b": "cs",
+    "c": "ss",
+    "d": "bi",
+    "e": "u"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-03-direction-mistake",
+   "answer": {
+    "a": "ss",
+    "b": "cs",
+    "c": "ss",
+    "d": "cs",
+    "e": "bi"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-04",
+   "answer": {
+    "a": "bi",
+    "b": "u",
+    "c": "cs",
+    "d": "ss",
+    "e": "bi"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-05",
+   "answer": {
+    "a": "cs",
+    "b": "ss",
+    "c": "u",
+    "d": "ss",
+    "e": "u"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-06",
+   "answer": {
+    "a": "bi",
+    "b": "cs",
+    "c": "bi",
+    "d": "cs",
+    "e": "u"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-07",
+   "answer": {
+    "a": "ss",
+    "b": "u",
+    "c": "bi",
+    "d": "ss",
+    "e": "u"
+   },
+   "rules": [
+    "K220"
+   ]
+  },
+  {
+   "id": "grpc-shape-08",
+   "answer": {
+    "a": "cs",
+    "b": "bi",
+    "c": "u",
+    "d": "cs",
+    "e": "ss"
+   },
+   "rules": [
+    "K220"
+   ]
+  }
+ ]
+}

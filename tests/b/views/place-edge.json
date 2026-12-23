@@ -1,0 +1,14 @@
+{
+  "family": "place-edge",
+  "template": "place",
+  "view": {
+    "diagram": {
+      "nodes": [{ "id": "user", "piece": "client", "label": "User" }, { "id": "s1", "slot": true }, { "id": "app", "piece": "service", "label": "App" }, { "id": "s2", "slot": true }],
+      "links": [{ "from": "user", "to": "s1" }, { "from": "s1", "to": "app" }, { "from": "app", "to": "s2" }]
+    },
+    "tiles": [{ "piece": "cdn", "label": "CDN" }, { "piece": "cache", "label": "Cache" }, { "piece": "queue", "label": "Queue" }],
+    "expect": "$solved.slots"
+  },
+  "cases": [{ "id": "edge-01", "ask": "Put a part near the user for files, and one behind the app for repeat reads." }],
+  "expected": [{ "id": "edge-01", "slots": { "s1": "cdn", "s2": "cache" } }]
+}
