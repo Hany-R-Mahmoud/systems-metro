@@ -4,7 +4,7 @@
     "points": [
       "A cache has limited room. An eviction rule decides what to drop when a new key needs space.",
       "Least recently used, LRU, drops the key that has gone unused the longest.",
-      "Adding a key and reading it both count as a use, so a read moves a key out of danger.",
+      "A read counts as a use, so reading a key moves it out of danger.",
       "Nothing leaves while there is still room.",
       "The key added first is not always the one that leaves. Follow every read."
     ],

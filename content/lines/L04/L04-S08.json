@@ -4,7 +4,7 @@
     "points": [
       "A guard stops one missing popular item from becoming a flood of identical database reads.",
       "With no guard, each request that arrives before the refill misses and reads the database.",
-      "With a lock, one request loads the item and the others wait for it to appear.",
+      "With a lock, one caller fetches while the rest hold back until the new copy is ready.",
       "A lock wait can have a time limit. A caller that would wait longer goes to the database itself.",
       "Serving the old copy while one refresh runs avoids waiting, at the price of old answers.",
       "Count reads, waits and old answers separately, and notice who arrives after the refill."
