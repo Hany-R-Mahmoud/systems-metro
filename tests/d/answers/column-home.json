@@ -1,0 +1,48 @@
+{
+ "samples": [
+  {
+   "case": "column-home-01",
+   "answer": {
+    "c1": "pair",
+    "c2": "one",
+    "c3": "two",
+    "c4": "one",
+    "c5": "three"
+   },
+   "correct": true
+  },
+  {
+   "case": "column-home-ch-fact-of-a-fact",
+   "answer": {
+    "c1": "pair",
+    "c2": "one",
+    "c3": "three",
+    "c4": "two",
+    "c5": "one"
+   },
+   "correct": true
+  },
+  {
+   "case": "column-home-ch-in-the-middle",
+   "answer": {
+    "c1": "one",
+    "c2": "one",
+    "c3": "pair",
+    "c4": "one",
+    "c5": "two"
+   },
+   "correct": false
+  },
+  {
+   "case": "column-home-01",
+   "answer": {
+    "c1": "pair",
+    "c2": "one",
+    "c3": "two",
+    "c4": "three",
+    "c5": "three"
+   },
+   "correct": false
+  }
+ ]
+}

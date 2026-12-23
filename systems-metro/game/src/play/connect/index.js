@@ -227,6 +227,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
+    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { links: board.getState().links } }),
     reveal(expected) {
       const answer = plain(expected);
       const want = wrapped ? answer.parts[0] : answer;

@@ -6,7 +6,7 @@
       "Each server takes a set number of requests a second. Divide the load by that number and round up to get the servers you need.",
       "If requests arrive faster than one server finishes them, a line forms and grows by the difference every second.",
       "A newcomer waits for everyone ahead: roughly the length of the line divided by what the server finishes per second.",
-      "It is easy to miss that a stopped server's work moves to the others, and can push them past what they can carry too."
+      "When a server stops, the others share the load evenly. In this game, a server given more than it can take stops too."
     ],
     "diagram": {
       "nodes": [

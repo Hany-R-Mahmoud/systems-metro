@@ -1,0 +1,51 @@
+{
+ "samples": [
+  {
+   "case": "wal-commit-01",
+   "answer": [
+    "change",
+    "flush",
+    "ok",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "correct": true
+  },
+  {
+   "case": "wal-commit-wc-told-so-safe",
+   "answer": [
+    "change",
+    "ok",
+    "crash",
+    "redo",
+    "old"
+   ],
+   "correct": true
+  },
+  {
+   "case": "wal-commit-wc-told-so-safe",
+   "answer": [
+    "change",
+    "ok",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "correct": false
+  },
+  {
+   "case": "wal-commit-wc-page-forces-flush",
+   "answer": [
+    "change",
+    "ok",
+    "page",
+    "flush",
+    "crash",
+    "redo",
+    "new"
+   ],
+   "correct": false
+  }
+ ]
+}

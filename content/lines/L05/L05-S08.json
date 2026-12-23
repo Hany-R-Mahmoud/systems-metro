@@ -1,0 +1,77 @@
+{
+ "id": "L05-S08",
+ "card": {
+  "points": [
+   "A write-ahead log lets a database recover changes it had not yet put in its data files.",
+   "Before changed data goes to the data files, its log record must be on disk. If it is not yet, the log is flushed first.",
+   "A normal commit reports success only once its log records are safely on disk.",
+   "After a crash, recovery redoes the logged changes, starting from the last checkpoint.",
+   "This game treats a change and its commit as one log record, flushed to disk together.",
+   "An asynchronous commit reports success before its log records reach the disk."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Client"
+    },
+    {
+     "id": "db",
+     "piece": "service",
+     "label": "Database"
+    },
+    {
+     "id": "mem",
+     "piece": "cache",
+     "label": "Memory"
+    },
+    {
+     "id": "log",
+     "piece": "store",
+     "label": "Log"
+    },
+    {
+     "id": "data",
+     "piece": "database",
+     "label": "Data files"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "db",
+     "label": "commit"
+    },
+    {
+     "from": "db",
+     "to": "mem",
+     "label": "change"
+    },
+    {
+     "from": "db",
+     "to": "log",
+     "label": "log first"
+    },
+    {
+     "from": "db",
+     "to": "data",
+     "label": "write later"
+    }
+   ]
+  },
+  "rules": [
+   "K526",
+   "K527",
+   "K528",
+   "K529"
+  ]
+ },
+ "steps": [
+  {
+   "family": "wal-commit",
+   "tag": "wal-commit",
+   "required": true
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "family": "join-rows",
+ "template": "dial",
+ "rules": [
+  "K516",
+  "K517"
+ ],
+ "replay": "A seed varies the customers, the orders and who owns each order.",
+ "levels": "One customer has three or more orders, two or more have none, and one order has no customer.",
+ "view": {
+  "facts": [
+   {
+    "label": "Left table",
+    "value": "Customers"
+   },
+   {
+    "label": "Matched on",
+    "value": "the order's customer"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Customers",
+    "items": {
+     "$each": "$.customers",
+     "item": {
+      "label": "$item"
+     }
+    }
+   },
+   {
+    "label": "Orders",
+    "items": {
+     "$each": "$.orders",
+     "item": {
+      "label": "$item.label",
+      "sub": "$item.customer"
+     }
+    }
+   }
+  ],
+  "dials": [
+   {
+    "id": "inner",
+    "label": "Inner join rows",
+    "min": 0,
+    "max": 20,
+    "start": 20
+   },
+   {
+    "id": "left",
+    "label": "Left join rows",
+    "min": 0,
+    "max": 20,
+    "start": 20
+   }
+  ]
+ }
+}
