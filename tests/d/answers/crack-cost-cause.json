@@ -1,0 +1,11 @@
+{
+ "samples": [
+  {"case":"crack-cause-01","answer":{"repeats":20},"correct":true},
+  {"case":"crack-cause-01","answer":{"repeats":30},"correct":true},
+  {"case":"crack-cause-01","answer":{"repeats":1},"correct":false},
+  {"case":"crack-cause-01","answer":{"repeats":19},"correct":false},
+  {"case":"crack-cause-01","answer":{"repeats":31},"correct":false},
+  {"case":"crack-cause-02","answer":{"repeats":20},"correct":true},
+  {"case":"crack-cause-02","answer":{"repeats":21},"correct":false}
+ ]
+}
