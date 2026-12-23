@@ -65,6 +65,11 @@
       "family": "alert-timer",
       "tag": "alert-timer",
       "required": true
+    },
+    {
+      "family": "alert-timer-cause",
+      "tag": "alert-timer-cause",
+      "required": true
     }
   ]
 }
