@@ -175,3 +175,29 @@ Changes that would raise the lowest scores:
 5. **Make a second visit ask for another strategy (8).** A reopened Build Under Load station lowers the budget or raises the load so that the last passing build no longer passes. No score is shown or kept.
 
 Verdict: revise
+
+### Round 2
+
+The place criterion is judged inside the owner's limits: plain work screens, with no pictures or people on the board.
+
+| # | Criterion | Round 1 | Round 2 | Evidence |
+|---|---|---|---|---|
+| 1 | Experience target | 2 | 2 | "I was sure the oldest one goes. It stayed, because I had read it again" is a moment a player would retell. |
+| 2 | Dynamics chain | 2 | 2 | Each target names what causes it and what a recording shows, such as a wrong call and then a different one, or a part removed before Run. |
+| 3 | Real decisions | 1 | 1 | The new cause step has several answers, but reading B twice, the obvious move for "keep B", passes, and the call step, one-step stations and fixed orders have one right answer each. |
+| 4 | Knowledge in the rules | 1 | 1 | The card now leaves "a read counts as a use" to the board, but 8 of the 9 pairs in the cause step would also pass in a first-in-first-out cache, so the rule barely matters there. |
+| 5 | Feedback and first minute | 1 | 2 | The first move is one row of taps, and the replay shows the request that pushed a key out before any ruling words, although `mark` cannot draw that replay yet (change 5). |
+| 6 | Place, cast and screenshot | 1 | 1 | The map and station sign make a place, but nothing on the sign reacts during play, and no first screenshot is described. |
+| 7 | Fun to watch | 1 | 1 | A watcher can call which key leaves, but the replay gives the eviction no pause or movement of its own: the slots change and a short line appears. |
+| 8 | Replay | 1 | 1 | Only Build Under Load, 14 of 114 stations, gets a tighter target on a second pass; everywhere else a new seed changes sizes and order. |
+| | **Total** | **10** | **11 of 16** | Pass needs 13, no zero, and 2 on criterion 3. |
+
+Changes that would raise the lowest scores:
+
+1. **Name the key that must leave (3, 4).** For example: three slots; reads A, B, C, two more from A, B or C, then D; make B leave. AA, AC and CA pass, no pair with B passes, and a first-in-first-out cache passes none. Require in section 5 that every second step has a limit like this, where the obvious move fails, and have `generate` reject cases that break it.
+2. **Give the replay a peak (7).** A key read again slides to the safe end, a full cache holds for a moment, then the leaving key drops out next to the key the player picked.
+3. **Describe two shots and let the sign react (6).** In section 4, name the first screenshot (the 13-line map) and the payoff shot (the eviction), and light the station's ring on the sign as a winning replay ends.
+4. **Ask for a new method on a second visit (8).** A reopened workshop station changes the limit (another key to push out, or one read fewer), not only the seed; also say where the pass count for "each time it is passed" comes from, since neither the save nor `generate(seed, tag)` carries it.
+5. **Give the replay and the cause step a way to be built (5, 7).** `mark` as documented has no cache slots, replay or frames export, so ask for a contract amendment. The cause step needs `accepts(c)` and its own ask, strips and tray taken from the case. The 1:10 row is only an example, because Retry deals a generated case.
+
+Verdict: revise
