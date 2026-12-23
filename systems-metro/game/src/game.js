@@ -150,7 +150,9 @@ export function createGame({ content, save, seed = null }) {
       else set({ screen: 'line', station: null, case: null, outcome: null });
     } else if (verb === 'back') {
       if (!UP[screen]) return false;
-      set(UP[screen]());
+      // Back on the last line's card must not skip the network card.
+      if (screen === 'lineEnd') onward();
+      else set(UP[screen]());
     } else return false;
     return true;
   }

@@ -168,16 +168,31 @@ async function boot() {
     },
 
     map(el) {
-      const suggested = suggestedLine(curriculum, stations, store.read());
+      const suggestedNow = () => suggestedLine(curriculum, stations, store.read());
+      const hintFor = (id) => {
+        if (!id) return t('map.allDone', 'All lines are done.');
+        if (id === curriculum.lines[0].id) return t('map.hint', 'Suggested: start with line 1');
+        return t('map.next', 'Suggested next: line {n}, {name}')
+          .replace('{n}', Number(id.slice(1))).replace('{name}', lineOf(id).name);
+      };
+      const suggested = suggestedNow();
+      const hint = h('p', { class: 'sm-ui-hint' }, hintFor(suggested));
       const host = h('div', { class: 'sm-ui-fill' });
       el.append(h('div', { class: 'sm-ui-map' },
         h('h1', { class: 'sm-ui-hidden', tabindex: '-1' }, t('map.label', 'Metro map')),
-        h('p', { class: 'sm-ui-hint' }, t('map.hint', 'Suggested: start with line 1')),
+        hint,
         host));
       const map = mountMap(host, {
         curriculum, states: statesNow(), suggested, onLine: (id) => game.act(`line:${id}`), t,
       });
-      return { update: () => map.update(statesNow()), destroy: () => map.destroy() };
+      return {
+        update() {
+          const next = suggestedNow();
+          hint.textContent = hintFor(next);
+          map.update(statesNow(), next);
+        },
+        destroy: () => map.destroy(),
+      };
     },
 
     line(el, s) {

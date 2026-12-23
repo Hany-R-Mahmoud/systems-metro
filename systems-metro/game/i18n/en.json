@@ -21,6 +21,8 @@
   "map.label": "Metro map",
   "map.lineLabel": "Line {n}, {name}, {done} of {total} stations done",
   "map.suggested": "suggested next",
+  "map.next": "Suggested next: line {n}, {name}",
+  "map.allDone": "All lines are done.",
   "line.stationLabel": "Station {n}, {title}, {play}, {state}",
   "play.journey": "Journey",
   "play.workshop": "Workshop",
