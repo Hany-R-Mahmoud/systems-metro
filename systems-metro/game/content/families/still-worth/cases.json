@@ -1,0 +1,450 @@
+{
+ "family": "still-worth",
+ "replay": "A seed varies the kinds of job, their times, and how long each request has waited against its limit.",
+ "cases": [
+  {
+   "id": "still-worth-01",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Read",
+     "seconds": 4
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Read",
+     "waited": 2,
+     "limit": 10
+    },
+    {
+     "id": "r2",
+     "kind": "Read",
+     "waited": 9,
+     "limit": 10
+    },
+    {
+     "id": "r3",
+     "kind": "Read",
+     "waited": 1,
+     "limit": 8
+    },
+    {
+     "id": "r4",
+     "kind": "Read",
+     "waited": 7,
+     "limit": 9
+    },
+    {
+     "id": "r5",
+     "kind": "Read",
+     "waited": 12,
+     "limit": 10
+    },
+    {
+     "id": "r6",
+     "kind": "Read",
+     "waited": 3,
+     "limit": 12
+    }
+   ],
+   "note": "One kind of job, requests at different ages."
+  },
+  {
+   "id": "still-worth-02",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Read",
+     "seconds": 3
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Read",
+     "waited": 7,
+     "limit": 10
+    },
+    {
+     "id": "r2",
+     "kind": "Read",
+     "waited": 8,
+     "limit": 10
+    },
+    {
+     "id": "r3",
+     "kind": "Read",
+     "waited": 2,
+     "limit": 5
+    },
+    {
+     "id": "r4",
+     "kind": "Read",
+     "waited": 3,
+     "limit": 5
+    },
+    {
+     "id": "r5",
+     "kind": "Read",
+     "waited": 5,
+     "limit": 9
+    },
+    {
+     "id": "r6",
+     "kind": "Read",
+     "waited": 6,
+     "limit": 8
+    }
+   ],
+   "note": "Boundary: time left equal to the job time."
+  },
+  {
+   "id": "still-worth-03",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Search",
+     "seconds": 5
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Search",
+     "waited": 6,
+     "limit": 10
+    },
+    {
+     "id": "r2",
+     "kind": "Search",
+     "waited": 8,
+     "limit": 12
+    },
+    {
+     "id": "r3",
+     "kind": "Search",
+     "waited": 4,
+     "limit": 9
+    },
+    {
+     "id": "r4",
+     "kind": "Search",
+     "waited": 1,
+     "limit": 12
+    },
+    {
+     "id": "r5",
+     "kind": "Search",
+     "waited": 9,
+     "limit": 12
+    },
+    {
+     "id": "r6",
+     "kind": "Search",
+     "waited": 2,
+     "limit": 8
+    },
+    {
+     "id": "r7",
+     "kind": "Search",
+     "waited": 7,
+     "limit": 8
+    }
+   ],
+   "note": "Tempting mistake: keeping whatever has not passed its limit."
+  },
+  {
+   "id": "still-worth-04",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Read",
+     "seconds": 2
+    },
+    {
+     "kind": "Report",
+     "seconds": 6
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Read",
+     "waited": 5,
+     "limit": 8
+    },
+    {
+     "id": "r2",
+     "kind": "Report",
+     "waited": 5,
+     "limit": 8
+    },
+    {
+     "id": "r3",
+     "kind": "Report",
+     "waited": 4,
+     "limit": 10
+    },
+    {
+     "id": "r4",
+     "kind": "Report",
+     "waited": 5,
+     "limit": 10
+    },
+    {
+     "id": "r5",
+     "kind": "Read",
+     "waited": 8,
+     "limit": 10
+    },
+    {
+     "id": "r6",
+     "kind": "Read",
+     "waited": 9,
+     "limit": 10
+    }
+   ],
+   "note": "Two kinds of job with different times."
+  },
+  {
+   "id": "still-worth-05",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Write",
+     "seconds": 4
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Write",
+     "waited": 12,
+     "limit": 10
+    },
+    {
+     "id": "r2",
+     "kind": "Write",
+     "waited": 10,
+     "limit": 10
+    },
+    {
+     "id": "r3",
+     "kind": "Write",
+     "waited": 6,
+     "limit": 10
+    },
+    {
+     "id": "r4",
+     "kind": "Write",
+     "waited": 7,
+     "limit": 10
+    },
+    {
+     "id": "r5",
+     "kind": "Write",
+     "waited": 0,
+     "limit": 4
+    },
+    {
+     "id": "r6",
+     "kind": "Write",
+     "waited": 0,
+     "limit": 3
+    }
+   ],
+   "note": "Requests at and past their limit."
+  },
+  {
+   "id": "still-worth-06",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Scan",
+     "seconds": 7
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Scan",
+     "waited": 1,
+     "limit": 12
+    },
+    {
+     "id": "r2",
+     "kind": "Scan",
+     "waited": 5,
+     "limit": 12
+    },
+    {
+     "id": "r3",
+     "kind": "Scan",
+     "waited": 6,
+     "limit": 12
+    },
+    {
+     "id": "r4",
+     "kind": "Scan",
+     "waited": 0,
+     "limit": 8
+    },
+    {
+     "id": "r5",
+     "kind": "Scan",
+     "waited": 2,
+     "limit": 8
+    },
+    {
+     "id": "r6",
+     "kind": "Scan",
+     "waited": 3,
+     "limit": 15
+    }
+   ],
+   "note": "A long job."
+  },
+  {
+   "id": "still-worth-07",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Quote",
+     "seconds": 1
+    },
+    {
+     "kind": "Search",
+     "seconds": 4
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Quote",
+     "waited": 9,
+     "limit": 10
+    },
+    {
+     "id": "r2",
+     "kind": "Search",
+     "waited": 9,
+     "limit": 10
+    },
+    {
+     "id": "r3",
+     "kind": "Search",
+     "waited": 6,
+     "limit": 10
+    },
+    {
+     "id": "r4",
+     "kind": "Search",
+     "waited": 7,
+     "limit": 10
+    },
+    {
+     "id": "r5",
+     "kind": "Quote",
+     "waited": 10,
+     "limit": 10
+    },
+    {
+     "id": "r6",
+     "kind": "Quote",
+     "waited": 3,
+     "limit": 5
+    },
+    {
+     "id": "r7",
+     "kind": "Search",
+     "waited": 1,
+     "limit": 6
+    }
+   ],
+   "note": "A very short job beside a longer one."
+  },
+  {
+   "id": "still-worth-08",
+   "tag": "still-worth",
+   "rules": [
+    "K927"
+   ],
+   "ask": "A worker starts each request now. Sort it: work on it, or drop it.",
+   "jobs": [
+    {
+     "kind": "Read",
+     "seconds": 5
+    }
+   ],
+   "requests": [
+    {
+     "id": "r1",
+     "kind": "Read",
+     "waited": 20,
+     "limit": 30
+    },
+    {
+     "id": "r2",
+     "kind": "Read",
+     "waited": 2,
+     "limit": 6
+    },
+    {
+     "id": "r3",
+     "kind": "Read",
+     "waited": 25,
+     "limit": 30
+    },
+    {
+     "id": "r4",
+     "kind": "Read",
+     "waited": 26,
+     "limit": 30
+    },
+    {
+     "id": "r5",
+     "kind": "Read",
+     "waited": 1,
+     "limit": 4
+    },
+    {
+     "id": "r6",
+     "kind": "Read",
+     "waited": 0,
+     "limit": 9
+    }
+   ],
+   "note": "Long waits with much time left, short waits with little."
+  }
+ ]
+}

@@ -61,6 +61,11 @@
    "tag": "quorum-pick",
    "required": true,
    "first": "quorum-one-down"
+  },
+  {
+   "family": "quorum-pick-cause",
+   "tag": "quorum-pick-cause",
+   "required": true
   }
  ]
 }

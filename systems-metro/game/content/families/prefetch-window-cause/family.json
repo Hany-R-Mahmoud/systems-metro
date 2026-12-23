@@ -1,0 +1,79 @@
+{
+ "family": "prefetch-window-cause",
+ "template": "dial",
+ "rules": [
+  "K718",
+  "K719"
+ ],
+ "replay": "A seed varies the message sizes, the buffer room and the order of the confirmations.",
+ "levels": "Ten to twelve messages, three or more held back at once and no spare room.",
+ "view": {
+  "facts": [
+   {
+    "label": "Buffer",
+    "value": "holds every sent, unconfirmed message"
+   },
+   {
+    "label": "Buffer room",
+    "value": "{$.goal.room} MB; exactly full still fits"
+   },
+   {
+    "label": "Refill",
+    "value": "at once, oldest first, up to the limit"
+   },
+   {
+    "label": "Receiver",
+    "value": "works the messages it holds, in order"
+   },
+   {
+    "label": "Confirmations",
+    "value": "sent as the named work ends"
+   },
+   {
+    "label": "Idle",
+    "value": "all it holds is worked, yet more wait"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Messages, oldest first",
+    "items": {
+     "$each": "$.messages",
+     "item": {
+      "label": "{$item.id}",
+      "sub": "{$item.size} MB"
+     }
+    }
+   },
+   {
+    "label": "Confirmations, in order",
+    "items": {
+     "$each": "$.confirms",
+     "item": {
+      "label": "after M{$item.after}",
+      "sub": "{$item.id} {$item.what}"
+     }
+    }
+   }
+  ],
+  "dials": [
+   {
+    "id": "limit",
+    "label": "Prefetch limit",
+    "min": 1,
+    "max": "$.limits.max",
+    "step": 1,
+    "piece": "queue"
+   }
+  ],
+  "replay": {
+   "strip": 1,
+   "room": "$.limits.max",
+   "label": "Buffer",
+   "ends": [
+    "Oldest",
+    "Newest"
+   ]
+  }
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "family": "failover-path",
+ "replay": "A seed varies the group size, how many servers are down, whether the checks have noticed and the order.",
+ "cases": [
+  {
+   "id": "failover-path-01",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 3,
+   "requests": [
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 3 marked down"
+    },
+    {
+     "down": 3,
+     "marked": 3,
+     "label": "3 of 3 marked down"
+    },
+    {
+     "down": 1,
+     "marked": 1,
+     "label": "1 of 3 marked down"
+    }
+   ],
+   "note": "A healthy group, a fully failed one and a partly failed one."
+  },
+  {
+   "id": "failover-path-02",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 3,
+   "requests": [
+    {
+     "down": 2,
+     "marked": 2,
+     "label": "2 of 3 marked down"
+    },
+    {
+     "down": 3,
+     "marked": 3,
+     "label": "3 of 3 marked down"
+    },
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 3 marked down"
+    }
+   ],
+   "note": "Boundary: one healthy server left."
+  },
+  {
+   "id": "failover-path-03",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 2,
+   "requests": [
+    {
+     "down": 1,
+     "marked": 1,
+     "label": "1 of 2 marked down"
+    },
+    {
+     "down": 2,
+     "marked": 0,
+     "label": "2 died, unmarked"
+    },
+    {
+     "down": 2,
+     "marked": 2,
+     "label": "2 of 2 marked down"
+    },
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 2 marked down"
+    }
+   ],
+   "note": "Tempting mistake: leaving the main group at the first failure."
+  },
+  {
+   "id": "failover-path-04",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 4,
+   "requests": [
+    {
+     "down": 4,
+     "marked": 0,
+     "label": "4 died, unmarked"
+    },
+    {
+     "down": 4,
+     "marked": 4,
+     "label": "4 of 4 marked down"
+    },
+    {
+     "down": 3,
+     "marked": 3,
+     "label": "3 of 4 marked down"
+    }
+   ],
+   "note": "Servers that died before the checks noticed."
+  },
+  {
+   "id": "failover-path-05",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 4,
+   "requests": [
+    {
+     "down": 1,
+     "marked": 1,
+     "label": "1 of 4 marked down"
+    },
+    {
+     "down": 3,
+     "marked": 3,
+     "label": "3 of 4 marked down"
+    },
+    {
+     "down": 4,
+     "marked": 0,
+     "label": "4 died, unmarked"
+    },
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 4 marked down"
+    },
+    {
+     "down": 4,
+     "marked": 4,
+     "label": "4 of 4 marked down"
+    }
+   ],
+   "note": "A larger group at several moments."
+  },
+  {
+   "id": "failover-path-06",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 2,
+   "requests": [
+    {
+     "down": 2,
+     "marked": 0,
+     "label": "2 died, unmarked"
+    },
+    {
+     "down": 1,
+     "marked": 1,
+     "label": "1 of 2 marked down"
+    },
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 2 marked down"
+    }
+   ],
+   "note": "Two servers, both gone without a mark."
+  },
+  {
+   "id": "failover-path-07",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 3,
+   "requests": [
+    {
+     "down": 1,
+     "marked": 1,
+     "label": "1 of 3 marked down"
+    },
+    {
+     "down": 2,
+     "marked": 2,
+     "label": "2 of 3 marked down"
+    },
+    {
+     "down": 3,
+     "marked": 0,
+     "label": "3 died, unmarked"
+    },
+    {
+     "down": 3,
+     "marked": 3,
+     "label": "3 of 3 marked down"
+    }
+   ],
+   "note": "The same group before and after the checks catch up."
+  },
+  {
+   "id": "failover-path-08",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 4,
+   "requests": [
+    {
+     "down": 2,
+     "marked": 2,
+     "label": "2 of 4 marked down"
+    },
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 4 marked down"
+    },
+    {
+     "down": 4,
+     "marked": 0,
+     "label": "4 died, unmarked"
+    },
+    {
+     "down": 1,
+     "marked": 1,
+     "label": "1 of 4 marked down"
+    }
+   ],
+   "note": "Half of the group, none of it and all of it."
+  },
+  {
+   "id": "failover-path-09",
+   "tag": "failover-path",
+   "rules": [
+    "K919",
+    "K920"
+   ],
+   "ask": "Walk each request from the client to where it ends.",
+   "size": 2,
+   "requests": [
+    {
+     "down": 0,
+     "marked": 0,
+     "label": "0 of 2 marked down"
+    },
+    {
+     "down": 2,
+     "marked": 2,
+     "label": "2 of 2 marked down"
+    },
+    {
+     "down": 2,
+     "marked": 0,
+     "label": "2 died, unmarked"
+    }
+   ],
+   "note": "All dead, first marked and then not."
+  }
+ ]
+}

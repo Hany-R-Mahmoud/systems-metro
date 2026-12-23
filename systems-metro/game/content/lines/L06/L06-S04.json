@@ -64,6 +64,11 @@
    "tag": "shard-reach",
    "required": true,
    "first": "reach-range-scheme"
+  },
+  {
+   "family": "shard-place-cause",
+   "tag": "shard-place-cause",
+   "required": true
   }
  ]
 }

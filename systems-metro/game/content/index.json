@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "b63f64b1087c8dde",
+ "version": "6650451f4fd900cf",
  "model": {
   "label": "Simplified model"
  },
@@ -551,7 +551,7 @@
       "id": "L09-S03",
       "title": "Retries, backoff and jitter",
       "play": "workshop",
-      "goal": "Space retries so they don't arrive together."
+      "goal": "Time each retry, and send again only what is safe to repeat."
      },
      {
       "id": "L09-S04",
@@ -569,7 +569,7 @@
       "id": "L09-S06",
       "title": "Redundancy and failover",
       "play": "journey",
-      "goal": "Follow traffic from a failed node to its standby."
+      "goal": "Follow traffic as servers fail, then bring in a standby database."
      },
      {
       "id": "L09-S07",
@@ -1166,6 +1166,11 @@
     "family": "index-pages",
     "tag": "index-pages",
     "required": true
+   },
+   {
+    "family": "index-pages-cause",
+    "tag": "index-pages-cause",
+    "required": true
    }
   ],
   "L05-S03": [
@@ -1273,6 +1278,11 @@
     "family": "shard-reach",
     "tag": "shard-reach",
     "required": true
+   },
+   {
+    "family": "shard-place-cause",
+    "tag": "shard-place-cause",
+    "required": true
    }
   ],
   "L06-S05": [
@@ -1280,12 +1290,22 @@
     "family": "ring-place",
     "tag": "ring-place",
     "required": true
+   },
+   {
+    "family": "ring-place-cause",
+    "tag": "ring-place-cause",
+    "required": true
    }
   ],
   "L06-S06": [
    {
     "family": "quorum-pick",
     "tag": "quorum-pick",
+    "required": true
+   },
+   {
+    "family": "quorum-pick-cause",
+    "tag": "quorum-pick-cause",
     "required": true
    }
   ],
@@ -1368,6 +1388,11 @@
     "family": "offset-resume",
     "tag": "offset-resume",
     "required": true
+   },
+   {
+    "family": "offset-resume-cause",
+    "tag": "offset-resume-cause",
+    "required": true
    }
   ],
   "L07-S06": [
@@ -1379,6 +1404,11 @@
    {
     "family": "prefetch-window",
     "tag": "prefetch-window",
+    "required": true
+   },
+   {
+    "family": "prefetch-window-cause",
+    "tag": "prefetch-window-cause",
     "required": true
    }
   ],
@@ -1447,6 +1477,11 @@
     "family": "vector-order",
     "tag": "vector-order",
     "required": true
+   },
+   {
+    "family": "vector-order-cause",
+    "tag": "vector-order-cause",
+    "required": true
    }
   ],
   "L08-S04": [
@@ -1472,6 +1507,11 @@
    {
     "family": "quorum-size",
     "tag": "quorum-size",
+    "required": true
+   },
+   {
+    "family": "quorum-size-cause",
+    "tag": "quorum-size-cause",
     "required": true
    },
    {
@@ -1503,6 +1543,82 @@
    {
     "family": "saga-walk",
     "tag": "saga-walk",
+    "required": true
+   }
+  ],
+  "L09-S01": [
+   {
+    "family": "fail-sight",
+    "tag": "fail-sight",
+    "required": true
+   }
+  ],
+  "L09-S02": [
+   {
+    "family": "timeout-cut",
+    "tag": "timeout-cut",
+    "required": true
+   }
+  ],
+  "L09-S03": [
+   {
+    "family": "backoff-times",
+    "tag": "backoff-times",
+    "required": true
+   },
+   {
+    "family": "retry-call",
+    "tag": "retry-call",
+    "required": true
+   }
+  ],
+  "L09-S04": [
+   {
+    "family": "breaker-state",
+    "tag": "breaker-state",
+    "required": true
+   }
+  ],
+  "L09-S05": [
+   {
+    "family": "pool-admit",
+    "tag": "pool-admit",
+    "required": true
+   },
+   {
+    "family": "pool-size",
+    "tag": "pool-size",
+    "required": true
+   }
+  ],
+  "L09-S06": [
+   {
+    "family": "failover-path",
+    "tag": "failover-path",
+    "required": true
+   },
+   {
+    "family": "failover-order",
+    "tag": "failover-order",
+    "required": true
+   }
+  ],
+  "L09-S07": [
+   {
+    "family": "availability",
+    "tag": "availability",
+    "required": true
+   }
+  ],
+  "L09-S08": [
+   {
+    "family": "shed-reject",
+    "tag": "shed-reject",
+    "required": true
+   },
+   {
+    "family": "still-worth",
+    "tag": "still-worth",
     "required": true
    }
   ],
@@ -1813,10 +1929,22 @@
     "availability"
    ]
   },
+  "backoff-times": {
+   "template": "dial",
+   "tags": [
+    "backoff-times"
+   ]
+  },
   "boundary-breaks": {
    "template": "sort",
    "tags": [
     "boundary-breaks"
+   ]
+  },
+  "breaker-state": {
+   "template": "mark",
+   "tags": [
+    "breaker-state"
    ]
   },
   "bucket-gate": {
@@ -2005,6 +2133,24 @@
     "exposed-spots"
    ]
   },
+  "fail-sight": {
+   "template": "sort",
+   "tags": [
+    "fail-sight"
+   ]
+  },
+  "failover-order": {
+   "template": "order",
+   "tags": [
+    "failover-order"
+   ]
+  },
+  "failover-path": {
+   "template": "trace",
+   "tags": [
+    "failover-path"
+   ]
+  },
   "fanout-count": {
    "template": "dial",
    "tags": [
@@ -2087,6 +2233,12 @@
    "template": "dial",
    "tags": [
     "index-pages"
+   ]
+  },
+  "index-pages-cause": {
+   "template": "mark",
+   "tags": [
+    "index-pages-cause"
    ]
   },
   "insert-check": {
@@ -2203,6 +2355,12 @@
     "offset-resume"
    ]
   },
+  "offset-resume-cause": {
+   "template": "mark",
+   "tags": [
+    "offset-resume-cause"
+   ]
+  },
   "order-kept": {
    "template": "mark",
    "tags": [
@@ -2257,10 +2415,28 @@
     "partition-pick"
    ]
   },
+  "pool-admit": {
+   "template": "sort",
+   "tags": [
+    "pool-admit"
+   ]
+  },
+  "pool-size": {
+   "template": "dial",
+   "tags": [
+    "pool-size"
+   ]
+  },
   "prefetch-window": {
    "template": "mark",
    "tags": [
     "prefetch-window"
+   ]
+  },
+  "prefetch-window-cause": {
+   "template": "dial",
+   "tags": [
+    "prefetch-window-cause"
    ]
   },
   "push-channel": {
@@ -2293,10 +2469,22 @@
     "quorum-pick"
    ]
   },
+  "quorum-pick-cause": {
+   "template": "dial",
+   "tags": [
+    "quorum-pick-cause"
+   ]
+  },
   "quorum-size": {
    "template": "dial",
    "tags": [
     "quorum-size"
+   ]
+  },
+  "quorum-size-cause": {
+   "template": "dial",
+   "tags": [
+    "quorum-size-cause"
    ]
   },
   "read-allowed": {
@@ -2329,6 +2517,12 @@
     "replay-state"
    ]
   },
+  "retry-call": {
+   "template": "sort",
+   "tags": [
+    "retry-call"
+   ]
+  },
   "retry-order": {
    "template": "order",
    "tags": [
@@ -2351,6 +2545,12 @@
    "template": "sort",
    "tags": [
     "ring-place"
+   ]
+  },
+  "ring-place-cause": {
+   "template": "dial",
+   "tags": [
+    "ring-place-cause"
    ]
   },
   "role-grants": {
@@ -2473,6 +2673,12 @@
     "shard-place"
    ]
   },
+  "shard-place-cause": {
+   "template": "dial",
+   "tags": [
+    "shard-place-cause"
+   ]
+  },
   "shard-reach": {
    "template": "mark",
    "tags": [
@@ -2483,6 +2689,12 @@
    "template": "mark",
    "tags": [
     "shared-cache-answer"
+   ]
+  },
+  "shed-reject": {
+   "template": "mark",
+   "tags": [
+    "shed-reject"
    ]
   },
   "skew-order": {
@@ -2533,6 +2745,12 @@
     "sticky-cookie"
    ]
   },
+  "still-worth": {
+   "template": "sort",
+   "tags": [
+    "still-worth"
+   ]
+  },
   "store-links": {
    "template": "connect",
    "tags": [
@@ -2549,6 +2767,12 @@
    "template": "order",
    "tags": [
     "tcp-exchange"
+   ]
+  },
+  "timeout-cut": {
+   "template": "mark",
+   "tags": [
+    "timeout-cut"
    ]
   },
   "tls-flight": {
@@ -2591,6 +2815,12 @@
    "template": "sort",
    "tags": [
     "vector-order"
+   ]
+  },
+  "vector-order-cause": {
+   "template": "connect",
+   "tags": [
+    "vector-order-cause"
    ]
   },
   "vector-stamp": {
@@ -2968,7 +3198,34 @@
   "K828": "knowledge/L08.json",
   "K829": "knowledge/L08.json",
   "K830": "knowledge/L08.json",
-  "K9": "knowledge/gold.json"
+  "K9": "knowledge/gold.json",
+  "K901": "knowledge/L09.json",
+  "K902": "knowledge/L09.json",
+  "K903": "knowledge/L09.json",
+  "K904": "knowledge/L09.json",
+  "K905": "knowledge/L09.json",
+  "K906": "knowledge/L09.json",
+  "K907": "knowledge/L09.json",
+  "K908": "knowledge/L09.json",
+  "K909": "knowledge/L09.json",
+  "K910": "knowledge/L09.json",
+  "K911": "knowledge/L09.json",
+  "K912": "knowledge/L09.json",
+  "K913": "knowledge/L09.json",
+  "K914": "knowledge/L09.json",
+  "K915": "knowledge/L09.json",
+  "K916": "knowledge/L09.json",
+  "K917": "knowledge/L09.json",
+  "K918": "knowledge/L09.json",
+  "K919": "knowledge/L09.json",
+  "K920": "knowledge/L09.json",
+  "K921": "knowledge/L09.json",
+  "K922": "knowledge/L09.json",
+  "K923": "knowledge/L09.json",
+  "K924": "knowledge/L09.json",
+  "K925": "knowledge/L09.json",
+  "K926": "knowledge/L09.json",
+  "K927": "knowledge/L09.json"
  },
  "sources": {
   "abadi-pacelc": "knowledge/L06.json",
@@ -2982,6 +3239,7 @@
   "aws-alb-sticky": "knowledge/L03.json",
   "aws-cloudfront-delivery": "knowledge/L03.json",
   "aws-db-encryption-l11": "knowledge/L11.json",
+  "aws-distributed-challenges": "knowledge/L09.json",
   "aws-ec2-throttling-l02": "knowledge/L02.json",
   "aws-elasticache-strategies": "knowledge/gold.json",
   "aws-encryption-sdk-l11": "knowledge/L11.json",
@@ -2994,12 +3252,17 @@
   "aws-nlb-intro": "knowledge/L03.json",
   "aws-outbox-pattern": "knowledge/L07.json",
   "aws-reliability-principles": "knowledge/L06.json",
+  "aws-sdk-retry": "knowledge/L09.json",
   "aws-sqs-dlq": "knowledge/L07.json",
   "aws-sqs-visibility": "knowledge/L07.json",
+  "aws-timeouts-retries": "knowledge/L09.json",
   "aws-wa-availability": "knowledge/gold.json",
+  "aws-wa-hard-dependencies": "knowledge/L09.json",
   "azure-api-gateway": "knowledge/L03.json",
   "azure-autoscaling": "knowledge/L06.json",
+  "azure-bulkhead": "knowledge/L09.json",
   "azure-cache-aside": "knowledge/L04.json",
+  "azure-circuit-breaker": "knowledge/L09.json",
   "azure-cqrs": "knowledge/L12.json",
   "azure-data-models": "knowledge/L05.json",
   "azure-event-sourcing": "knowledge/L12.json",
@@ -3035,6 +3298,8 @@
   "grpc-core-l02": "knowledge/L02.json",
   "grpc-http2-l02": "knowledge/L02.json",
   "haproxy-config-3-0": "knowledge/L03.json",
+  "hystrix-configuration": "knowledge/L09.json",
+  "hystrix-how-it-works": "knowledge/L09.json",
   "k8s-dns": "knowledge/L12.json",
   "k8s-probes": "knowledge/L12.json",
   "k8s-rbac-l11": "knowledge/L11.json",
@@ -3054,6 +3319,7 @@
   "oidc-core-l11": "knowledge/L11.json",
   "oneil-lsm": "knowledge/L05.json",
   "osdi06-bigtable": "knowledge/L05.json",
+  "pacemaker-fencing": "knowledge/L09.json",
   "paystack-webhooks-polling-l02": "knowledge/L02.json",
   "pg-btree": "knowledge/L05.json",
   "pg-constraints": "knowledge/L05.json",
@@ -3065,6 +3331,7 @@
   "pg-wal-async": "knowledge/L05.json",
   "pg-wal-config": "knowledge/L05.json",
   "pg-wal-readme": "knowledge/L05.json",
+  "postgresql-failover": "knowledge/L09.json",
   "postgresql-hot-standby": "knowledge/L06.json",
   "postgresql-standby": "knowledge/L06.json",
   "postgresql-wal-config": "knowledge/L06.json",
@@ -3093,6 +3360,7 @@
   "rfc8725-l11": "knowledge/L11.json",
   "rfc9106-l11": "knowledge/L11.json",
   "rfc9110": "knowledge/L01.json",
+  "rfc9110-idempotent": "knowledge/L09.json",
   "rfc9110-l02": "knowledge/L02.json",
   "rfc9110-l11": "knowledge/L11.json",
   "rfc9111": "knowledge/L04.json",
@@ -3101,12 +3369,15 @@
   "rfc9112": "knowledge/L01.json",
   "rfc9114": "knowledge/L01.json",
   "rfc9293": "knowledge/L01.json",
+  "route53-failover": "knowledge/L09.json",
+  "route53-health-status": "knowledge/L09.json",
   "sagas-1987": "knowledge/L08.json",
   "shopify-modular-monolith": "knowledge/L12.json",
   "slack-pagination-l02": "knowledge/L02.json",
   "spanner-osdi12": "knowledge/L08.json",
   "spanner-truetime-docs": "knowledge/L08.json",
   "sre-cascading-failures": "knowledge/L03.json",
+  "sre-handling-overload": "knowledge/L09.json",
   "stripe-webhooks-l02": "knowledge/L02.json",
   "systems-metro-model": "knowledge/L13.json",
   "terry-baseball": "knowledge/L06.json",

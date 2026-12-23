@@ -1,0 +1,45 @@
+{
+ "family": "still-worth",
+ "template": "sort",
+ "rules": [
+  "K927"
+ ],
+ "replay": "A seed varies the kinds of job, their times, and how long each request has waited against its limit.",
+ "levels": "Two kinds of job, always with one request that has exactly enough time and one that is a second short.",
+ "view": {
+  "facts": {
+   "$concat": [
+    {
+     "$each": "$.jobs",
+     "item": {
+      "label": "{$item.kind} takes",
+      "value": "{$item.seconds} s"
+     }
+    },
+    [
+     {
+      "label": "Label shows",
+      "value": "time gone of the caller's limit"
+     }
+    ]
+   ]
+  },
+  "bins": [
+   {
+    "id": "work",
+    "label": "Work on it"
+   },
+   {
+    "id": "drop",
+    "label": "Drop it"
+   }
+  ],
+  "items": {
+   "$each": "$.requests",
+   "item": {
+    "id": "$item.id",
+    "label": "{$item.kind} {$item.waited} of {$item.limit} s"
+   }
+  }
+ }
+}

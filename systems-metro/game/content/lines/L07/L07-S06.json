@@ -61,6 +61,11 @@
       "family": "prefetch-window",
       "tag": "prefetch-window",
       "required": true
+    },
+    {
+      "family": "prefetch-window-cause",
+      "tag": "prefetch-window-cause",
+      "required": true
     }
   ]
 }

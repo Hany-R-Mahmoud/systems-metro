@@ -1,0 +1,22 @@
+{
+ "family": "retry-call",
+ "template": "sort",
+ "rules": ["K909", "K910"],
+ "replay": "A seed varies the number of tries allowed, the methods, why each call failed and how many tries it has had.",
+ "levels": "Eight calls, always with a POST with and without a key, a call that has used its last try and a rejected one.",
+ "view": {
+  "facts": [
+   { "label": "Tries allowed", "value": "{$.max} in all" },
+   { "label": "#2", "value": "2 tries made" },
+   { "label": "lost", "value": "connection dropped" },
+   { "label": "bad", "value": "malformed" },
+   { "label": "busy", "value": "rejected: overload" },
+   { "label": "+key", "value": "safe to repeat" }
+  ],
+  "bins": [
+   { "id": "again", "label": "Send again" },
+   { "id": "stop", "label": "Give up" }
+  ],
+  "items": { "$each": "$.calls", "item": { "id": "$item.id", "label": "$item.label" } }
+ }
+}

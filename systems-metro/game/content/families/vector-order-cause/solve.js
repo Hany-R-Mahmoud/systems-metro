@@ -1,0 +1,129 @@
+// Cause step of rules K807 to K809: add one message that orders two events and leaves a third apart.
+const BELIEF = 'A message passes on only what its sender did itself, not what the sender had heard.';
+const RULES = ['K807', 'K808', 'K809'];
+const NAMES = ['Dam', 'Mill', 'Pier'];
+
+function mulberry32(a) {
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const tick = (e) => e.at[0];
+const gauge = (e) => e.at[1];
+
+// Each event's counts, taken in tick order: every message arrives at a later tick than it left.
+function vectors(events, messages) {
+  const counts = {};
+  const latest = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const e of [...events].sort((x, y) => tick(x) - tick(y))) {
+    const v = [...latest[gauge(e)]];
+    v[gauge(e)]++;
+    for (const [from, to] of messages) if (to === e.id) counts[from].forEach((n, i) => { v[i] = Math.max(v[i], n); });
+    counts[e.id] = latest[gauge(e)] = v;
+  }
+  return counts;
+}
+
+const before = (a, b) => a.every((n, i) => n <= b[i]) && a.some((n, i) => n < b[i]);
+const linked = (v, a, b) => before(v[a], v[b]) || before(v[b], v[a]);
+const sent = (c) => c.messages.map((m) => [m.from, m.to]);
+
+function goalMet(c, v) {
+  const [a, b] = c.goal.order;
+  return linked(v, a, b) && !linked(v, c.goal.apart, a) && !linked(v, c.goal.apart, b);
+}
+
+// Events the new message may use: not yet in a message and not named in the goal.
+function open(c) {
+  const used = new Set([...sent(c).flat(), ...c.goal.order, c.goal.apart]);
+  return c.events.filter((e) => !used.has(e.id));
+}
+
+// Every message the rules on the board allow.
+function options(c) {
+  const free = open(c);
+  return free.flatMap((s) => free.filter((r) => gauge(r) !== gauge(s) && tick(r) > tick(s)).map((r) => [s.id, r.id]));
+}
+
+export function judge(c, answer) {
+  if (!Array.isArray(answer) || answer.length !== 1 || !Array.isArray(answer[0])) return { correct: false };
+  const [from, to] = answer[0];
+  if (!options(c).some(([s, r]) => s === from && r === to)) return { correct: false, allowed: false };
+  const v = vectors(c.events, [...sent(c), [from, to]]);
+  return { correct: goalMet(c, v), allowed: true, ordered: linked(v, ...c.goal.order) };
+}
+
+// Under the belief, a message tells the receiver about the sender's own gauge and nothing else.
+function believed(c, messages) {
+  const byId = Object.fromEntries(c.events.map((e) => [e.id, e]));
+  const reaches = (x, y) => (gauge(byId[x]) === gauge(byId[y]) ? tick(byId[x]) < tick(byId[y]) : messages.some(([s, r]) =>
+    gauge(byId[s]) === gauge(byId[x]) && gauge(byId[r]) === gauge(byId[y]) && tick(byId[s]) >= tick(byId[x]) && tick(byId[r]) <= tick(byId[y])));
+  const tied = (x, y) => reaches(x, y) || reaches(y, x);
+  const [a, b] = c.goal.order;
+  return tied(a, b) && !tied(c.goal.apart, a) && !tied(c.goal.apart, b);
+}
+
+const beliefLink = (c) => options(c).find((m) => believed(c, [...sent(c), m]) && !judge(c, [m]).correct);
+
+export function solve(c) {
+  const right = options(c).filter((m) => judge(c, [m]).correct).map((m) => [m]);
+  // the longest message there is room for
+  const free = open(c).sort((x, y) => tick(x) - tick(y) || gauge(x) - gauge(y));
+  const last = free.filter((e) => gauge(e) !== gauge(free[0])).at(-1);
+  const wrong = beliefLink(c);
+  return {
+    answer: right[0],
+    accepts: right,
+    belief: { text: BELIEF, answer: wrong ? [wrong] : [] },
+    extremes: [[], [[free[0].id, last.id]]],
+    rule: 'K807',
+  };
+}
+
+export const accepts = (c) => solve(c).accepts;
+
+function build(ticks, messages, [a, b, apart], seed, tag) {
+  const events = ticks.flatMap((list, row) => list.map((t) => ({ id: `${NAMES[row].toLowerCase()}-t${t}`, label: `${NAMES[row]} t${t}`, at: [t - 1, row] })));
+  const v = vectors(events, messages);
+  for (const e of events) e.vector = `[${v[e.id].join(',')}]`;
+  const name = (id) => events.find((e) => e.id === id).label;
+  const ask = `Add one message: order ${name(a)} and ${name(b)}, and keep ${name(apart)} concurrent with both.`;
+  return { id: `vector-order-cause-seed-${seed}`, tag, rules: RULES, ask, events, messages: messages.map(([from, to]) => ({ from, to })), goal: { order: [a, b], apart }, limits: { messages: 1 } };
+}
+
+// Built to order, not searched for. X gets a message with the third gauge's news between its two
+// free events; Y is the gauge of the later event. Half the cases run the same story backwards in time.
+export function generate(seed, tag = 'vector-order-cause', level = 0) {
+  const random = mulberry32(seed >>> 0);
+  const int = (n) => Math.floor(random() * n);
+  const rows = [0, 1, 2];
+  const x = rows.splice(int(3), 1)[0];
+  const y = rows.splice(int(2), 1)[0];
+  const z = rows[0];
+  // At level 1 the second event of Y is too early to be reached, so one message is left.
+  const early = level === 1 ? 1 + int(2) : 1 + int(4);
+  // The third gauge's event sends at tick 1 (shape 0) or 2 (shape 1), or comes just before the sender (2).
+  const shape = level === 1 ? 1 : int(3);
+  const apart = shape === 1 ? 2 : 1;
+  const sender = shape === 0 ? 1 : 2;
+  let other = shape === 0 ? 2 + int(5) : [1, 3, 4, 5, 6][int(5)];
+  if (shape === 2) other = 2;
+  if (level === 1) other = 1;
+  const back = int(2) === 1;
+  const at = (t) => (back ? 7 - t : t);
+  const id = (row, t) => `${NAMES[row].toLowerCase()}-t${at(t)}`;
+  const link = (from, fromTick, to, toTick) => (back ? [id(to, toTick), id(from, fromTick)] : [id(from, fromTick), id(to, toTick)]);
+  const ticks = [];
+  ticks[x] = [1, 2, 3, 4];
+  ticks[y] = [early, 5, 6];
+  ticks[z] = [apart, other];
+  const messages = [link(z, sender, x, 3)];
+  // A second message that changes nothing in the goal.
+  if (level === 1) messages.push(link(z, 1, y, 6));
+  const named = [id(x, 1), id(y, 6), id(z, apart)];
+  return build(ticks.map((list) => list.map(at).sort()), messages, named, seed, tag);
+}
