@@ -70,3 +70,10 @@ The owner found the first 19 images too few and shown in too few places, and cho
 4. **Words for pictures.** Every picture here is decoration: empty `alt`. The station's name and the ruling's words carry the meaning.
 5. **Offline.** The first 19 pictures, the poses and the how-to panels are saved at install. Station pictures, banners and line-end cards are saved when their line is first opened, so the install stays small.
 6. **Data-driven.** Pictures are found by file name from the picture list; a station's picture is `station-<station id>`. No station file names a picture.
+
+## Amendment 6, 2026-12-23, lines 11 and 12 move to lead C, and names for controls
+
+1. **Ownership.** Lead C owns content lines L11 and L12 whole: rules, cards, families, oracles, the answer files in `tests/d/answers/`, both reviews and one fix round. Lead D's briefs, source rules and check tool apply unchanged; lead D's extra points are in `docs/briefs/c-lines.md`. Lead D keeps L09 and L10.
+2. **Cause steps stay with lead D.** The cause steps of `L11-S02`, `L11-S03` and `L12-S08` are lead D's and come last, after lead C's call steps for those stations are on `main`.
+3. **Names for controls.** Every control a player can use carries `data-ga-action`. Lead B adds it in its templates and on the board, with a check that plays all seven templates by those names only. Lead C adds it to the controls in `play/build/`. Lead A keeps it on the shell's controls.
+4. **Replay field.** A family that exports `replay(c, answer)` also has the `replay` field in its `view`, as `docs/template-views.md` gives it. A family with the export and without the field is a failure in the view check.

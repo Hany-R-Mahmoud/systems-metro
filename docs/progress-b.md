@@ -16,6 +16,8 @@
 
 - 2026-12-23: red-team, 25 findings, applied in plan and views version 2 (`1fa9a6a`). `judge` merged with 41 gold cases (`9022375`); it also matches `rush-hour` on 9 of 9 cases. Board merged: layout and board checks pass, screenshots skipped by default. A zone frame got a negative size in a 0 or 1 px box; fixed in `6832989`.
 
+- 2026-12-23, 20:00: the usage limit stopped w11 half way; its files were kept, read and found sound, and it was resumed with the same scope. Lead D's `lru-evict` replay export matches the key and section 8 on 2,012 cases, for an empty, a right and a wrong answer.
+
 ## Rounds
 
 | Step | Worker rounds | Review rounds |
@@ -29,7 +31,10 @@
 | w8 connect | 1 | 0 |
 | w9 sort | 1 | 0 |
 | w10 dial | 1 | 0 |
-| w11 replay | 1 (running) | 0 |
+| w7 place | 1 | 0 |
+| w11 replay | 1 | 0 |
+| w12 cause steps | 1 (running) | 0 |
+| w13 board changes | 1 (running) | 0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -49,7 +54,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- All seven templates are merged; `place` after the owner approved one retry ("موافق للاتنين", 2026-12-23). Running: w11, the replay in `mark` first for the style gate, brief `docs/briefs/b-w11.md`, in `.worktrees/b-board-w11`.
-- When w11 reports: merge, MERGE READY, then a fresh worker (w13) for the rest of the brief, `place` included, from `docs/worker-notes/b-w11.md`.
+- All seven templates are merged, and every one has `replay(frames)`. Running: w12 (cause steps, `check-view`, frame and mover) and w13 (board options, Remove buttons, board words), briefs `docs/briefs/b-w12.md` and `b-w13.md`, files don't overlap. When one reports: review, commit on its branch, merge, remove its worktree, MERGE READY.
 - Lead C took the fix for the stepper that covers a name on the build board.
-- Then w12: keyboard and phone pass over all seven, and the board's own words moved out of `board.js` so the shell can replace them.
+- When w12 and w13 are merged: w14, lead A's findings on the real screens (shared left edge, quieter open place, size of the right answer, arrowheads and labels, `data-ga-action`), brief `docs/briefs/b-w14.md`.
+- Then w15: keyboard and phone pass over all seven with lead D's real families. After it, DONE: B, and lines of content from the dispatcher.

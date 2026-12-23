@@ -11,7 +11,7 @@ import { startServer } from './server.mjs';
 
 export const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } };
 
-export async function openDev({ t, f, c, size = 'phone' }) {
+export async function openDev({ t, f, c, size = 'phone', replay = false }) {
   const server = await startServer();
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: SIZES[size], reducedMotion: 'reduce' });
@@ -21,7 +21,7 @@ export async function openDev({ t, f, c, size = 'phone' }) {
   page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('.css')) errors.push(m.text()); });
   const close = async () => { await browser.close(); await server.close(); };
   try {
-    const query = new URLSearchParams({ t, f, ...(c ? { c } : {}) });
+    const query = new URLSearchParams({ t, f, ...(c ? { c } : {}), ...(replay ? { replay: '1' } : {}) });
     await page.goto(`${server.url}/tests/b/page.html?${query}`);
     await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
   } catch (err) {
