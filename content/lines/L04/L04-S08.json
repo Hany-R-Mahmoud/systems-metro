@@ -72,6 +72,12 @@
       "tag": "stampede-guard",
       "required": true,
       "first": "sg-none-same-burst"
+    },
+    {
+      "family": "stampede-guard-cause",
+      "tag": "stampede-guard-cause",
+      "required": true,
+      "first": "sgc-01"
     }
   ]
 }

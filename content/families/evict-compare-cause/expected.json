@@ -1,0 +1,11 @@
+{
+ "family": "evict-compare-cause",
+ "answers": [
+  {"id": "ecc-01", "answer": {"parts": [["C", "C"]]}, "accepts": [{"parts": [["C", "C"]]}], "belief": {"text": "Reading each other key once is enough to make LFU drop the key I leave alone.", "answer": {"parts": [["C"]]}}, "extremes": [{"parts": [[]]}, {"parts": [["A", "B"]]}], "rules": ["K6", "K409"]},
+  {"id": "ecc-02", "answer": {"parts": [["B", "B"]]}, "accepts": [{"parts": [["B", "B"]]}, {"parts": [["B", "B", "B"]]}], "belief": {"text": "Reading each other key once is enough to make LFU drop the key I leave alone.", "answer": {"parts": [["B"]]}}, "extremes": [{"parts": [[]]}, {"parts": [["A", "B", "C"]]}], "rules": ["K6", "K409"]},
+  {"id": "ecc-03", "answer": {"parts": [["A", "A"]]}, "accepts": [{"parts": [["A", "A"]]}, {"parts": [["A", "A", "A"]]}], "belief": {"text": "Reading each other key once is enough to make LFU drop the key I leave alone.", "answer": {"parts": [["A"]]}}, "extremes": [{"parts": [[]]}, {"parts": [["A", "B", "C"]]}], "rules": ["K6", "K409"]},
+  {"id": "ecc-04", "answer": {"parts": [["A", "C", "C"]]}, "accepts": [{"parts": [["A", "C", "C"]]}, {"parts": [["C", "A", "C"]]}], "belief": {"text": "Reading each other key once is enough to make LFU drop the key I leave alone.", "answer": {"parts": [["C"]]}}, "extremes": [{"parts": [[]]}, {"parts": [["A", "B", "C"]]}], "rules": ["K6", "K409"]},
+  {"id": "ecc-05", "answer": {"parts": [["B", "B"]]}, "accepts": [{"parts": [["B", "B"]]}], "belief": {"text": "Reading each other key once is enough to make LFU drop the key I leave alone.", "answer": {"parts": [["B"]]}}, "extremes": [{"parts": [[]]}, {"parts": [["B", "A"]]}], "rules": ["K6", "K409"]},
+  {"id": "ecc-06", "answer": {"parts": [["B", "C", "B"]]}, "accepts": [{"parts": [["B", "C", "B"]]}, {"parts": [["C", "B", "B"]]}], "belief": {"text": "Reading each other key once is enough to make LFU drop the key I leave alone.", "answer": {"parts": [["B"]]}}, "extremes": [{"parts": [[]]}, {"parts": [["B", "C", "A"]]}], "rules": ["K6", "K409"]}
+ ]
+}
