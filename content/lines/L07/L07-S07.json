@@ -1,0 +1,68 @@
+{
+  "id": "L07-S07",
+  "card": {
+    "points": [
+      "Retries give a failed message another chance, and a dead-letter queue sets aside one that keeps failing.",
+      "A delivered message is hidden for a set time. If it is not deleted by then, it can be taken again.",
+      "A receive limit caps how often one message is handed out. After the last one fails, it goes to dead letters.",
+      "Here one worker takes the earliest-sent message that is not hidden. Real queues may not keep that order."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "queue",
+          "piece": "queue",
+          "label": "Queue"
+        },
+        {
+          "id": "worker",
+          "piece": "worker",
+          "label": "Worker"
+        },
+        {
+          "id": "done",
+          "piece": "database",
+          "label": "Done"
+        },
+        {
+          "id": "dlq",
+          "piece": "queue",
+          "label": "Dead letters"
+        }
+      ],
+      "links": [
+        {
+          "from": "queue",
+          "to": "worker",
+          "label": "hand out"
+        },
+        {
+          "from": "worker",
+          "to": "done",
+          "label": "success"
+        },
+        {
+          "from": "queue",
+          "to": "dlq",
+          "label": "out of tries"
+        }
+      ]
+    },
+    "rules": [
+      "K720",
+      "K721"
+    ]
+  },
+  "steps": [
+    {
+      "family": "dead-letter",
+      "tag": "dead-letter",
+      "required": true
+    },
+    {
+      "family": "retry-order",
+      "tag": "retry-order",
+      "required": true
+    }
+  ]
+}

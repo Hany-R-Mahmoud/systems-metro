@@ -1,0 +1,71 @@
+{
+  "id": "L07-S08",
+  "card": {
+    "points": [
+      "A transactional outbox stops a saved change and the message about it from drifting apart.",
+      "Saving to a database and sending to a broker are two separate writes, and either can fail alone.",
+      "With an outbox, the change and an event row are written in one transaction: both are kept or neither is.",
+      "A relay sends committed event rows to the broker, and removes a row only after the broker accepts it.",
+      "The same event can be sent more than once, so whatever receives it must be safe to repeat."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "piece": "service",
+          "label": "App"
+        },
+        {
+          "id": "db",
+          "piece": "database",
+          "label": "Database"
+        },
+        {
+          "id": "relay",
+          "piece": "worker",
+          "label": "Relay"
+        },
+        {
+          "id": "broker",
+          "piece": "queue",
+          "label": "Broker"
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "db",
+          "label": "one commit"
+        },
+        {
+          "from": "db",
+          "to": "relay",
+          "label": "read rows"
+        },
+        {
+          "from": "relay",
+          "to": "broker",
+          "label": "send"
+        }
+      ]
+    },
+    "rules": [
+      "K722",
+      "K723",
+      "K724",
+      "K725"
+    ]
+  },
+  "steps": [
+    {
+      "family": "outbox-order",
+      "tag": "outbox-order",
+      "required": true
+    },
+    {
+      "family": "outbox-reach",
+      "tag": "outbox-reach",
+      "required": true
+    }
+  ]
+}

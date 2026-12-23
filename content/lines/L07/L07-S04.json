@@ -1,0 +1,76 @@
+{
+  "id": "L07-S04",
+  "card": {
+    "points": [
+      "Partitions split a topic so several readers can work at once, while related messages stay together.",
+      "Messages with the same key go to the same partition while the number of partitions stays the same.",
+      "Here the partition is the remainder of the key number divided by the partition count. Partitions count from 0.",
+      "Order is promised within one partition, not between partitions.",
+      "Adding partitions changes that division for new messages. Messages already stored stay where they are."
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "sender",
+          "piece": "service",
+          "label": "Producer"
+        },
+        {
+          "id": "p0",
+          "piece": "queue",
+          "label": "Partition 0"
+        },
+        {
+          "id": "p1",
+          "piece": "queue",
+          "label": "Partition 1"
+        },
+        {
+          "id": "reader",
+          "piece": "worker",
+          "label": "Readers"
+        }
+      ],
+      "links": [
+        {
+          "from": "sender",
+          "to": "p0",
+          "label": "even keys"
+        },
+        {
+          "from": "sender",
+          "to": "p1",
+          "label": "odd keys"
+        },
+        {
+          "from": "p0",
+          "to": "reader",
+          "label": "in order"
+        },
+        {
+          "from": "p1",
+          "to": "reader",
+          "label": "in order"
+        }
+      ]
+    },
+    "rules": [
+      "K710",
+      "K711",
+      "K712",
+      "K713"
+    ]
+  },
+  "steps": [
+    {
+      "family": "partition-pick",
+      "tag": "partition-pick",
+      "required": true
+    },
+    {
+      "family": "order-kept",
+      "tag": "order-kept",
+      "required": true
+    }
+  ]
+}

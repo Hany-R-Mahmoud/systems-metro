@@ -1,0 +1,6 @@
+{
+  "L07-S04": {
+    "title": "Ordering and partitions",
+    "goal": "Keep one key's messages in order when a topic has several partitions."
+  }
+}
