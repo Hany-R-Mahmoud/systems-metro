@@ -6,8 +6,7 @@
    "Opening takes three messages: SYN from the caller, SYN-ACK back, then ACK.",
    "Each side picks its own first number. Data bytes, SYN and FIN use up numbers. An ACK names the next number expected.",
    "Each direction closes by itself with a FIN and an ACK, so the other side can still send for a while.",
-   "The side that closed first waits a while (TIME-WAIT) before it forgets the connection.",
-   "ACK numbers are easy to get wrong by one. Count what the answered message used up."
+   "The side that closed first waits a while (TIME-WAIT) before it forgets the connection."
   ],
   "diagram": {
    "nodes": [

@@ -6,8 +6,7 @@
    "Resource style names a thing and picks an HTTP method. gRPC names a method on a service instead.",
    "A gRPC call is unary or streaming: the client, the server, or both may send a series of messages.",
    "On HTTP/2 every gRPC request is a POST, to a path made of the service name and the method name.",
-   "A cache can answer a GET from a fresh stored copy. It cannot answer a POST from a stored reply.",
-   "A call that only reads can still travel as POST, and a lot of data alone does not make a call a stream."
+   "A cache can answer a GET from a fresh stored copy. It cannot answer a POST from a stored reply."
   ],
   "diagram": {
    "nodes": [
