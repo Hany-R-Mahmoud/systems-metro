@@ -1,0 +1,24 @@
+{
+ "family": "boundary-breaks",
+ "template": "sort",
+ "rules": [
+  "K1202",
+  "K1203"
+ ],
+ "replay": "A seed varies the modules, what each offers, and the calls, reads and writes between them.",
+ "levels": "Three modules, 7 uses, with at least one read and one call of something not offered.",
+ "view": {
+  "facts": "$.board.facts",
+  "bins": [
+   {
+    "id": "keeps",
+    "label": "Respects boundary"
+   },
+   {
+    "id": "breaks",
+    "label": "Breaks boundary"
+   }
+  ],
+  "items": "$.board.items"
+ }
+}

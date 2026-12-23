@@ -1,0 +1,781 @@
+{
+ "family": "release-unit",
+ "replay": "Vary the module names, the apps they are grouped into, and which modules changed.",
+ "cases": [
+  {
+   "id": "ru-01",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Shop",
+    "Bill",
+    "Stock",
+    "Search"
+   ],
+   "units": [
+    [
+     "Shop",
+     "Bill",
+     "Stock"
+    ],
+    [
+     "Search"
+    ]
+   ],
+   "changed": [
+    "Bill"
+   ],
+   "board": {
+    "changed": "Bill",
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       0,
+       2
+      ]
+     },
+     {
+      "id": "search",
+      "piece": "service",
+      "label": "Search",
+      "at": [
+       1,
+       0
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "shop",
+       "bill",
+       "stock"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "search"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-own-unit",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Shop",
+    "Bill",
+    "Tax",
+    "Mail"
+   ],
+   "units": [
+    [
+     "Shop",
+     "Bill",
+     "Tax"
+    ],
+    [
+     "Mail"
+    ]
+   ],
+   "changed": [
+    "Mail"
+   ],
+   "note": "Tests a changed module that is alone in its app.",
+   "board": {
+    "changed": "Mail",
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "tax",
+      "piece": "service",
+      "label": "Tax",
+      "at": [
+       0,
+       2
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       1,
+       0
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "shop",
+       "bill",
+       "tax"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "mail"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "trap-one-module",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Shop",
+    "Bill",
+    "Stock",
+    "Mail"
+   ],
+   "units": [
+    [
+     "Shop",
+     "Bill",
+     "Stock",
+     "Mail"
+    ]
+   ],
+   "changed": [
+    "Mail"
+   ],
+   "note": "Tests module lines inside one app.",
+   "board": {
+    "changed": "Mail",
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       0,
+       2
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       1,
+       0
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "shop",
+       "bill",
+       "stock",
+       "mail"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ru-04",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Shop",
+    "Bill",
+    "Stock",
+    "Ship",
+    "Mail"
+   ],
+   "units": [
+    [
+     "Shop",
+     "Bill"
+    ],
+    [
+     "Stock",
+     "Ship"
+    ],
+    [
+     "Mail"
+    ]
+   ],
+   "changed": [
+    "Ship"
+   ],
+   "board": {
+    "changed": "Ship",
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Ship",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       2,
+       0
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "shop",
+       "bill"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "stock",
+       "ship"
+      ]
+     },
+     {
+      "id": "app-3",
+      "label": "App 3",
+      "nodes": [
+       "mail"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ru-05",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Shop",
+    "Bill",
+    "Stock",
+    "Ship"
+   ],
+   "units": [
+    [
+     "Shop",
+     "Bill"
+    ],
+    [
+     "Stock",
+     "Ship"
+    ]
+   ],
+   "changed": [
+    "Bill",
+    "Ship"
+   ],
+   "note": "Tests changes in two apps.",
+   "board": {
+    "changed": "Bill, Ship",
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Ship",
+      "at": [
+       1,
+       1
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "shop",
+       "bill"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "stock",
+       "ship"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ru-06",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Shop",
+    "Users",
+    "Search",
+    "Bill",
+    "Tax",
+    "Mail"
+   ],
+   "units": [
+    [
+     "Shop",
+     "Users",
+     "Search"
+    ],
+    [
+     "Bill",
+     "Tax"
+    ],
+    [
+     "Mail"
+    ]
+   ],
+   "changed": [
+    "Shop",
+    "Mail"
+   ],
+   "board": {
+    "changed": "Shop, Mail",
+    "nodes": [
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "users",
+      "piece": "service",
+      "label": "Users",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "search",
+      "piece": "service",
+      "label": "Search",
+      "at": [
+       0,
+       2
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "tax",
+      "piece": "service",
+      "label": "Tax",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       2,
+       0
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "shop",
+       "users",
+       "search"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "bill",
+       "tax"
+      ]
+     },
+     {
+      "id": "app-3",
+      "label": "App 3",
+      "nodes": [
+       "mail"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ru-07",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Bill",
+    "Tax",
+    "Shop",
+    "Stock",
+    "Ship"
+   ],
+   "units": [
+    [
+     "Bill",
+     "Tax"
+    ],
+    [
+     "Shop",
+     "Stock",
+     "Ship"
+    ]
+   ],
+   "changed": [
+    "Bill",
+    "Tax"
+   ],
+   "note": "Tests two changes in one app.",
+   "board": {
+    "changed": "Bill, Tax",
+    "nodes": [
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "tax",
+      "piece": "service",
+      "label": "Tax",
+      "at": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Ship",
+      "at": [
+       1,
+       2
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "bill",
+       "tax"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "shop",
+       "stock",
+       "ship"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ru-08",
+   "tag": "release-unit",
+   "rules": [
+    "K1201"
+   ],
+   "ask": "Tap every module that has to be shipped again.",
+   "modules": [
+    "Search",
+    "Shop",
+    "Bill",
+    "Stock",
+    "Ship",
+    "Mail"
+   ],
+   "units": [
+    [
+     "Search"
+    ],
+    [
+     "Shop",
+     "Bill",
+     "Stock",
+     "Ship",
+     "Mail"
+    ]
+   ],
+   "changed": [
+    "Stock"
+   ],
+   "board": {
+    "changed": "Stock",
+    "nodes": [
+     {
+      "id": "search",
+      "piece": "service",
+      "label": "Search",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "shop",
+      "piece": "service",
+      "label": "Shop",
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "id": "bill",
+      "piece": "service",
+      "label": "Bill",
+      "at": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "stock",
+      "piece": "service",
+      "label": "Stock",
+      "at": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "ship",
+      "piece": "service",
+      "label": "Ship",
+      "at": [
+       2,
+       0
+      ]
+     },
+     {
+      "id": "mail",
+      "piece": "service",
+      "label": "Mail",
+      "at": [
+       2,
+       1
+      ]
+     }
+    ],
+    "zones": [
+     {
+      "id": "app-1",
+      "label": "App 1",
+      "nodes": [
+       "search"
+      ]
+     },
+     {
+      "id": "app-2",
+      "label": "App 2",
+      "nodes": [
+       "shop",
+       "bill",
+       "stock",
+       "ship",
+       "mail"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

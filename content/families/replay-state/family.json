@@ -1,0 +1,42 @@
+{
+ "family": "replay-state",
+ "template": "order",
+ "rules": [
+  "K1223",
+  "K1224",
+  "K1225"
+ ],
+ "replay": "A seed varies the free lockers, three to six events with bookings, returns and undos, and the snapshot.",
+ "levels": "A snapshot, and an undo after it of an event from before it.",
+ "view": {
+  "facts": [
+   {
+    "label": "Free lockers at start",
+    "value": "{$.start}"
+   },
+   {
+    "label": "Snapshot",
+    "value": "$.board.snapshot"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Stream, oldest first",
+    "items": {
+     "$each": "$.board.lines",
+     "item": {
+      "label": "$item"
+     }
+    }
+   }
+  ],
+  "tiles": {
+   "$each": "$.board.values",
+   "item": {
+    "id": "v{$item}",
+    "label": "{$item} free"
+   }
+  },
+  "repeat": true
+ }
+}

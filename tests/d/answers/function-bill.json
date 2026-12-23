@@ -1,0 +1,36 @@
+{
+ "samples": [
+  {
+   "case": "plain",
+   "answer": {
+    "gbThousands": 400,
+    "dollars": "8.80"
+   },
+   "correct": true
+  },
+  {
+   "case": "boundary-quiet-month",
+   "answer": {
+    "gbThousands": 0,
+    "dollars": "0.00"
+   },
+   "correct": true
+  },
+  {
+   "case": "trap-no-memory",
+   "answer": {
+    "gbThousands": 1500,
+    "dollars": "16.00"
+   },
+   "correct": false
+  },
+  {
+   "case": "plain",
+   "answer": {
+    "gbThousands": 400,
+    "dollars": "8.00"
+   },
+   "correct": false
+  }
+ ]
+}

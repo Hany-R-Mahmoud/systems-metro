@@ -1,0 +1,8 @@
+{
+ "samples": [
+  {"case": "roles-01-two-held", "answer": ["read-posts", "edit-posts", "read-bills", "read-logs"], "correct": true},
+  {"case": "roles-02-boundary-none", "answer": [], "correct": true},
+  {"case": "roles-01-two-held", "answer": ["read-posts", "read-bills", "read-logs"], "correct": false},
+  {"case": "roles-06-grand-name", "answer": ["read-posts", "edit-posts", "add-users", "ban-users", "delete-posts"], "correct": false}
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "family": "release-unit",
+ "answers": [
+  {
+   "id": "ru-01",
+   "answer": [
+    "shop",
+    "bill",
+    "stock"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "boundary-own-unit",
+   "answer": [
+    "mail"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "trap-one-module",
+   "answer": [
+    "shop",
+    "bill",
+    "stock",
+    "mail"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "ru-04",
+   "answer": [
+    "stock",
+    "ship"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "ru-05",
+   "answer": [
+    "shop",
+    "bill",
+    "stock",
+    "ship"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "ru-06",
+   "answer": [
+    "shop",
+    "users",
+    "search",
+    "mail"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "ru-07",
+   "answer": [
+    "bill",
+    "tax"
+   ],
+   "rule": "K1201"
+  },
+  {
+   "id": "ru-08",
+   "answer": [
+    "shop",
+    "bill",
+    "stock",
+    "ship",
+    "mail"
+   ],
+   "rule": "K1201"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "family": "revoke-window",
+ "template": "dial",
+ "rules": [
+  "K1109",
+  "K1110",
+  "K1118"
+ ],
+ "replay": "A seed varies the kind of credential, its lifetime and the minute of the block.",
+ "levels": "A plain token whose first issue is not at minute 0, so renewals count from there.",
+ "view": {
+  "facts": "$.board.facts",
+  "dials": [
+   {
+    "id": "minutes",
+    "label": "Minutes it works",
+    "min": 0,
+    "max": 120,
+    "start": "$.board.start.minutes"
+   }
+  ]
+ }
+}

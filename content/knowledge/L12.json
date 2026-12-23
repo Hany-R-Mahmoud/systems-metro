@@ -1,0 +1,428 @@
+{
+  "ruleSources": [
+    {
+      "id": "shopify-modular-monolith",
+      "publisher": "Shopify Engineering",
+      "url": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity",
+      "version": "2019-02-21",
+      "summary": "Moving a large monolith to enforced module boundaries inside one application.",
+      "scope": "K1201, K1202, K1203, K1204"
+    },
+    {
+      "id": "azure-ms-data",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations",
+      "version": "read 2026-12-23",
+      "summary": "Private data per microservice and a single source of truth.",
+      "scope": "K1205, K1206, K1207, K1208"
+    },
+    {
+      "id": "azure-ms-communication",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication",
+      "version": "read 2026-12-23",
+      "summary": "Waiting calls against messages between services.",
+      "scope": "K1209, K1210, K1211, K1214"
+    },
+    {
+      "id": "k8s-service",
+      "publisher": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "version": "read 2026-12-23",
+      "summary": "Services, selectors and the list of backends.",
+      "scope": "K1212"
+    },
+    {
+      "id": "k8s-probes",
+      "publisher": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+      "version": "read 2026-12-23",
+      "summary": "Readiness probes and removal from a Service.",
+      "scope": "K1213"
+    },
+    {
+      "id": "k8s-dns",
+      "publisher": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+      "version": "read 2026-12-23",
+      "summary": "DNS answers for normal and headless Services.",
+      "scope": "K1215"
+    },
+    {
+      "id": "azure-servicebus-topics",
+      "publisher": "Microsoft, Azure Service Bus documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
+      "version": "read 2026-12-23",
+      "summary": "Topics, subscriptions, filters and competing consumers.",
+      "scope": "K1216, K1217, K1218"
+    },
+    {
+      "id": "azure-pubsub",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+      "version": "read 2026-12-23",
+      "summary": "Publisher-Subscriber pattern.",
+      "scope": "K1219"
+    },
+    {
+      "id": "azure-cqrs",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+      "version": "read 2026-12-23",
+      "summary": "Separate write and read models.",
+      "scope": "K1220, K1221, K1222"
+    },
+    {
+      "id": "azure-event-sourcing",
+      "publisher": "Microsoft, Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
+      "version": "read 2026-12-23",
+      "summary": "Append-only event streams, replay, snapshots and version checks.",
+      "scope": "K1223, K1224, K1225, K1226"
+    },
+    {
+      "id": "aws-lambda-scaling",
+      "publisher": "Amazon Web Services, Lambda documentation",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "version": "read 2026-12-23",
+      "summary": "Concurrency, reuse of execution environments and throttling.",
+      "scope": "K1227, K1228"
+    },
+    {
+      "id": "aws-lambda-pricing",
+      "publisher": "Amazon Web Services, Lambda pricing page",
+      "url": "https://aws.amazon.com/lambda/pricing/",
+      "version": "read 2026-12-23",
+      "summary": "Charges per request and per GB-second.",
+      "scope": "K1229"
+    },
+    {
+      "id": "aws-lambda-environment",
+      "publisher": "Amazon Web Services, Lambda documentation",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
+      "version": "read 2026-12-23",
+      "summary": "Life of an execution environment.",
+      "scope": "K1230"
+    },
+    {
+      "id": "aws-lambda-intro",
+      "publisher": "Amazon Web Services, Lambda documentation",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "version": "read 2026-12-23",
+      "summary": "What AWS Lambda is: functions run without servers to manage.",
+      "scope": "K1231"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1201",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "A modular monolith is one application, built and shipped as one unit. Its module boundaries are inside the code, so a change to any module ships the whole unit again.",
+      "misconception": "Drawing module boundaries lets each module be shipped on its own.",
+      "sourceId": "shopify-modular-monolith",
+      "section": "Modular Monoliths",
+      "dependsOn": []
+    },
+    {
+      "id": "K1202",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Each module offers a public interface. Another module may call only what that interface lists; calling its other code breaks the boundary.",
+      "misconception": "Anything in the same codebase is free to call.",
+      "sourceId": "shopify-modular-monolith",
+      "section": "Isolating Dependencies",
+      "dependsOn": []
+    },
+    {
+      "id": "K1203",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Each module owns its data. Another module that reads or writes those tables directly breaks the boundary.",
+      "misconception": "One shared database means any module may read any table.",
+      "sourceId": "shopify-modular-monolith",
+      "section": "Isolating Dependencies",
+      "dependsOn": []
+    },
+    {
+      "id": "K1204",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "Code in one application can use other code with no network in between. Once two parts are deployed apart, any request between them may arrive slowly or not at all.",
+      "misconception": "Splitting into services costs nothing at run time.",
+      "sourceId": "shopify-modular-monolith",
+      "section": "Microservice Architecture",
+      "dependsOn": []
+    },
+    {
+      "id": "K1205",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A service's stored data is closed to all other services, so whoever needs some of it has to ask that service for it.",
+      "misconception": "Reading another service's table is fine when you only read.",
+      "sourceId": "azure-ms-data",
+      "section": "Data considerations for microservices",
+      "dependsOn": []
+    },
+    {
+      "id": "K1206",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Putting several services on one database machine is fine, provided no two of them work in the same schema or tables.",
+      "misconception": "Every service needs a database server of its own.",
+      "sourceId": "azure-ms-data",
+      "section": "Data considerations for microservices",
+      "dependsOn": []
+    },
+    {
+      "id": "K1207",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "For each kind of record, the version that counts (the source of truth) sits with the service that records its changes. Copies elsewhere may be behind, so they never settle a question.",
+      "misconception": "The service that reads the data most should own it.",
+      "sourceId": "azure-ms-data",
+      "section": "Approaches to managing data",
+      "dependsOn": []
+    },
+    {
+      "id": "K1208",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "Constant back-and-forth between two services to finish one task is a warning sign: the pair may work better as one, or with the dividing line drawn elsewhere.",
+      "misconception": "More, smaller services are always better.",
+      "sourceId": "azure-ms-data",
+      "section": "Approaches to managing data",
+      "dependsOn": []
+    },
+    {
+      "id": "K1209",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A synchronous call makes the caller wait for the reply. It is needed when the caller cannot finish its own answer without the result.",
+      "misconception": "Every important piece of work must be waited for.",
+      "sourceId": "azure-ms-communication",
+      "section": "Drone Delivery: Choosing the messaging patterns",
+      "dependsOn": []
+    },
+    {
+      "id": "K1210",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "Sending a message needs no reply, so an outage at the receiver only delays the work. A call that waits for an answer cannot succeed while the called service is down.",
+      "misconception": "If any service involved is down, the whole request fails.",
+      "sourceId": "azure-ms-communication",
+      "section": "Synchronous versus asynchronous messaging",
+      "dependsOn": []
+    },
+    {
+      "id": "K1211",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "Calls made one after another and waited for add their times to the reply. Work handed over as a message adds only the time to send it.",
+      "misconception": "The reply also waits for the work done by message receivers.",
+      "sourceId": "azure-ms-communication",
+      "section": "Synchronous versus asynchronous messaging",
+      "dependsOn": []
+    },
+    {
+      "id": "K1212",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "A service name stays the same while instances come and go. The platform keeps the list behind it: the instances that match the service's selector.",
+      "misconception": "Callers must be told the address of every instance.",
+      "sourceId": "k8s-service",
+      "section": "Defining a Service",
+      "dependsOn": []
+    },
+    {
+      "id": "K1213",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "An instance that fails its readiness check is removed from the list, so the service sends it no traffic.",
+      "misconception": "A running instance gets traffic whether or not it is ready.",
+      "sourceId": "k8s-probes",
+      "section": "Readiness probe",
+      "dependsOn": []
+    },
+    {
+      "id": "K1214",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "Callers of a normal service aim at a single virtual IP that does not change, and the platform hands what they send to one of the instances in the list.",
+      "misconception": "The caller sends each request straight to an instance it chose itself.",
+      "sourceId": "azure-ms-communication",
+      "section": "Challenges",
+      "dependsOn": []
+    },
+    {
+      "id": "K1215",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "DNS answers a normal service name with its virtual address. A headless service has none: DNS answers with the addresses of the listed instances, and the caller picks one.",
+      "misconception": "Every service has one virtual address in front of it.",
+      "sourceId": "k8s-dns",
+      "section": "A/AAAA records",
+      "dependsOn": []
+    },
+    {
+      "id": "K1216",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "To publish is to post a message on a topic. Each subscription of that topic then gets a separate copy of it.",
+      "misconception": "One event is taken by whichever service gets there first.",
+      "sourceId": "azure-servicebus-topics",
+      "section": "Topics and subscriptions",
+      "dependsOn": []
+    },
+    {
+      "id": "K1217",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A subscription with a filter receives only the messages that match it. Without a filter it receives them all.",
+      "misconception": "Every subscriber always receives every event.",
+      "sourceId": "azure-servicebus-topics",
+      "section": "Subscription filters",
+      "dependsOn": []
+    },
+    {
+      "id": "K1218",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "Consumers that share a subscription divide its messages among themselves, so a given message is handled by just one.",
+      "misconception": "Every running instance of a service gets every event.",
+      "sourceId": "azure-servicebus-topics",
+      "section": "Topics and subscriptions",
+      "dependsOn": []
+    },
+    {
+      "id": "K1219",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "If one subscriber goes down, its copies pile up at the broker to be worked through later, while publishing and the other subscriptions carry on as before.",
+      "misconception": "An event is lost, or everything stops, when one subscriber is down.",
+      "sourceId": "azure-pubsub",
+      "section": "Solution",
+      "dependsOn": []
+    },
+    {
+      "id": "K1220",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A command is a request to change something. A query only asks for information and leaves everything as it was.",
+      "misconception": "Anything that returns data is a query, even if it also changes something.",
+      "sourceId": "azure-cqrs",
+      "section": "Solution",
+      "dependsOn": []
+    },
+    {
+      "id": "K1221",
+      "kind": "model",
+      "boundary": "exact",
+      "statement": "Every change goes through the write model, where it is checked against the business rules. Questions go to the read model, which hands data back already arranged for the asker.",
+      "misconception": "The read model checks the business rules before a change.",
+      "sourceId": "azure-cqrs",
+      "section": "Separate models in a single data store",
+      "dependsOn": []
+    },
+    {
+      "id": "K1222",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "With separate read and write stores, the read store is updated after the change, so until then a read shows old data.",
+      "misconception": "A read always shows the latest write.",
+      "sourceId": "azure-cqrs",
+      "section": "Problems and considerations",
+      "dependsOn": []
+    },
+    {
+      "id": "K1223",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A thing has a running list of its changes, one event added for each. To find where it stands now, apply them one by one, oldest first.",
+      "misconception": "The current state is stored and overwritten in place.",
+      "sourceId": "azure-event-sourcing",
+      "section": "Solution",
+      "dependsOn": []
+    },
+    {
+      "id": "K1224",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "History is never rewritten. To cancel an old change, you add a new event that offsets it (a compensating event), and both stay on record.",
+      "misconception": "Undoing a change deletes or edits the old event.",
+      "sourceId": "azure-event-sourcing",
+      "section": "Problems and considerations",
+      "dependsOn": []
+    },
+    {
+      "id": "K1225",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "A snapshot spares you the older history: start from the state saved in the newest one, then apply just the later events.",
+      "misconception": "Events from before the snapshot are applied to it again.",
+      "sourceId": "azure-event-sourcing",
+      "section": "Problems and considerations",
+      "dependsOn": []
+    },
+    {
+      "id": "K1226",
+      "kind": "procedure",
+      "boundary": "exact",
+      "statement": "The store refuses a new event from a writer whose view of the stream is out of date. That writer has to read it afresh, reconsider and try once more.",
+      "misconception": "The later write simply goes in, or replaces the earlier one.",
+      "sourceId": "azure-event-sourcing",
+      "section": "Pattern advantages",
+      "dependsOn": []
+    },
+    {
+      "id": "K1227",
+      "kind": "procedure",
+      "boundary": "simplified",
+      "statement": "Each execution environment handles one request at a time: a free one is reused, and if none is free a new one is started, which takes extra time first.",
+      "misconception": "One running copy serves every request at once.",
+      "sourceId": "aws-lambda-scaling",
+      "section": "Understanding and visualizing concurrency",
+      "dependsOn": []
+    },
+    {
+      "id": "K1228",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "When the concurrency limit is used up, further requests are throttled.",
+      "misconception": "The platform scales without any limit.",
+      "sourceId": "aws-lambda-scaling",
+      "section": "Understanding reserved concurrency and provisioned concurrency",
+      "dependsOn": []
+    },
+    {
+      "id": "K1229",
+      "kind": "formula",
+      "boundary": "simplified",
+      "statement": "The bill is a charge per request plus a charge for run time multiplied by the memory given to the function, counted in GB-seconds.",
+      "misconception": "You pay for a server by the month, whether it is called or not.",
+      "sourceId": "aws-lambda-pricing",
+      "section": "Lambda Event Functions Pricing",
+      "dependsOn": []
+    },
+    {
+      "id": "K1230",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The platform may reuse one execution environment for a later request, yet it eventually shuts every one down, so whatever must survive belongs outside it.",
+      "misconception": "Data kept in the function's memory is there next time.",
+      "sourceId": "aws-lambda-environment",
+      "section": "Shutdown phase",
+      "dependsOn": []
+    },
+    {
+      "id": "K1231",
+      "kind": "fact",
+      "boundary": "simplified",
+      "statement": "With serverless functions you do not set up or manage servers: the platform does that and scales the function.",
+      "misconception": "You must add servers yourself when more requests arrive.",
+      "sourceId": "aws-lambda-intro",
+      "section": "What is AWS Lambda?",
+      "dependsOn": []
+    }
+  ]
+}
