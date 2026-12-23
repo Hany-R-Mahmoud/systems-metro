@@ -32,9 +32,14 @@ const flood = (c, size, refill) => passed(size, refill, Array.from({ length: c.s
 export function judge(c, answer) {
   const { size, refill } = answer ?? {};
   if (!within(size, SIZES) || !within(refill, REFILLS)) return { correct: false };
-  const burstsPass = bursts(c, size, refill) === 2 * c.burst;
+  const through = bursts(c, size, refill);
+  const burstsPass = through === 2 * c.burst;
   const floodPassed = flood(c, size, refill);
-  return { correct: burstsPass && floodPassed <= c.most, burstsPass, floodPassed };
+  const notes = [
+    `Bursts: ${through} of ${2 * c.burst} ${through === 1 ? 'gets' : 'get'} through.`,
+    `Flood: ${floodPassed} ${floodPassed === 1 ? 'gets' : 'get'} through, at most ${c.most} allowed.`,
+  ];
+  return { correct: burstsPass && floodPassed <= c.most, burstsPass, floodPassed, notes };
 }
 
 const settings = () => Array.from({ length: SIZES }, (_, s) => Array.from({ length: REFILLS }, (__, r) => ({ size: s + 1, refill: r + 1 }))).flat();

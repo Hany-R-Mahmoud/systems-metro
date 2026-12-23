@@ -72,6 +72,11 @@
       "family": "scale-signal",
       "tag": "scale-signal",
       "required": true
+    },
+    {
+      "family": "scale-count-cause",
+      "tag": "scale-count-cause",
+      "required": true
     }
   ]
 }

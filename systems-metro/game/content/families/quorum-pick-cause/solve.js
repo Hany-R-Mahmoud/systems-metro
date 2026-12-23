@@ -22,7 +22,14 @@ export function judge(c, answer) {
   const overlap = r + w > c.n;
   const works = Math.max(r, w) <= c.n - c.down;
   const wait = works ? total(c, r, w) : null;
-  return { correct: overlap && works && wait <= c.maxWait, overlap, works, wait };
+  const up = c.n - c.down;
+  const stuck = r > up && w > up ? 'reads and writes' : r > up ? 'reads' : 'writes';
+  const notes = [
+    overlap ? 'Reads are sure to see writes.' : 'A read can miss a write.',
+    works ? `Waiting: ${wait} ms in all, ${c.maxWait} ms allowed.`
+      : `With ${up} ${up === 1 ? 'copy' : 'copies'} up, ${stuck} can't finish.`,
+  ];
+  return { correct: overlap && works && wait <= c.maxWait, overlap, works, wait, notes };
 }
 
 function pairs(c) {

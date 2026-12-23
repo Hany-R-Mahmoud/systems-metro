@@ -66,6 +66,11 @@
    "family": "pool-size",
    "tag": "pool-size",
    "required": true
+  },
+  {
+   "family": "pool-size-cause",
+   "tag": "pool-size-cause",
+   "required": true
   }
  ]
 }
