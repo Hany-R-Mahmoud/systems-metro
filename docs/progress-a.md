@@ -17,14 +17,16 @@
 - 2026-12-23: plan in `docs/plan-a.md`; wave 1 started (red-team, concept, save, build, map).
 - 2026-12-23: contract amendment 2 merged; wave 1 briefs corrected. Red-team done (23 findings, applied in the plan). Concept written; scorer running. Save and SM1 transfer merged, 14 of 14 unit checks pass.
 - 2026-12-23: wave 2 started: a-card, a-screens. Next free slot: a-pwa.
+- 2026-12-23: concept scored 10 of 16 (round 1), revised, second scoring running. Merged: content build tool, loader, case picker, metro map and line view. 36 of 36 unit checks pass. The lead looked at the map's screenshots at 1280×800 and 390×844.
 
 ## Rounds
-- a-save 1, a-redteam 1, a-concept 1.
+- a-save 1, a-redteam 1, a-concept 2, a-score 1, a-build 1, a-map 1.
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
+- 2026-12-23: the central hook failed closed once ("timeout" out of range, received 2333.179931640625). Retried once, passed. A bug for the owner: a timeout value isn't rounded to a whole number.
 
 ## Appendix D — Deferred blockers
 
@@ -39,7 +41,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Running: a-score (here), a-build, a-map, a-card, a-screens (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree.
-- Then a-pwa (brief and worktree ready), then a-core (brief to write once a-map and a-build are merged).
+- Running: a-score2 (here), a-card, a-screens, a-pwa, a-core (own worktrees). As each ends: review, commit on its branch, merge, remove its worktree. Then a-tidy (brief ready).
 - OWNER GATE concept when the score is in.
 - At the style gate ask the owner about downloading the regular weight of Atkinson Hyperlegible Next (OFL); only weight 600 is on disk.
