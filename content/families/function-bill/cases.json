@@ -1,0 +1,204 @@
+{
+ "family": "function-bill",
+ "cases": [
+  {
+   "id": "plain",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 4,
+   "ms": 200,
+   "memoryMb": 512,
+   "centsPerThousandGbS": 2,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "0.5",
+    "price": "2 cents"
+   },
+   "note": "Half a gigabyte of memory."
+  },
+  {
+   "id": "trap-no-memory",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 5,
+   "ms": 300,
+   "memoryMb": 2048,
+   "centsPerThousandGbS": 1,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "2",
+    "price": "1 cent"
+   },
+   "note": "The tempting mistake: what the memory does to the bill."
+  },
+  {
+   "id": "boundary-quiet-month",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 0,
+   "ms": 200,
+   "memoryMb": 1024,
+   "centsPerThousandGbS": 2,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 500,
+     "cents": 1000
+    },
+    "gb": "1",
+    "price": "2 cents"
+   },
+   "note": "The boundary: a month with no requests."
+  },
+  {
+   "id": "one-gigabyte",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 2,
+   "ms": 500,
+   "memoryMb": 1024,
+   "centsPerThousandGbS": 1,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "1",
+    "price": "1 cent"
+   },
+   "note": "One gigabyte of memory."
+  },
+  {
+   "id": "short-runs",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 10,
+   "ms": 100,
+   "memoryMb": 512,
+   "centsPerThousandGbS": 2,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "0.5",
+    "price": "2 cents"
+   },
+   "note": "Many short requests."
+  },
+  {
+   "id": "long-runs",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 8,
+   "ms": 300,
+   "memoryMb": 512,
+   "centsPerThousandGbS": 1,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "0.5",
+    "price": "1 cent"
+   },
+   "note": "Longer requests with little memory."
+  },
+  {
+   "id": "small-month",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 1,
+   "ms": 100,
+   "memoryMb": 2048,
+   "centsPerThousandGbS": 2,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "2",
+    "price": "2 cents"
+   },
+   "note": "Few requests with a lot of memory."
+  },
+  {
+   "id": "middle",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 3,
+   "ms": 500,
+   "memoryMb": 512,
+   "centsPerThousandGbS": 2,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "0.5",
+    "price": "2 cents"
+   },
+   "note": "Half-second requests."
+  },
+  {
+   "id": "largest",
+   "tag": "function-bill",
+   "rules": [
+    "K1229"
+   ],
+   "ask": "Set the billed GB-seconds and the month's bill, at these game prices.",
+   "millions": 10,
+   "ms": 500,
+   "memoryMb": 2048,
+   "centsPerThousandGbS": 2,
+   "centsPerMillion": 20,
+   "board": {
+    "start": {
+     "gbThousands": 0,
+     "cents": 0
+    },
+    "gb": "2",
+    "price": "2 cents"
+   },
+   "note": "The biggest month on the dials."
+  }
+ ],
+ "replay": "A seed varies the requests, the run time, the memory and the price of GB-seconds."
+}

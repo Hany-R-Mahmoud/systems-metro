@@ -1,0 +1,60 @@
+{
+ "samples": [
+  {
+   "case": "plain",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "throttled",
+    "t6": "warm",
+    "t7": "warm"
+   },
+   "correct": true
+  },
+  {
+   "case": "boundary-just-free",
+   "answer": {
+    "t0": "cold",
+    "t4": "warm",
+    "t7": "throttled",
+    "t8": "warm",
+    "t12": "warm"
+   },
+   "correct": true
+  },
+  {
+   "case": "trap-all-cold",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "cold",
+    "t3": "cold",
+    "t4": "cold",
+    "t5": "cold"
+   },
+   "correct": false
+  },
+  {
+   "case": "boundary-just-free",
+   "answer": {
+    "t0": "cold",
+    "t4": "throttled",
+    "t7": "warm",
+    "t8": "throttled",
+    "t12": "throttled"
+   },
+   "correct": false
+  },
+  {
+   "case": "plain",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "warm",
+    "t6": "warm",
+    "t7": "warm"
+   },
+   "correct": false
+  }
+ ]
+}

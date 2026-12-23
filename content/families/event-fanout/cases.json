@@ -1,0 +1,1191 @@
+{
+ "family": "event-fanout",
+ "cases": [
+  {
+   "id": "fan-all",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "paid",
+   "subs": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": null,
+     "instances": [
+      {
+       "id": "stock",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "audit",
+     "name": "Audit",
+     "takes": null,
+     "instances": [
+      {
+       "id": "audit",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail",
+      "piece": "worker",
+      "label": "Mail"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "all"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     },
+     {
+      "id": "q-audit",
+      "piece": "queue",
+      "label": "Audit sub",
+      "tag": "all"
+     },
+     {
+      "id": "audit",
+      "piece": "worker",
+      "label": "Audit"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-audit",
+      "to": "audit",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "none"
+   },
+   "note": "Three subscriptions, all running."
+  },
+  {
+   "id": "fan-filter",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "shipped",
+   "subs": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": [
+      "paid"
+     ],
+     "instances": [
+      {
+       "id": "stock",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "audit",
+     "name": "Audit",
+     "takes": [
+      "shipped"
+     ],
+     "instances": [
+      {
+       "id": "audit",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail",
+      "piece": "worker",
+      "label": "Mail"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "paid"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     },
+     {
+      "id": "q-audit",
+      "piece": "queue",
+      "label": "Audit sub",
+      "tag": "shipped"
+     },
+     {
+      "id": "audit",
+      "piece": "worker",
+      "label": "Audit"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-audit",
+      "to": "audit",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "none"
+   },
+   "note": "Subscriptions with different filters."
+  },
+  {
+   "id": "boundary-down-waits",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "paid",
+   "subs": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail",
+       "up": false
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": [
+      "paid"
+     ],
+     "instances": [
+      {
+       "id": "stock",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "audit",
+     "name": "Audit",
+     "takes": null,
+     "instances": [
+      {
+       "id": "audit",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail",
+      "piece": "worker",
+      "label": "Mail"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "paid"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     },
+     {
+      "id": "q-audit",
+      "piece": "queue",
+      "label": "Audit sub",
+      "tag": "all"
+     },
+     {
+      "id": "audit",
+      "piece": "worker",
+      "label": "Audit"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-audit",
+      "to": "audit",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "Mail"
+   },
+   "note": "The boundary: a subscriber that is down when the event is sent."
+  },
+  {
+   "id": "trap-one-taker",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "paid",
+   "subs": [
+    {
+     "id": "points",
+     "name": "Points",
+     "takes": [
+      "paid"
+     ],
+     "instances": [
+      {
+       "id": "points",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": null,
+     "instances": [
+      {
+       "id": "stock",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-points",
+      "piece": "queue",
+      "label": "Points sub",
+      "tag": "paid"
+     },
+     {
+      "id": "points",
+      "piece": "worker",
+      "label": "Points"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "all"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail",
+      "piece": "worker",
+      "label": "Mail"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-points",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-points",
+      "to": "points",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "none"
+   },
+   "note": "The tempting mistake: how many services an event is for."
+  },
+  {
+   "id": "two-instances",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "cancelled",
+   "subs": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail-a",
+       "up": false
+      },
+      {
+       "id": "mail-b",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": [
+      "paid"
+     ],
+     "instances": [
+      {
+       "id": "stock",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "audit",
+     "name": "Audit",
+     "takes": null,
+     "instances": [
+      {
+       "id": "audit",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail-a",
+      "piece": "worker",
+      "label": "Mail A"
+     },
+     {
+      "id": "mail-b",
+      "piece": "worker",
+      "label": "Mail B"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "paid"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     },
+     {
+      "id": "q-audit",
+      "piece": "queue",
+      "label": "Audit sub",
+      "tag": "all"
+     },
+     {
+      "id": "audit",
+      "piece": "worker",
+      "label": "Audit"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail-a",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail-b",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-audit",
+      "to": "audit",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "Mail A"
+   },
+   "note": "A service with two instances on one subscription."
+  },
+  {
+   "id": "mixed",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "paid",
+   "subs": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail-a",
+       "up": false
+      },
+      {
+       "id": "mail-b",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": [
+      "paid"
+     ],
+     "instances": [
+      {
+       "id": "stock",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "audit",
+     "name": "Audit",
+     "takes": [
+      "cancelled"
+     ],
+     "instances": [
+      {
+       "id": "audit",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail-a",
+      "piece": "worker",
+      "label": "Mail A"
+     },
+     {
+      "id": "mail-b",
+      "piece": "worker",
+      "label": "Mail B"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "paid"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     },
+     {
+      "id": "q-audit",
+      "piece": "queue",
+      "label": "Audit sub",
+      "tag": "cancelled"
+     },
+     {
+      "id": "audit",
+      "piece": "worker",
+      "label": "Audit"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail-a",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail-b",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-audit",
+      "to": "audit",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "Mail A"
+   },
+   "note": "A filter, two instances and a plain subscriber together."
+  },
+  {
+   "id": "pair-both-down",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "shipped",
+   "subs": [
+    {
+     "id": "ship",
+     "name": "Ship",
+     "takes": null,
+     "instances": [
+      {
+       "id": "ship-a",
+       "up": false
+      },
+      {
+       "id": "ship-b",
+       "up": false
+      }
+     ]
+    },
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "stats",
+     "name": "Stats",
+     "takes": [
+      "cancelled"
+     ],
+     "instances": [
+      {
+       "id": "stats",
+       "up": true
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-ship",
+      "piece": "queue",
+      "label": "Ship sub",
+      "tag": "all"
+     },
+     {
+      "id": "ship-a",
+      "piece": "worker",
+      "label": "Ship A"
+     },
+     {
+      "id": "ship-b",
+      "piece": "worker",
+      "label": "Ship B"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail",
+      "piece": "worker",
+      "label": "Mail"
+     },
+     {
+      "id": "q-stats",
+      "piece": "queue",
+      "label": "Stats sub",
+      "tag": "cancelled"
+     },
+     {
+      "id": "stats",
+      "piece": "worker",
+      "label": "Stats"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-ship",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-ship",
+      "to": "ship-a",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-ship",
+      "to": "ship-b",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stats",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stats",
+      "to": "stats",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "Ship A, Ship B"
+   },
+   "note": "Both instances of one service are down."
+  },
+  {
+   "id": "filtered-and-down",
+   "tag": "event-fanout",
+   "rules": [
+    "K1216",
+    "K1217",
+    "K1218",
+    "K1219"
+   ],
+   "ask": "For each service, follow the event as far as its copy gets.",
+   "event": "paid",
+   "subs": [
+    {
+     "id": "mail",
+     "name": "Mail",
+     "takes": null,
+     "instances": [
+      {
+       "id": "mail",
+       "up": true
+      }
+     ]
+    },
+    {
+     "id": "audit",
+     "name": "Audit",
+     "takes": [
+      "cancelled"
+     ],
+     "instances": [
+      {
+       "id": "audit",
+       "up": false
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "name": "Stock",
+     "takes": [
+      "paid"
+     ],
+     "instances": [
+      {
+       "id": "stock",
+       "up": false
+      }
+     ]
+    }
+   ],
+   "board": {
+    "nodes": [
+     {
+      "id": "pub",
+      "piece": "service",
+      "label": "Orders"
+     },
+     {
+      "id": "topic",
+      "piece": "queue",
+      "label": "Topic"
+     },
+     {
+      "id": "q-mail",
+      "piece": "queue",
+      "label": "Mail sub",
+      "tag": "all"
+     },
+     {
+      "id": "mail",
+      "piece": "worker",
+      "label": "Mail"
+     },
+     {
+      "id": "q-audit",
+      "piece": "queue",
+      "label": "Audit sub",
+      "tag": "cancelled"
+     },
+     {
+      "id": "audit",
+      "piece": "worker",
+      "label": "Audit"
+     },
+     {
+      "id": "q-stock",
+      "piece": "queue",
+      "label": "Stock sub",
+      "tag": "paid"
+     },
+     {
+      "id": "stock",
+      "piece": "worker",
+      "label": "Stock"
+     }
+    ],
+    "links": [
+     {
+      "from": "pub",
+      "to": "topic",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-mail",
+      "to": "mail",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-audit",
+      "to": "audit",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "topic",
+      "to": "q-stock",
+      "oneWay": true,
+      "dashed": true
+     },
+     {
+      "from": "q-stock",
+      "to": "stock",
+      "oneWay": true,
+      "dashed": true
+     }
+    ],
+    "down": "Audit, Stock"
+   },
+   "note": "Two services that are down, with different filters."
+  }
+ ],
+ "replay": "A seed varies the event, the three subscribers and their filters, which instances are up, and which service has two."
+}

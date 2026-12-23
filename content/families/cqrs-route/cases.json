@@ -1,0 +1,282 @@
+{
+ "family": "cqrs-route",
+ "cases": [
+  {
+   "id": "plain-mix",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "hold-a-seat",
+     "label": "Hold a seat"
+    },
+    {
+     "id": "show-my-bookings",
+     "label": "Show my bookings"
+    },
+    {
+     "id": "pay-the-invoice",
+     "label": "Pay the invoice"
+    },
+    {
+     "id": "count-free-seats",
+     "label": "Count free seats"
+    },
+    {
+     "id": "cancel-booking",
+     "label": "Cancel booking"
+    },
+    {
+     "id": "search-the-menu",
+     "label": "Search the menu"
+    }
+   ],
+   "note": "Everyday requests of both kinds."
+  },
+  {
+   "id": "boundary-returns-and-changes",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "take-next-ticket",
+     "label": "Take next ticket"
+    },
+    {
+     "id": "show-queue-length",
+     "label": "Show queue length"
+    },
+    {
+     "id": "draw-next-number",
+     "label": "Draw next number"
+    },
+    {
+     "id": "check-the-price",
+     "label": "Check the price"
+    },
+    {
+     "id": "view-the-voucher",
+     "label": "View the voucher"
+    }
+   ],
+   "note": "The boundary: requests that hand something back."
+  },
+  {
+   "id": "trap-first-word",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "check-in-a-guest",
+     "label": "Check in a guest"
+    },
+    {
+     "id": "check-the-price",
+     "label": "Check the price"
+    },
+    {
+     "id": "check-out-cart",
+     "label": "Check out cart"
+    },
+    {
+     "id": "count-free-seats",
+     "label": "Count free seats"
+    },
+    {
+     "id": "see-order-status",
+     "label": "See order status"
+    },
+    {
+     "id": "rename-playlist",
+     "label": "Rename playlist"
+    }
+   ],
+   "note": "The tempting mistake: requests that begin with the same word."
+  },
+  {
+   "id": "words-mislead",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "mark-all-as-read",
+     "label": "Mark all as read"
+    },
+    {
+     "id": "read-the-reviews",
+     "label": "Read the reviews"
+    },
+    {
+     "id": "leave-a-review",
+     "label": "Leave a review"
+    },
+    {
+     "id": "find-a-playlist",
+     "label": "Find a playlist"
+    },
+    {
+     "id": "use-a-voucher",
+     "label": "Use a voucher"
+    }
+   ],
+   "note": "Names that share words."
+  },
+  {
+   "id": "vouchers",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "view-the-voucher",
+     "label": "View the voucher"
+    },
+    {
+     "id": "use-a-voucher",
+     "label": "Use a voucher"
+    },
+    {
+     "id": "preview-the-total",
+     "label": "Preview the total"
+    },
+    {
+     "id": "check-out-cart",
+     "label": "Check out cart"
+    },
+    {
+     "id": "download-receipt",
+     "label": "Download receipt"
+    }
+   ],
+   "note": "Looking at something and using it."
+  },
+  {
+   "id": "orders",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "list-open-orders",
+     "label": "List open orders"
+    },
+    {
+     "id": "cancel-booking",
+     "label": "Cancel booking"
+    },
+    {
+     "id": "see-order-status",
+     "label": "See order status"
+    },
+    {
+     "id": "pay-the-invoice",
+     "label": "Pay the invoice"
+    },
+    {
+     "id": "download-receipt",
+     "label": "Download receipt"
+    },
+    {
+     "id": "hold-a-seat",
+     "label": "Hold a seat"
+    },
+    {
+     "id": "check-the-price",
+     "label": "Check the price"
+    }
+   ],
+   "note": "A longer mix."
+  },
+  {
+   "id": "social",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "vote-on-a-post",
+     "label": "Vote on a post"
+    },
+    {
+     "id": "read-the-reviews",
+     "label": "Read the reviews"
+    },
+    {
+     "id": "find-a-playlist",
+     "label": "Find a playlist"
+    },
+    {
+     "id": "rename-playlist",
+     "label": "Rename playlist"
+    },
+    {
+     "id": "leave-a-review",
+     "label": "Leave a review"
+    }
+   ],
+   "note": "Posting and browsing."
+  },
+  {
+   "id": "front-desk",
+   "tag": "cqrs-route",
+   "rules": [
+    "K1220",
+    "K1221"
+   ],
+   "ask": "Send each request to the model that handles it.",
+   "items": [
+    {
+     "id": "check-in-a-guest",
+     "label": "Check in a guest"
+    },
+    {
+     "id": "show-my-bookings",
+     "label": "Show my bookings"
+    },
+    {
+     "id": "take-next-ticket",
+     "label": "Take next ticket"
+    },
+    {
+     "id": "show-queue-length",
+     "label": "Show queue length"
+    },
+    {
+     "id": "search-the-menu",
+     "label": "Search the menu"
+    },
+    {
+     "id": "count-free-seats",
+     "label": "Count free seats"
+    }
+   ],
+   "note": "Requests at a counter."
+  }
+ ],
+ "replay": "A seed picks five to seven requests, at least two of each kind, from a fixed set of 24."
+}

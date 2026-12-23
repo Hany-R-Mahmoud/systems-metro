@@ -1,0 +1,100 @@
+{
+ "family": "append-check",
+ "answers": [
+  {
+   "id": "plain",
+   "answer": [
+    "appended",
+    "rejected",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 6
+  },
+  {
+   "id": "trap-last-write",
+   "answer": [
+    "appended",
+    "rejected",
+    "rejected"
+   ],
+   "rule": "K1226",
+   "versionAfter": 8
+  },
+  {
+   "id": "boundary-fresh-read",
+   "answer": [
+    "appended",
+    "appended",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 5
+  },
+  {
+   "id": "stale-first",
+   "answer": [
+    "rejected",
+    "appended",
+    "rejected"
+   ],
+   "rule": "K1226",
+   "versionAfter": 10
+  },
+  {
+   "id": "late-reader",
+   "answer": [
+    "appended",
+    "appended",
+    "rejected",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 15
+  },
+  {
+   "id": "five-writers",
+   "answer": [
+    "appended",
+    "rejected",
+    "appended",
+    "rejected",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 4
+  },
+  {
+   "id": "two-stale",
+   "answer": [
+    "rejected",
+    "rejected",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 21
+  },
+  {
+   "id": "one-then-pile",
+   "answer": [
+    "appended",
+    "rejected",
+    "rejected",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 7
+  },
+  {
+   "id": "mixed",
+   "answer": [
+    "appended",
+    "appended",
+    "rejected",
+    "appended"
+   ],
+   "rule": "K1226",
+   "versionAfter": 36
+  }
+ ]
+}

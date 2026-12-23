@@ -1,0 +1,122 @@
+{
+ "family": "warm-or-cold",
+ "answers": [
+  {
+   "id": "plain",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "throttled",
+    "t6": "warm",
+    "t7": "warm"
+   },
+   "rules": [
+    "K1227",
+    "K1228"
+   ]
+  },
+  {
+   "id": "boundary-just-free",
+   "answer": {
+    "t0": "cold",
+    "t4": "warm",
+    "t7": "throttled",
+    "t8": "warm",
+    "t12": "warm"
+   },
+   "rules": [
+    "K1227",
+    "K1228"
+   ]
+  },
+  {
+   "id": "trap-all-cold",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "cold",
+    "t3": "warm",
+    "t4": "warm",
+    "t5": "warm"
+   },
+   "rules": [
+    "K1227"
+   ]
+  },
+  {
+   "id": "steady",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "throttled",
+    "t4": "warm",
+    "t5": "warm",
+    "t9": "warm"
+   },
+   "rules": [
+    "K1227",
+    "K1228"
+   ]
+  },
+  {
+   "id": "one-copy",
+   "answer": {
+    "t0": "cold",
+    "t2": "throttled",
+    "t3": "throttled",
+    "t6": "warm",
+    "t9": "throttled",
+    "t12": "warm"
+   },
+   "rules": [
+    "K1227",
+    "K1228"
+   ]
+  },
+  {
+   "id": "three-copies",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "cold",
+    "t3": "throttled",
+    "t4": "throttled",
+    "t8": "warm",
+    "t9": "warm"
+   },
+   "rules": [
+    "K1227",
+    "K1228"
+   ]
+  },
+  {
+   "id": "second-copy-late",
+   "answer": {
+    "t0": "cold",
+    "t5": "warm",
+    "t10": "warm",
+    "t11": "cold",
+    "t12": "warm"
+   },
+   "rules": [
+    "K1227"
+   ]
+  },
+  {
+   "id": "two-bursts",
+   "answer": {
+    "t0": "cold",
+    "t1": "cold",
+    "t2": "throttled",
+    "t3": "throttled",
+    "t10": "warm",
+    "t11": "warm",
+    "t12": "throttled"
+   },
+   "rules": [
+    "K1227",
+    "K1228"
+   ]
+  }
+ ]
+}

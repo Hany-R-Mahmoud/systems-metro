@@ -1,0 +1,315 @@
+{
+ "family": "read-lag",
+ "cases": [
+  {
+   "id": "plain",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 10,
+   "lagS": 3,
+   "changes": [
+    {
+     "atS": 1,
+     "delta": -2
+    },
+    {
+     "atS": 4,
+     "delta": -3
+    },
+    {
+     "atS": 6,
+     "delta": 1
+    }
+   ],
+   "readAtS": 8,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "1 s: book 2",
+     "4 s: book 3",
+     "6 s: free 1"
+    ]
+   },
+   "note": "One change is recent at the read."
+  },
+  {
+   "id": "boundary-lands-now",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 10,
+   "lagS": 3,
+   "changes": [
+    {
+     "atS": 1,
+     "delta": -2
+    },
+    {
+     "atS": 4,
+     "delta": -3
+    },
+    {
+     "atS": 6,
+     "delta": 1
+    }
+   ],
+   "readAtS": 7,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "1 s: book 2",
+     "4 s: book 3",
+     "6 s: free 1"
+    ]
+   },
+   "note": "The boundary: a change is due at the very second of the read."
+  },
+  {
+   "id": "trap-read-latest",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 20,
+   "lagS": 5,
+   "changes": [
+    {
+     "atS": 2,
+     "delta": -4
+    },
+    {
+     "atS": 8,
+     "delta": -6
+    }
+   ],
+   "readAtS": 9,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "2 s: book 4",
+     "8 s: book 6"
+    ]
+   },
+   "note": "The tempting mistake: what the read store holds."
+  },
+  {
+   "id": "all-pending",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 8,
+   "lagS": 6,
+   "changes": [
+    {
+     "atS": 1,
+     "delta": -1
+    },
+    {
+     "atS": 2,
+     "delta": -2
+    },
+    {
+     "atS": 3,
+     "delta": -1
+    }
+   ],
+   "readAtS": 4,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "1 s: book 1",
+     "2 s: book 2",
+     "3 s: book 1"
+    ]
+   },
+   "note": "The read comes soon after the changes."
+  },
+  {
+   "id": "refused-change",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 3,
+   "lagS": 2,
+   "changes": [
+    {
+     "atS": 1,
+     "delta": -2
+    },
+    {
+     "atS": 3,
+     "delta": -4
+    },
+    {
+     "atS": 5,
+     "delta": 2
+    },
+    {
+     "atS": 6,
+     "delta": -1
+    }
+   ],
+   "readAtS": 7,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "1 s: book 2",
+     "3 s: book 4",
+     "5 s: free 2",
+     "6 s: book 1"
+    ]
+   },
+   "note": "One booking asks for more seats than are free: what a refused change does to the two stores."
+  },
+  {
+   "id": "returns",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 5,
+   "lagS": 4,
+   "changes": [
+    {
+     "atS": 2,
+     "delta": 3
+    },
+    {
+     "atS": 5,
+     "delta": -6
+    },
+    {
+     "atS": 9,
+     "delta": 1
+    }
+   ],
+   "readAtS": 10,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "2 s: free 3",
+     "5 s: book 6",
+     "9 s: free 1"
+    ]
+   },
+   "note": "Seats are freed as well as booked."
+  },
+  {
+   "id": "later-change",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 30,
+   "lagS": 2,
+   "changes": [
+    {
+     "atS": 1,
+     "delta": -5
+    },
+    {
+     "atS": 4,
+     "delta": -5
+    },
+    {
+     "atS": 8,
+     "delta": -5
+    }
+   ],
+   "readAtS": 5,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "1 s: book 5",
+     "4 s: book 5",
+     "8 s: book 5"
+    ]
+   },
+   "note": "One change on the list comes after the read."
+  },
+  {
+   "id": "two-pending",
+   "tag": "read-lag",
+   "rules": [
+    "K1221",
+    "K1222"
+   ],
+   "ask": "Set the free seats each store shows at the read.",
+   "start": 15,
+   "lagS": 4,
+   "changes": [
+    {
+     "atS": 1,
+     "delta": -3
+    },
+    {
+     "atS": 3,
+     "delta": 2
+    },
+    {
+     "atS": 6,
+     "delta": -4
+    },
+    {
+     "atS": 7,
+     "delta": -1
+    }
+   ],
+   "readAtS": 8,
+   "board": {
+    "start": {
+     "writeSeats": 0,
+     "readSeats": 0
+    },
+    "lines": [
+     "1 s: book 3",
+     "3 s: free 2",
+     "6 s: book 4",
+     "7 s: book 1"
+    ]
+   },
+   "note": "Several changes around the read."
+  }
+ ],
+ "replay": "A seed varies the free seats, the lag, three to five bookings and returns, and the time of the read."
+}

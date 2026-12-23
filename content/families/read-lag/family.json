@@ -1,0 +1,63 @@
+{
+ "family": "read-lag",
+ "template": "dial",
+ "rules": [
+  "K1221",
+  "K1222"
+ ],
+ "replay": "A seed varies the free seats, the lag, three to five bookings and returns, and the time of the read.",
+ "levels": "At least one booking asks for more seats than are free, so the write model refuses it.",
+ "view": {
+  "facts": [
+   {
+    "label": "Free at 0 s",
+    "value": "{$.start} seats"
+   },
+   {
+    "label": "Read store lags",
+    "value": "{$.lagS} s"
+   },
+   {
+    "label": "Read at",
+    "value": "{$.readAtS} s"
+   },
+   {
+    "label": "Change lands there",
+    "value": "exactly {$.lagS} s later"
+   },
+   {
+    "label": "Below 0 seats",
+    "value": "refused"
+   }
+  ],
+  "strips": [
+   {
+    "label": "Changes asked for",
+    "items": {
+     "$each": "$.board.lines",
+     "item": {
+      "label": "$item"
+     }
+    }
+   }
+  ],
+  "dials": [
+   {
+    "id": "writeSeats",
+    "label": "Write store",
+    "min": 0,
+    "max": 40,
+    "start": "$.board.start.writeSeats",
+    "piece": "database"
+   },
+   {
+    "id": "readSeats",
+    "label": "Read store",
+    "min": 0,
+    "max": 40,
+    "start": "$.board.start.readSeats",
+    "piece": "database"
+   }
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "samples": [
+  {
+   "case": "fan-all",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "mixed",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail-b"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic"
+     ]
+    ]
+   },
+   "correct": true
+  },
+  {
+   "case": "trap-one-taker",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-points",
+      "points"
+     ],
+     [
+      "pub",
+      "topic"
+     ],
+     [
+      "pub",
+      "topic"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "boundary-down-waits",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "correct": false
+  },
+  {
+   "case": "fan-filter",
+   "answer": {
+    "parts": [
+     [
+      "pub",
+      "topic",
+      "q-mail",
+      "mail"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-stock",
+      "stock"
+     ],
+     [
+      "pub",
+      "topic",
+      "q-audit",
+      "audit"
+     ]
+    ]
+   },
+   "correct": false
+  }
+ ]
+}
