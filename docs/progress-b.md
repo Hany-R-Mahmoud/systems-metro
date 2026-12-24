@@ -47,9 +47,9 @@
 | w30 the whole replay picture on small phones, checked in the real shell | 1 | 0 |
 | w31 badges never cover a text or an arrow head | 1 | 0 |
 | w32 `total` in `mark` | 1 | 0 |
-| w33 phone check: pick, target and focus in view; `mark` points | 1 (running) | 0 |
-| w34 board leftovers, label search | 1 (running) | 0 |
-| w35 `dial`, icons, `place` rules | 1 (running) | 0 |
+| w33 phone check: pick, target and focus in view; `mark` points | 1 | 2 (by the lead: a step opens on its question, one sign for what is below; `order` tray 5 px short, `families` check) |
+| w34 board leftovers, label search | 1 | 0 |
+| w35 `dial`, icons, `place` rules | 1 | 0 |
 | w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
 | w28 the ring stays through the ruling, one "more below" sign | 1 | 0 |
 | w20 lead C's template points | 1 | 0 |
@@ -77,28 +77,13 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- b072da9 is merged into `main` (1ccde89). After-gate list from the dispatcher, in order: `total` as its own MERGE READY (lead D waits), phone check and its fixes, small points, `place` rules, doubled notes once lead D's call-step notes are on `main`. Then full rerun only when the dispatcher says so, MERGE READY and DONE: B. Until then single check files only.
-- w18 to w31 are merged; no worker is running. MERGE READY sent for the greybox gate on 24 December: all 21 check files, the view check, lead C's build check, and a keyboard run of the replay in the real game pass.
-- Known: Escape does nothing in a replay (closed by "Back to the answer", "Next" or "Skip"); a browser without `:has()` cuts up to 150 px of a replay played again at 360x640.
-- After the gate: `replay-shell.check.mjs` at 1280x800 too (it takes the desktop side panel for a bottom sheet; measured by a scratch script for now).
-- Lead C's play of the cause steps (`docs/worker-notes/c-cause-play.md`, 9 confusing, 10 small for us). Confusing: L05-S02 and L07-S06 overlap are fixed; L06-S05 in w24 (`links` in frames), w22 (arrangement) and lead D (first frame); L06-S06 in lead D (words for marks); L08-S03 in w22; L07-S06 heading and 12 slots, L02-S04 heading and end not on screen, L07-S06 outcome line in w24 (`docs/briefs/b-w24.md`). The small ones follow after the gate.
-- w21 (`docs/briefs/b-w21.md`): the last frame of a replay waits for `Next`. Points 12, 13 and the ring of 14 from lead C went to w20. w22 (`docs/briefs/b-w22.md`): the board keeps its arrangement, point 15 and rings; its item 1 and the overlapping links of L08-S03 hold up the gate, the rest does not.
-- All work is merged on `lead/b-board` and sent as the last MERGE READY. When the dispatcher has merged it: tick the last task, send `DONE: B`, and take content lines from the dispatcher.
-- Lead A's four points (`docs/worker-notes/a-full.md`): the scroll after the ruling is in w24 (before the gate); the cut card of L02-S07 step 1 is in w23 (before the gate); labels on cards are w25 (`docs/briefs/b-w25.md`), starts when w26 is merged, does not hold the gate, needed before the final check; after the gate: move the `place` rules after the ruling from lead A's `ui.css` (the `.sm-place` lines under "the spent pieces") into `place/place.css`, then tell lead A to delete the copy.
-- The replay's action names and rules: section 8 of `docs/template-views.md`. For lead A from w29: with the ruling up at 358x620 the second showing has 291 px; the shell could cut the sheet to its title while `.sm-play.is-replay` is inside `.sm-ui-play.is-ruled`. `play-host.js` `reach()` can leave the shade on from a cold load.
-- For lead D after our merge: `prefetch-window-cause` first frame `room: limit`; `page-next-cause` `view.replay.out: "Not on page 2"`; `ring-place-cause` a first frame with `token`, `links`, `drop`, `badges` (see section 8 of `docs/template-views.md`).
-- After the gate, in `mark` (L07-S05): a view field `total`, the most marks in all trays together; each tray's counter then reads "0 of 2 in all", and at the limit every tray is full. Needs `mark/index.js`, `check-view.mjs`, `docs/template-views.md`. Lead D then replaces the two `max` of `offset-resume-cause` by `"total": "$.limits.saves"`.
-- After the gate: the label search in `board/layout.js` takes 211 ms for the diagram of L02-S06 at 1000x420 (next slowest 25 ms, median 0.4 ms); bring it under 50 ms.
-- Two check runs of merged workers (w27 `replay`, w25 `connect`) hung from about midnight with no load and were stopped by process id at 03:12 on 24 December. Cause not found; the same files pass on every other run.
-- Right after the gate merge and before the final check, from lead A's `docs/worker-notes/a-looks.md` (played on `main`, without our unmerged work):
-  1. L09-S04 step 1, 360x640: the chips and the box being filled are never on screen together.
-  2. L09-S04 step 2, 360x640: focus starts on a slider below the visible board; focus must scroll its control into view.
-  3. L06-S06 step 2 "Coordinator" cut and L09-S03 step 2 swipe on a card: fixed by w18 and w23 on our branch, look again after the merge.
-  4. L10-S07 step 2: some signals start below the fold.
-  5. The phone check must catch 1 and 2: also at 360x640, for each source and its target, both in view (or the target scrolled into view by the pick), and after every focus move the focused control inside the visible board, clear of Run and the sheet.
-- After the gate, seen by w31: at 360x640 in L08-S03 a badge touches the top border of the node below it (Dam t2 over Mill t2). Lead A's Tab order point on the ruling is the shell's.
-- `answer.js` stays unchanged on our side until lead D's merge (amendment 8: one short note on a wrong call step, in a new `play/notes.js`). After it is on `main`: the line that stays after a replay and that note must not say the same thing twice. Only call steps with a replay can show both: `lru-evict`, `evict-compare`.
-- After the gate: the 10 small points of lines 2 to 8 and the 9 of lines 9 and 10 in `docs/worker-notes/c-cause-play.md` (lead B's tables).
-- Full rerun only with a load average under 20 (`uptime`): lead D's check timed out once under load.
-- Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
-- Lead C took the fix for the stepper that covers a name on the build board.
+- State, 24 December: every job of the after-gate list is on `lead/b-board`; no worker is running. Full rerun on `5946539`: all files pass except `families`, which found the sticking tray (by design; the check now measures the tray where it stands in the page) and 32 cuts of 5 px in the `order` tray (fixed in `order.css`, seen only outside the shell). Then `main` `4f17497` merged and the shell-facing checks run again. Next: MERGE READY, then DONE: B; after that content lines from the dispatcher.
+- Lead A, after our merge: in `styles/ui.css` delete lines 126 to 133 and 221 to 223, and `.sm-place .sm-play-tray, ` in line 125. The rules are the same in `play/place/place.css`; `place.check.mjs` compares the ruled screen with and without them at three sizes.
+- Lead A: on a phone the shell's shade (`.sm-ui-play-more`) is hidden while the card tray sticks above Run; the sign is then `.sm-play-run.has-below`.
+- Lead D, after our merge: `"total": { "limit": "$.limit" }` in `weight-share-cause` and `"total": { "limit": "$.budget" }` in `least-conn-cause`, beside `dials`; `room` back in `prefetch-window-cause` (picture check with it: 10 faults before, 0 after the smaller letters).
+- Lead C: at 360x640 the Run of `build` ends 16 px (L05-S09) and 26 px (L13-S04) below the board area.
+- Known limits: L03-S03 step 2 scrolls at 360x640, with the sign; Escape does nothing in a replay; a browser without `:has()` cuts up to 150 px of a replay played again at 360x640; in `order` a placed tile is removed by keyboard with Backspace only.
+- Not checked: a real phone, Safari, Firefox, a screen reader; doubled notes in `hash-match`, `secret-reach` and `csrf-lands`; `replay-shell.check.mjs` has no 1280x800 run (it takes the side panel for a bottom sheet; measured once by a scratch script).
+- `connect` L03-S04 step 2 at 360x640: all three clients are in sight (the third ends at 527, the hint starts at 536).
+- Two check runs of merged workers hung on 24 December and were stopped by process id; cause not found, the same files pass on every other run.
+- The replay's action names and rules: section 8 of `docs/template-views.md`.

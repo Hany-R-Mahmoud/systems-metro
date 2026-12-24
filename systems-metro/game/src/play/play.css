@@ -57,6 +57,10 @@
 .sm-play-mark { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .sm-play .sm-play-run { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-play-run[aria-disabled='true'] { background: var(--pale); color: var(--ink); border-style: dashed; }
+/* says that something is below, over Run or on the edge of a tray that sticks above it (drag.js); the shell's shade has no words,
+   so it is hidden then (not removed: it is measured) */
+.sm-play .sm-play-run.has-below::before { content: attr(data-more); position: absolute; bottom: calc(100% + 4px + var(--over, 0px)); left: 50%; translate: -50%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 13px; line-height: 20px; white-space: nowrap; pointer-events: none; }
+.sm-ui-play-body:has(.sm-play-run.has-below) > .sm-ui-play-more { visibility: hidden; }
 
 .sm-play-live, .sm-play-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -76,6 +80,10 @@
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo { grid-column: 1; align-self: end; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-run { grid-column: 2; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo[hidden] ~ .sm-play-run { grid-column: 1 / -1; }
+  /* the pieces stay at the foot while the places they go to scroll by above them */
+  .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked) > .sm-play-side > .sm-play-tray:not(:empty) { position: sticky; bottom: 54px; z-index: 1; max-height: 50dvh; overflow: auto; background: var(--tile); box-shadow: 0 -2px 0 var(--ink), 0 8px 0 var(--tile); }
+  .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked) > .sm-play-side > .sm-play-tray.is-snug { overflow: hidden; }
+  .sm-ui-play-body:has(.sm-play:not(.is-locked) .sm-play-tray:not(:empty)) > .sm-ui-play-more { visibility: hidden; }
   /* inside the shell the screen grows and the shell's board is the one scroller */
   .sm-ui-play .sm-play.sm-play:not(.is-replay) { height: auto; min-height: 100%; overflow: visible; }
   .sm-ui-play .sm-ui-play-board { scroll-padding-bottom: 64px; }

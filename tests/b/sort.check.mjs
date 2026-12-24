@@ -49,8 +49,10 @@ const overlaps = (page) => page.evaluate(() => {
     .filter((el) => el.checkVisibility({ visibilityProperty: true }))
     .map((el) => ({ el, r: el.getBoundingClientRect() }));
   const out = [];
+  // the tray that sticks at the foot lies over what scrolls under it, as Run does
+  const stuck = (el) => { const tray = el.closest('.sm-play-tray'); return Boolean(tray) && getComputedStyle(tray).position === 'sticky'; };
   shown.forEach((a, i) => shown.slice(i + 1).forEach((b) => {
-    if (a.el.contains(b.el) || b.el.contains(a.el)) return;
+    if (a.el.contains(b.el) || b.el.contains(a.el) || stuck(a.el) !== stuck(b.el)) return;
     if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1) out.push(`${a.el.className} ${a.el.textContent.slice(0, 20)} / ${b.el.className} ${b.el.textContent.slice(0, 20)}`);
   }));
   for (const { el } of shown) {
@@ -214,9 +216,11 @@ test('reveal without a key marks the whole part', () => withPage(CASES[0], 'phon
   assert.equal(await count(page, '.sm-play-mark[aria-label="Wrong"]'), 1);
 }));
 
-test('the smallest phone area: every bin stays above the tray', () => withPage(CASES[1], 'phone', async (page) => {
+test('the smallest phone area: every bin can be scrolled above the tray', () => withPage(CASES[1], 'phone', async (page) => {
   await page.setViewportSize({ width: 390, height: 704 }); // 620 px for the template
   const bad = await page.evaluate(() => {
+    const screen = document.querySelector('#host .sm-play');
+    screen.scrollTop = screen.scrollHeight; // the tray sticks at the foot: the bins scroll by above it
     const tray = document.querySelector('#host .sm-play-tray').getBoundingClientRect();
     const run = document.querySelector('#host .sm-play-run').getBoundingClientRect();
     if (run.bottom > innerHeight || document.documentElement.scrollHeight > innerHeight) return ['page or Run'];

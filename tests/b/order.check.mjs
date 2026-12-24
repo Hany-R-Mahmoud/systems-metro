@@ -249,7 +249,7 @@ test('verdicts land on the real part stops, and a used tile is no longer a sourc
   }
 });
 
-test('right order: the place is ringed and apart from the tile, and the tray says when it holds more', async () => {
+test('right order: the place is ringed and apart from the tile, and a sign says when there is more', async () => {
   const dev = await openDev({ t: 'order', f: 'cache-aside' });
   try {
     await dev.page.setViewportSize({ width: 358, height: 620 });
@@ -257,7 +257,10 @@ test('right order: the place is ringed and apart from the tile, and the tray say
     url.search = new URLSearchParams({ t: 'order', f: 'log-repair', real: '1' });
     await dev.page.goto(url.href);
     await dev.page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
-    assert.equal(await dev.page.locator('#host .sm-play-tray.has-more').count(), 1);
+    // no card is cut in the tray; what is hidden is the board under it, and the sign on the tray's edge says so
+    const cut = await dev.page.evaluate(() => { const t = document.querySelector('#host .sm-play-tray'); return t.scrollHeight - t.clientHeight; });
+    assert.ok(cut <= 1 || await dev.page.locator('#host .sm-play-tray.has-more').count(), `${cut} px of cards hidden without a word`);
+    assert.equal(await dev.page.locator('#host .sm-play-run.has-below').count(), 1);
     await dev.page.evaluate(() => {
       const key = window.__dev.expected;
       window.__dev.handle.setAnswer({ ...key, parts: key.parts.map((walk) => [...walk].reverse()) });

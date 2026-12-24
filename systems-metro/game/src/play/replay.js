@@ -259,7 +259,10 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     const words = frames.flatMap((f) => f.holds ?? []).flatMap((id) => nameOf(id).split(/\s+/));
     const word = Math.max(0, ...words.map((w) => w.length));
     // no slot is narrower than the longest word it has to show; up to three letters are set large
-    const slot = Math.max(48, word > 3 ? word * 7 + 14 : word * (many ? 13 : 22) + 12);
+    // three of them on four or five slots a size smaller, or the shelf breaks into two rows on a phone
+    const close = !many && room > 3 && word === 3;
+    box.classList.toggle('is-close', close);
+    const slot = Math.max(48, word > 3 ? word * 7 + 14 : word * (many || close ? 13 : 22) + 12);
     box.style.setProperty('--slot', `${slot}px`);
     const wrap = make('div', 'sm-replay-shelfbox');
     const width = `calc(${room} * ${Math.max(84, slot)}px + ${room - 1} * 6px + 18px)`;
@@ -309,7 +312,9 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     const pushed = pushes[index];
     pending = null;
     shelf?.classList.remove('is-full');
-    if (f.board) mine.setState(f.board);
+    // the last picture closes the story: a token it doesn't name is not on its way any more
+    const over = mine && index === frames.length - 1 && f.board?.token === undefined;
+    if (f.board || over) mine.setState(over ? { ...f.board, token: null } : f.board);
     if (f.holds && shelf) {
       const was = new Map([...shown].map(([id, node]) => [id, node.getBoundingClientRect()]));
       const waiting = incoming.firstElementChild?.getBoundingClientRect();

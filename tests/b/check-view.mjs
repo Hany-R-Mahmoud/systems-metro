@@ -14,13 +14,29 @@ const TEMPLATES = {
   connect: ['directed', 'max'],
   sort: ['bins', 'items', 'parts'],
   mark: ['items', 'pickable', 'max', 'total', 'parts'],
-  dial: ['dials'],
+  dial: ['dials', 'total'],
 };
 const COMMON = ['ask', 'facts', 'strips', 'replay', 'diagram', 'flags', 'expect'];
 const PIECES = 'client dns cdn balancer gateway service cache database replica queue worker store search lock clock monitor zone'.split(' ');
 
 const isList = Array.isArray;
 const isMap = (v) => v !== null && typeof v === 'object' && !isList(v);
+
+/** Wheels turn one digit at a time, without a carry: can they get a dial from its start to `goal`? */
+function canReach(dial, goal) {
+  const units = (v) => Math.round(Number(v) * 10 ** dial.decimals);
+  const [lo, hi, from, to] = [dial.min, dial.max, dial.start ?? dial.min, goal].map(units);
+  const seen = new Set([from]);
+  for (const v of seen) {
+    if (v === to) return true;
+    for (let place = 1; place <= hi; place *= 10) {
+      const digit = Math.floor(v / place) % 10;
+      if (digit < 9 && v + place <= hi) seen.add(v + place);
+      if (digit > 0 && v - place >= lo) seen.add(v - place);
+    }
+  }
+  return false;
+}
 
 /** Ids, labels and pieces of one list. */
 function things(say, list, what, { label = 18, needLabel = true } = {}) {
@@ -186,6 +202,10 @@ function problemsFor(family, c, keys) {
   }
   if (template === 'dial') {
     count(say, bound.dials, 1, 6, 'dials');
+    if (bound.total !== undefined) {
+      if (!Number.isInteger(bound.total?.limit)) say('total needs a whole number `limit`');
+      if ((bound.dials ?? []).some((d) => d.decimals)) say('total is for whole-number dials only');
+    }
     things(say, bound.dials, 'dial', { label: 24 });
     for (const dial of bound.dials ?? []) {
       if (!(dial.min < dial.max)) say(`dial "${dial.id}": min must be under max`);
@@ -268,6 +288,7 @@ function problemsFor(family, c, keys) {
           if (!good) say(`${where}.${dial.id} must be ${dial.decimals ? `a string with ${dial.decimals} decimals ($round)` : 'a whole number'}, got ${JSON.stringify(v)}`);
           else if (Number(v) < dial.min || Number(v) > dial.max) say(`${where}.${dial.id} ${v} is outside ${dial.min} to ${dial.max}`);
           else if (family.view.expect !== undefined && Number(v) === Number(dial.start)) say(`${where}.${dial.id}: the start value is already the answer`);
+          else if (dial.decimals && !canReach(dial, v)) say(`${where}.${dial.id}: ${v} can't be reached by turning one digit at a time from ${dial.start ?? dial.min}`);
         }
         // a cause step may leave one dial where it is, not all of them
         if (family.view.expect === undefined && dials.length && dials.every((x) => Number(core[x.id]) === Number(x.start))) say(`${where}: the start values are already an answer`);

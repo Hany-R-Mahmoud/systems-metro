@@ -227,6 +227,28 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     assert.equal(faults.length, 0, `${faults.length} stacked: ${faults.slice(0, 8).join('; ')}`);
   });
 
+  // six columns in a small box leave 6 px between nodes: links still use the gaps, apart
+  test('vector-order-cause keeps its links apart and off its nodes on the small boards', async () => {
+    const faults = [];
+    for (const { id, diagram, word, clear, extras } of (await linked()).filter((c) => c.id.startsWith('vector-order-cause'))) {
+      for (const [width, height] of [[326, 180], [310, 181], [358, 260]]) {
+        for (const extra of extras) {
+          const out = layout(diagram, { width, height, extra, word, clear });
+          const where = `${id} ${width}x${height} ${extra}`;
+          faults.push(...stacked(out).map((fault) => `${where}: ${fault}`));
+          for (const link of out.links) {
+            const points = Array.from({ length: 201 }, (_, i) => along(link.points, i / 200));
+            for (const [node, c] of Object.entries(out.nodes)) {
+              if (node === link.from || node === link.to) continue;
+              if (points.some((p) => Math.abs(p.x - c.x) < out.nodeSize / 2 - 1 && Math.abs(p.y - c.y) < out.nodeHeight / 2 - 1)) faults.push(`${where}: ${link.from}>${link.to} goes through ${node}`);
+            }
+          }
+        }
+      }
+    }
+    assert.equal(faults.length, 0, `${faults.length} faults: ${faults.slice(0, 8).join('; ')}`);
+  });
+
   test('a badge under every node stays inside the board and off its neighbours', () => {
     for (const count of [5, 9]) {
       const diagram = { nodes: app.slice(0, count), links: app.slice(1, count).map((x, i) => l(app[i].id, x.id)) };
