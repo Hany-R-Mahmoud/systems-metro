@@ -220,6 +220,95 @@ const KINDS = {
     ],
     { latency: 'segmentMs' },
   ],
+  lanes: [
+    () => [
+      {
+        pagesPerSecond: pick(10, 100, 500, '12.5'),
+        filesPerPage: pick(1, 6, 29, 80),
+        holdSeconds: pick(1, 5, 30, '2.5'),
+        roundTripMs: pick(20, 50, 100, '2.5'),
+        edge: part({ connections: pick(1000, 10000, 50000), capacityRps: pick(1000, 5000, 20000) }),
+        targets: { pageMs: pick(100, 300, 1000, 3000) },
+      },
+      { edgeServers: count(20), lanes: count(12, 1) },
+    ],
+    { page: 'pageMs' },
+  ],
+  poll: [
+    () => [
+      {
+        partners: pick(10, 100, 1000),
+        changesPerSecond: pick('0', '0.1', 1, 5, '12.5'),
+        baseMs: ms(),
+        itemMs: pick('0', '0.1', '0.5', 2),
+        server: part(),
+        targets: { waitSeconds: pick(1, 5, 30, 60), pageMs: pick(10, 50, 200, 1000) },
+      },
+      { servers: count(20), pollSeconds: count(60, 1), pageItems: pick(1, 7, 10, 50, 100, 500) },
+    ],
+    { wait: 'waitSeconds', page: 'pageMs' },
+  ],
+  log: [
+    () => [
+      {
+        writesPerSecond: rate(),
+        roundTripMs: ms(),
+        saveMs: ms(),
+        node: { messagesPerSecond: pick(500, 2000, 10000), unitCost: unit() },
+        targets: { lostNodes: count(3), commitMs: pick(5, 20, 60, 200) },
+      },
+      { nodes: count(9, 1), batch: pick(1, count(100, 1)) },
+    ],
+    { survives: 'lostNodes', commit: 'commitMs' },
+  ],
+  traces: [
+    () => [
+      {
+        requestsPerSecond: rate(),
+        traceKB: pick(2, 10, 50, '1.5'),
+        daysKept: pick(1, 7, 30),
+        rarePerDay: pick(10, 100, 1000, '12.5'),
+        collector: { tracesPerSecond: pick(100, 500, 1000), unitCost: unit() },
+        store: { gigabytes: pick(100, 1000, 10000), unitCost: unit() },
+        targets: { rareKept: pick(1, 10, 50, 200) },
+      },
+      { sharePercent: pick(0, 1, 5, 10, 50, 100), collectors: count(20), storeNodes: count(30) },
+    ],
+    { rare: 'rareKept' },
+  ],
+  signin: [
+    () => [
+      {
+        loginsPerSecond: pick(1, 10, 100, '12.5'),
+        activeUsers: pick(1000, 100000, 1000000),
+        hashMs: pick(20, 50, '37.5', 100),
+        refreshMs: ms(),
+        server: { workMs: pick(1000, 4000, 8000, '2500.5'), unitCost: unit() },
+        targets: { rounds: pick(100, 300, 600), signInMs: pick(100, 250, 500, 1000), tokenMinutes: pick(5, 15, 60) },
+      },
+      { servers: count(20), rounds: pick(10, 100, 300, 600, 1000), tokenMinutes: count(90, 1) },
+    ],
+    { guess: 'rounds', signIn: 'signInMs', stolen: 'tokenMinutes' },
+  ],
+  calls: [
+    () => {
+      const calls = count(6, 1);
+      return [
+        {
+          ordersPerSecond: pick(10, 100, 500, '12.5'),
+          calls,
+          ownMs: ms(),
+          callMs: pick(20, 50, 200, '2.5'),
+          sendMs: ms(),
+          server: { places: pick(10, 50, 200), unitCost: unit() },
+          worker: { callsPerSecond: pick(50, 200, 1000, '333.3'), unitCost: unit() },
+          targets: { replyMs: pick(50, 200, 500, 1000) },
+        },
+        { waits: count(calls, 1), servers: count(20), workers: count(20) },
+      ];
+    },
+    { reply: 'replyMs' },
+  ],
 };
 
 const n = Number(process.argv[2]);
