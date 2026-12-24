@@ -1,5 +1,6 @@
 // Binds a family's view to a case and judges an answer (docs/template-views.md sections 1, 3, 4 and 5). Pure, no DOM.
 import { bind } from './bind.js';
+import { wrongNote } from './notes.js';
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -73,7 +74,7 @@ function sameCore(template, view, part, answer, expected) {
     case 'mark':
       return sameList(given, want, override ?? part?.ordered === true);
     case 'connect': {
-      const ends = (list) => (view.directed === false && Array.isArray(list) ? list.map((p) => [...p].sort()) : list);
+      const ends = (list) => (view.directed === false && Array.isArray(list) ? list.map((p) => (Array.isArray(p) ? [...p].sort() : p)) : list);
       return sameList(ends(given), ends(plain(want)), false);
     }
     case 'place':
@@ -108,18 +109,20 @@ export function sameAnswer(family, c, answer, expected) {
 /**
  * @param {{ family: object, module: { solve?: Function, judge?: Function, accepts?: Function }, case: object, answer: unknown }} input
  *   `family` is the parsed family.json, `module` its solve.js.
- * @returns {{ correct: boolean, expected: any, parts: boolean[], flags: Record<string, boolean> }}
+ * @returns {{ correct: boolean, expected: any, parts: boolean[], flags: Record<string, boolean>, notes?: string[] }}
+ *   `notes` only on a wrong answer: one sentence from `notes.js`.
  */
 export function judge({ family, module, case: c, answer }) {
   templateOf(family);
   if (module.judge) return module.judge(c, answer);
   const expected = expectedFor(family, c, module.solve(c));
   const result = sameAnswer(family, c, answer, expected);
-  if (!result.correct) {
-    for (const entry of module.accepts?.(c) ?? []) {
-      const other = sameAnswer(family, c, answer, entry);
-      if (other.correct) return { ...other, expected: entry };
-    }
+  if (result.correct) return { ...result, expected };
+  const others = module.accepts?.(c) ?? [];
+  for (const entry of others) {
+    const other = sameAnswer(family, c, answer, entry);
+    if (other.correct) return { ...other, expected: entry };
   }
-  return { ...result, expected };
+  const note = wrongNote(family.template, bindView(family, c), answer, [expected, ...others]);
+  return note ? { ...result, expected, notes: [note] } : { ...result, expected };
 }
