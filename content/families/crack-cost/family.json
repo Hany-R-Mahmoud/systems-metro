@@ -2,8 +2,7 @@
  "family": "crack-cost",
  "template": "dial",
  "rules": [
-  "K1106",
-  "K1107"
+  "K1106"
  ],
  "replay": "A seed varies the word list, the number of accounts, the salting and the thief's speed.",
  "levels": "A mixed table: some accounts have their own salt and the rest share one.",

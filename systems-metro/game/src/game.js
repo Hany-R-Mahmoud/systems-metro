@@ -21,7 +21,8 @@ export function createGame({ content, save, seed = null }) {
   let extra = { base: 0, replay: false, streak: {}, from: 'title' };
 
   const stepsOf = (id) => content.stations[id] ?? [];
-  const emit = () => { for (const fn of [...listeners]) fn(state); };
+  let quiet = false;
+  const emit = () => { if (!quiet) for (const fn of [...listeners]) fn(state); };
   const set = (patch) => { state = { ...state, ...patch }; emit(); };
 
   function play(step, attempt) {
@@ -185,6 +186,11 @@ export function createGame({ content, save, seed = null }) {
     restore(snap) {
       ({ state, extra } = copy(snap));
       emit();
+    },
+    // Moves tried and taken back inside `run` are not drawn (test runs).
+    quietly(run) {
+      quiet = true;
+      try { return run(); } finally { quiet = false; }
     },
     // A fresh episode with a fixed seed (test runs).
     reset(next) {

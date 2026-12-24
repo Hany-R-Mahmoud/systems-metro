@@ -8,9 +8,15 @@ const controls = () => [...document.querySelectorAll('[data-ga-action]')].filter
 
 const labelOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim();
 
-export function installAdapter({ game, content, store, hook }) {
+export function installAdapter({ game, content, store, hook, redraw }) {
   const ids = Object.keys(content.stations);
-  const done = () => ids.filter((id) => stationDone(id, content.stations, store.read())).length;
+  const done = () => {
+    const save = store.read();
+    return save.done.length && ids.filter((id) => stationDone(id, content.stations, save)).length;
+  };
+  // A screen is drawn a moment after the state changes. Until then its buttons don't exist, but its moves do.
+  let trying = false;
+  const drawn = () => !trying && Boolean(document.querySelector('.sm-ui-view')?.childElementCount);
 
   window.__GA__ = {
     version: 1,
@@ -21,18 +27,26 @@ export function installAdapter({ game, content, store, hook }) {
     state: () => game.snapshot().state,
     status: () => (ids.length && done() === ids.length ? 'won' : 'playing'),
     legalActions() {
-      const found = new Map(controls().map((el) => [el.dataset.gaAction, labelOf(el)]));
-      return [...[...found].map(([id, label]) => ({ id, label })), { id: 'wait', label: 'Wait', idle: true }];
+      const moves = drawn() ? controls().map((el) => [el.dataset.gaAction, labelOf(el)]) : game.legal().map(({ id, label }) => [id, label]);
+      // Sorted, so that the order is the same drawn or not.
+      const found = [...new Map(moves)].sort(([a], [b]) => (a < b ? -1 : 1));
+      return [...found.map(([id, label]) => ({ id, label })), { id: 'wait', label: 'Wait', idle: true }];
     },
     step(action) {
       const id = typeof action === 'string' ? action : action.id;
-      controls().find((el) => el.dataset.gaAction === id)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      if (drawn()) controls().find((el) => el.dataset.gaAction === id)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      else if (game.legal().some((move) => move.id === id)) game.act(id, { start: true }); // Start on the title, as its button does
     },
     progress: () => (ids.length ? done() / ids.length : 0),
     snapshot: () => ({ game: game.snapshot(), save: store.read() }),
     restore(snap) {
       store.scratch(true, snap.save);
+      if (!trying) redraw?.(); // an open dialog or a half-filled board is not part of the snapshot
       game.restore(snap.game);
+    },
+    withoutNotifications(run) {
+      trying = true;
+      try { return game.quietly(run); } finally { trying = false; }
     },
     actionTags: () => [],
     // Beat ids of design/levels.json during play, else the screen.

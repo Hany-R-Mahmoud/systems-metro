@@ -61,6 +61,11 @@
     "turnLimits": false,
     "loss": "none"
   },
+  "playtest": {
+    "maxSteps": 120,
+    "rollouts": 1,
+    "rolloutDepth": 4
+  },
   "notext": {
     "textDriven": true,
     "endings": "single"

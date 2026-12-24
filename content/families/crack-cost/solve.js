@@ -16,7 +16,7 @@ function mulberry32(a) {
 export function solve(c) {
   const passes = c.salts === 'each' ? c.accounts : c.salts === 'mixed' ? c.own + 1 : 1;
   const hashes = c.words * passes;
-  return { answer: { thousands: hashes / 1000, minutes: hashes / c.rate / 60 }, rules: ['K1106', 'K1107'], hashes };
+  return { answer: { thousands: hashes / 1000, minutes: hashes / c.rate / 60 }, rules: ['K1106'], hashes };
 }
 
 export function board(c) {
@@ -47,7 +47,7 @@ export function generate(seed, tag = 'crack-cost', level = 0) {
   const accounts = pick(level === 1 ? ACCOUNTS.slice(2) : ACCOUNTS);
   const salting = level === 1 ? { salts: 'mixed', own: 1 + int(accounts - 2) } : { salts: pick(SALTS) };
   const c = {
-    id: `crack-cost-seed-${seed}`, tag, rules: ['K1106', 'K1107'], ask: ASK, words, accounts, ...salting,
+    id: `crack-cost-seed-${seed}`, tag, rules: ['K1106'], ask: ASK, words, accounts, ...salting,
     rate: pick(RATES), board: { start: { thousands: 0, minutes: 0 } },
   };
   return { ...c, note: 'The salting, the list and the speed vary.', board: board(c) };
