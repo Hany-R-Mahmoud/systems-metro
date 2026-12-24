@@ -225,4 +225,7 @@
   .sm-ruling-verdict .sm-play-mark { width: 20px; height: 20px; }
   .sm-ruling-scroll { grid-area: 2 / 1 / 3 / -1; }
   .sm-ruling-btn { grid-area: 1 / 2; }
+  /* the rule's text comes before the station pictures */
+  .sm-card .sm-card-art { display: none; }
+  .sm-card-diagram { min-height: 168px; }
 }
