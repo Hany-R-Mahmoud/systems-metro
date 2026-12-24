@@ -2,9 +2,10 @@
  "id": "L08-S08",
  "card": {
   "points": [
-   "Two-phase commit makes several participants all save a change, or all drop it. A coordinator commits only when each one says it is prepared.",
-   "Asked to prepare, a participant that cannot commit says no and aborts. Until it says it is prepared, it may also abort by itself.",
-   "A prepared participant commits or aborts only when the coordinator tells it, and waits until then.",
+   "Two-phase commit makes several participants all save a change, or all drop it. All must say they are prepared.",
+   "Asked to prepare, one that cannot commit says no and aborts. Until prepared, it may also abort by itself.",
+   "Once prepared, it waits, and commits or aborts only when the coordinator says so.",
+   "The coordinator is the one that asks, and it decides commit only when every participant says it is prepared.",
    "The coordinator may abort, for instance when an answer takes too long, and then tells everyone to abort."
   ],
   "diagram": {

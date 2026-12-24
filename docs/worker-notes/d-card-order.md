@@ -45,3 +45,7 @@ Points shown before "More", measured in the running game on all nine cards:
 Four left as they were: `L03-S09`, `L07-S09`, `L09-S09`, `L13-S02`. Their only late rule is the pass line or the cost, and the build board shows every target and the cost of every part.
 
 Only card points changed: reordered, merged, split or shortened. Workers proposed the cards; lead D rewrote most of them in fuller sentences. Second readers saw the proposals of groups A (lines 2, 3) and E (lines 12, 13) and their faults were corrected; the final wording had no second reader (owner instruction: build first). The points shown on a phone were measured for an earlier wording of lines 3, 4, 5 and 12: at 390x844 three or more on every changed card but `L05-S04` (two, shortened since); at 360x640 two on most.
+
+## Second pass: 13 cards shortened
+
+Lead A measured the cards at 390x844. Thirteen showed two points: L02-S03, L06-S02, L07-S04, L07-S07, L08-S05, L08-S08, L09-S08, L11-S04, L11-S05, L11-S06, L11-S07, L12-S04, L13-S01. Their first three points are now shorter; details moved to later points. All 13 show three at 390x844. At 360x640 most still show two.

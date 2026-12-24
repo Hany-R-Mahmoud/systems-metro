@@ -2,9 +2,10 @@
   "id": "L12-S04",
   "card": {
     "points": [
-      "Service discovery gives changing instances one fixed name. The service lists the instances that match its selector's labels and pass their readiness check.",
-      "Normally DNS turns the name into one virtual address, and traffic sent there is passed on to a listed instance.",
-      "A headless service has no virtual address. DNS gives the addresses of the listed instances and the caller picks one.",
+      "Service discovery gives changing instances one fixed name. It lists those that match its labels and are ready.",
+      "Normally DNS turns the name into one virtual address, which passes traffic to a listed instance.",
+      "A headless service has none: DNS gives the listed addresses and the caller picks one.",
+      "The service's selector holds the labels an instance must match.",
       "An instance that fails its readiness check is taken off the list."
     ],
     "diagram": {

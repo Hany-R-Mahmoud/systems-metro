@@ -2,11 +2,12 @@
  "id": "L11-S07",
  "card": {
   "points": [
-   "Data needs protection on the wire and where it is stored, and each protection covers only some places.",
-   "TLS protects one connection between its two ends. A balancer that ends HTTPS reads the request; the next hop needs its own TLS.",
-   "Encryption at rest protects disks and backups. The database still decrypts for anyone allowed to query it.",
+   "Data needs protection on the wire and in storage. Each kind covers only some places.",
+   "TLS covers one connection. A balancer ending HTTPS reads the request; the next hop needs its own.",
+   "Encryption at rest protects disks and backups, but not from anyone allowed to query.",
    "A value the app encrypts before sending stays unreadable to the database and to everything that stores it.",
-   "Envelope encryption: a data key locks the data, a wrapping key locks the data key. Any wrapping key with a copy can open it."
+   "Envelope encryption: a data key locks the data, a wrapping key locks the data key. Any wrapping key with a copy can open it.",
+   "TLS covers only the way between the connection's two ends. A database decrypts its stored data for each allowed query."
   ],
   "diagram": {
    "nodes": [
