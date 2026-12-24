@@ -54,15 +54,10 @@
     "label": { "$pick": "$item.kind", "from": { "pay": "{$item.n} pay", "else": "{$item.n}" } }
    }
   },
+  "total": "$.limits.saves",
   "parts": [
-   {
-    "label": "Commit before its work",
-    "max": "$.limits.saves"
-   },
-   {
-    "label": "Commit after its work",
-    "max": "$.limits.saves"
-   }
+   { "label": "Commit before its work" },
+   { "label": "Commit after its work" }
   ],
   "diagram": {
    "nodes": [

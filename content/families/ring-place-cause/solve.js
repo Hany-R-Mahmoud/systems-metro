@@ -56,16 +56,28 @@ export function solve(c) {
 
 export const accepts = (c) => spots(c);
 
+// D takes its place on the ring, between the node before it and the node after it.
+function joining(c, at) {
+  const ring = [...c.nodes].sort((x, y) => x.pos - y.pos);
+  const next = owner(c.nodes, at);
+  const before = ring.at(ring.findIndex((n) => n.id === next) - 1).id;
+  return {
+    board: { token: 'd', links: [[before, 'd'], ['d', next]], drop: [[before, next]], badges: { d: `at ${at}` } },
+    note: `D joins at ${at}, between ${before.toUpperCase()} and ${next.toUpperCase()}`,
+  };
+}
+
 export function replay(c, answer) {
   const at = answer?.at ?? 0;
   const nodes = joined(c, at);
   const held = { a: 0, b: 0, c: 0, d: 0 };
   const badges = () => Object.fromEntries(Object.entries(held).map(([id, n]) => [id, `${n} ${n === 1 ? 'key' : 'keys'}`]));
-  const frames = c.keys.map((key, i) => {
+  const frames = taken(c).includes(at) ? [] : [joining(c, at)];
+  frames.push(...c.keys.map((key, i) => {
     const id = owner(nodes, key);
     held[id]++;
     return { at: i, board: { token: id, badges: badges() }, note: `Key at ${key} goes to ${id.toUpperCase()}` };
-  });
+  }));
   frames.push({
     board: { badges: badges() },
     note: taken(c).includes(at) ? 'D cannot sit on a node or a key'

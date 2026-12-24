@@ -13,7 +13,7 @@ import json
 import sys
 
 BELIEF = "A higher limit is enough to keep a short spike from paging, so the page needs no wait."
-RULES = ["K1014", "K1015", "K1016"]
+RULES = ["K1016", "K1014", "K1015"]
 
 
 def right(case, answer):

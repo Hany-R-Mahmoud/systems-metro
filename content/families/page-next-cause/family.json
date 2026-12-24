@@ -17,6 +17,6 @@
    { "$each": "$.list", "item": { "id": "r{$item}", "label": "Delete row {$item}" } }
   ] },
   "max": "$.changes",
-  "replay": { "room": "$.pageSize", "label": "Page 2", "ends": ["First", "Last"] }
+  "replay": { "room": "$.pageSize", "label": "Page 2", "out": "Not on page 2", "ends": ["First", "Last"] }
  }
 }
