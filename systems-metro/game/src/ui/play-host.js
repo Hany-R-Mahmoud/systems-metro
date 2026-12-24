@@ -157,8 +157,8 @@ export function mountPlay(el, { game, content, t, from = null }) {
   // row is cut in half. `place` rests at the top: the template would scroll the ask and the right answers away.
   function settle() {
     if (board.querySelector('.is-replay')) return;
-    // The right answer of `sort`, `order` and `trace`: the least scroll that shows it, its top first if it is too tall.
-    const key = board.querySelector('.sm-order-key, .sm-trace-walks, .sm-sort-bins:has(small)');
+    // The right answer of `sort`, `order`, `trace` and `dial`: the least scroll that shows it, its top first if it is too tall.
+    const key = board.querySelector('.sm-order-key, .sm-trace-walks, .sm-sort-bins:has(small), .sm-dial-list:has(.sm-dial-answer:not(:empty))');
     if (key?.getClientRects().length) {
       board.scrollTop = 0;
       const at = key.getBoundingClientRect();
