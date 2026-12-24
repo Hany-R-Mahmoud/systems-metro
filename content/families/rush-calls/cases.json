@@ -1,0 +1,303 @@
+{
+ "family": "rush-calls",
+ "replay": "A seed changes the order rate, the call times, both part sizes and costs, the targets and the build.",
+ "model": "See docs/model-extensions.md, calls. Steady averages, five calls made one after another.",
+ "cases": [
+  {
+   "id": "calls-one-server",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 200,
+    "calls": 5,
+    "ownMs": 50,
+    "callMs": 200,
+    "sendMs": 5,
+    "server": {
+     "places": 50,
+     "unitCost": 100
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 40
+    },
+    "targets": {
+     "replyMs": 500,
+     "budget": 460
+    }
+   },
+   "build": {
+    "waits": 2,
+    "servers": 1,
+    "workers": 6
+   }
+  },
+  {
+   "id": "calls-few-workers",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 200,
+    "calls": 5,
+    "ownMs": 50,
+    "callMs": 200,
+    "sendMs": 5,
+    "server": {
+     "places": 50,
+     "unitCost": 100
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 40
+    },
+    "targets": {
+     "replyMs": 500,
+     "budget": 460
+    }
+   },
+   "build": {
+    "waits": 2,
+    "servers": 2,
+    "workers": 4
+   }
+  },
+  {
+   "id": "calls-slow-reply",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 200,
+    "calls": 5,
+    "ownMs": 50,
+    "callMs": 200,
+    "sendMs": 5,
+    "server": {
+     "places": 50,
+     "unitCost": 100
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 40
+    },
+    "targets": {
+     "replyMs": 500,
+     "budget": 460
+    }
+   },
+   "build": {
+    "waits": 3,
+    "servers": 3,
+    "workers": 4
+   }
+  },
+  {
+   "id": "calls-queue-all",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 200,
+    "calls": 5,
+    "ownMs": 50,
+    "callMs": 200,
+    "sendMs": 5,
+    "server": {
+     "places": 50,
+     "unitCost": 100
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 40
+    },
+    "targets": {
+     "replyMs": 500,
+     "budget": 460
+    }
+   },
+   "build": {
+    "waits": 1,
+    "servers": 2,
+    "workers": 8
+   }
+  },
+  {
+   "id": "calls-quick-full",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 400,
+    "calls": 5,
+    "ownMs": 60,
+    "callMs": 40,
+    "sendMs": 5,
+    "server": {
+     "places": 20,
+     "unitCost": 60
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "replyMs": 300,
+     "budget": 400
+    }
+   },
+   "build": {
+    "waits": 5,
+    "servers": 5,
+    "workers": 0
+   }
+  },
+  {
+   "id": "calls-quick-backlog",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 400,
+    "calls": 5,
+    "ownMs": 60,
+    "callMs": 40,
+    "sendMs": 5,
+    "server": {
+     "places": 20,
+     "unitCost": 60
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "replyMs": 300,
+     "budget": 400
+    }
+   },
+   "build": {
+    "waits": 4,
+    "servers": 5,
+    "workers": 2
+   }
+  },
+  {
+   "id": "calls-quick-pass",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 400,
+    "calls": 5,
+    "ownMs": 60,
+    "callMs": 40,
+    "sendMs": 5,
+    "server": {
+     "places": 20,
+     "unitCost": 60
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "replyMs": 300,
+     "budget": 400
+    }
+   },
+   "build": {
+    "waits": 5,
+    "servers": 6,
+    "workers": 0
+   }
+  },
+  {
+   "id": "calls-quick-costly",
+   "tag": "rush-calls",
+   "rules": [
+    "K1233",
+    "K1321",
+    "K1211",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Change the build until it handles the orders and meets every target.",
+   "scenario": {
+    "model": "calls",
+    "ordersPerSecond": 400,
+    "calls": 5,
+    "ownMs": 60,
+    "callMs": 40,
+    "sendMs": 5,
+    "server": {
+     "places": 20,
+     "unitCost": 60
+    },
+    "worker": {
+     "callsPerSecond": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "replyMs": 300,
+     "budget": 400
+    }
+   },
+   "build": {
+    "waits": 4,
+    "servers": 5,
+    "workers": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+  "family": "rush-traces",
+  "template": "build",
+  "rules": [
+    "K1030",
+    "K1321",
+    "K1026",
+    "K1319"
+  ],
+  "replay": "A seed changes the request rate, trace size, days kept, rare traces, node sizes, costs, budget and starting build.",
+  "view": {
+    "label": "Simplified model",
+    "facts": [
+      { "label": "Requests", "path": "$.scenario.requestsPerSecond", "unit": "req/s" },
+      { "label": "Size of one trace", "path": "$.scenario.traceKB", "unit": "KB" },
+      { "label": "Traces are kept for", "path": "$.scenario.daysKept", "unit": "days" },
+      { "label": "Rare slow requests a day", "path": "$.scenario.rarePerDay", "unit": "req" }
+    ],
+    "parts": [
+      {
+        "id": "sharePercent",
+        "label": "Share kept, %",
+        "piece": "monitor",
+        "kind": "count",
+        "min": 5,
+        "max": 60,
+        "step": 5,
+        "cost": null,
+        "stats": []
+      },
+      {
+        "id": "collectors",
+        "label": "Collectors",
+        "piece": "worker",
+        "kind": "count",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "cost": "$.scenario.collector.unitCost",
+        "stats": [
+          { "label": "Takes", "path": "$.scenario.collector.tracesPerSecond", "unit": "traces/s" }
+        ]
+      },
+      {
+        "id": "storeNodes",
+        "label": "Store nodes",
+        "piece": "store",
+        "kind": "count",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "cost": "$.scenario.store.unitCost",
+        "stats": [
+          { "label": "Holds", "path": "$.scenario.store.gigabytes", "unit": "GB" }
+        ]
+      }
+    ],
+    "checks": {
+      "collect": {
+        "label": "Collector capacity",
+        "unit": "traces/s",
+        "fail": "Collectors take {actual} traces/s, and the share kept sends them {limit} traces/s."
+      },
+      "store": {
+        "label": "Store space",
+        "unit": "GB",
+        "fail": "The store holds {actual} GB, and the kept traces need {limit} GB."
+      },
+      "rare": {
+        "label": "Rare slow traces kept",
+        "unit": "traces/day",
+        "fail": "Rare slow traces kept a day: {actual}. The goal is at least {limit}."
+      },
+      "budget": {
+        "label": "Cost",
+        "unit": "cost",
+        "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+      }
+    },
+    "diagram": {
+      "nodes": [
+        { "id": "services", "piece": "service", "label": "Services", "at": [0, 0] },
+        { "id": "sampler", "piece": "monitor", "label": "Sampler", "at": [1, 0], "part": "sharePercent" },
+        { "id": "collector", "piece": "worker", "label": "Collectors", "at": [2, 0], "part": "collectors" },
+        { "id": "store", "piece": "store", "label": "Trace store", "at": [3, 0], "part": "storeNodes" }
+      ],
+      "links": [
+        { "from": "services", "to": "sampler", "label": "trace" },
+        { "from": "sampler", "to": "collector", "label": "kept" },
+        { "from": "collector", "to": "store", "label": "save" }
+      ]
+    }
+  }
+}

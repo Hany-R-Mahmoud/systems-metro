@@ -1,0 +1,79 @@
+{
+ "id": "L12-S09",
+ "card": {
+  "points": [
+   "Arrivals per second times seconds per request gives requests in progress, each holding a server place.",
+   "An order makes five calls in turn. You always wait for payment; each of the other four can be queued.",
+   "A call you wait for adds its time to your reply. A queued call adds only the time to send its message.",
+   "More waiting needs more places on order servers, even for idle requests. Queued calls need workers.",
+   "A build passes only with enough places and workers, a reply on time and a cost within the budget.",
+   "This simplified model uses steady averages, so it leaves out bursts, failed calls and repeat messages."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Shoppers"
+    },
+    {
+     "id": "orders",
+     "piece": "service",
+     "label": "Order servers"
+    },
+    {
+     "id": "called",
+     "piece": "service",
+     "label": "Waited calls"
+    },
+    {
+     "id": "queue",
+     "piece": "queue",
+     "label": "Queue"
+    },
+    {
+     "id": "workers",
+     "piece": "worker",
+     "label": "Queue workers"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "orders",
+     "label": "order"
+    },
+    {
+     "from": "orders",
+     "to": "called",
+     "label": "wait"
+    },
+    {
+     "from": "orders",
+     "to": "queue",
+     "label": "message"
+    },
+    {
+     "from": "queue",
+     "to": "workers",
+     "label": "work"
+    }
+   ]
+  },
+  "rules": [
+   "K1233",
+   "K1211",
+   "K1209",
+   "K1321",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-calls",
+   "tag": "rush-calls",
+   "required": true,
+   "first": "calls-one-server"
+  }
+ ]
+}

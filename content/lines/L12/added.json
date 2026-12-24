@@ -1,0 +1,8 @@
+[
+  {
+    "id": "L12-S09",
+    "title": "Rush hour: calls that can wait",
+    "play": "rush-hour",
+    "goal": "Decide which calls the order waits for and which go to a queue, then size both sides."
+  }
+]

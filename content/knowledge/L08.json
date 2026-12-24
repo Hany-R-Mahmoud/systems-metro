@@ -38,7 +38,7 @@
    "url": "https://raft.github.io/raft.pdf",
    "version": "read 2026-12-23",
    "summary": "Terms, leader election, log replication and safety.",
-   "scope": "K810, K811, K812, K813, K814, K815, K816, K819"
+   "scope": "K810, K811, K812, K813, K814, K815, K816, K819, K831"
   },
   {
    "id": "etcd-faq",
@@ -103,6 +103,14 @@
    "version": "read 2026-12-23",
    "summary": "Saga pattern: compensable, pivot and retryable steps.",
    "scope": "K829"
+  },
+  {
+   "id": "etcd-performance-l08",
+   "publisher": "etcd documentation",
+   "url": "https://etcd.io/docs/v3.5/op-guide/performance/",
+   "version": "read 2026-12-24",
+   "summary": "Commit time is bounded by the round trip between members and the disk save; batching raises throughput.",
+   "scope": "K832"
   }
  ],
  "rules": [
@@ -447,6 +455,34 @@
    "section": "Prepare phase (Phase 1)",
    "dependsOn": [
     "K824"
+   ]
+  },
+  {
+   "id": "K831",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "Full batches and steady writes; follower replies and heartbeats are left out.",
+   "statement": "The leader sends each batch to every follower: its messages per second are writes per second divided by batch size, times the followers. Assumes full batches and leaves out replies and heartbeats.",
+   "misconception": "Adding followers adds no work for the leader.",
+   "sourceId": "raft-paper",
+   "section": "5.3 Log replication; Figure 2",
+   "dependsOn": [
+    "K814"
+   ]
+  },
+  {
+   "id": "K832",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "Steady writes, a batch sent only when full, equally fast nodes, and a leader that saves while its followers do.",
+   "statement": "The first write in a batch waits for it to fill. The entry then needs one save and, with followers, one round trip to a majority. Assumes steady writes, equal followers and a leader that saves while they do.",
+   "misconception": "A bigger batch speeds up every write.",
+   "sourceId": "etcd-performance-l08",
+   "section": "Understanding performance",
+   "dependsOn": [
+    "K814",
+    "K817",
+    "K831"
    ]
   }
  ]

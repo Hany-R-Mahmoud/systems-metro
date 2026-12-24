@@ -6,7 +6,7 @@ import { rulingLines } from '../../systems-metro/game/src/play/build/ruling.js';
 const base = new URL('../../content/families/', import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, base)));
 const names = readdirSync(base).filter((name) => name.startsWith('rush-')).sort();
-assert.equal(names.length, 14);
+assert.equal(names.length, 20);
 
 const faults = new Set();
 let lines = 0;

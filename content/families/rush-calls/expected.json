@@ -1,0 +1,141 @@
+{
+  "family": "rush-calls",
+  "answers": [
+    {
+      "id": "calls-one-server",
+      "values": {
+        "queued": "3",
+        "replyMs": "465",
+        "inProgress": "93",
+        "queuedPerSecond": "600",
+        "cost": "340"
+      },
+      "checks": {
+        "places": false,
+        "workers": true,
+        "reply": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "calls-few-workers",
+      "values": {
+        "queued": "3",
+        "replyMs": "465",
+        "inProgress": "93",
+        "queuedPerSecond": "600",
+        "cost": "360"
+      },
+      "checks": {
+        "places": true,
+        "workers": false,
+        "reply": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "calls-slow-reply",
+      "values": {
+        "queued": "2",
+        "replyMs": "660",
+        "inProgress": "132",
+        "queuedPerSecond": "400",
+        "cost": "460"
+      },
+      "checks": {
+        "places": true,
+        "workers": true,
+        "reply": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "calls-queue-all",
+      "values": {
+        "queued": "4",
+        "replyMs": "270",
+        "inProgress": "54",
+        "queuedPerSecond": "800",
+        "cost": "520"
+      },
+      "checks": {
+        "places": true,
+        "workers": true,
+        "reply": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "calls-quick-full",
+      "values": {
+        "queued": "0",
+        "replyMs": "260",
+        "inProgress": "104",
+        "queuedPerSecond": "0",
+        "cost": "300"
+      },
+      "checks": {
+        "places": false,
+        "workers": true,
+        "reply": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "calls-quick-backlog",
+      "values": {
+        "queued": "1",
+        "replyMs": "225",
+        "inProgress": "90",
+        "queuedPerSecond": "400",
+        "cost": "400"
+      },
+      "checks": {
+        "places": true,
+        "workers": false,
+        "reply": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "calls-quick-pass",
+      "values": {
+        "queued": "0",
+        "replyMs": "260",
+        "inProgress": "104",
+        "queuedPerSecond": "0",
+        "cost": "360"
+      },
+      "checks": {
+        "places": true,
+        "workers": true,
+        "reply": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "calls-quick-costly",
+      "values": {
+        "queued": "1",
+        "replyMs": "225",
+        "inProgress": "90",
+        "queuedPerSecond": "400",
+        "cost": "500"
+      },
+      "checks": {
+        "places": true,
+        "workers": true,
+        "reply": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}

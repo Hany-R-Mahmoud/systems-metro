@@ -1,0 +1,128 @@
+{
+ "family": "rush-log",
+ "template": "build",
+ "rules": [
+  "K831",
+  "K817",
+  "K832",
+  "K1319"
+ ],
+ "replay": "A seed changes the write rate, network and disk times, node speed and cost, the targets and the build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Writes",
+    "path": "$.scenario.writesPerSecond",
+    "unit": "writes/s"
+   },
+   {
+    "label": "Network round trip",
+    "path": "$.scenario.roundTripMs",
+    "unit": "ms"
+   },
+   {
+    "label": "Save to disk",
+    "path": "$.scenario.saveMs",
+    "unit": "ms"
+   }
+  ],
+  "parts": [
+   {
+    "id": "nodes",
+    "label": "Nodes",
+    "piece": "replica",
+    "kind": "count",
+    "min": 1,
+    "max": 9,
+    "step": 1,
+    "cost": "$.scenario.node.unitCost",
+    "stats": [
+     {
+      "label": "Leader can send",
+      "path": "$.scenario.node.messagesPerSecond",
+      "unit": "msg/s"
+     }
+    ]
+   },
+   {
+    "id": "batch",
+    "label": "Writes per batch",
+    "piece": "queue",
+    "kind": "count",
+    "min": 10,
+    "max": 120,
+    "step": 10,
+    "cost": null,
+    "stats": []
+   }
+  ],
+  "checks": {
+   "survives": {
+    "label": "Nodes it can lose",
+    "unit": "nodes",
+    "fail": "Lost nodes this cluster can survive: {actual}. The target is {limit}."
+   },
+   "leader": {
+    "label": "Leader messages",
+    "unit": "msg/s",
+    "fail": "Messages the leader must send each second: {actual}. One node can send {limit}."
+   },
+   "commit": {
+    "label": "Commit time",
+    "unit": "ms",
+    "fail": "The first write in a batch takes {actual} ms to commit, and the target is {limit} ms."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Writers",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "batch",
+     "piece": "queue",
+     "label": "Write batch",
+     "part": "batch",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "cluster",
+     "piece": "replica",
+     "label": "Nodes, one leads",
+     "part": "nodes",
+     "at": [
+      2,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "batch",
+     "label": "write"
+    },
+    {
+     "from": "batch",
+     "to": "cluster",
+     "label": "send"
+    }
+   ]
+  }
+ }
+}

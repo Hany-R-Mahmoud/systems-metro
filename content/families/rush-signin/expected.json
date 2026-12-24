@@ -1,0 +1,141 @@
+{
+  "family": "rush-signin",
+  "answers": [
+    {
+      "id": "signin-staff-short",
+      "values": {
+        "signInMs": "300",
+        "refreshesPerSecond": "100",
+        "workMs": "13000",
+        "cost": "180"
+      },
+      "checks": {
+        "work": false,
+        "guess": true,
+        "signIn": true,
+        "stolen": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "signin-staff-weak",
+      "values": {
+        "signInMs": "100",
+        "refreshesPerSecond": "100",
+        "workMs": "5000",
+        "cost": "240"
+      },
+      "checks": {
+        "work": true,
+        "guess": false,
+        "signIn": true,
+        "stolen": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "signin-staff-long",
+      "values": {
+        "signInMs": "300",
+        "refreshesPerSecond": "25",
+        "workMs": "12250",
+        "cost": "240"
+      },
+      "checks": {
+        "work": true,
+        "guess": true,
+        "signIn": true,
+        "stolen": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "signin-staff-spare",
+      "values": {
+        "signInMs": "300",
+        "refreshesPerSecond": "100",
+        "workMs": "13000",
+        "cost": "360"
+      },
+      "checks": {
+        "work": true,
+        "guess": true,
+        "signIn": true,
+        "stolen": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "signin-app-slow",
+      "values": {
+        "signInMs": "250",
+        "refreshesPerSecond": "1000",
+        "workMs": "17500",
+        "cost": "315"
+      },
+      "checks": {
+        "work": true,
+        "guess": true,
+        "signIn": false,
+        "stolen": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "signin-app-renewals",
+      "values": {
+        "signInMs": "150",
+        "refreshesPerSecond": "3000",
+        "workMs": "34500",
+        "cost": "315"
+      },
+      "checks": {
+        "work": false,
+        "guess": true,
+        "signIn": true,
+        "stolen": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "signin-staff-ready",
+      "values": {
+        "signInMs": "300",
+        "refreshesPerSecond": "100",
+        "workMs": "13000",
+        "cost": "240"
+      },
+      "checks": {
+        "work": true,
+        "guess": true,
+        "signIn": true,
+        "stolen": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "signin-app-ready",
+      "values": {
+        "signInMs": "200",
+        "refreshesPerSecond": "1000",
+        "workMs": "16000",
+        "cost": "280"
+      },
+      "checks": {
+        "work": true,
+        "guess": true,
+        "signIn": true,
+        "stolen": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}

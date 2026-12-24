@@ -143,6 +143,14 @@
       "version": "read 2026-12-23",
       "summary": "Overload, queues and how failures spread between servers.",
       "scope": "K301, K302, K303, K1028"
+    },
+    {
+      "id": "otel-sampling-l10",
+      "publisher": "OpenTelemetry documentation",
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "version": "2025-10-16",
+      "summary": "Head sampling decides early, at a set rate, without looking at the whole trace.",
+      "scope": "K1030"
     }
   ],
   "rules": [
@@ -454,6 +462,19 @@
       "section": "Create the HorizontalPodAutoscaler",
       "dependsOn": [
         "K1023"
+      ]
+    },
+    {
+      "id": "K1030",
+      "kind": "model",
+      "boundary": "simplified",
+      "boundaryNote": "One fixed random rate for all traces; the kept share is treated as exact, though real counts vary and rare kinds vary most.",
+      "statement": "Sampling at one fixed random rate, without looking at the outcome, keeps about that share of each kind of trace, rare slow ones too. The model treats the share as exact; a few real traces can stray far from it.",
+      "misconception": "A small random sample still keeps every slow request.",
+      "sourceId": "otel-sampling-l10",
+      "section": "Head Sampling",
+      "dependsOn": [
+        "K1011"
       ]
     }
   ]

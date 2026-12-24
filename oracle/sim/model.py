@@ -310,10 +310,106 @@ def _video(s, b):
     ]
 
 
+def _lanes(s, b):
+    edge, servers, lanes = s["edge"], b["edgeServers"], b["lanes"]
+    pages, files = _num(s["pagesPerSecond"]), _num(s["filesPerPage"])
+    opened = pages * lanes * _num(s["holdSeconds"])
+    requests = pages * (files + 1)
+    page_ms = _num(s["roundTripMs"]) * (3 + ceil(files / lanes))
+    values = {"openConnections": opened, "requestsPerSecond": requests, "pageMs": page_ms,
+              "cost": _cost((servers, edge))}
+    return values, [
+        ("requests", servers * _num(edge["capacityRps"]), ">=", requests, "K1321"),
+        ("open", servers * _num(edge["connections"]), ">=", opened, "K1312"),
+        ("page", page_ms, "<=", s["targets"]["pageMs"], "K133"),
+    ]
+
+
+def _poll(s, b):
+    server, every, items = s["server"], b["pollSeconds"], b["pageItems"]
+    pages = max(1, ceil(_num(s["changesPerSecond"]) * every / items))
+    requests = _num(s["partners"]) * pages / every
+    page_ms = _num(s["baseMs"]) + _num(s["itemMs"]) * items
+    values = {"pagesPerPoll": pages, "requestsPerSecond": requests, "pageMs": page_ms,
+              "cost": _cost((b["servers"], server))}
+    return values, [
+        ("capacity", b["servers"] * _num(server["capacityRps"]), ">=", requests, "K1321"),
+        ("wait", every, "<=", s["targets"]["waitSeconds"], "K233"),
+        ("page", page_ms, "<=", s["targets"]["pageMs"], "K234"),
+    ]
+
+
+def _log(s, b):
+    node, nodes, batch = s["node"], b["nodes"], b["batch"]
+    writes = _num(s["writesPerSecond"])
+    majority = nodes // 2 + 1
+    can_lose = nodes - majority
+    messages = writes / batch * (nodes - 1)
+    commit_ms = (batch - 1) * 1000 / writes + _num(s["saveMs"])
+    if nodes > 1:
+        commit_ms += _num(s["roundTripMs"])
+    values = {"majority": majority, "canLose": can_lose, "leaderMessages": messages,
+              "commitMs": commit_ms, "cost": _cost((nodes, node))}
+    return values, [
+        ("survives", can_lose, ">=", s["targets"]["lostNodes"], "K817"),
+        ("leader", messages, "<=", node["messagesPerSecond"], "K831"),
+        ("commit", commit_ms, "<=", s["targets"]["commitMs"], "K832"),
+    ]
+
+
+def _traces(s, b):
+    collector, store, share = s["collector"], s["store"], _num(b["sharePercent"])
+    kept = _num(s["requestsPerSecond"]) * share / 100
+    stored = kept * 86400 * _num(s["daysKept"]) * _num(s["traceKB"]) / 1000000
+    rare = _num(s["rarePerDay"]) * share / 100
+    values = {"keptPerSecond": kept, "storedGB": stored, "rareKept": rare,
+              "cost": _cost((b["collectors"], collector), (b["storeNodes"], store))}
+    return values, [
+        ("collect", b["collectors"] * _num(collector["tracesPerSecond"]), ">=", kept, "K1321"),
+        ("store", b["storeNodes"] * _num(store["gigabytes"]), ">=", stored, "K1026"),
+        ("rare", rare, ">=", s["targets"]["rareKept"], "K1030"),
+    ]
+
+
+def _signin(s, b):
+    server, rounds, minutes = s["server"], b["rounds"], b["tokenMinutes"]
+    sign_in_ms = _num(s["hashMs"]) * rounds / 100
+    refreshes = _num(s["activeUsers"]) / (minutes * 60)
+    work = _num(s["loginsPerSecond"]) * sign_in_ms + refreshes * _num(s["refreshMs"])
+    values = {"signInMs": sign_in_ms, "refreshesPerSecond": refreshes, "workMs": work,
+              "cost": _cost((b["servers"], server))}
+    targets = s["targets"]
+    return values, [
+        ("work", b["servers"] * _num(server["workMs"]), ">=", work, "K1134"),
+        ("guess", rounds, ">=", targets["rounds"], "K1107"),
+        ("signIn", sign_in_ms, "<=", targets["signInMs"], "K1107"),
+        ("stolen", minutes, "<=", targets["tokenMinutes"], "K1135"),
+    ]
+
+
+def _calls(s, b):
+    server, worker, waits = s["server"], s["worker"], b["waits"]
+    orders = _num(s["ordersPerSecond"])
+    queued = _num(s["calls"]) - waits
+    reply_ms = _num(s["ownMs"]) + waits * _num(s["callMs"]) + queued * _num(s["sendMs"])
+    in_progress = orders * reply_ms / 1000
+    queued_rps = orders * queued
+    values = {"queued": queued, "replyMs": reply_ms, "inProgress": in_progress,
+              "queuedPerSecond": queued_rps,
+              "cost": _cost((b["servers"], server), (b["workers"], worker))}
+    return values, [
+        ("places", b["servers"] * _num(server["places"]), ">=", in_progress, "K1233"),
+        ("workers", b["workers"] * _num(worker["callsPerSecond"]), ">=", queued_rps, "K1321"),
+        ("reply", reply_ms, "<=", s["targets"]["replyMs"], "K1211"),
+    ]
+
+
 KINDS = {
     "fleet": _fleet, "pool": _pool, "shards": _shards, "burst": _burst, "zones": _zones,
     "shortener": _shortener, "limiter": _limiter, "feed": _feed, "chat": _chat,
     "notify": _notify, "files": _files, "complete": _complete, "video": _video,
+    "lanes": _lanes, "poll": _poll, "log": _log, "traces": _traces, "signin": _signin,
+    "calls": _calls,
 }
 
 

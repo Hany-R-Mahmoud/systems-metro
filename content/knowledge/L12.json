@@ -86,7 +86,7 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
       "version": "read 2026-12-23",
       "summary": "Concurrency, reuse of execution environments and throttling.",
-      "scope": "K1227, K1228"
+      "scope": "K1227, K1228, K1233"
     },
     {
       "id": "aws-lambda-pricing",
@@ -433,6 +433,20 @@
       "sourceId": "aws-lambda-pricing",
       "section": "Provisioned Concurrency Pricing",
       "dependsOn": []
+    },
+    {
+      "id": "K1233",
+      "kind": "model",
+      "boundary": "simplified",
+      "boundaryNote": "Long-run averages with steady arrivals; one place is held for the whole time of a request.",
+      "statement": "Requests in progress average arrivals per second times the seconds each takes. In this game each holds a place on a server until it is answered, waiting included. Averages only: bursts need more places.",
+      "misconception": "A request that is only waiting on another service takes up no room.",
+      "sourceId": "aws-lambda-scaling",
+      "section": "Calculating concurrency",
+      "dependsOn": [
+        "K1211",
+        "K1227"
+      ]
     }
   ]
 }

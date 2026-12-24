@@ -1,0 +1,58 @@
+{
+ "id": "L02-S10",
+ "card": {
+  "points": [
+   "Here partners poll for news, so a change can wait one whole interval before a partner hears of it.",
+   "Asking more often brings news sooner but sends more requests, and each server takes only so many.",
+   "A bigger page can save requests when a poll brings many changes, but every item adds answer time.",
+   "Changes that do not fit on one page need another request, so one poll may fetch several pages.",
+   "A design passes only if server capacity, news delay, page time and the budget all hold.",
+   "This simplified model uses steady averages and leaves out lost replies, retries and server failures."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Partners"
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "API servers"
+    },
+    {
+     "id": "changes",
+     "piece": "queue",
+     "label": "New changes"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "api",
+     "label": "poll"
+    },
+    {
+     "from": "changes",
+     "to": "api",
+     "label": "one page"
+    }
+   ]
+  },
+  "rules": [
+   "K233",
+   "K1321",
+   "K234",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-poll",
+   "tag": "rush-poll",
+   "required": true,
+   "first": "poll-news-late"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+  "family": "rush-poll",
+  "answers": [
+    {
+      "id": "poll-news-late",
+      "values": {
+        "pagesPerPoll": "1",
+        "requestsPerSecond": "300",
+        "pageMs": "140",
+        "cost": "150"
+      },
+      "checks": {
+        "capacity": true,
+        "wait": false,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "poll-fits",
+      "values": {
+        "pagesPerPoll": "1",
+        "requestsPerSecond": "400",
+        "pageMs": "140",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "wait": true,
+        "page": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "poll-asks-too-often",
+      "values": {
+        "pagesPerPoll": "1",
+        "requestsPerSecond": "800",
+        "pageMs": "140",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": false,
+        "wait": true,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "poll-page-too-big",
+      "values": {
+        "pagesPerPoll": "1",
+        "requestsPerSecond": "400",
+        "pageMs": "180",
+        "cost": "200"
+      },
+      "checks": {
+        "capacity": true,
+        "wait": true,
+        "page": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "poll-too-many-servers",
+      "values": {
+        "pagesPerPoll": "1",
+        "requestsPerSecond": "400",
+        "pageMs": "140",
+        "cost": "300"
+      },
+      "checks": {
+        "capacity": true,
+        "wait": true,
+        "page": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "poll-busy-old-settings",
+      "values": {
+        "pagesPerPoll": "5",
+        "requestsPerSecond": "500",
+        "pageMs": "120",
+        "cost": "150"
+      },
+      "checks": {
+        "capacity": false,
+        "wait": false,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "poll-busy-small-page",
+      "values": {
+        "pagesPerPoll": "2",
+        "requestsPerSecond": "600",
+        "pageMs": "120",
+        "cost": "150"
+      },
+      "checks": {
+        "capacity": false,
+        "wait": true,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "poll-busy-fits",
+      "values": {
+        "pagesPerPoll": "1",
+        "requestsPerSecond": "300",
+        "pageMs": "160",
+        "cost": "150"
+      },
+      "checks": {
+        "capacity": true,
+        "wait": true,
+        "page": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}
