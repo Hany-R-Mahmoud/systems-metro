@@ -46,13 +46,14 @@ export function replay(c) {
 export function generate(seed, tag = 'evict-compare', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
-  const capacity = level === 1 ? 4 : 3 + int(2);
+  // Level 0 is the retry: the size of the first try (ec-two-reads, room for 3 and 2 reads), or one read more.
+  const capacity = level === 1 ? 4 : 3;
   const keys = [...'ABCD'.slice(0, capacity)];
   for (;;) {
     const left = [...keys];
     const accesses = [];
     while (left.length) accesses.push(left.splice(int(left.length), 1)[0]);
-    const reads = level === 1 ? 5 + int(3) : 2 + int(6);
+    const reads = level === 1 ? 5 + int(3) : 2 + int(2);
     for (let i = 0; i < reads; i++) accesses.push(keys[int(capacity)]);
     accesses.push('ABCDE'[capacity]);
     // A case where all three policies agree would not tell them apart; at level 1 all three differ.
