@@ -78,7 +78,7 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
   const showPage = next => {
     page = next;
     items.forEach((item, i) => { item.hidden = i < pages[page][0] || i >= pages[page][1]; });
-    more.textContent = page < pages.length - 1 ? t('card.more', 'More') : t('card.back', 'Back');
+    more.textContent = page < pages.length - 1 ? t('card.more', 'More') : t('card.back', 'Less');
   };
   const more = button('sm-card-btn sm-card-more', 'more', '', () => { showPage((page + 1) % pages.length); list.scrollTop = 0; });
   const shown = art.filter(Boolean);
