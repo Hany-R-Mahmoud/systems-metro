@@ -2,12 +2,12 @@
  "id": "L01-S09",
  "card": {
   "points": [
-   "Opening one address can take several trips. Stored copies and open connections can remove some of them.",
-   "A stored copy is fresh while its age is below its lifetime. Then it is used and nothing more is asked.",
-   "A CDN node uses the same test on its own copy before it asks the web server.",
+   "Opening one address can take several trips. Stored copies and open connections can save some.",
+   "A stored copy younger than its lifetime is used, and nothing more is asked. A CDN node uses the same test.",
    "To reach a server the browser needs its address, from a record still within its TTL or from a resolver.",
    "A new HTTPS connection needs TCP and TLS setup (QUIC does both together). An open one is reused.",
-   "The page names more files, such as style sheets, and the browser needs those too."
+   "The page names more files, such as style sheets, and the browser needs those too.",
+   "A CDN node whose copy is too old asks the web server."
   ],
   "diagram": {
    "nodes": [

@@ -2,11 +2,10 @@
  "id": "L01-S05",
  "card": {
   "points": [
-   "HTTP is how a client asks a server for something and how the server says what happened.",
-   "The start line comes first. Headers follow, and a blank line closes them before any body begins.",
-   "A request line holds method, target and version. HTTP/1.1 requests must also carry a Host header.",
-   "The status code says what happened: 200 OK, 201 created, 204 nothing to send, 404 not found.",
-   "Content-Length counts the body in bytes. A 204 or 304 reply, and any reply to HEAD, has no body."
+   "HTTP is how a client asks a server: start line, headers, a blank line, then any body.",
+   "A request line holds method, target and version. HTTP/1.1 also needs a Host header. Content-Length counts the body in bytes.",
+   "200 is OK, 201 created, 204 nothing to send, 404 not found. A 204, a 304 and any reply to HEAD have no body.",
+   "The status code is how the server says what happened."
   ],
   "diagram": {
    "nodes": [
