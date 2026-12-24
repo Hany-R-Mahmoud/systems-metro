@@ -231,7 +231,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     const lost = state.lost[id] ?? 0;
     const set = state.settings.includes(id); // the number is a setting of this part, not how many of it there are
     item.count.textContent = lost ? `${Math.max(0, count - lost)}/${count}` : `${set ? '' : '×'}${count}`;
-    item.count.hidden = count === 1 && !lost && !set;
+    item.count.hidden = count === 1 && !lost;
     const load = state.load[id];
     item.load.hidden = load === undefined;
     item.fill.style.width = `${Math.min(1, Math.max(0, load ?? 0)) * 100}%`;

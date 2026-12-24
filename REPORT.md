@@ -36,7 +36,9 @@ Lead D: 13 cards shortened so three points show, and the percentile dials name t
 | Phone sweep, turned | same | 64 looks, 0 faults |
 | Card points, `tests/a/card-points.mjs` | same | 120 cards at 390x844, none under three |
 | Failed rows in sight, `tests/a/failed-build.mjs` | same | 20 building stations at two phone sizes, 0 faults |
-| Content check `tests/d`, lines 1, 2, 3, 8, 10, 11, 12 (the lines lead A touched) | same | pass |
+| Content check `tests/d`, lines 1, 2, 3, 5, 8, 9, 10, 11, 12 | same | pass |
+| Lead C's checks: ruling lines, building families, readouts | same | 1259 lines, 104724 readouts, 0 faults |
+| Building board on five sizes, `tests/c/build-template.check.mjs` | same | 970 screens; 3 faults, all one cause (a setting of 1 drawn over a link's name). Fixed after this run in one line of `src/board/board.js`; the two families it touched and `tests/b/board` rerun, 0 faults |
 | Journeys | same | 11 of 11 |
 | Dispatcher's final pass | `frozen-2` | 8 pass (`launch`, `restart`, `feel`, `onboarding`, `readability`, `copy`, `assets`, `dominance`); 5 off; 13 fail as accepted limits; `firstlook`, `blind`, `spec` hold results for `frozen-1` only |
 | Every line ends with Build Under Load (R3) | `frozen-2` | 13 of 13 lines |
