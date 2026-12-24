@@ -48,7 +48,7 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- 2026-12-24, state: a-turned (ruling on a turned phone, all journeys) and a-rules (rule check on `main` 73ee29e) are merged, both pass. `restart`, `feel`, `readability`, `launch` pass here; five more limits accepted by the dispatcher, still open to the owner (`docs/verify-limits.md`). Running: a-big. Then `MERGE READY` at once. When the dispatcher says frozen: `docs/briefs/a-final-run.md`.
+- 2026-12-24, state: a-turned (ruling on a turned phone, all journeys) and a-rules (rule check on `main` 73ee29e) are merged, both pass. `restart`, `feel`, `readability`, `launch` pass here; five more limits accepted by the dispatcher, still open to the owner (`docs/verify-limits.md`). a-big is merged (large monitors pass). Running: a-long (longer rulings on a phone), then a second `MERGE READY`. When the dispatcher says frozen: `docs/briefs/a-final-run.md`.
 - Known, not a fault: in 33 of 3800 dealt `mark` cases (8 families) "nothing" is the right answer and Run is ready at once, so an untouched Run is right. A player must be able to answer "nothing".
 - Amendment 11 (lead D): K3, K4 and K7 become simplified, K9 to K12 name what they leave out, K1107 leaves `crack-cost`. `design/knowledge.json` says the same for K3, K4, K7 and K11.
 - Feedback gate, first step for the owner: drag one card with a finger on a phone. Then the rest of the path.

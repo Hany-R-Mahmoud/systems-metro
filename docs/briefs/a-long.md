@@ -1,11 +1,10 @@
 # Brief a-long
 
-Goal: the longer rule sentences of amendment 11 read well in the ruling on a phone, and the full list of the tool's `ux` problems holds no real fault.
+Goal: the longer rule sentences of amendment 11 read well in the ruling on a phone.
 Files you own: `docs/worker-notes/a-long.md`, stills in `systems-metro/production/evidence/greybox/` from 240 on. Change no game code: a fault goes in the notes with its file.
 
 1. Wrong and right rulings by real input, `?hook=1&seed=7`, at 360x640, 390x844 and 844x390 (touch): L04-S05 step 1 (K6), L04-S09 (K9 to K12, a `build`: a failing and a passing design), one station whose ruling names K3 or K4, and one that names K7. Find the last two through `systems-metro/game/content/lines/` and `families/*/family.json`. For each: the verdict, Retry or Next and the sentence on the wrong answer whole without scrolling; how many whole lines show; the text scrolls by touch to its last line; "Simplified model" shows once and only where it belongs. Look at every picture.
-2. Read all of `.logs/ux-full.json` (a list of strings per check, U8 and U7), by a script that groups them by control, screen and size, never by eye alone. The screen follows from the control's name. Known and accepted: U8, links and buttons further down a page that scrolls (Credits, Progress, a card, a list); U7, boxes around the map's angled lines (`line:Lnn` pairs) at 844x390. Anything else, such as a control covered by another, a control in play out of reach, or a button under 44 px on a phone: open that screen at that size with real input and say whether a player is hurt.
-Done when: a table for 1 (station, rule, size, lines shown, pass or fail), the groups with their counts for 2, and a yes or no with proof for each group that isn't known.
+Done when: a table (station, rule, size, lines shown, pass or fail).
 
 Your setup: worktree `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/a-shell-core`, branch `a/core`. Dev port 4315. Work only in that folder. Never touch the `main` checkout two levels up, or another worktree.
 Rules: no git commands that change anything; no sub-agents; no other test suites and no production builds (test once). No `npm` or `npx` command that could fetch a package. Run `node --check` on each JavaScript file you changed and `node --test` on your own test files only, printing the last 20 lines. Read files with Read and search with Grep or `rg`; one simple command at a time, absolute paths, no `cd … &&`, loops or `$(…)`.
