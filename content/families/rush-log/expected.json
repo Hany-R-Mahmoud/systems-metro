@@ -1,0 +1,141 @@
+{
+  "family": "rush-log",
+  "answers": [
+    {
+      "id": "log-batch-small",
+      "values": {
+        "majority": "3",
+        "canLose": "2",
+        "leaderMessages": "800",
+        "commitMs": "13.5",
+        "cost": "500"
+      },
+      "checks": {
+        "survives": true,
+        "leader": false,
+        "commit": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "log-fits",
+      "values": {
+        "majority": "3",
+        "canLose": "2",
+        "leaderMessages": "266.666666666667",
+        "commitMs": "23.5",
+        "cost": "500"
+      },
+      "checks": {
+        "survives": true,
+        "leader": true,
+        "commit": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "log-three-nodes",
+      "values": {
+        "majority": "2",
+        "canLose": "1",
+        "leaderMessages": "133.333333333333",
+        "commitMs": "23.5",
+        "cost": "300"
+      },
+      "checks": {
+        "survives": false,
+        "leader": true,
+        "commit": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "log-four-nodes",
+      "values": {
+        "majority": "3",
+        "canLose": "1",
+        "leaderMessages": "200",
+        "commitMs": "23.5",
+        "cost": "400"
+      },
+      "checks": {
+        "survives": false,
+        "leader": true,
+        "commit": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "log-batch-big",
+      "values": {
+        "majority": "3",
+        "canLose": "2",
+        "leaderMessages": "133.333333333333",
+        "commitMs": "38.5",
+        "cost": "500"
+      },
+      "checks": {
+        "survives": true,
+        "leader": true,
+        "commit": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "log-six-nodes",
+      "values": {
+        "majority": "4",
+        "canLose": "2",
+        "leaderMessages": "333.333333333333",
+        "commitMs": "23.5",
+        "cost": "600"
+      },
+      "checks": {
+        "survives": true,
+        "leader": true,
+        "commit": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "log-busy-fits",
+      "values": {
+        "majority": "2",
+        "canLose": "1",
+        "leaderMessages": "400",
+        "commitMs": "13.95",
+        "cost": "300"
+      },
+      "checks": {
+        "survives": true,
+        "leader": true,
+        "commit": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "log-busy-old-setting",
+      "values": {
+        "majority": "3",
+        "canLose": "2",
+        "leaderMessages": "2666.666666666667",
+        "commitMs": "10.45",
+        "cost": "500"
+      },
+      "checks": {
+        "survives": true,
+        "leader": false,
+        "commit": true,
+        "budget": false
+      },
+      "pass": false
+    }
+  ]
+}
