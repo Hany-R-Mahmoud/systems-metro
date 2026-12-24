@@ -1,7 +1,7 @@
 {
   "family": "rush-notify",
   "template": "build",
-  "rules": ["K1321", "K1310", "K1313", "K1319"],
+  "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"],
   "replay": "A seed changes events, receivers, the repeat share, send and check times, capacities, costs, targets and starting build.",
   "view": {
     "label": "Simplified model",

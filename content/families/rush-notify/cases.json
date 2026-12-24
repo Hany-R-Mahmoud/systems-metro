@@ -4,43 +4,43 @@
  "model": "See docs/model-extensions.md, notify. Averages only, steady state.",
  "cases": [
   {
-   "id": "notify-no-check", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-no-check", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "Nobody may get the same notice twice. Does this build manage that?",
    "scenario": { "model": "notify", "eventsPerSecond": 20, "receivers": 100, "repeatShare": "0.1", "sendMs": 50, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 0, "budget": 850 } },
    "build": { "workers": 12, "recordNodes": 0 }
   },
   {
-   "id": "notify-checked", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-checked", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "Each notice is now checked against a record. Does this build pass?",
    "scenario": { "model": "notify", "eventsPerSecond": 20, "receivers": 100, "repeatShare": "0.1", "sendMs": 50, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 0, "budget": 850 } },
    "build": { "workers": 12, "recordNodes": 3 }
   },
   {
-   "id": "notify-workers", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-workers", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "Checking takes worker time too. Are these workers still enough?",
    "scenario": { "model": "notify", "eventsPerSecond": 20, "receivers": 100, "repeatShare": "0.1", "sendMs": 50, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 0, "budget": 850 } },
    "build": { "workers": 11, "recordNodes": 3 }
   },
   {
-   "id": "notify-record", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-record", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "Every attempt asks the record first. Can these record nodes answer them all?",
    "scenario": { "model": "notify", "eventsPerSecond": 20, "receivers": 100, "repeatShare": "0.1", "sendMs": 50, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 0, "budget": 850 } },
    "build": { "workers": 12, "recordNodes": 2 }
   },
   {
-   "id": "notify-budget", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-budget", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "Spare record nodes were added. Does the bill still fit?",
    "scenario": { "model": "notify", "eventsPerSecond": 20, "receivers": 100, "repeatShare": "0.1", "sendMs": 50, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 0, "budget": 850 } },
    "build": { "workers": 12, "recordNodes": 5 }
   },
   {
-   "id": "notify-rare-repeats", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-rare-repeats", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "Here a few repeated alerts are acceptable and money is tight. Does sending without a check pass?",
    "scenario": { "model": "notify", "eventsPerSecond": 50, "receivers": 100, "repeatShare": "0.01", "sendMs": 4, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 100, "budget": 200 } },
    "build": { "workers": 3, "recordNodes": 0 }
   },
   {
-   "id": "notify-rare-checked", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1313", "K1319"], "synthetic": true,
+   "id": "notify-rare-checked", "tag": "rush-notify", "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"], "synthetic": true,
    "ask": "The same quick alerts are now checked anyway. Is that worth its price here?",
    "scenario": { "model": "notify", "eventsPerSecond": 50, "receivers": 100, "repeatShare": "0.01", "sendMs": 4, "checkMs": 5, "worker": { "slots": 10, "unitCost": 40 }, "record": { "capacityRps": 1000, "unitCost": 100 }, "targets": { "repeatsPerSecond": 100, "budget": 200 } },
    "build": { "workers": 5, "recordNodes": 6 }
