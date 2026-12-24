@@ -19,7 +19,7 @@ addStrings({
 });
 
 const SWIPE = 22; // px of finger travel per step
-const LEAST = 140; // px: under this a phone's drawing is not given up to fit the controls
+const LEAST = 120; // px: under this a phone's drawing is not given up to fit the controls
 
 const make = (tag, className, content) => {
   const node = document.createElement(tag);

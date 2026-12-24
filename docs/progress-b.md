@@ -78,7 +78,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 - w32, w34 and w35 are merged; w33 (phone check) is running. For the next MERGE READY: lead A deletes lines 126 to 132 of `styles/ui.css` and `.sm-place .sm-play-tray, ` in line 125 (now in `place/place.css`); lead D adds `"total": { "limit": "$.limit" }` to `weight-share-cause` and `"total": { "limit": "$.budget" }` to `least-conn-cause`, beside `dials`.
-- Open from w35: L03-S03 step 2 at 390x844 scrolls 134 px before Run (three sliders under long facts, no drawing).
+- Lead A's sweep at 360x640: L09-S09's cut zone names are fixed (three lines on a node); L03-S03 step 2 fits at 390x844 (the drawing gives back height down to 120 px) and still scrolls 342 px at 360x640, with the shade. L05-S09 and L13-S04 are lead C's `build` template: its Run ends 16 and 26 px below the board area at 360x640.
+- Full rerun without asking once w33 is merged: one check file and one browser at a time, start each only under a one-minute load of 20; a page-load timeout is rerun alone once. Then MERGE READY.
 - The label search for L02-S06 takes 7 to 15 ms now; the 211 ms did not come back.
 - b072da9 is merged into `main` (1ccde89). After-gate list from the dispatcher, in order: `total` as its own MERGE READY (lead D waits), phone check and its fixes, small points, `place` rules, doubled notes once lead D's call-step notes are on `main`. Then full rerun only when the dispatcher says so, MERGE READY and DONE: B. Until then single check files only.
 - w18 to w31 are merged; no worker is running. MERGE READY sent for the greybox gate on 24 December: all 21 check files, the view check, lead C's build check, and a keyboard run of the replay in the real game pass.
