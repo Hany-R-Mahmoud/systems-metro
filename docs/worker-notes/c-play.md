@@ -51,3 +51,12 @@ No template or check change was needed: board names are `node:<id>`, the same as
   families, before and after Run.
 - After a ruling at 360x640 the board area scrolls (about 230 to 250 px), as before by design;
   ruling, Retry and Next are whole in view.
+
+## Test page repaired for the current adapter
+- `build-page.html`: `#play` has class `sm-ui-view`. The adapter counts a screen as drawn when `.sm-ui-view`
+  has children; only then does it offer the controls on the page instead of asking `game`, which the page
+  has none of. The check calls `legalActions` and `step` only, so no `game`, `store` or `redraw` stub.
+- The check is unchanged. A scratch copy that keeps `run` named after Run gave 2 distinct faults
+  (`locked control still named`, `still offered after Run`; 390, `rush-hour`).
+- Full check after the repair: 358, 1280 and 328 134 case screens and 3 played by name each, 390 (two
+  heights) 268 and 6; 0 faults at every width.
