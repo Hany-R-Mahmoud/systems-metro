@@ -30,19 +30,19 @@
 .sm-place-row > .sm-place-hint { position: relative; }
 
 /* with the list the column can outgrow a short desktop: it scrolls instead of clipping a row or the tray */
-@media (min-width: 701px) {
+@media (min-width: 701px) and (min-height: 501px) {
   .sm-play.sm-place.is-listed { overflow-y: auto; }
   .sm-play.sm-place.is-listed > .sm-play-work { min-height: 240px; flex-shrink: 0; }
   .sm-play.sm-place.is-listed > .sm-play-side { flex-shrink: 0; }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   .sm-play.sm-place:not(.is-replay) > .sm-play-work { min-height: 300px; }
   .sm-play.sm-place:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }
 }
 
 /* after the ruling, under the shell's sheet (its host is .sm-ui-play) */
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 500px) {
   /* the spent tray gives its room to the board and its marks */
   .sm-ui-play.is-ruled .sm-place .sm-play-tray { display: none; }
   /* the facts are spent, the ask stays small, and each right answer takes one line under the board */

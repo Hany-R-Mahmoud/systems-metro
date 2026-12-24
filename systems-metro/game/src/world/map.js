@@ -80,7 +80,9 @@ export function mountMap(el, { curriculum, states = {}, suggested = null, onLine
 
     const [bx, by] = badgeAt(route, layout.badgeGap);
     const size = isWide ? 34 : 28;
-    g.append(svg('rect', { class: 'touch', x: bx - 22, y: by - 22, width: 44, height: 44 }));
+    // half a touch target: the wide drawing shrinks to about 0.7 on a turned phone
+    const half = isWide ? 32 : 22;
+    g.append(svg('rect', { class: 'touch', x: bx - half, y: by - half, width: 2 * half, height: 2 * half }));
     g.append(svg('rect', { class: 'halo', x: bx - size / 2 - 4, y: by - size / 2 - 4, width: size + 8, height: size + 8, rx: 12 }));
     g.append(svg('rect', { class: 'badge', x: bx - size / 2, y: by - size / 2, width: size, height: size, rx: 8 }));
     g.append(svg('text', { class: 'number', x: bx, y: by }, String(lineNumber(line))));
@@ -91,7 +93,7 @@ export function mountMap(el, { curriculum, states = {}, suggested = null, onLine
       const x = below ? bx : bx + (left ? -26 : 26);
       const y = below ? by + 38 : by;
       const anchor = below ? 'middle' : left ? 'end' : 'start';
-      g.append(svg('rect', { class: 'touch', x: below ? x - 75 : left ? x - 150 : x - 4, y: y - 22, width: below ? 150 : 154, height: 44 }));
+      g.append(svg('rect', { class: 'touch', x: below ? x - 75 : left ? x - 150 : x - 4, y: y - half, width: below ? 150 : 154, height: 2 * half }));
       g.append(svg('text', { class: 'name', x, y, 'text-anchor': anchor }, line.name));
     }
 

@@ -9,7 +9,7 @@ import { JOURNEYS } from './journeys.mjs';
 import { Fault, player, WAIT } from './player.mjs';
 
 // Set to false once lead B's turned-phone fix is on main: a sideways fault then fails the run.
-const SIDEWAYS_KNOWN = true;
+const SIDEWAYS_KNOWN = false;
 
 const RUN_LIMIT = 900_000;
 const GAME = fileURLToPath(new URL('../../systems-metro/game', import.meta.url));

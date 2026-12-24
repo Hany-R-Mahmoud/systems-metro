@@ -21,18 +21,18 @@
 .sm-trace .sm-play-ghost > * { display: none; }
 .sm-trace .sm-play-ghost::after { content: ''; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; box-sizing: border-box; margin: -14px 0 0 -14px; border: 3px solid var(--ink); border-radius: 50%; background: var(--line); box-shadow: 0 0 0 3px var(--tile); }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   /* four lines of stops: a longer walk scrolls here and the board keeps its size */
   .sm-trace:not(.is-revealed) .sm-trace-walks { height: 124px; overflow: auto; }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   .sm-play.sm-trace:not(.is-replay) > .sm-play-work { min-height: 340px; }
   /* on a phone Undo stands beside the sticky Run, as everywhere: no held place */
   .sm-play.sm-trace:not(.is-replay) .sm-play-undo[hidden] { display: none; }
 }
 
 /* the screen scrolls on a phone, so the walk keeps its own height: a short phone must not squeeze it to nothing */
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   .sm-play.sm-trace:not(.is-replay) { grid-template-rows: auto minmax(min-content, 1fr) max-content; }
 }

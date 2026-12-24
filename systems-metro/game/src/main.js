@@ -338,7 +338,7 @@ async function boot() {
 
   function render(s) {
     const key = keyOf(s);
-    if (current?.key === key) {
+    if (current?.key === key && !current.stale) {
       current.view?.update?.(s);
       return;
     }
@@ -363,7 +363,8 @@ async function boot() {
       el.style.setProperty('--line-text', ['L04', 'L13'].includes(line.id) ? 'var(--ink)' : 'var(--paper)');
     }
     const name = s.screen === 'ruling' ? 'play' : s.screen;
-    Promise.resolve().then(() => SCREENS[name](el, s, from, fromMenu)).then((view) => {
+    // Several moves in one go: only the last screen is worth drawing.
+    Promise.resolve().then(() => (current === mine ? SCREENS[name](el, s, from, fromMenu) : null)).then((view) => {
       if (current !== mine) {
         view?.destroy();
         return;
@@ -389,7 +390,7 @@ async function boot() {
     writeHash(s);
   });
   store.onChange(() => current?.view?.update?.(game.state));
-  installAdapter({ game, content, store, hook });
+  installAdapter({ game, content, store, hook, redraw: () => { if (current) current.stale = true; } });
 
   if (location.hash) {
     history.replaceState({ at: index }, '', location.hash);

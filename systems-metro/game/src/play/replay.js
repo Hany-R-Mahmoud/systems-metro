@@ -142,7 +142,9 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   const line = make('div', 'sm-replay-line');
   line.append(note, count);
   const controls = make('div', 'sm-replay-controls');
-  box.append(stage, line, controls);
+  const say = make('div', 'sm-replay-say'); // one block for the turned phone (replay.css)
+  say.append(line, controls);
+  box.append(stage, say);
   // the player's own values, where the template's controls are hidden
   if (chosen) box.prepend(make('p', 'sm-replay-asked', chosen));
   root.append(box);
@@ -153,7 +155,10 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   box.classList.toggle('is-still', still);
   // on a short phone the screen scrolls: bring the stage, the note and the controls into sight
   const show = () => {
-    box.scrollIntoView({ block: 'end' });
+    const turned = matchMedia('(max-height: 500px)').matches;
+    (turned ? root : box).scrollIntoView({ block: turned ? 'start' : 'end' });
+    // turned: from the top, then only as far down as the sentence and buttons need
+    if (turned) say.scrollIntoView({ block: 'nearest' });
     // the shell's "more below" shade is set on scroll; nothing may need to scroll, and an old one would lie over the buttons
     box.dispatchEvent(new Event('scroll', { bubbles: true }));
   };

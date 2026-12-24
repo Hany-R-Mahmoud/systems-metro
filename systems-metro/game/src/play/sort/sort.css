@@ -33,7 +33,7 @@
 .sm-sort-item.is-settling { animation: sm-sort-settle 160ms ease-out; }
 @keyframes sm-sort-settle { from { transform: scale(1.08); } }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   /* platforms one under another: the sign on the left, what arrived beside it */
   /* a bin is as tall as what stands in it; a short screen scrolls */
   .sm-play.sm-sort .sm-play-work { display: flex; flex-direction: column; min-height: 274px; }
@@ -50,7 +50,7 @@
   .sm-play .is-crowded .sm-sort-sign { width: auto; min-height: 44px; border-right: 0; border-bottom: 5px solid var(--ink); }
 }
 
-@media (min-width: 701px) {
+@media (min-width: 701px) and (min-height: 501px) {
   .sm-sort-tray { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 }
 
