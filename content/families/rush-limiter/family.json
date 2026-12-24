@@ -2,7 +2,7 @@
  "family": "rush-limiter",
  "template": "build",
  "rules": [
-  "K10",
+  "K1321",
   "K1309",
   "K1319"
  ],

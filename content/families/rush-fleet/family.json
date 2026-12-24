@@ -2,7 +2,7 @@
   "family": "rush-fleet",
   "template": "build",
   "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
   ],

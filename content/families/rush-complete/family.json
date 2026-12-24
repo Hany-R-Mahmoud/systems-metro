@@ -2,11 +2,11 @@
   "family": "rush-complete",
   "template": "build",
   "rules": [
-    "K11",
     "K1312",
     "K1317",
-    "K1319",
-    "K1320"
+    "K1320",
+    "K11",
+    "K1319"
   ],
   "replay": "A seed changes the search rate, keystrokes, index size, node figures, cache, targets and starting build.",
   "view": {

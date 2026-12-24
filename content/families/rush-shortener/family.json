@@ -2,9 +2,9 @@
  "family": "rush-shortener",
  "template": "build",
  "rules": [
-  "K10",
-  "K11",
   "K1304",
+  "K1321",
+  "K11",
   "K1319"
  ],
  "replay": "A seed changes the redirect and new-link rates, part speeds and costs, the hit ratio, targets and build.",

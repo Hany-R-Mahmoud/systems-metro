@@ -7,7 +7,7 @@
    "id": "limiter-fits",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -42,7 +42,7 @@
    "id": "limiter-server-short",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -77,7 +77,7 @@
    "id": "limiter-counter-short",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -112,7 +112,7 @@
    "id": "limiter-every-request",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -147,7 +147,7 @@
    "id": "limiter-batch-too-big",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -182,7 +182,7 @@
    "id": "limiter-over-budget",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -217,7 +217,7 @@
    "id": "limiter-strict-fits",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],
@@ -252,7 +252,7 @@
    "id": "limiter-strict-batched",
    "tag": "rush-limiter",
    "rules": [
-    "K10",
+    "K1321",
     "K1309",
     "K1319"
    ],

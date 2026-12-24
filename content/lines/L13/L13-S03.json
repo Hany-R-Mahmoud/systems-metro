@@ -23,7 +23,7 @@
         { "from": "feed", "to": "store", "label": "read" }
       ]
     },
-    "rules": ["K10", "K1310", "K1318", "K1319"]
+    "rules": ["K1321", "K1310", "K1318", "K1319"]
   },
   "steps": [{ "family": "rush-feed", "tag": "rush-feed", "required": true, "first": "feed-star-store" }]
 }
