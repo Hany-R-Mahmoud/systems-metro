@@ -2,11 +2,10 @@
  "id": "L01-S02",
  "card": {
   "points": [
-   "Layers split the work of moving data: each adds its own header around what the layer above gave it.",
-   "First comes the transport header (TCP or UDP) around the data, then an IP header, then a link header on the outside.",
-   "The IP header names the host the data is finally for.",
-   "The link header names only the next device on the link the data is crossing now.",
-   "A router drops the old link header, lowers the IP time to live and writes a new link header for the next link."
+   "Layers split the work: each adds its own header. First transport (TCP or UDP), then IP, then link on the outside.",
+   "The IP header names the final host. The link header names only the next device on the current link.",
+   "A router swaps the link header for a new one and lowers the IP time to live.",
+   "A lower layer puts its header around everything the layer above gave it."
   ],
   "diagram": {
    "nodes": [
