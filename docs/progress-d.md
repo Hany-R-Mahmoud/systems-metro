@@ -1,12 +1,12 @@
 # Systems Metro: lead D (Content) progress
 
 ## Tasks
-- [ ] P1: plan, red-team, gold oracles equal to the four gold keys
-- [ ] D1: line 4, the slice
-- [ ] D2: lines 1, 2, 3
-- [ ] D3: lines 5, 6, 7
-- [ ] D4: lines 8, 9, 10
-- [ ] D5: lines 11, 12
+- [x] P1: plan, red-team, gold oracles equal to the four gold keys
+- [x] D1: line 4, the slice
+- [x] D2: lines 1, 2, 3
+- [x] D3: lines 5, 6, 7
+- [x] D4: lines 8, 9, 10
+- [x] D5: lines 11, 12, built by lead C (amendment 6)
 
 ## Phase notes
 - 2026-12-23: spec, contract, amendment 1 and lead brief read.
@@ -37,6 +37,10 @@
 - L08: rules 1, families 1, reviews 1, fix 1.
 - L09: rules 1, families 1, reviews 1, fixes 1, merged; 5 cause steps merged.
 - L10: rules 1, families 1, reviews 1, fixes 1, merged; 3 cause steps merged.
+- Cause steps of all lines: build 1, one play-through on the screen by lead C, fix rounds 1 (`d-play-fix-*.md`), then one check of every replay mark against its goal.
+- Sentences for wrong answers (amendment 8): build 1, wording 2 after lead A's looks (length, a wrong card).
+- Retry size (amendment 9): three families 1, engine 1.
+- Lines 11 and 12: lead C's rounds are in `docs/progress-c.md`.
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-23
@@ -50,7 +54,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
-| D-1 | 19 owner images missing (shared) | `assets/` absent | The owner generates them |
+| D-1 | CLOSED 2026-12-23: 19 of 19 owner images arrived | root `PROGRESS.md` | - |
 
 ## Prompt findings
 - Gold rules K2, K3, K4 and K6 (originality review of line 4, `docs/reviews/originality-L04.md`): K2 follows its source's read steps, K3 and K4 share seven words in a row with theirs, K6 names Redis though the rule isn't about it. The gold file is copied unchanged, so the wording waits for the package owner.
