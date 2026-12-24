@@ -26,9 +26,15 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
   }
   if (outcome.ok && last) scroll.append(make('p', '', t('ruling.stationDone', 'This station is done.')));
 
-  root.append(scroll, outcome.ok
+  const go = outcome.ok
     ? button('sm-ruling-btn', 'next', t('play.next', 'Next'), onNext)
-    : button('sm-ruling-btn', 'retry', t('play.retry', 'Retry'), onRetry));
+    : button('sm-ruling-btn', 'retry', t('play.retry', 'Retry'), onRetry);
+  root.append(go);
+  // card.css draws the button above the text on short phones (same query): Tab follows what is drawn.
+  const short = globalThis.matchMedia?.('(max-width: 799px) and (max-height: 700px)');
+  const arrange = () => (short?.matches ? go.after(scroll) : go.before(scroll));
+  arrange();
+  short?.addEventListener('change', arrange);
   el.append(root);
 
   // A list that scrolls must be reachable by keyboard, and fades at the bottom edge while there is more.
@@ -44,6 +50,7 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
   return {
     destroy() {
       observer.disconnect();
+      short?.removeEventListener('change', arrange);
       root.remove();
     },
   };
