@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "7291063f63fecd97",
+ "version": "68cb3b521b18303c",
  "model": {
   "label": "Simplified model"
  },
@@ -3155,7 +3155,7 @@
  },
  "rules": {
   "K1": "knowledge/gold.json",
-  "K10": "knowledge/gold.json",
+  "K10": "knowledge/L04.json",
   "K1001": "knowledge/L10.json",
   "K1002": "knowledge/L10.json",
   "K1003": "knowledge/L10.json",
@@ -3194,7 +3194,7 @@
   "K107": "knowledge/L01.json",
   "K108": "knowledge/L01.json",
   "K109": "knowledge/L01.json",
-  "K11": "knowledge/gold.json",
+  "K11": "knowledge/L04.json",
   "K110": "knowledge/L01.json",
   "K1101": "knowledge/L11.json",
   "K1102": "knowledge/L11.json",
@@ -3238,7 +3238,7 @@
   "K117": "knowledge/L01.json",
   "K118": "knowledge/L01.json",
   "K119": "knowledge/L01.json",
-  "K12": "knowledge/gold.json",
+  "K12": "knowledge/L04.json",
   "K120": "knowledge/L01.json",
   "K1201": "knowledge/L12.json",
   "K1202": "knowledge/L12.json",
@@ -3437,7 +3437,7 @@
   "K626": "knowledge/L06.json",
   "K627": "knowledge/L06.json",
   "K628": "knowledge/L06.json",
-  "K7": "knowledge/gold.json",
+  "K7": "knowledge/L04.json",
   "K701": "knowledge/L07.json",
   "K702": "knowledge/L07.json",
   "K703": "knowledge/L07.json",
@@ -3496,7 +3496,7 @@
   "K828": "knowledge/L08.json",
   "K829": "knowledge/L08.json",
   "K830": "knowledge/L08.json",
-  "K9": "knowledge/gold.json",
+  "K9": "knowledge/L04.json",
   "K901": "knowledge/L09.json",
   "K902": "knowledge/L09.json",
   "K903": "knowledge/L09.json",

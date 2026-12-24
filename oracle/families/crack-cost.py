@@ -1,4 +1,4 @@
-"""Oracle for the cost of guessing a word list, from rules K1106 and K1107."""
+"""Oracle for the cost of guessing a word list, from rule K1106."""
 import json
 import sys
 from fractions import Fraction
@@ -22,7 +22,7 @@ def solve(case):
         "thousands": whole(Fraction(hashes, 1000)),
         "minutes": whole(Fraction(hashes, case["rate"] * 60)),
     }
-    return {"id": case["id"], "answer": answer, "rules": ["K1106", "K1107"], "hashes": hashes}
+    return {"id": case["id"], "answer": answer, "rules": ["K1106"], "hashes": hashes}
 
 
 cases = json.load(sys.stdin)["cases"]

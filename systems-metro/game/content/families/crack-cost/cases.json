@@ -6,8 +6,7 @@
    "id": "crack-01-own-salts",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 6000,
@@ -48,8 +47,7 @@
    "id": "crack-02-one-salt",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 6000,
@@ -90,8 +88,7 @@
    "id": "crack-03-no-salt",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 12000,
@@ -132,8 +129,7 @@
    "id": "crack-04-boundary-one-account",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 30000,
@@ -174,8 +170,7 @@
    "id": "crack-05-slow-thief",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 18000,
@@ -216,8 +211,7 @@
    "id": "crack-06-largest",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 60000,
@@ -258,8 +252,7 @@
    "id": "crack-07-two-shared",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 30000,
@@ -300,8 +293,7 @@
    "id": "crack-08-own-salts-five",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 12000,
@@ -342,8 +334,7 @@
    "id": "crack-09-none-long",
    "tag": "crack-cost",
    "rules": [
-    "K1106",
-    "K1107"
+    "K1106"
    ],
    "ask": "The thief wants every word checked for every account. Set the fewest hashes needed and the time.",
    "words": 60000,

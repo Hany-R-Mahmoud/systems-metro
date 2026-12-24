@@ -78,15 +78,17 @@ for (const file of knowledgeFiles.filter((f) => f.endsWith('.json'))) {
   }
   for (const r of data.rules ?? []) {
     const at = `${where} ${r.id}`;
-    // Amendment 10: a line file may hold a gold rule with another statement, and nothing else changed. Players read that one.
+    // Amendments 10 and 11: a line file may hold a gold rule with another statement and boundary, and nothing else changed. Players read that one.
     if (gold && rules.get(r.id)?.rule.rewords) continue;
     check(!rules.has(r.id), at, 'rule id used twice');
     if (r.rewords !== undefined) {
-      const { rewords, statement, ...rest } = r;
-      const { statement: first, ...others } = goldRules.get(r.id) ?? {};
+      const { rewords, statement, boundary, boundaryNote, ...rest } = r;
+      const { statement: first, boundary: was, boundaryNote: none, ...others } = goldRules.get(r.id) ?? {};
       check(!gold && rewords === 'gold.json' && goldRules.has(r.id), at, 'rewords must name gold.json, from a line file, for a rule it has');
-      check(same(rest, others), at, 'a reworded rule differs from its gold rule in more than the statement');
+      check(same(rest, others), at, 'a reworded rule differs from its gold rule in more than the statement and the boundary');
       check(isText(statement) && statement !== first, at, 'a reworded rule needs a statement of its own');
+      check(['exact', 'simplified'].includes(boundary), at, `unknown boundary ${boundary}`);
+      check(boundary === 'exact' || isText(boundaryNote), at, 'a rule that is not exact needs a boundaryNote');
       rules.set(r.id, { rule: r, at });
       continue;
     }
