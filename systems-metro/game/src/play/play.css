@@ -57,11 +57,15 @@
 .sm-play-mark { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .sm-play .sm-play-run { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-play-run[aria-disabled='true'] { background: var(--pale); color: var(--ink); border-style: dashed; }
-/* says that something is below, over Run or on the edge of a tray that sticks above it (drag.js); the shell's shade has no words,
-   so it is hidden then (not removed: it is measured) */
-.sm-play .sm-play-run.has-below::before { content: attr(data-more); position: absolute; bottom: calc(100% + 4px + var(--over, 0px)); left: 50%; translate: -50%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 13px; line-height: 20px; white-space: nowrap; pointer-events: none; }
-/* beside a column the page is cut at the foot of the left part, not over Run */
-.sm-play .sm-play-run.has-below.is-beside::before { bottom: 0; left: var(--mid); }
+/* says that something is below, and never on a card (drag.js): a row of its own on the upper edge of a tray that sticks
+   above Run, a band at the foot of the left part beside a turned phone's column, else over Run; the shell's shade has
+   no words, so it is hidden then (not removed: it is measured) */
+.sm-play .sm-play-run.has-below::before { content: attr(data-more); position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 13px; line-height: 20px; white-space: nowrap; pointer-events: none; }
+.sm-play:has(.sm-play-tray.is-signed, .sm-play-run.is-beside) .sm-play-run::before { content: none; }
+.sm-play-tray.is-signed::before, .sm-play:has(> .sm-play-side > .sm-play-run.is-beside)::after { content: attr(data-more); position: sticky; z-index: 1; display: block; flex: none; visibility: hidden; height: 20px; background: var(--tile); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; pointer-events: none; }
+.sm-play-tray.is-signed::before { top: 0; }
+.sm-play:has(> .sm-play-side > .sm-play-run.is-beside)::after { grid-column: 1; bottom: 0; height: 22px; border-top: 2px solid var(--ink); box-shadow: 0 8px 0 var(--tile); }
+.sm-play:has(.sm-play-run.has-below) .sm-play-tray.is-signed:not(.has-more)::before, .sm-play:has(> .sm-play-side > .sm-play-run.has-below.is-beside)::after { visibility: visible; }
 .sm-ui-play-body:has(.sm-play-run.has-below) > .sm-ui-play-more { visibility: hidden; }
 
 .sm-play-live, .sm-play-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
