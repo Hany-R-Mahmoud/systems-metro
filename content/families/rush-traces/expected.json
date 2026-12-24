@@ -1,0 +1,133 @@
+{
+  "family": "rush-traces",
+  "answers": [
+    {
+      "id": "traces-share-low",
+      "values": {
+        "keptPerSecond": "200",
+        "storedGB": "1036.8",
+        "rareKept": "20",
+        "cost": "210"
+      },
+      "checks": {
+        "collect": true,
+        "store": true,
+        "rare": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "traces-collectors-short",
+      "values": {
+        "keptPerSecond": "300",
+        "storedGB": "1555.2",
+        "rareKept": "30",
+        "cost": "220"
+      },
+      "checks": {
+        "collect": false,
+        "store": true,
+        "rare": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "traces-store-short",
+      "values": {
+        "keptPerSecond": "300",
+        "storedGB": "1555.2",
+        "rareKept": "30",
+        "cost": "210"
+      },
+      "checks": {
+        "collect": true,
+        "store": false,
+        "rare": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "traces-over-budget",
+      "values": {
+        "keptPerSecond": "300",
+        "storedGB": "1555.2",
+        "rareKept": "30",
+        "cost": "320"
+      },
+      "checks": {
+        "collect": true,
+        "store": true,
+        "rare": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "traces-fits",
+      "values": {
+        "keptPerSecond": "300",
+        "storedGB": "1555.2",
+        "rareKept": "30",
+        "cost": "250"
+      },
+      "checks": {
+        "collect": true,
+        "store": true,
+        "rare": true,
+        "budget": true
+      },
+      "pass": true
+    },
+    {
+      "id": "traces-keep-more",
+      "values": {
+        "keptPerSecond": "600",
+        "storedGB": "3110.4",
+        "rareKept": "60",
+        "cost": "250"
+      },
+      "checks": {
+        "collect": false,
+        "store": false,
+        "rare": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "traces-quiet-share",
+      "values": {
+        "keptPerSecond": "120",
+        "storedGB": "1451.52",
+        "rareKept": "15",
+        "cost": "330"
+      },
+      "checks": {
+        "collect": true,
+        "store": true,
+        "rare": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "traces-quiet-store",
+      "values": {
+        "keptPerSecond": "280",
+        "storedGB": "3386.88",
+        "rareKept": "35",
+        "cost": "270"
+      },
+      "checks": {
+        "collect": true,
+        "store": false,
+        "rare": true,
+        "budget": true
+      },
+      "pass": false
+    }
+  ]
+}
