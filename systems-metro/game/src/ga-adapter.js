@@ -6,6 +6,9 @@ const controls = () => [...document.querySelectorAll('[data-ga-action]')].filter
   el.dataset.gaAction !== 'source' && !el.disabled && el.getClientRects().length > 0
   && getComputedStyle(el).visibility !== 'hidden'));
 
+// A screen is drawn a moment after the state changes. Until then its buttons don't exist, but its moves do.
+const drawn = () => Boolean(document.querySelector('.sm-ui-view')?.childElementCount);
+
 const labelOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim();
 
 export function installAdapter({ game, content, store, hook }) {
@@ -21,12 +24,15 @@ export function installAdapter({ game, content, store, hook }) {
     state: () => game.snapshot().state,
     status: () => (ids.length && done() === ids.length ? 'won' : 'playing'),
     legalActions() {
-      const found = new Map(controls().map((el) => [el.dataset.gaAction, labelOf(el)]));
-      return [...[...found].map(([id, label]) => ({ id, label })), { id: 'wait', label: 'Wait', idle: true }];
+      const moves = drawn() ? controls().map((el) => [el.dataset.gaAction, labelOf(el)]) : game.legal().map(({ id, label }) => [id, label]);
+      // Sorted, so that the order is the same drawn or not.
+      const found = [...new Map(moves)].sort(([a], [b]) => (a < b ? -1 : 1));
+      return [...found.map(([id, label]) => ({ id, label })), { id: 'wait', label: 'Wait', idle: true }];
     },
     step(action) {
       const id = typeof action === 'string' ? action : action.id;
-      controls().find((el) => el.dataset.gaAction === id)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      if (drawn()) controls().find((el) => el.dataset.gaAction === id)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      else if (game.legal().some((move) => move.id === id)) game.act(id, { start: true }); // Start on the title, as its button does
     },
     progress: () => (ids.length ? done() / ids.length : 0),
     snapshot: () => ({ game: game.snapshot(), save: store.read() }),
