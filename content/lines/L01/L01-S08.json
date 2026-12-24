@@ -2,11 +2,11 @@
  "id": "L01-S08",
  "card": {
   "points": [
-   "These three channels let a page get news from a server without the user reloading.",
-   "Over HTTP/1.1, a WebSocket starts as an upgrade request. Then either side can send at any time on the same connection.",
-   "Server-sent events keep one response open, server to client only. The browser reconnects by itself.",
-   "Long polling: a question waits at the server. When news arrives, a whole reply goes back and the client asks again.",
-   "Some proxies hold a response until it is complete before they pass it on."
+   "These bring a page news without a reload. Over HTTP/1.1, a WebSocket starts as an upgrade request; then either side can send.",
+   "Server-sent events keep one response open, server to client only. Some proxies hold a response until it is complete.",
+   "Long polling: a question waits at the server, and news brings one whole reply.",
+   "A WebSocket stays on one connection. With server-sent events the browser reconnects by itself.",
+   "With long polling the client asks again after each reply. A held response reaches the page only when it is whole."
   ],
   "diagram": {
    "nodes": [
