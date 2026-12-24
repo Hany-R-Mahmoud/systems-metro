@@ -1,0 +1,124 @@
+{
+ "family": "rush-lanes",
+ "template": "build",
+ "rules": [
+  "K133",
+  "K1312",
+  "K1321",
+  "K1319"
+ ],
+ "replay": "A seed changes the page views, files per page, hold time, round trip, edge server, targets and build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Page views",
+    "path": "$.scenario.pagesPerSecond",
+    "unit": "per s"
+   },
+   {
+    "label": "Files after the page",
+    "path": "$.scenario.filesPerPage",
+    "unit": "files"
+   },
+   {
+    "label": "Connection stays open",
+    "path": "$.scenario.holdSeconds",
+    "unit": "s"
+   },
+   {
+    "label": "Round trip",
+    "path": "$.scenario.roundTripMs",
+    "unit": "ms"
+   }
+  ],
+  "parts": [
+   {
+    "id": "edgeServers",
+    "label": "Edge servers",
+    "piece": "cdn",
+    "kind": "count",
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "cost": "$.scenario.edge.unitCost",
+    "stats": [
+     {
+      "label": "One holds open",
+      "path": "$.scenario.edge.connections",
+      "unit": "connections"
+     },
+     {
+      "label": "One takes",
+      "path": "$.scenario.edge.capacityRps",
+      "unit": "req/s"
+     }
+    ]
+   },
+   {
+    "id": "lanes",
+    "label": "Connections per visitor",
+    "piece": "client",
+    "kind": "count",
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "cost": null,
+    "stats": []
+   }
+  ],
+  "checks": {
+   "requests": {
+    "label": "Request capacity",
+    "unit": "req/s",
+    "fail": "The edge servers take {actual} req/s and {limit} req/s arrive."
+   },
+   "open": {
+    "label": "Open connections",
+    "unit": "connections",
+    "fail": "Room on the edge for open connections: {actual}. Connections open at once: {limit}."
+   },
+   "page": {
+    "label": "Page time",
+    "unit": "ms",
+    "fail": "The page and its files take {actual} ms to arrive, and the target is {limit} ms."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Visitors",
+     "part": "lanes",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "edge",
+     "piece": "cdn",
+     "label": "Edge servers",
+     "part": "edgeServers",
+     "at": [
+      1,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "edge",
+     "label": "connections"
+    }
+   ]
+  }
+ }
+}

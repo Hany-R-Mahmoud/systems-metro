@@ -1,0 +1,53 @@
+{
+ "id": "L01-S10",
+ "card": {
+  "points": [
+   "These visitors use HTTPS and HTTP/1.1, where one connection brings only one file at a time.",
+   "A new connection takes one round trip for TCP and one for TLS 1.3, then one more brings the page.",
+   "The other files then arrive in rounds: files divided by connections per visitor, rounded up.",
+   "More connections save rounds, but open ones add up: page views a second × connections × seconds open.",
+   "A design passes only if request capacity, open connections, page time and the budget all hold.",
+   "This simplified model leaves out sending time, loss and name lookup, and opens connections together."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Browser"
+    },
+    {
+     "id": "edge",
+     "piece": "cdn",
+     "label": "Edge server"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "edge",
+     "label": "TCP, TLS, page"
+    },
+    {
+     "from": "edge",
+     "to": "client",
+     "label": "files in rounds"
+    }
+   ]
+  },
+  "rules": [
+   "K133",
+   "K1312",
+   "K1321",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-lanes",
+   "tag": "rush-lanes",
+   "required": true,
+   "first": "lanes-near-two"
+  }
+ ]
+}
