@@ -90,6 +90,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
   4. L10-S07 step 2: some signals start below the fold.
   5. The phone check must catch 1 and 2: also at 360x640, for each source and its target, both in view (or the target scrolled into view by the pick), and after every focus move the focused control inside the visible board, clear of Run and the sheet.
 - After the gate, seen by w31: at 360x640 in L08-S03 a badge touches the top border of the node below it (Dam t2 over Mill t2). Lead A's Tab order point on the ruling is the shell's.
+- `answer.js` stays unchanged on our side until lead D's merge (amendment 8: one short note on a wrong call step, in a new `play/notes.js`). After it is on `main`: the line that stays after a replay and that note must not say the same thing twice. Only call steps with a replay can show both: `lru-evict`, `evict-compare`.
 - After the gate: the 10 small points of lines 2 to 8 and the 9 of lines 9 and 10 in `docs/worker-notes/c-cause-play.md` (lead B's tables).
 - Full rerun only with a load average under 20 (`uptime`): lead D's check timed out once under load.
 - Known limits: in `order`, a placed tile is removed by keyboard with Backspace only; at 358x620 the ruling leaves a slice of the board (lead A's `styles/ui.css`).
