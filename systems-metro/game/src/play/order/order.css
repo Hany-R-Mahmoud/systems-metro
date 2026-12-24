@@ -60,7 +60,7 @@
 @media (max-width: 700px) {
   .sm-order-stop { container-type: inline-size; }
   /* the track wraps inside its own height, so its row does not grow with it */
-  .sm-play.sm-order:not(.is-replay) { grid-template-rows: auto minmax(auto, 1fr) auto; }
+  .sm-play.sm-order:not(.is-replay) { grid-template-rows: auto minmax(auto, 1fr) max-content; }
   .sm-play.sm-order:not(.is-replay) > .sm-play-work { min-height: 96px; }
 }
 /* three columns of stops leave no room for the icon */
