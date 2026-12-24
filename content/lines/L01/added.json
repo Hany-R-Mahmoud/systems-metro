@@ -1,0 +1,8 @@
+[
+  {
+    "id": "L01-S10",
+    "title": "Rush hour: open enough lanes",
+    "play": "rush-hour",
+    "goal": "Choose how many connections each visitor opens, and enough edge servers to hold them all."
+  }
+]
