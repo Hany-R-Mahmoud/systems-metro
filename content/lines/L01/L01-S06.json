@@ -2,10 +2,10 @@
  "id": "L01-S06",
  "card": {
   "points": [
-   "Newer HTTP versions change how many requests travel together and what one lost packet holds up.",
-   "HTTP/1.1 reuses a connection, but answers come back in request order, so one can hold up those behind it.",
+   "HTTP carries requests and answers. HTTP/1.1 answers in request order, so one answer can hold up the rest.",
    "HTTP/2 mixes many streams on one TCP connection. TCP delivers in order, so a gap holds back all later data.",
-   "HTTP/2 mixes many streams on one TCP connection, and TCP delivers its bytes in order.",
+   "HTTP/3 uses QUIC. Each request has its own stream, and a loss holds only the streams it carried.",
+   "Newer versions change how many requests travel together. HTTP/1.1 already reuses a connection.",
    "QUIC sets up transport and encryption together, so a new connection is ready sooner."
   ],
   "diagram": {
