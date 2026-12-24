@@ -71,10 +71,12 @@ None of these stops play.
 ## Deferred blockers
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
-| D-1, batch 3 | No pictures for the six new stations. The card shows the shared rush-hour picture and the row in the line has none | No `station-L01-S10`, `L02-S10`, `L08-S10`, `L10-S09`, `L11-S10`, `L12-S09` in `assets/owner/` | Six pictures from the owner (`visual-assets-prompt-3.md` in the package) |
+| D-1, batch 3 | CLOSED 2026-12-24: the owner sent the six station pictures. Not looked at on a screen | Six PNG in `assets/owner/`, six WebP 512x512 in `systems-metro/game/art/`, commit `f47240c`, tag `build-complete-2` | - |
 | D-2 | Feedback gate: the owner's opinion and four grades | Deferred by the owner's words above | The testing cycle |
 
 ## Prompt findings
+After the run the dispatcher corrected the package for findings 1, 2, 8, 9 and 10 and folded findings 3 and 4 into its contract (section 10). Findings 5, 6 and part of 7 (K8 has no boundary note) are listed in the package's `data/README.md` as known and not corrected.
+
 1. D3 and U4 end every line with Build Under Load; C3 and `data/curriculum.json` do so on 7 of 13 lines. Settled by the owner, amendment 12.
 2. `data/knowledge-rules.json`: rule kinds `procedure`, `formula` and `model` are not in the Game-Anything schema, and the model source's `url` is relative. Built with `skill` and `design/model.md`.
 3. Contract section 4 gives one answer per template; the gold keys hold several facts, and `build` has many right answers. Settled in amendment 2.
