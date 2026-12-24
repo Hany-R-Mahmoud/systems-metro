@@ -81,7 +81,8 @@ async function boot() {
   function writeHash(s) {
     const hash = hashOf(s);
     const inPlay = (x) => x === 'play' || x === 'ruling';
-    const earlier = entries.slice(0, index).lastIndexOf(hash);
+    // Browsers keep about 50 entries and drop the oldest: walking back to a dropped one never lands. Look at the last 40.
+    const earlier = entries.findLastIndex((entry, at) => entry === hash && at < index && at >= index - 40);
     // How to play leaves no entry behind when it leads somewhere new.
     const replace = (inPlay(last) && inPlay(s.screen)) || s.screen === 'lineEnd' || s.screen === 'network'
       || (last === 'howto' && earlier < 0);

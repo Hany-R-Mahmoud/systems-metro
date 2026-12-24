@@ -149,7 +149,45 @@ export function mountPlay(el, { game, content, t, from = null }) {
     ruling = mountRuling(side, args);
     side.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
     reach();
+    // two frames, so the template's own scroll has run
+    requestAnimationFrame(() => requestAnimationFrame(settle));
   }
+
+  // Marked cards (and the right answer) left under the sheet are brought up, from the replay's end line so no
+  // row is cut in half. `place` rests at the top: the template would scroll the ask and the right answers away.
+  function settle() {
+    if (board.querySelector('.is-replay')) return;
+    // The right answer of `sort`, `order` and `trace`: the least scroll that shows it, its top first if it is too tall.
+    const key = board.querySelector('.sm-order-key, .sm-trace-walks, .sm-sort-bins:has(small)');
+    if (key?.getClientRects().length) {
+      board.scrollTop = 0;
+      const at = key.getBoundingClientRect();
+      const view = board.getBoundingClientRect();
+      board.scrollTop = Math.max(0, Math.min(at.bottom - view.bottom, at.top - view.top));
+      return;
+    }
+    if (!board.querySelector('.sm-place, .sm-mark-trays')) return;
+    board.scrollTop = 0;
+    const marked = board.querySelector('.sm-mark-trays');
+    // 2px of the tray's own padding under the sheet is not worth a scroll that cuts the ask.
+    if (!marked || marked.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom + 2) return;
+    (board.querySelector('.sm-play-after') ?? marked).scrollIntoView({ block: 'start' });
+    // The board's foot can stop that short and cut the reads in half: show them whole if the trays still fit.
+    const strip = board.querySelector('.sm-play-strip')?.getBoundingClientRect();
+    const view = board.getBoundingClientRect();
+    const up = strip ? view.top - strip.top : 0;
+    if (up > 0 && strip.bottom > view.top && marked.getBoundingClientRect().bottom + up <= view.bottom + 2) board.scrollTop -= up;
+  }
+
+  // A turned phone keeps the old scroll; width only, as a phone's address bar changes the height while scrolling.
+  let width = innerWidth;
+  function turned() {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    if (!root.classList.contains('is-ruled')) return;
+    requestAnimationFrame(() => requestAnimationFrame(settle));
+  }
+  addEventListener('resize', turned);
 
   // The ruling sheet, or a tall question, can leave part of the board below: cue it, and let keys scroll it.
   function reach() {
@@ -191,6 +229,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
       handle?.destroy();
       ruling?.destroy();
       observer?.disconnect();
+      removeEventListener('resize', turned);
       root.remove();
     },
   };
