@@ -129,6 +129,8 @@
   .sm-replay-say { display: flex; flex: none; flex-direction: column; gap: 6px; }
   /* the drawing keeps to its holder, or its own 220 px lie over the sentence and buttons */
   .sm-replay-board > .sm-board { min-height: 0; }
+  /* whole in the lowest window, 740x360 under the ruling */
+  .sm-replay-board:not([data-rows="1"]) { min-height: 230px; }
   /* the shell's board is the one scroller: the leavers don't scroll by themselves */
   .sm-replay.is-many .sm-replay-out { max-height: none; overflow: visible; }
   /* under the ruling the column is too narrow for two: the picture comes first, nothing sticks over it */

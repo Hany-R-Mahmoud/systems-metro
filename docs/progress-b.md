@@ -52,7 +52,7 @@
 | w35 `dial`, icons, `place` rules | 1 | 0 |
 | w36 phone check at four turned sizes (stopped at the step cap; no game code) | 1 | 0 |
 | w37 turned phone layout | 1 | 1 (by the lead: the shade in `trace` and `connect`, the band in a scrolling tray, whole words in a ruled `order`) |
-| w38 turned phone replay, faults of the check | 1 (running) | 0 |
+| w38 turned phone replay, faults of the check | 1 | 1 (by the lead: replay drawing 230 px high, ruled `place` from 900 px wide) |
 | w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
 | w28 the ring stays through the ruling, one "more below" sign | 1 | 0 |
 | w20 lead C's template points | 1 | 0 |
@@ -80,7 +80,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- State, 24 December: the after-gate list is on `main` (`dd76c35`, merged in `18324a6`). Lead A has the `ui.css` lines to delete, lead D the two `total` lines and `room`. Running: w36 in `.worktrees/b-board-w36` (`docs/briefs/b-w36.md`), every step playable on a turned phone (844x390, 740x360, 667x375, 932x430). Then review, merge, checks on the merged commit, second MERGE READY, DONE: B.
+- State, 24 December: the after-gate list is on `main` (`dd76c35`). The turned phone fix (w36 to w38) is merged on `lead/b-board`, with `main` `c259030`; `SIDEWAYS_KNOWN` in `tests/journeys/run.mjs` is `false` and the sideways journey passes. No worker is running. Next: full checks on the merged commit, second MERGE READY, DONE: B; after that content lines from the dispatcher.
+- Turned phone: "phone" in every rule of `play/` is `(max-width: 700px), (max-height: 500px)`. With cards, tray, Undo and Run stand in a column on the right until the ruling. Check: `node tests/b/phone.check.mjs --sizes=turned`.
+- Known: `L04-S01` at 360x640, the row of pieces covers the first empty place until the player scrolls (the sign shows). A replay played again at 740x360 under the ruling: some pictures need a scroll to the buttons.
 - Lead A: on a phone the shell's shade (`.sm-ui-play-more`) is hidden while the card tray sticks above Run; the sign is then `.sm-play-run.has-below`.
 - Known limits: L03-S03 step 2 scrolls at 360x640, with the sign; Escape does nothing in a replay; a browser without `:has()` cuts up to 150 px of a replay played again at 360x640; in `order` a placed tile is removed by keyboard with Backspace only.
 - Not checked: a real phone, Safari, Firefox, a screen reader; doubled notes in `hash-match`, `secret-reach` and `csrf-lands`; `replay-shell.check.mjs` has no 1280x800 run (it takes the side panel for a bottom sheet; measured once by a scratch script).

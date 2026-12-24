@@ -42,7 +42,7 @@
 }
 
 /* after the ruling, under the shell's sheet (its host is .sm-ui-play) */
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 500px) {
   /* the spent tray gives its room to the board and its marks */
   .sm-ui-play.is-ruled .sm-place .sm-play-tray { display: none; }
   /* the facts are spent, the ask stays small, and each right answer takes one line under the board */
