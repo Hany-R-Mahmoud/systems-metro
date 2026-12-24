@@ -3,10 +3,9 @@
   "card": {
     "points": [
       "Partitions split a topic so several readers can work at once, while related messages stay together.",
-      "As long as the partition count holds, a key always lands in one partition.",
-      "Here the partition is the remainder of the key number divided by the partition count. Partitions count from 0.",
-      "Order is promised within one partition, not between partitions.",
-      "Adding partitions changes that division for new messages. Messages already stored stay where they are."
+      "While the partition count holds, a key keeps its partition: here, the remainder of key number divided by count. Partitions count from 0.",
+      "Adding partitions changes that division for new messages. Messages already stored stay where they are.",
+      "Order is promised within one partition, not between partitions."
     ],
     "diagram": {
       "nodes": [

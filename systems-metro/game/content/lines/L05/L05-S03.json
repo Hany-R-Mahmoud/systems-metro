@@ -3,10 +3,8 @@
  "card": {
   "points": [
    "A transaction groups changes so they can be trusted together, even when things go wrong.",
-   "Atomicity: its changes are one package, kept whole or dropped whole, even if the server stops halfway.",
-   "Consistency: a transaction that leaves a declared rule on the data broken is not committed.",
-   "Isolation: its changes stay hidden from other transactions until it commits.",
-   "Durability: a crash cannot undo what was already committed."
+   "Atomicity: its changes are kept whole or dropped whole, even if the server stops halfway. Consistency: breaking a declared data rule stops the commit.",
+   "Isolation: others can't see its changes before it commits. Durability: a crash can't undo a commit."
   ],
   "diagram": {
    "nodes": [

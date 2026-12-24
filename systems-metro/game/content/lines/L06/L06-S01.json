@@ -3,9 +3,9 @@
  "card": {
   "points": [
    "Scaling gives a service room for more work: a bigger machine (up) or more machines side by side (out).",
+   "With several smaller machines, one failure takes away only that machine's share of the capacity.",
    "A machine frequently has to go offline for a while to get a new size.",
    "Depending on the app and how traffic reaches it, new machines can be added with no break in service.",
-   "With several smaller machines, one failure takes away only that machine's share of the capacity.",
    "Adding machines only works when it does not matter which one a user lands on. In this game, a login kept in one server's memory means one machine only."
   ],
   "diagram": {

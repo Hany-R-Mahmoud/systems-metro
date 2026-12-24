@@ -2,10 +2,9 @@
  "id": "L05-S04",
  "card": {
   "points": [
-   "The isolation level limits what a transaction can see of others running beside it.",
-   "A dirty read sees another transaction's uncommitted data. By the SQL standard, Read Committed and above forbid it.",
-   "A nonrepeatable read finds a row changed on a second look. Repeatable Read and above forbid it.",
-   "A phantom changes a search's rows; a serialization anomaly fits no one-at-a-time order. By the standard, only Serializable surely stops either.",
+   "The isolation level limits what a transaction sees of others.",
+   "SQL standard: Read Committed and above forbid dirty reads (uncommitted data). Repeatable Read and above forbid nonrepeatable reads (a reread row changed).",
+   "Only Serializable surely stops phantoms (a search finds other rows) and serialization anomalies (no one-at-a-time order fits).",
    "In PostgreSQL, Read Committed takes a new view per query; Repeatable Read keeps its first one."
   ],
   "diagram": {

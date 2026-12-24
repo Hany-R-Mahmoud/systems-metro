@@ -2,10 +2,10 @@
   "id": "L10-S01",
   "card": {
     "points": [
-      "A running system reports on itself, so you can ask what happened from the outside.",
-      "A metric is a number counted or measured over time, across many requests: rates, totals, how busy a machine is.",
+      "A running system reports on itself. A metric is a number counted or measured over time, across many requests: rates, totals, how busy a machine is.",
       "When a service notes one event, with the time and the details it saw, that entry is a log.",
-      "A trace follows one request through the services it touched and times each step."
+      "A trace follows one request through the services it touched and times each step.",
+      "With these reports you can ask what happened from the outside."
     ],
     "diagram": {
       "nodes": [

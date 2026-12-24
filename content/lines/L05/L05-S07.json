@@ -3,10 +3,9 @@
  "card": {
   "points": [
    "Store families shape data differently. Choose by how the data will be read.",
-   "Key-value: a known key leads to one value, usually handled as a whole.",
-   "Document: records with nested fields that can differ, searchable by those fields.",
-   "Column-family: large, sparse rows, read one group of columns at a time.",
-   "Graph: things and the links between them, for questions that follow links step after step."
+   "Key-value: a known key leads to one value. Document: records with nested fields that can differ, searchable by those fields.",
+   "Column-family: large, sparse rows, read by groups of columns. Graph: things and links, for questions that follow links step after step.",
+   "A key-value store usually handles its value as a whole. A column-family store is read one group of columns at a time."
   ],
   "diagram": {
    "nodes": [

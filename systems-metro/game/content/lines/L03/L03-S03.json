@@ -2,10 +2,9 @@
   "id": "L03-S03",
   "card": {
     "points": [
-      "Least connections aims new work at the server that has the least in hand right now.",
-      "The balancer counts the connections open on each server and gives the new one to the lowest count.",
-      "The count rises when a connection is opened and falls when one closes.",
-      "It suits long sessions of uneven length, where simple turns can leave one server loaded and another idle."
+      "Least connections gives new work to the server with the fewest connections open right now.",
+      "This suits long sessions of uneven length, where simple turns can leave one server loaded and another idle.",
+      "The balancer keeps a count for each server. It rises when a connection is opened and falls when one closes."
     ],
     "diagram": {
       "nodes": [

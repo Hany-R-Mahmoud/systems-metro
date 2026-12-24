@@ -3,10 +3,9 @@
   "card": {
     "points": [
       "Services talk in two ways: call and wait for the answer, or send a message and carry on.",
-      "Wait when you need the result to finish your own reply.",
-      "Calls that you make one after another and wait for add their times to yours.",
+      "Wait when you need the result to finish your own reply. If the service you wait for is down, your call fails.",
       "A message waits until the receiver takes it, so the sender keeps working while the receiver is down.",
-      "If a service that you call and wait for is down, your call fails."
+      "Calls that you make one after another and wait for add their times to yours."
     ],
     "diagram": {
       "nodes": [

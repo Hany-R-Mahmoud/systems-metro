@@ -2,11 +2,10 @@
  "id": "L04-S01",
  "card": {
   "points": [
-   "A cache keeps a copy closer to whoever asks, so the same work is not repeated further away.",
-   "A browser cache serves one user. A shared cache, such as a CDN, reuses one copy for many users.",
-   "A CDN answers from an edge location near the user and asks your servers only when it has no fresh copy.",
-   "A service can keep database results in its own cache and skip the database when it finds one.",
-   "A reply can carry a label: private lets only the user's own cache keep it, and no-store lets no cache keep it."
+   "A cache keeps a copy close to whoever asks. A service that finds the answer there skips the database.",
+   "A browser cache serves one user, a shared cache many. A reply marked private stays out of shared caches; no-store keeps it out of all.",
+   "A CDN is a shared cache with edge locations near users. It asks your servers only when it has no fresh copy.",
+   "A service can keep database results in its own cache. With caches, the same work is not repeated further away."
   ],
   "diagram": {
    "nodes": [

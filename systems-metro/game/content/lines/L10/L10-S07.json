@@ -2,10 +2,10 @@
   "id": "L10-S07",
   "card": {
     "points": [
-      "Autoscaling adds or removes machines so that capacity follows demand.",
-      "To steer it, pick a per-machine measure of busyness that doubles when load doubles and halves when machines double.",
+      "Autoscaling adds or removes machines so that capacity follows demand. A signal, such as how busy each machine is, steers it.",
       "Wanted = machines now × reading ÷ target, rounded up. A reading within 10% of its target proposes the machines running now.",
       "Work out a count for every signal separately and go with the biggest, never below the set minimum or above the maximum.",
+      "Pick a per-machine measure of busyness that doubles when load doubles and halves when machines double.",
       "Here a fresh machine serves nothing until ready, so keep enough headroom in the target to absorb a sudden jump."
     ],
     "diagram": {

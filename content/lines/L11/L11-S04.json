@@ -2,10 +2,11 @@
  "id": "L11-S04",
  "card": {
   "points": [
-   "A signed token lets an API trust statements made by an issuer, such as who the caller is, without calling the issuer each time.",
-   "The signature must verify with the expected key and an algorithm the API allows. Any change to the signed content breaks it.",
+   "A signed token lets an API trust an issuer's statements. The signature must verify with the expected key and an algorithm the API allows.",
    "Once the expiry time arrives the API refuses the token, give or take a short margin it may add because clocks drift.",
-   "Each token lists its audience. An API that cannot find itself in that list turns the token down."
+   "Each token lists its audience. An API that cannot find itself in that list turns the token down.",
+   "Any change to the signed content breaks the signature.",
+   "The statements say, for example, who the caller is. The API need not call the issuer each time."
   ],
   "diagram": {
    "nodes": [

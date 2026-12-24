@@ -3,9 +3,8 @@
   "card": {
     "points": [
       "A write strategy decides where new data goes first, and when the database gets it.",
-      "Write-through: each write goes to the database and the cache.",
-      "Write-behind: the write lands in the cache and reaches the database later.",
-      "Write-around: the write goes to the database and skips the cache until someone reads the item."
+      "Write-through: each write goes to the database and the cache. Write-around: it goes to the database and skips the cache until someone reads the item.",
+      "Write-behind: the write lands in the cache and reaches the database later."
     ],
     "diagram": {
       "nodes": [

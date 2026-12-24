@@ -2,12 +2,12 @@
   "id": "L04-S09",
   "card": {
     "points": [
-      "The system must answer every request quickly, stay up and stay within its budget.",
-      "A cache takes read load off the database, so fewer database nodes have to carry the reads.",
+      "The system must answer every request quickly, stay up and stay within budget.",
       "Database reads are the request rate times the share the cache misses.",
+      "Part uptimes multiply, assuming parts fail independently; a tier counts as up while one node runs.",
+      "A cache takes read load off the database, so fewer database nodes have to carry the reads.",
       "Too few nodes overload the database or risk an outage, while spare nodes and a cache cost money.",
-      "This simplified model covers reads only, ignores a cache failure and counts a tier as up while one node runs.",
-      "Multiplying the uptime of each part holds only when parts fail independently of each other, and this model assumes they do."
+      "This simplified model covers reads only and ignores a cache failure. Multiplying holds only if parts fail independently of each other."
     ],
     "diagram": {
       "nodes": [

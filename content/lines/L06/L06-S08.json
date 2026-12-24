@@ -2,12 +2,11 @@
  "id": "L06-S08",
  "card": {
   "points": [
-   "A consistency model is a promise about which writes a read may reflect.",
+   "A consistency model is a promise about which writes a read may reflect. The stronger of two promises leaves less open.",
    "A strong read misses nothing written before it. An eventual read may hold all, some or none of those writes.",
-   "Consistent prefix: the writes you see run from the first one onwards, with no gaps.",
-   "Bounded staleness: every write older than the limit is seen, and newer ones may or may not be.",
+   "Consistent prefix: writes from the first one on, with no gaps. Bounded staleness: every write older than the limit, maybe newer ones.",
    "Two promises follow one reader: your own writes show up, and what you saw once does not vanish later.",
-   "To rank two promises, compare what a read may still return: the stronger one leaves less open."
+   "To rank two promises, compare what a read may still return."
   ],
   "diagram": {
    "nodes": [

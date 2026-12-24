@@ -2,12 +2,11 @@
  "id": "L05-S08",
  "card": {
   "points": [
-   "A write-ahead log lets a database recover changes it had not yet put in its data files.",
-   "Before changed data goes to the data files, its log record must be on disk. If it is not yet, the log is flushed first.",
-   "A normal commit reports success only once its log records are safely on disk.",
+   "A write-ahead log lets a database recover changes: a change's log record reaches the disk before the changed data does.",
+   "A normal commit reports success only once its log records are safely on disk. An asynchronous commit reports it before that.",
    "After a crash, recovery redoes the logged changes, starting from the last checkpoint.",
-   "This game treats a change and its commit as one log record, flushed to disk together.",
-   "An asynchronous commit reports success before its log records reach the disk."
+   "If changed data is due for the data files and its log record is not on disk yet, the log is flushed first.",
+   "This game treats a change and its commit as one log record, flushed to disk together."
   ],
   "diagram": {
    "nodes": [

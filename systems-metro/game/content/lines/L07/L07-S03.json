@@ -3,9 +3,8 @@
   "card": {
     "points": [
       "Delivery rules settle what a crash can cost: work that goes missing, or work that is done again.",
-      "A confirmed message is not delivered again. An unconfirmed one is delivered again after its worker dies.",
-      "A worker is built to do one of these first: confirm the message, or do the work.",
-      "A worker can save each message id in the same transaction as the work, and skip an id it finds saved.",
+      "A worker confirms a message first or does the work first. If it dies, a confirmed message is not delivered again; an unconfirmed one is.",
+      "A worker can save each message id in the same transaction as the work, and skip an id it has already saved.",
       "A saved id expires a set time after it was written. A copy that arrives later than that is treated as new."
     ],
     "diagram": {
