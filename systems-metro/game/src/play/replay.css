@@ -15,6 +15,7 @@
 
 .sm-replay-tile { display: flex; flex-direction: column; flex: none; align-items: center; justify-content: center; gap: 2px; min-width: 0; height: 84px; padding: 3px; border: 3px solid var(--ink); border-radius: 10px; background: var(--tile); box-shadow: 0 2px 0 var(--ink); font-size: 13px; font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .sm-replay-tile.is-short { font-size: 34px; }
+.sm-replay.is-close .sm-replay-tile.is-short { font-size: 20px; }
 .sm-replay-tile > svg { width: 30px; height: 30px; flex: none; }
 
 .sm-replay-out { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
