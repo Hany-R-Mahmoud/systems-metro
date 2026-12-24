@@ -1,5 +1,5 @@
 // Template of game/sw.js. tools/build-sw.mjs fills the placeholders; never edit the generated file.
-const VERSION = 'cef1a262459aeae1';
+const VERSION = 'd58d864143738ee3';
 const FILES = [
  "art/cast-conductor.webp",
  "art/conductor-cheer.webp",
