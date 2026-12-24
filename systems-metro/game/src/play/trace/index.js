@@ -155,7 +155,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
-    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
+    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { keep: board.arrangement() } }),
     reveal(expected, result) {
       if (expected === undefined) { lock(); frame.judged(result); return; }
       const key = plain(expected);
@@ -168,6 +168,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         frame.setPart(part);
       }
       draw();
+      frame.markParts(keys.map((want, i) => shared(walks[i], want) === Math.max(walks[i].length, want.length)));
       // start at the top, so the player reads their own walk first
       list.scrollTop = 0;
       frame.markFlags(key.flags);

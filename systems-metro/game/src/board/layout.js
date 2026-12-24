@@ -4,6 +4,8 @@ const MIN = 56; // narrowest and lowest node
 const MAX_W = 96;
 const MAX_H = 88;
 const STEP = 6; // router grid
+const HANG = 16; // how far a badge under a node reaches below it, and a px to spare
+const LANE = 5.5; // links running the same way nearer than this lie on each other
 const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -113,12 +115,12 @@ function fit(cells, orientation, width, height, gap, extra, clear, word) {
   const cw = Math.min(width / nx, 200);
   const ch = Math.min(height / ny, 170);
   // the longest word of a name gets its room out of the gap, so no name breaks inside a word
-  const w = Math.floor(clamp(Math.max(cw - gap, Math.min(word, cw - Math.max(12, clear))), MIN, MAX_W));
+  const w = Math.floor(clamp(Math.max(cw - gap, Math.min(word, cw - Math.max(10, clear))), MIN, MAX_W));
   const h = Math.floor(clamp(ch - Math.max(32, clear), MIN, MAX_H)) + extra;
-  return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 12 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
+  return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 10 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
 }
 
-function arrange(d, width, height, only, clear, word) {
+function arrange(d, width, height, only, clear, word, keep) {
   const tall = width <= height;
   const order = only ? [only] : tall ? ['column', 'row'] : ['row', 'column'];
   const gap = Math.max(d.links.some((l) => l.label) ? 44 : 32, clear);
@@ -152,8 +154,7 @@ function arrange(d, width, height, only, clear, word) {
     }
   }
   // Rows that snake back and forth, keeping neighbours in `list` next to each other.
-  const snake = (orientation, list) => {
-    const cols = Math.ceil(Math.sqrt(list.length));
+  const snake = (orientation, list, cols = Math.ceil(Math.sqrt(list.length))) => {
     return make(orientation, (n) => {
       const i = list.indexOf(n.id);
       const row = Math.floor(i / cols);
@@ -171,6 +172,15 @@ function arrange(d, width, height, only, clear, word) {
     for (const o of order) options.push(snake(o, list));
   }
 
+  // a name is drawn whole: where the arrangements above are too tight for the longest word, try every grid
+  const whole = (o) => o.w >= word - 2;
+  if (word && !d.nodes[0].at) {
+    const tried = options.length ? options.filter((o) => o.fits) : [snake(only ?? (tall ? 'column' : 'row'), sorted)];
+    if (!tried.some(whole)) {
+      for (const o of order) for (let cols = 2; cols < sorted.length; cols++) options.push(snake(o, sorted, cols));
+    }
+  }
+
   // a zone frame must not take in nodes that are not its own
   const intruders = (o) => d.zones.reduce((sum, z) => {
     const xs = z.nodes.map((id) => o.cells[id][0]);
@@ -181,7 +191,11 @@ function arrange(d, width, height, only, clear, word) {
   // turning against the shape of the space has to buy clearly bigger nodes
   const score = (o) => 2 * o.w + o.h + (o.orientation === order[0] ? 40 : 0);
   const least = Math.min(...options.filter((o) => o.fits).map(intruders));
-  const fitting = options.filter((o) => o.fits && intruders(o) === least);
+  let fitting = options.filter((o) => o.fits && intruders(o) === least);
+  if (fitting.some(whole)) fitting = fitting.filter(whole);
+  // the arrangement on screen stays while it fits, so a board that grows or shrinks stays the same picture
+  const kept = keep && fit(keep.cells, keep.orientation, width, height, gap, extra, clear, word);
+  if (kept?.fits && !(intruders(kept) > least) && (whole(kept) || !fitting.some(whole))) return kept;
   const best = fitting.find((o) => o.roomy) ?? fitting.sort((a, b) => score(b) - score(a))[0];
   if (best) return best;
 
@@ -222,9 +236,9 @@ export function along(points, t) {
   return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, dx: len[i] ? (b[0] - a[0]) / len[i] : 1, dy: len[i] ? (b[1] - a[1]) / len[i] : 0 };
 }
 
-const samples = (points) => {
+const samples = (points, step = STEP) => {
   const total = lengths(points).reduce((a, b) => a + b, 0);
-  const n = Math.max(2, Math.ceil(total / STEP));
+  const n = Math.max(2, Math.ceil(total / step));
   return Array.from({ length: n + 1 }, (_, i) => along(points, i / n));
 };
 
@@ -247,8 +261,60 @@ function simpleRoutes(a, b) {
   ];
 }
 
+// The samples of the links routed so far, in buckets: `near(x, y, see)` calls `see` on those within LANE.
+function bucket(used) {
+  const cells = new Map();
+  const key = (i, j) => (i + 2) * 4096 + j + 2;
+  for (const q of used) {
+    const k = key(Math.floor(q.x / 8), Math.floor(q.y / 8));
+    if (!cells.has(k)) cells.set(k, []);
+    cells.get(k).push(q);
+  }
+  return (x, y, see) => {
+    const i = Math.floor(x / 8);
+    const j = Math.floor(y / 8);
+    for (let a = i - 1; a <= i + 1; a++) {
+      for (let b = j - 1; b <= j + 1; b++) {
+        for (const q of cells.get(key(a, b)) ?? []) if (Math.hypot(q.x - x, q.y - y) < LANE) see(q);
+      }
+    }
+  };
+}
+
+const parallel = (q, dx, dy) => Math.abs(q.dx * dy - q.dy * dx) < 0.25;
+
+// How many spots of a drawn link lie along another. Links with a shared end node may share the part that starts there.
+function stacked({ from, to, points }, near) {
+  const dots = samples(points, 2);
+  const others = new Map();
+  dots.forEach((p, i) => near(p.x, p.y, (q) => {
+    if (!others.has(q.link)) others.set(q.link, { from: q.from, to: q.to, by: new Set(), on: new Set() });
+    const other = others.get(q.link);
+    other.by.add(i);
+    if (parallel(q, p.dx, p.dy)) other.on.add(i);
+  }));
+  let count = 0;
+  for (const other of others.values()) {
+    const shared = (id) => id === other.from || id === other.to;
+    // the index where the trunk from one end stops
+    const trunk = (i, way) => {
+      for (let k = 0; k < 4 && !other.by.has(i); k++) i += way;
+      while (other.by.has(i)) i += way;
+      return i;
+    };
+    const lo = shared(from) ? trunk(0, 1) : 0;
+    const hi = shared(to) ? trunk(dots.length - 1, -1) : dots.length - 1;
+    for (let i = lo, run = 0; i <= hi; i++) {
+      run = other.on.has(i) ? run + 1 : 0;
+      if (run === 3) count += 3;
+      else if (run > 3) count++;
+    }
+  }
+  return count;
+}
+
 // Grid search with 8 directions and turns of 45 degrees only, for links the simple shapes can't make.
-function search(a, goal, blocked, used, width, height) {
+function search(a, goal, blocked, used, width, height, taboo) {
   const i0 = Math.ceil((2 - a.x) / STEP);
   const j0 = Math.ceil((2 - a.y) / STEP);
   const cols = Math.floor((width - 2 - a.x) / STEP) - i0 + 1;
@@ -303,7 +369,7 @@ function search(a, goal, blocked, used, width, height) {
       const [x, y] = pos(next);
       if (blocked.some((r) => inside(r, [x, y]))) continue;
       const crowded = used.some((q) => Math.abs(q.x - x) < 4 && Math.abs(q.y - y) < 4);
-      const c = g + (sx && sy ? Math.SQRT2 : 1) + (turn ? 2 : 0) + (crowded ? 1.5 : 0);
+      const c = g + (sx && sy ? Math.SQRT2 : 1) + (turn ? 2 : 0) + (crowded ? 1.5 : 0) + (taboo(x, y, sx, sy) ? 12 : 0);
       if (c >= cost[next * 8 + d]) continue;
       cost[next * 8 + d] = c;
       prev[next * 8 + d] = state;
@@ -348,66 +414,182 @@ function trim(points, r) {
   return points;
 }
 
-function route(link, nodes, w, h, used, width, height) {
+// The way of one pair of nodes, centre to centre. `drawn` gives the lines a way is drawn as (one per twin).
+function route(link, nodes, w, h, used, width, height, side, drawn) {
   const a = nodes[link.from];
   const b = nodes[link.to];
-  const blocked = Object.keys(nodes).filter((id) => id !== link.from && id !== link.to).map((id) => rect(nodes[id], w, h, 5));
-  const foreign = used.filter((q) => q.from !== link.from && q.to !== link.to && q.from !== link.to && q.to !== link.from);
-  const cost = (points) => {
-    const crowded = samples(points).filter((p) => foreign.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 5
-      && Math.abs(q.dx * p.dy - q.dy * p.dx) < 0.2)).length;
-    return crowded * 10 + points.length;
-  };
-  const clear = simpleRoutes(a, b)
-    .filter((pts) => !blocked.some((r) => pts.slice(1).some((p, i) => hits(pts[i], p, r))))
-    .sort((p, q) => cost(p) - cost(q));
-  if (clear.length && cost(clear[0]) < 30) return clear[0];
+  const near = bucket(used);
+  const cost = (points) => drawn(points).reduce((sum, line) => sum + stacked(line, near), 0);
   const goal = rect(b, w / 2, h / 2);
-  // shortcut: with no way round (boxes touching) the link goes straight, only in a box too small for the diagram.
-  return search(a, goal, blocked, used, width, height) ?? clear[0] ?? simpleRoutes(a, b)[0];
-}
-
-// A free spot on the link for its label: off nodes and other labels, then off other links.
-function labelSpot(link, text, boxes, taken, used, width, height) {
-  const w = Math.min(text.length * 6.8 + 8, 110);
-  const h = 17;
-  let best = null;
-  for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
-    const p = along(link.points, t);
-    for (const off of [0, 1, -1, 2, -2]) {
-      // beside the line: far enough that the box clears it
-      const reach = off * (Math.abs(p.dy) * (w / 2 + 3) + Math.abs(p.dx) * (h / 2 + 3));
-      const x = clamp(p.x - p.dy * reach / (off ? 1 : Infinity), w / 2, width - w / 2);
-      const y = clamp(p.y + p.dx * reach / (off ? 1 : Infinity), h / 2, height - h / 2);
-      const box = { x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 };
-      if (boxes.some((r) => overlaps(box, r)) || taken.some((r) => overlaps(box, r))) continue;
-      const crossed = used.some((q) => q.link !== link && inside(box, [q.x, q.y]));
-      const cost = (crossed ? 3 : 0) + Math.abs(off) + Math.abs(t - 0.5) * 2;
-      if (!best || cost < best.cost) best = { cost, box, x: round(x), y: round(y) };
+  const own = [rect(a, w, h), goal];
+  // where the search should not run along a link: anywhere but under its own two boxes and the trunk beside a shared node
+  const trunks = new Map([link.from, link.to].map((id) => [id, rect(nodes[id], w, h, 24)]));
+  const taboo = (x, y, sx, sy) => {
+    if (own.some((r) => inside(r, [x, y]))) return false;
+    const unit = sx && sy ? Math.SQRT1_2 : 1;
+    let found = false;
+    near(x, y, (q) => {
+      found ||= parallel(q, sx * unit, sy * unit) && ![q.from, q.to].some((id) => trunks.has(id) && inside(trunks.get(id), [x, y]));
+    });
+    return found;
+  };
+  let best;
+  let straight;
+  // 10 px from boxes it doesn't belong to (plus the room a twin needs beside it), 5 px where no way allows that
+  for (const pad of [10 + side, 5]) {
+    const blocked = Object.keys(nodes).filter((id) => id !== link.from && id !== link.to).map((id) => rect(nodes[id], w, h, pad));
+    const open = (pts) => !blocked.some((r) => pts.slice(1).some((p, i) => hits(pts[i], p, r)));
+    const clear = simpleRoutes(a, b).filter(open);
+    straight ??= clear[0];
+    // the first way that lies on no link: a simple one, then any way round, then a simple one moved aside
+    for (const ways of [
+      () => [...clear].sort((p, q) => p.length - q.length),
+      () => [search(a, goal, blocked, used, width, height, taboo)].filter(Boolean),
+      () => [6, -6, 12, -12, 18, -18].flatMap((o) => clear.map((pts) => shift(pts, o))).filter(open),
+    ]) {
+      for (const points of ways()) {
+        const count = cost(points);
+        if (!count) return points;
+        if (!best || count < best.count) best = { points, count };
+      }
     }
   }
-  if (!best) return null;
-  taken.push(best.box);
-  return { x: best.x, y: best.y };
+  // shortcut: a box too small for the diagram keeps the way that overlaps least, or goes straight when boxes touch.
+  return best?.points ?? straight ?? simpleRoutes(a, b)[0];
+}
+
+/** The free w by h spot nearest to a link, no farther than `reach` from it, or undefined. */
+export function freeSpot(points, w, h, width, height, ok, reach) {
+  const dots = samples(points);
+  // only the part of the board within reach of the link, on the same 2 px grid
+  const from = (half, least) => half + Math.max(0, Math.floor((least - reach - half) / 2) * 2);
+  const xs = dots.map((q) => q.x);
+  const ys = dots.map((q) => q.y);
+  const right = Math.min(width - w / 2, Math.max(...xs) + reach);
+  const bottom = Math.min(height - h / 2, Math.max(...ys) + reach);
+  let best;
+  for (let y = from(h / 2, Math.min(...ys)); y <= bottom; y += 2) {
+    for (let x = from(w / 2, Math.min(...xs)); x <= right; x += 2) {
+      let far = Infinity;
+      for (const q of dots) far = Math.min(far, Math.hypot(q.x - x, q.y - y));
+      if (far <= reach && !(far >= best?.far) && ok(x, y)) best = { x, y, far };
+    }
+  }
+  return best;
+}
+
+// The boxes of the arrow heads board.js draws on a link: at its end, one more behind for one way, one at its start for both ways.
+export function headBoxes(points, { both, oneWay }) {
+  const at = (t, sign, back) => {
+    const p = along(points, t);
+    const [dx, dy] = [p.dx * sign, p.dy * sign];
+    const [x, y] = [p.x - dx * back, p.y - dy * back];
+    const xs = [x, x - dx * 7 - dy * 5, x - dx * 7 + dy * 5];
+    const ys = [y, y - dy * 7 + dx * 5, y - dy * 7 - dx * 5];
+    return { x0: Math.min(...xs) - 1.5, y0: Math.min(...ys) - 1.5, x1: Math.max(...xs) + 1.5, y1: Math.max(...ys) + 1.5 };
+  };
+  return [at(1, 1, 0), ...(oneWay ? [at(1, 1, 6)] : []), ...(both ? [at(0, -1, 0)] : [])];
+}
+
+// The boxes a link's text can take: on one line, or on two split where the longer one is shortest.
+function shapes(text, measure) {
+  const sized = (lines) => ({ text: lines.join('\n'), w: Math.ceil(Math.max(...lines.map(measure))) + 8, h: 2 + 15 * lines.length });
+  const words = text.split(' ');
+  const two = words.slice(1).map((_, i) => sized([words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')])).sort((a, b) => a.w - b.w);
+  return [sized([text]), ...two.slice(0, 1)];
+}
+
+const boxAt = (x, y, { w, h }) => ({ x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 });
+
+// A spot for a link's label, off nodes, other labels and arrow heads. In this order: on or right beside the link
+// on one line, then on two, then farther off where it is still nearest its own link, and only then across another link.
+function labelSpot(link, sizes, boxes, taken, used, width, height, reach) {
+  const others = used.filter((q) => q.link !== link);
+  const free = (box) => !boxes.some((r) => overlaps(box, r)) && !taken.some((r) => overlaps(box, r));
+  const crossed = (box) => others.some((q) => inside(box, [q.x, q.y]));
+  const done = (x, y, size, across) => ({ x: round(x), y: round(y), ...size, across, box: boxAt(x, y, size) });
+  // the usual places: along the link and beside it
+  const usual = (size, across) => {
+    let best = null;
+    for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
+      const p = along(link.points, t);
+      for (const off of [0, 1, -1, 2, -2]) {
+        // beside the line: far enough that the box clears it
+        const aside = off * (Math.abs(p.dy) * (size.w / 2 + 3) + Math.abs(p.dx) * (size.h / 2 + 3));
+        const x = clamp(p.x - (off ? p.dy * aside : 0), size.w / 2, width - size.w / 2);
+        const y = clamp(p.y + (off ? p.dx * aside : 0), size.h / 2, height - size.h / 2);
+        const box = boxAt(x, y, size);
+        if (!free(box) || (!across && crossed(box))) continue;
+        const cost = Math.abs(off) + Math.abs(t - 0.5) * 2 + (across && crossed(box) ? 3 : 0);
+        if (!best || cost < best.cost) best = { cost, x, y };
+      }
+    }
+    return best && done(best.x, best.y, size, across);
+  };
+  const near = (size, far, across) => {
+    // past the usual distance a label must not be nearer another link than its own
+    const own = (x, y) => {
+      const from = (list) => list.reduce((min, q) => Math.min(min, Math.hypot(q.x - x, q.y - y)), Infinity);
+      return from(used.filter((q) => q.link === link)) <= from(others);
+    };
+    const ok = (x, y) => free(boxAt(x, y, size)) && (across || !crossed(boxAt(x, y, size))) && (far <= reach || own(x, y));
+    const spot = freeSpot(link.points, size.w, size.h, width, height, ok, far);
+    return spot && done(spot.x, spot.y, size, across);
+  };
+  for (const across of [false, true]) {
+    for (const step of [
+      ...sizes.flatMap((size) => [() => usual(size, across), () => near(size, reach, across)]),
+      ...sizes.map((size) => () => near(size, reach * 2, across)),
+    ]) {
+      const spot = step();
+      if (spot) return spot;
+    }
+  }
+  return null;
+}
+
+// Places every label. One that finds no clean spot goes first on the next try; the best try stays.
+function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, measure) {
+  let order = wanted.map((l, i) => i).filter((i) => wanted[i].label);
+  const sizes = new Map(order.map((i) => [i, shapes(String(wanted[i].label), measure)]));
+  let best;
+  for (let tries = 0; tries < 4; tries++) {
+    const taken = [...fixed];
+    const spots = new Map();
+    for (const i of order) {
+      const spot = labelSpot(links[i], sizes.get(i), boxes, taken, used, width, height, reach);
+      spots.set(i, spot);
+      if (spot) taken.push(spot.box);
+    }
+    const bad = order.filter((i) => !spots.get(i) || spots.get(i).across);
+    const cost = bad.reduce((sum, i) => sum + (spots.get(i) ? 1 : 100), 0);
+    if (!best || cost < best.cost) best = { cost, spots };
+    if (!bad.length) break;
+    order = [...bad, ...order.filter((i) => !bad.includes(i))];
+  }
+  for (const [i, spot] of best.spots) if (spot) links[i].label = { x: spot.x, y: spot.y, w: spot.w, h: spot.h, text: spot.text };
 }
 
 /**
  * @param {object} diagram
  * @param {{width: number, height: number, extra?: string[][], orientation?: 'row'|'column', clear?: number}} size
- *   `extra` links are routed but never move nodes; `orientation` is otherwise chosen from the box; `clear` is the least gap between nodes.
+ *   `extra` links are routed but never move nodes; `drop` pairs of the diagram are left out of `links`; `orientation` is otherwise chosen from the box; `clear` is the least gap between nodes.
  *   `word` is the width the longest word of a name needs; links stop outside the rings of `ringed` nodes.
- * @returns {{orientation: 'row'|'column', nodeSize: number, nodeHeight: number,
+ *   `keep` is an earlier result's `cells` and `orientation`, used again while it fits; `badges` are the texts under nodes.
+ *   `measure` gives the drawn width of a link label's line.
+ * @returns {{orientation: 'row'|'column', cells: Object<string, number[]>, nodeSize: number, nodeHeight: number,
  *   nodes: Object<string, {x: number, y: number}>,
- *   links: {from: string, to: string, points: number[][], label: {x: number, y: number}|null, drawn?: boolean}[],
+ *   links: {from: string, to: string, points: number[][], label: {x: number, y: number, w: number, h: number, text: string}|null, drawn?: boolean}[],
  *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
  */
-export function layout(diagram, { width, height, extra = [], orientation: only, clear = 0, word = 0, ringed = [] }) {
+export function layout(diagram, { width, height, extra = [], drop = [], orientation: only, clear = 0, word = 0, ringed = [], keep, badges = {}, measure = (text) => text.length * 6.8 }) {
   const d = normalise(diagram);
   // zone frames need room for their name above the nodes
   const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
   const inW = width - 2 * inset.x;
   const inH = height - inset.top - inset.bottom;
-  const { cells, orientation, nx, ny, cw, ch, w, h } = arrange(d, inW, inH, only, clear, word);
+  const { cells, orientation, nx, ny, cw, ch, w, h: full } = arrange(d, inW, inH, only, clear, word, keep);
+  let h = full;
   const nodes = {};
   for (const [id, [gx, gy]] of Object.entries(cells)) {
     nodes[id] = {
@@ -416,15 +598,37 @@ export function layout(diagram, { width, height, extra = [], orientation: only, 
     };
   }
 
+  // Badges stay inside the board. The cells stay: the rows move up, then together, by the few px that are missing.
+  const badged = Object.keys(nodes).filter((id) => String(badges[id] ?? ''));
+  if (badged.length) {
+    for (const id of badged) {
+      const half = Math.ceil(String(badges[id]).length * 3.5 + 3);
+      nodes[id].x = clamp(nodes[id].x, half, Math.max(half, width - half));
+    }
+    const rows = [...new Set(Object.values(nodes).map((n) => n.y))].sort((a, b) => a - b);
+    const missing = Math.ceil(rows.at(-1) + h / 2 + HANG - height);
+    if (missing > 0) {
+      // 9 px above the top row is for a node's corner marks
+      const up = rows.length > 1 ? Math.min(missing, Math.max(0, Math.floor(rows[0] - h / 2 - Math.max(9, inset.top)))) : missing;
+      const each = rows.length > 1 ? (missing - up) / (rows.length - 1) : 0;
+      for (const n of Object.values(nodes)) n.y -= Math.round(up + each * rows.indexOf(n.y));
+      if (each) h = Math.max(44, Math.min(h, Math.floor(ch - each) - 2));
+    }
+  }
+
   // where a link ends: outside the selection rings, or the stacked outline of a node with copies (top and right)
   const end = (id) => {
     const r = rect(nodes[id], w, h, ringed.includes(id) ? 8 : 1);
     if (!ringed.includes(id) && d.nodes.find((n) => n.id === id).count > 1) { r.x1 += 3; r.y0 -= 3; }
+    // a link from below stops under the badge, so its arrow head shows
+    if (String(badges[id] ?? '')) r.y1 = Math.max(r.y1, nodes[id].y + h / 2 + HANG);
     return r;
   };
 
+  // dropped links still place the nodes, but take no room among the links
+  const shown = d.links.filter((l) => !drop.some(([a, b]) => a === l.from && b === l.to));
   const wanted = [
-    ...d.links,
+    ...shown,
     ...extra.filter(([a, b]) => a !== b && nodes[a] && nodes[b]).map(([from, to]) => ({ from, to, drawn: true })),
   ];
   const pair = (l) => JSON.stringify([l.from, l.to].sort());
@@ -433,27 +637,39 @@ export function layout(diagram, { width, height, extra = [], orientation: only, 
   const links = wanted.map((l) => {
     const key = pair(l);
     const twins = wanted.filter((o) => pair(o) === key);
-    let base = routed.get(key);
-    if (!base) {
-      base = { from: l.from, points: route(l, nodes, w, h, used, width, height) };
-      routed.set(key, base);
+    // the line one twin is drawn as, for the pair's way `base`
+    const lineOf = (base, o) => {
+      const line = base.from === o.from ? base.points : [...base.points].reverse();
+      const offset = (twins.indexOf(o) - (twins.length - 1) / 2) * 10 * (base.from === o.from ? 1 : -1);
+      let points = trim(shift(line, offset), end(o.from));
+      points = trim([...points].reverse(), end(o.to)).reverse();
+      return { from: o.from, to: o.to, points: points.map(([x, y]) => [round(clamp(x, 0, width)), round(clamp(y, 0, height))]) };
+    };
+    if (!routed.has(key)) {
+      const drawnAs = (points) => twins.map((o) => lineOf({ from: l.from, points }, o));
+      routed.set(key, { from: l.from, points: route(l, nodes, w, h, used, width, height, (twins.length - 1) * 5, drawnAs) });
     }
-    const line = base.from === l.from ? base.points : [...base.points].reverse();
-    const offset = (twins.indexOf(l) - (twins.length - 1) / 2) * 10 * (base.from === l.from ? 1 : -1);
-    let points = trim(shift(line, offset), end(l.from));
-    points = trim([...points].reverse(), end(l.to)).reverse();
-    const out = { from: l.from, to: l.to, points: points.map(([x, y]) => [round(clamp(x, 0, width)), round(clamp(y, 0, height))]), label: null };
+    const out = { ...lineOf(routed.get(key), l), label: null };
     if (l.drawn) out.drawn = true;
-    used.push(...samples(out.points).map((p) => ({ ...p, from: l.from, to: l.to, link: out })));
+    used.push(...samples(out.points, 2).map((p) => ({ ...p, from: l.from, to: l.to, link: out })));
     return out;
   });
 
-  const boxes = Object.values(nodes).map((n) => rect(n, w, h, 1));
+  // what a link label must stay off: nodes with their rings, copy counts and badges
+  const boxes = d.nodes.flatMap((n) => {
+    const c = nodes[n.id];
+    const out = [rect(c, w, h, ringed.includes(n.id) ? 7 : 1)];
+    if (n.count > 1) out.push({ x0: c.x + w / 2 + 2 - 7 * String(n.count).length - 8, y0: c.y - h / 2 - 9, x1: c.x + w / 2 + 12, y1: c.y - h / 2 + 12 });
+    const badge = String(badges[n.id] ?? '');
+    if (badge) out.push({ x0: c.x - badge.length * 3.5 - 6, y0: c.y + h / 2 - 3, x1: c.x + badge.length * 3.5 + 6, y1: c.y + h / 2 + HANG + 1 });
+    return out;
+  });
   const taken = [];
   const zones = d.zones.map((z) => {
     const member = z.nodes.map((id) => rect(nodes[id], w, h));
     const x = Math.max(1, Math.min(...member.map((r) => r.x0)) - 7);
-    const y = Math.max(1, Math.min(...member.map((r) => r.y0)) - 19);
+    // high enough that the name stays clear of a selection ring under it
+    const y = Math.max(1, Math.min(...member.map((r) => r.y0)) - 24);
     if (z.label) taken.push({ x0: x, y0: y, x1: x + z.label.length * 7 + 14, y1: y + 17 });
     return {
       id: z.id,
@@ -463,8 +679,8 @@ export function layout(diagram, { width, height, extra = [], orientation: only, 
       height: Math.max(0, Math.min(height - 1, Math.max(...member.map((r) => r.y1)) + 6) - y),
     };
   });
-  wanted.forEach((l, i) => {
-    if (l.label) links[i].label = labelSpot(links[i], String(l.label), boxes, taken, used, width, height);
-  });
-  return { orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
+  // an arrow head is never under a label
+  boxes.push(...links.flatMap((l, i) => headBoxes(l.points, wanted[i])));
+  labelSpots(wanted, links, boxes, taken, used, width, height, h / 2 + 20, measure);
+  return { cells, orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
 }

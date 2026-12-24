@@ -25,6 +25,8 @@
 .sm-play .sm-place-key[hidden] { display: none; }
 .sm-place-row { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .sm-place-where { min-width: 112px; }
+.sm-place-no { display: grid; flex: none; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--tile); font-size: 13px; font-weight: 700; line-height: 1; }
+.sm-board-node > .sm-place-no { position: absolute; left: -9px; top: -9px; pointer-events: none; }
 .sm-place-row > .sm-place-hint { position: relative; }
 
 /* with the list the column can outgrow a short desktop: it scrolls instead of clipping a row or the tray */

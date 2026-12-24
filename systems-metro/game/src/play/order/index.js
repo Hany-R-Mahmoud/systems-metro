@@ -175,7 +175,12 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     list.append(...marked.want.map((id, i) => {
       const tile = byId(id);
       const item = make('li', 'sm-order-chip');
-      if (!marked.any) item.append(make('b', '', String(i + 1)));
+      if (!marked.any) {
+        // ringed like the stops, so a position and a number on a tile never read as one
+        const ring = make('b', 'sm-order-ring', String(i + 1));
+        ring.setAttribute('aria-hidden', 'true'); // the ordered list already says the place
+        item.append(ring);
+      }
       face(item, tile);
       const k = missed.indexOf(id);
       if (k >= 0) {
@@ -291,6 +296,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       { id: 'tray', el: frame.trayEl, external: true },
     ]),
     onDrop,
+    scrolls: [frame.trayEl],
     onPick: (id) => {
       if (id === null) for (const li of track.children) li.classList.remove('sm-order-over');
       syncTray();

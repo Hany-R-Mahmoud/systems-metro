@@ -39,6 +39,22 @@ test('gold views pass, broken views and station cards are reported', async () =>
   }
 });
 
+test('replay.out is text of at most 24 characters', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sm-view-out-'));
+  try {
+    const file = await view('lru-evict');
+    await writeFile(join(dir, 'cases.json'), JSON.stringify({ cases: [{ id: 'x', capacity: 2, accesses: ['A', 'B', 'C'] }] }));
+    await writeFile(join(dir, 'solve.js'), "export const solve = () => ({ evicted: ['A'] });\n");
+    for (const [out, ok] of [['Not on page 2', true], ['x'.repeat(24), true], ['x'.repeat(25), false], [7, false], ['', false]]) {
+      file.view.replay = { room: 2, out };
+      await writeFile(join(dir, 'family.json'), JSON.stringify(file));
+      assert.deepEqual(await checkView(dir), ok ? [] : ['x: replay.out must be text of at most 24 characters'], String(out));
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('a family with replay() needs view.replay', async () => {
   for (const [name, withField] of [['without', false], ['with', true]]) {
     // a folder each, because a module is imported once

@@ -174,6 +174,9 @@ const chips = () => {
     rows: document.querySelectorAll('.sm-place-row').length,
     covered: hints.flatMap((h) => drawn.filter((d) => d.el !== h.el && !h.el.contains(d.el) && hit(h.box, d.box)).map((d) => `${h.el.textContent} over ${d.el.getAttribute('class')} ${d.el.textContent}`)),
     sideways: document.documentElement.scrollWidth > innerWidth,
+    // each row's number stands on one platform, and that platform's name says it
+    untied: [...document.querySelectorAll('.sm-place-row > .sm-place-no')].map((n) => n.textContent)
+      .filter((n) => ![...document.querySelectorAll('.sm-board-node > .sm-place-no')].some((m) => m.textContent === n && m.parentElement.getAttribute('aria-label').startsWith(`Number ${n}, `))),
   };
 };
 
@@ -216,6 +219,7 @@ test('every real place family, every platform wrong: no chip covers anything, at
           const seen = await page.evaluate(chips);
           const n = Object.keys(wrong).length;
           assert.deepEqual(seen.covered, [], where);
+          assert.deepEqual(seen.untied, [], where);
           assert.equal(seen.hints, n, where);
           assert.ok(seen.rows === 0 || seen.rows === n, `${where}: all chips or all rows, got ${seen.rows}`);
           assert.equal(seen.sideways, false, where);
