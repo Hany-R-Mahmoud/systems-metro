@@ -46,8 +46,8 @@
 | w29 last replay points: same arrangement, `back`, room under the ruling, desktop fit | 1 | 0 |
 | w30 the whole replay picture on small phones, checked in the real shell | 1 | 0 |
 | w31 badges never cover a text or an arrow head | 1 | 0 |
-| w32 `total` in `mark` | 1 (running) | 0 |
-| w33 phone check: pick, target and focus in view; `mark` points | 0 (starts when w32 is merged) | 0 |
+| w32 `total` in `mark` | 1 | 0 |
+| w33 phone check: pick, target and focus in view; `mark` points | 1 (running) | 0 |
 | w34 board leftovers, label search | 1 (running) | 0 |
 | w35 `dial`, icons, `place` rules | 1 (running) | 0 |
 | w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
