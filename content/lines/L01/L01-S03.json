@@ -2,11 +2,11 @@
  "id": "L01-S03",
  "card": {
   "points": [
-   "A TCP connection lets two programs exchange bytes reliably. It opens and closes with a set exchange of messages.",
-   "Opening takes three messages: SYN from the caller, SYN-ACK back, then ACK.",
-   "Each side picks its own first number. Data bytes, SYN and FIN use up numbers. An ACK names the next number expected.",
-   "Each direction closes by itself with a FIN and an ACK, so the other side can still send for a while.",
-   "The side that closed first waits a while (TIME-WAIT) before it forgets the connection."
+   "TCP carries bytes reliably between two programs. It opens with SYN, a SYN-ACK back, then ACK.",
+   "Data bytes, SYN and FIN use up numbers. An ACK names the next one expected.",
+   "Each side closes with its own FIN, which gets an ACK. The first to close then waits (TIME-WAIT).",
+   "Each side picks its own first number. After one side's FIN, the other can still send for a while.",
+   "When TIME-WAIT is over, the side that closed first forgets the connection."
   ],
   "diagram": {
    "nodes": [

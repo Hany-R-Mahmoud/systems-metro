@@ -2,12 +2,12 @@
  "id": "L01-S07",
  "card": {
   "points": [
-   "TLS gives both sides shared keys and lets the client check who the server is before private data moves.",
-   "The client's hello and the server's hello each carry a key share. Both sides work out the same keys.",
-   "The server then sends its extensions, certificate, CertificateVerify and Finished, all encrypted.",
-   "The client checks these, sends its own Finished, and then sends its request.",
-   "A returning client can resume with a pre-shared key. The server then skips the certificate messages.",
-   "Early data sent with the first message saves time, but a copy of it can be replayed."
+   "TLS sets up shared keys and checks the server. The client's hello comes first, then the server's.",
+   "The server adds extensions, certificate, CertificateVerify and Finished. The client sends Finished, then its request.",
+   "Resuming with a pre-shared key skips the certificate messages. Early data goes with the client's first message.",
+   "Each hello carries a key share, and both sides work out the same keys. What the server sends after its hello is encrypted.",
+   "The client checks the server's messages before private data moves.",
+   "Early data saves time, but a copy of it can be replayed."
   ],
   "diagram": {
    "nodes": [

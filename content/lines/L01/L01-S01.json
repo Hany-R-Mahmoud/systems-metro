@@ -2,11 +2,11 @@
  "id": "L01-S01",
  "card": {
   "points": [
-   "DNS turns a name like example.com into the address your device needs before it can connect.",
-   "Your device asks a resolver, which does the legwork and returns the final answer.",
-   "With nothing cached, the resolver asks a root server, then a .com server, then the domain's own server.",
-   "The first two only point onward. The domain's own server holds the address.",
-   "The resolver keeps what it learns until the time to live (TTL) runs out, and starts from the closest server it still knows."
+   "DNS turns a name like example.com into an address. A resolver finds it for your device.",
+   "With nothing cached, it asks a root server, a .com server, then the domain's own.",
+   "It keeps what it learns until its time to live (TTL) ends, and starts from the closest server it still knows.",
+   "Root and .com servers only point onward. The domain's own server holds the address.",
+   "The resolver does the legwork and returns the final answer. Then your device can connect."
   ],
   "diagram": {
    "nodes": [
