@@ -29,6 +29,12 @@
 .sm-replay-tile.is-none { font-size: 13px; font-weight: 400; }
 .sm-replay-caption { max-width: 112px; font-size: 13px; font-weight: 700; text-align: center; }
 .sm-replay-caption.is-all { max-width: none; }
+/* nothing is asked beside a leaver: the leavers stand in one low row under one caption */
+.sm-replay.is-crowd .sm-replay-caption.is-all { width: 100%; }
+.sm-replay.is-crowd .sm-replay-out { gap: 4px; }
+.sm-replay.is-crowd .sm-replay-pair { padding: 0; border-width: 0; }
+.sm-replay.is-crowd .sm-replay-pair .sm-replay-caption { display: none; }
+.sm-replay.is-crowd .sm-replay-out :is(.sm-replay-tile, .sm-replay-spot) { height: 52px; }
 
 /* more than five slots: the shelf wraps into rows of low tiles, the leavers share one caption and scroll by themselves */
 .sm-replay.is-many .sm-replay-stage { gap: 8px; }
@@ -101,6 +107,12 @@
   .sm-replay-side { gap: 2px; }
   .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { width: 66px; height: 56px; }
   .sm-replay-out .sm-replay-tile.is-short { font-size: 26px; }
+  .sm-replay.is-crowd .sm-replay-out :is(.sm-replay-tile, .sm-replay-spot) { width: 50px; height: 36px; }
+  .sm-replay.is-crowd .sm-replay-out .sm-replay-tile.is-short { font-size: 18px; }
+  /* from the seventh leaver on, short names go narrower: ten still stand in one row */
+  .sm-replay.is-crowd .sm-replay-out:has(.sm-replay-pair:nth-child(8)) { gap: 3px; }
+  .sm-replay.is-crowd .sm-replay-out:has(.sm-replay-pair:nth-child(8)) :is(.sm-replay-spot:has(.is-short), .sm-replay-tile.is-short) { width: auto; min-width: 28px; padding: 0 1px; border-width: 2px; font-size: 13px; }
+  .sm-replay.is-crowd .sm-replay-out:has(.sm-replay-pair:nth-child(8)) .sm-replay-spot { padding: 0; border-width: 0; }
 }
 
 /* a short phone: lower tiles, so the shelf, five pairs, the note and the buttons fit together */
@@ -151,5 +163,9 @@
 
 /* wide screens: the facts fold away only when a replay plays again under the ruling, where the column is lower */
 @media (min-width: 701px) and (min-height: 501px) {
+  /* lower tiles, so the facts, the shelf and the leavers fit 1280x800 */
+  .sm-replay.is-crowd .sm-replay-slot, .sm-replay.is-crowd .sm-replay-slot > .sm-replay-tile { height: 66px; }
+  .sm-replay.is-crowd .sm-replay-incoming { height: 64px; }
+  .sm-replay.is-crowd .sm-replay-incoming > .sm-replay-tile { height: 62px; }
   .is-ruled .sm-play.is-replay .sm-play-facts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

@@ -264,8 +264,8 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     const words = frames.flatMap((f) => f.holds ?? []).flatMap((id) => nameOf(id).split(/\s+/));
     const word = Math.max(0, ...words.map((w) => w.length));
     // no slot is narrower than the longest word it has to show; up to three letters are set large
-    // three of them on four or five slots a size smaller, or the shelf breaks into two rows on a phone
-    const close = !many && room > 3 && word === 3;
+    // three of them on four slots, or two on five, a size smaller, or the shelf breaks into two rows on a phone
+    const close = !many && word < 4 && room * word > 9;
     box.classList.toggle('is-close', close);
     const slot = Math.max(48, word > 3 ? word * 7 + 14 : word * (many || close ? 13 : 22) + 12);
     box.style.setProperty('--slot', `${slot}px`);
@@ -285,7 +285,10 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     // no row for a newcomer or a leaver when no frame has one: a short phone needs the height
     wrap.append(make('p', 'sm-replay-label', label), ...(full ? [incoming] : []), shelf, ends);
     outRow = make('div', 'sm-replay-out');
-    if (many) outRow.append(make('span', 'sm-replay-caption is-all', out));
+    // nothing is asked beside a leaver: the leavers share one caption too (replay.css)
+    const crowd = !many && !asked;
+    box.classList.toggle('is-crowd', crowd);
+    if (many || crowd) outRow.append(make('span', 'sm-replay-caption is-all', out));
     for (let i = 0; i < Math.max(1, asked?.length ?? 0); i++) addPair(asked?.[i]);
     stage.append(wrap, ...(asked || frames.some((f) => f.leaves.length) ? [outRow] : []));
   }
