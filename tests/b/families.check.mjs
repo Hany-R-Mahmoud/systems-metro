@@ -31,7 +31,10 @@ export function faults() {
   const out = new Set();
   const host = document.getElementById('host');
   const tag = (el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}${el.dataset?.gaAction ? `[${el.dataset.gaAction}]` : ''}`;
+  // on a phone the replay folds the question and the facts out of sight, for the eye only
+  const folded = (el) => { for (let a = el; a && a !== host; a = a.parentElement) if (getComputedStyle(a).clipPath === 'inset(50%)') return true; return false; };
   const shown = (el) => {
+    if (folded(el)) return false;
     const box = el.getBoundingClientRect();
     return box.width > 1 && box.height > 1 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.sm-play-sr, .sm-play-live, [hidden]');
   };
