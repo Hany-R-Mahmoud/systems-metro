@@ -59,9 +59,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
-- `85c9920` is on `main` (`f7d2c64`): every replay mark checked against its goal, three contradicting replays fixed, phone findings, goals of L06-S09 and L13-S05.
-- Done here, for the last piece: lead A's points on L10-S03 (the ruling says what was asked), L10-S05 (the alert rule K1016 comes first, and the ruling says why the alert never fired) and L09-S07 (the card names the Build Under Load model).
-- Lead A's point 1, not started, owner decides: 149 call steps (149 families; 120 in lines 1 to 10, 29 in lines 11 and 12) give the same ruling text for right and wrong. The shell already shows `notes` from any `judge` (`play-host.js`), so no template change is needed.
-- Waiting for the dispatcher to confirm lead B's merges: `room` in `prefetch-window-cause`, `view.replay.out` in `page-next-cause`, first frame of `ring-place-cause`; later `total` in the `mark` view for `offset-resume-cause` (remove both `max`, add `'total': '$.limits.saves'`).
-- Also open: anything from lead A's second look, at the replays whose marks changed.
-- Then: merge `main`, one full check (`.logs/full.sh`), MERGE READY, `DONE: D`.
+- All on `lead/d-content`, on top of `main` `1ccde89`, not yet fully checked: the call-step notes of amendment 8 (`0a06bd2`), lead A's three small fixes (`2120e45`), lead B's three frame changes (`room` in `prefetch-window-cause`, `out` in `page-next-cause`, D joining the ring in `ring-place-cause`).
+- When the dispatcher gives the machine, one after another: `tests/d/check.mjs --line` 01, 02, 03, 05 to 10, 13; `tests/b/` `connect`, `dial`, `mark`, `place`, `families`; `tests/c/check_handover.mjs`; then `.logs/full.sh`; then one MERGE READY with the 7 sentences and the extra wordings (`docs/worker-notes/d-call-notes.md`).
+- After it: `total` in the `mark` view for `offset-resume-cause` (remove both `max`, add `'total': '$.limits.saves'`) once lead B's change is merged, then `DONE: D`.
