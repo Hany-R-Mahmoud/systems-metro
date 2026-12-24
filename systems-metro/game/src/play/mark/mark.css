@@ -8,6 +8,8 @@
 .sm-mark-root .sm-play-strip-items { gap: 2px; counter-reset: sm-mark-read; }
 .sm-mark-root .sm-play-strip-item { counter-increment: sm-mark-read; flex: 0 1 40px; min-width: min-content; padding: 6px 3px 0; font-size: 20px; white-space: nowrap; }
 .sm-mark-root .sm-play-strip-item::after { content: counter(sm-mark-read); align-self: stretch; margin: 3px -3px 0; border-top: 2px solid var(--ink); font-size: 13px; font-weight: 400; text-align: center; }
+.sm-mark-root .sm-play-strip-items.is-numbers > .sm-play-strip-item { padding-bottom: 6px; }
+.sm-mark-root .sm-play-strip-items.is-numbers > .sm-play-strip-item::after { content: none; }
 /* an open place holds the height of a name, so its number stays in line with the others */
 .sm-mark-root .sm-play-strip-item.is-open::before { content: ''; height: 1lh; }
 .sm-mark-root .sm-play-strip-item.is-open::after { border-top-style: dashed; }
@@ -84,7 +86,8 @@
   .sm-play.sm-mark-root:has(.sm-mark-trays):not(.is-replay) > .sm-play-work { min-height: min-content; }
   .sm-play.sm-mark-root:not(.is-replay) .sm-mark-trays { flex: 1 0 auto; overflow: visible; }
   .sm-play.sm-mark-root:not(.is-replay) .sm-mark-tray { max-height: none; }
-  .sm-play.sm-mark-root:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 100px; max-height: none; overflow: visible; }
+  .sm-play.sm-mark-root:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 100px; }
+  .sm-play.sm-mark-root.is-locked:not(.is-replay) > .sm-play-side > .sm-play-tray { max-height: none; overflow: visible; }
   .sm-play.sm-mark-root .sm-mark-row > .sm-mark-card { scroll-margin-bottom: 68px; } /* clear of the sticky Run */
 }
 
