@@ -65,12 +65,13 @@ function checkDiagram(say, d) {
 function checkReplayView(say, bound) {
   const r = bound.replay;
   if (!isMap(r)) return say('replay must be a map');
-  for (const k of Object.keys(r)) if (!['strip', 'room', 'label', 'ends', 'named'].includes(k)) say(`replay.${k} is not a field`);
+  for (const k of Object.keys(r)) if (!['strip', 'room', 'label', 'ends', 'named', 'out'].includes(k)) say(`replay.${k} is not a field`);
   const strip = r.strip ?? 0;
   if (!Number.isInteger(strip) || strip < 0 || strip >= Math.max(1, bound.strips.length)) say(`replay.strip ${strip} is not a strip`);
   if (r.room !== undefined && !(Number.isInteger(r.room) && r.room >= 1)) say('replay.room must be a whole number of 1 or more');
   if (r.label !== undefined && typeof r.label !== 'string') say('replay.label must be text');
   if (r.ends !== undefined && !(isList(r.ends) && r.ends.length === 2 && r.ends.every((x) => typeof x === 'string'))) say('replay.ends must be two texts');
+  if (r.out !== undefined && !(typeof r.out === 'string' && r.out && r.out.length <= 24)) say('replay.out must be text of at most 24 characters');
   if (r.named !== undefined && bound.items && !bound.items.some((x) => x.id === r.named)) say(`replay.named "${r.named}" is not an item`);
   return undefined;
 }

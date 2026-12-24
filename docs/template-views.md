@@ -309,7 +309,8 @@ A family whose `solve.js` exports `judge` needs no `expect`. For it the checker 
 | `at` | whole number from 0, or left out | The place in the strip that lights up. Open places count, also when the player left them empty; make no frame for an empty one |
 | `holds` | list of ids, or left out | What is held after this frame, from the end that leaves next to the safe end. An id of `items` shows that item's label and piece; any other id shows as it is |
 | `leaves` | list of ids, or left out | What dropped out in this frame. Left out, it is worked out from `holds` and the frame before |
-| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, as in the board table below. Keys left out keep their last value |
+| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, `links`, `drop`, as in the board table below. Keys left out keep their last value |
+| `room` | whole number from 1 to `view.replay.room`, first frame only | How many slots the shelf has in this replay, such as the player's own limit. No frame may hold more |
 | `note` | text, at most 60 characters | What happened, such as "C is new: B leaves" |
 
 Every frame has a `note` and at least one of `holds` and `board`.
@@ -320,6 +321,7 @@ Every frame has a `note` and at least one of `holds` and `board`.
 | `room` | number | How many slots the shelf has. Needed with `holds` |
 | `label` | text | The shelf's name, such as "Cache" |
 | `ends` | `[text, text]` | Names of the two ends of the shelf |
+| `out` | text, at most 24 characters | The heading over what left. Default "Taken out" |
 | `named` | id | The item the ask names, for a cause step. What leaves drops out beside it. Without it, the first thing that leaves drops out beside the player's first entry in the first ordered tray, the second beside the second, and so on |
 
 Example frames for `lru-evict`, room for 2, reads A, B, A, C:
@@ -343,21 +345,39 @@ Example frames for `lru-evict`, room for 2, reads A, B, A, C:
 | `lost` | `{ id: number }` | copies that are down |
 | `counts` | `{ id: number }` | copies |
 | `marks` | `{ id: "right" or "wrong" or "missed" }` | tick, cross, dashed ring |
+| `links` | list of `[from, to]` node ids | drawn like the player's own links. In `connect` they replace the player's links from that frame on |
+| `drop` | list of `[from, to]` node ids | the diagram's own links that are not drawn from that frame on. Each pair must be a link of the diagram, written the same way round |
 
-What the player sees:
-1. Run locks the answer. The shelf or the board takes the play area; the strip stays above it. The controls are "Step" and "Skip".
-2. The frames play by themselves in about 4 seconds in all, from 280 to 800 ms each, with a short hold before something is pushed out of a full shelf. Step moves on by one and stops the automatic play. Skip goes to the end.
-3. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next".
+Example, where D joins between A and B and the diagram's A to B link goes: `{ "board": { "token": "d", "links": [["a", "d"], ["d", "b"]], "drop": [["a", "b"]], "badges": { "d": "at 29" } }, "note": "D joins at 29, between A and B" }`
+
+What the player sees. The player steps the replay; no picture moves on by itself, with or without reduced motion.
+
+1. Run locks the answer. The shelf or the board takes the play area; the strip stays above it. The first picture shows at once. Beside its note a count says which picture it is, "3 of 11"; the live region says the count and the note once per picture.
+2. The main button reads "Next picture", with "Skip" beside it. It has the keyboard focus and keeps it through all pictures. On the last picture it reads "Next" in the same place and "Skip" goes away ("Back to the answer" in a later showing, rule 6).
+3. A tile that comes or goes still moves, and a full shelf still holds for a moment before something is pushed out. A press during that hold only brings the picture. A press within 350 ms of a picture coming up only finishes its movement, so a double press never passes a picture unseen. A later press finishes any movement and shows the next picture.
+4. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next" ("Back to the answer" in a later showing).
+5. When the replay ends by "Next" or "Skip", one line stays above the template while the player reads the ruling: the shelf's label and what it held at the end, then the last note, such as "Buffer at the end: M7, M8. Idle: nothing to work, M9 still waits". Without a shelf it is the last note alone. The live region does not repeat it.
+6. Beside that line stands "See it again". It plays the same frames in the template's place (or shows the still table) while the ruling stays up. The ruling's own Next is then on screen too, so the replay's closing button, on the last picture and under the still table, reads "Back to the answer" with the action `back`. "Back to the answer" or "Skip" brings back the marked view as it was, with the focus on "See it again". It can be used any number of times and tells the shell nothing: no second verdict, no second answer. A view without a replay has neither the line nor the button.
+7. A replay with a board draws the arrangement the template's board has on screen (the same columns and rows). It chooses its own only where its box is too small for that one.
+8. On a phone (700 px wide or less) the question and the facts fold away while a replay plays, so that the picture, its caption and the buttons are on screen together. They come back when it ends, and a screen reader has them all the while. A strip stays, without its name, in one or two rows, only when the replay lights places in it (the still table has its "At" column instead). `tests/b/replay-shell.check.mjs` checks this in the game's own shell. In a later showing the ruling sheet also takes room; the shell has to cut it to its title line while the replay plays.
+
+| Action name (`data-ga-action`) | Button | When it is there |
+|---|---|---|
+| `step` | "Next picture" | During a replay with motion, on every picture but the last |
+| `skip` | "Skip" | Beside `step` |
+| `next` | "Next" | First showing: on the last picture, and under the still table |
+| `back` | "Back to the answer" | The same two places in a later showing. `next` is then the ruling's own button alone |
+| `replay` | "See it again" | After a replay ended, while the line stays; hidden while the replay plays again |
 
 The signal for the shell: `handle.replay(frames)` returns a promise.
 
 | It resolves with | When |
 |---|---|
-| `{ ended: true, skipped: false }` | The last frame has been shown, stepped to, or the still table was left with "Next". Also at once when `frames` is missing or empty |
+| `{ ended: true, skipped: false }` | The player pressed "Next", on the last frame or under the still table. Also at once when `frames` is missing or empty |
 | `{ ended: true, skipped: true }` | The player pressed Skip |
 | `{ ended: false, skipped: false }` | `destroy()` ran first. Show no ruling |
 
-It never rejects because of the player. A bad frame throws at once, naming the family, the case and the frame.
+It resolves once, after the first showing. It never rejects because of the player. A bad frame throws at once, naming the family, the case and the frame.
 
 ## 9. Cause steps
 

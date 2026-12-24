@@ -13,6 +13,7 @@ addStrings({
   'dial.digitValue': '{digit}, value {value}',
   'dial.answer': 'Right: {value}',
   'dial.diagram': 'Diagram',
+  'dial.yours': 'You set: {values}',
 });
 
 const SWIPE = 22; // px of finger travel per step
@@ -317,7 +318,10 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
-    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
+    replay(frames) {
+      const values = dials.map((d) => `${d.label} ${withUnit(d, answerOf(d, d.value))}`).join(', ');
+      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, chosen: text('dial.yours', { values }), board: { keep: board?.arrangement() } });
+    },
     reveal(expected, result) {
       lock();
       if (expected === undefined) return frame.judged(result);

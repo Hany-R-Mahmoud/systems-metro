@@ -29,10 +29,16 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
   const go = outcome.ok
     ? button('sm-ruling-btn', 'next', t('play.next', 'Next'), onNext)
     : button('sm-ruling-btn', 'retry', t('play.retry', 'Retry'), onRetry);
-  root.append(go);
+  root.append(scroll, go);
   // card.css draws the button above the text on short phones (same query): Tab follows what is drawn.
+  // Only the button moves: moving the text would drop its scroll position and any focus inside it.
   const short = globalThis.matchMedia?.('(max-width: 799px) and (max-height: 700px)');
-  const arrange = () => (short?.matches ? go.after(scroll) : go.before(scroll));
+  const arrange = () => {
+    const held = document.activeElement === go;
+    if (short?.matches) scroll.before(go);
+    else scroll.after(go);
+    if (held) go.focus({ preventScroll: true });
+  };
   arrange();
   short?.addEventListener('change', arrange);
   el.append(root);

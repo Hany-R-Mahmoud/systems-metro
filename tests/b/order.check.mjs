@@ -248,3 +248,23 @@ test('verdicts land on the real part stops, and a used tile is no longer a sourc
     });
   }
 });
+
+test('right order: the place is ringed and apart from the tile, and the tray says when it holds more', async () => {
+  const dev = await openDev({ t: 'order', f: 'cache-aside' });
+  try {
+    await dev.page.setViewportSize({ width: 358, height: 620 });
+    const url = new URL(dev.page.url());
+    url.search = new URLSearchParams({ t: 'order', f: 'log-repair', real: '1' });
+    await dev.page.goto(url.href);
+    await dev.page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+    assert.equal(await dev.page.locator('#host .sm-play-tray.has-more').count(), 1);
+    await dev.page.evaluate(() => {
+      const key = window.__dev.expected;
+      window.__dev.handle.setAnswer({ ...key, parts: key.parts.map((walk) => [...walk].reverse()) });
+      window.__dev.handle.submit();
+    });
+    const rings = dev.page.locator('.sm-order-key-list b.sm-order-ring[aria-hidden="true"]');
+    assert.equal(await rings.count(), await dev.page.locator('.sm-order-key-list li').count());
+    assert.ok(await rings.count() > 1);
+  } finally { await dev.close(); }
+});

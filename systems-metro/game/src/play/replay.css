@@ -1,15 +1,15 @@
 /* The replay after Run. Loaded by play.css. */
 .sm-play.is-replay > .sm-play-work, .sm-play.is-replay > .sm-play-side, .sm-play.is-replay .sm-play-stops { display: none !important; } /* templates lay the work out with stronger selectors */
 .sm-replay { display: flex; flex: 1 1 0; flex-direction: column; gap: 10px; min-height: 0; grid-area: 2 / 1 / 3 / -1; }
-.sm-replay-stage { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; min-height: 0; overflow: auto; }
+.sm-replay-stage { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px; min-height: 0; overflow: auto; }
 
-.sm-replay-shelfbox { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.sm-replay-shelfbox { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 6px; border: 2px solid var(--ink); border-radius: 14px; }
 .sm-play .sm-replay-label { font-weight: 700; font-size: 17px; }
-.sm-replay-incoming { display: flex; justify-content: flex-end; gap: 6px; width: 100%; height: 78px; padding: 0 9px; }
+.sm-replay-incoming { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; width: 100%; height: 78px; padding: 0 9px; }
 .sm-replay-incoming > .sm-replay-tile { width: 76px; height: 76px; border-style: dashed; box-shadow: none; }
-.sm-replay-shelf { display: flex; justify-content: center; gap: 6px; width: 100%; padding: 6px; border: 3px solid var(--ink); border-top-width: 0; border-bottom-width: 9px; border-radius: 0 0 14px 14px; background: var(--pale); }
+.sm-replay-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--slot), 1fr)); gap: 6px; width: 100%; padding: 6px; border: 3px solid var(--ink); border-top-width: 0; border-bottom-width: 9px; border-radius: 0 0 14px 14px; background: var(--pale); }
 .sm-replay-shelf.is-full { box-shadow: 0 0 0 4px var(--line), 0 0 0 6px var(--ink); }
-.sm-replay-slot { display: flex; flex: 1 1 0; min-width: 0; height: 84px; border: 2px dashed var(--ink); border-radius: 10px; }
+.sm-replay-slot { display: flex; min-width: 0; height: 84px; border: 2px dashed var(--ink); border-radius: 10px; }
 .sm-replay-slot > .sm-replay-tile { flex: 1; margin: -2px; }
 .sm-replay-ends { display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 13px; }
 
@@ -26,23 +26,51 @@
 .sm-replay-spot:empty { border: 2px dashed var(--ink); }
 .sm-replay-side.is-call .sm-replay-tile { background: var(--pale); box-shadow: none; }
 .sm-replay-tile.is-none { font-size: 13px; font-weight: 400; }
-.sm-replay-caption { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sm-replay-caption { max-width: 112px; font-size: 13px; font-weight: 700; text-align: center; }
+.sm-replay-caption.is-all { max-width: none; }
+
+/* more than five slots: the shelf wraps into rows of low tiles, the leavers share one caption and scroll by themselves */
+.sm-replay.is-many .sm-replay-stage { gap: 8px; }
+/* thinner inside the frame, so long names keep as many slots to a row and the rows still fit a short phone */
+.sm-replay.is-many .sm-replay-shelfbox { gap: 2px; padding: 2px; }
+.sm-replay.is-many .sm-replay-shelf { gap: 4px; padding: 2px; }
+.sm-replay.is-many .sm-replay-ends { padding-inline: 4px; }
+.sm-replay.is-many .sm-replay-slot { height: auto; min-height: 44px; }
+.sm-replay.is-many .sm-replay-slot > .sm-replay-tile, .sm-replay.is-many .sm-replay-incoming > .sm-replay-tile { height: auto; min-height: 44px; }
+.sm-replay.is-many .sm-replay-incoming { height: 62px; overflow: auto; }
+.sm-replay.is-many .sm-replay-incoming > .sm-replay-tile { width: var(--slot); }
+.sm-replay.is-many .sm-replay-tile.is-short { font-size: 18px; }
+.sm-replay.is-many .sm-replay-tile > svg { width: 18px; height: 18px; }
+.sm-replay.is-many .sm-replay-out { flex: 0 1 auto; align-content: flex-start; gap: 4px; max-height: 16vh; overflow: auto; }
+.sm-replay.is-many .sm-replay-caption.is-all { width: 100%; text-align: center; }
+.sm-replay.is-many .sm-replay-pair:not(:has(.is-call)) { padding: 0; border-width: 0; }
+.sm-replay.is-many .sm-replay-pair:not(:has(.is-call)) .sm-replay-caption { display: none; }
+.sm-replay.is-many .sm-replay-out .sm-replay-tile, .sm-replay.is-many .sm-replay-out .sm-replay-spot { width: var(--slot); height: auto; min-height: 36px; }
 
 .sm-replay-board { position: relative; flex: 1 1 0; width: 100%; min-height: 220px; }
 
-.sm-play .sm-replay-note { flex: none; min-height: 2.6em; font-size: 17px; font-weight: 700; text-align: center; }
+.sm-replay-line { display: flex; flex: none; align-items: flex-start; align-self: center; gap: 8px; width: 100%; max-width: 620px; }
+.sm-play .sm-replay-note { flex: 1 1 0; min-width: 0; min-height: 2.6em; font-size: 17px; font-weight: 700; text-align: center; }
+.sm-play .sm-replay-count { flex: none; min-width: 3.6em; padding-top: 3px; font-size: 13px; text-align: right; white-space: nowrap; }
 .sm-replay-controls { display: flex; flex: none; justify-content: center; gap: 10px; padding: 0 5px 5px; }
 .sm-play .sm-replay-button { flex: 1 1 0; max-width: 220px; min-height: 48px; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-weight: 700; font-size: 17px; }
 .sm-play .sm-replay-button.is-main { background: var(--ink); color: var(--tile); }
+.sm-play .sm-replay-button[data-ga-action="back"] { flex-basis: auto; white-space: nowrap; } /* the longest word stays on one line */
 
-.sm-play .sm-replay-asked { font-size: 17px; font-weight: 700; }
+.sm-play .sm-replay-asked { flex: none; font-size: 17px; font-weight: 700; text-align: center; }
 .sm-replay-scroll { width: 100%; max-width: 620px; max-height: 100%; min-height: 0; overflow: auto; }
 .sm-replay-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .sm-replay-table th, .sm-replay-table td { padding: 5px 6px; border-bottom: 2px solid var(--ink); text-align: left; vertical-align: middle; }
-.sm-replay-table td:first-child { font-weight: 700; font-size: 17px; text-align: center; }
+.sm-replay-table.has-place td:first-child { font-weight: 700; font-size: 17px; text-align: center; }
 .sm-replay-cell { white-space: nowrap; }
 .sm-replay-cell .sm-replay-tile { display: inline-flex; min-width: 30px; height: 34px; margin-right: 4px; vertical-align: middle; font-size: 15px; box-shadow: none; }
 .sm-replay-cell .sm-replay-tile > svg { display: none; }
+
+/* what stays of the replay, above the template's own marks */
+.sm-play-after { display: flex; align-items: center; gap: 8px; }
+.sm-play.is-replay .sm-play-after { display: none; }
+.sm-play .sm-play-again { flex: none; min-height: 44px; padding: 4px 12px; border: 3px solid var(--ink); border-radius: 8px; background: var(--tile); font-weight: 700; }
+.sm-play .sm-play-end { flex: 1; min-width: 0; padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: var(--pale); font-weight: 700; overflow-wrap: anywhere; }
 
 .sm-play-strip-item.is-lit { background: var(--ink); color: var(--tile); }
 .sm-play .sm-play-verdict { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; padding: 6px; border: 3px solid var(--ink); border-radius: 8px; font-weight: 700; }
@@ -50,6 +78,19 @@
 .sm-play-stop > .sm-play-stop-mark { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; padding: 2px; border: 2px solid var(--ink); border-radius: 50%; background: var(--tile); }
 
 @media (max-width: 700px) {
+  /* a short phone: the stage keeps its full height and the screen scrolls to it, as before Run */
+  .sm-play.is-replay { overflow: hidden auto; }
+  .sm-ui-play .sm-play.sm-play.is-replay { height: auto; min-height: 100%; overflow: visible; }
+  /* the question and the facts fold away until the replay ends; a screen reader still has them */
+  .sm-play.is-replay :is(.sm-play-ask, .sm-play-facts, .sm-play-strip-label, .sm-play-strip:not(.is-replayed)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sm-play.is-replay .sm-play-strip-items { gap: 3px; }
+  .sm-play.is-replay .sm-play-strip-item { flex: 1 0 auto; min-width: 24px; padding: 1px 4px; }
+  .sm-replay { flex: 1 0 auto; }
+  .sm-replay-stage { flex: 1 0 auto; overflow: visible; }
+  .sm-replay-board { min-height: 250px; } /* at 220 a badge under the lowest node covers its name */
+  .sm-replay-board[data-rows="1"] { min-height: 160px; }
+  /* the still table scrolls inside itself, in a window of a few rows at least */
+  .sm-replay.is-still .sm-replay-stage { flex: 1 0 220px; overflow: auto; }
   /* five pairs have to fit a phone */
   .sm-replay-out { gap: 6px; }
   .sm-replay-pair { gap: 4px; padding: 4px; }
@@ -57,4 +98,28 @@
   .sm-replay-side { gap: 2px; }
   .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { width: 66px; height: 56px; }
   .sm-replay-out .sm-replay-tile.is-short { font-size: 26px; }
+}
+
+/* a short phone: lower tiles, so the shelf, five pairs, the note and the buttons fit together */
+@media (max-width: 700px) and (max-height: 700px) {
+  .sm-play.is-replay, .sm-replay, .sm-replay-stage { gap: 6px; }
+  .sm-replay-shelfbox { padding: 3px 6px; }
+  .sm-replay-board[data-rows="2"] { min-height: 232px; }
+  .sm-play.is-replay .sm-play-strip-item { padding-inline: 2px; line-height: 1.15; } /* six times stay on one row */
+  .sm-play .sm-replay-note { min-height: 2.4em; font-size: 15px; }
+  .sm-play .sm-replay-asked { font-size: 13px; }
+  .sm-play .sm-replay-label { font-size: 15px; }
+  .sm-replay-ends { font-size: 12px; }
+  .sm-play .sm-replay-button { min-height: 44px; }
+  .sm-replay.is-many .sm-replay-stage { gap: 4px; }
+  .sm-replay-slot { height: 56px; }
+  .sm-replay-slot > .sm-replay-tile, .sm-replay-incoming > .sm-replay-tile { height: 56px; }
+  .sm-replay-incoming { height: 58px; }
+  .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { height: 40px; }
+  .sm-replay-stage .sm-replay-tile > svg { width: 18px; height: 18px; }
+}
+
+/* wide screens: the facts fold away only when a replay plays again under the ruling, where the column is lower */
+@media (min-width: 701px) {
+  .is-ruled .sm-play.is-replay .sm-play-facts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

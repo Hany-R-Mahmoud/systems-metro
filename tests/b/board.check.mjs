@@ -1,12 +1,13 @@
 // Mount checks for the board. SHOTS=<dir outside the repo> also writes screenshots there.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { DIAGRAMS, SIZES } from './layout.check.mjs';
 import { openDev } from './mount.mjs';
+import { startServer } from './server.mjs';
 
 const game = new URL('../../systems-metro/game/', import.meta.url);
 const tokens = existsSync(new URL('styles/tokens.css', game))
@@ -87,7 +88,7 @@ test('setState then getState gives the same state for every key', async () => {
     diagram: DIAGRAMS.cycle, slots: { app: { id: 't', piece: 'cache', label: 'Cache' }, q: null }, links: [['app', 'w']],
     selected: ['q'], token: 'w', path: ['app', 'q', 'w'], marks: { app: 'right', q: 'wrong', w: 'missed' },
     badges: { db: '40 ms' }, load: { db: 1.5 }, off: ['back'], lost: { app: 1 }, interactive: ['app', 'db'], counts: { app: 3 },
-    names: { db: 'Platform 1' }, locked: false,
+    names: { db: 'Platform 1' }, locked: false, drop: [['q', 'w']],
   };
   const got = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, next);
   assert.deepEqual(got, next);
@@ -281,4 +282,274 @@ test('screenshots', { skip: !process.env.SHOTS }, async () => {
     await card.page.screenshot({ path: `${process.env.SHOTS}/cards-${width}.png`, fullPage: true });
     await card.page.close();
   }
+});
+
+// A hub with copies (the diagram of quorum-pick-cause) and chains: every name is drawn whole, at any count.
+test('a name of up to 12 characters is whole in its node, with 3 to 7 nodes', async () => {
+  const fixture = JSON.parse(readFileSync(new URL('./views/quorum-copies.diagram.json', import.meta.url), 'utf8'));
+  const [hub, ...copies] = fixture.nodes;
+  const star = (n, name, copyName) => {
+    const nodes = [{ ...hub, label: name }, ...Array.from({ length: n - 1 }, (_, i) => ({
+      id: `c${i + 1}`, piece: 'replica', label: copyName ?? copies[i % copies.length].label,
+    }))];
+    return { nodes, links: nodes.slice(1).map((x) => ({ from: hub.id, to: x.id })) };
+  };
+  const chain = (n, name) => ({ chain: true, nodes: Array.from({ length: n }, (_, i) => ({ id: `n${i}`, piece: 'service', label: name })) });
+  const { page, errors } = await open({ width: 1280, height: 800 });
+  const faults = [];
+  // the board areas these screens give at 358, 390 and 1280 px
+  for (const size of [[326, 180], [326, 300], [358, 256], [358, 360], [390, 420], [1248, 374]]) {
+    for (let n = 3; n <= 7; n++) {
+      for (const [what, diagram] of [['hub', star(n, hub.label)], ['wide hub', star(n, 'Recommenders')], ['all long', star(n, 'Notification', 'Notification')], ['chain', chain(n, 'Coordinator')]]) {
+        await mount(page, diagram, { interactive: true }, size);
+        const found = await page.evaluate(() => {
+          const nodes = [...window.host.querySelectorAll('.sm-board-node')].map((el) => [el, el.getBoundingClientRect()]);
+          const out = [];
+          nodes.forEach(([el, r], i) => {
+            const label = el.querySelector('.sm-board-label');
+            const l = label.getBoundingClientRect();
+            if (label.scrollWidth > label.clientWidth || label.scrollHeight > label.clientHeight + 1 || l.left < r.left || l.right > r.right) out.push(`"${label.textContent}" is cut`);
+            if (parseFloat(getComputedStyle(label).fontSize) < 12) out.push('text under 12 px');
+            if (nodes.slice(i + 1).some(([, s]) => r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top)) out.push('two nodes overlap');
+          });
+          // no link runs through a node
+          const frame = window.host.querySelector('.sm-board').getBoundingClientRect();
+          for (const path of window.host.querySelectorAll('path.sm-board-link')) {
+            for (let at = 0; at <= path.getTotalLength(); at += 2) {
+              const p = path.getPointAtLength(at);
+              if (nodes.some(([, r]) => p.x > r.left - frame.left + 3 && p.x < r.right - frame.left - 3 && p.y > r.top - frame.top + 3 && p.y < r.bottom - frame.top - 3)) {
+                out.push('a link goes through a node');
+                break;
+              }
+            }
+          }
+          window.board.destroy();
+          window.host.remove();
+          return [...new Set(out)];
+        });
+        if (found.length) faults.push(`${size.join('x')} ${n} ${what}: ${found.join(', ')}`);
+      }
+    }
+  }
+  assert.deepEqual(faults, []);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+const hub = () => JSON.parse(readFileSync(new URL('./views/quorum-copies.diagram.json', import.meta.url), 'utf8'));
+// node ids in reading order, by the rows and columns they stand in
+const picture = (page) => page.evaluate(() => {
+  const nodes = [...window.host.querySelectorAll('.sm-board-node')].map((n) => [n.dataset.id, parseFloat(n.style.left), parseFloat(n.style.top)]);
+  const rank = (i) => { const all = [...new Set(nodes.map((n) => Math.round(n[i])))].sort((a, b) => a - b); return (v) => all.indexOf(Math.round(v)); };
+  const [col, row] = [rank(1), rank(2)];
+  return nodes.map(([id, x, y]) => `${id}:${col(x)},${row(y)}`).sort().join(' ');
+});
+const resize = (page, width, height) => page.evaluate(async ([width, height]) => {
+  window.host.style.width = `${width}px`;
+  window.host.style.height = `${height}px`;
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+}, [width, height]);
+
+test('a mounted board keeps its arrangement while it fits, and picks another when it does not', async () => {
+  const { page, errors } = await open({ width: 800, height: 700 });
+  await mount(page, hub(), { interactive: true }, [358, 360]);
+  const first = await picture(page);
+  for (const [width, height] of [[358, 340], [358, 420], [390, 400], [358, 360]]) {
+    await resize(page, width, height);
+    assert.equal(await picture(page), first, `${width}x${height}`);
+  }
+  await resize(page, 640, 150);
+  assert.notEqual(await picture(page), first, 'too low for the rows it had');
+  // another diagram is arranged afresh
+  await resize(page, 358, 420);
+  await page.evaluate((d) => window.board.setState({ diagram: d }), DIAGRAMS.chain3);
+  assert.equal(await picture(page), 'app:0,1 cache:0,2 lb:0,0');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('a link name stays, a selection ring covers no name, a walk badge stays off the nodes', async () => {
+  const { page, errors } = await open();
+  // the board of line 4 on a small phone
+  const rush = {
+    nodes: [{ id: 'client', piece: 'client', label: 'Users' }, { id: 'app', piece: 'service', label: 'App servers' },
+      { id: 'cache', piece: 'cache', label: 'Cache' }, { id: 'db', piece: 'database', label: 'Database' }],
+    links: [{ from: 'client', to: 'app', label: 'request' }, { from: 'app', to: 'cache', label: 'read' }, { from: 'app', to: 'db', label: 'miss' }],
+  };
+  // boxes of `what` that lie over a node, or over the ring of a selected one
+  const covered = (what) => page.evaluate((what) => {
+    const nodes = [...window.host.querySelectorAll('.sm-board-node')];
+    return [...window.host.querySelectorAll(what)].flatMap((el) => {
+      const a = el.getBoundingClientRect();
+      return nodes.filter((n) => {
+        const r = n.getBoundingClientRect();
+        const ring = n.classList.contains('is-selected') ? 7 : 0;
+        return a.right > r.left - ring + 0.5 && a.left < r.right + ring - 0.5 && a.bottom > r.top - ring + 0.5 && a.top < r.bottom + ring - 0.5;
+      }).map((n) => `${el.textContent} on ${n.dataset.id}`);
+    });
+  }, what);
+  // build/ lets its board be lower than 220 px
+  await page.addStyleTag({ content: '.sm-board { min-height: 0 }' });
+  await mount(page, rush, { interactive: true }, [310, 181]);
+  assert.deepEqual(await page.locator('.sm-board-link-name').allTextContents(), ['request', 'read', 'miss']);
+  assert.deepEqual(await covered('.sm-board-link-name'), []);
+  await page.evaluate(() => window.board.destroy());
+
+  const zoned = {
+    nodes: ['shop', 'bill', 'stock', 'search'].map((id) => ({ id, piece: 'service', label: id })),
+    zones: [{ id: 'one', label: 'App 1', nodes: ['shop', 'bill', 'stock'] }, { id: 'two', label: 'App 2', nodes: ['search'] }],
+  };
+  for (const size of [[358, 616], [326, 392]]) {
+    await mount(page, zoned, { interactive: true }, size);
+    await page.evaluate(() => window.board.setState({ selected: ['shop', 'search'] }));
+    assert.deepEqual(await covered('.sm-board-zone-name'), [], size.join('x'));
+    await page.evaluate(() => { window.board.destroy(); window.host.remove(); });
+  }
+
+  const json = (path) => JSON.parse(readFileSync(new URL(`../../content/families/${path}`, import.meta.url), 'utf8'));
+  const { bindView } = await import('../../systems-metro/game/src/play/answer.js');
+  const fan = bindView(json('event-fanout/family.json'), json('event-fanout/cases.json').cases[0]).diagram;
+  await mount(page, fan, { interactive: true }, [326, 340]);
+  await page.evaluate(() => window.board.setState({ path: ['pub', 'topic', 'q-mail', 'mail'] }));
+  assert.equal(await page.locator('.sm-board-step').count(), 3);
+  assert.deepEqual(await covered('.sm-board-step'), []);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('dropped links are not drawn, the nodes stay, and an empty list brings them back', async () => {
+  const { page, errors } = await open();
+  const diagram = { nodes: ['a', 'b', 'c'].map((id) => ({ id, label: id })), links: [{ from: 'a', to: 'b', label: 'old' }, { from: 'b', to: 'c' }] };
+  await mount(page, diagram);
+  const look = (state) => page.evaluate((state) => {
+    window.board.setState(state);
+    const all = (s) => [...window.host.querySelectorAll(s)];
+    return {
+      lines: all('.sm-board-link').length,
+      names: all('.sm-board-link-name').map((x) => x.textContent),
+      nodes: all('.sm-board-node').map((x) => x.style.transform || `${x.style.left} ${x.style.top}`),
+      said: window.host.querySelector('.sm-board-sr').textContent,
+    };
+  }, state);
+  const before = await look({});
+  // written the other way round: not a match
+  assert.equal((await look({ drop: [['b', 'a']] })).lines, 2);
+  const dropped = await look({ drop: [['a', 'b']] });
+  assert.deepEqual([dropped.lines, dropped.names, dropped.nodes], [1, [], before.nodes]);
+  assert.notEqual(dropped.said, before.said);
+  assert.equal((await look({ links: [['a', 'b']] })).lines, 2, 'the drop is kept, and never takes a drawn link');
+  assert.deepEqual(await look({ drop: [], links: [] }), before);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+// Boxes against what a player reads: a node's name and second line, and the arrow heads. Over 1 px each way is a fault.
+// Runs in the page.
+function covered() {
+  const out = [];
+  for (const board of document.querySelectorAll('.sm-board')) {
+    const at = board.getBoundingClientRect();
+    if (!at.width) continue;
+    const lies = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    const who = (el) => `${el.classList[0].slice(9)} ${el.closest('.sm-board-node')?.dataset.id ?? `"${el.textContent}"`}`;
+    const texts = [...board.querySelectorAll('.sm-board-label, .sm-board-tag')].flatMap((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].map((r) => [el, r]);
+    });
+    const heads = [...board.querySelectorAll('.sm-board-head, .sm-board-link.is-drawn')].flatMap((path) => path.getAttribute('d')
+      .split('M').filter(Boolean).slice(path.matches('.is-drawn') ? 1 : 0).map((part) => {
+        const n = part.split(/[L ]/).map(Number);
+        const xs = n.filter((_, i) => i % 2 === 0).map((x) => x + at.left);
+        const ys = n.filter((_, i) => i % 2).map((y) => y + at.top);
+        return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+      }));
+    for (const mark of board.querySelectorAll('.sm-board-badge, .sm-board-count, .sm-board-mark, .sm-board-warn, .sm-board-tag, .sm-board-token, .sm-board-step, .sm-board-link-name, .sm-board-zone-name')) {
+      const m = mark.getBoundingClientRect();
+      if (!m.width) continue;
+      for (const [text, r] of texts) if (text !== mark && lies(m, r)) out.push(`${who(mark)} on the ${who(text)}`);
+      const under = heads.find((h) => lies(m, h));
+      if (under) out.push(`${who(mark)} on an arrow head at ${Math.round(under.left - at.left)},${Math.round(under.top - at.top)}`);
+    }
+  }
+  return [...new Set(out)];
+}
+
+// Every frame of every replay of the families with a board, in the board boxes the game gives at three screen sizes.
+// ONLY=<family,...> plays some families only.
+test('no badge, mark, token or tag covers a node text or an arrow head, in any replay frame', async () => {
+  const content = new URL('../../content/families/', import.meta.url);
+  const json = (path) => JSON.parse(readFileSync(new URL(path, content), 'utf8'));
+  const families = readdirSync(content).sort().flatMap((f) => {
+    if (f === '_model' || (process.env.ONLY && !process.env.ONLY.split(',').includes(f))) return [];
+    const { template, view } = json(`${f}/family.json`);
+    return view?.diagram && view.replay && ['connect', 'place', 'trace', 'dial'].includes(template) && existsSync(new URL(`${f}/solve.js`, content))
+      ? [{ f, template, ids: json(`${f}/cases.json`).cases.map((c) => c.id) }] : [];
+  });
+  // [screen, board box]
+  const sizes = [[{ width: 360, height: 640 }, [328, 250]], [{ width: 390, height: 844 }, [358, 328]], [{ width: 1280, height: 800 }, [1040, 352]]];
+  const site = await startServer();
+  const jobs = families.flatMap((family) => sizes.map(([viewport, box]) => ({ ...family, viewport, box })));
+  const faults = [];
+  let frames = 0;
+  const play = async ({ f, template, ids, viewport, box }) => {
+    const page = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
+    try {
+      await page.goto(`${site.url}/tests/b/page.html?${new URLSearchParams({ t: template, f, real: '1' })}`);
+      await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 30000 });
+      await page.addStyleTag({ content: `.sm-replay-board, #host .sm-board { flex: none !important; width: ${box[0]}px !important; height: ${box[1]}px !important; min-height: 0 !important; }` });
+      await page.addScriptTag({ content: `window.__covered = ${covered}` });
+      const found = await page.evaluate(async ([f, template, ids]) => {
+        const { expectedFor, plain } = await import('/systems-metro/game/src/play/answer.js');
+        const { mount } = await import(`/systems-metro/game/src/play/${template}/index.js`);
+        const get = async (name) => (await fetch(`/content/families/${f}/${name}`)).json();
+        const solver = await import(`/content/families/${f}/solve.js`);
+        const file = await get('family.json');
+        const { cases } = await get('cases.json');
+        const family = { family: f, template, view: file.view };
+        const host = document.getElementById('host');
+        window.__dev.handle.destroy();
+        // each look at the clock is a second on, so that no press counts as a double press
+        let clock = performance.now();
+        performance.now = () => (clock += 1000);
+        const out = new Map(); // fault → the first place it showed
+        let seen = 0;
+        for (const id of ids) {
+          const c = cases.find((x) => x.id === id);
+          const handle = mount(host, { family, view: file.view, case: c, async onSubmit() {} });
+          const solved = solver.solve(c);
+          const right = solver.judge ? solver.accepts(c)[0] : plain(expectedFor(family, c, solved));
+          const answers = [right, solved.belief?.answer, ...(solved.extremes ?? [])].filter(Boolean);
+          for (const answer of new Map(answers.map((x) => [JSON.stringify(x), x])).values()) {
+            handle.setAnswer(answer);
+            handle.replay(solver.replay(c, answer));
+            for (let frame = 1; frame <= 40; frame += 1) {
+              for (const a of document.getAnimations()) a.finish();
+              seen += 1;
+              for (const fault of window.__covered()) if (!out.has(fault)) out.set(fault, `${id} frame ${frame}`);
+              const step = host.querySelector('[data-ga-action="step"]');
+              if (!step) break;
+              step.click();
+            }
+            host.querySelector('[data-ga-action="next"]')?.click();
+          }
+          handle.destroy();
+        }
+        return { seen, out: [...out].map(([fault, where]) => `${where}: ${fault}`) };
+      }, [f, template, ids]);
+      frames += found.seen;
+      // the first few of a family say enough
+      faults.push(...found.out.slice(0, 4).map((x) => `${box.join('x')} ${x}`));
+      if (found.out.length > 4) faults.push(`${box.join('x')} ${f}: and ${found.out.length - 4} more`);
+    } catch (error) {
+      faults.push(`${box.join('x')} ${f}: ${error.message.split('\n')[0]}`);
+    }
+    await page.close();
+  };
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) await play(job);
+  }));
+  await site.close();
+  assert.deepEqual(faults.sort(), [], `${faults.length} faults in ${families.length} families, ${frames} frames`);
+  assert.ok(frames > families.length * 3, `${frames} frames`);
 });

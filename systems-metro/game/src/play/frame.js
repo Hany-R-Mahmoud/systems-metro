@@ -1,7 +1,7 @@
 // The screen around every template: ask, facts, strips, part stops, flags, Undo, Run and the live region.
 import { pieceSvg } from '../icons/pieces.js';
 import { scrollerOf } from './drag.js';
-import { checkFrames, playReplay } from './replay.js';
+import { checkFrames, endLine, playReplay } from './replay.js';
 import { addStrings, text } from './strings.js';
 
 addStrings({ 'play.openPlace': 'open place', 'play.ran': 'Running your answer.', 'play.undone': 'Undone.', 'play.undoneName': 'Undone: {name}.' });
@@ -218,18 +218,78 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   root.append(head, work, side, live);
   host.append(root);
 
-  // a ruling beside or below takes room from the board: keep the answer in sight, not the question
-  const sized = new ResizeObserver(() => {
-    if (!locked || root.classList.contains('is-replay')) return;
+  // A ruling beside or below takes room from the board. It rests at the question when a mark shows under it,
+  // else the work area goes to the top. Once per ruling, and never after the player has scrolled.
+  const outer = host.parentElement ?? host;
+  const abort = new AbortController();
+  let before = null; // the board's size when Run locked the answer
+  let settled = false;
+  const byPlayer = (e) => {
+    if (e.type === 'keydown' && !/^(Arrow|Page|Home$|End$| $)/.test(e.key)) return;
+    if (locked && !root.classList.contains('is-replay')) settled = true;
+  };
+  for (const type of ['wheel', 'touchmove', 'keydown']) outer.addEventListener(type, byPlayer, { passive: true, signal: abort.signal });
+
+  function rest() {
     const box = scrollerOf(root);
-    if (box) box.scrollTop += work.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (!box) return;
+    box.scrollTop = 0;
+    const edge = box.getBoundingClientRect();
+    const stuck = run.getBoundingClientRect(); // no height once the shell hides Run under the ruling
+    const foot = stuck.height && getComputedStyle(run).position === 'sticky' ? Math.min(edge.bottom, stuck.top) : edge.bottom;
+    const area = work.getBoundingClientRect();
+    const marked = [...work.querySelectorAll('.sm-play-mark, .sm-board-mark')].some((mark) => {
+      const at = mark.getBoundingClientRect();
+      return at.height > 0 && at.bottom <= foot;
+    });
+    if (marked && Math.min(area.bottom, foot) - area.top >= 120) return;
+    const end = head.querySelector('.sm-play-after');
+    const by = (end ?? work).getBoundingClientRect().top - edge.top;
+    const short = by - (box.scrollHeight - box.clientHeight);
+    if (short > 0) {
+      // only all the way, so no line is cut in half; the line that stays still has to be whole, so it gets the room
+      if (!end || end.getBoundingClientRect().bottom <= foot) return;
+      root.style.paddingBottom = `${Math.ceil(short)}px`;
+    }
+    box.scrollTop = by;
+  }
+
+  const sized = new ResizeObserver(() => {
+    if (!before || settled || root.classList.contains('is-replay')) return;
+    if (outer.clientWidth >= before[0] && outer.clientHeight >= before[1]) return; // no ruling yet
+    settled = true;
+    rest();
   });
   sized.observe(host);
+  sized.observe(outer);
 
   const setFlags = (values = {}) => {
     for (const [id, toggle] of flagButtons) if (id in values) toggle.setAttribute('aria-checked', String(Boolean(values[id])));
   };
   const getFlags = () => Object.fromEntries([...flagButtons].map(([id, b]) => [id, b.getAttribute('aria-checked') === 'true']));
+
+  // what stays of the replay: its end in one line, and the way to see it again
+  function kept(frames, show) {
+    const box = el('div', 'sm-play-after');
+    const again = button('sm-play-again', text('replay.again'));
+    again.dataset.gaAction = 'replay';
+    again.addEventListener('click', () => {
+      // the replay scrolls the screen: what the player was looking at is put back afterwards
+      const at = [];
+      for (let n = root; n; n = n.parentElement) at.push([n, n.scrollTop]);
+      for (const n of root.querySelectorAll('*')) if (n.scrollTop) at.push([n, n.scrollTop]);
+      const room = root.style.paddingBottom;
+      root.style.paddingBottom = '';
+      show(again, true).done.then(({ ended }) => {
+        if (!ended) return;
+        root.style.paddingBottom = room;
+        for (const [n, top] of at) n.scrollTop = top;
+        again.focus({ preventScroll: true });
+      });
+    });
+    box.append(el('p', 'sm-play-end', endLine(frames, bound)), again);
+    return box;
+  }
 
   let player = null;
   const light = (at) => (stripItems[bound.replay?.strip ?? 0] ?? []).forEach((item, i) => {
@@ -240,6 +300,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
 
   function lock() {
     locked = true;
+    before ??= [outer.clientWidth, outer.clientHeight];
     note.hidden = true;
     if (document.activeElement === undo) run.focus();
     undo.hidden = true;
@@ -298,19 +359,24 @@ export function mountFrame(host, { bound, onRun, onPart }) {
     },
     /**
      * Plays `frames` in place of the work area (docs/template-views.md section 8).
-     * @param {{ name?: string, called?: string[], board?: object }} [context]
+     * @param {{ name?: string, called?: string[], chosen?: string, board?: object }} [context]
      * @returns {Promise<{ ended: boolean, skipped: boolean }>}
      */
-    replay(frames, { name, called, board } = {}) {
+    replay(frames, { name, called, chosen, board } = {}) {
       lock();
       player?.stop();
+      head.querySelector('.sm-play-after')?.remove();
       if (!frames || (Array.isArray(frames) && !frames.length)) return Promise.resolve({ ended: true, skipped: false });
       const checked = checkFrames(frames, { bound, name });
-      player = playReplay({
-        root, bound, frames: checked, called, board, light, announce, after: run,
+      const show = (after, again) => (player = playReplay({
+        root, bound, frames: checked, called, chosen, board, light, announce, after, again,
         placeName: (at) => stripItems[bound.replay?.strip ?? 0]?.[at]?.firstChild?.textContent ?? '',
+      }));
+      // not said again: the live region already read the last note
+      return show(run).done.then((result) => {
+        if (result.ended) head.append(kept(checked, show));
+        return result;
       });
-      return player.done;
     },
     markFlags(expected = {}) {
       const now = getFlags();
@@ -319,6 +385,6 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         if (id in expected) toggle.append(markIcon(now[id] === expected[id]));
       }
     },
-    destroy() { player?.stop(); clearTimeout(timer); sized.disconnect(); root.remove(); },
+    destroy() { player?.stop(); clearTimeout(timer); sized.disconnect(); abort.abort(); root.remove(); },
   };
 }

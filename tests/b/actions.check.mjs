@@ -108,6 +108,12 @@ async function play(t, f, replay) {
     await named(page, where);
     await act(page, 'run');
     if (replay) { await named(page, `${where} replay`); await act(page, 'skip'); }
+    if (replay) {
+      await page.waitForSelector('[data-ga-action="replay"]');
+      await act(page, 'replay');
+      await named(page, `${where} replay again`);
+      await act(page, 'skip');
+    }
     await page.waitForTimeout(100);
     assert.equal(await page.evaluate(() => window.__dev.verdict?.correct), true, `${where}: not right`);
     await named(page, `${where} after reveal`);
@@ -180,6 +186,7 @@ for (const [t, f, replay] of [['mark', 'lru-evict', true], ['order', 'cache-asid
       for (let n = 0; n < 20; n += 1) {
         const step = document.querySelector('[data-ga-action="step"]');
         if (!step) break;
+        await new Promise((done) => setTimeout(done, 400)); // or it counts as a double press
         step.click();
         await new Promise((done) => setTimeout(done, 700));
         const newest = [...document.querySelectorAll('.sm-replay-pair.is-landed')].at(-1);

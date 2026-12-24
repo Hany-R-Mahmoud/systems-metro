@@ -36,12 +36,12 @@ const overlaps = (page) => page.evaluate(() => {
     .map((b) => `${a.el.textContent} over ${b.el.textContent}`));
 });
 
-// `scrolls`: six trays may run on inside their own box; the page itself still may not scroll
+// `scrolls`: six trays run past the fold (the play screen scrolls on a phone); the page itself still may not scroll
 async function clean(page, where, scrolls = false) {
   const stray = await pageScroll(page);
-  assert.deepEqual(scrolls ? stray.filter((line) => !/sm-mark-/.test(line)) : stray, [], where);
+  assert.deepEqual(scrolls ? stray.filter((line) => !/sm-mark-|sm-play-flag/.test(line)) : stray, [], where);
   assert.deepEqual(await smallTargets(page), [], where);
-  assert.deepEqual(await overlaps(page), [], where);
+  assert.deepEqual((await overlaps(page)).filter((line) => !scrolls || !/ over (Run|Undo)$/.test(line)), [], where); // Run and Undo are sticky
 }
 
 const src = (id) => `.sm-mark-card[data-src="${id}"]`;
@@ -99,6 +99,84 @@ async function judged(page, key, where) {
   assert.equal(correct, true, where);
   assert.equal(await page.locator('#host .sm-play-mark[aria-label="Wrong"], #host [data-mark="wrong"], #host [data-mark="missed"], .sm-mark-answer:visible').count(), 0, where);
 }
+
+// a phone with touch, on a real family
+async function phone(f, viewport = { width: 358, height: 620 }) {
+  const dev = await openDev({ t: 'mark', f: 'lru-evict' });
+  const context = await dev.page.context().browser().newContext({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const url = new URL(dev.page.url());
+  url.search = new URLSearchParams({ t: 'mark', f, real: '1' });
+  await page.goto(url.href);
+  await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+  return { page, close: dev.close };
+}
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }]) {
+  test(`the box of cards takes its height, the screen scrolls and says there is more, ${viewport.width}`, async () => {
+    const { page, close } = await phone('graphql-fields', viewport);
+    try {
+      const seen = await page.evaluate(() => {
+        const tray = document.querySelector('.sm-play-tray');
+        const run = document.querySelector('.sm-play-run').getBoundingClientRect();
+        return {
+          whole: tray.scrollHeight <= tray.clientHeight + 1,
+          below: [...tray.querySelectorAll('[data-src]')].some((card) => card.getBoundingClientRect().bottom > run.top + 8),
+          more: Boolean(document.querySelector('.sm-play-run.has-below')),
+        };
+      });
+      assert.ok(seen.whole, 'no card is cut inside its box');
+      assert.equal(seen.more, seen.below, JSON.stringify(seen));
+    } finally { await close(); }
+  });
+
+  test(`the tapped card stays where it was, ${viewport.width}`, async () => {
+    const { page, close } = await phone('graphql-fields', viewport);
+    try {
+      for (let i = 0; i < 7; i++) {
+        const card = page.locator('#host [data-src]').nth(i);
+        await card.scrollIntoViewIfNeeded();
+        const was = await card.evaluate((el) => el.getBoundingClientRect().top);
+        await card.tap();
+        await page.waitForTimeout(150); // the press lift is over
+        assert.ok(Math.abs(await card.evaluate((el) => el.getBoundingClientRect().top) - was) < 4, `card ${i + 1}`);
+      }
+    } finally { await close(); }
+  });
+}
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }]) {
+  test(`no pick is cut in a tray, wrong answer and reveal included, ${viewport.width}`, async () => {
+    for (const [f, c] of [['exposed-spots', 'ex-nothing'], ['csrf-lands', 'cl-wide-open']]) {
+      const { page, close } = await phone(f, viewport);
+      try {
+        const url = new URL(page.url());
+        url.searchParams.set('c', c);
+        await page.goto(url.href);
+        await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+        const whole = () => page.locator('.sm-mark-trays').evaluate((el) => el.scrollHeight <= el.clientHeight + 1);
+        const cards = await page.locator('#host [data-src]').count();
+        for (let i = 0; i < cards; i++) await page.locator('#host [data-src]').nth(i).tap();
+        assert.ok(await whole(), `${c} every card picked`);
+        await page.locator('#host .sm-play-run').tap();
+        assert.ok(await whole(), `${c} after Run`);
+      } finally { await close(); }
+    }
+  });
+}
+
+test('places that fill a strip carry the strip numbers', async () => {
+  const { page, close } = await phone('lru-evict-cause', { width: 390, height: 844 });
+  try {
+    const open = () => page.evaluate(() => [...document.querySelectorAll('.sm-play-strip-item')].flatMap((el, i) => (el.classList.contains('is-open') ? [String(i + 1)] : [])));
+    const places = await open();
+    assert.ok(places.length > 1);
+    assert.deepEqual(await page.locator('.sm-mark-slot').allTextContents(), places);
+    await page.locator('#host [data-src]').first().tap();
+    assert.deepEqual(await page.locator('.sm-mark-row .sm-mark-no, .sm-mark-slot').allTextContents(), places);
+    assert.match(await page.locator('[data-in="0:0"]').getAttribute('aria-label'), new RegExp(`place ${places[0]}$`));
+  } finally { await close(); }
+});
 
 for (const size of Object.keys(SIZES)) {
   for (const f of ['lru-evict', 'ttl-fresh']) {
@@ -170,7 +248,7 @@ for (const size of Object.keys(SIZES)) {
     const parts = async () => (await getAnswer(page)).parts;
     const tray = (p) => `.sm-mark-tray:nth-child(${p + 1})`;
     try {
-      await clean(page, 'start');
+      await clean(page, 'start', true);
       await drag(src('i1'), tray(1));
       await drag(src('i1'), tray(1));
       assert.deepEqual((await parts())[1], ['i1', 'i1'], 'repeat tray takes it twice, by drag');
@@ -199,7 +277,7 @@ for (const size of Object.keys(SIZES)) {
       await page.click(head(3));
       for (const id of ['i4', 'i5', 'i6']) await page.click(src(id));
       assert.deepEqual((await parts())[3], ['i4', 'i5'], 'full tray refuses');
-      await clean(page, 'half played');
+      await clean(page, 'half played', true);
     } finally { await dev.close(); }
   });
 
@@ -220,7 +298,7 @@ for (const size of Object.keys(SIZES)) {
         await open(dev, f, c);
         await shot(`${c}-1-start`);
         await setAnswer(page, half);
-        await clean(page, `${c} half`);
+        await clean(page, `${c} half`, c === 'big-1');
         await shot(`${c}-2-half`);
         await setAnswer(page, bad);
         await submit(page);
@@ -291,7 +369,8 @@ const holdClock = async (page) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 };
 const stepUntilLeft = async (page, n) => {
-  while ((await page.locator('.sm-replay-pair.is-landed').count()) < n) await page.getByRole('button', { name: 'Step' }).click();
+  // a second of the paused clock: a hold ends, and the next press is not the second of a double press
+  for (await page.clock.runFor(1000); (await page.locator('.sm-replay-pair.is-landed').count()) < n; await page.clock.runFor(1000)) await page.locator('#host [data-ga-action="step"]').click();
   // real time, for the drop to finish
   await new Promise((done) => setTimeout(done, 600));
 };
@@ -345,7 +424,11 @@ for (const size of Object.keys(SIZES)) {
       assert.deepEqual(await page.locator('.sm-replay-pair.is-landed .sm-replay-tile').allTextContents(), ['B', 'B']);
       assert.equal(await page.locator('#host .sm-play-strip-item.is-lit').textContent(), 'D');
       assert.deepEqual(await pageScroll(page), []);
+      for (const step = page.locator('#host [data-ga-action="step"]'); await step.count(); await page.clock.runFor(1000)) await step.click();
       await page.clock.runFor(2000);
+      assert.equal(await page.locator('.sm-replay').count(), 1); // the last picture waits for Next
+      await page.locator('#host [data-ga-action="next"]').click();
+      await page.clock.runFor(100);
       assert.equal(await page.locator('.sm-replay').count(), 0);
       await shot('4-reveal');
       assert.deepEqual(await smallTargets(page), []);

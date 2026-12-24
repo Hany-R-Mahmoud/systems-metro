@@ -226,7 +226,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
-    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { links: board.getState().links, arrows: directed !== false } }),
+    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { links: board.getState().links, arrows: directed !== false, keep: board.arrangement() } }),
     reveal(expected, result) {
       if (expected === undefined) { lock(); frame.judged(result); return; }
       const answer = plain(expected);

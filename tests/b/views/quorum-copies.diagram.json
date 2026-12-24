@@ -1,0 +1,17 @@
+{
+ "nodes": [
+  { "id": "app", "piece": "service", "label": "Coordinator" },
+  { "id": "c1", "piece": "replica", "label": "4 ms" },
+  { "id": "c2", "piece": "replica", "label": "6 ms" },
+  { "id": "c3", "piece": "replica", "label": "9 ms" },
+  { "id": "c4", "piece": "replica", "label": "20 ms" },
+  { "id": "c5", "piece": "replica", "label": "50 ms" }
+ ],
+ "links": [
+  { "from": "app", "to": "c1" },
+  { "from": "app", "to": "c2" },
+  { "from": "app", "to": "c3" },
+  { "from": "app", "to": "c4" },
+  { "from": "app", "to": "c5" }
+ ]
+}

@@ -157,6 +157,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       tray.classList.toggle('is-open', open);
       lastHeld = sourceId;
     },
+    scrolls: [frame.trayEl],
     onDrop(source, target) {
       if (target === null) return;
       put(source.slice('item:'.length), target === 'tray' ? undefined : target.slice('bin:'.length));
@@ -226,6 +227,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         frame.setPart(wrong);
       }
       frame.markFlags(key.flags);
+      frame.markParts(lists.map((list, p) => list.every((i) => placed[p][i.id] === keys[p]?.[i.id])));
       draw();
       return undefined;
     },

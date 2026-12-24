@@ -47,7 +47,8 @@
   /* every dial stands at full height and the screen scrolls */
   .sm-play-work:has(> .sm-dial) { display: flex; flex-direction: column; }
   .sm-play-work > .sm-dial { position: static; flex: 1 0 auto; }
-  .sm-dial-board { min-height: 180px; }
+  /* one height from the start through the ruling, so the board stays the same picture; the screen scrolls */
+  .sm-dial-board { flex: none; height: 260px; }
   .sm-dial-list { flex: none; }
 }
 
