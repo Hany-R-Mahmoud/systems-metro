@@ -147,6 +147,9 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   if (chosen) box.prepend(make('p', 'sm-replay-asked', chosen));
   root.append(box);
   root.classList.add('is-replay');
+  // on a phone the question and the facts fold away (replay.css); a strip the replay lights places in stays
+  const strip = !still && frames.some((f) => f.at !== undefined) ? root.querySelectorAll('.sm-play-strip')[view.strip ?? 0] : undefined;
+  strip?.classList.add('is-replayed');
   box.classList.toggle('is-still', still);
   // on a short phone the screen scrolls: bring the stage, the note and the controls into sight
   const show = () => {
@@ -168,6 +171,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
       mine?.destroy();
       box.remove();
       root.classList.remove('is-replay');
+      strip?.classList.remove('is-replayed');
       light(null);
       if (focused && result.ended) after.focus();
       resolve(result);
@@ -282,6 +286,8 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     stage.append(holder);
     mine = mountBoard(holder, { diagram: bound.diagram, interactive: [], slots: board?.slots, arrows: board?.arrows, keepOrientation: true, label, keep: board?.keep });
     if (board?.links?.length) mine.setState({ links: board.links });
+    // the height a phone keeps for the board goes by its rows of nodes (replay.css)
+    holder.dataset.rows = new Set(Object.values(mine.arrangement()?.cells ?? {}).map(([, y]) => y)).size;
   }
 
   // moves a tile from where it was (a client rect) to where it now stands
