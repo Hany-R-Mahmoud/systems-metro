@@ -245,7 +245,8 @@ async function finger(page, card, dx, dy) {
 test('a sort tray with more cards than fit says so and scrolls by a swipe', async () => {
   const dev = await openDev({ t: 'sort', f: 'sort-two' });
   try {
-    const context = await dev.page.context().browser().newContext({ viewport: { width: 358, height: 620 }, hasTouch: true, isMobile: true });
+    // so short that half the screen can't hold the eight cards: the tray is otherwise as high as they are
+    const context = await dev.page.context().browser().newContext({ viewport: { width: 358, height: 400 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
     const url = new URL(dev.page.url());
     url.search = new URLSearchParams({ t: 'sort', f: 'bucket-gate', real: '1' });

@@ -157,11 +157,13 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const stripNo = new Map((bound.strips ?? []).flatMap((s) => s.items.flatMap((x, at) => (x.entry === undefined ? [] : [[`${x.part ?? 0}:${x.entry}`, at + 1]]))));
   const placeNo = (p, i) => stripNo.get(`${p}:${i}`) ?? i + 1;
   const numbered = (p) => Boolean(parts[p].ordered) || stripNo.has(`${p}:0`);
+  // one size for every card of a board: a bigger "app" beside "logo" would read as a hint
+  const big = (bound.items ?? []).every((item) => String(item.label).length <= 3) ? ' is-short' : '';
 
 
   function card(tag, id, extra = '') {
     const item = byId.get(id) ?? { label: id };
-    const node = make(tag, `sm-mark-card${String(item.label).length <= 3 ? ' is-short' : ''}${extra}`);
+    const node = make(tag, `sm-mark-card${big}${extra}`);
     if (item.piece) node.append(pieceSvg(item.piece));
     node.append(make('span', 'sm-mark-name', item.label));
     return node;
@@ -378,7 +380,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
           if (key[p].ordered || stripNo.has(`${p}:0`)) item.append(make('span', 'sm-mark-no', placeNo(p, i)));
           list.append(item);
         });
-        if (!result.show.length) list.append(make('li', 'sm-mark-card sm-mark-key', text('mark.nothing')));
+        if (!result.show.length) list.append(make('li', `sm-mark-card sm-mark-key${big}`, text('mark.nothing')));
         answer.append(list);
       }
     });

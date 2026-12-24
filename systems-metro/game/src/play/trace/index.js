@@ -50,6 +50,9 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   root.classList.add('sm-trace');
   const list = make('div', 'sm-trace-walks');
   frame.trayEl.append(list);
+  // why a tap did nothing, for a player who sees; the live region says it, so this stays out of the reading order
+  const why = make('p', 'sm-trace-why');
+  why.setAttribute('aria-hidden', 'true');
   const board = mountBoard(frame.work, { diagram: bound.diagram, interactive: true, keepOrientation: true, label: text('trace.board'), onNode: (id) => step(id) });
 
   const spot = (id, node) => ({ id, el: board.nodeEl(node), external: true });
@@ -66,7 +69,15 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     if (locked) return;
     const here = walks[part].at(-1);
     if (id === here) return frame.announce(text('trace.here', { name: name(here) }));
-    if (!linked(here, id)) return frame.announce(text('trace.cannot', { from: name(here), to: name(id) }));
+    if (!linked(here, id)) {
+      why.textContent = text('trace.cannot', { from: name(here), to: name(id) });
+      list.scrollTop = list.scrollHeight;
+      const node = board.nodeEl(id);
+      node.classList.remove('is-refused');
+      void node.offsetWidth; // restarts the nudge
+      node.classList.add('is-refused');
+      return frame.announce(why.textContent);
+    }
     walks[part].push(id);
     draw();
     frame.announce(text('trace.step', { n: walks[part].length - 1, name: name(id) }));
@@ -106,6 +117,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     if (want && !right) {
       list.append(row(text('trace.rightWalk'), want, (stop, i) => stop.classList.toggle('is-missed', i >= same)));
     }
+    why.textContent = '';
+    if (!want) list.append(why);
     let marks = {};
     if (right) marks = { [want.at(-1)]: 'right' };
     else if (want) {

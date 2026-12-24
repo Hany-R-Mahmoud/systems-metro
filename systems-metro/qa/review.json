@@ -1,0 +1,55 @@
+{
+  "reviewer": "independent reviewer (Sonnet 5.6), a-review",
+  "builder": "builder session",
+  "session": {
+    "id": "41a3a720-3d8c-432b-99c7-daeb3638dc7c",
+    "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc"
+  },
+  "verdicts": [
+    { "id": "R1", "status": "built", "evidence": "qa/review-shots/02-after-start-390.png", "note": "A metro-themed design system of its own (line colours, station signs, board pieces drawn in code) and three kinds of play. The earlier game was not in the permitted materials, so 'built with what it taught' was not compared." },
+    { "id": "R2", "status": "not_assessed", "evidence": "", "note": "Originality against the first-named repository cannot be seen in the game, and the brief bars opening that repository or its site." },
+    { "id": "R3", "status": "broken", "evidence": "qa/review-shots/62-line1-offline-1280.png", "note": "Workshop, Journey and Build Under Load all play, and all 8 stations of line 13 are Build Under Load. But only lines 3, 4, 5, 6, 7 and 9 end with Build Under Load. Lines 1, 2 and 8 end with a Journey and lines 10, 11 and 12 with a Workshop (data/curriculum.json; line 1 seen on screen). data/owner-words.md U4 records the agreed play as 'Build Under Load as each line's last station'. The build follows curriculum.json (R17), so the owner should decide which of the two holds." },
+    { "id": "R4", "status": "built", "evidence": "qa/review-shots/50-cards-lines-1-7-390.png", "note": "Cards read on all 13 lines, at least two per line (also 51-cards-lines-8-13-390.png and the line 4 cards): 3 to 6 points and a diagram. L10-S06 has 3 points plus 3 behind More. A sample, not all 114." },
+    { "id": "R5", "status": "built", "evidence": "qa/review-shots/61-map-1280.png", "note": "13 lines and 114 station rings on the map; Progress counts 'of 114'. Every station opened (about 45 cards, 22 boards) worked. The rest were not opened." },
+    { "id": "R6", "status": "built", "evidence": "qa/review-shots/03-map-390.png", "note": "Recognisably a metro map at both sizes (also 61-map-1280.png)." },
+    { "id": "R7", "status": "built", "evidence": "qa/review-shots/43-line-end-390.png", "note": "Owner pictures are in place (manifest.json: owner files resized). No grey stand-in could be observed because the pictures seen had all arrived. visual-assets-prompt.md was not found in the two folders checked." },
+    { "id": "R8", "status": "not_assessed", "evidence": "", "note": "Requirement about the team that built the game (one Opus, four Opus leads, five workers each). It cannot be seen in the game." },
+    { "id": "R9", "status": "not_assessed", "evidence": "", "note": "Requirement about the four leads working in parallel from the start. It cannot be seen in the game." },
+    { "id": "R10", "status": "not_assessed", "evidence": "", "note": "Requirement about accepting higher token use for speed. Token use cannot be seen in the game." },
+    { "id": "R21", "status": "not_assessed", "evidence": "", "note": "Requirement about the starting number of workers and the dispatcher's token report. It cannot be seen in the game." },
+    { "id": "R11", "status": "built", "evidence": "qa/review-shots/60-title-1280.png", "note": "English only; played at 390x844 (01-title-390.png) and viewed at 1280x800." },
+    { "id": "R12", "status": "built", "evidence": "qa/review-shots/56-offline-board-L09S07-390.png", "note": "No sign-in. Export code, cleared storage, Import, Add restored 10 of 114 stations (52 to 54). With my server stopped, reload and an unopened station's card and board worked; a manifest is linked and a service worker controls the page. The install prompt itself was not run. Fault: station and line pictures not yet viewed are absent offline (39 of the station pictures and 75 art files were cached after a long visit); see 62-line1-offline-1280.png and 63-card-L12S05-1280.png." },
+    { "id": "R13", "status": "built", "evidence": "qa/review-shots/05-card-L04S05-390.png", "note": "The card carries the line band, station ring, station picture, a diagram made of board pieces and Start, so it reads as part of the station. The cards with long points are text-heavy on a phone." },
+    { "id": "R14", "status": "built", "evidence": "qa/review-shots/50-cards-lines-1-7-390.png", "note": "Owner pictures sit in the cards, title and line end; the map and diagram pieces are plain drawn interface." },
+    { "id": "R15", "status": "built", "evidence": "qa/review-shots/65-boards-12-stations-390.png", "note": "Boards played or viewed are place, order, sort, trace, dial, switch and build. L02-S01 (tap GET, POST, PUT, PATCH or DELETE into a numbered box per situation) is close to a worded multiple choice. Card controls seen: Sources, Start, More, Less, all under eight letters. A sample, not all boards." },
+    { "id": "R16", "status": "built", "evidence": "qa/review-shots/01-title-390.png", "note": "English only on every screen seen." },
+    { "id": "R17", "status": "built", "evidence": "qa/review-shots/61-map-1280.png", "note": "Line names, counts and the station names seen match data/curriculum.json, ordered from network to architecture and the interchange." },
+    { "id": "R18", "status": "not_assessed", "evidence": "", "note": "The page exposes the Game-Anything __GA__ API, but no screen can show that the build went through the orchestrator workflow." },
+    { "id": "R19", "status": "built", "evidence": "qa/review-shots/54-import-390.png", "note": "Static pages, local progress, working transfer code, plays offline after one visit. Same offline picture gap as R12." },
+    { "id": "R20", "status": "built", "evidence": "qa/review-shots/01-title-390.png", "note": "Title reads Systems Metro." },
+    { "id": "R22", "status": "not_assessed", "evidence": "", "note": "Whether anything was published, and SEO timing, cannot be seen from a local preview." },
+    { "id": "R23", "status": "built", "evidence": "qa/review-shots/06-board-L04S05-390.png", "note": "Title confirmed; the card is the station's sign (05-card-L04S05-390.png) and Start leads to the board under the same line band. The hand-over motion itself was not recorded or judged." },
+    { "id": "R24", "status": "built", "evidence": "qa/review-shots/14-step2-390.png", "note": "Second steps played on L04-S04, S05, S06 and S08, each an outcome to cause; L04-S05 (B leaves, 15-step2-ruling-390.png) cannot be passed on the oldest-key belief. Replay seen before the ruling on S05, S04 step 2 and S06. It does not advance by itself: each picture needs a 'Next picture' tap or Skip, where design/concept.md says it plays in about 4 seconds. One-step L04 stations 1, 2, 3 and 7 went straight to the ruling with no replay." }
+  ],
+  "tagAudit": [
+    { "rule": "all", "ok": false, "note": "The game tags no action with a rule: __GA__.actionTags returned empty for the actions read. Known limit (docs/verify-limits.md), so K:violate against the misconceptions could not be checked." }
+  ],
+  "accuracy": [
+    { "rule": "K5", "ok": true, "note": "Station L04-S04 rules a copy stale when age is past its lifetime; consistent with the stated rule. The equal-age edge was not exercised." },
+    { "rule": "K6", "ok": true, "note": "Marked simplified with the sampled-LRU boundary; replay matches the rule (read A again, B leaves)." },
+    { "rule": "K10", "ok": false, "note": "On L13-S01 the ruling first says database nodes carry the database read load, then says every copy applies every write. On this station writes are most of the load (800 of 1000), so the first sentence is incomplete here." },
+    { "rule": "K9", "ok": true, "note": "States plainly that writes are left out and is marked simplified." }
+  ],
+  "motionReview": {
+    "status": "not_assessed",
+    "note": "No recordings in the package; only still screenshots were taken."
+  },
+  "observations": [
+    "390x844 rulings: the rule and sources sit in a box about 110 px high, cut mid-line, and the board above is cut off (11-ruling-wrong-390.png, 15-step2-ruling-390.png, 42-ruling-L04S09-390.png, 49-ruling-L13S01-390.png).",
+    "Replay needs a tap per picture; three quick taps moved it only one picture (08-replay-last-390.png).",
+    "Offline after one visit, pictures not yet viewed are missing (62-line1-offline-1280.png, 63-card-L12S05-1280.png).",
+    "L11-S08 at 390x844: the third box is cut off and the 'More below' label lies over the Attack C and Attack D chips (65-boards-12-stations-390.png, fourth picture of the lower row).",
+    "Played: all of line 4 to its end card (43-line-end-390.png), L13-S01, a wrong answer with Retry on L04-S05. 1280x800 covered title, map, one line, one card and one board only; no ruling was viewed at that size."
+  ],
+  "summary": "The game plays well from map to line end, with working transfer code and offline play, and 16 of the 20 judged requirements are built. R3 is broken because six of the twelve lines do not end with Build Under Load, and on a phone the rulings, which carry the learning, are squeezed into a very small scroll box."
+}

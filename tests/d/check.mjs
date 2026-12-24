@@ -134,6 +134,11 @@ function templateOfFamily(family) {
 }
 
 const curriculum = readJson(join(ROOT, 'data/curriculum.json'));
+// stations added after a line's last one (amendment 12)
+for (const line of curriculum?.lines ?? []) {
+  const path = join(ROOT, 'content/lines', line.id, 'added.json');
+  if (existsSync(path)) line.stations.push(...(readJson(path) ?? []));
+}
 const linesDir = join(ROOT, 'content/lines');
 const named = new Map(); // family -> [station file]
 const stationFiles = [];
@@ -146,7 +151,7 @@ for (const lineId of lines) {
   for (const file of list(dir)) {
     if (file === 'titles.json') {
       for (const id of Object.keys(readJson(join(dir, file)) ?? {})) check(stationIds.has(id), `content/lines/${lineId}/titles.json`, `unknown station ${id}`);
-    } else {
+    } else if (file !== 'added.json') {
       check(stationIds.has(file.replace(/\.json$/, '')), `content/lines/${lineId}/${file}`, 'not a station of this line');
     }
   }

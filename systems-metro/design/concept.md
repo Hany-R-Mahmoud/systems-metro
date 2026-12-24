@@ -214,3 +214,7 @@ Changes that would raise the lowest scores:
 5. **Ask for the amendment before the mock-up is promised as buildable (5, 7).** `replay(c)`, the cache slots that open from the card and a replay-finished signal (so the ruling waits) are not in `docs/template-views.md` or amendments 1 to 3. Without them criteria 5 and 7 would not hold in the build.
 
 Verdict: revise
+
+---
+
+2026-12-24, added after approval: amendment 12 (owner decision) made it 120 stations; the text above still says 114.
