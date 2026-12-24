@@ -70,6 +70,7 @@ for (const name of files('knowledge').filter((n) => n.endsWith('.json'))) {
   }
   for (const rule of list(data.rules)) {
     if (!isText(rule?.id)) problem(rel, 'a rule has no id');
+    else if (name === 'gold.json' && rules.get(rule.id)?.rewords) continue; // the line file's wording is the one players read
     else if (rules.has(rule.id)) problem(rel, `rule ${rule.id} is already in ${rules.get(rule.id).file}`);
     else rules.set(rule.id, { ...rule, file: rel });
   }

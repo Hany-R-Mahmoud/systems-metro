@@ -57,11 +57,11 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-1 | CLOSED 2026-12-23: 19 of 19 owner images arrived | root `PROGRESS.md` | - |
 
 ## Prompt findings
-- Gold rules K2, K3, K4 and K6 (originality review of line 4, `docs/reviews/originality-L04.md`): K2 follows its source's read steps, K3 and K4 share seven words in a row with theirs, K6 names Redis though the rule isn't about it. The gold file is copied unchanged, so the wording waits for the package owner.
+- Gold rules K2, K3, K4 and K6 (originality review of line 4, `docs/reviews/originality-L04.md`): K2 follows its source's read steps, K3 and K4 share seven words in a row with theirs, K6 names Redis though the rule isn't about it. The gold file is copied unchanged. Since amendment 10 players read the review's wording from `content/knowledge/L04.json` (`rewords`); the package itself still needs the correction.
 - `curriculum.json` L04-S02 "read path": the gold `cache-aside` cases also hold updates and write-through. Title and goal corrected in `content/lines/L04/titles.json`.
 - K1 to K4 don't say what a write-through read does on a miss. No gold case has one, so the generator leaves it out.
 
 ## Next
 
-- Last piece on `lead/d-content`: `total` in `weight-share-cause` and `least-conn-cause`, `room` (the player's limit) back in `prefetch-window-cause`. Then lead B's checks, the full check, `MERGE READY`, `DONE: D`.
+- Nothing open. The last piece was the wording of K2, K3, K4 and K6 (amendment 10).
 - After `DONE: D`: only what the owner's gate, lead A's phone looks or lead B's turned-phone fix ask of these files.
