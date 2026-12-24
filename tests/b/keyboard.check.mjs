@@ -292,6 +292,8 @@ async function drag() {
   const { context, page } = await open('sort', 'transport-pick', { viewport: { width: 358, height: 620 }, hasTouch: true, isMobile: true });
   const top = () => page.evaluate(() => document.querySelector('.sm-play').scrollTop);
   const card = page.locator('#host [data-ga-action^="item:"]').first();
+  // from the foot of the screen, so that there is something to scroll up to
+  await page.evaluate(() => { const s = document.querySelector('.sm-play'); s.scrollTop = s.scrollHeight; });
   await card.scrollIntoViewIfNeeded();
   const box = await card.boundingBox();
   const touch = await context.newCDPSession(page);

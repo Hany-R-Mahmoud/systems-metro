@@ -120,10 +120,11 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }
     try {
       const seen = await page.evaluate(() => {
         const tray = document.querySelector('.sm-play-tray');
-        const run = document.querySelector('.sm-play-run').getBoundingClientRect();
+        const page = document.querySelector('.sm-play');
         return {
           whole: tray.scrollHeight <= tray.clientHeight + 1,
-          below: [...tray.querySelectorAll('[data-src]')].some((card) => card.getBoundingClientRect().bottom > run.top + 8),
+          // the cards stick above Run: what may be missed is the page under them
+          below: page.scrollTop + page.clientHeight < page.scrollHeight - 16,
           more: Boolean(document.querySelector('.sm-play-run.has-below')),
         };
       });

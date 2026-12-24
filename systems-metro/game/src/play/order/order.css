@@ -98,6 +98,3 @@
 
 /* cards that don't all fit: a swipe on one scrolls their box, and a line says there is more (drag.js) */
 .sm-play.sm-order .has-more::after { content: attr(data-more); position: sticky; bottom: 0; z-index: 1; display: block; flex: none; height: 22px; margin-top: -22px; border-top: 2px solid var(--ink); background: var(--tile); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; pointer-events: none; }
-.sm-play.sm-order .sm-play-run.has-below::before { content: attr(data-more); position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 13px; line-height: 20px; white-space: nowrap; pointer-events: none; }
-/* one "more below" over Run: the shell's shade has no words, so ours stays (hidden, not removed: it is measured) */
-.sm-ui-play-body:has(.sm-order .sm-play-run.has-below) > .sm-ui-play-more { visibility: hidden; }

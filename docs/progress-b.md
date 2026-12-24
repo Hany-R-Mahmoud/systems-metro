@@ -47,7 +47,7 @@
 | w30 the whole replay picture on small phones, checked in the real shell | 1 | 0 |
 | w31 badges never cover a text or an arrow head | 1 | 0 |
 | w32 `total` in `mark` | 1 | 0 |
-| w33 phone check: pick, target and focus in view; `mark` points | 1 (running) | 0 |
+| w33 phone check: pick, target and focus in view; `mark` points | 1 | 1 (by the lead: a step opens on its question; one sign for what is below) |
 | w34 board leftovers, label search | 1 | 0 |
 | w35 `dial`, icons, `place` rules | 1 | 0 |
 | w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
@@ -77,7 +77,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- w32, w34 and w35 are merged; w33 (phone check) is running. For the next MERGE READY: lead A deletes lines 126 to 132 of `styles/ui.css` and `.sm-place .sm-play-tray, ` in line 125 (now in `place/place.css`); lead D adds `"total": { "limit": "$.limit" }` to `weight-share-cause` and `"total": { "limit": "$.budget" }` to `least-conn-cause`, beside `dials`.
+- w32 to w35 are merged; no worker is running. Full rerun on this code, then MERGE READY. For the next MERGE READY: lead A deletes lines 126 to 132 of `styles/ui.css` and `.sm-place .sm-play-tray, ` in line 125 (now in `place/place.css`); lead D adds `"total": { "limit": "$.limit" }` to `weight-share-cause` and `"total": { "limit": "$.budget" }` to `least-conn-cause`, beside `dials`.
 - Lead A's sweep at 360x640: L09-S09's cut zone names are fixed (three lines on a node); L03-S03 step 2 fits at 390x844 (the drawing gives back height down to 120 px) and still scrolls 342 px at 360x640, with the shade. L05-S09 and L13-S04 are lead C's `build` template: its Run ends 16 and 26 px below the board area at 360x640.
 - Full rerun without asking once w33 is merged: one check file and one browser at a time, start each only under a one-minute load of 20; a page-load timeout is rerun alone once. Then MERGE READY.
 - The label search for L02-S06 takes 7 to 15 ms now; the 211 ms did not come back.

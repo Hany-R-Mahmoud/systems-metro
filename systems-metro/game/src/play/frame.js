@@ -219,24 +219,20 @@ export function mountFrame(host, { bound, onRun, onPart }) {
   host.append(root);
 
   // What has the focus, or was just changed by a key, is in sight. A finger is on what it touches: nothing moves then.
-  let byPointer = false;
+  // Nor before the first key: a step opens on its question, not on the control that has the first focus.
+  let byKey = false;
   const tabs = new AbortController();
   const follow = (node) => {
-    if (!byPointer && node?.isConnected && root.contains(node) && !root.classList.contains('is-replay')) bringIntoView(node);
+    if (byKey && node?.isConnected && root.contains(node) && !root.classList.contains('is-replay')) bringIntoView(node);
   };
-  root.addEventListener('pointerdown', () => { byPointer = true; }, true);
+  root.addEventListener('pointerdown', () => { byKey = false; }, true);
   root.addEventListener('keydown', () => {
-    byPointer = false;
+    byKey = true;
     requestAnimationFrame(() => follow(document.activeElement)); // after the control has done its work
   }, true);
   root.addEventListener('focusin', (e) => follow(e.target));
-  // the screen's first focus comes before the styles have loaded: follow it until the player does something
-  let used = false;
-  for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) root.addEventListener(type, () => { used = true; }, { capture: true, passive: true });
-  const early = new ResizeObserver(() => { if (!used) follow(document.activeElement); });
-  for (const node of [root, head, work, trayEl]) early.observe(node);
   // Tab may come in from outside, where no key of ours is heard
-  window.addEventListener('keydown', (e) => { if (e.key === 'Tab') byPointer = false; }, { capture: true, signal: tabs.signal });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Tab') byKey = true; }, { capture: true, signal: tabs.signal });
 
   // A ruling beside or below takes room from the board. It rests at the question when a mark shows under it,
   // else the work area goes to the top. Once per ruling, and never after the player has scrolled.
@@ -406,6 +402,6 @@ export function mountFrame(host, { bound, onRun, onPart }) {
         if (id in expected) toggle.append(markIcon(now[id] === expected[id]));
       }
     },
-    destroy() { player?.stop(); clearTimeout(timer); sized.disconnect(); abort.abort(); tabs.abort(); early.disconnect(); root.remove(); },
+    destroy() { player?.stop(); clearTimeout(timer); sized.disconnect(); abort.abort(); tabs.abort(); root.remove(); },
   };
 }

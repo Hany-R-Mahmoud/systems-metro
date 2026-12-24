@@ -98,7 +98,11 @@ async function keys(page, key) {
     if (at.fault) note(key, `${after} ${at.fault}`);
     return at;
   };
-  let at = await check('start');
+  // a step opens on its question; from the first key on, what has the focus is in sight
+  await frames(page);
+  const opened = await page.evaluate(() => ({ top: document.querySelector('.sm-ui-play-board').scrollTop, ask: window.look(document.querySelector('.sm-ui-play-board .sm-play-head > *')) }));
+  if (opened.top || opened.ask) note(key, `opens ${opened.top} px down: ${opened.ask}`);
+  let at = await focused();
   for (let i = 0; i < 30 && !at.out; i += 1) {
     for (const arrow of ['ArrowRight', 'ArrowLeft']) {
       await page.keyboard.press(arrow);
