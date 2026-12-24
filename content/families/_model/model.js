@@ -357,9 +357,115 @@ function video(S, { edgeSites = 0, shield: shielded, originServers = 0 }) {
   };
 }
 
+function lanes(S, { edgeServers = 0, lanes: perVisitor = 0 }) {
+  const { pagesPerSecond, filesPerPage, holdSeconds, roundTripMs, edge, targets } = S;
+  const openConnections = mul(mul(pagesPerSecond, perVisitor), holdSeconds);
+  const requestsPerSecond = mul(pagesPerSecond, add(filesPerPage, 1));
+  const pageMs = mul(roundTripMs, add(3, ceil(div(filesPerPage, perVisitor))));
+  const cost = total([edgeServers, edge]);
+  return {
+    values: { openConnections, requestsPerSecond, pageMs, cost },
+    checks: [
+      check('requests', mul(edgeServers, edge.capacityRps), '>=', requestsPerSecond, 'K1321'),
+      check('open', mul(edgeServers, edge.connections), '>=', openConnections, 'K1312'),
+      check('page', pageMs, '<=', targets.pageMs, 'K133'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function poll(S, { servers = 0, pollSeconds = 0, pageItems = 0 }) {
+  const { partners, changesPerSecond, baseMs, itemMs, server, targets } = S;
+  const pagesPerPoll = max(1, ceil(div(mul(changesPerSecond, pollSeconds), pageItems)));
+  const requestsPerSecond = div(mul(partners, pagesPerPoll), pollSeconds);
+  const pageMs = add(baseMs, mul(itemMs, pageItems));
+  const cost = total([servers, server]);
+  return {
+    values: { pagesPerPoll, requestsPerSecond, pageMs, cost },
+    checks: [
+      check('capacity', mul(servers, server.capacityRps), '>=', requestsPerSecond, 'K1321'),
+      check('wait', pollSeconds, '<=', targets.waitSeconds, 'K233'),
+      check('page', pageMs, '<=', targets.pageMs, 'K234'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function log(S, { nodes = 0, batch = 0 }) {
+  const { writesPerSecond, roundTripMs, saveMs, node, targets } = S;
+  const majority = num(Math.floor(nodes / 2) + 1);
+  const canLose = sub(nodes, majority);
+  const leaderMessages = mul(div(writesPerSecond, batch), sub(nodes, 1));
+  const fillMs = div(mul(sub(batch, 1), 1000), writesPerSecond);
+  const commitMs = add(add(fillMs, saveMs), nodes > 1 ? roundTripMs : 0);
+  const cost = total([nodes, node]);
+  return {
+    values: { majority, canLose, leaderMessages, commitMs, cost },
+    checks: [
+      check('survives', canLose, '>=', targets.lostNodes, 'K817'),
+      check('leader', leaderMessages, '<=', node.messagesPerSecond, 'K831'),
+      check('commit', commitMs, '<=', targets.commitMs, 'K832'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function traces(S, { sharePercent = 0, collectors = 0, storeNodes = 0 }) {
+  const { requestsPerSecond: rps, traceKB, daysKept, rarePerDay, collector, store, targets } = S;
+  const keptPerSecond = div(mul(rps, sharePercent), 100);
+  const storedGB = div(mul(mul(mul(keptPerSecond, 86400), daysKept), traceKB), 1000000);
+  const rareKept = div(mul(rarePerDay, sharePercent), 100);
+  const cost = total([collectors, collector], [storeNodes, store]);
+  return {
+    values: { keptPerSecond, storedGB, rareKept, cost },
+    checks: [
+      check('collect', mul(collectors, collector.tracesPerSecond), '>=', keptPerSecond, 'K1321'),
+      check('store', mul(storeNodes, store.gigabytes), '>=', storedGB, 'K1026'),
+      check('rare', rareKept, '>=', targets.rareKept, 'K1030'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function signin(S, { servers = 0, rounds = 0, tokenMinutes = 0 }) {
+  const { loginsPerSecond, activeUsers, hashMs, refreshMs, server, targets } = S;
+  const signInMs = div(mul(hashMs, rounds), 100);
+  const refreshesPerSecond = div(activeUsers, mul(tokenMinutes, 60));
+  const workMs = add(mul(loginsPerSecond, signInMs), mul(refreshesPerSecond, refreshMs));
+  const cost = total([servers, server]);
+  return {
+    values: { signInMs, refreshesPerSecond, workMs, cost },
+    checks: [
+      check('work', mul(servers, server.workMs), '>=', workMs, 'K1134'),
+      check('guess', rounds, '>=', targets.rounds, 'K1107'),
+      check('signIn', signInMs, '<=', targets.signInMs, 'K1107'),
+      check('stolen', tokenMinutes, '<=', targets.tokenMinutes, 'K1135'),
+      budget(cost, targets),
+    ],
+  };
+}
+
+function calls(S, { waits = 0, servers = 0, workers = 0 }) {
+  const { ordersPerSecond, ownMs, callMs, sendMs, server, worker, targets } = S;
+  const queued = sub(S.calls, waits);
+  const replyMs = add(ownMs, add(mul(waits, callMs), mul(queued, sendMs)));
+  const inProgress = div(mul(ordersPerSecond, replyMs), 1000);
+  const queuedPerSecond = mul(ordersPerSecond, queued);
+  const cost = total([servers, server], [workers, worker]);
+  return {
+    values: { queued, replyMs, inProgress, queuedPerSecond, cost },
+    checks: [
+      check('places', mul(servers, server.places), '>=', inProgress, 'K1233'),
+      check('workers', mul(workers, worker.callsPerSecond), '>=', queuedPerSecond, 'K1321'),
+      check('reply', replyMs, '<=', targets.replyMs, 'K1211'),
+      budget(cost, targets),
+    ],
+  };
+}
+
 // One entry per scenario.model: (scenario, build) => { values, checks }, all numbers still exact
 // (except the string "never" for a backlog that never drains).
-const KINDS = { base, fleet, pool, shards, burst, zones, shortener, limiter, feed, chat, notify, files, complete, video };
+const KINDS = { base, fleet, pool, shards, burst, zones, shortener, limiter, feed, chat, notify, files, complete, video, lanes, poll, log, traces, signin, calls };
 
 const kindOf = (c) => c.scenario.model ?? 'base';
 
@@ -422,7 +528,8 @@ function walk(c, ranges, dear, take) {
     for (const value of values) {
       build[field] = value;
       const result = run(c, build);
-      // Cost never falls as a part grows (unit costs are 0 or more), so higher values cost too much too.
+      // Cost never falls as a field grows (unit costs are 0 or more; a field without a part keeps cost flat),
+      // so higher values cost too much too.
       if (dear(result)) break;
       if (at + 1 < fields.length ? search(at + 1) : take(build, result)) return true;
     }
