@@ -42,12 +42,17 @@ addStrings({
   'note.extra.many': 'You picked {n} that do not belong',
   'note.both.one': 'You missed {missed} and picked {n} that does not belong',
   'note.both.many': 'You missed {missed} and picked {n} that do not belong',
-  'note.few.one': 'You picked {n} too few',
-  'note.few.many': 'You picked {n} too few',
-  'note.over.one': 'You picked {n} too many',
-  'note.over.many': 'You picked {n} too many',
-  'note.fewover.one': 'You picked {missed} too few and {n} too many',
-  'note.fewover.many': 'You picked {missed} too few and {n} too many',
+  // where a card may be picked more than once: it belongs, but its count is off
+  'note.picked': 'You picked {list}',
+  'note.missedpicked': 'You missed {missed} and picked {list}',
+  'note.missedmore': 'You missed {missed}, and picked {list}',
+  'note.and': '{list} and {last}',
+  'note.stray.one': '{n} that does not belong',
+  'note.stray.many': '{n} that do not belong',
+  'note.often.one': '{n} card too often',
+  'note.often.many': '{n} cards too often',
+  'note.seldom.one': '{n} card not often enough',
+  'note.seldom.many': '{n} cards not often enough',
   'note.line.one': '{n} line',
   'note.line.many': '{n} lines',
   'note.undrawn': 'You missed {lines}',
@@ -90,7 +95,7 @@ function compare(template, view, answer, expected) {
   const given = wrapped(view) ? answer?.parts : [answer];
   if (!Array.isArray(given) || given.length !== want.length) return null;
   if (view.flags.some((f) => typeof answer.flags?.[f.id] !== 'boolean')) return null;
-  const sum = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, out: false, short: 0, long: 0, placed: 0, off: 0 };
+  const sum = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, out: false, often: 0, seldom: 0, stray: 0, unseen: 0, short: 0, long: 0, placed: 0, off: 0 };
   sum.switches = view.flags.filter((f) => answer.flags[f.id] !== expected.flags[f.id]).length;
   for (const [i, entry] of want.entries()) {
     const right = entry?.list ?? entry;
@@ -134,6 +139,17 @@ function compare(template, view, answer, expected) {
       }
       sum.loose += Math.max(missed, extra);
     }
+    if (template === 'mark' && (view.parts?.[i]?.repeat ?? view.repeat)) {
+      const [picked, due] = [mine.map(spell), right.map(spell)];
+      const times = (list, x) => list.filter((y) => y === x).length;
+      for (const x of new Set([...picked, ...due])) {
+        const [n, m] = [times(picked, x), times(due, x)];
+        if (!m) sum.stray += n;
+        else if (!n) sum.unseen += m;
+        else if (n > m) sum.often += 1;
+        else if (n < m) sum.seldom += 1;
+      }
+    }
     sum.missed += missed;
     sum.extra += extra;
     sum.moved ||= misplaced > 0 && missed + extra === 0;
@@ -150,6 +166,14 @@ function picks({ missed, extra }, [first, second, both]) {
   if (missed && extra) return many(both, extra, { missed });
   if (missed) return many(first, missed);
   return extra ? many(second, extra) : null;
+}
+
+// "You missed 1 and picked 1 card too often"
+function counts({ unseen, stray, often, seldom }) {
+  const list = [['note.stray', stray], ['note.often', often], ['note.seldom', seldom]].filter(([, n]) => n).map(([key, n]) => many(key, n));
+  const last = list.pop();
+  const vars = { missed: unseen, list: list.length ? text('note.and', { list: list.join(', '), last }) : last };
+  return text(!unseen ? 'note.picked' : list.length ? 'note.missedmore' : 'note.missedpicked', vars);
 }
 
 function lines({ missed, extra }) {
@@ -191,11 +215,9 @@ function sentence(template, view, answer, best, accepted) {
     case 'sort': return of(best.out ? 'note.out' : 'note.sort');
     case 'place': return of(best.out ? 'note.places' : 'note.place');
     case 'connect': return lines(best);
-    case 'mark': {
-      const repeat = (view.parts ?? [view]).some((p) => p.repeat ?? view.repeat);
-      const keys = repeat ? ['note.few', 'note.over', 'note.fewover'] : ['note.missed', 'note.extra', 'note.both'];
-      return picks(best, keys) ?? (best.moved ? text('note.moved') : null);
-    }
+    case 'mark':
+      if (best.often || best.seldom) return counts(best);
+      return picks(best, ['note.missed', 'note.extra', 'note.both']) ?? (best.moved ? text('note.moved') : null);
     default: { // order, trace
       if (!wrong) return picks(best, ['note.missed', 'note.extra', 'note.both']);
       if (best.short || best.long) return lengths(template, view, best);
