@@ -8,7 +8,7 @@ All 114 stations. For each one: the rules listed on every written case that can 
 
 ## Result
 
-71 of 114 before the fix: 8 on line 1 and 63 on lines 2 to 13. Line 1 is fixed. The 63 below are known and not changed.
+71 of 114 before the fix: 8 on line 1 and 63 on lines 2 to 13. Line 1 was fixed first. Of the 63 below, 59 are now fixed and 4 are left (see "Lines 2 to 13").
 
 | Line | Number | Stations |
 |---|---|---|
@@ -37,3 +37,11 @@ Points shown before "More", measured in the running game on all nine cards:
 |---|---|---|
 | 390×844 | all nine | none |
 | 360×640 | S01, S02, S03 | S04 to S09 (S04 to S09 also showed two before this change) |
+
+## Lines 2 to 13
+
+59 stations fixed: every step 1 rule the card covers is stated within the first three points. On 2 of them (`L03-S03`, `L06-S01`) it is within the first two; the others have three separate rules or need the opening point to say what the thing is for.
+
+Four left as they were: `L03-S09`, `L07-S09`, `L09-S09`, `L13-S02`. Their only late rule is the pass line or the cost, and the build board shows every target and the cost of every part.
+
+Only card points changed: reordered, merged, split or shortened. Workers proposed the cards; lead D rewrote most of them in fuller sentences. Second readers saw the proposals of groups A (lines 2, 3) and E (lines 12, 13) and their faults were corrected; the final wording had no second reader (owner instruction: build first). The points shown on a phone were measured for an earlier wording of lines 3, 4, 5 and 12: at 390x844 three or more on every changed card but `L05-S04` (two, shortened since); at 360x640 two on most.

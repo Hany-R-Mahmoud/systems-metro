@@ -3,9 +3,10 @@
   "card": {
     "points": [
       "A feed must show each reader the new posts of everyone they follow, quickly and at a price you can pay.",
-      "Copying a post on write makes reads cheap, but one post costs one write for every follower.",
+      "Copying a post on write makes reads cheap, but costs one write for every follower. The workers must cover all those copies.",
       "Merging a star's posts at read time saves those writes, but each read fetches more lists and takes longer.",
-      "The workers must cover all the copies, the feed store all reads and writes, and every target must hold.",
+      "The feed store must cover all reads and writes.",
+      "A design passes only if every target holds.",
       "This simplified model uses steady averages and leaves out sudden bursts, ranking and readers who never log in."
     ],
     "diagram": {

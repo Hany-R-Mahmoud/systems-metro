@@ -2,11 +2,11 @@
  "id": "L02-S01",
  "card": {
   "points": [
-   "An API lets a program act on things by name: the path says which thing, the method says what to do with it.",
-   "GET reads the thing at the path and DELETE removes it. The path needs no action word.",
+   "An API lets a program act on things: the path names the thing, the method says what to do. GET reads the thing, DELETE removes it.",
    "POST hands data to the target to handle. To add an item when the server is to pick the address, POST to the collection.",
-   "PUT stores what you send at the exact address you name, replacing whatever was there.",
-   "PATCH sends changes to an item that already exists. In this game, what you leave out stays as it was."
+   "PUT stores your data at the exact address you name, replacing what is there. PATCH sends changes to an existing item.",
+   "The path needs no action word: the method already says what to do.",
+   "In this game, what a PATCH leaves out stays as it was."
   ],
   "diagram": {
    "nodes": [
