@@ -91,38 +91,26 @@ test('reports each problem as file: problem and writes nothing', () => {
   }
 });
 
-test('added-stations.json: a listed station joins its line once it has content, an unlisted one fails', () => {
+test('added.json puts stations after the last one of a line', () => {
   const content = join(temp, 'added');
   cpSync(fixtures, content, { recursive: true });
-  const plain = join(temp, 'added-plain');
-  assert.equal(build(fixtures, plain).status, 0);
-  const list = join(content, 'added-stations.json');
-  const entry = { id: 'L04-S10', after: 'L04-S09', play: 'journey' };
+  mkdirSync(join(content, 'lines/L10'), { recursive: true });
+  const added = join(content, 'lines/L10/added.json');
+  const next = { id: 'L10-S09', title: 'One more', play: 'rush-hour', goal: 'Try it.' };
+  writeFileSync(added, JSON.stringify([next]));
   const out = join(temp, 'added-out');
-  for (const stations of [[], [entry]]) {
-    writeFileSync(list, JSON.stringify(stations));
-    assert.equal(build(content, out).status, 0);
-    assert.deepEqual(snapshot(out), snapshot(plain));
-  }
-  const file = (id) => join(content, `lines/L04/${id}.json`);
-  const stub = JSON.parse(readFileSync(file('L04-S05'), 'utf8'));
-  writeFileSync(file('L04-S10'), JSON.stringify({ ...stub, id: 'L04-S10' }));
-  const untitled = build(content, out);
-  assert.equal(untitled.status, 1);
-  assert.match(untitled.stderr, /"L04-S10" needs a title and a goal/);
-  edit(join(content, 'lines/L04/titles.json'), (t) => { t['L04-S10'] = { title: 'One more', goal: 'Try it.' }; });
   const run = build(content, out);
   assert.equal(run.status, 0, run.stderr);
-  const { curriculum, stations } = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
-  assert.deepEqual(curriculum.lines.find((l) => l.id === 'L04').stations.at(-1), { id: 'L04-S10', title: 'One more', play: 'journey', goal: 'Try it.' });
+  const { curriculum } = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
+  assert.deepEqual(curriculum.lines.find((l) => l.id === 'L10').stations.at(-1), next);
   assert.equal(curriculum.stationCount, 115);
-  assert.ok(stations['L04-S10']);
-  writeFileSync(file('L04-S11'), JSON.stringify({ ...stub, id: 'L04-S11' }));
-  const typo = build(content, out);
-  assert.equal(typo.status, 1);
-  assert.match(typo.stderr, /station "L04-S11" is not in the curriculum/);
-  writeFileSync(list, JSON.stringify([{ ...entry, id: 'L04-S12' }]));
-  assert.match(build(content, out).stderr, /"L04-S12" does not follow "L04-S09"/);
+  assert.equal(existsSync(join(out, 'lines/L10')), false);
+  for (const [change, text] of [[{ id: 'L10-S10' }, 'must be "L10-S09"'], [{ title: '' }, 'needs a title'], [{ play: 'quiz' }, 'play "quiz"']]) {
+    writeFileSync(added, JSON.stringify([{ ...next, ...change }]));
+    const bad = build(content, join(temp, 'added-bad'));
+    assert.equal(bad.status, 1);
+    assert.ok(bad.stderr.includes(text), bad.stderr);
+  }
 });
 
 test('the gold rules and gold cases build and load', async () => {

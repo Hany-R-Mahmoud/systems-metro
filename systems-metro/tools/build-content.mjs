@@ -54,25 +54,21 @@ function readJson(rel) {
 }
 
 const curriculum = JSON.parse(readFileSync(join(ROOT, 'data/curriculum.json'), 'utf8'));
-const stationInfo = new Map(curriculum.lines.flatMap((l) => l.stations.map((s) => [s.id, { station: s, line: l.id }])));
-
-// added-stations.json: stations after a line's last one, [{ "id", "after", "play" }] (amendment 12). Title and goal come
-// from titles.json. One without a station file yet stays out of the game, and is known here.
-const ADDED = 'added-stations.json';
-if (existsSync(join(contentDir, ADDED))) {
-  for (const { id, after, play } of parse(ADDED, readFileSync(join(contentDir, ADDED)), Array.isArray) ?? []) {
-    const line = curriculum.lines.find((l) => l.id === stationInfo.get(after)?.line);
-    const next = line && `${line.id}-S${String([...stationInfo.values()].filter((s) => s.line === line.id).length + 1).padStart(2, '0')}`;
-    if (!line || id !== next) problem(ADDED, `station "${id}" does not follow "${after}"`);
-    else if (!Object.hasOwn(curriculum.play, play)) problem(ADDED, `station "${id}" has play "${play}"`);
-    else {
-      const station = { id, title: '', play, goal: '' };
-      stationInfo.set(id, { station, line: line.id, added: true });
-      if (existsSync(join(contentDir, `lines/${line.id}/${id}.json`))) line.stations.push(station);
-    }
+// lines/<line>/added.json: stations after the curriculum's last one, [{ "id", "title", "play", "goal" }] (amendment 12).
+for (const line of curriculum.lines) {
+  const rel = `lines/${line.id}/added.json`;
+  if (!existsSync(join(contentDir, rel))) continue;
+  const added = parse(rel, readFileSync(join(contentDir, rel)), Array.isArray);
+  for (const station of added ?? []) {
+    const id = `${line.id}-S${String(line.stations.length + 1).padStart(2, '0')}`;
+    if (station?.id !== id) problem(rel, `the next station must be "${id}", not "${station?.id}"`);
+    else if (!isText(station.title) || !isText(station.goal)) problem(rel, `station "${id}" needs a title and a goal`);
+    else if (!Object.hasOwn(curriculum.play, station.play)) problem(rel, `station "${id}" has play "${station.play}"`);
+    else line.stations.push({ id, title: station.title, play: station.play, goal: station.goal });
   }
 }
 curriculum.stationCount = curriculum.lines.reduce((n, l) => n + l.stations.length, 0);
+const stationInfo = new Map(curriculum.lines.flatMap((l) => l.stations.map((s) => [s.id, { station: s, line: l.id }])));
 
 // Rules and sources. All files are read first: a rule may use a source named in another file.
 const rules = new Map();
@@ -192,6 +188,7 @@ function mergeTitles(line) {
 const stations = {}; // station id -> its steps, so the map needs no station files
 for (const line of folders('lines')) {
   for (const name of files(`lines/${line}`).filter((n) => n.endsWith('.json'))) {
+    if (name === 'added.json') continue;
     if (name === 'titles.json') {
       mergeTitles(line);
       continue;
@@ -224,13 +221,9 @@ for (const line of folders('lines')) {
   }
 }
 
-const found = Object.keys(stations);
-for (const id of found) {
-  const info = stationInfo.get(id);
-  if (info?.added && !(info.station.title && info.station.goal)) problem(`lines/${info.line}/titles.json`, `station "${id}" needs a title and a goal`);
-}
+const found = Object.keys(stations).length;
 const missing = stationInfo.size - Object.keys(stations).filter((id) => stationInfo.has(id)).length;
-console.log(`${found.length} stations, ${Object.keys(families).length} families, ${rules.size} rules; ${missing} stations have no content yet`);
+console.log(`${found} stations, ${Object.keys(families).length} families, ${rules.size} rules; ${missing} stations have no content yet`);
 if (args.strict && missing) problem('lines', `${missing} stations have no content`);
 if (problems.length) {
   console.error(problems.join('\n'));
