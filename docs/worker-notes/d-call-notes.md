@@ -34,3 +34,9 @@ The length and the mistakes are said apart, over all parts together:
 - several parts: "Your routes are ..." (trace), "Your lists are ..." (order); one part short and another too long: "Your lists are 1 step short and 2 steps too long.", nothing more.
 - "out of place", not "wrong": one skipped stop shifts all that follow, and those stops do belong.
 This replaces "N of M places are wrong." and "N of M stops are wrong." for a different length. Same length keeps its sentence. Limit in the test: 100 characters, longest seen 98 (`id-token-walk`, two switches).
+
+## Later change: a card that may be picked twice (`lru-evict`, L04-S05 step 1)
+The plain `mark` sentences, unless the count of a card that belongs is off:
+- "You picked 1 card too often." / "You picked 1 card not often enough."
+- with other mistakes: "You missed 1 and picked 1 card too often." / "You missed 1, and picked 1 that does not belong and 1 card too often."
+"You picked 1 too few and 1 too many." is gone.
