@@ -38,3 +38,16 @@ No template or check change was needed: board names are `node:<id>`, the same as
 - `build.css`: `.bul-revealed .bul-meter` sets `padding-block: 0`, so at 1280x800 the readout rows drop
   from about 27 px to 18 px on Run. Older than lead B's update.
 - After a ruling on a phone, the smaller `L04-S09` diagram has no "request" link name.
+
+## Run in view on a 360x640 phone
+- The joined game leaves the template 328x512 there (56 px header, then the station sign and padding).
+- 14 stations have a `build` step. Run was cut off on two (`L05-S09` 16 px, `L13-S04` 26 px),
+  first case and seeds 1 and 2 alike. After the change all 14 have the whole Run and 5 px under it.
+- `build.css`: a `(max-width: 350px) and (max-height: 560px)` container query tightens gaps and
+  paddings, takes Run from 48 to 44 px and the diagram's minimum from 170 to 160 px.
+- The check has 328x512 (no template padding, Run hidden once ruled, as `ui.css` does) and wants
+  Run whole in view before Run. On the old CSS that size gave 33 distinct faults.
+- Now: 328, 358, 390 and 1280 each 0 faults. Boxes at 390x844 and 1280x800 are identical for five
+  families, before and after Run.
+- After a ruling at 360x640 the board area scrolls (about 230 to 250 px), as before by design;
+  ruling, Retry and Next are whole in view.
