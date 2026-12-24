@@ -12,8 +12,9 @@ Write ONE script per point that drives a fresh browser session and saves its sti
 3. Focus: after a wrong ruling press "See it again" at 390x844 with the keyboard. When the ruling shrinks to its title and when it comes back, focus is on something visible, never on the page body. Fix it if not.
 4. L09-S05 step 3 at 390x844, wrong: two long sentences in the ruling. Both readable, with the shade when there is more; fix only if one can't be reached.
 5. Read the two "Lead A" tables in `docs/worker-notes/c-cause-play.md`. For each row look once at its station on this build and answer solved or not (one script over the list, 390x844, wrong ruling and before Run). Change nothing for these.
-Stills to `production/evidence/greybox/`, numbers from 140 on. Fix only points 3 and 4; the rest in a table with whose file.
-Done when: an answer for 1 to 5, `node --check` on changed files, `node --test tests/a/*.test.mjs` passes.
+6. A turned phone at 667x375 and 740x360: a wrong ruling on L04-S05 step 1 and on one `place` station: the ruling and Retry on the screen (rule in `ui.css`, 600 to 899 wide and at most 500 high). Fix if not.
+Stills to `production/evidence/greybox/`, numbers from 140 on. Fix only points 3, 4 and 6; the rest in a table with whose file.
+Done when: an answer for 1 to 6, `node --check` on changed files, `node --test tests/a/*.test.mjs` passes.
 
 Your setup: worktree `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/systems-metro/.worktrees/a-shell-core`, branch `a/core`. Dev port 4315. Work only in that folder. Never touch the `main` checkout two levels up, or another worktree.
 Rules: no git commands that change anything; no sub-agents; no test suites, journeys or production builds (test once). No `npm` or `npx` command that could fetch a package. Run `node --check` on each JavaScript file you changed and `node --test` on your own test files only, printing the last 20 lines. Read files with Read and search with Grep or `rg`; one simple command at a time, absolute paths, no `cd … &&`, loops or `$(…)`.
