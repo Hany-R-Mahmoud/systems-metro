@@ -325,7 +325,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     replay(frames) {
       lock();
       const inSlots = Object.fromEntries(slots.map((id) => [id, tiles.get(placed[id]) ?? null]));
-      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { slots: inSlots } });
+      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { slots: inSlots, keep: board.arrangement() } });
     },
     reveal(expected, result) {
       if (expected === undefined) { lock(); frame.judged(result); return; }

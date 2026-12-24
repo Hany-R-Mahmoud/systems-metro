@@ -280,7 +280,7 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       for (const n of root.querySelectorAll('*')) if (n.scrollTop) at.push([n, n.scrollTop]);
       const room = root.style.paddingBottom;
       root.style.paddingBottom = '';
-      show(again).done.then(({ ended }) => {
+      show(again, true).done.then(({ ended }) => {
         if (!ended) return;
         root.style.paddingBottom = room;
         for (const [n, top] of at) n.scrollTop = top;
@@ -368,8 +368,8 @@ export function mountFrame(host, { bound, onRun, onPart }) {
       head.querySelector('.sm-play-after')?.remove();
       if (!frames || (Array.isArray(frames) && !frames.length)) return Promise.resolve({ ended: true, skipped: false });
       const checked = checkFrames(frames, { bound, name });
-      const show = (after) => (player = playReplay({
-        root, bound, frames: checked, called, chosen, board, light, announce, after,
+      const show = (after, again) => (player = playReplay({
+        root, bound, frames: checked, called, chosen, board, light, announce, after, again,
         placeName: (at) => stripItems[bound.replay?.strip ?? 0]?.[at]?.firstChild?.textContent ?? '',
       }));
       // not said again: the live region already read the last note

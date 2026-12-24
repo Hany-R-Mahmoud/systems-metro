@@ -155,7 +155,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     },
     submit,
     lock,
-    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}` }),
+    replay: (frames) => frame.replay(frames, { name: `${family.family}, case ${c.id}`, board: { keep: board.arrangement() } }),
     reveal(expected, result) {
       if (expected === undefined) { lock(); frame.judged(result); return; }
       const key = plain(expected);

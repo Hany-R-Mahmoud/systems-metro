@@ -467,7 +467,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       lock();
       // entries the player added to a strip are not a call on what leaves
       const added = bound.strips?.some((s) => s.items.some((x) => x.entry !== undefined));
-      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, called: added ? undefined : picks[parts.findIndex((p) => p.ordered)] });
+      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, called: added ? undefined : picks[parts.findIndex((p) => p.ordered)], board: { keep: board?.arrangement() } });
     },
     reveal(expected, result) {
       if (expected === undefined) {

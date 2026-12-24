@@ -11,6 +11,7 @@ addStrings({
   'replay.said': '{count}. {note}',
   'replay.skip': 'Skip',
   'replay.next': 'Next',
+  'replay.back': 'Back to the answer',
   'replay.shelf': 'Held',
   'replay.left': 'Taken out',
   'replay.end': '{label} at the end: {items}. {note}',
@@ -107,12 +108,14 @@ const make = (tag, className, content) => {
 };
 
 /**
- * @param {{ root: HTMLElement, bound: object, frames: object[], called?: string[], chosen?: string, board?: { links?: string[][], slots?: object },
- *   light: (at: number | null) => void, placeName: (at: number) => string, announce: (message: string) => void, after: HTMLElement }} options
- *   `frames` already checked; `after` takes the focus when the replay held it.
+ * @param {{ root: HTMLElement, bound: object, frames: object[], called?: string[], chosen?: string, board?: { links?: string[][], slots?: object, keep?: object },
+ *   light: (at: number | null) => void, placeName: (at: number) => string, announce: (message: string) => void, after: HTMLElement, again?: boolean }} options
+ *   `frames` already checked; `after` takes the focus when the replay held it; `again` marks a later showing, under the ruling.
  * @returns {{ done: Promise<{ ended: boolean, skipped: boolean }>, stop: () => void }}
  */
-export function playReplay({ root, bound, frames, called, chosen, board, light, placeName, announce, after }) {
+export function playReplay({ root, bound, frames, called, chosen, board, light, placeName, announce, after, again }) {
+  // under the ruling its own Next is on screen too, so a later showing has another word and action
+  const last = again ? 'replay.back' : 'replay.next';
   const view = bound.replay ?? {};
   const label = view.label ?? text('replay.shelf');
   const out = view.out ?? text('replay.left');
@@ -146,7 +149,11 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   root.classList.add('is-replay');
   box.classList.toggle('is-still', still);
   // on a short phone the screen scrolls: bring the stage, the note and the controls into sight
-  const show = () => box.scrollIntoView({ block: 'end' });
+  const show = () => {
+    box.scrollIntoView({ block: 'end' });
+    // the shell's "more below" shade is set on scroll; nothing may need to scroll, and an old one would lie over the buttons
+    box.dispatchEvent(new Event('scroll', { bubbles: true }));
+  };
 
   let timer = 0;
   let mine = null; // the replay's own board
@@ -204,7 +211,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     scroll.append(table);
     stage.append(scroll);
     line.remove();
-    control('replay.next', 'is-main', () => end(false)).focus();
+    control(last, 'is-main', () => end(false)).focus();
     show();
     return handle;
   }
@@ -273,7 +280,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
   if (frames.some((f) => f.board)) {
     const holder = make('div', 'sm-replay-board');
     stage.append(holder);
-    mine = mountBoard(holder, { diagram: bound.diagram, interactive: [], slots: board?.slots, arrows: board?.arrows, keepOrientation: true, label });
+    mine = mountBoard(holder, { diagram: bound.diagram, interactive: [], slots: board?.slots, arrows: board?.arrows, keepOrientation: true, label, keep: board?.keep });
     if (board?.links?.length) mine.setState({ links: board.links });
   }
 
@@ -340,11 +347,11 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     show();
   }
 
-  // on the last picture "Next picture" turns into "Next", and Skip goes but keeps its room
+  // on the last picture "Next picture" turns into the closing button, and Skip goes but keeps its room
   function rest() {
     const focused = box.contains(document.activeElement) || (hadFocus && document.activeElement === document.body);
-    step.textContent = text('replay.next');
-    step.dataset.gaAction = 'next';
+    step.textContent = text(last);
+    step.dataset.gaAction = last.slice('replay.'.length);
     delete skip.dataset.gaAction;
     skip.style.visibility = 'hidden';
     if (focused) step.focus();

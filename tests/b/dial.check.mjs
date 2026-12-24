@@ -250,35 +250,41 @@ test('phone: seven digits fit, and a bad view throws with its place', async () =
 const WITH_DIAGRAM = ['ring-place-cause', 'quorum-pick-cause', 'stampede-guard-cause', 'shard-place-cause', 'bucket-gate-cause', 'weight-share-cause', 'quorum-size-cause'];
 
 /** The board's box, and each node's column and row by rank. */
-const picture = (page) => page.evaluate(() => {
-  const board = document.querySelector('.sm-dial-board .sm-board');
+const picture = (page, holder = '.sm-dial-board') => page.evaluate((at) => {
+  const board = document.querySelector(`${at} .sm-board`);
   const nodes = [...board.querySelectorAll('.sm-board-node')].map((n) => {
     const r = n.getBoundingClientRect();
-    return { name: n.textContent.trim(), x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    return { name: n.dataset.id, x: r.x + r.width / 2, y: r.y + r.height / 2 };
   });
   const rank = (node, k) => new Set(nodes.filter((n) => n[k] < node[k] - 12).map((n) => Math.round(n[k] / 12))).size;
   const box = board.getBoundingClientRect();
   return { box: [Math.round(box.width), Math.round(box.height)], cells: nodes.map((n) => `${n.name} ${rank(n, 'x')},${rank(n, 'y')}`) };
-});
+}, holder);
 
-test('real shell: a diagram keeps its cells from the start through the ruling', async () => {
+test('real shell: a diagram keeps its cells from the start through the replay to the ruling', async () => {
   const { stations } = await json('../../systems-metro/game/content/index.json');
   const steps = Object.entries(stations).flatMap(([id, station]) => (station.steps ?? station)
     .flatMap((s, i) => (WITH_DIAGRAM.includes(s.family) ? [`${id}/${i + 1}`] : [])));
   assert.equal(steps.length, WITH_DIAGRAM.length);
   const server = await startServer();
   const browser = await chromium.launch();
+  const replayed = []; // where the replay draws other cells
   try {
     for (const [width, height] of [[390, 844], [358, 620], [1280, 800]]) {
       for (const step of steps) {
         const at = `${step} ${width}x${height}`;
-        const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+        const page = await browser.newPage({ viewport: { width, height } });
         await page.goto(`${server.url}/systems-metro/game/index.html?hook=1&seed=1#/${step}`);
         await page.locator('.sm-dial-board .sm-board-node').first().waitFor();
         await page.waitForTimeout(300);
         const start = await picture(page);
         await page.locator('.sm-play-run').click();
-        await page.locator('[data-ga-action="next"]').click();
+        await page.locator('.sm-replay-board .sm-board-node').first().waitFor();
+        await page.waitForTimeout(300);
+        const replay = await picture(page, '.sm-replay-board');
+        // a box of 358x620 has no room for every arrangement
+        if (height > 620 && `${replay.cells}` !== `${start.cells}`) replayed.push(`${at}: ${start.cells.join(' | ')} -> ${replay.cells.join(' | ')} in ${replay.box}`);
+        await page.locator('[data-ga-action="skip"]').click();
         await page.locator('.sm-ui-play.is-ruled').waitFor();
         await page.waitForTimeout(500);
         const ruled = await picture(page);
@@ -293,6 +299,7 @@ test('real shell: a diagram keeps its cells from the start through the ruling', 
         await page.close();
       }
     }
+    assert.deepEqual(replayed, []);
   } finally {
     await browser.close();
     await server.close();
