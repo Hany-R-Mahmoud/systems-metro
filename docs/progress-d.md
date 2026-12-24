@@ -59,6 +59,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
-- All on `lead/d-content`, on top of `main` `1ccde89`, not yet fully checked: the call-step notes of amendment 8 (`0a06bd2`), lead A's three small fixes (`2120e45`), lead B's three frame changes (`room` in `prefetch-window-cause`, `out` in `page-next-cause`, D joining the ring in `ring-place-cause`).
-- When the dispatcher gives the machine, one after another: `tests/d/check.mjs --line` 01, 02, 03, 05 to 10, 13; `tests/b/` `connect`, `dial`, `mark`, `place`, `families`; `tests/c/check_handover.mjs`; then `.logs/full.sh`; then one MERGE READY with the 7 sentences and the extra wordings (`docs/worker-notes/d-call-notes.md`).
-- After it: `total` in the `mark` view for `offset-resume-cause` (remove both `max`, add `'total': '$.limits.saves'`) once lead B's change is merged, then `DONE: D`.
+- On `lead/d-content`, one merge: the call-step notes of amendment 8, lead A's three small fixes, `total` in `offset-resume-cause`, `out` in `page-next-cause`, D joining the ring in `ring-place-cause`.
+- Left out on purpose: `room` (the player's limit) in `prefetch-window-cause`. With 4 or 5 slots the shelf uses big letters and "M10" no longer fits (10 faults in `tests/b/families.check.mjs`, cases 03 and 05; 0 without `room`). It needs a layout fix by lead B; the two lines are ready.
+- Later, after lead B's next merge: `total` with `limit` in `weight-share-cause` (`$.limit`) and `least-conn-cause` (`$.budget`), and `room` if the shelf is fixed. Then `DONE: D`.

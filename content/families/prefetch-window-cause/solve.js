@@ -77,11 +77,11 @@ export const accepts = (c) => solve(c).accepts;
 
 export function replay(c, answer) {
   const limit = Math.min(Math.max(Math.trunc(answer?.limit) || 1, 1), c.limits.max);
-  return run(c, limit).steps.map(({ holds, worked, at, used, idle }, i) => {
+  return run(c, limit).steps.map(({ holds, worked, at, used, idle }) => {
     let note = worked ? `M${worked} done: buffer at ${used} MB` : `First push: buffer at ${used} MB`;
     if (used > c.goal.room) note = `Overflow: ${used} MB in room for ${c.goal.room} MB`;
     if (idle) note = `Idle: nothing to work, M${idle} still waits`;
-    return { ...(at === undefined ? {} : { at }), ...(i ? {} : { room: limit }), holds, note };
+    return { ...(at === undefined ? {} : { at }), holds, note };
   });
 }
 
