@@ -285,7 +285,7 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     // no row for a newcomer or a leaver when no frame has one: a short phone needs the height
     wrap.append(make('p', 'sm-replay-label', label), ...(full ? [incoming] : []), shelf, ends);
     outRow = make('div', 'sm-replay-out');
-    // nothing is asked beside a leaver: on a phone the leavers share one caption too (replay.css)
+    // nothing is asked beside a leaver: the leavers share one caption too (replay.css)
     const crowd = !many && !asked;
     box.classList.toggle('is-crowd', crowd);
     if (many || crowd) outRow.append(make('span', 'sm-replay-caption is-all', out));
