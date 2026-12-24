@@ -6,7 +6,7 @@
       "url": "data/contract.md#build-under-load-model",
       "version": "1",
       "summary": "A simplified steady-state model for read traffic. Not a measurement.",
-      "scope": "K1301 to K1320"
+      "scope": "K1301 to K1321"
     }
   ],
   "rules": [
@@ -229,6 +229,17 @@
       "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
       "section": "Rules (source systems-metro-model, boundary simplified)",
       "dependsOn": ["K1305"]
+    },
+    {
+      "id": "K1321",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Nodes needed equals the load on that kind of node divided by what one node can take, rounded up. The model splits the load evenly and adds no spare node.",
+      "misconception": "A small overload fits on the nodes already there.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": []
     }
   ]
 }

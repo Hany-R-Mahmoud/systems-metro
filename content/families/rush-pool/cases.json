@@ -7,7 +7,7 @@
    "id": "pool-fits",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -39,7 +39,7 @@
    "id": "pool-too-small",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -71,7 +71,7 @@
    "id": "pool-too-big",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -103,7 +103,7 @@
    "id": "pool-few-servers",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -135,7 +135,7 @@
    "id": "pool-many-servers",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -167,7 +167,7 @@
    "id": "pool-slow-queries",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -199,7 +199,7 @@
    "id": "pool-slow-fits",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"
@@ -231,7 +231,7 @@
    "id": "pool-slow-scaled-out",
    "tag": "rush-pool",
    "rules": [
-    "K10",
+    "K1321",
     "K1302",
     "K1303",
     "K1319"

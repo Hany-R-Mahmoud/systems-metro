@@ -60,3 +60,13 @@ No template or check change was needed: board names are `node:<id>`, the same as
   (`locked control still named`, `still offered after Run`; 390, `rush-hour`).
 - Full check after the repair: 358, 1280 and 328 134 case screens and 3 played by name each, 390 (two
   heights) 268 and 6; 0 faults at every width.
+
+## First rule sentences of the rush-hour stations (final review, `L13-S01`)
+
+The review found a ruling that began with "database nodes carry the database read load" in a station where writes make up most of the database load. The sentence is gold rule K10, written for the rush hour of line 4, where the database only serves reads. The engine and seven `rush-*` families named K10 for any "enough nodes" check.
+
+- New rule K1321 in `content/knowledge/L13.json` says the same sum for any kind of node. It replaces K10 in `rush-fleet`, `rush-pool`, `rush-burst`, `rush-shortener`, `rush-limiter`, `rush-feed` and `rush-notify` (stations L03-S09, L05-S09, L07-S09, L13-S01, S02, S03, S05). K10 and `gold.json` are unchanged, and K10 stays in L04-S09.
+- `rush-shortener` now lists K1304 first: every database copy applies every write, and reads are split between copies.
+- `rush-complete` (L13-S07) listed K11 first, which speaks of database time although the station has an index and no database. K11 now comes after the index rules. It still shows there, and alone when only the answer time fails.
+- The first sentence of the other stations was read against its scenario and is true: L04-S09, L06-S09, L09-S09, L13-S04, L13-S06, L13-S08.
+- No number, case input, expected result or accepted answer changed; only rule lists and the rule id on a check.

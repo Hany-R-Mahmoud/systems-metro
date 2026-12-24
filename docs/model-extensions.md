@@ -38,8 +38,9 @@ Written by lead C. The base model is `data/contract.md` section 6 (rules K7 to K
 | K1318 | Merging at read time saves fan-out writes, but each read must fetch more lists and takes longer. |
 | K1319 | A scenario passes only if every target it sets holds. Cost is the sum of each part's count times its unit cost. |
 | K1320 | The index is split by prefix, so each request goes to one shard. Every prefix can be answered only while each shard has a copy up. The model does not check that the copies left can carry the shard's load. |
+| K1321 | Nodes needed equals the load on that kind of node divided by what one node can take, rounded up. The model splits the load evenly and adds no spare node. |
 
-K9, K10 and K11 are reused where the same rule decides.
+K9 and K11 are reused where the same rule decides. K1321 stands in for K10, whose second sentence is about a database that only serves reads.
 
 ## Models
 
@@ -49,13 +50,13 @@ Field names are exact. `S` is the scenario, `T` is `S.targets`, `B` is the build
 Trade-off: big servers cost less per request, but losing one takes more away.
 - S: `requestsPerSecond`, `small {capacityRps, unitCost}`, `large {capacityRps, unitCost}`; T: `budget`. B: `small` (S.small), `large` (S.large). `capacity` can't fail without `oneDown`.
 - values: `capacityRps` = Σ count × capacity; `afterLossRps` = `capacityRps` − capacity of the biggest kind present (0 when the fleet is empty); `cost`.
-- checks: `capacity`: capacityRps >= requestsPerSecond (K10); `oneDown`: afterLossRps >= requestsPerSecond (K1301); `budget`: cost <= budget (K1319).
+- checks: `capacity`: capacityRps >= requestsPerSecond (K1321); `oneDown`: afterLossRps >= requestsPerSecond (K1301); `budget`: cost <= budget (K1319).
 
 ### pool, family `rush-pool`, station L05-S09
 Trade-off: a small pool makes requests wait; pools that are too big together pass the database's limit.
 - S: `requestsPerSecond`, `app {capacityRps, unitCost}`, `holdMs`, `spareShare`, `db {maxConnections}`; T: `budget`. B: `appServers` (S.app), `poolSize` (no cost).
 - values: `connectionsNeeded` = ceil(requestsPerSecond × holdMs ÷ 1000 × (1 + spareShare)); `openConnections` = appServers × poolSize; `appCapacityRps`; `cost`.
-- checks: `capacity`: appCapacityRps >= requestsPerSecond (K10); `enough`: openConnections >= connectionsNeeded (K1302); `dbLimit`: openConnections <= maxConnections (K1303); `budget` (K1319).
+- checks: `capacity`: appCapacityRps >= requestsPerSecond (K1321); `enough`: openConnections >= connectionsNeeded (K1302); `dbLimit`: openConnections <= maxConnections (K1303); `budget` (K1319).
 
 ### shards, family `rush-shards`, station L06-S09
 Trade-off: splitting the hot key spreads its writes and slows its reads.
@@ -67,7 +68,7 @@ Trade-off: splitting the hot key spreads its writes and slows its reads.
 Trade-off: a bigger queue takes the burst, but only more workers drain it in time.
 - S: `normalRps`, `burstRps` (all arrivals during the burst, not extra), `burstSeconds`, `worker {rps, unitCost}`, `queue {blockSize, unitCost}`; T: `drainSeconds`, `budget`. B: `workers` (S.worker), `queueBlocks` (S.queue).
 - values: `workRps` = workers × rps; `backlog` = max(0, (burstRps − workRps) × burstSeconds); `queueHolds` = queueBlocks × blockSize; `drainSeconds` = 0 when backlog is 0, else backlog ÷ (workRps − normalRps) when workRps > normalRps, else the string `"never"`; `cost`.
-- checks: `keepsUp`: workRps >= normalRps (K10); `queueFits`: backlog <= queueHolds (K1306); `drain`: drainSeconds <= T.drainSeconds (K1307), false for `"never"`; `budget` (K1319).
+- checks: `keepsUp`: workRps >= normalRps (K1321); `queueFits`: backlog <= queueHolds (K1306); `drain`: drainSeconds <= T.drainSeconds (K1307), false for `"never"`; `budget` (K1319).
 
 ### zones, family `rush-zones`, station L09-S09
 Trade-off: more zones need fewer spare copies, but each zone costs.
@@ -79,19 +80,19 @@ Trade-off: more zones need fewer spare copies, but each zone costs.
 Trade-off: copies and a cache spread the redirects; nothing here spreads the writes.
 - S: `readsPerSecond`, `writesPerSecond`, `app {capacityRps, latencyMs, unitCost}`, `db {capacityRps, latencyMs, unitCost}`, `cache {hitRatio, latencyMs, unitCost}`; T: `redirectMs`, `budget`. B: `appServers` (S.app), `dbCopies` (S.db), `cache` (toggle, S.cache).
 - h = hitRatio with the cache, else 0. values: `dbReadRps` = readsPerSecond × (1 − h); `dbNodeRps` = writesPerSecond + dbReadRps ÷ dbCopies (with 0 copies: writesPerSecond + dbReadRps); `redirectMs` = app.latencyMs + h × cache.latencyMs + (1 − h) × db.latencyMs; `cost`.
-- checks: `appCapacity`: appServers × app.capacityRps >= readsPerSecond + writesPerSecond (K10); `dbLoad`: dbNodeRps <= db.capacityRps (K1304), false with 0 copies; `latency`: redirectMs <= T.redirectMs (K11); `budget` (K1319).
+- checks: `appCapacity`: appServers × app.capacityRps >= readsPerSecond + writesPerSecond (K1321); `dbLoad`: dbNodeRps <= db.capacityRps (K1304), false with 0 copies; `latency`: redirectMs <= T.redirectMs (K11); `budget` (K1319).
 
 ### limiter, family `rush-limiter`, station L13-S02
 Trade-off: reporting in batches saves the shared counter and time, and lets more requests slip over the limit.
 - S: `requestsPerSecond`, `limiter {capacityRps, latencyMs, unitCost}`, `store {capacityRps, latencyMs, unitCost}`; T: `addedMs`, `overshoot`, `budget`. B: `servers` (S.limiter), `storeNodes` (S.store), `batch` (min 1, no cost).
 - values: `storeRps` = requestsPerSecond ÷ batch; `overshoot` = servers × (batch − 1); `addedMs` = limiter.latencyMs + store.latencyMs ÷ batch; `cost`.
-- checks: `serverCapacity`: servers × capacity >= requestsPerSecond (K10); `storeCapacity`: storeNodes × capacity >= storeRps (K10); `latency`: addedMs <= T.addedMs (K1309); `overshoot`: overshoot <= T.overshoot (K1309); `budget` (K1319).
+- checks: `serverCapacity`: servers × capacity >= requestsPerSecond (K1321); `storeCapacity`: storeNodes × capacity >= storeRps (K1321); `latency`: addedMs <= T.addedMs (K1309); `overshoot`: overshoot <= T.overshoot (K1309); `budget` (K1319).
 
 ### feed, family `rush-feed`, station L13-S03
 Trade-off: copy a star's post to every follower when it is written, or merge it when a feed is read.
 - S: `ordinary {postsPerSecond, followers}`, `star {postsPerSecond, followers}`, `feedReadsPerSecond`, `starsFollowed`, `worker {writesPerSecond, unitCost}`, `store {capacityRps, unitCost}`, `readMs`, `mergeMs`; T: `feedMs`, `budget`. B: `workers` (S.worker), `storeNodes` (S.store), `mergeStars` (toggle, no cost).
 - values: `feedWritesPerSecond` = ordinary.postsPerSecond × ordinary.followers + (mergeStars ? 0 : star.postsPerSecond × star.followers); `storeRps` = feedWritesPerSecond + feedReadsPerSecond × (1 + (mergeStars ? starsFollowed : 0)); `feedMs` = readMs + (mergeStars ? mergeMs : 0); `cost`.
-- checks: `workers`: workers × writesPerSecond >= feedWritesPerSecond (K1310); `store`: storeNodes × capacityRps >= storeRps (K10); `latency`: feedMs <= T.feedMs (K1318); `budget` (K1319).
+- checks: `workers`: workers × writesPerSecond >= feedWritesPerSecond (K1310); `store`: storeNodes × capacityRps >= storeRps (K1321); `latency`: feedMs <= T.feedMs (K1318); `budget` (K1319).
 
 ### chat, family `rush-chat`, station L13-S04
 Trade-off: order allows one worker per partition, so more workers help only with more partitions, and both cost.
@@ -103,7 +104,7 @@ Trade-off: order allows one worker per partition, so more workers help only with
 Trade-off: checking each notice stops repeats and saves sending them, but takes worker time and record nodes.
 - S: `eventsPerSecond`, `receivers`, `repeatShare`, `sendMs`, `checkMs`, `worker {slots, unitCost}`, `record {capacityRps, unitCost}`; T: `repeatsPerSecond`, `budget`. B: `workers` (S.worker), `recordNodes` (S.record).
 - checked = recordNodes > 0. values: `noticesPerSecond` = eventsPerSecond × receivers; `attemptsPerSecond` = noticesPerSecond × (1 + repeatShare); `workMs` (work arriving each second) = checked ? attemptsPerSecond × checkMs + noticesPerSecond × sendMs : attemptsPerSecond × sendMs; `workerMs` = workers × slots × 1000; `repeatsPerSecond` = checked ? 0 : noticesPerSecond × repeatShare; `cost`.
-- checks: `workers`: workerMs >= workMs (K1310); `record`: recordNodes × capacityRps >= attemptsPerSecond when checked (K10); when not checked it is true, with actual 0 and limit 0; `repeats`: repeatsPerSecond <= T.repeatsPerSecond (K1313); `budget` (K1319).
+- checks: `workers`: workerMs >= workMs (K1310); `record`: recordNodes × capacityRps >= attemptsPerSecond when checked (K1321); when not checked it is true, with actual 0 and limit 0; `repeats`: repeatsPerSecond <= T.repeatsPerSecond (K1313); `budget` (K1319).
 
 ### files, family `rush-files`, station L13-S06
 Trade-off: each copy makes loss less likely and is paid for in full; the edge brings files near the reader.

@@ -68,7 +68,7 @@ export function generate(seed, tag = 'rush-shortener', level = 0) {
   const made = {
     id: `rush-shortener-seed-${seed}`,
     tag,
-    rules: ['K10', 'K11', 'K1304', 'K1319'],
+    rules: ['K1304', 'K1321', 'K11', 'K1319'],
     synthetic: true,
     ask: 'Change the build until redirects are fast enough and every target holds.',
     scenario,
