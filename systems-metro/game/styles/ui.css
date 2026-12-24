@@ -233,3 +233,8 @@
 @media (min-width: 800px) {
   .sm-card-stand.sm-pic { display: block; align-self: center; width: 220px; height: 165px; }
 }
+/* a replay played again under the ruling: the sheet shrinks to its title (lead B's rule, measured by its replay check) */
+@media (max-width: 799px) {
+  .sm-ui-play.is-ruled:has(.sm-play.is-replay) .sm-ruling > :not(.sm-ruling-head),
+  .sm-ui-play.is-ruled:has(.sm-play.is-replay) .sm-ruling-head .sm-pic { display: none; }
+}
