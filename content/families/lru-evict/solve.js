@@ -58,9 +58,10 @@ function firstInOut({ capacity, accesses }) {
 export function generate(seed, tag = 'lru-evict', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
-  const capacity = level === 1 ? 3 + int(2) : 1 + int(4);
+  const capacity = level === 1 ? 3 + int(2) : 2;
   let accesses;
   // More distinct keys than places, so at least one key always leaves.
+  // Level 0 is the retry: the size of the first try (lru-02, room for 2 and 4 reads), or one read more.
   // Level 1: longer, three or more keys leave, and reading a held key changes which ones.
   const tooEasy = () => {
     const { evicted } = solve({ capacity, accesses });
@@ -68,7 +69,7 @@ export function generate(seed, tag = 'lru-evict', level = 0) {
   };
   do {
     const keys = 'ABCDEF'.slice(0, Math.min(6, capacity + 1 + int(3)));
-    accesses = Array.from({ length: level === 1 ? 10 + int(3) : 3 + int(8) }, () => keys[int(keys.length)]);
+    accesses = Array.from({ length: level === 1 ? 10 + int(3) : 4 + int(2) }, () => keys[int(keys.length)]);
   } while (level === 1 ? tooEasy() : new Set(accesses).size <= capacity);
   return { id: `lru-evict-seed-${seed}`, tag, rules: ['K6'], ask: ASK, capacity, accesses, note: NOTE };
 }
