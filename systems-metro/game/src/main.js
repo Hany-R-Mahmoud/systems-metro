@@ -150,14 +150,23 @@ async function boot() {
       const done = Object.values(statesNow()).filter((x) => x === 'done').length;
       const args = {
         t,
-        title: t('game.title', 'Systems Metro'),
+        title: t('title', 'Systems Metro'),
         frame: frame('title'),
         progress: { done, total: curriculum.lines.reduce((n, line) => n + line.stations.length, 0) },
         onStart: () => game.act('open:map', { start: true }),
         onCredits: () => game.act('open:credits'),
         onProgress: () => game.act('open:progress'),
       };
-      if (module) return module.mountTitle(el, args);
+      if (module) {
+        const view = module.mountTitle(el, args);
+        // Names words already on the screen for Game-Anything's checks; nothing is added or restyled.
+        el.querySelector('.sm-title-name').dataset.gaCopy = 'title';
+        el.querySelector('.sm-title-about').replaceChildren(
+          h('span', { 'data-ga-copy': 'subtitle' }, t('subtitle', 'A metro map of how systems work.')), ' ',
+          h('span', { 'data-ga-goal': '' }, t('title.goal', 'Read a station, then try it on a board.')));
+        el.querySelector('[data-ga-action="open:map"]').dataset.gaPrompt = 'open:map';
+        return view;
+      }
       return mountNotice(el, {
         title: args.title,
         actions: [
@@ -178,7 +187,7 @@ async function boot() {
       };
       const suggested = suggestedNow();
       const hint = h('p', { class: 'sm-ui-hint' }, hintFor(suggested));
-      const host = h('div', { class: 'sm-ui-fill' });
+      const host = h('div', { class: 'sm-ui-fill', 'data-ga-world': '' });
       el.append(h('div', { class: 'sm-ui-map' },
         h('h1', { class: 'sm-ui-hidden', tabindex: '-1' }, t('map.label', 'Metro map')),
         hint,

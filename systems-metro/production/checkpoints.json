@@ -27,6 +27,15 @@
           "sha256": "79a1b1cd39f03a017f0f72eefb6303c82e4b01251f03cf28c5cc87545cafe626"
         }
       ]
+    },
+    {
+      "stage": "greybox",
+      "source": "game/index.html",
+      "revision": "971ac25037d07207cdc20af77d7898f61495f41eaf9fc3046e159941b3528ebd",
+      "verdict": "approve",
+      "note": "اعتمد اللعب",
+      "at": "2026-12-24T08:36:36.596Z",
+      "buildDigest": "sha256:2249faa73e6cde852303a7519c68125d81dcde113104249dac8b6f9cf9ed775c"
     }
   ]
 }

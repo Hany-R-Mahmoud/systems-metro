@@ -21,6 +21,11 @@ export function mountHowto(el, { t, fromMenu, onDone }) {
       panel(3, t('howto.watch.title', 'Watch it play back'),
         t('howto.watch.text', 'The board shows what your call does and whether it holds.'))),
     button('next', t('howto.go', 'Got it'), onDone, 'sm-ui-btn sm-ui-primary'));
+  // Opened by the title's Start (not the menu): the heading answers that press, the button is the next one.
+  if (!fromMenu) {
+    root.querySelector('h1').dataset.gaConfirmed = 'open:map';
+    root.querySelector('[data-ga-action="next"]').dataset.gaPrompt = 'next';
+  }
   el.append(root);
   return { destroy: () => root.remove() };
 }
