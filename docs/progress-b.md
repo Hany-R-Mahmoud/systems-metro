@@ -83,7 +83,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - For lead D after our merge: `prefetch-window-cause` first frame `room: limit`; `page-next-cause` `view.replay.out: "Not on page 2"`; `ring-place-cause` a first frame with `token`, `links`, `drop`, `badges` (see section 8 of `docs/template-views.md`).
 - After the gate, in `mark` (L07-S05): a view field `total`, the most marks in all trays together; each tray's counter then reads "0 of 2 in all", and at the limit every tray is full. Needs `mark/index.js`, `check-view.mjs`, `docs/template-views.md`. Lead D then replaces the two `max` of `offset-resume-cause` by `"total": "$.limits.saves"`.
 - After the gate: the label search in `board/layout.js` takes 211 ms for the diagram of L02-S06 at 1000x420 (next slowest 25 ms, median 0.4 ms); bring it under 50 ms.
-- A worker's run of `trace` and `connect` sat idle for 16 minutes once (night of 23 to 24 December), passed on rerun; cause not found, perhaps the process limit reached at 00:04:50. Watch for it in the full rerun.
+- Two check runs of merged workers (w27 `replay`, w25 `connect`) hung from about midnight with no load and were stopped by process id at 03:12 on 24 December. Cause not found; the same files pass on every other run.
 - Right after the gate merge and before the final check, from lead A's `docs/worker-notes/a-looks.md` (played on `main`, without our unmerged work):
   1. L09-S04 step 1, 360x640: the chips and the box being filled are never on screen together.
   2. L09-S04 step 2, 360x640: focus starts on a slider below the visible board; focus must scroll its control into view.
