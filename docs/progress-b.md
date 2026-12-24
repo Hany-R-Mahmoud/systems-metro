@@ -50,6 +50,9 @@
 | w33 phone check: pick, target and focus in view; `mark` points | 1 | 2 (by the lead: a step opens on its question, one sign for what is below; `order` tray 5 px short, `families` check) |
 | w34 board leftovers, label search | 1 | 0 |
 | w35 `dial`, icons, `place` rules | 1 | 0 |
+| w36 phone check at four turned sizes (stopped at the step cap; no game code) | 1 | 0 |
+| w37 turned phone layout | 1 | 1 (by the lead: the shade in `trace` and `connect`, the band in a scrolling tray, whole words in a ruled `order`) |
+| w38 turned phone replay, faults of the check | 1 (running) | 0 |
 | w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
 | w28 the ring stays through the ruling, one "more below" sign | 1 | 0 |
 | w20 lead C's template points | 1 | 0 |
