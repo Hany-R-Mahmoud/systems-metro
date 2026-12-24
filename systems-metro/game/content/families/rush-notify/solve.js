@@ -71,7 +71,7 @@ export function generate(seed, tag = 'rush-notify', level = 0) {
   const made = {
     id: `rush-notify-seed-${seed}`,
     tag,
-    rules: ['K1321', 'K1310', 'K1313', 'K1319'],
+    rules: ['K1321', 'K1310', 'K1134', 'K1313', 'K1319'],
     synthetic: true,
     ask: 'Change the build until it sends every notice and meets every target.',
     scenario,

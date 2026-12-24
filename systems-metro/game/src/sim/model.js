@@ -153,7 +153,7 @@ function shards({ ordinaryRps, hot, shard, readMs, gatherMs, targets }, { shards
     values: { hottestShardRps, hotReadMs, cost },
     checks: [
       check('shardLoad', hottestShardRps, '<=', shard.capacityRps, 'K1305'),
-      check('latency', hotReadMs, '<=', targets.hotReadMs, 'K1305'),
+      check('latency', hotReadMs, '<=', targets.hotReadMs, 'K1323'),
       budget(cost, targets),
     ],
   };
@@ -227,7 +227,7 @@ function limiter(S, { servers = 0, storeNodes = 0, batch = 0 }) {
     checks: [
       check('serverCapacity', mul(servers, server.capacityRps), '>=', rps, 'K1321'),
       check('storeCapacity', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K1321'),
-      check('latency', addedMs, '<=', targets.addedMs, 'K1309'),
+      check('latency', addedMs, '<=', targets.addedMs, 'K1324'),
       check('overshoot', overshoot, '<=', targets.overshoot, 'K1309'),
       budget(cost, targets),
     ],
@@ -284,7 +284,7 @@ function notify(S, { workers = 0, recordNodes = 0 }) {
   return {
     values: { noticesPerSecond, attemptsPerSecond, workMs, workerMs, repeatsPerSecond, cost },
     checks: [
-      check('workers', workerMs, '>=', workMs, 'K1310'),
+      check('workers', workerMs, '>=', workMs, 'K1134'),
       checked
         ? check('record', mul(recordNodes, record.capacityRps), '>=', attemptsPerSecond, 'K1321')
         : check('record', 0, '>=', 0, 'K1321'),
@@ -330,7 +330,7 @@ function complete(S, { shards: count = 0, copies = 0, cache: cached }) {
     checks: [
       check('memory', shardGB, '<=', node.memoryGB, 'K1312'),
       check('load', nodeRps, '<=', node.capacityRps, 'K1317'),
-      check('latency', answerMs, '<=', targets.answerMs, 'K11'),
+      check('latency', answerMs, '<=', targets.answerMs, 'K1322'),
       check('availability', availability, '>=', targets.availability, 'K1320'),
       budget(cost, targets),
     ],

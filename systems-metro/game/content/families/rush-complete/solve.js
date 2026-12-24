@@ -83,7 +83,7 @@ export function generate(seed, tag = 'rush-complete', level = 0) {
   const made = {
     id: `rush-complete-seed-${seed}`,
     tag,
-    rules: ['K1312', 'K1317', 'K1320', 'K11', 'K1319'],
+    rules: ['K1312', 'K1317', 'K1320', 'K1322', 'K1319'],
     synthetic: true,
     ask: 'Change the build until it carries the load and meets every target.',
     scenario,

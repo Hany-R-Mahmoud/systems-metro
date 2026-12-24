@@ -8,6 +8,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,
@@ -40,6 +41,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,
@@ -72,6 +74,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,
@@ -104,6 +107,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,
@@ -136,6 +140,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,
@@ -168,6 +173,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,
@@ -200,6 +206,7 @@
    "tag": "rush-shards",
    "rules": [
     "K1305",
+    "K1323",
     "K1319"
    ],
    "synthetic": true,

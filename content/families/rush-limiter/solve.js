@@ -61,7 +61,7 @@ export function generate(seed, tag = 'rush-limiter', level = 0) {
   const made = {
     id: `rush-limiter-seed-${seed}`,
     tag,
-    rules: ['K1321', 'K1309', 'K1319'],
+    rules: ['K1321', 'K1309', 'K1324', 'K1319'],
     synthetic: true,
     ask: 'Change the build until it enforces the limit and meets every target.',
     scenario,

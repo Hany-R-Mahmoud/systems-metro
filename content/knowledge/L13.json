@@ -6,7 +6,7 @@
       "url": "data/contract.md#build-under-load-model",
       "version": "1",
       "summary": "A simplified steady-state model for read traffic. Not a measurement.",
-      "scope": "K1301 to K1321"
+      "scope": "K1301 to K1324"
     }
   ],
   "rules": [
@@ -91,7 +91,7 @@
       "id": "K1308",
       "kind": "model",
       "boundary": "simplified",
-      "statement": "Copies are spread evenly over zones. Losing the fullest zone leaves the copies in the other zones, and they must carry the load. The model treats every request to the data as a read.",
+      "statement": "When the fullest zone is lost, the copies in the other zones must carry the load. Copies are spread evenly over zones. The model treats every request to the data as a read.",
       "misconception": "With copies in several zones, losing a zone costs no capacity.",
       "sourceId": "systems-metro-model",
       "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
@@ -212,7 +212,7 @@
       "id": "K1319",
       "kind": "model",
       "boundary": "simplified",
-      "statement": "A scenario passes only if every target it sets holds. Cost is the sum of each part's count times its unit cost.",
+      "statement": "Cost is the sum of each part's count times its unit cost. A scenario passes only if every target it sets holds.",
       "misconception": "A design that meets the load passes even if it misses the budget.",
       "sourceId": "systems-metro-model",
       "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
@@ -223,7 +223,7 @@
       "id": "K1320",
       "kind": "model",
       "boundary": "simplified",
-      "statement": "The index is split by prefix, so each request goes to one shard. Every prefix can be answered only while each shard has a copy up. The model does not check that the copies left can carry the shard's load.",
+      "statement": "Every prefix can be answered only while each shard has a copy up: the index is split by prefix, so each request goes to one shard. The model does not check that the copies left can carry the shard's load.",
       "misconception": "More shards always make the service more available.",
       "sourceId": "systems-metro-model",
       "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
@@ -240,6 +240,39 @@
       "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
       "section": "Rules (source systems-metro-model, boundary simplified)",
       "dependsOn": []
+    },
+    {
+      "id": "K1322",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Mean answer time equals the app's time plus the hit ratio times the cache's time plus the miss ratio times the index's time. The model does not charge a miss the cache lookup, and it leaves out waiting in queues.",
+      "misconception": "A cache makes every answer fast, misses included.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1317"]
+    },
+    {
+      "id": "K1323",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Reading a split hot key takes one read plus merge time for every part after the first. The model reads all parts side by side and leaves out waiting in queues.",
+      "misconception": "Splitting a hot key makes reading it faster.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1305"]
+    },
+    {
+      "id": "K1324",
+      "kind": "model",
+      "boundary": "simplified",
+      "statement": "Average added time equals the server's own check plus the counter's time divided by N, since only one request in N waits for the counter. The model leaves out waiting in queues.",
+      "misconception": "Reporting less often slows every request down.",
+      "sourceId": "systems-metro-model",
+      "url": "docs/model-extensions.md#rules-source-systems-metro-model-boundary-simplified",
+      "section": "Rules (source systems-metro-model, boundary simplified)",
+      "dependsOn": ["K1309"]
     }
   ]
 }

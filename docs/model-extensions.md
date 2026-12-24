@@ -25,7 +25,7 @@ Written by lead C. The base model is `data/contract.md` section 6 (rules K7 to K
 | K1305 | Ordinary keys spread evenly over shards; one hot key stays on one shard. Splitting it into parts divides its writes, but each read must visit every part, and each extra part adds merge time. The model places the parts on shards in turn. |
 | K1306 | During a burst the backlog grows by arrivals minus work done, each second. The queue must hold the whole backlog. |
 | K1307 | After the burst, the backlog drains at the workers' rate minus the normal arrivals. Without spare rate it never drains. |
-| K1308 | Copies are spread evenly over zones. Losing the fullest zone leaves the copies in the other zones, and they must carry the load. The model treats every request to the data as a read. |
+| K1308 | When the fullest zone is lost, the copies in the other zones must carry the load. Copies are spread evenly over zones. The model treats every request to the data as a read. |
 | K1309 | A server that reports to the shared counter once every N requests cuts the counter's load by N, but can let N minus 1 requests through uncounted. Only the reporting request waits, so the average wait is divided by N too. Each user's counter lives on one store node, and users spread evenly over the nodes. |
 | K1310 | Fan-out: deliveries equal events times receivers per event. |
 | K1311 | To keep messages in order, each partition is read by one worker at a time. Workers beyond the number of partitions sit idle. |
@@ -36,9 +36,12 @@ Written by lead C. The base model is `data/contract.md` section 6 (rules K7 to K
 | K1316 | Mean time to the reader is the hit ratio times the near time plus the miss ratio times the far time. |
 | K1317 | In this model autocomplete sends one request per keystroke, not one per search. Real clients often wait for a pause in typing and send fewer. |
 | K1318 | Merging at read time saves fan-out writes, but each read must fetch more lists and takes longer. |
-| K1319 | A scenario passes only if every target it sets holds. Cost is the sum of each part's count times its unit cost. |
-| K1320 | The index is split by prefix, so each request goes to one shard. Every prefix can be answered only while each shard has a copy up. The model does not check that the copies left can carry the shard's load. |
+| K1319 | Cost is the sum of each part's count times its unit cost. A scenario passes only if every target it sets holds. |
+| K1320 | Every prefix can be answered only while each shard has a copy up: the index is split by prefix, so each request goes to one shard. The model does not check that the copies left can carry the shard's load. |
 | K1321 | Nodes needed equals the load on that kind of node divided by what one node can take, rounded up. The model splits the load evenly and adds no spare node. |
+| K1322 | Mean answer time equals the app's time plus the hit ratio times the cache's time plus the miss ratio times the index's time. The model does not charge a miss the cache lookup, and it leaves out waiting in queues. |
+| K1323 | Reading a split hot key takes one read plus merge time for every part after the first. The model reads all parts side by side and leaves out waiting in queues. |
+| K1324 | Average added time equals the server's own check plus the counter's time divided by N, since only one request in N waits for the counter. The model leaves out waiting in queues. |
 
 K9 and K11 are reused where the same rule decides. K1321 stands in for K10, whose second sentence is about a database that only serves reads.
 
@@ -62,7 +65,7 @@ Trade-off: a small pool makes requests wait; pools that are too big together pas
 Trade-off: splitting the hot key spreads its writes and slows its reads.
 - S: `ordinaryRps`, `hot {readsPerSecond, writesPerSecond}`, `shard {capacityRps, unitCost}`, `readMs`, `gatherMs`; T: `hotReadMs`, `budget`. B: `shards` (min 1, S.shard), `hotParts` (min 1, no cost).
 - values: `hottestShardRps` = ordinaryRps ÷ shards + ceil(hotParts ÷ shards) × (hot.writesPerSecond ÷ hotParts + hot.readsPerSecond); `hotReadMs` = readMs + (hotParts − 1) × gatherMs; `cost`.
-- checks: `shardLoad`: hottestShardRps <= shard.capacityRps (K1305); `latency`: hotReadMs <= T.hotReadMs (K1305); `budget` (K1319).
+- checks: `shardLoad`: hottestShardRps <= shard.capacityRps (K1305); `latency`: hotReadMs <= T.hotReadMs (K1323); `budget` (K1319).
 
 ### burst, family `rush-burst`, station L07-S09
 Trade-off: a bigger queue takes the burst, but only more workers drain it in time.
@@ -86,7 +89,7 @@ Trade-off: copies and a cache spread the redirects; nothing here spreads the wri
 Trade-off: reporting in batches saves the shared counter and time, and lets more requests slip over the limit.
 - S: `requestsPerSecond`, `limiter {capacityRps, latencyMs, unitCost}`, `store {capacityRps, latencyMs, unitCost}`; T: `addedMs`, `overshoot`, `budget`. B: `servers` (S.limiter), `storeNodes` (S.store), `batch` (min 1, no cost).
 - values: `storeRps` = requestsPerSecond ÷ batch; `overshoot` = servers × (batch − 1); `addedMs` = limiter.latencyMs + store.latencyMs ÷ batch; `cost`.
-- checks: `serverCapacity`: servers × capacity >= requestsPerSecond (K1321); `storeCapacity`: storeNodes × capacity >= storeRps (K1321); `latency`: addedMs <= T.addedMs (K1309); `overshoot`: overshoot <= T.overshoot (K1309); `budget` (K1319).
+- checks: `serverCapacity`: servers × capacity >= requestsPerSecond (K1321); `storeCapacity`: storeNodes × capacity >= storeRps (K1321); `latency`: addedMs <= T.addedMs (K1324); `overshoot`: overshoot <= T.overshoot (K1309); `budget` (K1319).
 
 ### feed, family `rush-feed`, station L13-S03
 Trade-off: copy a star's post to every follower when it is written, or merge it when a feed is read.
@@ -104,7 +107,7 @@ Trade-off: order allows one worker per partition, so more workers help only with
 Trade-off: checking each notice stops repeats and saves sending them, but takes worker time and record nodes.
 - S: `eventsPerSecond`, `receivers`, `repeatShare`, `sendMs`, `checkMs`, `worker {slots, unitCost}`, `record {capacityRps, unitCost}`; T: `repeatsPerSecond`, `budget`. B: `workers` (S.worker), `recordNodes` (S.record).
 - checked = recordNodes > 0. values: `noticesPerSecond` = eventsPerSecond × receivers; `attemptsPerSecond` = noticesPerSecond × (1 + repeatShare); `workMs` (work arriving each second) = checked ? attemptsPerSecond × checkMs + noticesPerSecond × sendMs : attemptsPerSecond × sendMs; `workerMs` = workers × slots × 1000; `repeatsPerSecond` = checked ? 0 : noticesPerSecond × repeatShare; `cost`.
-- checks: `workers`: workerMs >= workMs (K1310); `record`: recordNodes × capacityRps >= attemptsPerSecond when checked (K1321); when not checked it is true, with actual 0 and limit 0; `repeats`: repeatsPerSecond <= T.repeatsPerSecond (K1313); `budget` (K1319).
+- checks: `workers`: workerMs >= workMs (K1134); `record`: recordNodes × capacityRps >= attemptsPerSecond when checked (K1321); when not checked it is true, with actual 0 and limit 0; `repeats`: repeatsPerSecond <= T.repeatsPerSecond (K1313); `budget` (K1319).
 
 ### files, family `rush-files`, station L13-S06
 Trade-off: each copy makes loss less likely and is paid for in full; the edge brings files near the reader.
@@ -116,7 +119,7 @@ Trade-off: each copy makes loss less likely and is paid for in full; the edge br
 Trade-off: more shards fit the index and share the load, but every shard must be up, so each needs copies.
 - S: `searchesPerSecond`, `keystrokes`, `indexGB`, `appMs`, `node {memoryGB, capacityRps, latencyMs, availability, unitCost}`, `cache {hitRatio, latencyMs, unitCost}`; T: `answerMs`, `availability`, `budget`. B: `shards` (min 1), `copies` (min 1), `cache` (toggle, S.cache).
 - h as above. values: `requestsPerSecond` = searches × keystrokes; `indexRps` = requestsPerSecond × (1 − h); `shardGB` = indexGB ÷ shards; `nodeRps` = indexRps ÷ (shards × copies); `answerMs` = appMs + h × cache.latencyMs + (1 − h) × node.latencyMs; `availability` = (1 − (1 − node.availability)^copies)^shards; `cost` = shards × copies × node.unitCost + cache.
-- checks: `memory`: shardGB <= node.memoryGB (K1312); `load`: nodeRps <= node.capacityRps (K1317); `latency`: answerMs <= T.answerMs (K11); `availability`: availability >= T.availability (K1320), shown as "every prefix answered"; `budget` (K1319).
+- checks: `memory`: shardGB <= node.memoryGB (K1312); `load`: nodeRps <= node.capacityRps (K1317); `latency`: answerMs <= T.answerMs (K1322); `availability`: availability >= T.availability (K1320), shown as "every prefix answered"; `budget` (K1319).
 
 ### video, family `rush-video`, station L13-S08
 Trade-off: a middle cache costs money and saves origin servers.

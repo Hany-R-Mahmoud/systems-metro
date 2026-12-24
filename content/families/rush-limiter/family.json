@@ -4,6 +4,7 @@
  "rules": [
   "K1321",
   "K1309",
+  "K1324",
   "K1319"
  ],
  "replay": "A seed changes the request rate, part speeds and costs, how strict the limit is, the targets and the build.",
