@@ -75,6 +75,50 @@
  ],
  "rules": [
   {
+   "id": "K2",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cache-aside miss: no copy is cached, so the application asks the data store and saves the result in the cache before replying.",
+   "misconception": "On a miss the item is returned without being added to the cache.",
+   "sourceId": "azure-cache-aside",
+   "section": "Solution",
+   "dependsOn": [],
+   "rewords": "gold.json"
+  },
+  {
+   "id": "K3",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Cache-aside update: save the new value in the data store first and only then remove the cached copy. The next read is a miss.",
+   "misconception": "Invalidate the cache first, or leave the old item until it expires.",
+   "sourceId": "azure-cache-aside",
+   "section": "Solution",
+   "dependsOn": [],
+   "rewords": "gold.json"
+  },
+  {
+   "id": "K4",
+   "kind": "procedure",
+   "boundary": "exact",
+   "statement": "Write-through update: each time the database takes a write, the cache takes it as well. The next read is a hit.",
+   "misconception": "Write-through and cache-aside leave the cache in the same state after an update.",
+   "sourceId": "aws-elasticache-strategies",
+   "section": "Write-through",
+   "dependsOn": [],
+   "rewords": "gold.json"
+  },
+  {
+   "id": "K6",
+   "kind": "procedure",
+   "boundary": "simplified",
+   "statement": "Least recently used: when the cache is full and a new key arrives, the key that was used longest ago leaves. A read counts as a use. This game models exact LRU; some real caches only estimate it from a sample of keys.",
+   "misconception": "The key that was added first leaves, however recently it was read.",
+   "sourceId": "redis-eviction",
+   "section": "Eviction policies",
+   "dependsOn": [],
+   "rewords": "gold.json"
+  },
+  {
    "id": "K401",
    "kind": "fact",
    "boundary": "exact",
