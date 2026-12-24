@@ -124,5 +124,41 @@ Trade-off: a middle cache costs money and saves origin servers.
 - h = edge.hitRatio when edgeSites > 0, else 0; m = shield.hitRatio with the shield, else 0. values: `demandGbps` = viewers × bitrateMbps ÷ 1000; `originGbps` = demandGbps × (1 − h) × (1 − m); `segmentMs` = h × edge.latencyMs + (1 − h) × (m × shield.latencyMs + (1 − m) × origin.latencyMs); `cost`.
 - checks: `edge`: edgeSites × edge.gbps >= demandGbps (K1315); `origin`: originServers × origin.gbps >= originGbps (K1315); `latency`: segmentMs <= T.segmentMs (K1316); `budget` (K1319).
 
+### lanes, family `rush-lanes`, station L01-S10
+Trade-off: more connections per visitor load a page in fewer rounds, but every one of them has to be held open.
+- S: `pagesPerSecond`, `filesPerPage`, `holdSeconds`, `roundTripMs`, `edge {connections, capacityRps, unitCost}`; T: `pageMs`, `budget`. B: `edgeServers` (S.edge), `lanes` (1 or more, no cost).
+- values: `openConnections` = pagesPerSecond × lanes × holdSeconds; `requestsPerSecond` = pagesPerSecond × (filesPerPage + 1); `pageMs` = roundTripMs × (3 + ceil(filesPerPage ÷ lanes)); `cost`.
+- checks: `requests`: edgeServers × edge.capacityRps >= requestsPerSecond (K1321); `open`: edgeServers × edge.connections >= openConnections (K1312); `page`: pageMs <= T.pageMs (K133); `budget` (K1319).
+
+### poll, family `rush-poll`, station L02-S10
+Trade-off: asking often brings news sooner but costs requests; a big page saves requests but takes longer to answer.
+- S: `partners`, `changesPerSecond` (per partner), `baseMs`, `itemMs`, `server {capacityRps, unitCost}`; T: `waitSeconds`, `pageMs`, `budget`. B: `servers` (S.server), `pollSeconds` (1 or more, no cost), `pageItems` (1 or more, no cost).
+- values: `pagesPerPoll` = max(1, ceil(changesPerSecond × pollSeconds ÷ pageItems)); `requestsPerSecond` = partners × pagesPerPoll ÷ pollSeconds; `pageMs` = baseMs + itemMs × pageItems; `cost`.
+- checks: `capacity`: servers × server.capacityRps >= requestsPerSecond (K1321); `wait`: pollSeconds <= T.waitSeconds (K233); `page`: pageMs <= T.pageMs (K234); `budget` (K1319).
+
+### log, family `rush-log`, station L08-S10
+Trade-off: more nodes survive more losses but give the leader more copies to send; bigger batches save messages but make the first write wait.
+- S: `writesPerSecond`, `roundTripMs`, `saveMs`, `node {messagesPerSecond, unitCost}`; T: `lostNodes`, `commitMs`, `budget`. B: `nodes` (S.node, 1 or more), `batch` (1 or more, no cost).
+- values: `majority` = floor(nodes ÷ 2) + 1; `canLose` = nodes − majority; `leaderMessages` = writesPerSecond ÷ batch × (nodes − 1); `commitMs` = (batch − 1) × 1000 ÷ writesPerSecond + saveMs + (roundTripMs when nodes > 1, else 0); `cost`.
+- checks: `survives`: canLose >= T.lostNodes (K817); `leader`: leaderMessages <= node.messagesPerSecond (K831); `commit`: commitMs <= T.commitMs (K832); `budget` (K1319).
+
+### traces, family `rush-traces`, station L10-S09
+Trade-off: a bigger share keeps more of the rare slow requests, and costs collectors and storage in step.
+- S: `requestsPerSecond`, `traceKB`, `daysKept`, `rarePerDay`, `collector {tracesPerSecond, unitCost}`, `store {gigabytes, unitCost}`; T: `rareKept`, `budget`. B: `sharePercent` (no cost), `collectors` (S.collector), `storeNodes` (S.store).
+- values: `keptPerSecond` = requestsPerSecond × sharePercent ÷ 100; `storedGB` = keptPerSecond × 86400 × daysKept × traceKB ÷ 1000000; `rareKept` = rarePerDay × sharePercent ÷ 100; `cost`.
+- checks: `collect`: collectors × collector.tracesPerSecond >= keptPerSecond (K1321); `store`: storeNodes × store.gigabytes >= storedGB (K1026, one copy); `rare`: rareKept >= T.rareKept (K1030); `budget` (K1319).
+
+### signin, family `rush-signin`, station L11-S10
+Trade-off: more hash rounds and shorter tokens protect accounts, and both give the servers more work.
+- S: `loginsPerSecond`, `activeUsers`, `hashMs` (per 100 thousand rounds), `refreshMs`, `server {workMs, unitCost}` (milliseconds of work one server does each second); T: `rounds`, `signInMs`, `tokenMinutes`, `budget`. B: `servers` (S.server), `rounds` (thousands, no cost), `tokenMinutes` (1 or more, no cost).
+- values: `signInMs` = hashMs × rounds ÷ 100; `refreshesPerSecond` = activeUsers ÷ (tokenMinutes × 60); `workMs` = loginsPerSecond × signInMs + refreshesPerSecond × refreshMs; `cost`.
+- checks: `work`: servers × server.workMs >= workMs (K1134); `guess`: rounds >= T.rounds (K1107); `signIn`: signInMs <= T.signInMs (K1107); `stolen`: tokenMinutes <= T.tokenMinutes (K1135); `budget` (K1319).
+
+### calls, family `rush-calls`, station L12-S09
+Trade-off: a call the order waits for holds a place on the order servers; a queued call needs a worker instead.
+- S: `ordersPerSecond`, `calls`, `ownMs`, `callMs`, `sendMs`, `server {places, unitCost}`, `worker {callsPerSecond, unitCost}`; T: `replyMs`, `budget`. B: `waits` (1 to S.calls, no cost), `servers` (S.server), `workers` (S.worker).
+- values: `queued` = calls − waits; `replyMs` = ownMs + waits × callMs + queued × sendMs; `inProgress` = ordersPerSecond × replyMs ÷ 1000; `queuedPerSecond` = ordersPerSecond × queued; `cost`.
+- checks: `places`: servers × server.places >= inProgress (K1233); `workers`: workers × worker.callsPerSecond >= queuedPerSecond (K1321); `reply`: replyMs <= T.replyMs (K1211); `budget` (K1319).
+
 ## Base model in `report`
 Checks, in order: `capacity`, split in two for the player: `appCapacity` (appServers × app.capacityRps >= requestsPerSecond, K10) and `dbCapacity` (dbNodes × db.capacityRps >= dbReadRps, K10); loads, not node counts, so the screen never shows the number of nodes the player must work out; `latency` (K11); `availability` (K7, K8: rule `K8`); `budget` (K12). `pass` equals the gold `pass`.
