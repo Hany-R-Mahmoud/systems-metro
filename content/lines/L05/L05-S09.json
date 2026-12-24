@@ -4,8 +4,8 @@
     "points": [
       "App servers borrow database connections from a pool, and each request holds one for a short time.",
       "Connections needed equal requests per second times the seconds each is held, plus a spare share.",
-      "A small pool makes requests wait, while large pools on many servers can pass the database's limit.",
       "Open connections are app servers times pool size, and one database limit covers them all.",
+      "A small pool makes requests wait, while large pools on many servers can pass the database's limit.",
       "This simplified model uses average hold times and leaves out how long a request waits in line."
     ],
     "diagram": {

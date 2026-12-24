@@ -2,11 +2,10 @@
  "id": "L05-S06",
  "card": {
   "points": [
-   "A storage engine decides how a write is laid down on disk and how a read finds it.",
-   "A B-tree walks down to the leaf page for a key and changes that page where it is.",
-   "An LSM-tree logs a write, keeps it in memory in key order, and later writes a new file.",
-   "This game's LSM read checks memory, then files newest first, and stops at the first entry for the key, even a deletion.",
-   "A Bloom filter can let a read skip a file that lacks the key. A possible match still needs a look."
+   "A storage engine decides how data is laid down on disk and found again. A B-tree walks down to the leaf page for a key.",
+   "An LSM-tree read here checks memory, then files newest first. It stops at the first entry for the key, even a deletion.",
+   "A Bloom filter can let a read skip a file that lacks the key. A possible match still needs a look.",
+   "A B-tree changes the leaf page where it is. An LSM-tree logs a write, keeps it in memory in key order, and later writes a new file."
   ],
   "diagram": {
    "nodes": [

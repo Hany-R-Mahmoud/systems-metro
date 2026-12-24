@@ -3,9 +3,9 @@
   "card": {
     "points": [
       "A notification service must turn one event into a notice for every receiver, without falling behind.",
-      "A queue that delivers at least once hands some notices over again, so people can get them twice.",
-      "Checking a record of sent notices stops most repeats, but costs worker time and record nodes.",
+      "A queue that delivers at least once hands some notices over twice. Checking a record of sent notices stops most repeats, at a cost.",
       "Workers must cover all the sending and checking, and the record must answer one check per delivery attempt.",
+      "The cost of checking is worker time and record nodes. Without it, people can get a notice twice.",
       "This simplified model uses averages, and a crash or a second delivery between sending and recording can still send a notice twice."
     ],
     "diagram": {

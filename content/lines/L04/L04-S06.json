@@ -3,9 +3,8 @@
   "card": {
     "points": [
       "Different eviction rules can drop different keys after exactly the same history.",
-      "Least frequently used, LFU, drops the key with the fewest uses. On a tie, the one used longest ago.",
-      "First in, first out, FIFO, drops the key that entered first.",
-      "Least recently used, LRU, looks only at when each key was last used."
+      "LRU (least recently used) looks only at when each key was last used. FIFO (first in, first out) drops the key that entered first.",
+      "LFU (least frequently used) drops the key with the fewest uses. On a tie, the one used longest ago."
     ],
     "diagram": {
       "nodes": [

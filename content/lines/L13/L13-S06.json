@@ -3,9 +3,9 @@
   "card": {
     "points": [
       "The system must hold large files without losing them and send them to readers quickly, within a budget.",
-      "Every extra copy makes losing a file much less likely, and every copy is paid for in full.",
-      "A file is lost only when all its copies are lost, so multiply one copy's loss chance once per copy.",
+      "A file is lost only when all its copies are lost, so multiply one copy's loss chance once per copy. Every copy is paid for in full.",
       "An edge cache near readers cuts the wait and the origin's traffic, but it is not always worth its price.",
+      "So every extra copy makes losing a file much less likely.",
       "This simplified model assumes copies fail on their own and are not repaired during the year."
     ],
     "diagram": {

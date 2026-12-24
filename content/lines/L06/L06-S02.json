@@ -2,12 +2,12 @@
  "id": "L06-S02",
  "card": {
   "points": [
-   "Replication keeps copies of the data on follower machines, so it is not held in one place only.",
-   "Writes go to the leader, which passes a running record of its changes to each follower.",
+   "Replication keeps copies of the data on other machines. A leader takes the writes and passes its changes to each follower.",
+   "Synchronous: the leader confirms a write only when a chosen follower also has the change on disk.",
+   "With a priority list, that is the highest follower connected. If it drops, the leader moves down the list.",
    "Asynchronous: the leader confirms without waiting, so a follower may be a little behind.",
-   "Synchronous: the confirmation waits until a chosen follower also has the change on disk.",
-   "With a priority list, the leader waits for the highest follower that is connected, and moves down if it drops.",
-   "The leader can be set to wait until a follower has saved a change, or longer, until that follower also shows it to readers."
+   "The leader can be set to wait until a follower has saved a change, or longer, until that follower also shows it to readers.",
+   "The changes travel as a running record, so the data is not held in one place only."
   ],
   "diagram": {
    "nodes": [

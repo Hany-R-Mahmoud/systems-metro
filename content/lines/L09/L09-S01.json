@@ -4,9 +4,8 @@
   "points": [
    "When a call over a network goes wrong, what the caller should do next depends on what it can know about the server.",
    "A refused connection, or no network to send on, means the server never received the request.",
-   "A readable reply that arrives in time tells the caller whether the server says it worked or failed.",
-   "With no reply before the caller stops waiting, it cannot know whether the work was done.",
-   "A reply the caller cannot read also leaves it not knowing whether the work was done."
+   "With no reply before the caller stops waiting, or a reply it cannot read, it cannot know whether the work was done.",
+   "A readable reply that arrives in time tells the caller whether the server says it worked or failed."
   ],
   "diagram": {
    "nodes": [

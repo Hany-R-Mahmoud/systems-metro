@@ -3,8 +3,7 @@
  "card": {
   "points": [
    "A saga spreads one long job over several services, each committing its own step.",
-   "When a step fails for good, it rolls back inside its own service.",
-   "Each step committed before it is then undone by its own compensating action, newest first.",
+   "When a step fails for good, it rolls back in its own service. Each step committed before it is undone by its own compensating action, newest first.",
    "One step can be marked as no way back. Once it has gone through, each later step is tried again until it works."
   ],
   "diagram": {

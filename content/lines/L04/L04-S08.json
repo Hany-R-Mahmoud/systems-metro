@@ -2,11 +2,9 @@
   "id": "L04-S08",
   "card": {
     "points": [
-      "A guard stops one missing popular item from becoming a flood of identical database reads.",
-      "With no guard, each request that arrives before the refill misses and reads the database.",
-      "With a lock, one caller fetches while the rest hold back until the new copy is ready.",
-      "A lock wait can have a time limit. A caller that would wait longer goes to the database itself.",
-      "Serving the old copy while one refresh runs avoids waiting, at the price of old answers."
+      "A guard stops one missing popular item from flooding the database: without it, every request before the refill misses and reads there.",
+      "With a lock, one caller fetches and the rest wait for the new copy. If the wait has a time limit, a caller past it reads the database itself.",
+      "Or serve the old copy while one refresh runs: nobody waits, but answers are old."
     ],
     "diagram": {
       "nodes": [
