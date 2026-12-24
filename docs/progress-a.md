@@ -10,7 +10,7 @@
 - [x] A1 metro map, station states, line complete
 - [x] A2 station card, station flow, rulings, retry
 - [x] A3 save, transfer code, manifest, service worker, update notice, Credits
-- [ ] OWNER GATE feedback
+- [ ] OWNER GATE feedback: deferred by the owner to a later testing cycle, 2026-12-24 (not answered)
 
 ## Phase notes
 - 2026-12-23: read the brief, spec, contract and amendment 1.
@@ -51,7 +51,10 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
-- Waiting on owner: feedback gate, opened 2026-12-24 on `frozen-2` (`a227868`). The one look found nothing that stops play (`docs/worker-notes/a-last-look.md`). For the report: `docs/report-a.md`. Record the owner's exact words and four grades in `requirements.json`, then one fix round and one retest.
+- 2026-12-24, feedback gate, first answer, forwarded by the dispatcher. To "Did dragging a card with your finger on a phone work?" the owner's exact word: "اشتغلت" (a button answer). Phone model not given. Still open: opinion in the owner's words, the four grades, title wording, pictures, the five tool limits. No verdict yet, so no fix round.
+- 2026-12-24, the feedback gate is DEFERRED by the owner to a later testing cycle, not answered. The owner's words, forwarded by the dispatcher: "إحنا عايزين نخلّص البناء نفسه دلوقتي ونشوف اللعبة ناقصها إيه من ناحية البناء. الtesting بعد كده هيدخل cycle تانية، فأنا عايز أفصل ده عن ده". No grades, no retest, no fix round until that cycle; the questions are not asked again.
+- 2026-12-24, title wording, the owner's words: "ضيف الكلمة". The title says "A metro map of how software systems work."
+- 2026-12-24, build-completion round, one attempt each: L01-S09 label "IP?"; L01-S08 tray edge; failed rows in sight after Run (`settle()` in `src/ui/play-host.js`); `setting` on a build part (`docs/plan-c.md`, `docs/template-views.md`); five or more dials in two columns after Run; `tests/a/card-points.mjs`. `tests/a/failed-build.mjs`; wrong dials' rules first (`rulesFor` in `src/play/answer.js`). On `5eda51f`: `tests/a` 63 of 63, `tests/b` 22 of 22, phone sweep 416 and 64 with 0 faults, journeys 11 of 11. What stays: `REPORT.md`.
 - 2026-12-24, state: a-turned (ruling on a turned phone, all journeys) and a-rules (rule check on `main` 73ee29e) are merged, both pass. `restart`, `feel`, `readability`, `launch` pass here; five more limits accepted by the dispatcher, still open to the owner (`docs/verify-limits.md`). a-big is merged (large monitors pass). a-long is done: a failed build's four reasons, a wrong dial's right number and the replay's last button fixed on phones; journeys 11 of 11 before the button's one-line fix. Second `MERGE READY` sent; next is the freeze. When the dispatcher says frozen: `docs/briefs/a-final-run.md`.
 - 2026-12-24, step 8 on `frozen-1` (digest 136f9aad…), results in `../a-shell-core/systems-metro/qa/`: `blind` PASS, `firstlook` FAIL (2 of 5 answers, word match), `review` FAIL (R3 only; 16 built, 7 not assessed), `art-review` FAIL (mean 1.9 of 5). All four reviewers are agents. Findings sent to the dispatcher; no game file changes before their go.
 - Fix round proposed, eight groups: phone ruling height, phone `sort` tray and "More below", tall empty `mark` tray on a phone, `trace` tap on an unlinked box, labels of three parallel arrows, uneven card text size, L01-S01's cache rule behind "More", K10's sentence on L13-S01. For the owner: R3 (six lines don't end with Build Under Load), the title's word "systems", the pictures.

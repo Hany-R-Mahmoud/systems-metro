@@ -87,7 +87,7 @@ test('setState then getState gives the same state for every key', async () => {
   const next = {
     diagram: DIAGRAMS.cycle, slots: { app: { id: 't', piece: 'cache', label: 'Cache' }, q: null }, links: [['app', 'w']],
     selected: ['q'], token: 'w', path: ['app', 'q', 'w'], marks: { app: 'right', q: 'wrong', w: 'missed' },
-    badges: { db: '40 ms' }, load: { db: 1.5 }, off: ['back'], lost: { app: 1 }, interactive: ['app', 'db'], counts: { app: 3 },
+    badges: { db: '40 ms' }, load: { db: 1.5 }, off: ['back'], lost: { app: 1 }, interactive: ['app', 'db', 'w'], counts: { app: 3, w: 600 }, settings: ['w'],
     names: { db: 'Platform 1' }, locked: false, drop: [['q', 'w']],
   };
   const got = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, next);
@@ -96,9 +96,11 @@ test('setState then getState gives the same state for every key', async () => {
     const one = await page.evaluate((s) => { window.board.setState(s); return window.board.getState(); }, { [key]: value });
     assert.deepEqual(one[key], value, key);
   }
-  assert.equal(await page.locator('button.sm-board-node').count(), 2);
+  assert.equal(await page.locator('button.sm-board-node').count(), 3);
   assert.equal(await page.locator('.sm-board-node.is-off').count(), 2, 'an off zone takes its nodes with it');
   assert.equal(await page.evaluate(() => window.board.nodeEl('app').getAttribute('aria-label')), 'App, 3 copies, 1 down, right');
+  assert.match(await page.evaluate(() => window.board.nodeEl('w').getAttribute('aria-label')), /set to 600/, 'a setting is not read as copies');
+  assert.equal(await page.evaluate(() => window.board.nodeEl('w').querySelector('.sm-board-count').textContent), '600');
   assert.deepEqual(errors, []);
   await page.close();
 });

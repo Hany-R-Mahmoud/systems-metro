@@ -8,7 +8,7 @@ export function mountTitle(el, { t, title, frame, progress, onStart, onCredits, 
   root.append(
     picture,
     heading('h1', 'sm-title-name', title),
-    make('p', 'sm-title-about', t('title.about', 'A metro map of how systems work. Read a station, then try it on a board.')),
+    make('p', 'sm-title-about', t('title.about', 'A metro map of how software systems work. Read a station, then try it on a board.')),
     button('sm-title-btn sm-title-start', 'open:map', t('title.start', 'Start'), onStart),
   );
   if (progress?.done) {

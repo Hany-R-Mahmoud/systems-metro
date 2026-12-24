@@ -37,13 +37,15 @@
   /* platforms one under another: the sign on the left, what arrived beside it */
   /* a bin is as tall as what stands in it; a short screen scrolls */
   .sm-play.sm-sort .sm-play-work { display: flex; flex-direction: column; min-height: 274px; }
+  /* the tray's own empty upper row already parts it from the bins */
+  .sm-play.sm-sort:not(.is-replay, .is-locked) > .sm-play-side > .sm-play-tray.is-signed { margin-top: -8px; }
   /* bins take what they hold, and any free room; the tray is as high as its cards */
   .sm-play.sm-sort:not(.is-replay) > .sm-play-work { min-height: min-content; } .sm-play.sm-sort:not(.is-replay) { grid-template-rows: auto minmax(min-content, 1fr) max-content; }
-  .sm-sort-bins { position: static; flex: 1 0 auto; flex-direction: column; gap: 6px; }
-  .sm-sort-bin { flex: 1 1 auto; flex-direction: row; min-height: 50px; }
+  .sm-sort-bins { position: static; flex: 1 0 auto; flex-direction: column; gap: 4px; }
+  .sm-sort-bin { flex: 1 1 auto; flex-direction: row; min-height: 48px; }
   .sm-play .sm-sort-sign { flex-direction: row; gap: 3px; width: 138px; min-height: 0; padding: 2px 3px; border-bottom: 0; border-right: 5px solid var(--ink); }
   .sm-sort-sign .sm-sort-icon { width: 16px; height: 16px; }
-  .sm-sort-inside { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: safe center; gap: 4px; padding: 3px; }
+  .sm-sort-inside { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: safe center; gap: 4px; padding: 1px 3px; }
   .sm-sort-inside .sm-sort-icon { display: none; }
   /* after Run an item also names its right bin, so it takes the whole width */
   .sm-sort.is-locked .sm-sort-bin:not(.is-crowded) .sm-sort-inside { grid-template-columns: minmax(0, 1fr); }

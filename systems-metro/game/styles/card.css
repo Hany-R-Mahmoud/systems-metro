@@ -60,6 +60,7 @@
 }
 .sm-title-name { font-size: var(--fs-xl); }
 .sm-title-about, .sm-lineend-words { max-width: 34em; }
+@media (max-height: 500px) { .sm-title-about { max-width: none; } }
 .sm-title-start { min-width: 200px; }
 .sm-title-quiet { display: flex; gap: var(--gap-3); }
 .sm-title-quiet .sm-title-btn { border-color: var(--concrete); background: transparent; font-size: var(--fs-base); }

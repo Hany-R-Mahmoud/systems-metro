@@ -109,7 +109,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
         game.act('submit', {
           ok: result.correct,
           solution: result.expected,
-          rules: lines && !result.correct ? [...new Set(lines.map((line) => line.rule))] : c.rules ?? family.meta.rules,
+          rules: lines && !result.correct ? [...new Set(lines.map((line) => line.rule))] : answering.rulesFor(family.meta, c, answer, result),
           notes: lines ? lines.map((line) => line.text) : result.notes,
         });
       } catch (error) {
@@ -153,17 +153,31 @@ export function mountPlay(el, { game, content, t, from = null }) {
     requestAnimationFrame(() => requestAnimationFrame(settle));
   }
 
+  // The least scroll from the top that shows what lies between, its top first if it is too tall.
+  function bring(top, bottom) {
+    const view = board.getBoundingClientRect();
+    board.scrollTop = Math.max(0, Math.min(bottom - view.bottom, top - view.top));
+  }
+
   // Marked cards (and the right answer) left under the sheet are brought up, from the replay's end line so no
   // row is cut in half. `place` rests at the top: the template would scroll the ask and the right answers away.
   function settle() {
     if (board.querySelector('.is-replay')) return;
-    // The right answer of `sort`, `order`, `trace` and `dial`: the least scroll that shows it, its top first if it is too tall.
-    const key = board.querySelector('.sm-order-key, .sm-trace-walks, .sm-sort-bins:has(small), .sm-dial-list:has(.sm-dial-answer:not(:empty))');
+    // A failed build: the rows that failed.
+    const missed = [...board.querySelectorAll('.bul-meter:not(.bul-ok, .bul-off)')];
+    if (missed.length) {
+      board.scrollTop = 0;
+      bring(missed[0].getBoundingClientRect().top, missed.at(-1).getBoundingClientRect().bottom);
+      return;
+    }
+    // The right answer of `sort`, `order` and `trace`, and the numbers of `dial`.
+    const key = board.querySelector('.sm-order-key, .sm-trace-walks, .sm-sort-bins:has(small), .sm-dial-list');
     if (key?.getClientRects().length) {
       board.scrollTop = 0;
       const at = key.getBoundingClientRect();
-      const view = board.getBoundingClientRect();
-      board.scrollTop = Math.max(0, Math.min(at.bottom - view.bottom, at.top - view.top));
+      // Dials with no "Right:" line belong to the replay's end line above them, which stays in sight.
+      const end = key.matches('.sm-dial-list:not(:has(.sm-dial-answer:not(:empty)))') && board.querySelector('.sm-play-end');
+      bring(end ? end.getBoundingClientRect().top : at.top, at.bottom);
       return;
     }
     if (!board.querySelector('.sm-place, .sm-mark-trays')) return;

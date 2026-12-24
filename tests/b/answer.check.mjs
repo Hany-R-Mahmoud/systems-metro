@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { bind, roundDecimal } from '../../systems-metro/game/src/play/bind.js';
-import { bindView, expectedFor, judge, plain } from '../../systems-metro/game/src/play/answer.js';
+import { bindView, expectedFor, judge, plain, rulesFor } from '../../systems-metro/game/src/play/answer.js';
 
 const read = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const view = (f) => read(`./views/${f}.json`);
@@ -168,4 +168,17 @@ test('the 41 gold cases: the key is right and changed answers are wrong', async 
     assert.ok(kinds.size >= 3, `${name}: ${[...kinds]}`);
   }
   assert.equal(total, 41);
+});
+
+test('a wrong dial brings its own rule to the front', () => {
+  const dials = [{ id: 'p50', rule: 'K2' }, { id: 'p95', rule: 'K2' }, { id: 'mean', rule: 'K3' }].map((d) => ({ ...d, label: d.id, min: 0, max: 9 }));
+  const family = (list) => ({ family: 'x', template: 'dial', rules: ['K1', 'K3', 'K2'], view: { dials: list } });
+  const expected = { p50: 1, p95: 2, mean: 3 };
+  const shown = (list, answer, correct = false) => rulesFor(family(list), { id: 'c', ask: '?' }, answer, { correct, expected });
+  assert.deepEqual(shown(dials, { ...expected, p50: 5 }), ['K2', 'K1', 'K3']);
+  assert.deepEqual(shown(dials, { ...expected, mean: 5 }), ['K3', 'K1', 'K2']);
+  assert.deepEqual(shown(dials, { p50: 5, p95: 5, mean: 5 }), ['K2', 'K3', 'K1'], 'in dial order, each once');
+  assert.deepEqual(shown(dials, expected, true), ['K1', 'K3', 'K2'], 'a right answer keeps the order');
+  assert.deepEqual(shown(dials.map(({ rule, ...d }) => d), { ...expected, p50: 5 }), ['K1', 'K3', 'K2'], 'no rule named');
+  assert.deepEqual(rulesFor(family(dials), { id: 'c', ask: '?', rules: ['K3', 'K2'] }, { ...expected, p50: 5 }, { correct: false, expected }), ['K2', 'K3'], 'the case names its rules');
 });

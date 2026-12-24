@@ -5,7 +5,7 @@ import { along, freeSpot, headBoxes, layout, normalise } from './layout.js';
 const SVG = 'http://www.w3.org/2000/svg';
 const MARKS = { right: 'M3 9l4 4 8-9', wrong: 'M4 4l10 10M14 4L4 14' };
 const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
-const blank = () => ({ slots: {}, links: [], drop: [], selected: [], token: null, path: [], marks: {}, badges: {}, load: {}, off: [], lost: {}, counts: {}, names: {}, locked: false });
+const blank = () => ({ slots: {}, links: [], drop: [], selected: [], token: null, path: [], marks: {}, badges: {}, load: {}, off: [], lost: {}, counts: {}, settings: [], names: {}, locked: false });
 const CUT = 44; // side of a Remove button
 const TIE = 13; // a Remove button this far from every other link reads as its own link's
 const AT = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9]; // where on a link to try a badge or a button
@@ -27,6 +27,7 @@ const defaults = {
   'board.isOff': '{name} (off)',
   'board.empty': 'empty slot',
   'board.copies': '{n} copies',
+  'board.setTo': 'set to {n}',
   'board.down': '{n} down',
   'board.selected': 'selected',
   'board.right': 'right',
@@ -228,7 +229,8 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     item.tag.hidden = !node.tag;
     const count = state.counts[id] ?? node.count ?? 1;
     const lost = state.lost[id] ?? 0;
-    item.count.textContent = lost ? `${Math.max(0, count - lost)}/${count}` : `×${count}`;
+    const set = state.settings.includes(id); // the number is a setting of this part, not how many of it there are
+    item.count.textContent = lost ? `${Math.max(0, count - lost)}/${count}` : `${set ? '' : '×'}${count}`;
     item.count.hidden = count === 1 && !lost;
     const load = state.load[id];
     item.load.hidden = load === undefined;
@@ -251,7 +253,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       'is-token': state.token === id,
       'is-off': isOff(id),
       'is-missed': mark === 'missed',
-      'is-stack': count > 1,
+      'is-stack': count > 1 && !set,
       'is-lost': lost > 0,
       'is-overload': load > 1,
       'has-load': load !== undefined,
@@ -267,7 +269,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
         empty && say('board.empty'),
         node.tag,
         badge,
-        count !== 1 && say('board.copies', { n: count }),
+        (set || count !== 1) && say(set ? 'board.setTo' : 'board.copies', { n: count }),
         lost > 0 && say('board.down', { n: lost }),
         flags['is-selected'] && say('board.selected'),
         mark && say(`board.${mark}`),

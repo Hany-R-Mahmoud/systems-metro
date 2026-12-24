@@ -2,6 +2,8 @@
 
 Digest `sha256:c13833ff9bfb5a3d7d1aea00afae4a215235a5bff593088e73d16ece55c2443b`. Progress: `docs/progress-a.md`.
 
+Older than `REPORT.md`, which holds the state after the build-completion round. The feedback gate is deferred by the owner to a later testing cycle, not answered.
+
 ## Built
 A0 to A3: the metro map, line views, station cards, rulings, retry, progress, transfer code, offline use, Credits. 13 lines, 120 stations.
 
@@ -12,6 +14,10 @@ A0 to A3: the metro map, line views, station cards, rulings, retry, progress, tr
 | Lead B's check files | fix round tree | 15 of 16; `labels` fails on one card (known 1) |
 | Journeys | fix round tree | 11 of 11 |
 | The one look | `frozen-2` | nothing stops play (`docs/worker-notes/a-last-look.md`) |
+| Dispatcher's final pass | `frozen-2` | 8 pass (`launch`, `restart`, `feel` p95 17.3 ms over 756 trials, `onboarding`, `readability`, `copy`, `assets`, `dominance`), 5 off, 13 fail as accepted limits, no new failure; `firstlook`, `blind`, `spec` hold results for `frozen-1` only |
+| Journeys, dispatcher | `frozen-2` | 11 of 11 |
+| Every line ends with Build Under Load (R3), dispatcher | `frozen-2` | 13 of 13 lines |
+| Finger drag on a phone | `frozen-2` | the owner: "اشتغلت" (it worked); phone model not given |
 | Newcomer playtest `blind` | `frozen-1` | pass |
 | First look `firstlook` | `frozen-1` | fail: 2 of 5 answers, compared word by word |
 | Contract review `review` | `frozen-1` | fail: R3 only; 16 built, 7 not judged |
@@ -35,7 +41,7 @@ Accepted limits of the tool: `docs/verify-limits.md` (13). Five of them, `i18n`,
 D-1, batch 3: no pictures for the six new stations. Evidence: no such file in `assets/owner/`. Meanwhile the card shows the shared `rush-hour` picture and the row in the line has none. Unlock: six pictures from the owner, `station-<id>`.
 
 ## Nobody checked
-A real finger or a real phone; Safari and Firefox; a screen reader; motion on video; the install prompt; a human newcomer.
+A real phone beyond the owner's one drag; Safari and Firefox; a screen reader; motion on video; the install prompt; a human newcomer.
 
 ## Prompt findings
 The four in `docs/progress-a.md`, and: D3 and U4 end every line with Build Under Load, while C3 and `data/curriculum.json` do so on 7 of 13 lines. The owner settled it (amendment 12).

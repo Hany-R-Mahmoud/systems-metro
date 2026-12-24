@@ -46,7 +46,7 @@
     {
      "from": "br",
      "to": "dns",
-     "label": "address?"
+     "label": "IP?"
     },
     {
      "from": "br",
