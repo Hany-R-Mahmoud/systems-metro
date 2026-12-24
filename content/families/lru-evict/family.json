@@ -2,7 +2,7 @@
  "family": "lru-evict",
  "template": "mark",
  "rules": ["K6"],
- "replay": "A seed varies the capacity (1 to 4) and a sequence of 3 to 10 key accesses; at least one key always leaves.",
+ "replay": "A seed varies a sequence of 4 or 5 key accesses with room for 2, the size of the first try; at least one key always leaves.",
  "levels": "Room for 3 or 4, 10 to 12 reads, 3 or more keys leave, and reading a held key matters.",
  "view": {
   "ask": "Which keys leave, in order?",
