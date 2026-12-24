@@ -1,0 +1,10 @@
+Goal: `tests/c/build-page.html` works with the current adapter, and the build board check runs again.
+Work in the worktree the prompt names. Files you own: `tests/c/build-page.html`, `tests/c/build-template.check.mjs` (only if the page alone cannot carry the repair), `docs/worker-notes/c-play.md`. No game file: nothing under `systems-metro/game/` changes.
+Known: the page starts the adapter (`systems-metro/game/src/ga-adapter.js`) without `game`, so `legalActions` throws and the check crashes. A hidden, non-empty `.sm-ui-view` on the page made it pass once; the adapter has changed since, so read how it now finds the screen, the offered moves and the redraw after a restore, and give the page the least it needs. The page must still offer the build board's own controls (`run`, `plus`, `minus`, `node:<id>`) and nothing made up, or the check's plays by name mean nothing.
+Steps:
+1. Repair. Show that the check still fails when it should: once, with a control that stays named after Run or a similar small break on a scratch copy in `.logs/`.
+2. Run the whole check once at 358, 390 and 1280, then at 328, one width after the other: `node tests/c/build-template.check.mjs <folder> <width>`. Count case screens, plays by name and faults per width.
+3. A fault in a `build` screen itself is not repaired and not worked around: report station or family, case and size.
+Machine rule: one browser at a time. Start a run only when the one-minute load (`sysctl -n vm.loadavg`, first number) is under 20; pause above 25. A failure only on a page that did not load is rerun alone once.
+Rules: no git commits, no sub-agents, no web. One simple command at a time with absolute paths. Long output to `.logs/`. Never `pkill` or kill by name: stop only a server you started, by its PID. Screenshots only in `/private/tmp/claude-502/s/850531324409/scratchpad/codex-debug-screenshots/page/`, deleted at the end. If a hook or permission check blocks a command, retry it once later; if it fails again, stop that part and report the exact error. Step cap about 30 tool calls.
+Report in 8 lines or fewer: what the page now has and why, counts per width, each fault, what was not checked.

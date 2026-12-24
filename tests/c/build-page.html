@@ -21,7 +21,8 @@
 <!-- Serve the worktree root. ?family=rush-hour&case=<case id or seed-N> opens one case. -->
 <body>
 <nav id="list"></nav>
-<div id="play" hidden></div>
+<!-- sm-ui-view: how the adapter knows the screen is drawn, so it offers the board's own controls -->
+<div id="play" class="sm-ui-view" hidden></div>
 <script type="module">
   import { mount } from '../../systems-metro/game/src/play/build/index.js';
   import { judge } from '../../systems-metro/game/src/play/answer.js';
