@@ -1,5 +1,5 @@
 // Template of game/sw.js. tools/build-sw.mjs fills the placeholders; never edit the generated file.
-const VERSION = 'a5e7706001f4aa94';
+const VERSION = '893aa66baa0e2a75';
 const FILES = [
  "art/cast-conductor.webp",
  "art/conductor-cheer.webp",
@@ -875,6 +875,7 @@ const LATER = {
  "art/station-L01-S07.webp": "3cdc4f792191",
  "art/station-L01-S08.webp": "e3f4c569d2cc",
  "art/station-L01-S09.webp": "2f9ac15484e8",
+ "art/station-L01-S10.webp": "05a93040a09a",
  "art/station-L02-S01.webp": "46701c6cfe72",
  "art/station-L02-S02.webp": "cab1d213ca0d",
  "art/station-L02-S03.webp": "1192f2320563",
@@ -884,6 +885,7 @@ const LATER = {
  "art/station-L02-S07.webp": "bd74ec30d5ff",
  "art/station-L02-S08.webp": "dabbadfb7d36",
  "art/station-L02-S09.webp": "e4bc3ed9b2c1",
+ "art/station-L02-S10.webp": "1f3fab2c0ee8",
  "art/station-L03-S01.webp": "15f209fd5d22",
  "art/station-L03-S02.webp": "d2bedd7f0a4c",
  "art/station-L03-S03.webp": "ff9df168689b",
@@ -938,6 +940,7 @@ const LATER = {
  "art/station-L08-S07.webp": "7057e2ab8e62",
  "art/station-L08-S08.webp": "bc2e1308e59c",
  "art/station-L08-S09.webp": "f7a6fe20280e",
+ "art/station-L08-S10.webp": "5dd2cca980bc",
  "art/station-L09-S01.webp": "be6fdd00c8ff",
  "art/station-L09-S02.webp": "7006513507eb",
  "art/station-L09-S03.webp": "cd48127d4a09",
@@ -955,6 +958,7 @@ const LATER = {
  "art/station-L10-S06.webp": "928b5ac8d90c",
  "art/station-L10-S07.webp": "fe97be472eef",
  "art/station-L10-S08.webp": "d3b58f4d3975",
+ "art/station-L10-S09.webp": "48ffd8780dfe",
  "art/station-L11-S01.webp": "b9bd83ccadbd",
  "art/station-L11-S02.webp": "bfd9a7893c84",
  "art/station-L11-S03.webp": "45c5a9398e4e",
@@ -964,6 +968,7 @@ const LATER = {
  "art/station-L11-S07.webp": "0ed44bf17303",
  "art/station-L11-S08.webp": "639de6a0b62d",
  "art/station-L11-S09.webp": "f7ba23046cad",
+ "art/station-L11-S10.webp": "34f7046a9acb",
  "art/station-L12-S01.webp": "eceaef12121f",
  "art/station-L12-S02.webp": "5c4835093ade",
  "art/station-L12-S03.webp": "380da06c3d2f",
@@ -972,6 +977,7 @@ const LATER = {
  "art/station-L12-S06.webp": "c2893ed6c06e",
  "art/station-L12-S07.webp": "0d1393ce3ff6",
  "art/station-L12-S08.webp": "e56cf761c6ee",
+ "art/station-L12-S09.webp": "8acd5fd089f7",
  "art/station-L13-S01.webp": "e32f53f92e00",
  "art/station-L13-S02.webp": "72d1b773e6e1",
  "art/station-L13-S03.webp": "18c56ebba1c8",
