@@ -2,10 +2,10 @@
  "id": "L02-S03",
  "card": {
   "points": [
-   "Replies get lost on networks. Knowing what a repeat does tells you which requests may be sent again.",
+   "Replies get lost on networks, so know what a repeat does before you send one.",
    "A safe method asks for no change on the server. GET is safe; POST, PUT, PATCH and DELETE are not.",
-   "Idempotent: after the first copy, exact repeats are meant to change nothing more. PUT, DELETE and GET do this; POST and PATCH give no promise.",
-   "A client may resend an idempotent request after a lost reply.",
+   "Idempotent: exact repeats are meant to change nothing more. PUT, DELETE and GET are; POST and PATCH give no promise.",
+   "The first copy of an idempotent request may still make a change. A client may resend it after a lost reply.",
    "What a repeated PATCH does depends on the change it carries."
   ],
   "diagram": {

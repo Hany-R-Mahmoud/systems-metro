@@ -2,10 +2,11 @@
  "id": "L11-S06",
  "card": {
   "points": [
-   "OpenID Connect adds sign-in to OAuth. Swapping the code returns an ID token about the sign-in, with the access token for calling APIs.",
+   "OpenID Connect adds sign-in to OAuth. Swapping the code returns an ID token and an access token.",
    "The app accepts the ID token only if issuer, audience, expiry and nonce all match what it expects.",
-   "Other profile and email details come from UserInfo, called with the access token. They count only if they name the same user.",
-   "This is how the app learns who the user is. UserInfo is an endpoint for details not already in the ID token."
+   "UserInfo gives other profile and email details. They count only if they name the same user.",
+   "The ID token is about the sign-in: from it the app learns who the user is. The access token is for calling APIs.",
+   "UserInfo is an endpoint, called with the access token, for details not already in the ID token."
   ],
   "diagram": {
    "nodes": [

@@ -2,9 +2,10 @@
   "id": "L07-S04",
   "card": {
     "points": [
-      "Partitions split a topic so several readers can work at once, while related messages stay together.",
-      "While the partition count holds, a key keeps its partition: here, the remainder of key number divided by count. Partitions count from 0.",
-      "Adding partitions changes that division for new messages. Messages already stored stay where they are.",
+      "Partitions split a topic so several readers can work at once. Related messages stay together.",
+      "Here a key's partition is the remainder of key number divided by partition count, counting from 0.",
+      "Adding partitions changes that for new messages. Stored messages stay where they are.",
+      "While the partition count holds, a key always lands in the same partition.",
       "Order is promised within one partition, not between partitions."
     ],
     "diagram": {

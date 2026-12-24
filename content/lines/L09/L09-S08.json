@@ -3,10 +3,11 @@
  "card": {
   "points": [
    "Saying no early to some requests lets an almost overloaded server keep serving the others.",
-   "Importance, highest first: Must, High, Low, Spare. Once a request is turned away for lack of room, nothing less important is served.",
-   "With graceful degradation the server still answers, less fully but at lower cost: say, a rough cached result instead of a fresh one.",
-   "Here, inside one level of importance, the earlier arrival wins.",
-   "Work that cannot finish before its caller gives up is dropped. Here, finishing exactly at the limit still counts."
+   "Importance: Must, High, Low, Spare. Once one is refused for lack of room, nothing less important is served.",
+   "Graceful degradation answers less fully at lower cost: say, a rough cached result.",
+   "Must is the highest level. Here, inside one level, the earlier arrival wins.",
+   "Work that cannot finish before its caller gives up is dropped. Here, finishing exactly at the limit still counts.",
+   "The rough cached result stands in for a freshly worked out one."
   ],
   "diagram": {
    "nodes": [
