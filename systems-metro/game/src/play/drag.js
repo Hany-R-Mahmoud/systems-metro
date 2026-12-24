@@ -18,6 +18,36 @@ export function scrollerOf(node) {
   return null;
 }
 
+const SHADE = 28; // the shell's "more below" shade lies on top of what sticks at the foot
+
+/**
+ * Scrolls what it must so that `node` is in sight: below the top of the screen, clear of the shade, and of
+ * Run and the tray where they stick at the foot. What is in sight already does not move.
+ */
+export function bringIntoView(node) {
+  const root = node.closest('.sm-play');
+  if (!root) return;
+  const stuck = [...root.querySelectorAll('.sm-play-run, .sm-play-tray')]
+    .filter((el) => el.offsetHeight && getComputedStyle(el).position === 'sticky');
+  const holder = stuck.find((el) => el.contains(node));
+  // what sticks is in sight where it is: only its own box may need to scroll
+  if (holder) {
+    const at = node.getBoundingClientRect();
+    const box = holder.getBoundingClientRect();
+    holder.scrollTop += Math.max(0, at.bottom - box.bottom) || Math.min(0, at.top - box.top);
+    return;
+  }
+  node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const screen = scrollerOf(root);
+  if (!screen) return;
+  const at = node.getBoundingClientRect();
+  const view = screen.getBoundingClientRect();
+  const top = Math.max(0, view.top);
+  const foot = Math.min(innerHeight, view.bottom, ...stuck.map((el) => el.getBoundingClientRect().top - SHADE));
+  if (at.bottom > foot) screen.scrollTop += Math.min(at.bottom - foot, at.top - top);
+  else if (at.top < top) screen.scrollTop -= top - at.top + 6;
+}
+
 /**
  * @typedef {{ id: string, el: HTMLElement, external?: boolean }} Spot
  * @param {{ root: HTMLElement, sources: () => Spot[], targets: () => Spot[],
@@ -128,6 +158,9 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     if (!source || off(source.el)) return;
     setHeld(source.id);
     announce?.(text('play.picked', { name: nameOf(source.el) }));
+    // where it can go is in sight too
+    const places = targets().filter((t) => !t.el.contains(source.el) && t.el.offsetHeight);
+    if (places.length) bringIntoView(places[0].el);
   }
 
   // Says where cards are cut off: at the foot of their own box, or over Run when the whole screen scrolls.
@@ -136,6 +169,8 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     let below = false;
     for (const box of scrolls) {
       const own = box.scrollHeight - box.clientHeight > 16; // less than that is padding, not a card
+      // a few px over must not catch the swipe that should scroll the screen (play.css)
+      box.classList.toggle('is-snug', !own);
       box.dataset.more = text('play.more');
       box.classList.toggle('has-more', own && box.scrollTop + box.clientHeight < box.scrollHeight - 4);
       if (!own && run && scrollerOf(box.parentElement)) {

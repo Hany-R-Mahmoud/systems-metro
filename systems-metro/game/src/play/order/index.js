@@ -1,7 +1,7 @@
 // `order`: put step tiles on a stretch of metro track (docs/template-views.md section 5).
 import { bindView, plain } from '../answer.js';
 import { mountFrame, markIcon } from '../frame.js';
-import { makeMover } from '../drag.js';
+import { bringIntoView, makeMover } from '../drag.js';
 import { addStrings, text } from '../strings.js';
 import { pieceSvg } from '../../icons/pieces.js';
 
@@ -223,6 +223,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     const had = document.activeElement === button;
     const n = placed[part].length + 1;
     commit([...placed[part], id], n - 1);
+    bringIntoView(stopButton(n - 1)); // where it went
     if (had && button.disabled) {
       const at = buttons.findIndex((b) => b.el === button);
       const next = [...buttons.slice(at + 1), ...buttons.slice(0, at)].find((b) => !b.el.disabled);

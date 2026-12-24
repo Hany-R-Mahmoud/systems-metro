@@ -76,6 +76,10 @@
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo { grid-column: 1; align-self: end; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-run { grid-column: 2; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--tile); }
   .sm-play:not(.is-replay) > .sm-play-side > .sm-play-undo[hidden] ~ .sm-play-run { grid-column: 1 / -1; }
+  /* the pieces stay at the foot while the places they go to scroll by above them */
+  .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked) > .sm-play-side > .sm-play-tray:not(:empty) { position: sticky; bottom: 54px; z-index: 1; max-height: 50dvh; overflow: auto; background: var(--tile); box-shadow: 0 -2px 0 var(--ink), 0 8px 0 var(--tile); }
+  .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked) > .sm-play-side > .sm-play-tray.is-snug { overflow: hidden; }
+  .sm-ui-play-body:has(.sm-play:not(.is-locked) .sm-play-tray:not(:empty)) > .sm-ui-play-more { visibility: hidden; }
   /* inside the shell the screen grows and the shell's board is the one scroller */
   .sm-ui-play .sm-play.sm-play:not(.is-replay) { height: auto; min-height: 100%; overflow: visible; }
   .sm-ui-play .sm-ui-play-board { scroll-padding-bottom: 64px; }

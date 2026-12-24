@@ -3,7 +3,7 @@ import { mountBoard } from '../../board/board.js';
 import { normalise } from '../../board/layout.js';
 import { pieceSvg } from '../../icons/pieces.js';
 import { bindView, plain } from '../answer.js';
-import { makeMover, scrollerOf } from '../drag.js';
+import { bringIntoView, makeMover, scrollerOf } from '../drag.js';
 import { markIcon, mountFrame } from '../frame.js';
 import { addStrings, text } from '../strings.js';
 
@@ -73,6 +73,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   });
   const root = frame.work.parentElement;
   root.classList.add('sm-mark-root');
+  // entries that are numbers themselves get no second number under them: it reads as an unnamed row
+  root.querySelectorAll('.sm-play-strip-items').forEach((list, i) => list.classList.toggle('is-numbers', bound.strips[i].items.every((x) => /^\d+$/.test(x.label))));
 
   const snapshot = () => picks.map((list) => [...list]);
 
@@ -191,6 +193,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     // a tray above the cards may have grown: the screen keeps the tapped card under the finger
     const screen = scrollerOf(root);
     if (screen) screen.scrollTop += top() - was;
+    // where it went is in sight too; the tapped card stays put at the foot
+    bringIntoView(trays[part].row.children[picks[part].length - 1]);
     frame.announce(text('mark.added', { name: nameOf(id), tray: parts[part].label }));
   }
 
@@ -451,6 +455,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     if (locked) return;
     locked = true;
     frame.lock();
+    // the cards can't be used any more: the trays get their room
+    if (tiles) frame.trayEl.hidden = true;
     draw();
   }
 
@@ -490,8 +496,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       key = lists.map((e, i) => ({ list: plain(e), ordered: e?.orderMatters ?? parts[i].ordered === true }));
       locked = true;
       frame.lock();
-      // the cards can't be used any more: their room goes to the right answer
-      if (tiles) frame.trayEl.hidden = true;
+      if (tiles) frame.trayEl.hidden = true; // their room goes to the right answer
       else {
         const wrong = key.findIndex((k, i) => [...k.list].sort().join() !== [...picks[i]].sort().join());
         if (wrong >= 0) { part = wrong; if (parts.length > 1) frame.setPart(part); }

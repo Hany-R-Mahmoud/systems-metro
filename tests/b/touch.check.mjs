@@ -107,7 +107,8 @@ async function swipe(page, send, card) {
   await send('touchMove', x, y + by); // the finger rests before it lifts: no fling
   await send('touchEnd');
   await page.waitForTimeout(250);
-  assert.notEqual((await scroller(card)).top, at.top, 'the swipe scrolls');
+  const where = await card.evaluate((el) => JSON.stringify([...el.ownerDocument.querySelectorAll('.sm-play, .sm-play-tray')].map((x) => [x.className.slice(0, 20), x.scrollTop, x.scrollHeight - x.clientHeight, Math.round(x.getBoundingClientRect().top), Math.round(el.getBoundingClientRect().top)])));
+  assert.notEqual((await scroller(card)).top, at.top, `the swipe scrolls: from ${JSON.stringify(at)} by ${by}, now ${where}`);
   assert.equal(await answer(page), before, 'the swipe places nothing');
   assert.equal(await picked(page), 0, 'the swipe picks nothing up');
   assert.equal(await page.locator('#host .sm-play-ghost').count(), 0);
