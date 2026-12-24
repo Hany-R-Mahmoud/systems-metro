@@ -1,0 +1,263 @@
+{
+ "family": "rush-lanes",
+ "replay": "A seed changes the page views, files per page, hold time, round trip, edge server, targets and build.",
+ "model": "See docs/model-extensions.md, lanes. Steady state, new visitors, one file at a time per connection.",
+ "cases": [
+  {
+   "id": "lanes-near-two",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 400,
+    "filesPerPage": 24,
+    "holdSeconds": 20,
+    "roundTripMs": 50,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 5000,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 350,
+     "budget": 350
+    }
+   },
+   "build": {
+    "edgeServers": 3,
+    "lanes": 2
+   }
+  },
+  {
+   "id": "lanes-near-two-servers",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 400,
+    "filesPerPage": 24,
+    "holdSeconds": 20,
+    "roundTripMs": 50,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 5000,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 350,
+     "budget": 350
+    }
+   },
+   "build": {
+    "edgeServers": 2,
+    "lanes": 6
+   }
+  },
+  {
+   "id": "lanes-near-four-servers",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 400,
+    "filesPerPage": 24,
+    "holdSeconds": 20,
+    "roundTripMs": 50,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 5000,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 350,
+     "budget": 350
+    }
+   },
+   "build": {
+    "edgeServers": 4,
+    "lanes": 8
+   }
+  },
+  {
+   "id": "lanes-near-one-each",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 400,
+    "filesPerPage": 24,
+    "holdSeconds": 20,
+    "roundTripMs": 50,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 5000,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 350,
+     "budget": 350
+    }
+   },
+   "build": {
+    "edgeServers": 1,
+    "lanes": 1
+   }
+  },
+  {
+   "id": "lanes-far-five-servers",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 1000,
+    "filesPerPage": 12,
+    "holdSeconds": 30,
+    "roundTripMs": 100,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 2500,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 700,
+     "budget": 650
+    }
+   },
+   "build": {
+    "edgeServers": 5,
+    "lanes": 3
+   }
+  },
+  {
+   "id": "lanes-far-six-lanes",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 1000,
+    "filesPerPage": 12,
+    "holdSeconds": 30,
+    "roundTripMs": 100,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 2500,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 700,
+     "budget": 650
+    }
+   },
+   "build": {
+    "edgeServers": 6,
+    "lanes": 6
+   }
+  },
+  {
+   "id": "lanes-far-two-lanes",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 1000,
+    "filesPerPage": 12,
+    "holdSeconds": 30,
+    "roundTripMs": 100,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 2500,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 700,
+     "budget": 650
+    }
+   },
+   "build": {
+    "edgeServers": 6,
+    "lanes": 2
+   }
+  },
+  {
+   "id": "lanes-far-four-lanes",
+   "tag": "rush-lanes",
+   "rules": [
+    "K133",
+    "K1312",
+    "K1321",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "New visitors load a page over HTTPS with HTTP/1.1. Change the build until every target is met.",
+   "scenario": {
+    "model": "lanes",
+    "pagesPerSecond": 1000,
+    "filesPerPage": 12,
+    "holdSeconds": 30,
+    "roundTripMs": 100,
+    "edge": {
+     "connections": 20000,
+     "capacityRps": 2500,
+     "unitCost": 100
+    },
+    "targets": {
+     "pageMs": 700,
+     "budget": 650
+    }
+   },
+   "build": {
+    "edgeServers": 6,
+    "lanes": 4
+   }
+  }
+ ]
+}

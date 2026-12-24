@@ -1,0 +1,133 @@
+{
+  "family": "rush-lanes",
+  "answers": [
+    {
+      "id": "lanes-near-two",
+      "values": {
+        "openConnections": "16000",
+        "requestsPerSecond": "10000",
+        "pageMs": "750",
+        "cost": "300"
+      },
+      "checks": {
+        "requests": true,
+        "open": true,
+        "page": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-near-two-servers",
+      "values": {
+        "openConnections": "48000",
+        "requestsPerSecond": "10000",
+        "pageMs": "350",
+        "cost": "200"
+      },
+      "checks": {
+        "requests": true,
+        "open": false,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-near-four-servers",
+      "values": {
+        "openConnections": "64000",
+        "requestsPerSecond": "10000",
+        "pageMs": "300",
+        "cost": "400"
+      },
+      "checks": {
+        "requests": true,
+        "open": true,
+        "page": true,
+        "budget": false
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-near-one-each",
+      "values": {
+        "openConnections": "8000",
+        "requestsPerSecond": "10000",
+        "pageMs": "1350",
+        "cost": "100"
+      },
+      "checks": {
+        "requests": false,
+        "open": true,
+        "page": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-far-five-servers",
+      "values": {
+        "openConnections": "90000",
+        "requestsPerSecond": "13000",
+        "pageMs": "700",
+        "cost": "500"
+      },
+      "checks": {
+        "requests": false,
+        "open": true,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-far-six-lanes",
+      "values": {
+        "openConnections": "180000",
+        "requestsPerSecond": "13000",
+        "pageMs": "500",
+        "cost": "600"
+      },
+      "checks": {
+        "requests": true,
+        "open": false,
+        "page": true,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-far-two-lanes",
+      "values": {
+        "openConnections": "60000",
+        "requestsPerSecond": "13000",
+        "pageMs": "900",
+        "cost": "600"
+      },
+      "checks": {
+        "requests": true,
+        "open": true,
+        "page": false,
+        "budget": true
+      },
+      "pass": false
+    },
+    {
+      "id": "lanes-far-four-lanes",
+      "values": {
+        "openConnections": "120000",
+        "requestsPerSecond": "13000",
+        "pageMs": "600",
+        "cost": "600"
+      },
+      "checks": {
+        "requests": true,
+        "open": true,
+        "page": true,
+        "budget": true
+      },
+      "pass": true
+    }
+  ]
+}
