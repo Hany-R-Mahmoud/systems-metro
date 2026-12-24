@@ -31,8 +31,10 @@ const overlaps = (page) => page.evaluate(() => {
     }
     return { el, left, top, right, bottom };
   }).filter((b) => b.right - b.left > 1 && b.bottom - b.top > 1);
+  // the tray that sticks at the foot lies over what scrolls under it, as Run does
+  const stuck = (el) => { const tray = el.closest('.sm-play-tray'); return Boolean(tray) && getComputedStyle(tray).position === 'sticky'; };
   return seen.flatMap((a, i) => seen.slice(i + 1)
-    .filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
+    .filter((b) => stuck(a.el) === stuck(b.el) && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
     .map((b) => `${a.el.textContent} over ${b.el.textContent}`));
 });
 
@@ -118,10 +120,11 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 358, height: 620 }
     try {
       const seen = await page.evaluate(() => {
         const tray = document.querySelector('.sm-play-tray');
-        const run = document.querySelector('.sm-play-run').getBoundingClientRect();
+        const page = document.querySelector('.sm-play');
         return {
           whole: tray.scrollHeight <= tray.clientHeight + 1,
-          below: [...tray.querySelectorAll('[data-src]')].some((card) => card.getBoundingClientRect().bottom > run.top + 8),
+          // the cards stick above Run: what may be missed is the page under them
+          below: page.scrollTop + page.clientHeight < page.scrollHeight - 16,
           more: Boolean(document.querySelector('.sm-play-run.has-below')),
         };
       });

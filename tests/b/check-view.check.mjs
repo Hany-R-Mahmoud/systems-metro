@@ -103,3 +103,27 @@ test('total: a whole number that holds the key, with two trays or more', async (
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('dial: total needs a limit and whole numbers; a wheel answer needs a way by single digits', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sm-view-dial-'));
+  try {
+    await writeFile(join(dir, 'solve.js'), 'export const solve = (c) => ({ answer: c.key });\n'); // loaded once: the key comes from the case
+    const whole = [{ id: 'a', label: 'A', min: 0, max: 4 }, { id: 'b', label: 'B', min: 0, max: 4 }];
+    const wheel = (min, max, start) => [{ id: 'a', label: 'A', min, max, start, decimals: 2 }];
+    for (const [dials, answer, total, problem] of [
+      [whole, { a: 1, b: 2 }, { limit: '$.budget' }],
+      [whole, { a: 1, b: 2 }, {}, /total needs a whole number `limit`/],
+      [wheel(98, 99.99, 98), { a: '99.57' }, { limit: 3 }, /total is for whole-number dials only/],
+      [wheel(98, 99.99, 98), { a: '99.57' }],
+      [wheel(0.95, 1, 0.95), { a: '1.00' }, undefined, /1\.00 can't be reached by turning one digit at a time from 0\.95/],
+    ]) {
+      await writeFile(join(dir, 'cases.json'), JSON.stringify({ cases: [{ id: 'x', budget: 3, key: answer }] }));
+      await writeFile(join(dir, 'family.json'), JSON.stringify({ family: 'made', template: 'dial', view: { ask: 'Set.', dials, ...(total ? { total } : {}) } }));
+      const problems = (await checkView(dir)).join('\n');
+      if (problem) assert.match(problems, problem);
+      else assert.equal(problems, '');
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

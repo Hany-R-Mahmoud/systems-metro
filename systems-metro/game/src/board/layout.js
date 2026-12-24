@@ -314,13 +314,13 @@ function stacked({ from, to, points }, near) {
 }
 
 // Grid search with 8 directions and turns of 45 degrees only, for links the simple shapes can't make.
-function search(a, goal, blocked, used, width, height, taboo) {
-  const i0 = Math.ceil((2 - a.x) / STEP);
-  const j0 = Math.ceil((2 - a.y) / STEP);
-  const cols = Math.floor((width - 2 - a.x) / STEP) - i0 + 1;
-  const rows = Math.floor((height - 2 - a.y) / STEP) - j0 + 1;
+function search(a, goal, blocked, used, width, height, taboo, step) {
+  const i0 = Math.ceil((2 - a.x) / step);
+  const j0 = Math.ceil((2 - a.y) / step);
+  const cols = Math.floor((width - 2 - a.x) / step) - i0 + 1;
+  const rows = Math.floor((height - 2 - a.y) / step) - j0 + 1;
   if (cols < 1 || rows < 1) return null;
-  const pos = (cell) => [a.x + (i0 + (cell % cols)) * STEP, a.y + (j0 + Math.floor(cell / cols)) * STEP];
+  const pos = (cell) => [a.x + (i0 + (cell % cols)) * step, a.y + (j0 + Math.floor(cell / cols)) * step];
   const cost = new Float64Array(cols * rows * 8).fill(Infinity);
   const prev = new Int32Array(cols * rows * 8).fill(-1);
   const heap = [];
@@ -373,8 +373,8 @@ function search(a, goal, blocked, used, width, height, taboo) {
       if (c >= cost[next * 8 + d]) continue;
       cost[next * 8 + d] = c;
       prev[next * 8 + d] = state;
-      const hx = Math.abs(gx - x) / STEP;
-      const hy = Math.abs(gy - y) / STEP;
+      const hx = Math.abs(gx - x) / step;
+      const hy = Math.abs(gy - y) / step;
       push(c + Math.max(hx, hy) + 0.41 * Math.min(hx, hy), c, next * 8 + d);
     }
   }
@@ -415,7 +415,7 @@ function trim(points, r) {
 }
 
 // The way of one pair of nodes, centre to centre. `drawn` gives the lines a way is drawn as (one per twin).
-function route(link, nodes, w, h, used, width, height, side, drawn) {
+function route(link, nodes, w, h, used, width, height, side, drawn, tight) {
   const a = nodes[link.from];
   const b = nodes[link.to];
   const near = bucket(used);
@@ -435,8 +435,10 @@ function route(link, nodes, w, h, used, width, height, side, drawn) {
   };
   let best;
   let straight;
-  // 10 px from boxes it doesn't belong to (plus the room a twin needs beside it), 5 px where no way allows that
-  for (const pad of [10 + side, 5]) {
+  // 10 px from boxes it doesn't belong to (plus the room a twin needs beside it), 5 px where no way allows that.
+  // Boxes nearer than 10 px leave no such way: there, 1 px, searched on a grid fine enough to find the gap.
+  const tries = [[10 + side, STEP], [5, STEP], ...(tight ? [[1, STEP / 2]] : [])];
+  for (const [pad, step] of tries) {
     const blocked = Object.keys(nodes).filter((id) => id !== link.from && id !== link.to).map((id) => rect(nodes[id], w, h, pad));
     const open = (pts) => !blocked.some((r) => pts.slice(1).some((p, i) => hits(pts[i], p, r)));
     const clear = simpleRoutes(a, b).filter(open);
@@ -444,7 +446,7 @@ function route(link, nodes, w, h, used, width, height, side, drawn) {
     // the first way that lies on no link: a simple one, then any way round, then a simple one moved aside
     for (const ways of [
       () => [...clear].sort((p, q) => p.length - q.length),
-      () => [search(a, goal, blocked, used, width, height, taboo)].filter(Boolean),
+      () => [search(a, goal, blocked, used, width, height, taboo, step)].filter(Boolean),
       () => [6, -6, 12, -12, 18, -18].flatMap((o) => clear.map((pts) => shift(pts, o))).filter(open),
     ]) {
       for (const points of ways()) {
@@ -614,6 +616,13 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
       for (const n of Object.values(nodes)) n.y -= Math.round(up + each * rows.indexOf(n.y));
       if (each) h = Math.max(44, Math.min(h, Math.floor(ch - each) - 2));
     }
+    // a badge keeps 2 px from a node below: the nodes get lower where the rows are too near for that
+    for (const id of badged) {
+      const reach = w / 2 + Math.ceil(String(badges[id]).length * 3.5 + 3) + 2;
+      for (const n of Object.values(nodes)) {
+        if (n.y > nodes[id].y && Math.abs(n.x - nodes[id].x) < reach) h = Math.max(44, Math.min(h, n.y - nodes[id].y - HANG - 1));
+      }
+    }
   }
 
   // where a link ends: outside the selection rings, or the stacked outline of a node with copies (top and right)
@@ -647,7 +656,7 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
     };
     if (!routed.has(key)) {
       const drawnAs = (points) => twins.map((o) => lineOf({ from: l.from, points }, o));
-      routed.set(key, { from: l.from, points: route(l, nodes, w, h, used, width, height, (twins.length - 1) * 5, drawnAs) });
+      routed.set(key, { from: l.from, points: route(l, nodes, w, h, used, width, height, (twins.length - 1) * 5, drawnAs, Math.min(cw - w, ch - h) < 10) });
     }
     const out = { ...lineOf(routed.get(key), l), label: null };
     if (l.drawn) out.drawn = true;

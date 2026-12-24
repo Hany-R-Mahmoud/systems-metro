@@ -234,3 +234,52 @@ test('every real place family, every platform wrong: no chip covers anything, at
     await server.close();
   }
 });
+
+// ui.css once held these rules: place.css alone must give the same ruled screen, whichever file loads last.
+test('real shell: the ruled place screen needs no .sm-place rule from ui.css', async () => {
+  const css = await readFile(new URL('../../systems-metro/game/styles/ui.css', import.meta.url), 'utf8');
+  const cut = css.replace('.sm-place .sm-play-tray, ', '').replace(/^\s*\.sm-ui-play\.is-ruled [^\n{]*\.sm-place[^\n{]*\{[^\n]*\n/gm, '');
+  assert.ok(!cut.includes('.sm-place'));
+  const server = await startServer();
+  const browser = await chromium.launch();
+  const ruled = async (size, body, move) => {
+    const page = await browser.newPage({ viewport: size });
+    if (body) await page.route('**/styles/ui.css', (route) => route.fulfill({ contentType: 'text/css', body }));
+    await page.goto(`${server.url}/systems-metro/game/index.html?hook=1&seed=1#/L04-S01/1`);
+    await page.locator('.sm-place-tile').first().waitFor();
+    while (await page.locator('.sm-place .sm-board-node.is-empty').count()) {
+      await page.locator('.sm-place-tile:not(.is-used)').first().click();
+      await page.locator('.sm-place .sm-board-node.is-empty').first().click();
+    }
+    await page.locator('.sm-play-run').click();
+    const skip = page.locator('[data-ga-action="skip"]');
+    await skip.or(page.locator('.sm-ui-play.is-ruled')).first().waitFor();
+    if (await skip.isVisible()) await skip.click();
+    await page.locator('.sm-ui-play.is-ruled').waitFor();
+    if (move) {
+      assert.equal(await page.evaluate((how) => {
+        const link = document.querySelector('link[href$="place/place.css"]');
+        if (link) document.head[how](link);
+        return Boolean(link);
+      }, move), true, 'place.css is a link of the page');
+    }
+    await page.waitForTimeout(500);
+    const seen = await page.evaluate(() => [...document.querySelectorAll('.sm-play-head, .sm-play-facts, .sm-play-work, .sm-play-tray, .sm-place-key, .sm-place-key .sm-place-hint')].map((el) => {
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      return `${el.className} ${style.display} ${style.gridRowStart} ${style.minHeight} ${style.flexDirection} ${style.padding} ${[box.x, box.y, box.width, box.height].map(Math.round)}`;
+    }));
+    await page.close();
+    return seen;
+  };
+  try {
+    for (const size of [{ width: 360, height: 640 }, { width: 390, height: 844 }, { width: 800, height: 900 }]) {
+      const before = await ruled(size);
+      assert.ok(before.some((line) => line.startsWith('sm-play-facts none')), 'the rules are at work');
+      for (const move of [null, 'prepend', 'append']) assert.deepEqual(await ruled(size, cut, move), before, `${size.width} ${move}`);
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+});

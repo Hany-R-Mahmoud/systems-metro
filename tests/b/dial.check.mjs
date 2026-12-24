@@ -80,20 +80,26 @@ for (const [size, { width, height }] of Object.entries(SIZES)) {
     await withDev({ f: 'availability', c: 'avail-three-tier', size }, async (page) => {
       await page.getByRole('button', { name: 'Raise Availability, digit 1 of 5' }).click();
       assert.equal(await values(page), '1.0000');
-      await page.getByRole('button', { name: 'Lower Availability, digit 5 of 5' }).click();
+      // no arrow borrows or carries into another digit
+      assert.equal(await page.getByRole('button', { name: 'Lower Availability, digit 5 of 5' }).getAttribute('aria-disabled'), 'true');
+      await page.getByRole('button', { name: 'Lower Availability, digit 1 of 5' }).click();
+      for (const digit of [2, 3, 4, 5]) {
+        for (let i = 0; i < 9; i += 1) await page.getByRole('button', { name: `Raise Availability, digit ${digit} of 5` }).click();
+      }
       assert.equal(await values(page), '0.9999');
       const box = await spin(page, 4).boundingBox();
       const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
       await page.mouse.move(x, y);
       await page.mouse.down();
-      await page.mouse.move(x, y - 30, { steps: 3 }); // up one: the limit
+      await page.mouse.move(x, y - 30, { steps: 3 }); // a 9 cannot turn up
       await page.mouse.up();
-      assert.equal(await values(page), '1.0000');
+      assert.equal(await values(page), '0.9999');
       await page.mouse.move(x, y);
       await page.mouse.down();
       await page.mouse.move(x, y + 30, { steps: 3 });
       await page.mouse.up();
-      assert.equal(await values(page), '0.9999');
+      assert.equal(await values(page), '0.9998');
+      await page.getByRole('button', { name: 'Raise Availability, digit 5 of 5' }).click();
       await page.getByRole('switch', { name: 'Meets the target' }).click();
       await page.getByRole('button', { name: 'Run' }).click();
       assert.equal((await readResult(page)).correct, true);
@@ -147,12 +153,12 @@ for (const [size, { width, height }] of Object.entries(SIZES)) {
       await press(page, '0', '9', '9', '9', '9'); // typing moves to the next digit
       assert.equal(await values(page), '0.9999');
       await press(page, 'ArrowUp');
-      assert.equal(await values(page), '1.0000');
+      assert.equal(await values(page), '0.9999');
       await press(page, 'ArrowLeft', 'PageDown');
-      assert.equal(await values(page), '0.9900');
+      assert.equal(await values(page), '0.9899');
       await press(page, 'PageUp', 'ArrowLeft', 'ArrowDown', 'ArrowUp');
-      assert.equal(await values(page), '1.0000');
-      await press(page, 'ArrowRight', 'ArrowRight', 'ArrowDown');
+      assert.equal(await values(page), '0.9999');
+      await press(page, 'ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowUp');
       assert.equal(await values(page), '0.9999');
       assert.equal(await spin(page, 0).getAttribute('aria-valuemax'), '9');
       await tabTo(page, '[role="switch"]');
@@ -300,6 +306,57 @@ test('real shell: a diagram keeps its cells from the start through the replay to
       }
     }
     assert.deepEqual(replayed, []);
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+});
+
+test('phone: a live sum against its limit, and a wheel arrow that cannot move its digit', async () => {
+  await withDev({ f: 'availability', c: 'avail-one', size: 'phone' }, async (page) => {
+    await page.evaluate(async () => {
+      window.__dev.handle.destroy();
+      const { mount } = await import('/systems-metro/game/src/play/dial/index.js');
+      const open = (view) => mount(document.getElementById('host'), { family: { family: 'sum', template: 'dial' }, view: { ask: 'Set it.', ...view }, case: { id: 's1', limit: 4 }, onSubmit() {} });
+      window.__dev.open = open;
+      window.__dev.handle = open({ total: { limit: '$.limit' }, dials: [{ id: 'a', label: 'A', min: 0, max: 4 }, { id: 'b', label: 'B', min: 0, max: 4 }] });
+    });
+    const sum = page.locator('#host [role="status"].sm-dial-total');
+    assert.equal(await sum.textContent(), '0 of 4 in all');
+    await page.getByRole('slider', { name: 'A' }).press('End');
+    await page.getByRole('button', { name: 'Raise B' }).click();
+    assert.equal(await sum.textContent(), '5 of 4 in all: over the limit');
+    await page.evaluate(() => {
+      window.__dev.handle.destroy();
+      window.__dev.handle = window.__dev.open({ dials: [{ id: 't', label: 'T', min: 98, max: 99.99, decimals: 2 }] });
+    });
+    const up = page.getByRole('button', { name: 'Raise T, digit 1 of 4' });
+    assert.equal(await up.getAttribute('aria-disabled'), 'true');
+    await up.dispatchEvent('click');
+    await spin(page, 0).press('ArrowUp');
+    assert.deepEqual(await getAnswer(page), { t: '98.00' });
+  });
+});
+
+test('real shell: the last control is whole above Run on a phone, and the badges stay at the ruling', async () => {
+  const server = await startServer();
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    for (const step of ['L09-S07/2', 'L10-S05/3', 'L10-S03/3']) {
+      await page.goto(`${server.url}/systems-metro/game/index.html?hook=1&seed=1#/${step}`);
+      await page.reload();
+      await page.locator('.sm-dial-board .sm-board-node').first().waitFor();
+      await page.waitForTimeout(300);
+      const over = await page.locator('.sm-ui-play-board').evaluate((el) => el.scrollHeight - el.clientHeight);
+      assert.equal(over, 0, step);
+    }
+    await page.locator('.sm-play-run').click();
+    await page.locator('[data-ga-action="skip"]').click();
+    await page.locator('.sm-ui-play.is-ruled').waitFor();
+    await page.waitForTimeout(300);
+    assert.match(await page.locator('.sm-dial-board').innerText(), /budget \d+/); // the last picture's badge
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, 'ruled-badges.png') });
   } finally {
     await browser.close();
     await server.close();

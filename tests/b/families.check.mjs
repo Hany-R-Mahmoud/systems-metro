@@ -30,6 +30,10 @@ for (const f of (await readdir(root)).sort()) {
 export function faults() {
   const out = new Set();
   const host = document.getElementById('host');
+  // a tray that sticks above Run lies over what scrolls under it by design (phone.check.mjs looks at what that hides):
+  // measured where it stands in the page, only real overlaps are left
+  const stuck = [...host.querySelectorAll('.sm-play-tray')].filter((el) => getComputedStyle(el).position === 'sticky');
+  for (const el of stuck) el.style.setProperty('position', 'static', 'important');
   const tag = (el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}${el.dataset?.gaAction ? `[${el.dataset.gaAction}]` : ''}`;
   // on a phone the replay folds the question and the facts out of sight, for the eye only
   const folded = (el) => { for (let a = el; a && a !== host; a = a.parentElement) if (getComputedStyle(a).clipPath === 'inset(50%)') return true; return false; };
@@ -119,6 +123,7 @@ export function faults() {
     const box = run.getBoundingClientRect();
     if (box.bottom > innerHeight + 1 || box.top < 0) out.add(`Run is off screen at ${Math.round(box.top)}-${Math.round(box.bottom)}`);
   }
+  for (const el of stuck) el.style.removeProperty('position');
   return [...out];
 }
 
