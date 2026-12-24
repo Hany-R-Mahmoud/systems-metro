@@ -74,7 +74,7 @@
     "fail": "The edge servers take {actual} req/s and {limit} req/s arrive."
    },
    "open": {
-    "label": "Open connections",
+    "label": "Room for connections",
     "unit": "connections",
     "fail": "Room on the edge for open connections: {actual}. Connections open at once: {limit}."
    },

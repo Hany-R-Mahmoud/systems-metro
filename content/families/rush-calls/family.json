@@ -92,7 +92,7 @@
     "fail": "Orders in progress average {limit}, and the order servers have places for only {actual}."
    },
    "workers": {
-    "label": "Queued calls",
+    "label": "Worker capacity",
     "unit": "calls/s",
     "fail": "Queued calls arriving per second: {limit}. The workers take only {actual}, so the queue grows."
    },
