@@ -222,7 +222,10 @@
   .sm-ui-play.is-ruled:has(.sm-mark-answer) .sm-ui-play-side { max-height: 50%; }
   .sm-ui-play.is-ruled .sm-mark-head { min-height: 0; padding-block: 2px; }
   .sm-ui-play.is-ruled .sm-mark-row { min-height: 0; padding-bottom: 4px; }
-  .sm-ui-play.is-ruled .sm-mark-answer { padding-block: 4px; }
+  /* the right answer takes one line: a replay's caption pushes the trays down */
+  .sm-ui-play.is-ruled .sm-mark-answer { flex-direction: row; align-items: center; gap: var(--gap-3); padding-block: 4px; }
+  /* room to scroll the replay's end line right to the top, so the row above it isn't left as a sliver */
+  .sm-ui-play.is-ruled .sm-mark-root:has(.sm-mark-trays) { padding-bottom: var(--gap-4); }
 }
 /* the install offer in the menu, with the resting conductor */
 [data-ga-action="install"] .sm-pic { display: inline-block; width: 40px; height: 40px; margin-right: var(--gap-2); vertical-align: middle; }
