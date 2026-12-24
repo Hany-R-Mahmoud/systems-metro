@@ -122,7 +122,7 @@
 .sm-ui-play-board:focus-visible { outline: var(--stroke) solid var(--ink); outline-offset: calc(-1 * var(--stroke)); }
 /* under the sheet, the spent pieces give their room to the board and its marks */
 @media (max-width: 899px) {
-  .sm-ui-play.is-ruled :is(.sm-order-tray, .sm-play-tray:has(> .sm-mark-sources)) { display: none; }
+  .sm-ui-play.is-ruled :is(.sm-order-tray, .sm-play-tray:has(> .sm-mark-sources), .sm-dial-row) { display: none; }
 }
 
 @media (min-width: 900px) {

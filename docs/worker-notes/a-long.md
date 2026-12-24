@@ -51,3 +51,23 @@ A pass means: verdict and Retry or Next whole, every wrong-answer sentence whole
 ## Not covered
 - K4's new sentence: L04-S02 names K3 only in the case played; K4 was not opened on L04-S03.
 - A real finger on a real phone.
+
+## Recheck (after eb31456)
+Same setup: Playwright, port 4315, `?hook=1&seed=7`, emulated touch. Result: fail on one item, a three-dial ruling at 360x640. Both faults above are fixed. No page errors, no page scroll. Every picture was looked at, on contact sheets or, where byte-equal to a still above, already seen there.
+
+| Check | Sizes | Result |
+|---|---|---|
+| L04-S09, four checks failed: all four sentences whole before scrolling; last line reached by touch | 390x844, 375x812, 412x915, 360x640, 844x390 | pass. 360x640 and 844x390 byte-equal to stills 251 and 285 |
+| L04-S09 passing build; L04-S05 wrong | 390x844 | pass, byte-equal to stills 272 and 256 |
+| L09-S07 wrong (one decimal dial): right number and own number whole | 360x640, 390x844, 844x390 | pass |
+| L10-S07 step 1 wrong (one whole-number dial) | same three | pass |
+| L03-S01 step 1 wrong (two dials) | same three | pass |
+| L10-S02 step 1 wrong (three dials) | 390x844, 844x390 | pass |
+| L10-S02 step 1 wrong | 360x640 | **fail**: the third dial (Average), right and own number, is below the fold |
+| Right dial answers, the four stations above | same three | no fault. L09-S07 byte-equal to stills 249, 266, 283; `settle()` only matches when a "Right:" line is filled |
+| K4 on L04-S03 (write-through case, reached by Retry), wrong and right | 360x640, 390x844 | pass: label once, last line reached by touch. At 360x640 the K4 sentence is whole before scrolling; at 390x844 the wrong ruling shows it up to "while the", then needs a scroll |
+| Phone turned 390x844 to 844x390, L09-S07 wrong ruling open | | pass: right and own number on screen |
+
+Open: at 360x640 the three dials with "Right:" lines are taller than the board; `settle()` shows the list from its top. Scrolling the board to the third dial was not tried. The greyed-out sliders and their buttons take much of that height. Families with more dials than three were not opened.
+
+Stills: 300 (four sentences, 390x844), 301 (L09-S07, 360x640), 302 (after the turn), 303 (two dials, 360x640), 304 (the three-dial fail). In 301 and 302 the player's number reads 0.0987: the test typed that, because `setDial` in `tests/journeys/player.mjs` counts decimal places from the number it is given (0.987, three places, on a four-place dial). It is not a game fault.
