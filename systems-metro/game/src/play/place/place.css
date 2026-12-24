@@ -43,12 +43,19 @@
 
 /* after the ruling, under the shell's sheet (its host is .sm-ui-play) */
 @media (max-width: 899px) {
-  /* the spent tray gives its room to the board and its marks; the question is spent too, so the whole list shows */
-  .sm-ui-play.is-ruled .sm-place .sm-play-tray,
-  .sm-ui-play.is-ruled .sm-place > .sm-play-head { display: none; }
-  /* row 2 is the template grid's stretching row: without it the board drops into the head's row */
-  .sm-ui-play.is-ruled .sm-play.sm-place > .sm-play-work { grid-row: 2; min-height: 240px; }
+  /* the spent tray gives its room to the board and its marks */
+  .sm-ui-play.is-ruled .sm-place .sm-play-tray { display: none; }
+  /* the facts are spent, the ask stays small, and each right answer takes one line under the board */
+  .sm-ui-play.is-ruled .sm-place .sm-play-facts { display: none; }
+  .sm-ui-play.is-ruled .sm-place .sm-play-ask { font-size: var(--fs-sm); line-height: 1.25; }
+  /* row 2 is the template grid's stretching row */
+  .sm-ui-play.is-ruled .sm-play.sm-place > .sm-play-work { grid-row: 2; min-height: 232px; }
   .sm-ui-play.is-ruled .sm-play.sm-place > .sm-place-key { grid-row: 3; }
   /* the template sizes each listed piece like its platform, inline */
   .sm-ui-play.is-ruled .sm-place-key .sm-place-hint { flex-direction: row; gap: 6px; min-width: 0 !important; min-height: 0 !important; max-width: none; padding: 3px 24px 3px 8px; }
+}
+@media (max-width: 799px) and (max-height: 700px) {
+  /* a wrong answer: the right answers go above the board, which no longer fits with them */
+  .sm-ui-play.is-ruled .sm-play.sm-place:has(> .sm-place-key:not([hidden])) > .sm-place-key { grid-row: 2; }
+  .sm-ui-play.is-ruled .sm-play.sm-place:has(> .sm-place-key:not([hidden])) > .sm-play-work { grid-row: 3; }
 }

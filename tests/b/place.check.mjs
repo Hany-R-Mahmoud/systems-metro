@@ -264,7 +264,7 @@ test('real shell: the ruled place screen needs no .sm-place rule from ui.css', a
       }, move), true, 'place.css is a link of the page');
     }
     await page.waitForTimeout(500);
-    const seen = await page.evaluate(() => [...document.querySelectorAll('.sm-play-head, .sm-play-work, .sm-play-tray, .sm-place-key, .sm-place-key .sm-place-hint')].map((el) => {
+    const seen = await page.evaluate(() => [...document.querySelectorAll('.sm-play-head, .sm-play-facts, .sm-play-work, .sm-play-tray, .sm-place-key, .sm-place-key .sm-place-hint')].map((el) => {
       const style = getComputedStyle(el);
       const box = el.getBoundingClientRect();
       return `${el.className} ${style.display} ${style.gridRowStart} ${style.minHeight} ${style.flexDirection} ${style.padding} ${[box.x, box.y, box.width, box.height].map(Math.round)}`;
@@ -273,9 +273,9 @@ test('real shell: the ruled place screen needs no .sm-place rule from ui.css', a
     return seen;
   };
   try {
-    for (const size of [{ width: 390, height: 844 }, { width: 800, height: 900 }]) {
+    for (const size of [{ width: 360, height: 640 }, { width: 390, height: 844 }, { width: 800, height: 900 }]) {
       const before = await ruled(size);
-      assert.ok(before.some((line) => line.startsWith('sm-play-head none')), 'the rules are at work');
+      assert.ok(before.some((line) => line.startsWith('sm-play-facts none')), 'the rules are at work');
       for (const move of [null, 'prepend', 'append']) assert.deepEqual(await ruled(size, cut, move), before, `${size.width} ${move}`);
     }
   } finally {
