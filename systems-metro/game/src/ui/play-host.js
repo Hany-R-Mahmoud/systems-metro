@@ -172,6 +172,11 @@ export function mountPlay(el, { game, content, t, from = null }) {
     // 2px of the tray's own padding under the sheet is not worth a scroll that cuts the ask.
     if (!marked || marked.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom + 2) return;
     (board.querySelector('.sm-play-after') ?? marked).scrollIntoView({ block: 'start' });
+    // The board's foot can stop that short and cut the reads in half: show them whole if the trays still fit.
+    const strip = board.querySelector('.sm-play-strip')?.getBoundingClientRect();
+    const view = board.getBoundingClientRect();
+    const up = strip ? view.top - strip.top : 0;
+    if (up > 0 && strip.bottom > view.top && marked.getBoundingClientRect().bottom + up <= view.bottom) board.scrollTop -= up;
   }
 
   // A turned phone keeps the old scroll; width only, as a phone's address bar changes the height while scrolling.
