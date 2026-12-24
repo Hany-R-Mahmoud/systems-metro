@@ -60,7 +60,7 @@ export function generate(seed, tag = 'rush-burst', level = 0) {
   const made = {
     id: `rush-burst-seed-${seed}`,
     tag,
-    rules: ['K10', 'K1306', 'K1307', 'K1319'],
+    rules: ['K1321', 'K1306', 'K1307', 'K1319'],
     synthetic: true,
     ask: 'Change the build until it takes the burst and meets every target.',
     scenario,
