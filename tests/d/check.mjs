@@ -490,7 +490,7 @@ const coresOf = (bound, a) => (bound.parts !== undefined || bound.flags.length ?
 
 // The mistakes of an answer against one accepted answer.
 function tally(template, bound, answer, accepted) {
-  const t = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, uneven: false, out: false };
+  const t = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, short: 0, long: 0, both: 0, off: 0, out: false };
   t.switches = bound.flags.filter((x) => answer.flags[x.id] !== accepted.flags[x.id]).length;
   const sequence = template === 'order' || template === 'trace';
   coresOf(bound, accepted).forEach((entry, i) => {
@@ -510,9 +510,16 @@ function tally(template, bound, answer, accepted) {
     const longer = mine.length > right.length ? mine : right;
     const misplaced = longer.filter((_, n) => mine[n] !== right[n]).length;
     if (sequence) t.total += longer.length;
+    if (sequence) {
+      if (mine.length < right.length) t.short += right.length - mine.length;
+      else t.long += mine.length - right.length;
+      const both = Math.min(mine.length, right.length);
+      t.both += both;
+      if (ordered) t.off += mine.slice(0, both).filter((x, n) => x !== right[n]).length;
+      else t.off += both - [...new Set(mine)].reduce((n, x) => n + Math.min(mine.filter((y) => y === x).length, right.filter((y) => y === x).length), 0);
+    }
     if (sequence && ordered) {
       t.wrong += misplaced;
-      if (mine.length !== right.length) t.uneven = true;
       return;
     }
     const spare = [...mine];
@@ -560,7 +567,8 @@ function isTrue(note, template, bound, answer, accepted) {
   const sequence = is('order') || is('trace');
   const repeat = is('mark') && (bound.parts ?? [bound]).some((p) => p.repeat ?? bound.repeat);
   const plainMark = (is('mark') && !repeat) || (sequence && !t.wrong);
-  const uneven = t.uneven || (t.wrong > 0 && t.loose > 0);
+  const uneven = t.wrong > 0 && t.loose > 0;
+  const cut = t.short > 0 || t.long > 0;
   const counted = (n, total, verb, forms, want = t.wrong) => Number(n) === want && Number(total) === t.total && verb === forms[Number(n) === 1 ? 0 : 1];
   const picked = (missed, extra) => missed === t.missed && extra === t.extra;
   const belong = (n, verb) => verb === (Number(n) === 1 ? 'does' : 'do');
@@ -572,10 +580,27 @@ function isTrue(note, template, bound, answer, accepted) {
     [/^(\d+) of (\d+) (is|are) in the wrong group$/, (n, m, v) => is('sort') && !t.out && counted(n, m, v, ['is', 'are'])],
     [/^(\d+) of (\d+) (is|are) not in the right group$/, (n, m, v) => is('sort') && t.out && counted(n, m, v, ['is', 'are'])],
     [/^(\d+) of (\d+) places (holds|hold) the wrong piece$/, (n, m, v) => is('place') && !t.out && counted(n, m, v, ['holds', 'hold'])],
-    [/^(\d+) of (\d+) places (is|are) wrong$/, (n, m, v) => ((is('place') && t.out) || (is('order') && uneven)) && counted(n, m, v, ['is', 'are'], t.wrong + t.loose)],
-    [/^(\d+) of (\d+) places (holds|hold) the wrong step$/, (n, m, v) => is('order') && !uneven && counted(n, m, v, ['holds', 'hold'])],
-    [/^(\d+) of (\d+) stops on your route (is|are) wrong$/, (n, m, v) => is('trace') && !uneven && counted(n, m, v, ['is', 'are'])],
-    [/^(\d+) of (\d+) stops (is|are) wrong$/, (n, m, v) => is('trace') && uneven && counted(n, m, v, ['is', 'are'], t.wrong + t.loose)],
+    [/^(\d+) of (\d+) places (is|are) wrong$/, (n, m, v) => ((is('place') && t.out) || (is('order') && uneven && !cut)) && counted(n, m, v, ['is', 'are'], t.wrong + t.loose)],
+    [/^(\d+) of (\d+) places (holds|hold) the wrong step$/, (n, m, v) => is('order') && !uneven && !cut && counted(n, m, v, ['holds', 'hold'])],
+    [/^(\d+) of (\d+) stops on your route (is|are) wrong$/, (n, m, v) => is('trace') && !uneven && !cut && counted(n, m, v, ['is', 'are'])],
+    [/^(\d+) of (\d+) stops (is|are) wrong$/, (n, m, v) => is('trace') && uneven && !cut && counted(n, m, v, ['is', 'are'], t.wrong + t.loose)],
+    // the length on its own, then what is out of place among the steps both have a place for
+    [/^Your (order is|lists are|route is|routes are) (?:(\d+) (steps?|stops?) short)?( and )?(?:(\d+) (steps?|stops?) too long)?(?:, and (.+) out of place)?$/,
+      (name, short, a, and, long, b, off) => {
+        const several = bound.parts?.length > 1;
+        const word = is('order') ? 'step' : 'stop';
+        const plural = (n) => (n === 1 ? word : `${word}s`);
+        const amount = (n, unit, want) => (n === undefined ? want === 0 : Number(n) === want && want > 0 && unit === plural(want));
+        const mixed = t.short > 0 && t.long > 0;
+        let rest;
+        if (t.off && !mixed) {
+          if (t.long) rest = `${t.off} of the rest ${be(t.off)}`;
+          else rest = t.both === 1 ? `your one ${word} is` : `${t.off} of your ${t.both} ${plural(t.both)} ${be(t.off)}`;
+        }
+        return sequence && t.wrong > 0 && cut && off === rest && (and !== undefined) === mixed
+          && name === (is('order') ? (several ? 'lists are' : 'order is') : several ? 'routes are' : 'route is')
+          && amount(short, a, t.short) && amount(long, b, t.long);
+      }],
     [/^Your picks are in the wrong order$/, () => is('mark') && !t.missed && !t.extra && t.moved],
     [/^You missed (\d+)$/, (n) => plainMark && picked(Number(n), 0)],
     [/^You picked (\d+) that (does|do) not belong$/, (n, v) => plainMark && picked(0, Number(n)) && belong(n, v)],
@@ -684,7 +709,7 @@ function checkNotes(family, meta, mod, written, seeded, where) {
         continue;
       }
       if (!check(isList(notes) && notes.length === 1 && isText(notes[0]), `${where} ${c.id}`, `a wrong answer gets no single note: ${JSON.stringify(answer)}`)) return;
-      need(notes[0].length <= 90, 'a note is over 90 characters', c, answer);
+      need(notes[0].length <= 100, 'a note is over 100 characters', c, answer);
       need(isTrue(notes[0], meta.template, bound, answer, accepted), `the note "${notes[0]}" is not true or not allowed`, c, answer);
     }
   };
