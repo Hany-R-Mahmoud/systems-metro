@@ -471,13 +471,24 @@ function covered() {
       const under = heads.find((h) => lies(m, h));
       if (under) out.push(`${who(mark)} on an arrow head at ${Math.round(under.left - at.left)},${Math.round(under.top - at.top)}`);
     }
+    // and a badge keeps 2 px from the border of every node but its own
+    for (const badge of board.querySelectorAll('.sm-board-badge')) {
+      const m = badge.getBoundingClientRect();
+      if (!m.width) continue;
+      for (const node of board.querySelectorAll('.sm-board-node')) {
+        if (node.contains(badge)) continue;
+        const r = node.getBoundingClientRect();
+        const gap = Math.max(r.left - m.right, m.left - r.right, r.top - m.bottom, m.top - r.bottom);
+        if (gap < 1.9) out.push(`${who(badge)} ${gap < 0 ? 'on' : 'touches'} the border of ${node.dataset.id}`);
+      }
+    }
   }
   return [...new Set(out)];
 }
 
 // Every frame of every replay of the families with a board, in the board boxes the game gives at three screen sizes.
 // ONLY=<family,...> plays some families only.
-test('no badge, mark, token or tag covers a node text or an arrow head, in any replay frame', async () => {
+test('no badge, mark, token or tag covers a node text or an arrow head, no badge touches a neighbour, in any replay frame', async () => {
   const content = new URL('../../content/families/', import.meta.url);
   const json = (path) => JSON.parse(readFileSync(new URL(path, content), 'utf8'));
   const families = readdirSync(content).sort().flatMap((f) => {
