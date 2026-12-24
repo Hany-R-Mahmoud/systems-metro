@@ -16,6 +16,25 @@ addStrings({
   'note.trace.many': '{n} of {total} stops on your route are wrong',
   'note.stops.one': '{n} of {total} stops is wrong',
   'note.stops.many': '{n} of {total} stops are wrong',
+  // a different length than the accepted answer: the length apart from what is wrong in it
+  'note.order.name.one': 'Your order is',
+  'note.order.name.many': 'Your lists are',
+  'note.trace.name.one': 'Your route is',
+  'note.trace.name.many': 'Your routes are',
+  'note.order.count.one': '{n} step',
+  'note.order.count.many': '{n} steps',
+  'note.trace.count.one': '{n} stop',
+  'note.trace.count.many': '{n} stops',
+  'note.short': '{name} {short} short',
+  'note.long': '{name} {long} too long',
+  'note.shortlong': '{name} {short} short and {long} too long',
+  // "out of place", not "wrong": one skipped stop shifts all that follow
+  'note.off.yours.one': '{rest}, and {n} of your {placed} is out of place',
+  'note.off.yours.many': '{rest}, and {n} of your {placed} are out of place',
+  'note.off.order.only': '{rest}, and your one step is out of place',
+  'note.off.trace.only': '{rest}, and your one stop is out of place',
+  'note.off.other.one': '{rest}, and {n} of the rest is out of place',
+  'note.off.other.many': '{rest}, and {n} of the rest are out of place',
   'note.moved': 'Your picks are in the wrong order',
   'note.missed.one': 'You missed {n}',
   'note.missed.many': 'You missed {n}',
@@ -71,7 +90,7 @@ function compare(template, view, answer, expected) {
   const given = wrapped(view) ? answer?.parts : [answer];
   if (!Array.isArray(given) || given.length !== want.length) return null;
   if (view.flags.some((f) => typeof answer.flags?.[f.id] !== 'boolean')) return null;
-  const sum = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, uneven: false, out: false };
+  const sum = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, out: false, short: 0, long: 0, placed: 0, off: 0 };
   sum.switches = view.flags.filter((f) => answer.flags[f.id] !== expected.flags[f.id]).length;
   for (const [i, entry] of want.entries()) {
     const right = entry?.list ?? entry;
@@ -104,9 +123,13 @@ function compare(template, view, answer, expected) {
     const misplaced = ordered ? Array.from({ length }, (_, n) => spell(mine[n] ?? null) !== spell(right[n] ?? null)).filter(Boolean).length : 0;
     sum.total += length;
     if (template === 'order' || template === 'trace') {
+      const shared = Math.min(mine.length, right.length);
+      sum.short += right.length - shared;
+      sum.long += mine.length - shared;
+      sum.placed += shared;
+      sum.off += (ordered ? misplaced : Math.max(missed, extra)) - (length - shared);
       if (ordered) {
         sum.wrong += misplaced;
-        sum.uneven ||= mine.length !== right.length;
         continue;
       }
       sum.loose += Math.max(missed, extra);
@@ -150,6 +173,16 @@ function numbers(view, answer, best, accepted) {
   return text(total === 2 ? 'note.pair' : 'note.all', { total: word(total) });
 }
 
+// "Your route is 4 stops short, and 1 of your 3 stops is out of place"
+function lengths(template, view, { short, long, placed, off }) {
+  const count = (n) => many(`note.${template}.count`, n);
+  const name = many(`note.${template}.name`, view.parts?.length ?? 1);
+  const rest = text(short && long ? 'note.shortlong' : short ? 'note.short' : 'note.long', { name, short: count(short), long: count(long) });
+  if (!off || (short && long)) return rest; // one list short and another too long says enough
+  if (long) return many('note.off.other', off, { rest });
+  return placed === 1 ? text(`note.off.${template}.only`, { rest }) : many('note.off.yours', off, { rest, placed: count(placed) });
+}
+
 function sentence(template, view, answer, best, accepted) {
   const { wrong, total } = best;
   const of = (key) => (wrong ? many(key, wrong, { total }) : null);
@@ -165,7 +198,8 @@ function sentence(template, view, answer, best, accepted) {
     }
     default: { // order, trace
       if (!wrong) return picks(best, ['note.missed', 'note.extra', 'note.both']);
-      const plain = !best.uneven && !best.loose;
+      if (best.short || best.long) return lengths(template, view, best);
+      const plain = !best.loose;
       const key = template === 'order' ? (plain ? 'note.order' : 'note.places') : (plain ? 'note.trace' : 'note.stops');
       return many(key, wrong + best.loose, { total });
     }

@@ -26,3 +26,11 @@
 - `systems-metro/game/sw.js` does not list `src/play/notes.js` yet. Run `node systems-metro/tools/build-sw.mjs` before the next release, or offline play cannot load `answer.js`.
 - The board reveals against `solve`'s answer, the note counts against the closest. No call-step family has `accepts` today, so they never differ.
 - No call-step family lists tempting or extreme answers, so the test makes them: extremes and every one-step change.
+
+## Later change: order and trace with another length (lead D, after lead A's phone look)
+The length and the mistakes are said apart, over all parts together:
+- "Your route is 4 stops short." / "Your route is 2 stops too long." (order: "Your order is 2 steps short.")
+- with mistakes in the rest: "Your route is 4 stops short, and 1 of your 3 stops is out of place." / "Your route is 2 stops too long, and 1 of the rest is out of place."
+- several parts: "Your routes are ..." (trace), "Your lists are ..." (order); one part short and another too long: "Your lists are 1 step short and 2 steps too long.", nothing more.
+- "out of place", not "wrong": one skipped stop shifts all that follow, and those stops do belong.
+This replaces "N of M places are wrong." and "N of M stops are wrong." for a different length. Same length keeps its sentence. Limit in the test: 100 characters, longest seen 98 (`id-token-walk`, two switches).
