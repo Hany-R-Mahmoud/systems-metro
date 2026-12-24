@@ -23,7 +23,7 @@
         { "from": "worker", "to": "people", "label": "send" }
       ]
     },
-    "rules": ["K1321", "K1310", "K1313", "K1319"]
+    "rules": ["K1321", "K1310", "K1134", "K1313", "K1319"]
   },
   "steps": [{ "family": "rush-notify", "tag": "rush-notify", "required": true, "first": "notify-no-check" }]
 }

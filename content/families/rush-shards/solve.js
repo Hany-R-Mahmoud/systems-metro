@@ -73,7 +73,7 @@ export function generate(seed, tag = 'rush-shards', level = 0) {
   const made = {
     id: `rush-shards-seed-${seed}`,
     tag,
-    rules: ['K1305', 'K1319'],
+    rules: ['K1305', 'K1323', 'K1319'],
     synthetic: true,
     ask: 'Change the build until it carries the load and meets every target.',
     scenario,

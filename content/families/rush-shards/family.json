@@ -3,6 +3,7 @@
   "template": "build",
   "rules": [
     "K1305",
+    "K1323",
     "K1319"
   ],
   "replay": "A seed changes the ordinary load, the hot key's reads and writes, shard capacity and cost, read and merge time, targets and build.",

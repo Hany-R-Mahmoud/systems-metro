@@ -1,5 +1,5 @@
 """Reference model for rush-hour (contract section 6, K7-K12), availability (K7, K8)
-and the Build Under Load extensions (docs/model-extensions.md, K1301-K1321).
+and the Build Under Load extensions (docs/model-extensions.md, K1301-K1324).
 
 All arithmetic is exact: every number becomes a Fraction. Load case JSON with
 parse_float=Fraction so that no value ever passes through a float.
@@ -136,7 +136,7 @@ def _shards(s, b):
     values = {"hottestShardRps": hottest, "hotReadMs": read_ms,
               "cost": _cost((shards, s["shard"]))}
     return values, [("shardLoad", hottest, "<=", s["shard"]["capacityRps"], "K1305"),
-                    ("latency", read_ms, "<=", s["targets"]["hotReadMs"], "K1305")]
+                    ("latency", read_ms, "<=", s["targets"]["hotReadMs"], "K1323")]
 
 
 def _burst(s, b):
@@ -198,7 +198,7 @@ def _limiter(s, b):
     return values, [
         ("serverCapacity", b["servers"] * _num(limiter["capacityRps"]), ">=", rps, "K1321"),
         ("storeCapacity", b["storeNodes"] * _num(store["capacityRps"]), ">=", store_rps, "K1321"),
-        ("latency", added, "<=", s["targets"]["addedMs"], "K1309"),
+        ("latency", added, "<=", s["targets"]["addedMs"], "K1324"),
         ("overshoot", overshoot, "<=", s["targets"]["overshoot"], "K1309"),
     ]
 
@@ -251,7 +251,7 @@ def _notify(s, b):
               "workerMs": worker_ms, "repeatsPerSecond": repeats,
               "cost": _cost((b["workers"], s["worker"]), (b["recordNodes"], s["record"]))}
     record = b["recordNodes"] * _num(s["record"]["capacityRps"])  # 0 when unchecked
-    return values, [("workers", worker_ms, ">=", work, "K1310"),
+    return values, [("workers", worker_ms, ">=", work, "K1134"),
                     ("record", record, ">=", attempts if checked else 0, "K1321"),
                     ("repeats", repeats, "<=", s["targets"]["repeatsPerSecond"], "K1313")]
 
@@ -288,7 +288,7 @@ def _complete(s, b):
     targets = s["targets"]
     return values, [("memory", shard_gb, "<=", node["memoryGB"], "K1312"),
                     ("load", node_rps, "<=", node["capacityRps"], "K1317"),
-                    ("latency", answer_ms, "<=", targets["answerMs"], "K11"),
+                    ("latency", answer_ms, "<=", targets["answerMs"], "K1322"),
                     ("availability", up, ">=", targets["availability"], "K1320")]
 
 
