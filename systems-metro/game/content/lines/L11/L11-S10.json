@@ -1,0 +1,68 @@
+{
+ "id": "L11-S10",
+ "card": {
+  "points": [
+   "Sign-ins and token renewals both take server time: jobs per second times the time each one takes.",
+   "Repeating the hash more times makes each guess cost that much more, for the thief and for the real login.",
+   "Without an extra check, a stolen self-contained token works until it expires, so lifetime matters.",
+   "Trade-off: more hash rounds and shorter tokens protect accounts, and both give the servers more work.",
+   "It passes only if servers keep up and the team's own limits on rounds, wait, lifetime and cost all hold.",
+   "This simplified model uses averages and leaves out waiting, bursts and a stolen refresh token."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "user",
+     "piece": "client",
+     "label": "User"
+    },
+    {
+     "id": "signin",
+     "piece": "service",
+     "label": "Sign-in servers"
+    },
+    {
+     "id": "hash",
+     "piece": "lock",
+     "label": "Slow hash"
+    },
+    {
+     "id": "api",
+     "piece": "gateway",
+     "label": "API"
+    }
+   ],
+   "links": [
+    {
+     "from": "user",
+     "to": "signin",
+     "label": "sign in"
+    },
+    {
+     "from": "signin",
+     "to": "hash",
+     "label": "check"
+    },
+    {
+     "from": "user",
+     "to": "api",
+     "label": "token"
+    }
+   ]
+  },
+  "rules": [
+   "K1134",
+   "K1107",
+   "K1135",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-signin",
+   "tag": "rush-signin",
+   "required": true,
+   "first": "signin-staff-short"
+  }
+ ]
+}

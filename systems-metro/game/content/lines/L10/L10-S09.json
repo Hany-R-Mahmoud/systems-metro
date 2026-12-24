@@ -1,0 +1,40 @@
+{
+  "id": "L10-S09",
+  "card": {
+    "points": [
+      "A random share of traces is kept, chosen as each request starts, so rare slow ones are kept at about that share.",
+      "A bigger share keeps more of those rare traces, but needs more collectors and store nodes.",
+      "Collectors needed = kept traces a second ÷ what one collector takes a second, rounded up.",
+      "Storage = traces kept a day × size of each × days kept, and here the store holds one copy of each.",
+      "A build passes when collectors and store are big enough, rare traces meet the goal and cost fits.",
+      "This simplified model takes the request rate as steady all day and leaves out indexes and compression."
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "services", "piece": "service", "label": "Services" },
+        { "id": "sampler", "piece": "monitor", "label": "Sampler" },
+        { "id": "collector", "piece": "worker", "label": "Collectors" },
+        { "id": "store", "piece": "store", "label": "Trace store" }
+      ],
+      "links": [
+        { "from": "services", "to": "sampler", "label": "trace" },
+        { "from": "sampler", "to": "collector", "label": "kept" },
+        { "from": "collector", "to": "store", "label": "save" }
+      ]
+    },
+    "rules": [
+      "K1030",
+      "K1321",
+      "K1026",
+      "K1319"
+    ]
+  },
+  "steps": [
+    {
+      "family": "rush-traces",
+      "tag": "rush-traces",
+      "required": true,
+      "first": "traces-share-low"
+    }
+  ]
+}

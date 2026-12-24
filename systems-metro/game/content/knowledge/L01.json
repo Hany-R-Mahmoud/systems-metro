@@ -111,6 +111,14 @@
    "version": "read 2026-12-23",
    "summary": "Linked style sheets are further resources.",
    "scope": "K132"
+  },
+  {
+   "id": "mdn-page-load-l01",
+   "publisher": "MDN Web Docs, Mozilla",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+   "version": "read 2026-12-24",
+   "summary": "The round trips a new connection takes before the first request.",
+   "scope": "K133"
   }
  ],
  "rules": [
@@ -461,6 +469,22 @@
    "sourceId": "whatwg-links",
    "section": "4.6.8.23 Link type \"stylesheet\"",
    "dependsOn": []
+  },
+  {
+   "id": "K133",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "HTTP/1.1 without pipelining or resumption. Every connection opens at the same moment; server time, sending time, loss and name lookup are left out.",
+   "statement": "On a new HTTPS connection, TCP takes one round trip, TLS 1.3 one and the page one. Connections opened together then fetch one file each at a time: file rounds are files divided by connections, rounded up. No loss, sending or name lookup.",
+   "misconception": "A new HTTPS connection brings the page after a single round trip.",
+   "sourceId": "mdn-page-load-l01",
+   "section": "TCP handshake; TLS negotiation; Response",
+   "dependsOn": [
+    "K107",
+    "K118",
+    "K122",
+    "K131"
+   ]
   }
  ]
 }

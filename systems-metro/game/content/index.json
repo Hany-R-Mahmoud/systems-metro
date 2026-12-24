@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "682eceffef773e9c",
+ "version": "4a90533ad6742b04",
  "model": {
   "label": "Simplified model"
  },
@@ -13,7 +13,7 @@
    "rush-hour": "Build Under Load: compose a system that meets load, budget and targets."
   },
   "lineCount": 13,
-  "stationCount": 114,
+  "stationCount": 120,
   "lines": [
    {
     "id": "L01",
@@ -76,6 +76,12 @@
       "title": "Opening a URL, end to end",
       "play": "journey",
       "goal": "Walk one request from the address bar until the browser has the page."
+     },
+     {
+      "id": "L01-S10",
+      "title": "Rush hour: open enough lanes",
+      "play": "rush-hour",
+      "goal": "Choose how many connections each visitor opens, and enough edge servers to hold them all."
      }
     ]
    },
@@ -140,6 +146,12 @@
       "title": "Webhooks and polling",
       "play": "journey",
       "goal": "Follow an event from the sender to the receiver and its retry."
+     },
+     {
+      "id": "L02-S10",
+      "title": "Rush hour: serve the polling partners",
+      "play": "rush-hour",
+      "goal": "Set how often partners ask for news and how much each page holds, so news arrives soon enough within the budget."
      }
     ]
    },
@@ -524,6 +536,12 @@
       "title": "Sagas",
       "play": "journey",
       "goal": "Choose between undoing and retrying when a step fails."
+     },
+     {
+      "id": "L08-S10",
+      "title": "Rush hour: keep the log moving",
+      "play": "rush-hour",
+      "goal": "Pick a cluster size and a batch size that survive lost nodes and still commit in time."
      }
     ]
    },
@@ -646,6 +664,12 @@
       "title": "Capacity estimation",
       "play": "workshop",
       "goal": "Estimate requests, storage and bandwidth from daily users."
+     },
+     {
+      "id": "L10-S09",
+      "title": "Rush hour: keep the right traces",
+      "play": "rush-hour",
+      "goal": "Choose what share of traces to keep, and enough collectors and storage for them."
      }
     ]
    },
@@ -710,6 +734,12 @@
       "title": "Secrets and least privilege",
       "play": "workshop",
       "goal": "Give each service only the access it needs."
+     },
+     {
+      "id": "L11-S10",
+      "title": "Rush hour: Monday sign-ins",
+      "play": "rush-hour",
+      "goal": "Make each password guess costly and each token short-lived, with servers that still keep up."
      }
     ]
    },
@@ -768,6 +798,12 @@
       "title": "Serverless functions",
       "play": "workshop",
       "goal": "Say what the platform runs and scales for you, and what it costs you."
+     },
+     {
+      "id": "L12-S09",
+      "title": "Rush hour: calls that can wait",
+      "play": "rush-hour",
+      "goal": "Decide which calls the order waits for and which go to a queue, then size both sides."
      }
     ]
    },
@@ -895,6 +931,13 @@
     "required": true
    }
   ],
+  "L01-S10": [
+   {
+    "family": "rush-lanes",
+    "tag": "rush-lanes",
+    "required": true
+   }
+  ],
   "L02-S01": [
    {
     "family": "api-method-pick",
@@ -975,6 +1018,13 @@
    {
     "family": "webhook-retry",
     "tag": "webhook-retry",
+    "required": true
+   }
+  ],
+  "L02-S10": [
+   {
+    "family": "rush-poll",
+    "tag": "rush-poll",
     "required": true
    }
   ],
@@ -1546,6 +1596,13 @@
     "required": true
    }
   ],
+  "L08-S10": [
+   {
+    "family": "rush-log",
+    "tag": "rush-log",
+    "required": true
+   }
+  ],
   "L09-S01": [
    {
     "family": "fail-sight",
@@ -1760,6 +1817,13 @@
     "required": true
    }
   ],
+  "L10-S09": [
+   {
+    "family": "rush-traces",
+    "tag": "rush-traces",
+    "required": true
+   }
+  ],
   "L11-S01": [
    {
     "family": "access-verdict",
@@ -1863,6 +1927,13 @@
     "required": true
    }
   ],
+  "L11-S10": [
+   {
+    "family": "rush-signin",
+    "tag": "rush-signin",
+    "required": true
+   }
+  ],
   "L12-S01": [
    {
     "family": "boundary-breaks",
@@ -1951,6 +2022,13 @@
    {
     "family": "function-bill",
     "tag": "function-bill",
+    "required": true
+   }
+  ],
+  "L12-S09": [
+   {
+    "family": "rush-calls",
+    "tag": "rush-calls",
     "required": true
    }
   ],
@@ -2792,6 +2870,12 @@
     "rush-burst"
    ]
   },
+  "rush-calls": {
+   "template": "build",
+   "tags": [
+    "rush-calls"
+   ]
+  },
   "rush-chat": {
    "template": "build",
    "tags": [
@@ -2828,16 +2912,34 @@
     "rush-hour"
    ]
   },
+  "rush-lanes": {
+   "template": "build",
+   "tags": [
+    "rush-lanes"
+   ]
+  },
   "rush-limiter": {
    "template": "build",
    "tags": [
     "rush-limiter"
    ]
   },
+  "rush-log": {
+   "template": "build",
+   "tags": [
+    "rush-log"
+   ]
+  },
   "rush-notify": {
    "template": "build",
    "tags": [
     "rush-notify"
+   ]
+  },
+  "rush-poll": {
+   "template": "build",
+   "tags": [
+    "rush-poll"
    ]
   },
   "rush-pool": {
@@ -2856,6 +2958,18 @@
    "template": "build",
    "tags": [
     "rush-shortener"
+   ]
+  },
+  "rush-signin": {
+   "template": "build",
+   "tags": [
+    "rush-signin"
+   ]
+  },
+  "rush-traces": {
+   "template": "build",
+   "tags": [
+    "rush-traces"
    ]
   },
   "rush-video": {
@@ -3188,6 +3302,7 @@
   "K1028": "knowledge/L10.json",
   "K1029": "knowledge/L10.json",
   "K103": "knowledge/L01.json",
+  "K1030": "knowledge/L10.json",
   "K104": "knowledge/L01.json",
   "K105": "knowledge/L01.json",
   "K106": "knowledge/L01.json",
@@ -3232,6 +3347,8 @@
   "K1131": "knowledge/L11.json",
   "K1132": "knowledge/L11.json",
   "K1133": "knowledge/L11.json",
+  "K1134": "knowledge/L11.json",
+  "K1135": "knowledge/L11.json",
   "K114": "knowledge/L01.json",
   "K115": "knowledge/L01.json",
   "K116": "knowledge/L01.json",
@@ -3275,6 +3392,7 @@
   "K1230": "knowledge/L12.json",
   "K1231": "knowledge/L12.json",
   "K1232": "knowledge/L12.json",
+  "K1233": "knowledge/L12.json",
   "K124": "knowledge/L01.json",
   "K125": "knowledge/L01.json",
   "K126": "knowledge/L01.json",
@@ -3305,6 +3423,7 @@
   "K132": "knowledge/L01.json",
   "K1320": "knowledge/L13.json",
   "K1321": "knowledge/L13.json",
+  "K133": "knowledge/L01.json",
   "K2": "knowledge/L04.json",
   "K201": "knowledge/L02.json",
   "K202": "knowledge/L02.json",
@@ -3338,6 +3457,8 @@
   "K230": "knowledge/L02.json",
   "K231": "knowledge/L02.json",
   "K232": "knowledge/L02.json",
+  "K233": "knowledge/L02.json",
+  "K234": "knowledge/L02.json",
   "K3": "knowledge/L04.json",
   "K301": "knowledge/L03.json",
   "K302": "knowledge/L03.json",
@@ -3497,6 +3618,8 @@
   "K828": "knowledge/L08.json",
   "K829": "knowledge/L08.json",
   "K830": "knowledge/L08.json",
+  "K831": "knowledge/L08.json",
+  "K832": "knowledge/L08.json",
   "K9": "knowledge/L04.json",
   "K901": "knowledge/L09.json",
   "K902": "knowledge/L09.json",
@@ -3586,6 +3709,7 @@
   "cloudwatch-statistics-l10": "knowledge/L10.json",
   "coherence-caching": "knowledge/L04.json",
   "dapper-l10": "knowledge/L10.json",
+  "denning-buzen-l11": "knowledge/L11.json",
   "django-csrf-l11": "knowledge/L11.json",
   "django-passwords-l11": "knowledge/L11.json",
   "django-security-l11": "knowledge/L11.json",
@@ -3595,8 +3719,10 @@
   "etcd-failures": "knowledge/L06.json",
   "etcd-faq": "knowledge/L08.json",
   "etcd-lock-notes": "knowledge/L08.json",
+  "etcd-performance-l08": "knowledge/L08.json",
   "fast24-kosmo": "knowledge/L04.json",
   "flashcache-guide": "knowledge/L04.json",
+  "gcp-fhir-paging-l02": "knowledge/L02.json",
   "gcp-pubsub-subscriptions": "knowledge/L07.json",
   "graphql-spec-l02": "knowledge/L02.json",
   "gray-lamport-commit": "knowledge/L08.json",
@@ -3621,6 +3747,7 @@
   "lamport-time-clocks": "knowledge/L08.json",
   "logz-trace-graph-l10": "knowledge/L10.json",
   "mattern-vector-time": "knowledge/L08.json",
+  "mdn-page-load-l01": "knowledge/L01.json",
   "mongodb-hashed-sharding": "knowledge/L06.json",
   "mongodb-ranged-sharding": "knowledge/L06.json",
   "nginx-proxy-cache": "knowledge/L04.json",
@@ -3629,6 +3756,7 @@
   "oneil-lsm": "knowledge/L05.json",
   "osdi06-bigtable": "knowledge/L05.json",
   "otel-primer-l10": "knowledge/L10.json",
+  "otel-sampling-l10": "knowledge/L10.json",
   "pacemaker-fencing": "knowledge/L09.json",
   "paystack-webhooks-polling-l02": "knowledge/L02.json",
   "pg-btree": "knowledge/L05.json",
@@ -3657,11 +3785,13 @@
   "rfc5789-l02": "knowledge/L02.json",
   "rfc5861": "knowledge/L04.json",
   "rfc6202": "knowledge/L01.json",
+  "rfc6202-l02": "knowledge/L02.json",
   "rfc6265-l11": "knowledge/L11.json",
   "rfc6265bis-l11": "knowledge/L11.json",
   "rfc6455": "knowledge/L01.json",
   "rfc6585-l02": "knowledge/L02.json",
   "rfc6749-l11": "knowledge/L11.json",
+  "rfc6819-l11": "knowledge/L11.json",
   "rfc7009-l11": "knowledge/L11.json",
   "rfc7519-l11": "knowledge/L11.json",
   "rfc791": "knowledge/L01.json",

@@ -1,0 +1,271 @@
+{
+ "family": "rush-poll",
+ "replay": "A seed changes the partners, their change rate, page times, server size and cost, the targets and the build.",
+ "model": "poll, see docs/model-extensions.md. Every partner polls at the same interval.",
+ "cases": [
+  {
+   "id": "poll-news-late",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 12000,
+    "changesPerSecond": 2,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 30,
+     "pageMs": 150,
+     "budget": 220
+    }
+   },
+   "build": {
+    "servers": 3,
+    "pollSeconds": 40,
+    "pageItems": 100
+   }
+  },
+  {
+   "id": "poll-fits",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 12000,
+    "changesPerSecond": 2,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 30,
+     "pageMs": 150,
+     "budget": 220
+    }
+   },
+   "build": {
+    "servers": 4,
+    "pollSeconds": 30,
+    "pageItems": 100
+   }
+  },
+  {
+   "id": "poll-asks-too-often",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 12000,
+    "changesPerSecond": 2,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 30,
+     "pageMs": 150,
+     "budget": 220
+    }
+   },
+   "build": {
+    "servers": 4,
+    "pollSeconds": 15,
+    "pageItems": 100
+   }
+  },
+  {
+   "id": "poll-page-too-big",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 12000,
+    "changesPerSecond": 2,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 30,
+     "pageMs": 150,
+     "budget": 220
+    }
+   },
+   "build": {
+    "servers": 4,
+    "pollSeconds": 30,
+    "pageItems": 140
+   }
+  },
+  {
+   "id": "poll-too-many-servers",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 12000,
+    "changesPerSecond": 2,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 30,
+     "pageMs": 150,
+     "budget": 220
+    }
+   },
+   "build": {
+    "servers": 6,
+    "pollSeconds": 30,
+    "pageItems": 100
+   }
+  },
+  {
+   "id": "poll-busy-old-settings",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 3000,
+    "changesPerSecond": 12,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 10,
+     "pageMs": 200,
+     "budget": 150
+    }
+   },
+   "build": {
+    "servers": 3,
+    "pollSeconds": 30,
+    "pageItems": 80
+   }
+  },
+  {
+   "id": "poll-busy-small-page",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 3000,
+    "changesPerSecond": 12,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 10,
+     "pageMs": 200,
+     "budget": 150
+    }
+   },
+   "build": {
+    "servers": 3,
+    "pollSeconds": 10,
+    "pageItems": 80
+   }
+  },
+  {
+   "id": "poll-busy-fits",
+   "tag": "rush-poll",
+   "rules": [
+    "K233",
+    "K1321",
+    "K234",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "poll",
+    "partners": 3000,
+    "changesPerSecond": 12,
+    "baseMs": 40,
+    "itemMs": 1,
+    "server": {
+     "capacityRps": 100,
+     "unitCost": 50
+    },
+    "targets": {
+     "waitSeconds": 10,
+     "pageMs": 200,
+     "budget": 150
+    }
+   },
+   "build": {
+    "servers": 3,
+    "pollSeconds": 10,
+    "pageItems": 120
+   }
+  }
+ ]
+}

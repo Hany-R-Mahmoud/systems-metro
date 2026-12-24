@@ -1,0 +1,151 @@
+{
+ "family": "rush-traces",
+ "replay": "A seed changes the request rate, trace size, days kept, rare traces, node sizes, costs, budget and starting build.",
+ "model": "See docs/model-extensions.md, traces. The request rate is steady all day and one copy of each trace is stored.",
+ "cases": [
+  {
+   "id": "traces-share-low",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 2000,
+    "traceKB": 20,
+    "daysKept": 3,
+    "rarePerDay": 200,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 500, "unitCost": 40 },
+    "targets": { "rareKept": 30, "budget": 260 }
+   },
+   "build": { "sharePercent": 10, "collectors": 3, "storeNodes": 3 }
+  },
+  {
+   "id": "traces-collectors-short",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 2000,
+    "traceKB": 20,
+    "daysKept": 3,
+    "rarePerDay": 200,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 500, "unitCost": 40 },
+    "targets": { "rareKept": 30, "budget": 260 }
+   },
+   "build": { "sharePercent": 15, "collectors": 2, "storeNodes": 4 }
+  },
+  {
+   "id": "traces-store-short",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 2000,
+    "traceKB": 20,
+    "daysKept": 3,
+    "rarePerDay": 200,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 500, "unitCost": 40 },
+    "targets": { "rareKept": 30, "budget": 260 }
+   },
+   "build": { "sharePercent": 15, "collectors": 3, "storeNodes": 3 }
+  },
+  {
+   "id": "traces-over-budget",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 2000,
+    "traceKB": 20,
+    "daysKept": 3,
+    "rarePerDay": 200,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 500, "unitCost": 40 },
+    "targets": { "rareKept": 30, "budget": 260 }
+   },
+   "build": { "sharePercent": 15, "collectors": 4, "storeNodes": 5 }
+  },
+  {
+   "id": "traces-fits",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 2000,
+    "traceKB": 20,
+    "daysKept": 3,
+    "rarePerDay": 200,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 500, "unitCost": 40 },
+    "targets": { "rareKept": 30, "budget": 260 }
+   },
+   "build": { "sharePercent": 15, "collectors": 3, "storeNodes": 4 }
+  },
+  {
+   "id": "traces-keep-more",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 2000,
+    "traceKB": 20,
+    "daysKept": 3,
+    "rarePerDay": 200,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 500, "unitCost": 40 },
+    "targets": { "rareKept": 30, "budget": 260 }
+   },
+   "build": { "sharePercent": 30, "collectors": 3, "storeNodes": 4 }
+  },
+  {
+   "id": "traces-quiet-share",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 800,
+    "traceKB": 20,
+    "daysKept": 7,
+    "rarePerDay": 100,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 1000, "unitCost": 60 },
+    "targets": { "rareKept": 35, "budget": 340 }
+   },
+   "build": { "sharePercent": 15, "collectors": 3, "storeNodes": 4 }
+  },
+  {
+   "id": "traces-quiet-store",
+   "tag": "rush-traces",
+   "rules": ["K1030", "K1321", "K1026", "K1319"],
+   "synthetic": true,
+   "ask": "Change the build until it keeps enough traces and meets every target.",
+   "scenario": {
+    "model": "traces",
+    "requestsPerSecond": 800,
+    "traceKB": 20,
+    "daysKept": 7,
+    "rarePerDay": 100,
+    "collector": { "tracesPerSecond": 100, "unitCost": 30 },
+    "store": { "gigabytes": 1000, "unitCost": 60 },
+    "targets": { "rareKept": 35, "budget": 340 }
+   },
+   "build": { "sharePercent": 35, "collectors": 3, "storeNodes": 3 }
+  }
+ ]
+}
