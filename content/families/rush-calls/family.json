@@ -1,0 +1,185 @@
+{
+ "family": "rush-calls",
+ "template": "build",
+ "rules": [
+  "K1233",
+  "K1321",
+  "K1211",
+  "K1319"
+ ],
+ "replay": "A seed changes the order rate, the call times, both part sizes and costs, the targets and the build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Orders",
+    "path": "$.scenario.ordersPerSecond",
+    "unit": "orders/s"
+   },
+   {
+    "label": "Own work per order",
+    "path": "$.scenario.ownMs",
+    "unit": "ms"
+   }
+  ],
+  "parts": [
+   {
+    "id": "waits",
+    "label": "Calls waited for",
+    "piece": "service",
+    "kind": "count",
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "cost": null,
+    "stats": [
+     {
+      "label": "Calls per order",
+      "path": "$.scenario.calls",
+      "unit": "calls"
+     },
+     {
+      "label": "A waited call takes",
+      "path": "$.scenario.callMs",
+      "unit": "ms"
+     },
+     {
+      "label": "A queued call takes",
+      "path": "$.scenario.sendMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "servers",
+    "label": "Order servers",
+    "piece": "service",
+    "kind": "count",
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "cost": "$.scenario.server.unitCost",
+    "stats": [
+     {
+      "label": "Places on one",
+      "path": "$.scenario.server.places",
+      "unit": "requests"
+     }
+    ]
+   },
+   {
+    "id": "workers",
+    "label": "Queue workers",
+    "piece": "worker",
+    "kind": "count",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "cost": "$.scenario.worker.unitCost",
+    "stats": [
+     {
+      "label": "One does",
+      "path": "$.scenario.worker.callsPerSecond",
+      "unit": "calls/s"
+     }
+    ]
+   }
+  ],
+  "checks": {
+   "places": {
+    "label": "Places for orders",
+    "unit": "requests",
+    "fail": "Orders in progress average {limit}, and the order servers have places for only {actual}."
+   },
+   "workers": {
+    "label": "Queued calls",
+    "unit": "calls/s",
+    "fail": "Queued calls arriving per second: {limit}. The workers take only {actual}, so the queue grows."
+   },
+   "reply": {
+    "label": "Reply time",
+    "unit": "ms",
+    "fail": "An order reply takes {actual} ms, and the target is {limit} ms."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Shoppers",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "orders",
+     "piece": "service",
+     "label": "Order servers",
+     "at": [
+      1,
+      0
+     ],
+     "part": "servers"
+    },
+    {
+     "id": "called",
+     "piece": "service",
+     "label": "Waited calls",
+     "at": [
+      2,
+      0
+     ],
+     "part": "waits"
+    },
+    {
+     "id": "queue",
+     "piece": "queue",
+     "label": "Queue",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "workers",
+     "piece": "worker",
+     "label": "Queue workers",
+     "at": [
+      3,
+      1
+     ],
+     "part": "workers"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "orders",
+     "label": "order"
+    },
+    {
+     "from": "orders",
+     "to": "called",
+     "label": "wait"
+    },
+    {
+     "from": "orders",
+     "to": "queue",
+     "label": "message"
+    },
+    {
+     "from": "queue",
+     "to": "workers",
+     "label": "work"
+    }
+   ]
+  }
+ }
+}
