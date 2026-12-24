@@ -1,0 +1,255 @@
+{
+ "family": "rush-log",
+ "replay": "A seed changes the write rate, network and disk times, node speed and cost, the targets and the build.",
+ "model": "log, see docs/model-extensions.md. A full batch goes to every follower.",
+ "cases": [
+  {
+   "id": "log-batch-small",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 2000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 2,
+     "commitMs": 30,
+     "budget": 550
+    }
+   },
+   "build": {
+    "nodes": 5,
+    "batch": 10
+   }
+  },
+  {
+   "id": "log-fits",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 2000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 2,
+     "commitMs": 30,
+     "budget": 550
+    }
+   },
+   "build": {
+    "nodes": 5,
+    "batch": 30
+   }
+  },
+  {
+   "id": "log-three-nodes",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 2000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 2,
+     "commitMs": 30,
+     "budget": 550
+    }
+   },
+   "build": {
+    "nodes": 3,
+    "batch": 30
+   }
+  },
+  {
+   "id": "log-four-nodes",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "One node more than three. Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 2000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 2,
+     "commitMs": 30,
+     "budget": 550
+    }
+   },
+   "build": {
+    "nodes": 4,
+    "batch": 30
+   }
+  },
+  {
+   "id": "log-batch-big",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 2000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 2,
+     "commitMs": 30,
+     "budget": 550
+    }
+   },
+   "build": {
+    "nodes": 5,
+    "batch": 60
+   }
+  },
+  {
+   "id": "log-six-nodes",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "One node more than five. Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 2000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 2,
+     "commitMs": 30,
+     "budget": 550
+    }
+   },
+   "build": {
+    "nodes": 6,
+    "batch": 30
+   }
+  },
+  {
+   "id": "log-busy-fits",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 20000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 1,
+     "commitMs": 15,
+     "budget": 350
+    }
+   },
+   "build": {
+    "nodes": 3,
+    "batch": 100
+   }
+  },
+  {
+   "id": "log-busy-old-setting",
+   "tag": "rush-log",
+   "rules": [
+    "K831",
+    "K817",
+    "K832",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Does this build meet every target? Change it until it does.",
+   "scenario": {
+    "model": "log",
+    "writesPerSecond": 20000,
+    "roundTripMs": 4,
+    "saveMs": 5,
+    "node": {
+     "messagesPerSecond": 500,
+     "unitCost": 100
+    },
+    "targets": {
+     "lostNodes": 1,
+     "commitMs": 15,
+     "budget": 350
+    }
+   },
+   "build": {
+    "nodes": 5,
+    "batch": 30
+   }
+  }
+ ]
+}

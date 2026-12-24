@@ -1,0 +1,78 @@
+{
+ "id": "L08-S10",
+ "card": {
+  "points": [
+   "A replicated log's leader gathers new writes into batches and sends every batch to each follower.",
+   "The leader's messages per second are writes divided by batch size, times the number of followers.",
+   "A majority is half of all nodes, rounded down, plus one, so four nodes survive no more losses than three.",
+   "More nodes survive more losses but need more messages; bigger batches need fewer, but writes wait longer.",
+   "A design passes only if lost nodes, leader messages, commit time and the budget all hold.",
+   "This simplified model leaves out replies and heartbeats, and counts all followers as equally fast."
+  ],
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Writers"
+    },
+    {
+     "id": "batch",
+     "piece": "queue",
+     "label": "Batch"
+    },
+    {
+     "id": "leader",
+     "piece": "database",
+     "label": "Leader"
+    },
+    {
+     "id": "first",
+     "piece": "replica",
+     "label": "Follower"
+    },
+    {
+     "id": "second",
+     "piece": "replica",
+     "label": "Follower"
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "batch",
+     "label": "write"
+    },
+    {
+     "from": "batch",
+     "to": "leader",
+     "label": "full"
+    },
+    {
+     "from": "leader",
+     "to": "first",
+     "label": "batch"
+    },
+    {
+     "from": "leader",
+     "to": "second",
+     "label": "batch"
+    }
+   ]
+  },
+  "rules": [
+   "K831",
+   "K817",
+   "K832",
+   "K1319"
+  ]
+ },
+ "steps": [
+  {
+   "family": "rush-log",
+   "tag": "rush-log",
+   "required": true,
+   "first": "log-batch-small"
+  }
+ ]
+}
