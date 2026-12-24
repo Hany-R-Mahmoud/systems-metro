@@ -63,5 +63,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
-- Nothing open. The last piece was the wording of K2, K3, K4 and K6 (amendment 10).
+- Nothing open. The last piece was amendment 11: K3, K4, K7 and K9 to K12 say what they leave out, for players only (`content/knowledge/L04.json`); K1107 left `crack-cost`.
+- After the run: 157 rules of lines 1 to 13 are marked `simplified` without a `boundaryNote` (112 on lines 1 to 10). The game shows no such note; `tests/d/check.mjs` asks for one only in reworded gold rules.
 - After `DONE: D`: only what the owner's gate, lead A's phone looks or lead B's turned-phone fix ask of these files.
