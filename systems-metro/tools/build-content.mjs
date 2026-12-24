@@ -35,11 +35,11 @@ function entries(rel) {
 const files = (rel) => entries(rel).filter((e) => e.isFile()).map((e) => e.name);
 const folders = (rel) => entries(rel).filter((e) => e.isDirectory()).map((e) => e.name);
 
-function parse(rel, bytes) {
+function parse(rel, bytes, right = isObject) {
   try {
     const value = JSON.parse(bytes.toString('utf8'));
-    if (isObject(value)) return value;
-    problem(rel, 'must hold a JSON object');
+    if (right(value)) return value;
+    problem(rel, right === isObject ? 'must hold a JSON object' : 'must hold a JSON list');
   } catch (error) {
     problem(rel, `not valid JSON (${error.message})`);
   }
@@ -54,6 +54,20 @@ function readJson(rel) {
 }
 
 const curriculum = JSON.parse(readFileSync(join(ROOT, 'data/curriculum.json'), 'utf8'));
+// lines/<line>/added.json: stations after the curriculum's last one, [{ "id", "title", "play", "goal" }] (amendment 12).
+for (const line of curriculum.lines) {
+  const rel = `lines/${line.id}/added.json`;
+  if (!existsSync(join(contentDir, rel))) continue;
+  const added = parse(rel, readFileSync(join(contentDir, rel)), Array.isArray);
+  for (const station of added ?? []) {
+    const id = `${line.id}-S${String(line.stations.length + 1).padStart(2, '0')}`;
+    if (station?.id !== id) problem(rel, `the next station must be "${id}", not "${station?.id}"`);
+    else if (!isText(station.title) || !isText(station.goal)) problem(rel, `station "${id}" needs a title and a goal`);
+    else if (!Object.hasOwn(curriculum.play, station.play)) problem(rel, `station "${id}" has play "${station.play}"`);
+    else line.stations.push({ id, title: station.title, play: station.play, goal: station.goal });
+  }
+}
+curriculum.stationCount = curriculum.lines.reduce((n, l) => n + l.stations.length, 0);
 const stationInfo = new Map(curriculum.lines.flatMap((l) => l.stations.map((s) => [s.id, { station: s, line: l.id }])));
 
 // Rules and sources. All files are read first: a rule may use a source named in another file.
@@ -174,6 +188,7 @@ function mergeTitles(line) {
 const stations = {}; // station id -> its steps, so the map needs no station files
 for (const line of folders('lines')) {
   for (const name of files(`lines/${line}`).filter((n) => n.endsWith('.json'))) {
+    if (name === 'added.json') continue;
     if (name === 'titles.json') {
       mergeTitles(line);
       continue;
