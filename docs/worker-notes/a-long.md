@@ -97,7 +97,10 @@ At 915x412 the slider rows stay (the rule is under 900 px wide); L10-S02 there s
 - L04-S05 step 1, 844x390, first play and "See it again": "Taken out / Your call" starts below the board area; a swipe reaches it. Pass.
 - Same, "See it again", last picture: **fail**, the "Back to the answer" button needs 161 px and has 144, so the end of the word is lost (still 306). `src/play/replay.css`, the `[data-ga-action="back"]` no-wrap rule in the turned-phone column.
 - 1280x800 without "Your call", L04-S06 step 2: "Taken out" A and B read clearly, no overlap. L04-S05 step 2 shows "To leave" in its place, also clear.
+- After 93d0ed8 the button passes: "See it again" to its last picture at 844x390 and 932x430 (words on two lines), 740x360 (one line), and the first play at 844x390 ("Next"): whole, inside the button, on screen, nothing over it, a tap closes the replay.
+- At 390x844 it is one line as before (the change is inside the turned-phone rule). Still 306 is now the fixed screen.
+- The lead leaves the cause-step and six-dial misses as they are: many right answers, the reasons stand in the ruling, and a swipe reaches them.
 
 **Journeys** (after 08388a6): `--size 390` 6 of 6 (the turned phone among them), `--size 1280` 5 of 5.
 
-Stills: 304 now the fixed three-dial screen, 305 a cause-step miss (L09-S07, 360x640), 306 the cut button.
+Stills: 304 now the fixed three-dial screen, 305 a cause-step miss (L09-S07, 360x640), 306 the "See it again" button, fixed.
