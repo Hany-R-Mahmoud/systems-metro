@@ -21,6 +21,7 @@ addStrings({
   'mark.full': '{tray} is full.',
   'mark.use': 'Cards now go to {tray}.',
   'mark.room': '{n} of {max}',
+  'mark.roomAll': '{n} of {max} in all',
   'mark.marked': 'Marked {name}.',
   'mark.unmarked': 'Removed the mark from {name}.',
   'mark.answer': 'Right answer',
@@ -50,6 +51,11 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const parts = bound.parts ?? [{ label: text('mark.chosen') }];
   const wrapped = bound.parts !== undefined || bound.flags.length > 0;
   const limit = (p) => parts[p].max ?? bound.max;
+  const held = (lists) => lists.reduce((sum, list) => sum + list.length, 0);
+  // what `total` lets tray p hold: its own marks and whatever is left in all
+  const share = (lists, p) => (bound.total === undefined ? Infinity : lists[p].length + Math.max(0, bound.total - held(lists)));
+  /** Places in tray p, the tighter of its own limit and `total`; Infinity: no limit. */
+  const room = (lists, p) => Math.min(limit(p) ?? Infinity, share(lists, p));
 
   let picks = parts.map(() => []);
   let history = [];
@@ -74,8 +80,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   function put(next, p, id, at) {
     const list = next[p];
     if (!parts[p].repeat && list.includes(id)) return 'mark.used';
-    if (limit(p) !== undefined && list.length >= limit(p)) {
-      if (limit(p) !== 1) return 'mark.full';
+    if (list.length >= room(next, p)) {
+      if (!list.length || (limit(p) !== 1 && bound.total !== 1)) return 'mark.full';
       list.length = 0; // one place only: the new one takes it
     }
     list.splice(at ?? list.length, 0, id);
@@ -231,10 +237,11 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       next[p].splice(from.index, 1);
       next[p].splice(at ?? next[p].length, 0, from.id);
     } else {
+      // out first: a move between trays adds nothing to `total`
+      if (from.p !== undefined) next[from.p].splice(from.index, 1);
       const why = put(next, p, from.id, at);
       // after the mover's own "moved" message, which is not true here
       if (why) return queueMicrotask(() => refuse(p, why, from.id));
-      if (from.p !== undefined) next[from.p].splice(from.index, 1);
     }
     commit(next, { part: p, index: at ?? next[p].length - 1 });
   }
@@ -319,7 +326,11 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         head.setAttribute('aria-pressed', String(active));
         head.setAttribute('aria-disabled', String(locked));
       }
-      count.textContent = limit(p) === undefined ? '' : text('mark.room', { n: picks[p].length, max: limit(p) });
+      const max = room(picks, p);
+      // the counter speaks of the limit that bites; a tie is the shared one
+      if (max === Infinity) count.textContent = '';
+      else if (max === share(picks, p)) count.textContent = text('mark.roomAll', { n: held(picks), max: bound.total });
+      else count.textContent = text('mark.room', { n: picks[p].length, max: limit(p) });
       const result = key ? judged(p) : null;
 
       const cards = picks[p].map((id, i) => {
@@ -339,18 +350,17 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         return node;
       });
       // a tray with a limit shows its free places; an ordered one without keeps one open, so the count tells nothing
-      const max = limit(p);
-      const free = max !== undefined ? Math.max(0, max - cards.length) : info.ordered && !locked ? 1 : 0;
+      const free = max !== Infinity ? Math.max(0, max - cards.length) : info.ordered && !locked ? 1 : 0;
       const slots = Array.from({ length: free }, (_, i) => {
         // without a limit the open place carries no number: it must not read as a missing answer
-        const slot = make('span', `sm-mark-slot${max === undefined ? ' is-spare' : ''}`, numbered(p) && max !== undefined ? placeNo(p, cards.length + i) : undefined);
+        const slot = make('span', `sm-mark-slot${max === Infinity ? ' is-spare' : ''}`, numbered(p) && max !== Infinity ? placeNo(p, cards.length + i) : undefined);
         slot.setAttribute('aria-hidden', 'true');
         return slot;
       });
       row.classList.toggle('is-ordered', Boolean(info.ordered));
       row.replaceChildren(...cards, ...slots);
-      if (!cards.length && (!slots.length || (active && max === undefined))) {
-        row.append(make('p', 'sm-mark-empty', text(active ? 'mark.here' : 'mark.empty')));
+      if (!cards.length && (!slots.length || (active && max === Infinity))) {
+        row.append(make('p', 'sm-mark-empty', text(active && max ? 'mark.here' : 'mark.empty')));
       }
 
       answer.hidden = !result?.show;
