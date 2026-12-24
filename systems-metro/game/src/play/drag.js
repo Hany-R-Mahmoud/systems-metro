@@ -166,7 +166,7 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
   // Says where cards are cut off: at the foot of their own box, or over Run when the whole screen scrolls.
   function more() {
     const run = root.querySelector('.sm-play-run');
-    // a tray that sticks above Run (play.css) covers what scrolls under it, and the sign stands on its top edge
+    // a tray that sticks above Run (play.css) covers what scrolls under it, and holds the sign in a row on its upper edge
     const stuck = run && [...root.querySelectorAll('.sm-play-tray')].find((el) => el.offsetHeight && getComputedStyle(el).position === 'sticky');
     const over = stuck ? Math.max(0, Math.round(run.getBoundingClientRect().top - stuck.getBoundingClientRect().top)) : 0;
     let below = false;
@@ -185,17 +185,15 @@ export function makeMover({ root, sources, targets, onDrop, onPick, onBack, anno
     // a turned phone's column (play.css): Run stands beside the page, and the sign goes to the foot of the left part
     const beside = Boolean(side) && getComputedStyle(side).position === 'sticky';
     run?.classList.toggle('is-beside', beside);
-    if (beside) {
-      const left = root.querySelector('.sm-play-head').getBoundingClientRect();
-      run.style.setProperty('--mid', `${Math.round(left.left + left.width / 2 - run.getBoundingClientRect().left)}px`);
-    }
+    // placed by the layout, never by a measured offset: the row is there as long as the tray sticks, so nothing jumps
+    for (const tray of root.querySelectorAll('.sm-play-tray')) tray.classList.toggle('is-signed', tray === stuck);
+    for (const el of [root, stuck]) if (el) el.dataset.more = text('play.more');
     if (!run || !(scrolls.length || stuck || beside)) return;
     // the cards in a tray that sticks are always in sight: what may be missed is the page under it
     const page = (stuck || beside) && scrollerOf(root);
     if (beside) below = false;
     if (page) below = page.scrollTop + page.clientHeight < page.scrollHeight - 16;
     run.dataset.more = text('play.more');
-    run.style.setProperty('--over', `${over}px`);
     run.classList.toggle('has-below', below);
   }
   // once per frame, and never while a template mounts: both measure the page
