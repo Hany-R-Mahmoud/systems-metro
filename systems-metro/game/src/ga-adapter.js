@@ -8,7 +8,7 @@ const controls = () => [...document.querySelectorAll('[data-ga-action]')].filter
 
 const labelOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim();
 
-export function installAdapter({ game, content, store, hook }) {
+export function installAdapter({ game, content, store, hook, redraw }) {
   const ids = Object.keys(content.stations);
   const done = () => {
     const save = store.read();
@@ -41,6 +41,7 @@ export function installAdapter({ game, content, store, hook }) {
     snapshot: () => ({ game: game.snapshot(), save: store.read() }),
     restore(snap) {
       store.scratch(true, snap.save);
+      if (!trying) redraw?.(); // an open dialog or a half-filled board is not part of the snapshot
       game.restore(snap.game);
     },
     withoutNotifications(run) {

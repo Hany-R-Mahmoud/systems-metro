@@ -17,6 +17,8 @@ Read from the code, not from a run. Check files are under `node_modules/game-any
 | `spec` | R8, R9, R10 and R21 are about the team, the parallel work and token use. No picture of the game shows them, so an honest reviewer marks them not assessed, and the suite needs every line built. Added after the decision; not yet accepted. | `suites.mjs:663-673` |
 | `i18n` | It replays a game played to its end, and no automatic player finishes 114 stations. Added after the first run. | `i18n.mjs:407` |
 | `world` | One of its four shots is always the title, where the picture fills 17% of a desktop and 31% of a phone; every shot needs 45%. The others are whatever screens the automatic player reaches, and cards are text by the owner's exception R13. Passing would mean redoing the title the owner approved. Added after the first run. | `art.mjs:488-505,530` |
+| `art` | It wants a name from its own list of looks (ink-wash, pixel, clay and so on). Ours is flat vector and isn't on it. It also fails plain page around cards and lists (A2) and signs and trays with much empty room (A9), which is the look the owner approved, and it looks for painted figures (A15, A17); there are none. Added after the first run. | `art.mjs:666`; `artchecks.mjs:605,611` |
+| `ux` | U8 wants every control on the screen without scrolling; Credits lists every source and Progress is longer than a desktop window. U7 measures the box around each drawn line of the map, and these boxes overlap because the lines run at an angle to one ring; the lines themselves don't touch. Its report shows the first 25 of each only. U28 passes; the other five don't apply. Added after the first run. | `ux.mjs:521,535` |
 
 `dominance` may pass only because nobody wins; a pass there says nothing about balance.
 

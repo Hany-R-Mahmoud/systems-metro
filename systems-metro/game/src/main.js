@@ -338,7 +338,7 @@ async function boot() {
 
   function render(s) {
     const key = keyOf(s);
-    if (current?.key === key) {
+    if (current?.key === key && !current.stale) {
       current.view?.update?.(s);
       return;
     }
@@ -390,7 +390,7 @@ async function boot() {
     writeHash(s);
   });
   store.onChange(() => current?.view?.update?.(game.state));
-  installAdapter({ game, content, store, hook });
+  installAdapter({ game, content, store, hook, redraw: () => { if (current) current.stale = true; } });
 
   if (location.hash) {
     history.replaceState({ at: index }, '', location.hash);
