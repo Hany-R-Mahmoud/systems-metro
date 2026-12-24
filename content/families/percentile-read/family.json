@@ -7,8 +7,8 @@
  "view": {
   "strips": [{ "label": "Times, as they came", "items": { "$each": "$.times", "item": { "label": "{$item} ms" } } }],
   "dials": { "$concat": [
-   { "$each": "$.percents", "item": { "id": "p{$item}", "label": "p{$item}", "min": 0, "max": 3000, "step": 10, "start": "$.board.start", "unit": "ms" } },
-   [{ "id": "mean", "label": "Average", "min": 0, "max": 3000, "step": 10, "start": "$.board.start", "unit": "ms" }]
+   { "$each": "$.percents", "item": { "id": "p{$item}", "rule": "K1005", "label": "p{$item}", "min": 0, "max": 3000, "step": 10, "start": "$.board.start", "unit": "ms" } },
+   [{ "id": "mean", "rule": "K1004", "label": "Average", "min": 0, "max": 3000, "step": 10, "start": "$.board.start", "unit": "ms" }]
   ] }
  }
 }
