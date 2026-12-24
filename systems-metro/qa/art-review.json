@@ -1,0 +1,55 @@
+{
+  "session": { "id": "8b17c9b7-0666-4676-b87e-cd9cdeb97573", "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc" },
+  "reviewer": "independent art reviewer (Sonnet 5.6), a-artreview",
+  "builder": "builder session",
+  "round": 1,
+  "verdict": "fail",
+  "visualReviewerDecided": true,
+  "visualEvidence": {
+    "openings": { "en": { "desktop": "qa/art-shots/01-opening-desktop.png", "phone": "qa/art-shots/02-opening-phone.png" } },
+    "midPlay": "qa/art-shots/24-busy-board-desktop.png",
+    "result": "qa/art-shots/26-line-end-desktop.png"
+  },
+  "ratings": { "silhouette": 2, "material": 2, "lighting": 1, "animation": 2, "effects": 2, "composition": 2, "palette": 2, "ui": 2, "identity": 3, "life": 1 },
+  "ratingMean": 1.9,
+  "firstFailedCriterion": {
+    "silhouette": "3: station thumbnails cannot be told apart at play size (qa/art-shots/19-line13-desktop.png)",
+    "material": "3: flat fills, no identifiable materials (qa/art-shots/24-busy-board-desktop.png); follows from owner choice",
+    "lighting": "2: no light idea in boards, map or cards (qa/art-shots/18-map-desktop.png); follows from owner choice",
+    "animation": "3: no idle life (owner choice); state-change movement not recorded, so weakly evidenced",
+    "effects": "3: feedback is a mark and a still pose, no impact phases (qa/art-shots/16-ruling-right-desktop.png); follows from owner choice",
+    "composition": "3: phone result sheet squeezes and hides the board (qa/art-shots/23-build-run-phone.png)",
+    "palette": "3: blue and green rails under play-kind pictures on pink and yellow lines (qa/art-shots/29-card-L07S02-desktop.png)",
+    "ui": "3: tray mostly empty (qa/art-shots/07-board-phone.png)",
+    "identity": "4: crop test not run; result text panels read as a generic web card (qa/art-shots/25-build-right-desktop.png)",
+    "life": "2: the conductor is a still picture; follows from owner choice (no cast)"
+  },
+  "defects": [
+    { "severity": "flagship", "dimension": "ui", "shot": "qa/art-shots/23-build-run-phone.png", "what": "Phone 390x844 result sheet: the explanation shows in a window of a few lines and is cut mid-sentence, and the sheet hides the last target rows or the right-answer row behind it. Also 12-wrong-ruling-phone.png and 36-ruling-journey-phone.png. Close: whole explanation readable and no board row cut.", "repairable": true },
+    { "severity": "flagship", "dimension": "ui", "shot": "qa/art-shots/07-board-phone.png", "what": "Phone 'Leaves' tray (L04-S05) stretches to about 390 px of flat grey holding one empty slot or two small cards (also 08-midplay-phone.png). The approved still production/evidence/style/play-390.png shows a short tray. Close: tray sized to its content.", "repairable": true },
+    { "severity": "major", "dimension": "ui", "shot": "qa/art-shots/25-build-right-desktop.png", "what": "Desktop 1280x800 build result: three paragraphs plus two plain source-name lines, cut at the bottom; reads as a document, not a game result.", "repairable": true },
+    { "severity": "major", "dimension": "silhouette", "shot": "qa/art-shots/32-card-journey-phone.png", "what": "Drawings too small to read: play-journey is about 90x40 px on the phone card; station thumbnails are smudges (05-line4-phone.png, 19-line13-desktop.png); station-L13-S01 reads as a tangle of ribbon (20-card-L13S01-desktop.png); station-L07-S02 is small and busy (29-card-L07S02-desktop.png).", "repairable": true },
+    { "severity": "major", "dimension": "palette", "shot": "qa/art-shots/29-card-L07S02-desktop.png", "what": "Play-kind pictures carry their own coloured rail: blue (Network) under the workshop table on Message and Cache cards, green (Balancer) under the journey picture on a Cache card (32-card-journey-phone.png). Looks like the wrong line.", "repairable": true },
+    { "severity": "major", "dimension": "composition", "shot": "qa/art-shots/28-listed-drawings-sheet.png", "what": "Loose objects at different heights in line-13, line-banner-09, line-banner-11 (turnstiles collide with the train); line-banner-13 on screen has the same fault (19-line13-desktop.png); empty and station-L07-S03, L09-S01 are small in their frame.", "repairable": true },
+    { "severity": "minor", "dimension": "composition", "shot": "qa/art-shots/17-board-retry-desktop.png", "what": "Desktop order board uses the left third; the right side and bottom quarter are blank.", "repairable": true },
+    { "severity": "minor", "dimension": "ui", "shot": "qa/art-shots/36-ruling-journey-phone.png", "what": "Phone order result: step 5 wraps into a second column and the route line breaks.", "repairable": true },
+    { "severity": "minor", "dimension": "composition", "shot": "qa/art-shots/04-map-phone.png", "what": "Phone map: station dots touch or merge, worst on lines 2 and 8.", "repairable": true },
+    { "severity": "minor", "dimension": "silhouette", "shot": "qa/art-shots/31-howto-desktop.png", "what": "How-to step 3 drawing is a thin strip in a large box; the Install menu icon is a smudge (30-menu-desktop.png).", "repairable": true }
+  ],
+  "fromOwnerChoices": "Low lighting, material, animation, effects and life scores, and the rubric's 'game or interactive reader' flag (station cards and results are text plus diagram; no cast, no idle motion, no sound), follow from ga.json R13 to R15. They would keep the rubric at fail even after the faults above are repaired.",
+  "ownerFaultList": {
+    "agree": ["line-13", "line-banner-09", "line-banner-11", "station-L07-S02", "station-L07-S03", "station-L09-S01", "play-journey", "empty"],
+    "partly": ["line-end (platform floats, otherwise reads)", "rush-hour (floating slab, otherwise reads)"],
+    "seenOnlyInSheet": ["line-13", "line-banner-09", "line-banner-11", "line-end", "rush-hour", "station-L07-S03", "station-L09-S01", "empty"],
+    "added": ["station-L13-S01", "line-banner-13", "station thumbnails", "wrong-colour rails on play-workshop and play-journey"]
+  },
+  "motionReview": { "status": "not_assessed", "note": "No video recorded or watched; replay judged from still frames." },
+  "gaps": [
+    "No design/references.md or design/refs/: no reference board, so no pair comparison or blind A/B; compared with production/evidence/style stills.",
+    "Automated checks A1-A17, greyscale, squint, crop test and silhouette sheet not run.",
+    "Not seen: network-complete, offline, progress, credits, most stations and board kinds.",
+    "Served by python http.server on 127.0.0.1:30417 because the saved ga preview port 30093 was held by another process.",
+    "Line-complete card: the other seven line 13 stations were marked done in localStorage; the last station was played by real input."
+  ],
+  "summary": "Fail: the flat metro look is consistent on the title, map and boards, but on the phone the result sheet cuts its own explanation and hides the board, and the order tray is mostly empty grey. Several drawings are too small or loose to read, and many low rubric scores follow from the owner's chosen flat, still, silent style."
+}

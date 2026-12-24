@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc",
+  "contractSha256": "3f82e174e334dd737cf6372d8d1391733d6959ced05768d718de7609d7a9fa7d",
+  "reviewer": "agent newcomer (Sonnet 5.6), a-firstlook; not a person",
+  "screens": {
+    "en": {
+      "opening": {
+        "screenshot": "qa/shots/firstlook/capture-gT00fo/en-opening.png",
+        "sha256": "9f796cc261e4ef944188c78e9bd9fd0d82b27f06430f90e068b89c7d261e1ca1",
+        "answers": {
+          "about": "Learning how systems work, shown as a metro map (which kind of systems is not said)",
+          "goal": "Go through the stations, reading each and then trying it on a board, so that I understand how systems work",
+          "firstAction": "Start"
+        }
+      },
+      "after": {
+        "screenshot": "qa/shots/firstlook/capture-gT00fo/en-after.png",
+        "sha256": "7b1c41dcc8bcbef1f572195cbf20caac39edb5649096ff39737eb530b5509620",
+        "answers": {
+          "confirmed": "How to play",
+          "nextAction": "Got it"
+        }
+      }
+    }
+  }
+}

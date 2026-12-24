@@ -1,0 +1,80 @@
+{
+  "player": "agent newcomer (Sonnet 5.6)",
+  "packId": "045c6ce3-31a2-430c-8479-9604c7bbaa76",
+  "source": "agent",
+  "session": {
+    "id": "3c792e1d-5b71-46d2-8b78-d77f199eff6c",
+    "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc"
+  },
+  "reachedEnding": true,
+  "firstPlay": {
+    "goal": "A learning game about how computer systems work, drawn as a metro map: read a station's sign, then solve its puzzle on a board, and finish the lines.",
+    "firstAction": "Pressed Start, expecting a map or a first lesson. Got a 'How to play' page, pressed 'Got it', and got the metro map with 'start with line 1'.",
+    "result": "Finished all 9 stations of line 1 and saw 'Line complete. 1 of 13 lines complete.' Station 1 failed on the first run and passed after retries; stations 2 to 9 passed on the first run.",
+    "startShot": "qa/blind/play-hndi2s/1.png",
+    "resultShot": "qa/blind/play-hndi2s/2.png"
+  },
+  "issues": [
+    {
+      "severity": "P2",
+      "repro": "390x844, station 8 (WebSocket, SSE and long polling) or station 4 (TCP or UDP): open the board and start sorting cards.",
+      "consequence": "The card tray hides the lower bin (all of 'Long polling' on station 8), and the 'More below' pill sits on top of cards, including ones already placed. You have to scroll the board to find the third bin.",
+      "evidence": "qa/blind/play-hndi2s/3.png"
+    },
+    {
+      "severity": "P2",
+      "repro": "A trace board (stations 1 and 9): after one step, tap a box that is not linked to where you are, for example CDN while at Browser cache.",
+      "consequence": "Nothing happens and no message appears. The board never says that you move one link at a time and tap the previous box to go back; the arrows point one way only.",
+      "evidence": "qa/blind/play-hndi2s/4.png"
+    },
+    {
+      "severity": "P2",
+      "repro": "Station 1: read the three sign bullets and press Start without opening More. The board shows record ages and TTLs.",
+      "consequence": "The visible sign only describes the lookup with nothing cached. The rule needed here (start from the closest still-cached name server) showed up after Run, low in the explanation box. The first puzzle failed for me. I did not check whether 'More' states the rule.",
+      "evidence": "qa/blind/play-hndi2s/5.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "390x844: run any board and read the explanation in the result card.",
+      "consequence": "The explanation sits in a window a few lines tall with cut-off text, so the reason for the result is easy to skip.",
+      "evidence": "qa/blind/play-hndi2s/6.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "Open the sign of station 3 (TCP) or station 6 (HTTP versions) and look at the diagram with three parallel arrows.",
+      "consequence": "Labels are stacked above and below the group and arrowheads overlap, so it is unclear which label belongs to which arrow (SYN-ACK and ACK in particular).",
+      "evidence": "qa/blind/play-hndi2s/7.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "Station 6 board: compare the cards in the tray.",
+      "consequence": "'app' is drawn about twice as large as the other file names, so it looks selected or like a hint.",
+      "evidence": "qa/blind/play-hndi2s/8.png"
+    }
+  ],
+  "observations": {
+    "aroundFiveSeconds": "Station master, train and map: a learning game about 'systems'. Unsure whether that meant computers or transport. 'Board' was unclear. I would press Start.",
+    "firstMinute": "Not timed. Start, How to play, Got it, map, Network Line, station 1 sign, Start. Next goal looked like 'finish station 1, then line 1'. First run on station 1 was a partial walk (Resolver, Root server) and said 'Not this time', showing the right walk.",
+    "retry": "Used Retry on station 1: the board reset. The first retry still failed (my automation missed two taps, not a game fault), the second passed. After the line, reopening station 8 gave a new set of 8 cards, which makes replay worthwhile.",
+    "wouldPlayAgain": "Yes, one more line: rounds are short and feedback is clear. 13 lines is a lot for one sitting.",
+    "otherNotes": "'Next' after a station goes back to the line list, not to the next station. Station 8 lists the bins as WebSocket, SSE, Long polling while the 'Try first' tag orders them SSE, long poll, WS. The station 3 title says 'and close' but the round I got had no closing messages.",
+    "desktop": "1280x800 follow-up: map, line list and 'Line complete' looked clean; the station 8 board showed all three bins with no overlap.",
+    "exposureAndMethod": "Accidental exposure: my agent environment showed the project's git branch and recent commit subjects before play, mentioning a failed build showing all its reasons, a wrong dial scrolling to the right value, and a replay button on a turned phone. I saw none of those in play and used none of it. I read no game source. I already know networking from training, so puzzles after station 1 were easier for me than for a real newcomer. Taps were sent by accessibility reference or screen position with agent-browser iPhone 14 emulation, not a physical phone."
+  },
+  "pending": [
+    "Lines 2 to 13 and the Grand Interchange",
+    "Progress, Credits, Menu, Sources and More",
+    "Physical device and other locales",
+    "Timing of the first five and sixty seconds"
+  ],
+  "isolated": true,
+  "pack": {
+    "game": "systems-metro",
+    "version": "0.1.0",
+    "entry": "game/index.html",
+    "digest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc",
+    "packId": "045c6ce3-31a2-430c-8479-9604c7bbaa76",
+    "pipelineVersion": 2
+  },
+  "shotPathsRelativeTo": "game package root"
+}
