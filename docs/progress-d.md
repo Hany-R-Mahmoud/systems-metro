@@ -59,6 +59,5 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
-- On `main`: the call-step notes of amendment 8 with both wording changes, lead A's three small fixes, `total` in `offset-resume-cause`, `out` in `page-next-cause`, D joining the ring in `ring-place-cause`.
-- Sent for merge: Retry keeps the size of the first try, in three families and in the engine (amendment 9): `docs/worker-notes/d-retry-size.md`. Lead A reads the diff first.
-- After lead B's next merge is on `main`: `total` with `limit` in `weight-share-cause` (`$.limit`) and `least-conn-cause` (`$.budget`), and `room` in `prefetch-window-cause` if the shelf fits "M10" and stays in sight (cases 03 and 05). Then lead B's `families` check, the full check, `MERGE READY`, `DONE: D`.
+- Last piece on `lead/d-content`: `total` in `weight-share-cause` and `least-conn-cause`, `room` (the player's limit) back in `prefetch-window-cause`. Then lead B's checks, the full check, `MERGE READY`, `DONE: D`.
+- After `DONE: D`: only what the owner's gate, lead A's phone looks or lead B's turned-phone fix ask of these files.
