@@ -75,12 +75,13 @@ function draw(strategy, keys, length, int) {
 export function generate(seed, tag = 'write-outcome', level = 0) {
   const random = mulberry32(seed >>> 0);
   const int = (n) => Math.floor(random() * n);
+  // Level 0 is the retry: the size of the first try (wo-behind-no-wipe, 3 keys and 5 events), or one event more.
   // Level 1: write-behind only, more keys and events, and at least one write is lost among three outcomes.
   const hard = level === 1;
   const strategy = hard ? 'write-behind' : Object.keys(RULE)[int(3)];
-  const keys = [...'ABCDE'.slice(0, hard ? 4 + int(2) : 3 + int(3))];
+  const keys = [...'ABCDE'.slice(0, hard ? 4 + int(2) : 3)];
   for (;;) {
-    const events = draw(strategy, keys, hard ? 10 + int(3) : keys.length + 2 + int(11 - keys.length), int);
+    const events = draw(strategy, keys, hard ? 10 + int(3) : 5 + int(2), int);
     if (!events) continue;
     const outcomes = Object.values(solve({ strategy, keys, events }).answer);
     if (new Set(outcomes).size < (hard ? 3 : 2)) continue;
