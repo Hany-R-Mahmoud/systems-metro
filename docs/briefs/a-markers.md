@@ -1,7 +1,9 @@
 # Brief a-markers
 
+Decision, 2026-12-24: the limits are accepted, no motion is added, nothing is faked.
+
 Goal: Game-Anything's checks can find what the game already shows: its title, goal, first button, board and moving parts. The player sees no difference.
-Files you own: `systems-metro/ga.json`, `systems-metro/design/knowledge.json`, `systems-metro/game/index.html`, `systems-metro/game/i18n/en.json`, `systems-metro/game/src/main.js`, `systems-metro/game/src/ga-adapter.js`, `systems-metro/game/src/ui/` , `systems-metro/game/src/card/card.js`, `docs/worker-notes/a-markers.md`, `docs/verify-limits.md`. If a marker belongs in `src/play/`, `src/board/` or `content/`, write it in the notes for that lead; don't edit there.
+Files you own: `systems-metro/ga.json`, `systems-metro/design/knowledge.json`, `systems-metro/game/index.html`, `systems-metro/game/i18n/en.json`, `systems-metro/game/src/main.js`, `systems-metro/game/src/ga-adapter.js`, `systems-metro/game/src/ui/` , `systems-metro/game/src/card/card.js`, `docs/worker-notes/a-markers.md`, `docs/verify-limits.md`. Leave `game/src/game.js` and `game/src/seq/pick.js` alone: lead D is changing them. If a marker belongs in `src/play/`, `src/board/` or `content/`, write it in the notes for that lead; don't edit there.
 Read: `docs/worker-notes/a-verifyprep.md` first, then only the lines of the checks it names.
 
 Do, in this order:

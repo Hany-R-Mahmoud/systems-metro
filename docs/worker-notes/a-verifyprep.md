@@ -73,3 +73,38 @@ A newcomer for blind and firstlook and a reviewer for spec need not be the owner
 2. Then run cheap suites one by one with `--only` to settle the nine "can't tell" rows (not this worker).
 3. After the last game change (bound to the build digest): `qa/review.json`, `qa/firstlook.json`, blind play report. Any later change to the game voids them (guess on exactly which files the digest covers).
 4. From the verify run itself: screenshots, `qa/verification.json`, i18n shots (guess), all suite verdicts.
+
+## 5. Commands, cheap suites first
+
+Decision of the dispatcher, 2026-12-24: the limits are accepted, no motion is added to the opening screen, nothing is faked. Run from the root of the `main` checkout, one at a time, output to `.logs/verify-<suite>.log`. The last seven play whole games or close to it and may take long; each is cut off as a fail after 60 minutes (`GA_SUITE_TIMEOUT_MIN`). Expected results come from reading the code, not from a run.
+
+| Suite | Command | Expected |
+|---|---|---|
+| launch | `npx ga verify systems-metro --only launch` | pass likely |
+| restart | `npx ga verify systems-metro --only restart` | can't tell |
+| i18n | `npx ga verify systems-metro --only i18n` | can't tell |
+| feel | `npx ga verify systems-metro --only feel` | can't tell |
+| copy | `npx ga verify systems-metro --only copy` | fail now; pass likely after a-markers |
+| readability | `npx ga verify systems-metro --only readability` | can't tell |
+| ux | `npx ga verify systems-metro --only ux` | can't tell |
+| assets | `npx ga verify systems-metro --only assets` | pass likely |
+| art | `npx ga verify systems-metro --only art` | can't tell |
+| world | `npx ga verify systems-metro --only world` | fail now; can't tell after a-markers |
+| onboarding | `npx ga verify systems-metro --only onboarding` | fail now; pass likely after a-markers |
+| anim | `npx ga verify systems-metro --only anim` | fail; limit unless a real motion fits |
+| life | `npx ga verify systems-metro --only life` | fail; limit unless a real motion fits |
+| firstlook | `npx ga verify systems-metro --only firstlook` | fail now; not run after a-markers until a newcomer has answered |
+| blind | `npx ga verify systems-metro --only blind` | not run until a newcomer has played |
+| spec | `npx ga verify systems-metro --only spec` | fail until an outside review of the last build is imported |
+| notext | `npx ga verify systems-metro --only notext` | off (text game) |
+| coverage | `npx ga verify systems-metro --only coverage` | off (no agent claim) |
+| determinism | `npx ga verify systems-metro --only determinism` | off (no agent claim) |
+| env | `npx ga verify systems-metro --only env` | off (no agent claim) |
+| mastery | `npx ga verify systems-metro --only mastery` | off (no agent claim) |
+| render | `npx ga verify systems-metro --only render` | fail: limit, the opening screen is still |
+| input | `npx ga verify systems-metro --only input` | fail: limit, the wait action has no control |
+| coreLoop | `npx ga verify systems-metro --only coreLoop` | fail: limit, a win needs all 114 stations |
+| outcome | `npx ga verify systems-metro --only outcome` | fail: limit, nothing can be lost |
+| difficulty | `npx ga verify systems-metro --only difficulty` | fail: limit, nothing can be lost |
+| dominance | `npx ga verify systems-metro --only dominance` | can't tell; a pass here says nothing about balance |
+| groundTruth | `npx ga verify systems-metro --only groundTruth` | fail: limit even with the notes on K6 and K8 to K12 |
