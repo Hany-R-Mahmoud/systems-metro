@@ -14,5 +14,6 @@ Read from the code, not from a run. Check files are under `node_modules/game-any
 | `input` | The adapter offers `wait` (doing nothing), and no control on screen does that. | `suites.mjs:171-175,247`; `game/src/ga-adapter.js:25` |
 | `anim` | Each case needs motion on the screen while the player does nothing, as well as after an action. The game moves only after an action (tile settle, replay), so no `anim.cases` are declared. | `anim.mjs:300,315` |
 | `life` | `ga.json` declares `cast: scene`, which needs idle motion in at least half the samples. There is none. `window.__GA_LIFE__` is not read in this mode, so none is published. | `life.mjs:160-168` |
+| `spec` | R8, R9, R10 and R21 are about the team, the parallel work and token use. No picture of the game shows them, so an honest reviewer marks them not assessed, and the suite needs every line built. Added after the decision; not yet accepted. | `suites.mjs:663-673` |
 
 `dominance` may pass only because nobody wins; a pass there says nothing about balance.
