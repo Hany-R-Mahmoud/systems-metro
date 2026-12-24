@@ -56,6 +56,19 @@
 .bul-run { grid-area: run; min-height: 48px; font-size: 18px; background: var(--ink); color: var(--tile); }
 .bul-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* A short, narrow phone (the joined game leaves 328x512 on 360x640): spacing only, so Run stays whole in view.
+   The width keeps a 390 wide phone out, even when the ruling sheet makes its template short. */
+@container (max-width: 350px) and (max-height: 560px) {
+  .bul-root { gap: 2px; grid-template-rows: auto auto minmax(160px, 1fr) auto auto auto; }
+  .bul-top { gap: 1px; }
+  .bul-facts { gap: 2px 4px; }
+  .bul-fact { padding-block: 0; }
+  .bul-info { min-height: 44px; }
+  .bul-meters { gap: 2px; }
+  .bul-meter { padding-block: 0; }
+  .bul-run { min-height: 44px; }
+}
+
 @container (min-width: 800px) {
   .bul-root {
     grid-template: "top top" auto "facts meters" auto "area meters" minmax(0, 1fr) "part run" auto / minmax(0, 1fr) 360px;

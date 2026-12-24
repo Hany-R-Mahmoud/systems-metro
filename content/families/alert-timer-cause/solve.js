@@ -1,6 +1,6 @@
 // Cause step of K1014 to K1016: set a limit and a wait that page for the real outage and at no other check.
 const BELIEF = 'A higher limit is enough to keep a short spike from paging, so the page needs no wait.';
-const RULES = ['K1014', 'K1015', 'K1016'];
+const RULES = ['K1016', 'K1014', 'K1015'];
 // The dials, also in family.json.
 const LIMITS = 20;
 const WAITS = 8;
@@ -37,7 +37,8 @@ export function judge(c, answer) {
   const paged = pages.length > 0;
   const inTime = first !== undefined && first <= c.by;
   const falsePage = outside.length > 0;
-  const notes = !paged ? ['The alert never fired: no page at all.'] : [
+  const never = answer.wait ? `no run of readings above ${answer.limit}% lasted ${answer.wait} min from its first check` : `no reading was above ${answer.limit}%`;
+  const notes = !paged ? [`The alert never fired: ${never}.`] : [
     falsePage ? `Paged outside the outage, first at ${time(outside[0])}.` : 'No page outside the outage.',
     first === undefined ? 'The outage itself never paged.' : `Outage first paged at ${time(first)}; the ask was page by ${time(c.by)}.`,
   ];

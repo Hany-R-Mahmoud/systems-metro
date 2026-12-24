@@ -1,12 +1,13 @@
 // Browser check of the `build` template on every rush-* family.
 // Serve the worktree root first: python3 -m http.server 4731 --bind 127.0.0.1
-// Then: node tests/c/build-template.check.mjs [screenshot folder] [one width: 358, 390 or 1280] [one family]
+// Then: node tests/c/build-template.check.mjs [screenshot folder] [one width: 328, 358, 390 or 1280] [one family]
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const PAGE = 'http://127.0.0.1:4731/tests/c/build-page.html';
 // 390x788 is what the joined game leaves the template on a 390x844 phone, under its 56 px header.
-const SIZES = [[358, 620], [390, 844], [390, 788], [1280, 800]];
+// 328x512 is what it leaves on a 360x640 phone: less the header, the station sign and the side padding.
+const SIZES = [[328, 512], [358, 620], [390, 844], [390, 788], [1280, 800]];
 const shots = process.argv[2];
 if (shots) mkdirSync(shots, { recursive: true });
 
@@ -60,6 +61,15 @@ function layoutFaults() {
   }
   for (const [el, r] of all('button')) if (r.width < 43.5 || r.height < 43.5) out.push(`small target ${name(el)} ${r.width}x${r.height}`);
   return out;
+}
+
+// Runs in the page. Run is whole in what shows of the template and the screen.
+function runInView() {
+  const root = document.querySelector('.bul-root');
+  const run = root.querySelector('.bul-run').getBoundingClientRect();
+  const top = root.getBoundingClientRect().top + root.clientTop;
+  const cut = Math.max(run.bottom - Math.min(innerHeight, top + root.clientHeight), top - run.top);
+  return cut > 0.5 ? [`Run is cut off before Run by ${Math.round(cut)}px`] : [];
 }
 
 // Runs in the page. Names of the visible controls, and what is wrong with them.
@@ -166,6 +176,8 @@ for (const [width, height] of SIZES.filter(([w]) => !process.argv[3] || w === Nu
   page.on('pageerror', (e) => note(`page error: ${e.message}`, where));
   await page.goto(PAGE);
   await page.waitForFunction(() => window.ready);
+  // as ui.css does in the joined game: no padding, and no Run once ruled
+  if (width === 328) await page.addStyleTag({ content: '#play .bul-root { padding: 0; } #play .bul-revealed .bul-run { display: none; }' });
   const names = await page.evaluate(() => window.dev.names);
   if (names.length < 1) note('no families found', where);
 
@@ -180,6 +192,7 @@ for (const [width, height] of SIZES.filter(([w]) => !process.argv[3] || w === Nu
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         const { faults: unnamed, names: used } = await page.evaluate(naming);
         for (const used1 of used) namesUsed.add(used1);
+        if (state === 'at start') for (const fault of await page.evaluate(runInView)) note(`${family}: ${fault}`, `${where} ${state}`);
         const found = [...unnamed, ...await page.evaluate(layoutFaults), ...await page.evaluate(meterFaults, state === 'after Run')];
         for (const fault of found) note(`${family}: ${fault}`, `${where} ${state}`);
       };
@@ -207,7 +220,7 @@ for (const [width, height] of SIZES.filter(([w]) => !process.argv[3] || w === Nu
           await look('accepted build');
           const [sent, right] = await run();
           if (sent !== 1 || !right) note(`${family}: accepted build judged wrong (${sent} submits)`, where);
-          await page.locator('.bul-run').click({ force: true });
+            await page.locator('.bul-run').dispatchEvent('click'); // also when Run is hidden
           if (await page.evaluate(() => window.submitted.length) !== 1) note(`${family}: second submit`, where);
         }
         await open();

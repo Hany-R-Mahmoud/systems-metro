@@ -1,7 +1,7 @@
 {
  "family": "alert-timer-cause",
  "template": "dial",
- "rules": ["K1014", "K1015", "K1016"],
+ "rules": ["K1016", "K1014", "K1015"],
  "replay": "A seed varies the readings, where the short spike and the outage fall and the deadline.",
  "levels": "The spike lasts 3 checks and the deadline leaves only one wait that works.",
  "view": {
