@@ -138,6 +138,11 @@
   .sm-ui-play-body { flex-direction: row; gap: var(--gap-5); }
   .sm-ui-play-side { width: 360px; max-height: none; }
 }
+/* A turned phone has no height for a ruling under the board: Retry fell below the screen. It goes beside it. */
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 500px) {
+  .sm-ui-play-body { flex-direction: row; }
+  .sm-ui-play-side { width: 320px; max-height: none; }
+}
 /* Pictures found by name. Their size comes from here or from their attributes, so nothing jumps. */
 .sm-pic { display: block; flex: none; max-width: 100%; object-fit: cover; border-radius: var(--radius); }
 .sm-pic[hidden] { display: none; }

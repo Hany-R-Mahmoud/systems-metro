@@ -172,11 +172,21 @@ export function mountPlay(el, { game, content, t, from = null }) {
     // 2px of the tray's own padding under the sheet is not worth a scroll that cuts the ask.
     if (!marked || marked.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom + 2) return;
     (board.querySelector('.sm-play-after') ?? marked).scrollIntoView({ block: 'start' });
-    // The board's foot can stop that short and cut the reads in half: show them whole if the trays still fit.
+    // Never leave the reads cut in half: show them whole if the trays still fit, else scroll them right out.
     const strip = board.querySelector('.sm-play-strip')?.getBoundingClientRect();
     const view = board.getBoundingClientRect();
-    const up = strip ? view.top - strip.top : 0;
-    if (up > 0 && strip.bottom > view.top && marked.getBoundingClientRect().bottom + up <= view.bottom + 2) board.scrollTop -= up;
+    if (!strip || strip.top >= view.top || strip.bottom <= view.top) return;
+    const up = view.top - strip.top;
+    if (marked.getBoundingClientRect().bottom + up <= view.bottom + 2) {
+      board.scrollTop -= up;
+      return;
+    }
+    const down = Math.ceil(strip.bottom - view.top);
+    const short = down - (board.scrollHeight - board.clientHeight - board.scrollTop);
+    const foot = marked.closest('.sm-mark-root');
+    // the board can end too soon for that: lend it the missing room
+    if (short > 0 && foot) foot.style.paddingBottom = `${parseFloat(getComputedStyle(foot).paddingBottom) + short}px`;
+    board.scrollTop += down;
   }
 
   // A turned phone keeps the old scroll; width only, as a phone's address bar changes the height while scrolling.
