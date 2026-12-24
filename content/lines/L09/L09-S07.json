@@ -6,7 +6,7 @@
    "When every stage in a chain is needed, multiply the stages' availabilities.",
    "Copies where one is enough: multiply the chances that each copy is down, then take that away from 1.",
    "These sums hold only when parts fail independently, not when one shared cause can take several down.",
-   "Cost is each stage's number of copies times its price, added up. A design passes only if it meets the target within budget."
+   "The game's Build Under Load model gives the cost: each stage's copies times its price, added up. A design passes only if it meets the target within budget."
   ],
   "diagram": {
    "nodes": [

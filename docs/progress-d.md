@@ -59,9 +59,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
-- `1cf046a` (branch `d/L09`) sent as MERGE READY: `e0b0e7a` plus the oracle input fix. Full check 0 failures.
-- Cause of the ETIMEDOUT stalls: a piped stdin sometimes never reached its end (5 of 5,000 calls; 0 of 5,000 from a file). `tests/d/check.mjs` now gives the input from a file.
-- On `lead/d-content` for the last piece: five phone findings (L02-S04, L03-S03, L07-S05), L08-S06 replay marks, the replay-against-verdict test, goals of L06-S09 and L13-S05.
-- Running: every replay mark of every cause family against its goal (`docs/worker-notes/d-marks.md`, worktree `d-content-L04`).
-- Waiting for the dispatcher to confirm lead B's merges: `room` in `prefetch-window-cause`, `view.replay.out` in `page-next-cause`, first frame of `ring-place-cause`; later `total` in the `mark` view for `offset-resume-cause` (remove both `max`, add `'total': '$.limits.saves'`).
-- Then: merge `main`, one full check (`.logs/full.sh`), MERGE READY, `DONE: D`.
+- On `lead/d-content`, one merge: the call-step notes of amendment 8, lead A's three small fixes, `total` in `offset-resume-cause`, `out` in `page-next-cause`, D joining the ring in `ring-place-cause`.
+- Left out on purpose: `room` (the player's limit) in `prefetch-window-cause`. With 4 or 5 slots the shelf uses big letters and "M10" no longer fits (10 faults in `tests/b/families.check.mjs`, cases 03 and 05; 0 without `room`). It needs a layout fix by lead B; the two lines are ready.
+- Later, after lead B's next merge: `total` with `limit` in `weight-share-cause` (`$.limit`) and `least-conn-cause` (`$.budget`), and `room` if the shelf is fixed. Then `DONE: D`.
