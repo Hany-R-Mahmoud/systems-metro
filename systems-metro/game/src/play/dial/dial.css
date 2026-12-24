@@ -3,9 +3,10 @@
 .sm-dial-board .sm-board { min-height: 0; }
 
 /* scrolls inside itself only when many wheel dials cannot fit; the page never does */
-.sm-dial-list { flex: 0 1 auto; min-height: 0; margin: auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow: auto; padding: 4px 0; }
+.sm-dial-list { flex: 0 1 auto; min-height: 0; margin: auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow: auto; padding: 6px 0; }
 .sm-dial-board + .sm-dial-list { margin: 0; }
 .sm-dial-item { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sm-dial-total { flex: none; margin: 0; font-weight: 700; text-align: center; }
 
 .sm-dial-head { display: flex; align-items: center; gap: 8px; min-height: 36px; }
 .sm-dial-head > svg:not(.sm-play-mark) { width: 26px; height: 26px; flex: none; }
@@ -58,10 +59,12 @@
 }
 
 @media (min-width: 701px) {
-  .sm-play-work:has(> .sm-dial > .sm-dial-list:only-child) { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
-  .sm-dial:has(> .sm-dial-list:only-child) { position: static; min-height: 0; }
+  .sm-play-work:has(> .sm-dial-bare) { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+  .sm-dial-bare { position: static; min-height: 0; }
   .sm-dial-list { margin: 0; }
-  .sm-dial-list:not(.sm-dial-many) { align-self: flex-start; }
-  .sm-dial-digits .sm-dial-head, .sm-dial-wheels { justify-content: flex-start; }
-  .sm-dial-digits .sm-dial-name { text-align: left; }
+  .sm-dial-bare > .sm-dial-list:not(.sm-dial-many) { align-self: flex-start; }
+  .sm-dial-bare .sm-dial-digits .sm-dial-head, .sm-dial-bare .sm-dial-wheels { justify-content: flex-start; }
+  .sm-dial-bare .sm-dial-digits .sm-dial-name { text-align: left; }
+  /* two or three dials stand side by side across the width */
+  .sm-dial > .sm-dial-list:not(.sm-dial-many):has(> :nth-child(2)) { width: 100%; align-self: stretch; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px 40px; }
 }

@@ -14,9 +14,12 @@ addStrings({
   'dial.answer': 'Right: {value}',
   'dial.diagram': 'Diagram',
   'dial.yours': 'You set: {values}',
+  'dial.total': '{sum} of {limit} in all',
+  'dial.over': '{sum} of {limit} in all: over the limit',
 });
 
 const SWIPE = 22; // px of finger travel per step
+const LEAST = 140; // px: under this a phone's drawing is not given up to fit the controls
 
 const make = (tag, className, content) => {
   const node = document.createElement(tag);
@@ -66,12 +69,26 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   if (!Array.isArray(bound.dials) || bound.dials.length < 1 || bound.dials.length > 6) throw new Error(`${where}: 1 to 6 dials`);
   const dials = bound.dials.map((dial, i) => model(dial, `${where}[${i}]`));
   const wrapped = bound.parts !== undefined || bound.flags.length > 0;
+  const { total } = bound;
+  if (total && !(Number.isFinite(total.limit) && dials.every((d) => !d.places))) {
+    throw new Error(`family ${family.family}, case ${c.id}, view.total: needs a number \`limit\` and whole-number dials`);
+  }
   let locked = false;
+  let last = {}; // the replay's last picture
   let stopHold = () => {};
 
   const frame = mountFrame(el, { bound, onRun: () => submit() });
   const root = make('div', 'sm-dial');
   const list = make('div', `sm-dial-list${dials.length > 3 ? ' sm-dial-many' : ''}`);
+  // the live sum beside its limit; it reports and never blocks
+  const sum = total ? make('p', 'sm-dial-total') : null;
+  sum?.setAttribute('role', 'status');
+  const drawTotal = () => {
+    if (!sum) return;
+    const now = dials.reduce((all, d) => all + d.value, 0);
+    const line = text(now > total.limit ? 'dial.over' : 'dial.total', { sum: now, limit: total.limit });
+    if (sum.textContent !== line) sum.textContent = line;
+  };
 
   const say = (d) => frame.announce(`${d.label} ${withUnit(d, answerOf(d, d.value))}`);
 
@@ -79,8 +96,15 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     if (locked || value === d.value) return;
     d.value = value;
     d.draw(true);
+    drawTotal();
   }
   const move = (d, delta) => set(d, clamp(d, d.value + delta));
+
+  const digitAt = (d, place) => Math.floor(d.value / place) % 10;
+  // A wheel digit turns alone: a press never carries, borrows or clamps into the others.
+  // shortcut: a min over 0 with a round max (0.95 to 1.00) leaves the max to the End key; allow a clamp there if a view needs it.
+  const canTurn = (d, place, way) => digitAt(d, place) !== (way > 0 ? 9 : 0) && clamp(d, d.value + way * place) === d.value + way * place;
+  const turn = (d, place, way) => { if (canTurn(d, place, way)) set(d, d.value + way * place); };
 
   // a small settle on the part the player changed; never on the first frame
   const settle = (node, up) => {
@@ -188,8 +212,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
       spin.setAttribute('aria-label', name);
       spin.setAttribute('aria-valuemin', '0');
       spin.setAttribute('aria-valuemax', '9');
-      const up = stepper(d, text('dial.raise', { name }), 'M3 11l5-6 5 6', () => move(d, place), () => spin, `plus:${d.id}:${i}`);
-      const down = stepper(d, text('dial.lower', { name }), 'M3 5l5 6 5-6', () => move(d, -place), () => spin, `minus:${d.id}:${i}`);
+      const up = stepper(d, text('dial.raise', { name }), 'M3 11l5-6 5 6', () => turn(d, place, 1), () => spin, `plus:${d.id}:${i}`);
+      const down = stepper(d, text('dial.lower', { name }), 'M3 5l5 6 5-6', () => turn(d, place, -1), () => spin, `minus:${d.id}:${i}`);
       spin.addEventListener('focus', () => items.forEach((w) => { w.spin.tabIndex = w.spin === spin ? 0 : -1; }));
       spin.addEventListener('keydown', (e) => {
         const delta = keyDelta(e.key, place);
@@ -200,10 +224,13 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         e.preventDefault();
         if (side !== undefined) focusAt(Math.min(d.digits - 1, Math.max(0, i + side)));
         else if (limit !== undefined) set(d, limit);
-        else if (delta !== undefined) move(d, delta);
+        else if (delta !== undefined) turn(d, Math.abs(delta), Math.sign(delta));
         else if (!locked) {
-          move(d, (digit - (Math.floor(d.value / place) % 10)) * place);
-          if (i + 1 < d.digits) focusAt(i + 1);
+          const next = d.value + (digit - digitAt(d, place)) * place;
+          if (clamp(d, next) === next) { // a digit past a limit is refused, and the focus stays
+            set(d, next);
+            if (i + 1 < d.digits) focusAt(i + 1);
+          }
         }
         if (side === undefined && !locked) say(d);
       });
@@ -221,7 +248,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         if (from === null) return;
         while (Math.abs(from - e.clientY) >= SWIPE) {
           const way = Math.sign(from - e.clientY); // finger up counts up
-          move(d, way * place);
+          turn(d, place, way);
           from -= way * SWIPE;
         }
       });
@@ -246,8 +273,8 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         w.glyph.textContent = padded[i];
         w.spin.setAttribute('aria-valuenow', padded[i]);
         w.spin.setAttribute('aria-valuetext', text('dial.digitValue', { digit: padded[i], value: withUnit(d, value) }));
-        w.up.setAttribute('aria-disabled', String(locked || d.value >= d.hi));
-        w.down.setAttribute('aria-disabled', String(locked || d.value <= d.lo));
+        w.up.setAttribute('aria-disabled', String(locked || !canTurn(d, w.place, 1)));
+        w.down.setAttribute('aria-disabled', String(locked || !canTurn(d, w.place, -1)));
         if (moved && changed) settle(w.glyph, up);
       });
     };
@@ -278,10 +305,28 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     boardBox = make('div', 'sm-dial-board');
     root.append(boardBox);
   }
-  root.append(list);
+  else root.classList.add('sm-dial-bare');
+  root.append(list, ...(sum ? [sum] : []));
+  drawTotal();
   frame.work.append(root);
   // after the dials, so the board measures the height it keeps
   if (boardBox) board = mountBoard(boardBox, { diagram: bound.diagram, interactive: [], label: text('dial.diagram') });
+
+  // A phone keeps 260px for the drawing (dial.css). When that puts the last control under Run, the drawing gives
+  // height back before the answer, and then keeps it through the ruling, so it stays the same picture.
+  let scroller = boardBox && el;
+  while (scroller && !/auto|scroll/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+  const fit = () => {
+    if (locked || !scroller?.clientHeight) return;
+    boardBox.style.height = '';
+    if (!matchMedia('(max-width: 700px)').matches) return;
+    const over = scroller.scrollHeight - scroller.clientHeight;
+    const height = boardBox.offsetHeight - over;
+    if (over > 0 && height >= LEAST) boardBox.style.height = `${height}px`;
+  };
+  const fitter = scroller ? new ResizeObserver(fit) : null;
+  fitter?.observe(scroller);
+  if (scroller) document.fonts.ready.then(fit);
 
   const coreAnswer = () => Object.fromEntries(dials.map((d) => [d.id, answerOf(d, d.value)]));
   const getAnswer = () => (wrapped
@@ -306,7 +351,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   }
 
   return {
-    destroy() { stopHold(); board?.destroy(); frame.destroy(); },
+    destroy() { stopHold(); fitter?.disconnect(); board?.destroy(); frame.destroy(); },
     getAnswer,
     setAnswer(answer) {
       const core = wrapped ? answer.parts[0] : answer;
@@ -314,16 +359,19 @@ export function mount(el, { family, view, case: c, onSubmit }) {
         d.value = d.places ? (scaled(core[d.id], d.places) ?? d.value) : core[d.id];
         d.draw();
       }
+      drawTotal();
       frame.setFlags(answer.flags);
     },
     submit,
     lock,
     replay(frames) {
+      last = Object.assign({}, ...(frames ?? []).map((f) => f.board));
       const values = dials.map((d) => `${d.label} ${withUnit(d, answerOf(d, d.value))}`).join(', ');
       return frame.replay(frames, { name: `${family.family}, case ${c.id}`, chosen: text('dial.yours', { values }), board: { keep: board?.arrangement() } });
     },
     reveal(expected, result) {
       lock();
+      if (last.badges) board?.setState({ badges: last.badges });
       if (expected === undefined) return frame.judged(result);
       const key = plain(expected);
       const want = wrapped ? key.parts[0] : key;

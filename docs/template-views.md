@@ -248,12 +248,18 @@ Gold example, `ttl-fresh`, on a diagram:
 | Field | Shape |
 |---|---|
 | `dials` | `[{ "id", "label", "min", "max", "step", "start", "unit", "decimals", "piece" }]`, 1 to 6 |
+| `total` | `{ "limit": number }`, optional. Whole-number dials only. Shows the live sum of all dials, "3 of 4 in all", says it to a screen reader, and adds "over the limit" past it. It never blocks a higher sum |
 
 - Without `decimals`: a stepper with a slider over whole numbers from `min` to `max` by `step` (default 1). The answer is an integer.
-- With `decimals` (1 to 6, at most 7 digits in all): one wheel per digit, kept between `min` and `max`. The answer is a decimal string with exactly that many decimals. Round the expected value the same way with `$round`, and say so in the label or the ask.
+- With `decimals` (1 to 6, at most 7 digits in all): one wheel per digit, kept between `min` and `max`. The answer is a decimal string with exactly that many decimals. Round the expected value the same way with `$round`, and say so in the label or the ask. A wheel arrow turns its own digit only: it is disabled at 9 or 0, and when the turn would pass `min` or `max`. So every value the player needs must be reachable one digit at a time (with `min` 0.95 and `max` 1.00, only the End key reaches 1.00).
 - `start` defaults to `min`. It must not equal the answer: a case that would is one to avoid in `generate`.
 
 - Rounding must not cross a limit that a flag asks about: with a target of 0.999, 0.99896 would show as 0.9990 and still miss it. `generate` avoids such cases.
+
+`total` for the two cause steps that limit a sum:
+
+- `weight-share-cause`: `"total": { "limit": "$.limit" }`
+- `least-conn-cause`: `"total": { "limit": "$.budget" }`
 
 Gold example, `availability`:
 
