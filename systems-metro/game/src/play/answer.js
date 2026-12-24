@@ -106,6 +106,16 @@ export function sameAnswer(family, c, answer, expected) {
   return { correct, parts, flags };
 }
 
+/** The rules a ruling shows, in order: on wrong `dial` numbers the rules those dials name (`rule`) come first. */
+export function rulesFor(family, c, answer, result) {
+  const rules = c.rules ?? family.rules ?? [];
+  if (result.correct || templateOf(family) !== 'dial') return rules;
+  const given = answer?.parts?.[0] ?? answer;
+  const want = plain(result.expected?.parts?.[0] ?? result.expected);
+  const missed = bindView(family, c).dials.filter((d) => d.rule && !sameNumber(given?.[d.id], want?.[d.id])).map((d) => d.rule);
+  return [...new Set([...missed, ...rules])];
+}
+
 /**
  * @param {{ family: object, module: { solve?: Function, judge?: Function, accepts?: Function }, case: object, answer: unknown }} input
  *   `family` is the parsed family.json, `module` its solve.js.

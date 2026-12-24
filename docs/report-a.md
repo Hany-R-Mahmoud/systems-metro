@@ -2,6 +2,8 @@
 
 Digest `sha256:c13833ff9bfb5a3d7d1aea00afae4a215235a5bff593088e73d16ece55c2443b`. Progress: `docs/progress-a.md`.
 
+Older than `REPORT.md`, which holds the state after the build-completion round. The feedback gate is deferred by the owner to a later testing cycle, not answered.
+
 ## Built
 A0 to A3: the metro map, line views, station cards, rulings, retry, progress, transfer code, offline use, Credits. 13 lines, 120 stations.
 

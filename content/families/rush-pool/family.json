@@ -55,6 +55,7 @@
         "label": "Pool size per server",
         "piece": "gateway",
         "kind": "count",
+        "setting": true,
         "min": 5,
         "max": 200,
         "step": 5,

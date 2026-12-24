@@ -162,7 +162,7 @@ async function boot() {
         // Names words already on the screen for Game-Anything's checks; nothing is added or restyled.
         el.querySelector('.sm-title-name').dataset.gaCopy = 'title';
         el.querySelector('.sm-title-about').replaceChildren(
-          h('span', { 'data-ga-copy': 'subtitle' }, t('subtitle', 'A metro map of how systems work.')), ' ',
+          h('span', { 'data-ga-copy': 'subtitle' }, t('subtitle', 'A metro map of how software systems work.')), ' ',
           h('span', { 'data-ga-goal': '' }, t('title.goal', 'Read a station, then try it on a board.')));
         el.querySelector('[data-ga-action="open:map"]').dataset.gaPrompt = 'open:map';
         return view;

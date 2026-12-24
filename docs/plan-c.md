@@ -16,6 +16,7 @@
    - `parts`: `[{ id, label, piece, kind: "count"|"toggle", min, max, step, cost, stats }]`; `id` is the build field, `cost` a scenario path or null. `stats` is `[{ label, path, unit }]`, at most 4: what one of this part does (takes 500 req/s, 40 ms, up 99%). The player reads them on the part. `facts` holds only what belongs to no part, at most 4; targets are shown by the checks and are never facts.
    - `checks`: `{ <check id>: { label, unit, fail } }`; `fail` is one plain sentence with `{actual}` and `{limit}`.
    - `diagram`: `{ nodes: [{ id, piece, label, part }], links }`; `part` ties a node to a build field: its count shows as a number on the node, and at 0 or false the node is an empty slot.
+   - 2026-12-24: a part may have `setting: true` when its number is a setting (rounds, minutes, page size) and not how many of the part there are. The node then shows "600", not "×600", and is read as "set to 600".
 6. Seeds: `generate(seed)` picks a passing build first, sets the targets from it with a small margin, then changes the build so that it fails. The check script proves a passing build exists in the parts' ranges, that the starting build fails, and that seeds differ.
 7. Cases per family: 6 to 9; at least one build passes, and each check fails in at least one case, alone where the model allows it.
 8. Order

@@ -255,7 +255,7 @@ Gold example, `ttl-fresh`, on a diagram:
 
 | Field | Shape |
 |---|---|
-| `dials` | `[{ "id", "label", "min", "max", "step", "start", "unit", "decimals", "piece" }]`, 1 to 6 |
+| `dials` | `[{ "id", "label", "min", "max", "step", "start", "unit", "decimals", "piece", "rule" }]`, 1 to 6. `rule`, optional: the rule this number is about. After a wrong answer the rules of the wrong dials are shown first |
 | `total` | `{ "limit": number }`, optional. Whole-number dials only. Shows the live sum of all dials, "3 of 4 in all", says it to a screen reader, and adds "over the limit" past it. It never blocks a higher sum |
 
 - Without `decimals`: a stepper with a slider over whole numbers from `min` to `max` by `step` (default 1). The answer is an integer.
@@ -358,6 +358,7 @@ Example frames for `lru-evict`, room for 2, reads A, B, A, C:
 | `off` | list of node or zone ids | failed |
 | `lost` | `{ id: number }` | copies that are down |
 | `counts` | `{ id: number }` | copies |
+| `settings` | list of node ids | nodes whose count is a setting of the part, not copies: shown without "×", read as "set to 600". Template `build` sets it from `setting` on a part |
 | `marks` | `{ id: "right" or "wrong" or "missed" }` | tick, cross, dashed ring |
 | `links` | list of `[from, to]` node ids | drawn like the player's own links. In `connect` they replace the player's links from that frame on |
 | `drop` | list of `[from, to]` node ids | the diagram's own links that are not drawn from that frame on. Each pair must be a link of the diagram, written the same way round |

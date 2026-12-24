@@ -62,11 +62,13 @@ export function mount(el, { view, case: c, onSubmit }) {
   if (added.length) nodes = nodes.map(({ at, ...n }) => n);
   nodes.push(...added.map((p) => ({ id: `bul-${p.id}`, label: p.label, part: p.id })));
   const partOf = new Map();
+  const settings = new Set(); // nodes whose number is a setting of the part, not how many there are
   const filled = {}; // node id → the tile standing there while the part is present
   nodes = nodes.map((n) => {
     const part = parts.find((p) => p.id === n.part);
     if (!part) return n;
     partOf.set(n.id, part);
+    if (part.setting) settings.add(n.id);
     filled[n.id] = { id: n.id, piece: n.piece ?? part.piece, label: n.label };
     return { ...n, slot: true };
   });
@@ -170,11 +172,11 @@ export function mount(el, { view, case: c, onSubmit }) {
       slots[id] = count ? filled[id] : null;
       counts[id] = p.kind === 'toggle' ? 1 : Math.max(1, count); // an empty slot shows no ×0
     }
-    board.setState({ slots, counts, selected: selected ? [selected] : [] });
+    board.setState({ slots, counts, settings: [...settings], selected: selected ? [selected] : [] });
     dressNodes();
     tidy();
     const p = partOf.get(selected);
-    const value = p && (p.kind === 'toggle' ? (build[p.id] ? 'in place' : 'empty') : `×${build[p.id]}`);
+    const value = p && (p.kind === 'toggle' ? (build[p.id] ? 'in place' : 'empty') : `${p.setting ? '' : '×'}${build[p.id]}`);
     about.textContent = p ? [`${p.label} (${value})`, describe(p)].filter(Boolean).join(': ') : 'Select a part to see what one does.';
     placeStepper();
   }

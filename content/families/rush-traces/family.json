@@ -22,6 +22,7 @@
         "label": "Share kept, %",
         "piece": "monitor",
         "kind": "count",
+        "setting": true,
         "min": 5,
         "max": 60,
         "step": 5,

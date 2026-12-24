@@ -60,6 +60,7 @@
     "label": "Connections per visitor",
     "piece": "client",
     "kind": "count",
+    "setting": true,
     "min": 1,
     "max": 8,
     "step": 1,
