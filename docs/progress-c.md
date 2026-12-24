@@ -7,6 +7,7 @@
 - [x] C3: model extensions, line 13 scenarios, last station of lines 3, 4, 5, 6, 7 and 9
 - [x] C1 to C3 merged into `main` by the dispatcher
 - [x] Lines 11 and 12 whole, with their three cause steps
+- [x] Six more stations (amendment 12): L01-S10, L02-S10, L08-S10, L10-S09, L11-S10, L12-S09, with models, families, cards and nine sourced rules
 - [x] Every cause step outside line 4 played as a new player; new replay drawings seen on a phone
 
 ## Phase notes
@@ -39,7 +40,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - `curriculum.json`: the goals of L06-S09 ("Rebalance shards") and L13-S05 ("without sending one twice") promise something else than the stations teach. Lead D to reword.
 
 ## Next
-- Nothing open for lead C. The last commit holds only notes; the dispatcher merges it.
+- Six stations of amendment 12 done; the browser look was cut short by the owner (`docs/worker-notes/c-look-six.md` says what it covered). Lead A's worker looks at them once on the whole merged game.
+- `tests/d/check.mjs` (lead D) does not accept `added.json` yet.
 - Update the K1130 link when draft-ietf-httpbis-rfc6265bis is published as an RFC.
 - For lead B and lead D: `docs/worker-notes/c-cause-play.md`, last section first; for lead B also the shared note `c-sim-interfaces.md`.
 - Not checked anywhere: real finger drags, a screen reader, Safari, Firefox.
