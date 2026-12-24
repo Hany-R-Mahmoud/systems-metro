@@ -10,6 +10,7 @@ const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const round = (v) => Math.round(v * 10) / 10;
+const pair = (l) => JSON.stringify([l.from, l.to].sort());
 
 /**
  * Fills defaults, applies `chain`, checks ids. Throws on a bad diagram.
@@ -108,19 +109,20 @@ function ranks({ nodes, links }) {
 }
 
 // Cell and node sizes for one arrangement of nodes on a grid.
-function fit(cells, orientation, width, height, gap, extra, clear, word) {
+function fit(cells, orientation, width, height, gap, extra, clear, word, apart) {
   const at = Object.values(cells);
   const nx = Math.max(...at.map((c) => c[0])) + 1;
   const ny = Math.max(...at.map((c) => c[1])) + 1;
   const cw = Math.min(width / nx, 200);
   const ch = Math.min(height / ny, 170);
   // the longest word of a name gets its room out of the gap, so no name breaks inside a word
-  const w = Math.floor(clamp(Math.max(cw - gap, Math.min(word, cw - Math.max(10, clear))), MIN, MAX_W));
-  const h = Math.floor(clamp(ch - Math.max(32, clear), MIN, MAX_H)) + extra;
+  const across = orientation === 'row' ? Math.max(gap, apart?.x ?? 0) : gap;
+  const w = Math.floor(clamp(Math.max(cw - across, Math.min(word, cw - Math.max(10, clear))), MIN, MAX_W));
+  const h = Math.floor(clamp(ch - Math.max(32, clear, orientation === 'column' ? apart?.y ?? 0 : 0), MIN, MAX_H)) + extra;
   return { cells, orientation, nx, ny, cw, ch, w, h, fits: cw - w >= 10 && ch - h >= 12, roomy: w >= 60 && cw - w >= 24 && ch - h >= 24 };
 }
 
-function arrange(d, width, height, only, clear, word, keep) {
+function arrange(d, width, height, only, clear, word, keep, apart) {
   const tall = width <= height;
   const order = only ? [only] : tall ? ['column', 'row'] : ['row', 'column'];
   const gap = Math.max(d.links.some((l) => l.label) ? 44 : 32, clear);
@@ -131,7 +133,7 @@ function arrange(d, width, height, only, clear, word, keep) {
       const [u, v] = along(n);
       cells[n.id] = orientation === 'row' ? [u, v] : [v, u];
     }
-    return fit(cells, orientation, width, height, gap, extra, clear, word);
+    return fit(cells, orientation, width, height, gap, extra, clear, word, apart);
   };
 
   const options = [];
@@ -194,7 +196,7 @@ function arrange(d, width, height, only, clear, word, keep) {
   let fitting = options.filter((o) => o.fits && intruders(o) === least);
   if (fitting.some(whole)) fitting = fitting.filter(whole);
   // the arrangement on screen stays while it fits, so a board that grows or shrinks stays the same picture
-  const kept = keep && fit(keep.cells, keep.orientation, width, height, gap, extra, clear, word);
+  const kept = keep && fit(keep.cells, keep.orientation, width, height, gap, extra, clear, word, apart);
   if (kept?.fits && !(intruders(kept) > least) && (whole(kept) || !fitting.some(whole))) return kept;
   const best = fitting.find((o) => o.roomy) ?? fitting.sort((a, b) => score(b) - score(a))[0];
   if (best) return best;
@@ -505,23 +507,27 @@ const boxAt = (x, y, { w, h }) => ({ x0: x - w / 2, y0: y - h / 2, x1: x + w / 2
 
 // A spot for a link's label, off nodes, other labels and arrow heads. In this order: on or right beside the link
 // on one line, then on two, then farther off where it is still nearest its own link, and only then across another link.
-function labelSpot(link, sizes, boxes, taken, used, width, height, reach) {
+// A `twin` (one of several labelled links between two nodes) is nearest its own link wherever it goes.
+function labelSpot(link, sizes, boxes, taken, used, width, height, reach, twin) {
   const others = used.filter((q) => q.link !== link);
+  const mine = used.filter((q) => q.link === link);
+  const from = (list, x, y) => list.reduce((min, q) => Math.min(min, Math.hypot(q.x - x, q.y - y)), Infinity);
+  const own = (x, y) => from(mine, x, y) + (twin ? 4 : 0) <= from(others, x, y);
   const free = (box) => !boxes.some((r) => overlaps(box, r)) && !taken.some((r) => overlaps(box, r));
   const crossed = (box) => others.some((q) => inside(box, [q.x, q.y]));
   const done = (x, y, size, across) => ({ x: round(x), y: round(y), ...size, across, box: boxAt(x, y, size) });
   // the usual places: along the link and beside it
-  const usual = (size, across) => {
+  const usual = (size, across, offs = [0, 1, -1, 2, -2]) => {
     let best = null;
     for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
       const p = along(link.points, t);
-      for (const off of [0, 1, -1, 2, -2]) {
+      for (const off of offs) {
         // beside the line: far enough that the box clears it
         const aside = off * (Math.abs(p.dy) * (size.w / 2 + 3) + Math.abs(p.dx) * (size.h / 2 + 3));
         const x = clamp(p.x - (off ? p.dy * aside : 0), size.w / 2, width - size.w / 2);
         const y = clamp(p.y + (off ? p.dx * aside : 0), size.h / 2, height - size.h / 2);
         const box = boxAt(x, y, size);
-        if (!free(box) || (!across && crossed(box))) continue;
+        if (!free(box) || (!across && crossed(box)) || (twin && !own(x, y))) continue;
         const cost = Math.abs(off) + Math.abs(t - 0.5) * 2 + (across && crossed(box) ? 3 : 0);
         if (!best || cost < best.cost) best = { cost, x, y };
       }
@@ -530,17 +536,15 @@ function labelSpot(link, sizes, boxes, taken, used, width, height, reach) {
   };
   const near = (size, far, across) => {
     // past the usual distance a label must not be nearer another link than its own
-    const own = (x, y) => {
-      const from = (list) => list.reduce((min, q) => Math.min(min, Math.hypot(q.x - x, q.y - y)), Infinity);
-      return from(used.filter((q) => q.link === link)) <= from(others);
-    };
-    const ok = (x, y) => free(boxAt(x, y, size)) && (across || !crossed(boxAt(x, y, size))) && (far <= reach || own(x, y));
+    const ok = (x, y) => free(boxAt(x, y, size)) && (across || !crossed(boxAt(x, y, size))) && ((far <= reach && !twin) || own(x, y));
     const spot = freeSpot(link.points, size.w, size.h, width, height, ok, far);
     return spot && done(spot.x, spot.y, size, across);
   };
   for (const across of [false, true]) {
+    const beside = (size) => () => usual(size, across);
+    const close = (size) => () => near(size, reach, across);
     for (const step of [
-      ...sizes.flatMap((size) => [() => usual(size, across), () => near(size, reach, across)]),
+      ...(twin ? [...sizes.map((size) => () => usual(size, across, [0, 1, -1])), ...sizes.map(beside), ...sizes.map(close)] : sizes.flatMap((size) => [beside(size), close(size)])),
       ...sizes.map((size) => () => near(size, reach * 2, across)),
     ]) {
       const spot = step();
@@ -551,7 +555,7 @@ function labelSpot(link, sizes, boxes, taken, used, width, height, reach) {
 }
 
 // Places every label. One that finds no clean spot goes first on the next try; the best try stays.
-function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, measure) {
+function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, measure, twins) {
   let order = wanted.map((l, i) => i).filter((i) => wanted[i].label);
   const sizes = new Map(order.map((i) => [i, shapes(String(wanted[i].label), measure)]));
   let best;
@@ -559,7 +563,7 @@ function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, mea
     const taken = [...fixed];
     const spots = new Map();
     for (const i of order) {
-      const spot = labelSpot(links[i], sizes.get(i), boxes, taken, used, width, height, reach);
+      const spot = labelSpot(links[i], sizes.get(i), boxes, taken, used, width, height, reach, twins.has(pair(wanted[i])));
       spots.set(i, spot);
       if (spot) taken.push(spot.box);
     }
@@ -570,6 +574,41 @@ function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, mea
     order = [...bad, ...order.filter((i) => !bad.includes(i))];
   }
   for (const [i, spot] of best.spots) if (spot) links[i].label = { x: spot.x, y: spot.y, w: spot.w, h: spot.h, text: spot.text };
+}
+
+// The pairs of nodes that have several links between them, one of them labelled at least.
+function bunches(links) {
+  const by = new Map();
+  for (const l of links) by.set(pair(l), [...(by.get(pair(l)) ?? []), l]);
+  return new Map([...by].filter(([, list]) => list.length > 1 && list.some((l) => l.label)));
+}
+
+// A return pair reads well 10 px apart when each label touches its own arrow and is clearly nearer to it.
+function readsClose(list, drawn) {
+  if (list.length !== 2 || list[0].from === list[1].from) return false;
+  const dots = drawn.map((l) => samples(l.points, 2));
+  return drawn.every(({ label }, i) => {
+    if (!list[i].label) return true;
+    if (!label) return false;
+    const gap = (q) => Math.hypot(Math.max(0, Math.abs(q.x - label.x) - label.w / 2), Math.max(0, Math.abs(q.y - label.y) - label.h / 2));
+    const far = (some) => Math.min(...some.map((q) => Math.hypot(q.x - label.x, q.y - label.y)));
+    return dots[i].some((q) => gap(q) <= 4) && far(dots[i]) + 6 <= far(dots[1 - i]);
+  });
+}
+
+// How far apart the arrows from `a` to `b` stand so each can carry its label. Labels beside a flat arrow stack
+// whole; beside a steep one they only clear the next arrow and take turns along it.
+function spacing(list, a, b, w, h, measure) {
+  const long = Math.hypot(b.x - a.x, b.y - a.y);
+  const [ux, uy] = [Math.abs(b.x - a.x) / long, Math.abs(b.y - a.y) / long];
+  const room = (uy * w + ux * h - 12) / (list.length - 1); // the outer arrows still meet their nodes
+  const free = long - ux * w - uy * h - 18; // of an arrow, beside its head
+  const need = list.filter((l) => l.label).map((l) => {
+    const [one, two = one] = shapes(String(l.label), measure);
+    const size = (uy > ux ? one.w / 2 + 6 <= room : one.w <= free) ? one : two;
+    return uy * (size.w / 2 + 6) + ux * (size.h + 3);
+  });
+  return Math.max(10, Math.min(room, Math.max(22, ...need))); // 22: heads stay apart
 }
 
 /**
@@ -584,13 +623,28 @@ function labelSpots(wanted, links, boxes, fixed, used, width, height, reach, mea
  *   links: {from: string, to: string, points: number[][], label: {x: number, y: number, w: number, h: number, text: string}|null, drawn?: boolean}[],
  *   zones: {id: string, x: number, y: number, width: number, height: number}[]}}
  */
-export function layout(diagram, { width, height, extra = [], drop = [], orientation: only, clear = 0, word = 0, ringed = [], keep, badges = {}, measure = (text) => text.length * 6.8 }) {
+export function layout(diagram, options) {
   const d = normalise(diagram);
+  const { drop = [] } = options;
+  // dropped links still place the nodes, but take no room among the links
+  const shown = d.links.filter((l) => !drop.some(([a, b]) => a === l.from && b === l.to));
+  const bunched = bunches(shown);
+  const close = draw(d, shown, bunched, options);
+  const reads = [...bunched.values()].every((list) => readsClose(list, list.map((l) => close.links[shown.indexOf(l)])));
+  return reads ? close : draw(d, shown, bunched, { ...options, orientation: close.orientation }, true);
+}
+
+function draw(d, shown, bunched, { width, height, extra = [], orientation: only, clear = 0, word = 0, ringed = [], keep, badges = {}, measure = (text) => text.length * 6.8 }, wide) {
   // zone frames need room for their name above the nodes
   const inset = d.zones.length ? { x: 8, top: 18, bottom: 6 } : { x: 0, top: 0, bottom: 0 };
   const inW = width - 2 * inset.x;
   const inH = height - inset.top - inset.bottom;
-  const { cells, orientation, nx, ny, cw, ch, w, h: full } = arrange(d, inW, inH, only, clear, word, keep);
+  // standing apart, the nodes leave a flat arrow room for its label, and a steep one room for labels in turn
+  const apart = wide && {
+    x: 24 + Math.max(...[...bunched.values()].flat().map((l) => (l.label ? Math.min(...shapes(String(l.label), measure).map((s) => s.w)) : 0))),
+    y: 20 + 18 * Math.max(...[...bunched.values()].map((list) => list.length)),
+  };
+  const { cells, orientation, nx, ny, cw, ch, w, h: full } = arrange(d, inW, inH, only, clear, word, keep, apart);
   let h = full;
   const nodes = {};
   for (const [id, [gx, gy]] of Object.entries(cells)) {
@@ -634,29 +688,31 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
     return r;
   };
 
-  // dropped links still place the nodes, but take no room among the links
-  const shown = d.links.filter((l) => !drop.some(([a, b]) => a === l.from && b === l.to));
   const wanted = [
     ...shown,
     ...extra.filter(([a, b]) => a !== b && nodes[a] && nodes[b]).map(([from, to]) => ({ from, to, drawn: true })),
   ];
-  const pair = (l) => JSON.stringify([l.from, l.to].sort());
   const routed = new Map(); // one route per pair of nodes, shared by its side-by-side links
   const used = [];
   const links = wanted.map((l) => {
     const key = pair(l);
     const twins = wanted.filter((o) => pair(o) === key);
+    const spread = wide && bunched.has(key);
+    const step = spread ? spacing(bunched.get(key), nodes[l.from], nodes[l.to], w, h, measure) : 10;
     // the line one twin is drawn as, for the pair's way `base`
     const lineOf = (base, o) => {
       const line = base.from === o.from ? base.points : [...base.points].reverse();
-      const offset = (twins.indexOf(o) - (twins.length - 1) / 2) * 10 * (base.from === o.from ? 1 : -1);
+      // arrows that stand apart read in the order of the data: top to bottom, or left to right
+      const [[ax, ay], [bx, by]] = [base.points[0], base.points.at(-1)];
+      const order = spread && bx - ax < by - ay ? -1 : 1;
+      const offset = (twins.indexOf(o) - (twins.length - 1) / 2) * step * order * (base.from === o.from ? 1 : -1);
       let points = trim(shift(line, offset), end(o.from));
       points = trim([...points].reverse(), end(o.to)).reverse();
       return { from: o.from, to: o.to, points: points.map(([x, y]) => [round(clamp(x, 0, width)), round(clamp(y, 0, height))]) };
     };
     if (!routed.has(key)) {
       const drawnAs = (points) => twins.map((o) => lineOf({ from: l.from, points }, o));
-      routed.set(key, { from: l.from, points: route(l, nodes, w, h, used, width, height, (twins.length - 1) * 5, drawnAs, Math.min(cw - w, ch - h) < 10) });
+      routed.set(key, { from: l.from, points: route(l, nodes, w, h, used, width, height, (twins.length - 1) * step / 2, drawnAs, Math.min(cw - w, ch - h) < 10) });
     }
     const out = { ...lineOf(routed.get(key), l), label: null };
     if (l.drawn) out.drawn = true;
@@ -690,6 +746,6 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
   });
   // an arrow head is never under a label
   boxes.push(...links.flatMap((l, i) => headBoxes(l.points, wanted[i])));
-  labelSpots(wanted, links, boxes, taken, used, width, height, h / 2 + 20, measure);
+  labelSpots(wanted, links, boxes, taken, used, width, height, h / 2 + 20, measure, bunched);
   return { cells, orientation, nodeSize: w, nodeHeight: h, nodes, links, zones };
 }
