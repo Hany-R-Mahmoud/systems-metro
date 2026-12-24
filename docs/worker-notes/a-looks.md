@@ -70,3 +70,77 @@ The other steps' cases had no outcome sentence; their answers were checked again
 - Replay frames and the console were not looked at.
 - Only part of the screenshots was opened (24 screens); the rest was read from the page text and box measures. Screenshots are deleted.
 - Over the step cap (about 80 tool calls).
+
+## Second look
+
+blocks play: no, nowhere. No replay mark contradicts its caption, its ruling or the answer worked out by hand.
+
+Played 2026-12-24 on `a/core` 9acd868 (with `main` f7d2c64 in it) at 390x844 and 360x640, `?seed=1`. 12 steps: L02-S04 2, L03-S03 2, L04-S04 2, L04-S06 2, L04-S08 2, L07-S05 3, L08-S03 3, L08-S06 2, L09-S02 2, L09-S05 3, L10-S03 3, L10-S05 3. Each answered wrong (usual wrong belief) then right (retry case) at both sizes. Wrong replays ran by themselves to the end, right ones with Step. Extra wrong answers, 390x844 only: two goals failed (L04-S06), pools over the total, 4 nodes and 2 nodes with 2 votes (L08-S06). Answers went in through the template controls' own events from a script; steps were reached with a prepared save through `__GA__`, not by tapping through the map.
+
+### Point 4 (fixed)
+
+On `(max-width: 799px) and (max-height: 700px)`: sheet up to 56%, no picture, smaller verdict, Retry or Next beside the verdict, tighter padding. Files: `styles/card.css`, `styles/ui.css`.
+
+| Size | Ruling text box | Sheet | Board above |
+| --- | --- | --- | --- |
+| 360x640, before (first round) | 46 px | | |
+| 360x640, after, the 12 steps | 210 to 213 px; outcome sentences whole on all 12 | 284 to 287 px | 219 to 221 px, the answer partly in view |
+| 360x640, shortest ruling (L11-S09 1) | 150 px, nothing to scroll | 224 px | 284 px |
+| 390x844 | 124 px, as before (rules do not apply there) | 286 px | 426 px |
+
+Long ones (L04-S01, L06-S08, L09-S09 build, up to 788 px of text) scroll in 213 px. L12-S07 sort/order: 160 px, nothing to scroll. These five were opened by forcing the ruling state on an unanswered board, so a build's failed-check sentences were not looked at.
+
+### Lead D (wording, truth)
+
+No false mark or number.
+
+| Station and step | Size | Seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| L04-S06 2 | both | The last replay note says what left, never that the ask was missed: "LFU: C leaves, fewest uses (2). LRU dropped A". With both goals failed, "LFU: C leaves, fewest uses (1). LRU dropped B" reads the same as a pass. The ruling lines do say it ("LFU drops C, not B."). | `ecc-01`, add C; add A, A | confusing |
+| L03-S03 2 | both | "Wrong: Server C is not sure to get request 1" when C has 3 open and A has 2: C never gets it. Right wording only for a tie. | `least-conn-cause-07`, close 1 on C | small |
+| L04-S04 2, L04-S08 2, L09-S02 2 | both | The last note gives both counts against their limits but no word for which one failed. L10-S03 and L10-S05 say it plainly. | first cases | small |
+| L07-S05 3 | both | Pay safety shows only as "Or a crash just after pay N: a new consumer starts at N+1". No line says the pay message runs once after a crash during it. | retry case (pay 16); first case read from data | small |
+
+### Lead B (template)
+
+| Station and step | Size | Seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| All 12 replays | 360x640 | The drawing is below the facts and cut: caption, Step and Skip show, much or all of the picture and its marks does not. Cut from the stage, px: L04-S06 281, L07-S05 220, L02-S04 217, L09-S02 170 (no drawing at all), L04-S08 168, L10-S05 160, L08-S03 122, L03-S03 80, L04-S04 76, L09-S05 63, L10-S03 41, L08-S06 36. | first cases | confusing (worst) |
+| L08-S03 3 | 390x844 | The new vector badges sit on the old vectors inside the event boxes; Pier t6's is cut in half above the caption. | `vector-order-cause-04`, Mill t4 to Pier t5 | confusing |
+| L04-S06 2 | 390x844 | The replay stage is 53 px too short for its content. | `ecc-01` | small |
+
+### Lead A (shell)
+
+| Station and step | Size | Seen | Case | Weight |
+| --- | --- | --- | --- | --- |
+| L09-S05 3 | 390x844 | The outcome sentences do not fit the 124 px box (two long lines). Left as is: 390x844 had to stay the same. | `pool-size-cause-03` | small |
+| every ruling | 360x640 | Retry or Next is drawn above the text but comes after it in Tab order. | | small |
+
+### What was right
+
+- L08-S06: with too few nodes "Still up" gets a cross, "2: too few"; with too many, "4: too many"; only the fewest is ticked. Rules and captions say "nodes".
+- L08-S03: Dam t2 is marked only after both comparisons; ticks and crosses match the vectors.
+- L09-S05: over the total (8 + 6 of 12) no pool is marked in any frame; the last line is "14 slots given, only 12 to share".
+- L10-S03, L10-S05: the last note names the failed goal, and both when both failed ("Outage never paged; outside: 2").
+- L03-S03: caption and badge count at the same moment in every frame.
+- L02-S04: says where row 56 ended up (below page 2, or on page 1 already read).
+- Every replay caption seen in the browser was in the frames from the game's `replay`; badges and marks matched them. No console read.
+
+### Claims worked out by hand
+
+| Case | Wrong | Right |
+| --- | --- | --- |
+| L04-S04 | 10 s: 5 trips of 2. 60 s: 1 trip, old data at 30 and 40 s | 21 s: trips at 0, 30; retry 8 s gives 6 trips, 24 s gives 2 |
+| L04-S06 | add C: LFU counts 4, 3, 2, C leaves; A, A: LRU drops B | C, C: tie 3 and 3, B older, leaves |
+| L04-S08 | 400: callers at 50 and 150 answered after 500 ms; retry 460: caller at 200 after 570 | 300: all within 400; retry 190: 3 reads |
+| L09-S02 | 2400 / 20 = 120 waiting; retry 1910 / 70, 28 waiting of 27 | 520: 3 cut, 26 waiting; retry 1780: 1 cut, 26 |
+| L10-S03 | 99.56% of 2,500,000 = 11000, B met | 99.57%: 10750; retry 99.70% of 800,000 = 2400 |
+| L10-S05 | limit 10 wait 0: pages 9:04, 9:05, outage never | 2, 3: first at 9:07; retry 1, 3: first at 9:11 |
+| L08-S06 | 2 nodes, 1 vote: two leaders; 2 votes: none after a loss; 4 nodes, 3 votes: works, 3 would do | 3, 2; retry 7, 4 |
+| L08-S03 | Mill t4 to Pier t5: Pier t6 [2,4,3], after Dam t2 | Mill t2 to Pier t5: [0,2,3]; retry Pier t2 to Mill t3: [0,3,2] |
+| L09-S05 | 12 + 0: Search needs 6; 8 + 6 = 14 of 12 | 6 + 6; retry 6 + 4 (Search needs 3.75) |
+| L03-S03 | C at 3, A at 2; retry A at 1 ties C on request 2 | C at 1; retry A at 0 takes both |
+| L02-S04 | two new rows: page 2 is 60, 58, 57 | delete 61, 60: page 2 is 54, 53; retry two new rows: 87, 86, 85 |
+| L07-S05 | commit before 2: offset 3, record 2 lost | after 2, 5: worst rerun 2; retry after 13, 14, 16, 17 |
+
+Not done: real taps, keyboard-only play, reduced motion, landscape, Safari, Firefox, console. Only some screenshots were opened; all are deleted.
