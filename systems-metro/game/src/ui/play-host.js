@@ -42,7 +42,7 @@ export async function replayEnded(handle, family, c, answer) {
 }
 
 export function mountPlay(el, { game, content, t, from = null }) {
-  const board = h('div', { class: 'sm-ui-play-board' });
+  const board = h('div', { class: 'sm-ui-play-board', 'data-ga-world': '' });
   const side = h('div', { class: 'sm-ui-play-side' });
   const { line, station, step } = game.state;
   // The line's sign, as on the card but lower.
