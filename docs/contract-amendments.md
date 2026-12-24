@@ -83,3 +83,13 @@ The owner found the first 19 images too few and shown in too few places, and cho
 1. **Cause steps of lines 11 and 12.** The cause steps of `L11-S02`, `L11-S03` and `L12-S08` move from lead D to lead C, replacing point 2 of amendment 6. Lead C builds them with lead D's pattern: `docs/plan-d.md` section 8, lead D's cause-step briefs and its check tool, unchanged. Lead D keeps every other cause step.
 2. **Standards from their own body are allowed sources.** A specification published by the standards body that owns it counts with "RFCs and W3C or WHATWG standards" in `docs/plan-d.md`. OpenID Connect Core from the OpenID Foundation is allowed.
 3. **A reference page that restates a standard is not a source for the standard's rule.** Where a rule cites such a page (MDN's `Set-Cookie` page in `content/knowledge/L11.json`), a worker opens and reads the standard itself (RFC 6265 or its current revision) and the rule cites that, with a section heading that exists there. If the standard does not say it, the rule is rewritten to what it does say.
+
+## Amendment 8, 2026-12-24, a ruling note in every call step
+
+Owner decision, 2026-12-24: the 149 call steps showed the same ruling text for a right and a wrong answer. They get the smaller version: one shared sentence per type of step.
+
+1. **What a wrong answer gets.** `judge` in every call-step family returns `notes` for a wrong answer: one short sentence, shared by all steps of that type, that says what went wrong and not why, such as '2 of 6 are in the wrong group.' There are 7 types. The numbers in the sentence come from the player's answer and the accepted answers of that case, by code.
+2. **What it must not do.** It never names the right answer, a right position or a right value, and it never says which items are wrong. A right answer gets no such note. No accepted answer, rule text or card changes for this.
+3. **One writer.** Lead D writes the shared sentences and applies them to all 149 families, the 29 of lines 11 and 12 included. In lead C's families lead D touches only what `judge` returns as `notes`, and runs the checks of lines 11 and 12 after it; `gold.json` stays identical to the answer key.
+4. **Check.** The notes test in `tests/d/check.mjs` covers call steps too: every wrong answer of the written cases and the tempting and extreme answers of the generated ones get a note that is true for that answer; a right answer gets none; no note contains an accepted value of its case.
+5. **The fuller version**, a hand-written reason per step, is not built. The owner may ask for it at the feedback gate.
