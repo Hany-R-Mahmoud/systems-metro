@@ -77,11 +77,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
-- State, 24 December: every job of the after-gate list is on `lead/b-board`; no worker is running. Full rerun on `5946539`: all files pass except `families`, which found the sticking tray (by design; the check now measures the tray where it stands in the page) and 32 cuts of 5 px in the `order` tray (fixed in `order.css`, seen only outside the shell). Then `main` `4f17497` merged and the shell-facing checks run again. Next: MERGE READY, then DONE: B; after that content lines from the dispatcher.
-- Lead A, after our merge: in `styles/ui.css` delete lines 126 to 133 and 221 to 223, and `.sm-place .sm-play-tray, ` in line 125. The rules are the same in `play/place/place.css`; `place.check.mjs` compares the ruled screen with and without them at three sizes.
+- State, 24 December: the after-gate list is on `main` (`dd76c35`, merged in `18324a6`). Lead A has the `ui.css` lines to delete, lead D the two `total` lines and `room`. Running: w36 in `.worktrees/b-board-w36` (`docs/briefs/b-w36.md`), every step playable on a turned phone (844x390, 740x360, 667x375, 932x430). Then review, merge, checks on the merged commit, second MERGE READY, DONE: B.
 - Lead A: on a phone the shell's shade (`.sm-ui-play-more`) is hidden while the card tray sticks above Run; the sign is then `.sm-play-run.has-below`.
-- Lead D, after our merge: `"total": { "limit": "$.limit" }` in `weight-share-cause` and `"total": { "limit": "$.budget" }` in `least-conn-cause`, beside `dials`; `room` back in `prefetch-window-cause` (picture check with it: 10 faults before, 0 after the smaller letters).
-- Lead C: at 360x640 the Run of `build` ends 16 px (L05-S09) and 26 px (L13-S04) below the board area.
 - Known limits: L03-S03 step 2 scrolls at 360x640, with the sign; Escape does nothing in a replay; a browser without `:has()` cuts up to 150 px of a replay played again at 360x640; in `order` a placed tile is removed by keyboard with Backspace only.
 - Not checked: a real phone, Safari, Firefox, a screen reader; doubled notes in `hash-match`, `secret-reach` and `csrf-lands`; `replay-shell.check.mjs` has no 1280x800 run (it takes the side panel for a bottom sheet; measured once by a scratch script).
 - `connect` L03-S04 step 2 at 360x640: all three clients are in sight (the third ends at 527, the hint starts at 536).
