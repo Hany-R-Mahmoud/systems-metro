@@ -118,3 +118,8 @@
   .sm-replay-out .sm-replay-tile, .sm-replay-out .sm-replay-spot { height: 40px; }
   .sm-replay-stage .sm-replay-tile > svg { width: 18px; height: 18px; }
 }
+
+/* wide screens: the facts fold away only when a replay plays again under the ruling, where the column is lower */
+@media (min-width: 701px) {
+  .is-ruled .sm-play.is-replay .sm-play-facts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
