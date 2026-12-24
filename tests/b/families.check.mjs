@@ -272,7 +272,7 @@ async function look({ f, t, size, wrong }) {
     if (await again.count()) {
       await again.tap();
       await scan('again');
-      await page.locator('#host .sm-replay [data-ga-action="next"]').tap();
+      await page.locator('#host .sm-replay [data-ga-action="back"]').tap();
     }
     if (!wrong) {
       if (await page.evaluate(() => window.__dev.verdict?.correct) !== true) lines.push(`${f} ${size.width}x${size.height}: the right answer is not called right`);

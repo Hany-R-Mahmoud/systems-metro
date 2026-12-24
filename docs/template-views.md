@@ -353,17 +353,19 @@ Example, where D joins between A and B and the diagram's A to B link goes: `{ "b
 What the player sees. The player steps the replay; no picture moves on by itself, with or without reduced motion.
 
 1. Run locks the answer. The shelf or the board takes the play area; the strip stays above it. The first picture shows at once. Beside its note a count says which picture it is, "3 of 11"; the live region says the count and the note once per picture.
-2. The main button reads "Next picture", with "Skip" beside it. It has the keyboard focus and keeps it through all pictures. On the last picture it reads "Next" in the same place and "Skip" goes away.
+2. The main button reads "Next picture", with "Skip" beside it. It has the keyboard focus and keeps it through all pictures. On the last picture it reads "Next" in the same place and "Skip" goes away ("Back to the answer" in a later showing, rule 6).
 3. A tile that comes or goes still moves, and a full shelf still holds for a moment before something is pushed out. A press during that hold only brings the picture. A press within 350 ms of a picture coming up only finishes its movement, so a double press never passes a picture unseen. A later press finishes any movement and shows the next picture.
-4. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next".
+4. With reduced motion there is no animation: a still table lists every frame with its place in the strip, what is held and the note. Its one control is "Next" ("Back to the answer" in a later showing).
 5. When the replay ends by "Next" or "Skip", one line stays above the template while the player reads the ruling: the shelf's label and what it held at the end, then the last note, such as "Buffer at the end: M7, M8. Idle: nothing to work, M9 still waits". Without a shelf it is the last note alone. The live region does not repeat it.
-6. Beside that line stands "See it again". It plays the same frames in the template's place (or shows the still table) while the ruling stays up. "Next" or "Skip" brings back the marked view as it was, with the focus on "See it again". It can be used any number of times and tells the shell nothing: no second verdict, no second answer. A view without a replay has neither the line nor the button.
+6. Beside that line stands "See it again". It plays the same frames in the template's place (or shows the still table) while the ruling stays up. The ruling's own Next is then on screen too, so the replay's closing button, on the last picture and under the still table, reads "Back to the answer" with the action `back`. "Back to the answer" or "Skip" brings back the marked view as it was, with the focus on "See it again". It can be used any number of times and tells the shell nothing: no second verdict, no second answer. A view without a replay has neither the line nor the button.
+7. A replay with a board draws the arrangement the template's board has on screen (the same columns and rows). It chooses its own only where its box is too small for that one.
 
 | Action name (`data-ga-action`) | Button | When it is there |
 |---|---|---|
 | `step` | "Next picture" | During a replay with motion, on every picture but the last |
 | `skip` | "Skip" | Beside `step` |
-| `next` | "Next" | On the last picture, and under the still table. The ruling's own Next has the same action name, so a script that means the replay's looks inside `.sm-replay` |
+| `next` | "Next" | First showing: on the last picture, and under the still table |
+| `back` | "Back to the answer" | The same two places in a later showing. `next` is then the ruling's own button alone |
 | `replay` | "See it again" | After a replay ended, while the line stays; hidden while the replay plays again |
 
 The signal for the shell: `handle.replay(frames)` returns a promise.

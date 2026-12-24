@@ -149,7 +149,7 @@ function cropHeight(result) {
  *   arrows?: boolean, keepOrientation?: boolean}} options `arrows: false` draws the player's links without heads;
  *   `keepOrientation` chooses row or column once, at mount.
  */
-export function mountBoard(el, { diagram, slots, interactive = false, onNode, onLink, label, arrows = true, keepOrientation = false } = {}) {
+export function mountBoard(el, { diagram, slots, interactive = false, onNode, onLink, label, arrows = true, keepOrientation = false, keep } = {}) {
   const state = { diagram: structuredClone(diagram), ...blank(), slots: structuredClone(slots ?? {}), interactive: structuredClone(interactive) };
   let data = normalise(state.diagram);
   const pressable = (id) => state.interactive === true || (Array.isArray(state.interactive) && state.interactive.includes(id));
@@ -170,7 +170,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
   const cuts = new Map(); // player link → button
   let current = null; // key of the one button in the tab order
   let size = '';
-  let turn; // the orientation, once kept
+  let turn = keep?.orientation; // the orientation, once kept
   let drawnAt; // the last layout's input
   let kept; // the arrangement on screen, and the diagram it was made for
 
@@ -510,7 +510,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
     let height = selfSized ? (width < 480 ? Math.max(width + 1, 360) : 479) : root.clientHeight || 360;
     const { diagram, word } = shaped();
     const made = JSON.stringify([data.nodes.map((n) => [n.id, n.at]), data.links.map((l) => [l.from, l.to]), data.zones.map((z) => z.nodes)]);
-    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected], badges: { ...state.badges }, drop: [...state.drop], keep: kept?.made === made ? kept : undefined };
+    drawnAt = { width, height, orientation: turn, clear: onLink ? CUT + 2 : 0, word, ringed: [...state.selected], badges: { ...state.badges }, drop: [...state.drop], keep: kept?.made === made ? kept : keep };
     const result = layout(diagram, { ...drawnAt, extra: [...state.links, ...walked] });
     drawnAt.orientation = root.dataset.orientation = result.orientation;
     // a box not laid out yet says nothing about the shape
@@ -612,6 +612,7 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       render();
     },
     nodeEl: (id) => items.get(id)?.box ?? null,
+    arrangement: () => kept && { cells: kept.cells, orientation: kept.orientation },
     /** Routes of `links` as this board would draw them (not for a static board, which crops). */
     routes: (links) => layout(shaped().diagram, { ...drawnAt, extra: links }).links.filter((l) => l.drawn),
     /** Node id under a point in client coordinates, or null. */

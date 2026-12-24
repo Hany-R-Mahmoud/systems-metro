@@ -320,7 +320,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
     lock,
     replay(frames) {
       const values = dials.map((d) => `${d.label} ${withUnit(d, answerOf(d, d.value))}`).join(', ');
-      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, chosen: text('dial.yours', { values }) });
+      return frame.replay(frames, { name: `${family.family}, case ${c.id}`, chosen: text('dial.yours', { values }), board: { keep: board?.arrangement() } });
     },
     reveal(expected, result) {
       lock();

@@ -196,17 +196,20 @@ for (const size of ['phone', 'desktop']) {
         verdict: JSON.stringify(window.__dev.verdict),
       }));
       const before = await seen();
-      for (const leave of ['skip', 'next', 'skip']) {
+      for (const leave of ['skip', 'back', 'skip']) {
         await again.click();
         assert.equal(await count(), '1 of 4');
         assert.equal(await page.locator('.sm-play-end').isVisible(), false);
         assert.equal(await focusOnMain(), true);
-        if (leave === 'next') {
+        if (leave === 'back') {
           for (let i = 0; i < 3; i += 1) {
             await apart();
             await mainButton().click();
           }
           await page.waitForTimeout(1600); // the push holds before its line shows
+          // under the ruling: another word and action than the ruling's own Next
+          assert.equal(await page.locator('.sm-replay [data-ga-action="back"]').textContent(), 'Back to the answer');
+          assert.equal(await page.locator('.sm-replay [data-ga-action="next"]').count(), 0);
         }
         await page.locator(`[data-ga-action="${leave}"]`).click();
         assert.equal(await page.locator('.sm-replay').count(), 0);
@@ -258,7 +261,10 @@ for (const size of ['phone', 'desktop']) {
       await page.getByRole('button', { name: 'See it again' }).click();
       assert.equal(await page.locator('.sm-replay-table tbody tr').count(), 4);
       assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
-      await page.getByRole('button', { name: 'Next' }).click();
+      assert.equal(await page.locator('.sm-replay [data-ga-action="next"]').count(), 0);
+      const back = page.getByRole('button', { name: 'Back to the answer' });
+      assert.equal(await back.getAttribute('data-ga-action'), 'back');
+      await back.click();
       assert.equal(await page.locator('.sm-replay').count(), 0);
     });
 
