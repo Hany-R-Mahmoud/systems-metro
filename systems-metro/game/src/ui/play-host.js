@@ -149,6 +149,13 @@ export function mountPlay(el, { game, content, t, from = null }) {
     ruling = mountRuling(side, args);
     side.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
     reach();
+    // Marked cards (and the right answer) left under the sheet are brought up, from the replay's end line so
+    // no row is cut in half; two frames, so the template's own scroll has run.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const marked = board.querySelector('.sm-mark-trays');
+      if (!marked || marked.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom) return;
+      (board.querySelector('.sm-play-after') ?? marked).scrollIntoView({ block: 'start' });
+    }));
   }
 
   // The ruling sheet, or a tall question, can leave part of the board below: cue it, and let keys scroll it.

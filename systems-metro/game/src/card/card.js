@@ -59,7 +59,8 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
   ring.setAttribute('role', 'img');
   ring.setAttribute('aria-label', done ? t('card.done', 'Done') : t('card.notDone', 'Not done yet'));
   head.append(ring, heading('h1', 'sm-card-title', station.title));
-  root.append(lineBand('sm-card-band', line), head);
+  const band = lineBand('sm-card-band', line);
+  root.append(band, head);
   el.append(root);
 
   if (!card) {
@@ -72,14 +73,14 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
   const list = make('ul', 'sm-card-points');
   const items = card.points.map(point => make('li', '', point));
   list.append(...items);
-  const half = Math.ceil(items.length / 2);
+  let pages = []; // [first, past] point of each page
   let page = 0;
   const showPage = next => {
     page = next;
-    items.forEach((item, i) => { item.hidden = (i < half) !== (page === 0); });
-    more.textContent = page === 0 ? t('card.more', 'More') : t('card.back', 'Back');
+    items.forEach((item, i) => { item.hidden = i < pages[page][0] || i >= pages[page][1]; });
+    more.textContent = page < pages.length - 1 ? t('card.more', 'More') : t('card.back', 'Back');
   };
-  const more = button('sm-card-btn sm-card-more', 'more', '', () => { showPage(1 - page); list.scrollTop = 0; });
+  const more = button('sm-card-btn sm-card-more', 'more', '', () => { showPage((page + 1) % pages.length); list.scrollTop = 0; });
   const shown = art.filter(Boolean);
   if (shown.length) {
     const row = make('div', 'sm-card-art');
@@ -117,11 +118,26 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
   const actions = make('div', 'sm-card-actions');
   const open = button('sm-card-btn', 'sources', t('card.sources', 'Sources'), () => dialog.showModal());
   dialog.addEventListener('close', () => open.focus());
-  actions.append(open, button('sm-card-btn sm-card-start', 'start', t('card.start', 'Start'), onStart));
+  const start = button('sm-card-btn sm-card-start', 'start', t('card.start', 'Start'), onStart);
+  actions.append(open, start);
   root.append(body, actions, dialog);
 
-  // Split the points only when they really don't fit, and hold the taller half's height so the diagram stays put.
+  // On a short phone the row of pictures is hidden (card.css), so the station's own picture moves into the line's sign,
+  // and More sits between Sources and Start so that it takes no row from the text.
+  const short = matchMedia('(max-width: 799px) and (max-height: 700px)');
+  const own = art[0];
+
+  // Page the points only when they really don't fit, whole points to a page, and hold the tallest page's height so the diagram stays put.
   const fit = () => {
+    const row = text.querySelector('.sm-card-art');
+    if (own && own.parentNode !== (short.matches ? band : row)) {
+      if (short.matches) band.append(own);
+      else row.prepend(own);
+    }
+    if (more.parentNode !== (short.matches ? actions : text)) {
+      if (short.matches) actions.insertBefore(more, start);
+      else list.after(more);
+    }
     // The picture takes the diagram's place when the two don't fit together.
     if (visual) {
       panel.hidden = false;
@@ -133,8 +149,7 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     items.forEach(item => { item.hidden = false; });
     const overflows = () => list.scrollHeight > list.clientHeight + 1;
     // Bigger pictures only where they take nothing from the text, and leave the diagram its size.
-    const row = text.querySelector('.sm-card-art');
-    if (row) {
+    if (row && !short.matches) {
       root.classList.add('is-roomy');
       const wraps = row.lastElementChild.offsetTop > row.firstElementChild.offsetTop;
       if (wraps || overflows() || panel.offsetHeight < 240) root.classList.remove('is-roomy');
@@ -145,22 +160,30 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
     let tallest = 0;
     let cut = false;
     const measure = () => {
+      pages = [];
       tallest = 0;
       cut = false;
-      for (const next of [0, 1]) {
-        showPage(next);
+      for (let from = 0, to; from < items.length; from = to) {
+        items.forEach((item, i) => { item.hidden = i !== from; });
         cut ||= overflows();
+        for (to = from + 1; to < items.length; to++) {
+          items[to].hidden = false;
+          if (!overflows()) continue;
+          items[to].hidden = true;
+          break;
+        }
+        pages.push([from, to]);
         tallest = Math.max(tallest, list.offsetHeight);
       }
     };
     measure();
-    // A half that still doesn't fit takes the room from the pictures.
+    // A single point that still doesn't fit takes the room from the pictures.
     if (cut) {
       root.classList.add('is-tight');
       measure();
     }
     list.style.minHeight = `${tallest}px`;
-    showPage(keep);
+    showPage(Math.min(keep, pages.length - 1));
   };
   const observer = new ResizeObserver(fit);
   observer.observe(root);
