@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "4e1d1835529d0e33",
+ "version": "a0b97f2a0c91508e",
  "model": {
   "label": "Simplified model"
  },
@@ -3423,6 +3423,9 @@
   "K132": "knowledge/L01.json",
   "K1320": "knowledge/L13.json",
   "K1321": "knowledge/L13.json",
+  "K1322": "knowledge/L13.json",
+  "K1323": "knowledge/L13.json",
+  "K1324": "knowledge/L13.json",
   "K133": "knowledge/L01.json",
   "K2": "knowledge/L04.json",
   "K201": "knowledge/L02.json",
