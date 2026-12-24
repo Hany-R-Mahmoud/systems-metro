@@ -60,6 +60,8 @@
 /* says that something is below, over Run or on the edge of a tray that sticks above it (drag.js); the shell's shade has no words,
    so it is hidden then (not removed: it is measured) */
 .sm-play .sm-play-run.has-below::before { content: attr(data-more); position: absolute; bottom: calc(100% + 4px + var(--over, 0px)); left: 50%; translate: -50%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--tile); color: var(--ink); font-size: 13px; line-height: 20px; white-space: nowrap; pointer-events: none; }
+/* beside a column the page is cut at the foot of the left part, not over Run */
+.sm-play .sm-play-run.has-below.is-beside::before { bottom: 0; left: var(--mid); }
 .sm-ui-play-body:has(.sm-play-run.has-below) > .sm-ui-play-more { visibility: hidden; }
 
 .sm-play-live, .sm-play-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -71,7 +73,7 @@
 .sm-play .sm-play-dragging { opacity: 0.35; }
 .sm-play .sm-play-ghost { position: fixed !important; z-index: 10; margin: 0; pointer-events: none; box-shadow: none; }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   /* a short phone scrolls the whole screen instead of squeezing the board: nothing is cut, Run stays at the foot */
   .sm-play.sm-play:not(.is-replay) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(min-content, 1fr) auto; grid-auto-rows: max-content; overflow: hidden auto; scroll-padding-bottom: 64px; }
   .sm-play:not(.is-replay) > *, .sm-play:not(.is-replay) > .sm-play-side > * { grid-column: 1 / -1; }
@@ -89,7 +91,26 @@
   .sm-ui-play .sm-ui-play-board { scroll-padding-bottom: 64px; }
 }
 
-@media (min-width: 701px) {
+/* a turned phone has no height for a tray at the foot */
+@media (max-height: 500px) {
+  /* with no cards to carry nothing sticks but Run */
+  .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked) > .sm-play-side > .sm-play-tray:not(:has(> :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles))) { position: static; max-height: none; box-shadow: none; }
+  /* nothing lies over the page's foot here, so the shell's shade shows again; where our own sign stands, it does not */
+  .sm-ui-play-body:has(.sm-play:not(.is-locked) .sm-play-tray:not(:empty) ~ .sm-play-run:not(.has-below, .is-beside)) > .sm-ui-play-more { visibility: visible; }
+}
+/* with cards: question and places on the left; the cards, Undo and Run in a column that stays in sight, until the ruling */
+@media (max-height: 500px) and (min-width: 600px) {
+  .sm-ui-play .sm-ui-play-board { container-type: size; scroll-padding-bottom: 8px; }
+  .sm-ui-play:not(.is-ruled) .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked):has(> .sm-play-side > .sm-play-tray > :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles)) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto minmax(min-content, 1fr); column-gap: 14px; }
+  .sm-ui-play:not(.is-ruled) .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked):has(> .sm-play-side > .sm-play-tray > :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles)) > * { grid-column: 1; }
+  .sm-ui-play:not(.is-ruled) .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked):has(> .sm-play-side > .sm-play-tray > :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles)) > .sm-play-side { display: grid; grid-column: 2; grid-row: 1 / -1; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: max-content; gap: 8px; position: sticky; top: 0; align-self: start; height: 100cqh; }
+  .sm-ui-play:not(.is-ruled) .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked):has(> .sm-play-side > .sm-play-tray > :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles)) > .sm-play-side > .sm-play-tray { position: static; min-height: 0; max-height: none; overflow: auto; padding: 4px; box-shadow: none; }
+  /* the band covers the tray's padding too, or a slice of the next cards shows under it */
+  .sm-ui-play:not(.is-ruled) .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked):has(> .sm-play-side > .sm-play-tray > :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles)) > .sm-play-side > .sm-play-tray.has-more::after { bottom: -4px; }
+  .sm-ui-play:not(.is-ruled) .sm-play.sm-play.sm-play:not(.is-replay):not(.is-locked):has(> .sm-play-side > .sm-play-tray > :is(.sm-mark-sources, .sm-sort-tray, .sm-order-tray, .sm-place-tiles)) > .sm-play-side > :is(.sm-play-undo, .sm-play-run) { position: relative; bottom: auto; box-shadow: none; }
+}
+
+@media (min-width: 701px) and (min-height: 501px) {
   /* one column: ask, work, tray and Run stand close together on one left edge */
   .sm-play { gap: 12px; }
   .sm-play .sm-play-run { width: min(100%, 320px); align-self: flex-start; }

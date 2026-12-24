@@ -319,7 +319,7 @@ export function mount(el, { family, view, case: c, onSubmit }) {
   const fit = () => {
     if (locked || !scroller?.clientHeight) return;
     boardBox.style.height = '';
-    if (!matchMedia('(max-width: 700px)').matches) return;
+    if (!matchMedia('(max-width: 700px), (max-height: 500px)').matches) return;
     const over = scroller.scrollHeight - scroller.clientHeight;
     const height = boardBox.offsetHeight - over;
     if (over > 0 && height >= LEAST) boardBox.style.height = `${height}px`;

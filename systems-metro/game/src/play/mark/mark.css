@@ -57,13 +57,13 @@
 
 .sm-mark-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (min-width: 701px) {
+@media (min-width: 701px) and (min-height: 501px) {
   .sm-mark-root .sm-play-side { width: 100%; }
   .sm-mark-root .sm-play-tray { max-height: 200px; }
 }
 /* more than three trays share the width */
 .sm-mark-trays[data-count='4'], .sm-mark-trays[data-count='5'], .sm-mark-trays[data-count='6'] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; }
-@media (min-width: 701px) {
+@media (min-width: 701px) and (min-height: 501px) {
   .sm-mark-trays[data-count='5'], .sm-mark-trays[data-count='6'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .sm-mark-trays:is([data-count='4'], [data-count='5'], [data-count='6']) > .sm-mark-tray { max-height: none; }
@@ -74,14 +74,14 @@
 .sm-mark-root:has(.sm-mark-trays) .sm-play-work { display: flex; flex: 0 1000 auto; flex-direction: column; min-height: 120px; }
 
 /* desktop: everything from one left edge */
-@media (min-width: 701px) {
+@media (min-width: 701px) and (min-height: 501px) {
   .sm-mark-root .sm-mark-row { justify-content: flex-start; padding-inline: 12px; }
   .sm-mark-root .sm-mark-sources { justify-content: flex-start; }
   .sm-mark-root .sm-play-side { align-self: stretch; }
 }
 
 /* a phone scrolls the screen only: the trays and the box of cards take their height, so nothing is cut */
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   .sm-play.sm-mark-root:has(.sm-mark-trays):not(.is-replay) { grid-template-rows: auto minmax(min-content, 1fr) max-content; }
   .sm-play.sm-mark-root:has(.sm-mark-trays):not(.is-replay) > .sm-play-work { min-height: min-content; }
   .sm-play.sm-mark-root:not(.is-replay) .sm-mark-trays { flex: 1 0 auto; overflow: visible; }
