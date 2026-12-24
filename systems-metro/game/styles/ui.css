@@ -234,6 +234,10 @@
 @media (min-width: 900px) and (max-height: 500px) {
   .sm-ui-play { gap: var(--gap-2); padding-block: var(--gap-2); }
 }
+/* squeezed into a turned phone's height the drawn map's names were 7px: it keeps its shape and the view scrolls */
+@media (max-height: 500px) {
+  .sm-ui-view .world-map.is-wide .map-drawing { flex: none; height: auto; }
+}
 /* the install offer in the menu, with the resting conductor */
 [data-ga-action="install"] .sm-pic { display: inline-block; width: 40px; height: 40px; margin-right: var(--gap-2); vertical-align: middle; }
 
