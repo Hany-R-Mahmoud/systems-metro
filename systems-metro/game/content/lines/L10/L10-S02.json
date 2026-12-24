@@ -2,11 +2,10 @@
   "id": "L10-S02",
   "card": {
     "points": [
-      "Response times vary from request to request. A few summary numbers describe the whole spread.",
-      "The average is all the times added up, divided by how many there are.",
+      "A few numbers sum up response times that vary. The average is all the times added up, divided by how many there are.",
       "pN is the time N in 100 stay within, such as p90. Here: sort fastest first and take place N% of the count, rounded up.",
-      "Here, with counts per time band, add from the fastest band until you reach N% of all requests, rounded up: pN is in that band.",
-      "Read p50 for a typical request and a high percentile for the slow ones, which the average may barely show."
+      "Read p50 for a typical request and a high percentile for the slow ones, which the average may barely show.",
+      "Here, with counts per time band, add from the fastest band until you reach N% of all requests, rounded up: pN is in that band."
     ],
     "diagram": {
       "nodes": [

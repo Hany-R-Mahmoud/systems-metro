@@ -4,8 +4,8 @@
   "points": [
    "An election gives a cluster one node to lead it again after the old leader is lost.",
    "A follower that hears no leader for its whole timeout starts a new term, votes for itself and asks the rest.",
-   "A node gives one vote per term, and winning takes votes from more than half of all nodes in the cluster.",
-   "A node says no to a candidate whose log is behind its own: compare the last term first, then the length."
+   "A node gives one vote per term, never to a candidate whose log is behind its own. Winning takes votes from more than half of all nodes in the cluster.",
+   "To see which log is behind, compare the last term first, then the length."
   ],
   "diagram": {
    "nodes": [

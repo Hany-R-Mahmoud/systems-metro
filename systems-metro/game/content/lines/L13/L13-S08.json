@@ -3,10 +3,10 @@
   "card": {
     "points": [
       "The system must send video segments to everyone watching at the busiest moment, quickly and on budget.",
-      "Viewers times bitrate gives the bandwidth, and edge sites near viewers must carry all of it.",
-      "The origin only supplies what the caches miss, so a better hit ratio means fewer origin servers.",
-      "A middle cache between edge and origin costs money, and pays off only if it saves enough time or servers.",
+      "Viewers times bitrate gives the bandwidth. Edge sites near viewers must carry all of it; the origin only supplies what the caches miss.",
       "The average wait mixes the near time for hits with the far time for misses.",
+      "A better hit ratio means fewer origin servers.",
+      "A middle cache between edge and origin costs money, and pays off only if it saves enough time or servers.",
       "This simplified model spreads viewers evenly over the edge and ignores start-up delay and quality changes."
     ],
     "diagram": {

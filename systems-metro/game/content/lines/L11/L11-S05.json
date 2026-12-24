@@ -2,11 +2,10 @@
  "id": "L11-S05",
  "card": {
   "points": [
-   "OAuth 2.0 lets an app act on some of your data without ever getting your password.",
-   "The app sends your browser to the authorization server. You sign in and decide there, and the browser carries a one-time code back.",
-   "The app swaps the code, which is short-lived and works once, for an access token, and calls the API with it.",
-   "A refusal goes back to the app. A return address the server does not know is never redirected to.",
-   "When the access token ends, a refresh token can get a new one without involving you."
+   "OAuth 2.0 lets an app act on some of your data without your password. You sign in and decide at the authorization server.",
+   "Your browser carries back a code, short-lived and good for one use. The app swaps it for an access token.",
+   "A refusal goes back to the app, but never to an unknown return address. A refresh token gets a new access token without you.",
+   "The app sends your browser to the authorization server at the start, and calls the API with the access token at the end."
   ],
   "diagram": {
    "nodes": [

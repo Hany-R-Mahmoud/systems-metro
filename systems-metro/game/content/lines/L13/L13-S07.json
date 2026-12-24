@@ -2,11 +2,11 @@
   "id": "L13-S07",
   "card": {
     "points": [
-      "The system must suggest words while people type, and answer each keystroke within a time target.",
-      "Here every keystroke is a request; real apps often wait for a pause in typing and send fewer.",
-      "The index is split by prefix into shards, and each shard must be small enough to fit on one node.",
-      "Every prefix is answered only if each shard has a copy up, so more shards need copies to stay dependable.",
+      "The system must suggest words while people type. Here every keystroke is a request, to be answered within a time target.",
+      "The index is split by prefix into shards that each fit on one node. Every prefix is answered only if each shard has a copy up.",
       "A cache of common prefixes takes load off the index and answers faster, but it costs money.",
+      "Because every shard is needed, more shards need copies to stay dependable.",
+      "Real apps often wait for a pause in typing and send fewer requests.",
       "This simplified model spreads prefixes evenly and ignores that some are typed far more than others."
     ],
     "diagram": {

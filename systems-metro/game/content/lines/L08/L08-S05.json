@@ -4,9 +4,9 @@
   "points": [
    "A replicated log keeps the same list of changes on several nodes, with the leader deciding the order.",
    "When more than half the cluster holds an entry from the leader's own term, that entry is committed, and the client gets its answer.",
-   "The leader says which entry the new ones attach to, the one just before them, by slot and term. A follower without that entry turns them down.",
-   "Each time it is turned down, the leader steps back one entry and asks again, until both logs agree there.",
-   "Past that agreed entry, the follower cuts its log from the first clash onward and copies in the leader's entries."
+   "A follower that lacks the entry just before the new ones turns them down. The leader then steps back one entry at a time until both logs agree.",
+   "Past that agreed entry, the follower cuts its log from the first clash onward and copies in the leader's entries.",
+   "The leader names the entry before the new ones by slot and term."
   ],
   "diagram": {
    "nodes": [
