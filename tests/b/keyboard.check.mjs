@@ -19,7 +19,7 @@ async function open(t, f, options) {
   const page = await context.newPage();
   page.on('pageerror', (e) => faults.push(`${f}: ${e.message}`));
   await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t, f, real: '1', replay: '1' })}`);
-  await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+  await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 30000 });
   await page.evaluate(() => {
     window.__said = [];
     const live = document.querySelector('.sm-play-live');

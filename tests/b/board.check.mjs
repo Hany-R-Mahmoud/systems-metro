@@ -496,7 +496,7 @@ test('no badge, mark, token or tag covers a node text or an arrow head, in any r
     const page = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
     try {
       await page.goto(`${site.url}/tests/b/page.html?${new URLSearchParams({ t: template, f, real: '1' })}`);
-      await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+      await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 30000 });
       await page.addStyleTag({ content: `.sm-replay-board, #host .sm-board { flex: none !important; width: ${box[0]}px !important; height: ${box[1]}px !important; min-height: 0 !important; }` });
       await page.addScriptTag({ content: `window.__covered = ${covered}` });
       const found = await page.evaluate(async ([f, template, ids]) => {

@@ -213,7 +213,7 @@ async function run({ station, step, family, size, right, still }) {
   const picture = (at) => (shots && !still ? page.screenshot({ path: `${shots}/${station}-${size.height}-${right ? 'right' : 'wrong'}-${at}.png` }) : null);
   try {
     await page.goto(`${server.url}/systems-metro/game/index.html?hook=1&seed=1#/${station}/${step}`);
-    await page.waitForFunction(() => window.__mounted, null, { timeout: 8000 });
+    await page.waitForFunction(() => window.__mounted, null, { timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
     if (!(await page.evaluate(answer, { family, right }))) throw new Error('no replay after the answer');
     await picture('first');

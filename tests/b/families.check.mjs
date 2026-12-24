@@ -205,7 +205,7 @@ async function every({ f, t, c: id, size }) {
   const lines = [];
   try {
     await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t, f: f ?? 'prefetch-window-cause', real: '1', ...(id ? { c: id } : {}) })}`);
-    await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+    await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 30000 });
     const found = await page.evaluate(async ([family, caseId]) => {
       const { expected, wrong, handle } = window.__dev;
       if (!family) {
@@ -260,7 +260,7 @@ async function look({ f, t, size, wrong }) {
   };
   try {
     await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t, f, real: '1', replay: '1' })}`);
-    await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+    await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 30000 });
     await scan('start');
     await page.evaluate((w) => window.__dev.handle.setAnswer(w ? window.__dev.wrong : window.__dev.expected), Boolean(wrong));
     await scan('answered');

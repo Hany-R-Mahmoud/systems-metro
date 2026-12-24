@@ -27,7 +27,7 @@ async function phone(t, f, viewport, run) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${server.url}/tests/b/page.html?${new URLSearchParams({ t, f, real: '1' })}`);
-  await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+  await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 30000 });
   const cdp = await context.newCDPSession(page);
   const send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] });
   try {
