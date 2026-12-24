@@ -149,14 +149,30 @@ export function mountPlay(el, { game, content, t, from = null }) {
     ruling = mountRuling(side, args);
     side.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
     reach();
-    // Marked cards (and the right answer) left under the sheet are brought up, from the replay's end line so
-    // no row is cut in half; two frames, so the template's own scroll has run.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const marked = board.querySelector('.sm-mark-trays');
-      if (!marked || marked.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom) return;
-      (board.querySelector('.sm-play-after') ?? marked).scrollIntoView({ block: 'start' });
-    }));
+    // two frames, so the template's own scroll has run
+    requestAnimationFrame(() => requestAnimationFrame(settle));
   }
+
+  // Marked cards (and the right answer) left under the sheet are brought up, from the replay's end line so no
+  // row is cut in half. `place` rests at the top: the template would scroll the ask and the right answers away.
+  function settle() {
+    if (!board.querySelector('.sm-place, .sm-mark-trays') || board.querySelector('.is-replay')) return;
+    board.scrollTop = 0;
+    const marked = board.querySelector('.sm-mark-trays');
+    // 2px of the tray's own padding under the sheet is not worth a scroll that cuts the ask.
+    if (!marked || marked.getBoundingClientRect().bottom <= board.getBoundingClientRect().bottom + 2) return;
+    (board.querySelector('.sm-play-after') ?? marked).scrollIntoView({ block: 'start' });
+  }
+
+  // A turned phone keeps the old scroll; width only, as a phone's address bar changes the height while scrolling.
+  let width = innerWidth;
+  function turned() {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    if (!root.classList.contains('is-ruled')) return;
+    requestAnimationFrame(() => requestAnimationFrame(settle));
+  }
+  addEventListener('resize', turned);
 
   // The ruling sheet, or a tall question, can leave part of the board below: cue it, and let keys scroll it.
   function reach() {
@@ -198,6 +214,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
       handle?.destroy();
       ruling?.destroy();
       observer?.disconnect();
+      removeEventListener('resize', turned);
       root.remove();
     },
   };
