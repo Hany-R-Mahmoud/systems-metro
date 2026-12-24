@@ -176,7 +176,7 @@ export function mountPlay(el, { game, content, t, from = null }) {
     const strip = board.querySelector('.sm-play-strip')?.getBoundingClientRect();
     const view = board.getBoundingClientRect();
     const up = strip ? view.top - strip.top : 0;
-    if (up > 0 && strip.bottom > view.top && marked.getBoundingClientRect().bottom + up <= view.bottom) board.scrollTop -= up;
+    if (up > 0 && strip.bottom > view.top && marked.getBoundingClientRect().bottom + up <= view.bottom + 2) board.scrollTop -= up;
   }
 
   // A turned phone keeps the old scroll; width only, as a phone's address bar changes the height while scrolling.
