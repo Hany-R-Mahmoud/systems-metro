@@ -28,6 +28,7 @@
     "label": "Calls waited for",
     "piece": "service",
     "kind": "count",
+    "setting": true,
     "min": 1,
     "max": 5,
     "step": 1,
