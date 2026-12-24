@@ -122,7 +122,7 @@
 .sm-ui-play-board:focus-visible { outline: var(--stroke) solid var(--ink); outline-offset: calc(-1 * var(--stroke)); }
 /* under the sheet, the spent pieces give their room to the board and its marks */
 @media (max-width: 899px) {
-  .sm-ui-play.is-ruled :is(.sm-order-tray, .sm-play-tray:has(> .sm-mark-sources)) { display: none; }
+  .sm-ui-play.is-ruled :is(.sm-order-tray, .sm-play-tray:has(> .sm-mark-sources), .sm-dial-row) { display: none; }
 }
 
 @media (min-width: 900px) {
@@ -212,6 +212,11 @@
   .sm-ui-play-side { max-height: 56%; }
   /* A wrong mark: the right answer row has to stay in view above the sheet. */
   .sm-ui-play.is-ruled:has(.sm-mark-answer) .sm-ui-play-side { max-height: 50%; }
+}
+/* a failed build can name four checks: taller phones give them room, or the last ones start out of sight */
+@media (max-width: 899px) and (min-height: 701px) {
+  .sm-ui-play[data-template="build"]:has(.sm-ruling-notes > :nth-child(3)) .sm-ui-play-side { max-height: 48%; }
+  .sm-ui-play[data-template="build"]:has(.sm-ruling-notes > :nth-child(3)) .sm-ruling-head .sm-pic { display: none; }
 }
 /* short and turned phones: no picture, so the ruling's sentences show unscrolled, and flat trays */
 @media (max-width: 799px) and (max-height: 700px), (max-height: 500px) {
