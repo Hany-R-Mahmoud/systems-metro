@@ -75,3 +75,31 @@ export const replay = () => [{ ${withField ? "holds: ['A'], " : 'board: {}, '}no
     }
   }
 });
+
+test('total: a whole number that holds the key, with two trays or more', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sm-view-total-'));
+  try {
+    const items = ['a', 'b', 'c'].map((id) => ({ id, label: id }));
+    const trays = [{ label: 'First' }, { label: 'Second' }];
+    await writeFile(join(dir, 'cases.json'), JSON.stringify({ cases: [{ id: 'x', limits: { saves: 2 } }] }));
+    await writeFile(join(dir, 'solve.js'), "export const solve = () => ({ answer: { parts: [['a'], ['b']] } });\n");
+    for (const [total, parts, problem] of [
+      [2, trays],
+      ['$.limits.saves', trays],
+      [1, trays, /x: expect has 2 marks in all, total is 1/],
+      [0, trays, /total must be a whole number of 1 or more/],
+      [2.5, trays, /total must be a whole number of 1 or more/],
+      ['2', trays, /total must be a whole number of 1 or more/],
+      [2, [trays[0]], /total is for two trays or more; use max for one/],
+      [2, undefined, /total is for two trays or more; use max for one/],
+    ]) {
+      const view = { ask: 'Mark.', items, total, ...(parts ? { parts } : {}) };
+      await writeFile(join(dir, 'family.json'), JSON.stringify({ family: 'made', template: 'mark', view }));
+      const problems = (await checkView(dir)).join('\n');
+      if (problem) assert.match(problems, problem, `${total}`);
+      else assert.equal(problems, '', `${total}`);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

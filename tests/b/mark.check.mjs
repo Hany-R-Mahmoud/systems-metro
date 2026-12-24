@@ -476,3 +476,176 @@ for (const size of Object.keys(SIZES)) {
     } finally { await dev.close(); }
   });
 }
+
+// ---- `total`: one limit for all trays
+
+// page.html mounts a family as written: mount again with a view and case the test hands in
+const mountView = (page, family, view, c) => page.evaluate(async (a) => {
+  const src = '/systems-metro/game/src/play';
+  const [{ mount }, { judge }] = await Promise.all([import(`${src}/mark/index.js`), import(`${src}/answer.js`)]);
+  const module = a.family === 'made' ? null : await import(`/content/families/${a.family}/solve.js`);
+  const dev = window.__dev;
+  dev.handle.destroy();
+  dev.submits = [];
+  dev.verdict = null;
+  dev.handle = mount(document.getElementById('host'), {
+    family: { family: a.family, template: 'mark', view: a.view },
+    view: a.view,
+    case: a.c,
+    onSubmit(answer) {
+      dev.submits.push(answer);
+      if (module) dev.verdict = judge({ family: { family: a.family, template: 'mark', view: a.view }, module, case: a.c, answer });
+    },
+  });
+}, { family, view, c });
+
+const shared = (more = {}) => ({
+  ask: 'Mark at most two.',
+  items: ['a', 'b', 'c', 'd'].map((id) => ({ id, label: id.toUpperCase() })),
+  total: '$.limits.saves',
+  parts: [{ label: 'First' }, { label: 'Second' }],
+  ...more,
+});
+const TWO = { id: 'made-1', limits: { saves: 2 } };
+
+const centre = async (page, selector) => {
+  const box = await page.locator(selector).boundingBox();
+  return [box.x + box.width / 2, box.y + box.height / 2];
+};
+const dragTo = async (page, from, to) => {
+  await page.locator(to).scrollIntoViewIfNeeded();
+  const a = await centre(page, from);
+  const b = await centre(page, to);
+  await page.mouse.move(...a);
+  await page.mouse.down();
+  await page.mouse.move(...b, { steps: 5 });
+  await page.mouse.up();
+};
+
+const counts = (page) => page.locator('#host .sm-mark-count').allTextContents();
+const free = (page) => page.locator('#host .sm-mark-tray').evaluateAll((els) => els.map((el) => el.querySelectorAll('.sm-mark-slot:not(.is-spare)').length));
+const lists = async (page) => (await getAnswer(page)).parts;
+const said = (page, words) => page.waitForFunction((w) => [...document.querySelectorAll('#host [aria-live]')].some((el) => el.textContent.includes(w)), words, { timeout: 2000 });
+const bin = (p) => `#host .sm-mark-tray:nth-child(${p + 1})`;
+
+for (const size of Object.keys(SIZES)) {
+  test(`total: one limit for all trays by tap, drag and keyboard, ${size}`, async () => {
+    const dev = await openDev({ t: 'mark', f: 'lru-evict', size });
+    const { page } = dev;
+    const full = async (p, where) => {
+      assert.deepEqual(await counts(page), ['2 of 2 in all', '2 of 2 in all'], where);
+      assert.deepEqual(await free(page), [0, 0], where);
+      await said(page, `${p} is full.`);
+    };
+    const toCard = async (id) => {
+      await page.focus('#host [data-src][tabindex="0"]');
+      await page.keyboard.press('Home');
+      for (let i = 0; i < 'abcd'.indexOf(id); i += 1) await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('Enter');
+    };
+    try {
+      // tap
+      await mountView(page, 'made', shared(), TWO);
+      assert.deepEqual(await counts(page), ['0 of 2 in all', '0 of 2 in all']);
+      assert.deepEqual(await free(page), [2, 2]);
+      await page.click(src('a'));
+      assert.deepEqual(await counts(page), ['1 of 2 in all', '1 of 2 in all']);
+      assert.deepEqual(await free(page), [1, 1]);
+      await page.click(head(1));
+      await page.click(src('b'));
+      await page.click(src('c'));
+      assert.deepEqual(await lists(page), [['a'], ['b']], 'a tray with one card refuses, it does not swap');
+      await full('Second', 'tap');
+      assert.equal(await page.locator(`${bin(1)}.is-refused`).count(), 1);
+      await clean(page, 'full', true);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/total-full-${size}.png` });
+      await page.click('[data-in="0:0"]');
+      assert.deepEqual(await counts(page), ['1 of 2 in all', '1 of 2 in all']);
+      assert.deepEqual(await free(page), [1, 1], 'taking one out frees both');
+      await page.click(src('c'));
+      assert.deepEqual(await lists(page), [[], ['b', 'c']]);
+      await page.click(head(0));
+      assert.equal(await page.locator(`${bin(0)} .sm-mark-empty`).textContent(), 'Nothing here', 'no offer to put a card in a full tray');
+
+      // drag
+      await mountView(page, 'made', shared(), TWO);
+      await dragTo(page, src('a'), bin(0));
+      await dragTo(page, src('b'), bin(1));
+      await dragTo(page, src('c'), bin(1));
+      assert.deepEqual(await lists(page), [['a'], ['b']]);
+      await full('Second', 'drag');
+      await dragTo(page, '[data-in="0:0"]', bin(1));
+      assert.deepEqual(await lists(page), [[], ['b', 'a']], 'a move at the limit works');
+      await dragTo(page, '[data-in="1:1"]', '.sm-mark-sources');
+      assert.deepEqual(await counts(page), ['1 of 2 in all', '1 of 2 in all']);
+
+      // keyboard
+      await mountView(page, 'made', shared(), TWO);
+      await toCard('a');
+      await page.focus(head(1));
+      await page.keyboard.press('Enter');
+      await toCard('b');
+      await toCard('c');
+      assert.deepEqual(await lists(page), [['a'], ['b']]);
+      await full('Second', 'keyboard');
+      await page.focus('[data-in="0:0"]');
+      await page.keyboard.press('Enter');
+      assert.deepEqual(await free(page), [1, 1]);
+      await toCard('c');
+      assert.deepEqual(await lists(page), [[], ['b', 'c']]);
+
+      // a part's own max still counts, and the tighter limit wins
+      await mountView(page, 'made', shared({ parts: [{ label: 'First', max: 1 }, { label: 'Second', max: 3 }] }), TWO);
+      assert.deepEqual(await counts(page), ['0 of 1', '0 of 2 in all']);
+      assert.deepEqual(await free(page), [1, 2]);
+      await page.click(src('a'));
+      await page.click(src('b'));
+      assert.deepEqual(await lists(page), [['b'], []], 'max 1 moves the mark');
+      await page.click(head(1));
+      await page.click(src('c'));
+      await page.click(src('d'));
+      assert.deepEqual(await lists(page), [['b'], ['c']]);
+      await said(page, 'Second is full.');
+
+      // one mark in all: it swaps in its own tray and the other tray refuses
+      await mountView(page, 'made', shared(), { id: 'made-2', limits: { saves: 1 } });
+      await page.click(src('a'));
+      await page.click(src('b'));
+      assert.deepEqual(await lists(page), [['b'], []]);
+      await page.click(head(1));
+      await page.click(src('c'));
+      assert.deepEqual(await lists(page), [['b'], []]);
+      await said(page, 'Second is full.');
+      await dragTo(page, '[data-in="0:0"]', bin(1));
+      assert.deepEqual(await lists(page), [[], ['b']]);
+      assert.deepEqual(dev.errors, []);
+    } finally { await dev.close(); }
+  });
+
+  test(`total on offset-resume-cause, ${size}`, async () => {
+    const dev = await openDev({ t: 'mark', f: 'lru-evict', size });
+    const { page } = dev;
+    const file = read('../../content/families/offset-resume-cause/family.json');
+    const c = read('../../content/families/offset-resume-cause/cases.json').cases[0];
+    const view = { ...file.view, total: '$.limits.saves', parts: file.view.parts.map(({ label }) => ({ label })) };
+    const { accepts } = await import('../../content/families/offset-resume-cause/solve.js');
+    const right = accepts(c).find((a) => a.parts[1].length === 2);
+    try {
+      await mountView(page, 'offset-resume-cause', view, c);
+      assert.deepEqual(await counts(page), ['0 of 2 in all', '0 of 2 in all']);
+      await clean(page, 'start', true);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/offset-start-${size}.png` });
+      await page.click(head(1));
+      for (const id of right.parts[1]) await page.click(src(id));
+      assert.deepEqual(await counts(page), ['2 of 2 in all', '2 of 2 in all']);
+      await page.click(head(0));
+      await page.click(src(c.records.map((r) => `r${r.n}`).find((id) => !right.parts[1].includes(id))));
+      assert.deepEqual(await lists(page), right.parts, 'the third commit is refused');
+      await clean(page, 'full', true);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/offset-full-${size}.png` });
+      await page.click('.sm-play-run');
+      assert.equal((await readResult(page)).correct, true);
+      assert.deepEqual(dev.errors, []);
+    } finally { await dev.close(); }
+  });
+}
