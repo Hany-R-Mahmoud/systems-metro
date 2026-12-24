@@ -40,3 +40,15 @@
   .sm-play.sm-place:not(.is-replay) > .sm-play-work { min-height: 300px; }
   .sm-play.sm-place:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }
 }
+
+/* after the ruling, under the shell's sheet (its host is .sm-ui-play) */
+@media (max-width: 899px) {
+  /* the spent tray gives its room to the board and its marks; the question is spent too, so the whole list shows */
+  .sm-ui-play.is-ruled .sm-place .sm-play-tray,
+  .sm-ui-play.is-ruled .sm-place > .sm-play-head { display: none; }
+  /* row 2 is the template grid's stretching row: without it the board drops into the head's row */
+  .sm-ui-play.is-ruled .sm-play.sm-place > .sm-play-work { grid-row: 2; min-height: 240px; }
+  .sm-ui-play.is-ruled .sm-play.sm-place > .sm-place-key { grid-row: 3; }
+  /* the template sizes each listed piece like its platform, inline */
+  .sm-ui-play.is-ruled .sm-place-key .sm-place-hint { flex-direction: row; gap: 6px; min-width: 0 !important; min-height: 0 !important; max-width: none; padding: 3px 24px 3px 8px; }
+}

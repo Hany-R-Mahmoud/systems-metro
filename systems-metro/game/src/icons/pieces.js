@@ -45,9 +45,11 @@ const ART = {
     accent('M5 43.5V16L16 5h16l11 11v27.5h-9V20l-5-5H19l-5 5v23.5Z'),
     line('M17 32h13M25 26l6 6-6 6'),
   ],
+  // a block seen from a corner: no triangle, which reads as "play"
   service: [
     body('M24 4.5L41 14v20l-17 9.5L7 34V14Z'),
-    accent('M18 15l16 9-16 9Z'),
+    accent('M7 14l17-9.5L41 14l-17 9.5Z'),
+    line('M24 23.5v20'),
   ],
   cache: [
     accent('M24 4.5L12 22h9l-3 11 18-19h-10l4-9.5Z'),
