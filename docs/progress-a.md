@@ -5,11 +5,12 @@
 - [x] A0 early scaffold (`ga init --adopt`), skeleton, colour tokens
 - [x] A0 plan, red-team
 - [x] OWNER GATE concept
-- [ ] OWNER GATE style
-- [ ] OWNER GATE greybox
-- [ ] A1 metro map, station states, line complete
-- [ ] A2 station card, station flow, rulings, retry
-- [ ] A3 save, transfer code, manifest, service worker, update notice, Credits
+- [x] OWNER GATE style
+- [x] OWNER GATE greybox
+- [x] A1 metro map, station states, line complete
+- [x] A2 station card, station flow, rulings, retry
+- [x] A3 save, transfer code, manifest, service worker, update notice, Credits
+- [ ] OWNER GATE feedback
 
 ## Phase notes
 - 2026-12-23: read the brief, spec, contract and amendment 1.
@@ -40,14 +41,17 @@ None open. Items 1 to 3 are in contract amendment 3, items 4 to 6 in amendment 4
 |---|---|---|---|
 | D-1 (closed 2026-12-23) | 19 owner images missing | All 19 arrived in `main` 9307bf3 | Done |
 | D-1, batch 2 (closed 2026-12-23) | 154 images of amendment 5 | All 154 arrived in `main` 7bd69bc; 171 pictures in `art/index.json` | Done |
+| D-1, batch 3 | Pictures for the six stations of amendment 12 | No `station-L01-S10`, `L02-S10`, `L08-S10`, `L10-S09`, `L11-S10`, `L12-S09` in `assets/owner/` | Six pictures from the owner |
 
 ## Prompt findings
+5. D3 and U4 end every line with Build Under Load; C3 and `data/curriculum.json` do so on 7 of 13 lines. Settled by the owner, amendment 12.
 1. `data/knowledge-rules.json` uses rule kinds `procedure`, `formula` and `model`; the Game-Anything schema allows only `skill` and `fact`. `design/knowledge.json` uses `skill`.
 2. The model source has a relative `url`; the schema wants `https` or `file`. `requirements.json` points at `design/model.md`, a copy of contract section 6.
 3. Contract section 4 says a template returns one list or map; the gold keys hold several fields (for example `lru-evict`: hits, misses, evicted, leastToMostRecent). An amendment is asked for: `target(c)` and `judge(c, answer)` in `solve.js`.
 4. `generate(seed)` can't be told which `tag` a step asks for. Same amendment: an optional second argument.
 
 ## Next
+- Waiting on owner: feedback gate, opened 2026-12-24 on `frozen-2` (`a227868`). The one look found nothing that stops play (`docs/worker-notes/a-last-look.md`). For the report: `docs/report-a.md`. Record the owner's exact words and four grades in `requirements.json`, then one fix round and one retest.
 - 2026-12-24, state: a-turned (ruling on a turned phone, all journeys) and a-rules (rule check on `main` 73ee29e) are merged, both pass. `restart`, `feel`, `readability`, `launch` pass here; five more limits accepted by the dispatcher, still open to the owner (`docs/verify-limits.md`). a-big is merged (large monitors pass). a-long is done: a failed build's four reasons, a wrong dial's right number and the replay's last button fixed on phones; journeys 11 of 11 before the button's one-line fix. Second `MERGE READY` sent; next is the freeze. When the dispatcher says frozen: `docs/briefs/a-final-run.md`.
 - 2026-12-24, step 8 on `frozen-1` (digest 136f9aad…), results in `../a-shell-core/systems-metro/qa/`: `blind` PASS, `firstlook` FAIL (2 of 5 answers, word match), `review` FAIL (R3 only; 16 built, 7 not assessed), `art-review` FAIL (mean 1.9 of 5). All four reviewers are agents. Findings sent to the dispatcher; no game file changes before their go.
 - Fix round proposed, eight groups: phone ruling height, phone `sort` tray and "More below", tall empty `mark` tray on a phone, `trace` tap on an unlinked box, labels of three parallel arrows, uneven card text size, L01-S01's cache rule behind "More", K10's sentence on L13-S01. For the owner: R3 (six lines don't end with Build Under Load), the title's word "systems", the pictures.
