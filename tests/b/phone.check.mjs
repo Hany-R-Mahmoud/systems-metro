@@ -135,6 +135,18 @@ function measures() {
     }
     return window.seen(el, part);
   };
+  window.over = () => {
+    const boxes = (selector) => [...document.querySelectorAll(selector)].map((el) => [el, el.getBoundingClientRect()]).filter(([el, r]) => r.width && r.height && getComputedStyle(el).visibility !== 'hidden');
+    const words = boxes('.sm-replay :is(.sm-replay-note, .sm-replay-count, .sm-replay-button)');
+    const picture = boxes('.sm-play-strip.is-replayed, .sm-replay-asked, .sm-replay :is(.sm-replay-shelfbox, .sm-replay-out, .sm-replay-scroll, .sm-board, .sm-board-node, .sm-board-badge)');
+    const out = [];
+    for (const [a, p] of picture) {
+      for (const [b, q] of words) {
+        if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 2) out.push(`${name(a)}: covered by ${name(b)}`);
+      }
+    }
+    return out;
+  };
   window.sig = () => (document.querySelector('.sm-ui-play:not([data-old]) :is(.sm-play, .bul-root)')?.innerHTML ?? '').replace(/ data-(seen|tapped)=""/g, '');
 }
 
@@ -236,7 +248,7 @@ async function taps(page, key) {
 }
 
 const PIECES = '.sm-play-work .sm-play-source:not([aria-disabled="true"]), .sm-play-tray .sm-play-source:not([aria-disabled="true"])';
-const CONTROLS = '.sm-dial-step:not([aria-disabled="true"]), .sm-dial-slider, .sm-dial-digit, .sm-play-flag, .bul-step:not([disabled]):not([aria-disabled="true"]), .bul-root [data-ga-action^="node:"]';
+const CONTROLS = '.sm-dial-step, .sm-dial-slider, .sm-dial-digit, .sm-play-flag, .bul-step, .bul-root [data-ga-action^="node:"]';
 
 async function turnedStep(page, key, step, size) {
   const shot = async (name) => {
@@ -264,12 +276,14 @@ async function turnedStep(page, key, step, size) {
     await frames(page);
     return true;
   };
-  const changes = async (loc, what, part, at) => {
+  const changes = async (loc, what, part, at, other) => {
     const fault = await loc.evaluate((el, p) => window.bring(el, p), Boolean(part));
     if (fault) { note(key, `${what} ${fault}`); return false; }
     await frames(page);
     const before = await page.evaluate(() => window.sig());
     if (!await press(loc, what, part, at)) return false;
+    // a slider may already stand where the finger lands: then another spot has to move it
+    if (other !== undefined && await page.evaluate(() => window.sig()) === before) await press(loc, what, part, other);
     if (await page.evaluate(() => window.sig()) === before) note(key, `${what} ${await loc.evaluate((el) => (el.getAttribute('aria-label') || el.textContent || el.className).toString().trim().slice(0, 30))}: a tap does nothing`);
     return true;
   };
@@ -304,22 +318,67 @@ async function turnedStep(page, key, step, size) {
   const controls = await all(CONTROLS).count();
   for (let i = 0; i < controls; i += 1) {
     const control = all(CONTROLS).nth(i);
-    if (!await control.count() || !await control.evaluate((el) => el.getBoundingClientRect().height)) continue;
+    if (!await control.count() || !await control.evaluate((el) => el.getBoundingClientRect().height && !el.disabled && el.getAttribute('aria-disabled') !== 'true')) continue;
     const [digit, slider] = await control.evaluate((el) => [el.matches('.sm-dial-digit, .bul-root [data-ga-action^="node:"]'), el.matches('.sm-dial-slider')]);
     if (digit) await press(control, 'control');
-    else await changes(control, 'control', false, slider ? 0.85 : 0.5);
+    else await changes(control, 'control', false, slider ? 0.85 : 0.5, slider ? 0.15 : undefined);
   }
   if (step.template === 'build') {
     await press(all('.bul-run'), 'Run');
     return;
   }
 
-  // an answer by taps, Undo on the way, then Run
-  await reopen();
   const run = all('.sm-play-run').first();
   const off = () => run.evaluate((el) => el.getAttribute('aria-disabled') === 'true');
-  let undone = false;
-  const answer = async () => {
+  const act = (id) => all(`[data-ga-action="${id}"]`).first();
+  const give = async (id, to) => {
+    await press(act(id), id);
+    if (to && await picked()) await press(act(to), to, true);
+  };
+  /** the right answer from the family's solve.js, as the taps a player would make */
+  const moves = async () => {
+    const key = await page.evaluate(async (family) => {
+      const dir = `/systems-metro/game/content/families/${family}`;
+      const [solver, meta, { judge, plain }] = await Promise.all([
+        import(`${dir}/solve.js`), fetch(`${dir}/family.json`).then((r) => r.json()), import('/systems-metro/game/src/play/answer.js'),
+      ]);
+      const c = window.__sm.state.case;
+      return plain(solver.accepts?.(c)?.[0] ?? judge({ family: meta, module: solver, case: c, answer: null }).expected);
+    }, step.family);
+    const out = [];
+    const { template } = step;
+    if (['trace', 'mark', 'order'].includes(template)) {
+      for (const [p, list] of (key.parts ?? [key]).entries()) {
+        for (const [i, id] of (template === 'trace' ? list.slice(1) : list).entries()) {
+          out.push(async () => {
+            if (p && !i) await press(act(`part:${p}`), `part ${p + 1}`);
+            if (template === 'trace') await press(act(`node:${id}`), `node ${id}`, true);
+            else await give(`item:${id}`, `place:${template === 'mark' ? p : i}`);
+          });
+        }
+      }
+    } else if (template === 'sort') {
+      for (const [item, bin] of Object.entries(key)) out.push(() => give(`item:${item}`, `place:${bin}`));
+    } else if (template === 'place') {
+      for (const [slot, tile] of Object.entries(key)) out.push(() => give(`item:${tile}`, `node:${slot}`));
+    } else if (template === 'connect') {
+      for (const [from, to] of key) out.push(async () => { await press(act(`node:${from}`), `node ${from}`, true); await press(act(`node:${to}`), `node ${to}`, true); });
+    } else if (template === 'dial') {
+      for (const [id, want] of Object.entries(key)) {
+        out.push(async () => {
+          for (let k = 0; k < 40; k += 1) {
+            const now = Number(await act(`set:${id}`).inputValue());
+            if (now === want || !await press(act(`${now < want ? 'plus' : 'minus'}:${id}`), id)) break;
+          }
+        });
+      }
+    }
+    for (const [id, on] of Object.entries(key.flags ?? {})) if (on) out.push(() => press(act(`flag:${id}`), `flag ${id}`));
+    return out;
+  };
+
+  /** cards and places in turn until Run lights: the answer this gives is mostly a wrong one */
+  const blind = async () => {
     for (let k = 0; k < 40 && await off(); k += 1) {
       if (await picked()) {
         const targets = all('.sm-play-target:not(.sm-play-picked):not(.sm-play-tray):not(.sm-play-tray *)');
@@ -333,23 +392,19 @@ async function turnedStep(page, key, step, size) {
         if (!m) break;
         await press(list.nth(k % m), 'card');
       }
-      const undo = all('.sm-play-undo:not([hidden])');
-      if (!undone && !await picked() && await undo.count() && await undo.first().evaluate((el) => getComputedStyle(el).visibility !== 'hidden')) {
-        undone = true;
-        await changes(undo.first(), 'Undo');
-      }
     }
   };
-  await answer();
-  if (await off()) { note(key, 'Run stays off: no answer by taps'); return; }
-  await shot('answered');
-  if (!await press(run, 'Run')) return;
 
   const ruled = () => page.waitForSelector('.sm-ui-play.is-ruled:not([data-old])', { timeout: 8000 }).then(() => true, () => false);
   const buttons = (action) => all(`.sm-replay [data-ga-action="${action}"]`);
   /** walks a replay picture by picture to its closing button */
   const walk = async (when, close) => {
     for (let i = 0; i < 16; i += 1) {
+      // a push holds the full shelf before the picture is up, and only then does the last one rename its button
+      if (await page.locator('.sm-replay-shelf.is-full').count()) {
+        await page.waitForSelector('.sm-replay-shelf.is-full', { state: 'detached' });
+        await page.waitForTimeout(400);
+      }
       await page.waitForTimeout(450); // the picture is up, and a second press is not a double one
       for (const part of await page.locator('.sm-replay :is(.sm-replay-shelfbox, .sm-replay-board, .sm-replay-out, .sm-replay-note)').all()) {
         if (!await part.evaluate((el) => el.getBoundingClientRect().height)) continue;
@@ -357,6 +412,8 @@ async function turnedStep(page, key, step, size) {
         if (fault) note(key, `${when} picture ${fault}`);
       }
       if (i === 1) await shot(`replay-${when}`);
+      // as the picture stands, before any scrolling of ours: nothing lies on the sentence or a button
+      for (const fault of await page.evaluate(() => window.over())) note(key, `${when} ${fault}`);
       if (await buttons(close).count()) return press(buttons(close), `${when} ${close}`);
       for (const action of ['skip', 'step']) {
         const fault = await buttons(action).evaluate((el) => window.bring(el));
@@ -368,35 +425,61 @@ async function turnedStep(page, key, step, size) {
     return false;
   };
   const replaying = () => page.locator('.sm-replay').count();
-  if (step.replay) {
-    if (!await replaying()) note(key, 'no replay after Run');
-    else await walk('before', 'next');
-  }
-  if (!await ruled()) { note(key, 'Run gives no ruling'); return; }
-  await page.waitForTimeout(400);
-  await shot('ruled');
-  if (step.replay) {
-    const again = all('[data-ga-action="replay"]');
-    if (await press(again, 'See it again')) {
-      if (!await replaying()) note(key, 'See it again does nothing');
-      else await walk('after', 'back');
-      // and Skip really skips
-      if (await press(again, 'See it again') && await replaying()) {
-        await press(buttons('skip'), 'after skip');
-        if (await replaying()) note(key, 'Skip does nothing');
+
+  /** Run, both showings of the replay, the right answer, Retry */
+  const after = async (way) => {
+    await shot(`answered-${way}`);
+    if (!await press(run, 'Run')) return;
+    if (step.replay) {
+      if (!await replaying()) note(key, 'no replay after Run');
+      else await walk('before', 'next');
+    }
+    if (!await ruled()) { note(key, 'Run gives no ruling'); return; }
+    await page.waitForTimeout(400);
+    await shot(`ruled-${way}`);
+    if (step.replay) {
+      const again = all('[data-ga-action="replay"]');
+      if (await press(again, 'See it again')) {
+        if (!await replaying()) note(key, 'See it again does nothing');
+        else await walk('after', 'back');
+        // and Skip really skips
+        if (await press(again, 'See it again') && await replaying()) {
+          await press(buttons('skip'), 'after skip');
+          if (await replaying()) note(key, 'Skip does nothing');
+        }
       }
     }
+    // the right answer can be read
+    const right = all('.sm-order-chip, .sm-mark-key, .sm-place-key > *, .sm-trace-stop, .sm-dial-answer:not(:empty), .sm-sort-item, .sm-connect .sm-board-node');
+    for (const el of await right.all()) {
+      if (!await el.evaluate((x) => x.getBoundingClientRect().height)) continue;
+      const fault = await el.evaluate((x) => window.bring(x));
+      if (fault) { note(key, `after Run ${fault}`); break; }
+    }
+    const retry = all('[data-ga-action="retry"]');
+    if (await retry.count() && await press(retry, 'Retry') && await page.locator('.sm-ui-play.is-ruled:not([data-old])').count()) {
+      note(key, 'Retry does nothing');
+    }
+  };
+
+  // the right answer by taps, Undo on the way, then Run: every step reaches the ruling
+  await reopen();
+  const steps = await moves();
+  await steps[0]?.();
+  const undo = all('.sm-play-undo:not([hidden])');
+  if (await undo.count() && await undo.first().evaluate((el) => getComputedStyle(el).visibility !== 'hidden')) {
+    await changes(undo.first(), 'Undo');
+    await steps[0]?.();
   }
-  // the right answer can be read
-  const right = all('.sm-order-chip, .sm-mark-key, .sm-place-key > *, .sm-trace-stop, .sm-dial-answer:not(:empty), .sm-sort-item, .sm-connect .sm-board-node');
-  for (const el of await right.all()) {
-    if (!await el.evaluate((x) => x.getBoundingClientRect().height)) continue;
-    const fault = await el.evaluate((x) => window.bring(x));
-    if (fault) { note(key, `after Run ${fault}`); break; }
-  }
-  if (await press(all('[data-ga-action="retry"]'), 'Retry') && await page.locator('.sm-ui-play.is-ruled:not([data-old])').count()) {
-    note(key, 'Retry does nothing');
-  }
+  for (const move of steps.slice(1)) await move();
+  if (await off()) note(key, 'Run stays off: the right answer by taps does not light it');
+  else await after('right');
+
+  // a wrong answer, where taps give one: the wrong ruling, its replay and Retry
+  await reopen();
+  await (await moves())[0]?.();
+  await blind();
+  if (!await off()) await after('wrong');
 }
 
 const server = await startServer();
