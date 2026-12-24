@@ -7,6 +7,8 @@ The build is complete as built. Testing by the owner is a later cycle of its own
 ## What was built
 A browser game that teaches system design on a metro map: 13 lines, 120 stations, each a card, a board to try, a ruling with its source, and Retry. Static files, no database, no sign-in, works offline, progress kept on the device with a transfer code. Every line ends with a Build Under Load station. Nothing was published: local commits only.
 
+`vercel.json` at the root allows Git deployments from `main` only and serves `systems-metro/game`. No deploy was tried; before the first one, turn the install step off, because `package.json` points at a local file that is not in Git.
+
 ## Owner decisions that shaped the end
 | Date | The owner's words | What followed |
 |---|---|---|
