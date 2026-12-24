@@ -10,8 +10,9 @@ load = lambda path: json.loads(path.read_text(encoding="utf-8"))
 
 wanted = [s["id"] for line in load(ROOT / "data/curriculum.json")["lines"]
           for s in line["stations"] if s.get("play") == "rush-hour"]
-rules = {r["id"] for r in load(ROOT / "data/knowledge-rules.json")["rules"]
-         + load(ROOT / "content/knowledge/L13.json")["rules"]}
+# Amendment 12: six more, which data/curriculum.json does not have.
+wanted += ["L01-S10", "L02-S10", "L08-S10", "L10-S09", "L11-S10", "L12-S09"]
+rules = {r["id"] for path in (ROOT / "content/knowledge").glob("*.json") for r in load(path)["rules"]}
 problems = []
 
 
