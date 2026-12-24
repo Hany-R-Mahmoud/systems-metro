@@ -1,0 +1,166 @@
+{
+ "family": "rush-signin",
+ "template": "build",
+ "rules": [
+  "K1134",
+  "K1107",
+  "K1135",
+  "K1319"
+ ],
+ "replay": "A seed changes the sign-in rate, the signed-in users, the server size and cost, the targets and the build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Sign-ins",
+    "path": "$.scenario.loginsPerSecond",
+    "unit": "per s"
+   },
+   {
+    "label": "Signed-in users",
+    "path": "$.scenario.activeUsers",
+    "unit": "users"
+   }
+  ],
+  "parts": [
+   {
+    "id": "servers",
+    "label": "Sign-in servers",
+    "piece": "service",
+    "kind": "count",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "cost": "$.scenario.server.unitCost",
+    "stats": [
+     {
+      "label": "Work time each second",
+      "path": "$.scenario.server.workMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "rounds",
+    "label": "Hash rounds, thousands",
+    "piece": "lock",
+    "kind": "count",
+    "min": 100,
+    "max": 1000,
+    "step": 100,
+    "cost": null,
+    "stats": [
+     {
+      "label": "Time per 100 thousand",
+      "path": "$.scenario.hashMs",
+      "unit": "ms"
+     }
+    ]
+   },
+   {
+    "id": "tokenMinutes",
+    "label": "Token lifetime, minutes",
+    "piece": "clock",
+    "kind": "count",
+    "min": 5,
+    "max": 60,
+    "step": 5,
+    "cost": null,
+    "stats": [
+     {
+      "label": "One renewal takes",
+      "path": "$.scenario.refreshMs",
+      "unit": "ms"
+     }
+    ]
+   }
+  ],
+  "checks": {
+   "work": {
+    "label": "Server work",
+    "unit": "ms",
+    "fail": "Servers fall behind: they have {actual} ms of work time each second and {limit} ms of work arrives."
+   },
+   "guess": {
+    "label": "Hash rounds",
+    "unit": "thousand",
+    "fail": "The hash runs {actual} thousand rounds, under the {limit} thousand this team asks for."
+   },
+   "signIn": {
+    "label": "Sign-in hash time",
+    "unit": "ms",
+    "fail": "Each sign-in spends {actual} ms on the hash, and this team allows {limit} ms."
+   },
+   "stolen": {
+    "label": "Token lifetime",
+    "unit": "min",
+    "fail": "A stolen token can work for up to {actual} minutes, and this team allows {limit}."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Users",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "servers",
+     "piece": "service",
+     "label": "Sign-in servers",
+     "part": "servers",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "hash",
+     "piece": "lock",
+     "label": "Password hash",
+     "part": "rounds",
+     "at": [
+      2,
+      0
+     ]
+    },
+    {
+     "id": "token",
+     "piece": "clock",
+     "label": "Token lifetime",
+     "part": "tokenMinutes",
+     "at": [
+      2,
+      1
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "servers",
+     "label": "sign in"
+    },
+    {
+     "from": "servers",
+     "to": "hash",
+     "label": "check"
+    },
+    {
+     "from": "servers",
+     "to": "token",
+     "label": "issue"
+    }
+   ]
+  }
+ }
+}
