@@ -46,6 +46,10 @@
 | w29 last replay points: same arrangement, `back`, room under the ruling, desktop fit | 1 | 0 |
 | w30 the whole replay picture on small phones, checked in the real shell | 1 | 0 |
 | w31 badges never cover a text or an arrow head | 1 | 0 |
+| w32 `total` in `mark` | 1 | 0 |
+| w33 phone check: pick, target and focus in view; `mark` points | 1 (running) | 0 |
+| w34 board leftovers, label search | 1 (running) | 0 |
+| w35 `dial`, icons, `place` rules | 1 (running) | 0 |
 | w26 links never share a line, badges inside, links can be dropped | 1 | 0 |
 | w28 the ring stays through the ruling, one "more below" sign | 1 | 0 |
 | w20 lead C's template points | 1 | 0 |
@@ -73,6 +77,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 3. Unit checks: settled by contract amendment 2, `/tests/b/`.
 
 ## Next
+- b072da9 is merged into `main` (1ccde89). After-gate list from the dispatcher, in order: `total` as its own MERGE READY (lead D waits), phone check and its fixes, small points, `place` rules, doubled notes once lead D's call-step notes are on `main`. Then full rerun only when the dispatcher says so, MERGE READY and DONE: B. Until then single check files only.
 - w18 to w31 are merged; no worker is running. MERGE READY sent for the greybox gate on 24 December: all 21 check files, the view check, lead C's build check, and a keyboard run of the replay in the real game pass.
 - Known: Escape does nothing in a replay (closed by "Back to the answer", "Next" or "Skip"); a browser without `:has()` cuts up to 150 px of a replay played again at 360x640.
 - After the gate: `replay-shell.check.mjs` at 1280x800 too (it takes the desktop side panel for a bottom sheet; measured by a scratch script for now).

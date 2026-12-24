@@ -204,11 +204,19 @@ A read miss answers `["app", "cache", "app", "store", "app", "cache", "app"]`.
 | `items` | `[{ "id", "label", "piece" }]`, 1 to 12, shown as tiles. Leave out to tap nodes of the `diagram` |
 | `pickable` | node ids that can be tapped, when `items` is left out. Default: all |
 | `max` | most marks. With 1, a new tap moves the mark |
+| `total` | optional, with two trays or more: the most marks in all trays together. A whole number of 1 or more, or a binding such as `"$.limits.saves"` |
 | `parts` | optional `[{ "label", "ordered", "repeat", "max" }]`, each a tray filled from the same `items`. `ordered` keeps and compares the order; `repeat` allows an item twice |
 
 An empty answer is allowed.
 
 A tray with `ordered` and a `max` is drawn as a row of `max` numbered slots. A tray without a `max` always has one open slot at its end, so the number of slots gives nothing away.
+
+With `total`, the trays share one limit. A part's own `max` still works and the tighter limit wins. While the shared limit is the tighter one (or ties), a tray's counter reads "1 of 2 in all", counting all trays, and it shows as many free places as are left in all. At the limit every tray is full. Taking a mark out frees all trays, and a mark can still move to another tray. For one tray, use `max`.
+
+```json
+"total": "$.limits.saves",
+"parts": [{ "label": "Commit before its work" }, { "label": "Commit after its work" }]
+```
 
 Gold example, `lru-evict`, as the approved concept plays it: one row, one question. The answer is `{ "parts": [["B"]] }`.
 

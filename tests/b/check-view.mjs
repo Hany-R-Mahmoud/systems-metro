@@ -13,7 +13,7 @@ const TEMPLATES = {
   place: ['tiles'],
   connect: ['directed', 'max'],
   sort: ['bins', 'items', 'parts'],
-  mark: ['items', 'pickable', 'max', 'parts'],
+  mark: ['items', 'pickable', 'max', 'total', 'parts'],
   dial: ['dials'],
 };
 const COMMON = ['ask', 'facts', 'strips', 'replay', 'diagram', 'flags', 'expect'];
@@ -174,6 +174,10 @@ function problemsFor(family, c, keys) {
       for (const id of bound.pickable ?? []) if (!nodes.includes(id)) say(`pickable names unknown node "${id}"`);
       marks = bound.pickable ?? nodes;
     } else say('mark needs items or a diagram');
+    if (bound.total !== undefined) {
+      if (!(Number.isInteger(bound.total) && bound.total >= 1)) say('total must be a whole number of 1 or more');
+      if ((bound.parts?.length ?? 1) < 2) say('total is for two trays or more; use max for one');
+    }
   }
   if (template === 'trace') {
     for (const part of bound.parts ?? [bound]) {
@@ -209,6 +213,9 @@ function problemsFor(family, c, keys) {
       for (const id of flagIds) if (typeof expected.flags?.[id] !== 'boolean') say(`${name}.flags.${id} must be true or false`);
       for (const id of Object.keys(expected.flags ?? {})) if (!flagIds.includes(id)) say(`${name}.flags names unknown flag "${id}"`);
     }
+
+    const marked = template === 'mark' ? cores.reduce((sum, core) => sum + (core?.length ?? 0), 0) : 0;
+    if (marked > bound.total) say(`${name} has ${marked} marks in all, total is ${bound.total}`);
 
     cores.forEach((core, i) => {
       const part = bound.parts?.[i];
