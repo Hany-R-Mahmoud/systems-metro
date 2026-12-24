@@ -7,6 +7,8 @@ import {
 import { layoutMap } from '../../systems-metro/game/src/world/routes.js';
 
 const { lines } = JSON.parse(readFileSync(new URL('../../data/curriculum.json', import.meta.url), 'utf8'));
+// Amendment 12: one more station at the end of six lines.
+for (const id of ['L01', 'L02', 'L08', 'L10', 'L11', 'L12']) lines.find((l) => l.id === id).stations.push({});
 const drawn = (kind, list = lines) => {
   const layout = layoutMap(kind, list);
   return {
@@ -21,7 +23,7 @@ const drawn = (kind, list = lines) => {
 for (const kind of ['wide', 'tall']) {
   test(`${kind}: straight and 45-degree runs, everything in view`, () => {
     const { layout, placed } = drawn(kind);
-    assert.equal(placed.flatMap((l) => l.stations).length, 114);
+    assert.equal(placed.flatMap((l) => l.stations).length, 120);
     for (const { id, route, stations } of placed) {
       assert.ok(isOctilinear(route.points, route.closed), `${id} angle`);
       for (const p of [...route.points, ...stations]) assert.ok(inside(p, layout.view, 6), `${id} ${p}`);

@@ -22,3 +22,14 @@ test('nextStep and lineDone', () => {
   assert.equal(lineDone(curriculum.lines[0], all, s), true);
   assert.equal(suggestedLine(curriculum, all, s), null);
 });
+
+test('a save from before a line grew: everything done stays done, one station is left', async () => {
+  const { decode, encode } = await import('../../systems-metro/game/src/seq/transfer.js');
+  const grown = { lines: [{ id: 'L01', stations: [...curriculum.lines[0].stations, { id: 'L01-S03' }] }] };
+  const all = { ...stations, 'L01-S02': [{}], 'L01-S03': [{ required: true }] };
+  const { ok, data } = decode(encode({ v: 1, ...save(['L01-S01#0', 'L01-S02#0'], ['L01-S01', 'L01-S02']) }));
+  assert.equal(ok, true);
+  assert.deepEqual(states(grown, all, data), { 'L01-S01': 'done', 'L01-S02': 'done', 'L01-S03': 'new' });
+  assert.equal(lineDone(grown.lines[0], all, data), false);
+  assert.equal(suggestedLine(grown, all, data), 'L01');
+});
