@@ -1,5 +1,6 @@
 {
-  "game.title": "Systems Metro",
+  "title": "Systems Metro",
+  "subtitle": "A metro map of how systems work.",
   "app.failed": "The game couldn't load.",
   "app.failedHint": "Check the connection, then try again.",
   "app.unavailable": "This screen isn't available yet.",
@@ -13,6 +14,7 @@
   "nav.howto": "How to play",
 
   "title.about": "A metro map of how systems work. Read a station, then try it on a board.",
+  "title.goal": "Read a station, then try it on a board.",
   "title.start": "Start",
   "title.count": "{done} of {total} stations done",
   "title.progress": "Progress",
