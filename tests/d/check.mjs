@@ -490,7 +490,7 @@ const coresOf = (bound, a) => (bound.parts !== undefined || bound.flags.length ?
 
 // The mistakes of an answer against one accepted answer.
 function tally(template, bound, answer, accepted) {
-  const t = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, short: 0, long: 0, both: 0, off: 0, out: false };
+  const t = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, short: 0, long: 0, both: 0, off: 0, out: false, tallies: [] };
   t.switches = bound.flags.filter((x) => answer.flags[x.id] !== accepted.flags[x.id]).length;
   const sequence = template === 'order' || template === 'trace';
   coresOf(bound, accepted).forEach((entry, i) => {
@@ -530,6 +530,8 @@ function tally(template, bound, answer, accepted) {
     }
     t.missed += missed;
     t.extra += spare.length;
+    // [times picked, times right] of every card
+    for (const id of new Set(mine.concat(right))) t.tallies.push([mine, right].map((l) => l.reduce((n, x) => n + (x === id), 0)));
     if (sequence) t.loose += Math.max(missed, spare.length);
     else if (ordered && !missed && !spare.length && misplaced) t.moved = true;
   });
@@ -566,7 +568,9 @@ function isTrue(note, template, bound, answer, accepted) {
   const is = (name) => template === name;
   const sequence = is('order') || is('trace');
   const repeat = is('mark') && (bound.parts ?? [bound]).some((p) => p.repeat ?? bound.repeat);
-  const plainMark = (is('mark') && !repeat) || (sequence && !t.wrong);
+  // the count of a card is off when it belongs and was picked, but not as often as it should
+  const uneasy = repeat ? t.tallies.filter(([n, m]) => n > 0 && m > 0 && n !== m) : [];
+  const plainMark = (is('mark') && !uneasy.length) || (sequence && !t.wrong);
   const uneven = t.wrong > 0 && t.loose > 0;
   const cut = t.short > 0 || t.long > 0;
   const counted = (n, total, verb, forms, want = t.wrong) => Number(n) === want && Number(total) === t.total && verb === forms[Number(n) === 1 ? 0 : 1];
@@ -605,9 +609,14 @@ function isTrue(note, template, bound, answer, accepted) {
     [/^You missed (\d+)$/, (n) => plainMark && picked(Number(n), 0)],
     [/^You picked (\d+) that (does|do) not belong$/, (n, v) => plainMark && picked(0, Number(n)) && belong(n, v)],
     [/^You missed ([1-9]\d*) and picked ([1-9]\d*) that (does|do) not belong$/, (m, n, v) => plainMark && picked(Number(m), Number(n)) && belong(n, v)],
-    [/^You picked (\d+) too few$/, (n) => repeat && picked(Number(n), 0)],
-    [/^You picked (\d+) too many$/, (n) => repeat && picked(0, Number(n))],
-    [/^You picked ([1-9]\d*) too few and ([1-9]\d*) too many$/, (m, n) => repeat && picked(Number(m), Number(n))],
+    [/^You (?:missed (\d+)(,?) and )?picked (.+ often(?: enough)?)$/, (n, comma, rest) => {
+      const add = (list) => list.reduce((a, b) => a + b, 0);
+      const cards = (k) => `${k} card${k === 1 ? '' : 's'}`;
+      const [stray, more, less] = [add(t.tallies.filter(([, m]) => !m).map(([k]) => k)), uneasy.filter(([a, m]) => a > m).length, uneasy.filter(([a, m]) => a < m).length];
+      const want = [stray && `${stray} that ${stray === 1 ? 'does' : 'do'} not belong`, more && `${cards(more)} too often`, less && `${cards(less)} not often enough`].filter(Boolean);
+      return uneasy.length > 0 && (n === undefined || (comma === ',') === want.length > 1) && Number(n ?? 0) === add(t.tallies.filter(([k]) => !k).map(([, m]) => m))
+        && rest === want.join(', ').replace(/, ([^,]*)$/, ' and $1');
+    }],
     [/^You missed (\d+) (lines?)$/, (n, w) => is('connect') && picked(Number(n), 0) && lines(n, w)],
     [/^You drew (\d+) (lines?) that (does|do) not belong$/, (n, w, v) => is('connect') && picked(0, Number(n)) && lines(n, w) && belong(n, v)],
     [/^You missed ([1-9]\d*) (lines?) and drew ([1-9]\d*) that (does|do) not belong$/,
