@@ -2,7 +2,7 @@
  "family": "evict-compare",
  "template": "sort",
  "rules": ["K6", "K409", "K410"],
- "replay": "A seed varies the capacity, the order keys arrive and the reads before the new key.",
+ "replay": "A seed varies the order 3 keys arrive and the 2 or 3 reads before the new key, the size of the first try.",
  "levels": "Room for 4, 10 to 12 uses, and all three policies drop different keys.",
  "view": {
   "facts": [

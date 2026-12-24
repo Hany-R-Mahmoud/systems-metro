@@ -2,7 +2,7 @@
  "family": "write-outcome",
  "template": "sort",
  "rules": ["K4", "K405", "K406", "K1", "K2"],
- "replay": "A seed varies the strategy, the keys and 3 to 12 events.",
+ "replay": "A seed varies the strategy, and 5 or 6 events on 3 keys, the size of the first try.",
  "levels": "Write-behind, 4 or 5 keys, 10 to 12 events, a lost write among three outcomes.",
  "view": {
   "facts": [
