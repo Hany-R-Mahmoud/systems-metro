@@ -71,3 +71,33 @@ Same setup: Playwright, port 4315, `?hook=1&seed=7`, emulated touch. Result: fai
 Open: at 360x640 the three dials with "Right:" lines are taller than the board; `settle()` shows the list from its top. Scrolling the board to the third dial was not tried. The greyed-out sliders and their buttons take much of that height. Families with more dials than three were not opened.
 
 Stills: 300 (four sentences, 390x844), 301 (L09-S07, 360x640), 302 (after the turn), 303 (two dials, 360x640), 304 (the three-dial fail). In 301 and 302 the player's number reads 0.0987: the test typed that, because `setDial` in `tests/journeys/player.mjs` counts decimal places from the number it is given (0.987, three places, on a four-place dial). It is not a game fault.
+
+### After 317c377 (spent slider rows hidden) and 08388a6 (replay)
+Result: dials fail, replays fail. Every picture was looked at, on contact sheets.
+
+**Three dials, L10-S02.** Wrong at 360x640, 390x844, 844x390: every right number and own number whole. Right at 360x640: readable, ticked, no overlap, no jump. After Retry the three sliders are back, and plus, minus, a tap and a drag work by touch. L10-S08 and L03-S01 pass with near values at 844x390; L08-S07 (two dials at first) passes at all three sizes.
+
+**L10-S07 right, 360x640.** The ticked number starts 73 px under the board area; a swipe reaches it. `settle()` moves only for "Right:" lines.
+
+**Every family with several dials.** 35 of 35 covered (the 34 listed and `percentile-read`), none left out, at 360x640 and 844x390, three-dial ones also at 390x844; `lease-handover` three dials on a replayed station. Wrong value: the largest a slider takes, one last place off on wheels. `load-estimate` and `queue-backlog` at 844x390 come from the near-value run (the test could not type the largest value there). No overlap anywhere. A swipe reaches every miss below.
+
+| Miss | 360x640 | 844x390 |
+|---|---|---|
+| Cause steps, no "Right:" line by design, so the board stays on the drawing and the numbers set are all below it: `alert-timer-cause` L10-S05, `availability-cause` L09-S07, `backoff-times-cause` L09-S03, `bucket-gate-cause` L02-S08, `least-conn-cause` L03-S03, `pool-size-cause` L09-S05, `quorum-pick-cause` L06-S06, `quorum-size-cause` L08-S06, `shard-place-cause` L06-S04, `weight-share-cause` L03-S02 | 143 to 231 px under | 87 to 182 px under |
+| `lamport-stamp` L08-S02, six dials | 125 px | 75 px |
+| `vector-stamp` L08-S03, six dials | 124 px | 75 px |
+| `fanout-count` L07-S02, five dials | 66 px | 17 px |
+| `load-estimate` L10-S08, three dials, largest values ("Right:" wraps) | 42 px | not measured with largest |
+| `group-share` L07-S05, four dials | 8 px | none |
+
+At 915x412 the slider rows stay (the rule is under 900 px wide); L10-S02 there still shows all numbers.
+
+**Replays.**
+- L07-S06 step 3, 360x640 and 390x844: its one picture is whole, nothing cut. Pass.
+- L04-S05 step 1, 844x390, first play and "See it again": "Taken out / Your call" starts below the board area; a swipe reaches it. Pass.
+- Same, "See it again", last picture: **fail**, the "Back to the answer" button needs 161 px and has 144, so the end of the word is lost (still 306). `src/play/replay.css`, the `[data-ga-action="back"]` no-wrap rule in the turned-phone column.
+- 1280x800 without "Your call", L04-S06 step 2: "Taken out" A and B read clearly, no overlap. L04-S05 step 2 shows "To leave" in its place, also clear.
+
+**Journeys** (after 08388a6): `--size 390` 6 of 6 (the turned phone among them), `--size 1280` 5 of 5.
+
+Stills: 304 now the fixed three-dial screen, 305 a cause-step miss (L09-S07, 360x640), 306 the cut button.

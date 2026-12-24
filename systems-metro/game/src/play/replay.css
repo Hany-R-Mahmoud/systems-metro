@@ -157,6 +157,7 @@
     .sm-play .sm-replay-count { padding: 0; }
     .sm-replay-controls { flex-direction: column; }
     .sm-play .sm-replay-button { flex: none; max-width: none; }
+    .sm-play .sm-replay-button[data-ga-action="back"] { white-space: normal; } /* under the ruling the column is narrower than its words */
     .sm-replay.is-still .sm-replay-stage { max-height: 240px; }
   }
 }
