@@ -4,7 +4,7 @@ const MIN = 56; // narrowest and lowest node
 const MAX_W = 96;
 const MAX_H = 88;
 const STEP = 6; // router grid
-const HANG = 13; // how far a badge under a node reaches below it, and a px to spare
+const HANG = 16; // how far a badge under a node reaches below it, and a px to spare
 const LANE = 5.5; // links running the same way nearer than this lie on each other
 const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
 
@@ -479,7 +479,7 @@ export function freeSpot(points, w, h, width, height, ok, reach) {
 }
 
 // The boxes of the arrow heads board.js draws on a link: at its end, one more behind for one way, one at its start for both ways.
-function headBoxes(points, { both, oneWay }) {
+export function headBoxes(points, { both, oneWay }) {
   const at = (t, sign, back) => {
     const p = along(points, t);
     const [dx, dy] = [p.dx * sign, p.dy * sign];
@@ -620,6 +620,8 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
   const end = (id) => {
     const r = rect(nodes[id], w, h, ringed.includes(id) ? 8 : 1);
     if (!ringed.includes(id) && d.nodes.find((n) => n.id === id).count > 1) { r.x1 += 3; r.y0 -= 3; }
+    // a link from below stops under the badge, so its arrow head shows
+    if (String(badges[id] ?? '')) r.y1 = Math.max(r.y1, nodes[id].y + h / 2 + HANG);
     return r;
   };
 
@@ -659,7 +661,7 @@ export function layout(diagram, { width, height, extra = [], drop = [], orientat
     const out = [rect(c, w, h, ringed.includes(n.id) ? 7 : 1)];
     if (n.count > 1) out.push({ x0: c.x + w / 2 + 2 - 7 * String(n.count).length - 8, y0: c.y - h / 2 - 9, x1: c.x + w / 2 + 12, y1: c.y - h / 2 + 12 });
     const badge = String(badges[n.id] ?? '');
-    if (badge) out.push({ x0: c.x - badge.length * 3.5 - 6, y0: c.y + h / 2 - 4, x1: c.x + badge.length * 3.5 + 6, y1: c.y + h / 2 + 14 });
+    if (badge) out.push({ x0: c.x - badge.length * 3.5 - 6, y0: c.y + h / 2 - 3, x1: c.x + badge.length * 3.5 + 6, y1: c.y + h / 2 + HANG + 1 });
     return out;
   });
   const taken = [];

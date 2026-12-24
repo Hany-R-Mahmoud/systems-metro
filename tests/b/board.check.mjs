@@ -1,12 +1,13 @@
 // Mount checks for the board. SHOTS=<dir outside the repo> also writes screenshots there.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { DIAGRAMS, SIZES } from './layout.check.mjs';
 import { openDev } from './mount.mjs';
+import { startServer } from './server.mjs';
 
 const game = new URL('../../systems-metro/game/', import.meta.url);
 const tokens = existsSync(new URL('styles/tokens.css', game))
@@ -440,4 +441,115 @@ test('dropped links are not drawn, the nodes stay, and an empty list brings them
   assert.deepEqual(await look({ drop: [], links: [] }), before);
   assert.deepEqual(errors, []);
   await page.close();
+});
+
+// Boxes against what a player reads: a node's name and second line, and the arrow heads. Over 1 px each way is a fault.
+// Runs in the page.
+function covered() {
+  const out = [];
+  for (const board of document.querySelectorAll('.sm-board')) {
+    const at = board.getBoundingClientRect();
+    if (!at.width) continue;
+    const lies = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    const who = (el) => `${el.classList[0].slice(9)} ${el.closest('.sm-board-node')?.dataset.id ?? `"${el.textContent}"`}`;
+    const texts = [...board.querySelectorAll('.sm-board-label, .sm-board-tag')].flatMap((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].map((r) => [el, r]);
+    });
+    const heads = [...board.querySelectorAll('.sm-board-head, .sm-board-link.is-drawn')].flatMap((path) => path.getAttribute('d')
+      .split('M').filter(Boolean).slice(path.matches('.is-drawn') ? 1 : 0).map((part) => {
+        const n = part.split(/[L ]/).map(Number);
+        const xs = n.filter((_, i) => i % 2 === 0).map((x) => x + at.left);
+        const ys = n.filter((_, i) => i % 2).map((y) => y + at.top);
+        return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+      }));
+    for (const mark of board.querySelectorAll('.sm-board-badge, .sm-board-count, .sm-board-mark, .sm-board-warn, .sm-board-tag, .sm-board-token, .sm-board-step, .sm-board-link-name, .sm-board-zone-name')) {
+      const m = mark.getBoundingClientRect();
+      if (!m.width) continue;
+      for (const [text, r] of texts) if (text !== mark && lies(m, r)) out.push(`${who(mark)} on the ${who(text)}`);
+      const under = heads.find((h) => lies(m, h));
+      if (under) out.push(`${who(mark)} on an arrow head at ${Math.round(under.left - at.left)},${Math.round(under.top - at.top)}`);
+    }
+  }
+  return [...new Set(out)];
+}
+
+// Every frame of every replay of the families with a board, in the board boxes the game gives at three screen sizes.
+// ONLY=<family,...> plays some families only.
+test('no badge, mark, token or tag covers a node text or an arrow head, in any replay frame', async () => {
+  const content = new URL('../../content/families/', import.meta.url);
+  const json = (path) => JSON.parse(readFileSync(new URL(path, content), 'utf8'));
+  const families = readdirSync(content).sort().flatMap((f) => {
+    if (f === '_model' || (process.env.ONLY && !process.env.ONLY.split(',').includes(f))) return [];
+    const { template, view } = json(`${f}/family.json`);
+    return view?.diagram && view.replay && ['connect', 'place', 'trace', 'dial'].includes(template) && existsSync(new URL(`${f}/solve.js`, content))
+      ? [{ f, template, ids: json(`${f}/cases.json`).cases.map((c) => c.id) }] : [];
+  });
+  // [screen, board box]
+  const sizes = [[{ width: 360, height: 640 }, [328, 250]], [{ width: 390, height: 844 }, [358, 328]], [{ width: 1280, height: 800 }, [1040, 352]]];
+  const site = await startServer();
+  const jobs = families.flatMap((family) => sizes.map(([viewport, box]) => ({ ...family, viewport, box })));
+  const faults = [];
+  let frames = 0;
+  const play = async ({ f, template, ids, viewport, box }) => {
+    const page = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
+    try {
+      await page.goto(`${site.url}/tests/b/page.html?${new URLSearchParams({ t: template, f, real: '1' })}`);
+      await page.waitForFunction(() => window.__dev?.handle, null, { timeout: 5000 });
+      await page.addStyleTag({ content: `.sm-replay-board, #host .sm-board { flex: none !important; width: ${box[0]}px !important; height: ${box[1]}px !important; min-height: 0 !important; }` });
+      await page.addScriptTag({ content: `window.__covered = ${covered}` });
+      const found = await page.evaluate(async ([f, template, ids]) => {
+        const { expectedFor, plain } = await import('/systems-metro/game/src/play/answer.js');
+        const { mount } = await import(`/systems-metro/game/src/play/${template}/index.js`);
+        const get = async (name) => (await fetch(`/content/families/${f}/${name}`)).json();
+        const solver = await import(`/content/families/${f}/solve.js`);
+        const file = await get('family.json');
+        const { cases } = await get('cases.json');
+        const family = { family: f, template, view: file.view };
+        const host = document.getElementById('host');
+        window.__dev.handle.destroy();
+        // each look at the clock is a second on, so that no press counts as a double press
+        let clock = performance.now();
+        performance.now = () => (clock += 1000);
+        const out = new Map(); // fault → the first place it showed
+        let seen = 0;
+        for (const id of ids) {
+          const c = cases.find((x) => x.id === id);
+          const handle = mount(host, { family, view: file.view, case: c, async onSubmit() {} });
+          const solved = solver.solve(c);
+          const right = solver.judge ? solver.accepts(c)[0] : plain(expectedFor(family, c, solved));
+          const answers = [right, solved.belief?.answer, ...(solved.extremes ?? [])].filter(Boolean);
+          for (const answer of new Map(answers.map((x) => [JSON.stringify(x), x])).values()) {
+            handle.setAnswer(answer);
+            handle.replay(solver.replay(c, answer));
+            for (let frame = 1; frame <= 40; frame += 1) {
+              for (const a of document.getAnimations()) a.finish();
+              seen += 1;
+              for (const fault of window.__covered()) if (!out.has(fault)) out.set(fault, `${id} frame ${frame}`);
+              const step = host.querySelector('[data-ga-action="step"]');
+              if (!step) break;
+              step.click();
+            }
+            host.querySelector('[data-ga-action="next"]')?.click();
+          }
+          handle.destroy();
+        }
+        return { seen, out: [...out].map(([fault, where]) => `${where}: ${fault}`) };
+      }, [f, template, ids]);
+      frames += found.seen;
+      // the first few of a family say enough
+      faults.push(...found.out.slice(0, 4).map((x) => `${box.join('x')} ${x}`));
+      if (found.out.length > 4) faults.push(`${box.join('x')} ${f}: and ${found.out.length - 4} more`);
+    } catch (error) {
+      faults.push(`${box.join('x')} ${f}: ${error.message.split('\n')[0]}`);
+    }
+    await page.close();
+  };
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) await play(job);
+  }));
+  await site.close();
+  assert.deepEqual(faults.sort(), [], `${faults.length} faults in ${families.length} families, ${frames} frames`);
+  assert.ok(frames > families.length * 3, `${frames} frames`);
 });

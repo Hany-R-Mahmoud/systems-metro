@@ -1,6 +1,6 @@
 // The diagram board: HTML nodes over one SVG layer for links and zones.
 import { pieceSvg } from '../icons/pieces.js';
-import { along, freeSpot, layout, normalise } from './layout.js';
+import { along, freeSpot, headBoxes, layout, normalise } from './layout.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const MARKS = { right: 'M3 9l4 4 8-9', wrong: 'M4 4l10 10M14 4L4 14' };
@@ -539,6 +539,11 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
       const { label } = items.get(node.id);
       box.classList.remove('is-tight');
       box.classList.toggle('is-tight', label.scrollWidth > label.clientWidth);
+      // too low for its picture and its texts: the picture goes, so a badge under the node covers no text
+      const { tag } = items.get(node.id);
+      const last = tag.hidden ? label : tag;
+      box.classList.remove('is-low');
+      box.classList.toggle('is-low', last.offsetTop + last.offsetHeight > box.clientHeight - 1);
     }
 
     wires.replaceChildren();
@@ -551,8 +556,16 @@ export function mountBoard(el, { diagram, slots, interactive = false, onNode, on
 
     const at = result.nodes[state.token];
     token.hidden = !at;
-    // the token hangs 9 px off the node's corner; it stays inside the board
-    if (at) token.style.transform = `translate(${Math.max(9, at.x - result.nodeSize / 2)}px, ${Math.max(9, at.y - result.nodeHeight / 2)}px)`;
+    if (at) {
+      // the token hangs 9 px off a corner of its node, inside the board: the first corner that hides no arrow head
+      const heads = result.links.flatMap((l, i) => (l.drawn && !(drawn(l) && arrows) ? [] : headBoxes(l.points, l.drawn ? {} : wired()[i])));
+      const spots = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => [
+        Math.min(width - 9, Math.max(9, at.x + sx * result.nodeSize / 2)),
+        Math.min(height - 9, Math.max(9, at.y + sy * result.nodeHeight / 2)),
+      ]);
+      const [x, y] = spots.find(([x, y]) => !heads.some((q) => x - 9 < q.x1 && x + 9 > q.x0 && y - 9 < q.y1 && y + 9 > q.y0)) ?? spots[0];
+      token.style.transform = `translate(${x}px, ${y}px)`;
+    }
 
     const all = buttons();
     description.textContent = describe();
