@@ -167,6 +167,22 @@
    "version": "read 2026-12-23",
    "summary": "Who can see a secret, and how secrets leak.",
    "scope": "K1132, K1133"
+  },
+  {
+   "id": "denning-buzen-l11",
+   "publisher": "P. J. Denning and J. P. Buzen, The Operational Analysis of Queueing Network Models, Computing Surveys",
+   "url": "https://denninginstitute.com/pjd/PUBS/csurv-opanal.pdf",
+   "version": "1978",
+   "summary": "The utilization law: busy share equals completion rate times service time, and cannot pass 1.",
+   "scope": "K1134"
+  },
+  {
+   "id": "rfc6819-l11",
+   "publisher": "IETF, RFC 6819",
+   "url": "https://www.rfc-editor.org/rfc/rfc6819.html",
+   "version": "January 2013",
+   "summary": "Short token lifetimes limit the damage of a leak and need more refreshes.",
+   "scope": "K1135"
   }
  ],
  "rules": [
@@ -532,6 +548,34 @@
    "section": "Avoid sharing Secret manifests",
    "dependsOn": [
     "K1132"
+   ]
+  },
+  {
+   "id": "K1134",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "Averages only: waiting and bursts are left out, and work is assumed to split freely over the servers.",
+   "statement": "Work per second is jobs arriving each second times the time each takes, added over the kinds of job. Servers need at least that much work time each second. Leaves out waiting and bursts.",
+   "misconception": "Only the number of requests matters, not how long each one keeps a server busy.",
+   "sourceId": "denning-buzen-l11",
+   "section": "1. The basis for operational analysis (utilization law)",
+   "dependsOn": [
+    "K1107"
+   ]
+  },
+  {
+   "id": "K1135",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "No revocation check, renewals spread evenly, clock margin left out.",
+   "statement": "A stolen self-contained token works until it expires, at most its whole lifetime. A shorter one means more renewals: about active users divided by the lifetime. Assumes no revocation check; leaves out clock margin.",
+   "misconception": "Signing a user out kills a copy of the token that was already stolen.",
+   "sourceId": "rfc6819-l11",
+   "section": "3.2. Access Token; 5.1.5.3. Use Short Expiration Time",
+   "dependsOn": [
+    "K1110",
+    "K1113",
+    "K1118"
    ]
   }
  ]

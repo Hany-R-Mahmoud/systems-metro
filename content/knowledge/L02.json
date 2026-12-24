@@ -103,6 +103,22 @@
    "version": "read 2026-12-23",
    "summary": "Retries, quick 2xx replies and duplicate events.",
    "scope": "K229, K230, K231"
+  },
+  {
+   "id": "rfc6202-l02",
+   "publisher": "IETF, RFC 6202",
+   "url": "https://www.rfc-editor.org/rfc/rfc6202.html",
+   "version": "April 2011",
+   "summary": "Why periodic polling trades delay of news against request load.",
+   "scope": "K233"
+  },
+  {
+   "id": "gcp-fhir-paging-l02",
+   "publisher": "Google Cloud, Cloud Healthcare API documentation",
+   "url": "https://docs.cloud.google.com/healthcare-api/docs/how-tos/best-practices-fhir-search",
+   "version": "read 2026-12-24",
+   "summary": "A larger page size raises the time of each fetch and lowers the number of fetches.",
+   "scope": "K234"
   }
  ],
  "rules": [
@@ -443,6 +459,33 @@
    "sourceId": "aip-203-l02",
    "section": "Backwards compatibility",
    "dependsOn": []
+  },
+  {
+   "id": "K233",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "Steady polling on a fixed interval; network and server time are left out, and every poll asks for at least one page.",
+   "statement": "A client that polls hears news at its next poll, so news can wait one whole interval. Shorter intervals mean more requests: clients divided by the interval, times the pages each poll needs. Leaves out network and server time.",
+   "misconception": "Polling more often costs nothing extra when there is little news.",
+   "sourceId": "rfc6202-l02",
+   "section": "1. Introduction; 2.1. Definition",
+   "dependsOn": [
+    "K228"
+   ]
+  },
+  {
+   "id": "K234",
+   "kind": "model",
+   "boundary": "simplified",
+   "boundaryNote": "The time of one page is a fixed base plus a fixed time for each item asked for.",
+   "statement": "A bigger page can mean fewer requests, but each one takes longer to answer. The model gives a page a fixed base time plus a fixed time for each item asked for, and nothing else.",
+   "misconception": "A bigger page is always faster because it saves requests.",
+   "sourceId": "gcp-fhir-paging-l02",
+   "section": "Design options",
+   "dependsOn": [
+    "K213",
+    "K233"
+   ]
   }
  ]
 }
