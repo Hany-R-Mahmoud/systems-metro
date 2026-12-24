@@ -52,12 +52,12 @@
 
 .sm-order-key { display: flex; flex-direction: column; gap: 4px; }
 .sm-order-key-title { font-weight: 700; font-size: 14px; }
-@media (max-width: 700px) { .sm-order .sm-order-chip { min-height: 44px; font-size: 14px; } }
+@media (max-width: 700px), (max-height: 500px) { .sm-order .sm-order-chip { min-height: 44px; font-size: 14px; } }
 .sm-play .sm-order-key-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; margin: 0; padding: 0; list-style: none; }
 .sm-order-chip { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 8px; font-size: 13px; line-height: 1.15; }
 .sm-order-missed { border-style: dashed; background: var(--pale); font-weight: 700; }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   .sm-order-stop { container-type: inline-size; }
   /* the track wraps inside its own height, so its row does not grow with it */
   .sm-play.sm-order:not(.is-replay) { grid-template-rows: auto minmax(auto, 1fr) max-content; }
@@ -70,7 +70,7 @@
 }
 
 /* desktop: stops left to right, tiles below, everything from one left edge */
-@media (min-width: 701px) {
+@media (min-width: 701px) and (min-height: 501px) {
   .sm-play.sm-order .sm-play-work { flex: 0 1 auto; }
   .sm-play .sm-order-track { flex: none; grid-template-rows: auto; grid-auto-columns: minmax(0, 200px); gap: 0 10px; padding: 8px 6px 8px 0; }
   .sm-order-stop { flex-direction: column; gap: 10px; }
@@ -91,10 +91,16 @@
 }
 
 /* a very short phone scrolls: six stops one above another (two columns for twelve), three rows of the tray */
-@media (max-width: 700px) and (max-height: 660px) {
+@media (max-width: 700px) and (max-height: 660px) and (min-height: 501px) {
   .sm-play.sm-order:not(.is-replay) > .sm-play-work { min-height: 296px; }
   .sm-play.sm-order:not(.is-replay) > .sm-play-side > .sm-play-tray { min-height: 150px; }
 }
 
 /* cards that don't all fit: a swipe on one scrolls their box, and a line says there is more (drag.js) */
 .sm-play.sm-order .has-more::after { content: attr(data-more); position: sticky; bottom: 0; z-index: 1; display: block; flex: none; height: 22px; margin-top: -22px; border-top: 2px solid var(--ink); background: var(--tile); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; pointer-events: none; }
+
+/* a turned phone: four rows of tiles fit the column, and beside the ruling two columns of stops keep their words whole */
+@media (max-height: 500px) and (min-width: 600px) {
+  .sm-ui-play:not(.is-ruled) .sm-order-tray { gap: 4px; padding: 0; }
+  .sm-ui-play.is-ruled .sm-play.sm-order:not(.is-replay) > .sm-play-work { min-height: 160px; }
+}

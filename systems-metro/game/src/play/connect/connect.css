@@ -15,6 +15,6 @@
 .sm-connect-over .is-dashed { stroke-dasharray: 5 12; }
 .sm-connect-over circle { fill: var(--tile); stroke: var(--ink); stroke-width: 2; }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {
   .sm-play.sm-connect:not(.is-replay) > .sm-play-work { min-height: 300px; }
 }
