@@ -344,6 +344,16 @@ function allAnswers(template, bound) {
     const ids = idsOf(nodes);
     const pairs = ids.flatMap((a, i) => ids.filter((b, k) => (bound.directed === false ? k > i : k !== i)).map((b) => [a, b]));
     parts = [lists(pairs, bound.max ?? pairs.length, false, false)];
+  } else if (template === 'order') {
+    parts = (bound.parts ?? [{}]).map((p) => {
+      const ids = idsOf(p.tiles ?? bound.tiles);
+      return lists(ids, ids.length, true, bound.repeat);
+    });
+  } else if (template === 'sort') {
+    parts = (bound.parts ?? [{}]).map((p) => {
+      const ids = idsOf(p.items ?? bound.items);
+      return product(ids.map(() => idsOf(bound.bins)))?.map((bins) => Object.fromEntries(ids.map((id, i) => [id, bins[i]])));
+    });
   } else if (template === 'place') {
     const slots = nodes.filter((n) => n.slot).map((n) => n.id);
     const picks = product(slots.map(() => idsOf(bound.tiles)));
@@ -472,6 +482,241 @@ function checkReplay(family, mod, c, answers, need) {
     else need(!drawn, 'a node is shown off, lost or full, and no test says when that is true', c, answer);
   }
   for (const { note, answer } of wrong) need(!rightNotes.has(note), 'a wrong answer ends on the note of a right one', c, answer);
+}
+
+// ---- call steps: the note of a wrong answer (contract amendment 8). Counted here on its own, never by notes.js. ----
+const coresOf = (bound, a) => (bound.parts !== undefined || bound.flags.length ? a.parts : [a]);
+
+// The mistakes of an answer against one accepted answer.
+function tally(template, bound, answer, accepted) {
+  const t = { wrong: 0, loose: 0, total: 0, missed: 0, extra: 0, moved: false, uneven: false, out: false };
+  t.switches = bound.flags.filter((x) => answer.flags[x.id] !== accepted.flags[x.id]).length;
+  const sequence = template === 'order' || template === 'trace';
+  coresOf(bound, accepted).forEach((entry, i) => {
+    const want = entry.list ?? entry;
+    const got = coresOf(bound, answer)[i];
+    if (!isList(want)) {
+      for (const [k, v] of Object.entries(want)) {
+        t.total++;
+        if (!Object.hasOwn(got, k)) t.out = true;
+        if (!(template === 'dial' ? Math.abs(got[k] - v) < 1e-9 : got[k] === v)) t.wrong++;
+      }
+      return;
+    }
+    const spell = (x) => (template === 'connect' && bound.directed === false ? [...x].sort() : [x].flat()).join(' ');
+    const [mine, right] = [got.map(spell), want.map(spell)];
+    const ordered = entry.orderMatters ?? (sequence || (template === 'mark' && bound.parts?.[i]?.ordered === true));
+    const longer = mine.length > right.length ? mine : right;
+    const misplaced = longer.filter((_, n) => mine[n] !== right[n]).length;
+    if (sequence) t.total += longer.length;
+    if (sequence && ordered) {
+      t.wrong += misplaced;
+      if (mine.length !== right.length) t.uneven = true;
+      return;
+    }
+    const spare = [...mine];
+    let missed = 0;
+    for (const id of right) {
+      if (spare.includes(id)) spare.splice(spare.indexOf(id), 1);
+      else missed++;
+    }
+    t.missed += missed;
+    t.extra += spare.length;
+    if (sequence) t.loose += Math.max(missed, spare.length);
+    else if (ordered && !missed && !spare.length && misplaced) t.moved = true;
+  });
+  if (template === 'mark') t.rest = t.missed + t.extra || Number(t.moved);
+  else if (template === 'connect') t.rest = t.missed + t.extra;
+  else if (sequence) t.rest = t.wrong ? t.wrong + t.loose : t.missed + t.extra;
+  else t.rest = t.wrong;
+  return t;
+}
+
+const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+const count_ = (word) => WORDS.indexOf(word.toLowerCase());
+
+// Is the sentence one of the allowed ones, whole, with every number and direction right for this answer?
+function isTrue(note, template, bound, answer, accepted) {
+  const all = accepted.map((a) => tally(template, bound, answer, a));
+  const t = all.reduce((a, b) => (b.rest + b.switches < a.rest + a.switches ? b : a));
+  const s = bound.flags.length;
+  const be = (n) => (Number(n) === 1 ? 'is' : 'are');
+  if (!note.endsWith('.')) return false;
+  let body = note.slice(0, -1);
+  if (t.switches) {
+    const alone = s === 1 ? 'The switch is wrong' : `${t.switches} of ${s} switches ${be(t.switches)} wrong`;
+    if (!t.rest) return body === alone;
+    const so = s === 1 ? ', and so is the switch' : `, and so ${be(t.switches)} ${t.switches} of ${s} switches`;
+    const also = s === 1 ? ', and the switch is wrong' : `, and ${t.switches} of ${s} switches ${be(t.switches)} wrong`;
+    const tail = [so, also].find((x) => body.endsWith(x));
+    if (!tail) return false;
+    body = body.slice(0, -tail.length);
+    if (body.endsWith(' wrong') !== (tail === so)) return false;
+  }
+  if (!t.rest) return false;
+
+  const is = (name) => template === name;
+  const sequence = is('order') || is('trace');
+  const repeat = is('mark') && (bound.parts ?? [bound]).some((p) => p.repeat ?? bound.repeat);
+  const plainMark = (is('mark') && !repeat) || (sequence && !t.wrong);
+  const uneven = t.uneven || (t.wrong > 0 && t.loose > 0);
+  const counted = (n, total, verb, forms, want = t.wrong) => Number(n) === want && Number(total) === t.total && verb === forms[Number(n) === 1 ? 0 : 1];
+  const picked = (missed, extra) => missed === t.missed && extra === t.extra;
+  const belong = (n, verb) => verb === (Number(n) === 1 ? 'does' : 'do');
+  const lines = (n, word) => word === (Number(n) === 1 ? 'line' : 'lines');
+  const value = (a) => Number(Object.values(coresOf(bound, a)[0])[0]);
+  const side = () => (accepted.every((a) => value(answer) > value(a)) ? 'too high'
+    : accepted.every((a) => value(answer) < value(a)) ? 'too low' : 'wrong');
+  const patterns = [
+    [/^(\d+) of (\d+) (is|are) in the wrong group$/, (n, m, v) => is('sort') && !t.out && counted(n, m, v, ['is', 'are'])],
+    [/^(\d+) of (\d+) (is|are) not in the right group$/, (n, m, v) => is('sort') && t.out && counted(n, m, v, ['is', 'are'])],
+    [/^(\d+) of (\d+) places (holds|hold) the wrong piece$/, (n, m, v) => is('place') && !t.out && counted(n, m, v, ['holds', 'hold'])],
+    [/^(\d+) of (\d+) places (is|are) wrong$/, (n, m, v) => ((is('place') && t.out) || (is('order') && uneven)) && counted(n, m, v, ['is', 'are'], t.wrong + t.loose)],
+    [/^(\d+) of (\d+) places (holds|hold) the wrong step$/, (n, m, v) => is('order') && !uneven && counted(n, m, v, ['holds', 'hold'])],
+    [/^(\d+) of (\d+) stops on your route (is|are) wrong$/, (n, m, v) => is('trace') && !uneven && counted(n, m, v, ['is', 'are'])],
+    [/^(\d+) of (\d+) stops (is|are) wrong$/, (n, m, v) => is('trace') && uneven && counted(n, m, v, ['is', 'are'], t.wrong + t.loose)],
+    [/^Your picks are in the wrong order$/, () => is('mark') && !t.missed && !t.extra && t.moved],
+    [/^You missed (\d+)$/, (n) => plainMark && picked(Number(n), 0)],
+    [/^You picked (\d+) that (does|do) not belong$/, (n, v) => plainMark && picked(0, Number(n)) && belong(n, v)],
+    [/^You missed ([1-9]\d*) and picked ([1-9]\d*) that (does|do) not belong$/, (m, n, v) => plainMark && picked(Number(m), Number(n)) && belong(n, v)],
+    [/^You picked (\d+) too few$/, (n) => repeat && picked(Number(n), 0)],
+    [/^You picked (\d+) too many$/, (n) => repeat && picked(0, Number(n))],
+    [/^You picked ([1-9]\d*) too few and ([1-9]\d*) too many$/, (m, n) => repeat && picked(Number(m), Number(n))],
+    [/^You missed (\d+) (lines?)$/, (n, w) => is('connect') && picked(Number(n), 0) && lines(n, w)],
+    [/^You drew (\d+) (lines?) that (does|do) not belong$/, (n, w, v) => is('connect') && picked(0, Number(n)) && lines(n, w) && belong(n, v)],
+    [/^You missed ([1-9]\d*) (lines?) and drew ([1-9]\d*) that (does|do) not belong$/,
+      (m, w, n, v) => is('connect') && picked(Number(m), Number(n)) && lines(m, w) && belong(n, v)],
+    [/^Your number is (too high|too low|wrong)$/, (d) => is('dial') && t.total === 1 && d === side()],
+    [/^([A-Z][a-z]+) of the ([a-z]+) numbers (is|are) wrong$/,
+      (n, m, v) => is('dial') && t.wrong < t.total && counted(count_(n), count_(m), v, ['is', 'are'])],
+    [/^Both numbers are wrong$/, () => is('dial') && t.total === 2 && t.wrong === 2],
+    [/^All ([a-z]+) numbers are wrong$/, (m) => is('dial') && t.total > 2 && t.wrong === t.total && count_(m) === t.total],
+  ];
+  return patterns.some(([pattern, holds]) => {
+    const found = pattern.exec(body);
+    return found !== null && holds(...found.slice(1));
+  });
+}
+
+// Extreme answers, and every one-step change of the accepted one. Call steps have no listed tempting answers.
+function tries(template, bound, accepted) {
+  const idsOf = (items) => items.map((x) => x.id ?? x);
+  const nodes = bound.diagram?.nodes ?? [];
+  const sides = coresOf(bound, accepted).map((entry, i) => {
+    const part = bound.parts?.[i];
+    const want = entry.list ?? entry;
+    if (template === 'dial') {
+      const at = (d, v) => (d.decimals ? Math.min(d.max, Math.max(d.min, v)).toFixed(d.decimals) : Math.min(d.max, Math.max(d.min, v)));
+      const step = (d) => d.step ?? 10 ** -d.decimals;
+      return {
+        extreme: ['min', 'max'].map((end) => Object.fromEntries(bound.dials.map((d) => [d.id, at(d, d[end])]))),
+        near: bound.dials.flatMap((d) => [Number(want[d.id]) - step(d), Number(want[d.id]) + step(d), d.min, d.max]
+          .map((v) => ({ ...want, [d.id]: at(d, v) }))),
+      };
+    }
+    if (template === 'sort' || template === 'place') {
+      const keys = Object.keys(want);
+      const values = idsOf(template === 'sort' ? bound.bins : bound.tiles);
+      return {
+        extreme: [...values.map((v) => Object.fromEntries(keys.map((k) => [k, v]))), {}],
+        near: keys.flatMap((k) => [...values.map((v) => ({ ...want, [k]: v })),
+          Object.fromEntries(Object.entries(want).filter(([other]) => other !== k))]),
+      };
+    }
+    let ids;
+    if (template === 'connect') ids = idsOf(nodes).flatMap((a) => idsOf(nodes).filter((b) => b !== a).map((b) => [a, b]));
+    else if (template === 'order') ids = idsOf(part?.tiles ?? bound.tiles);
+    else ids = idsOf(template === 'mark' ? bound.items ?? bound.pickable ?? nodes : nodes);
+    const repeat = template === 'trace' || (part?.repeat ?? bound.repeat);
+    const free = (x) => repeat || !want.some((y) => same(x, y));
+    const changed = (n, ...put) => want.toSpliced(n, 1, ...put);
+    return {
+      extreme: [[], ids, [...ids].reverse(), [...want].reverse(), want.slice(0, 1), [...want, ...want]],
+      near: [
+        ...want.flatMap((_, n) => [changed(n), ...ids.filter(free).map((id) => changed(n, id))]),
+        ...want.slice(1).map((_, n) => want.toSpliced(n, 2, want[n + 1], want[n])),
+        ...ids.filter(free).flatMap((id) => [[...want, id], [id, ...want]]),
+      ],
+    };
+  });
+  const flags = bound.flags.map((x) => x.id);
+  const base = coresOf(bound, accepted).map((entry) => entry.list ?? entry);
+  const wrap = (parts, flipped = []) => {
+    if (bound.parts === undefined && !flags.length) return parts[0];
+    if (!flags.length) return { parts };
+    return { parts, flags: Object.fromEntries(flags.map((id) => [id, accepted.flags[id] !== flipped.includes(id)])) };
+  };
+  const extreme = [
+    ...sides.flatMap((side, i) => side.extreme.map((core) => base.with(i, core))),
+    ...sides[0].extreme.map((_, k) => sides.map((side, i) => side.extreme[k] ?? base[i])),
+  ];
+  const near = sides.flatMap((side, i) => side.near.map((core) => base.with(i, core)));
+  const out = [...extreme, ...near].map((parts) => wrap(parts));
+  if (flags.length) {
+    for (const flipped of [...flags.map((id) => [id]), flags]) {
+      out.push(...[base, ...extreme, ...near.slice(0, 3)].map((parts) => wrap(parts, flipped)));
+    }
+  }
+  return out;
+}
+
+// A wrong answer gets exactly one short, true note through the default judge; a right one gets none.
+function checkNotes(family, meta, mod, written, seeded, where) {
+  const bad = new Map();
+  const shown = new Map();
+  const need = (ok, what, c, answer) => {
+    if (ok) return;
+    bad.set(what, (bad.get(what) ?? new Set()).add(c.id));
+    if (!shown.has(what)) shown.set(what, `, answer ${JSON.stringify(answer)}`);
+  };
+  const path = join(ROOT, 'tests/d/answers', `${family}.json`);
+  const samples = existsSync(path) ? readJson(path)?.samples ?? [] : [];
+
+  const run = (c, solved, accepts, answers) => {
+    const input = { family: meta, module: { solve: () => solved, accepts }, case: c };
+    const bound = views.bindView(meta, c);
+    const accepted = [views.expectedFor(meta, c, solved), ...(accepts?.() ?? [])];
+    for (const answer of answers) {
+      const { correct, notes } = views.judge({ ...input, answer });
+      if (correct) {
+        need(notes === undefined, 'a right answer gets notes', c, answer);
+        continue;
+      }
+      if (!check(isList(notes) && notes.length === 1 && isText(notes[0]), `${where} ${c.id}`, `a wrong answer gets no single note: ${JSON.stringify(answer)}`)) return;
+      need(notes[0].length <= 90, 'a note is over 90 characters', c, answer);
+      need(isTrue(notes[0], meta.template, bound, answer, accepted), `the note "${notes[0]}" is not true or not allowed`, c, answer);
+    }
+  };
+
+  for (const c of written) {
+    guard(`${where} ${c.id}`, () => {
+      const solved = mod.solve(c);
+      const bound = views.bindView(meta, c);
+      const expected = views.expectedFor(meta, c, solved);
+      const own = mod.accepts ? () => mod.accepts(c) : undefined;
+      const listed = meta.template === 'trace' ? null : allAnswers(meta.template, bound);
+      const near = tries(meta.template, bound, expected);
+      run(c, solved, own, [views.plain(expected), ...(own?.() ?? []), ...near, ...(listed ?? []),
+        ...samples.filter((x) => x.case === c.id).map((x) => x.answer)]);
+      for (const answer of [undefined, null, 'x', 5, { parts: [] }, { parts: [null] }]) {
+        const { notes } = views.judge({ family: meta, module: mod, case: c, answer });
+        need(notes === undefined, 'a missing or malformed answer gets notes', c, answer);
+      }
+      // No family here has a second accepted answer, so one is made up: the wrong one furthest from solve's.
+      const distance = (a) => { const t = tally(meta.template, bound, a, expected); return t.out ? -1 : t.rest + t.switches; };
+      const far = near.reduce((a, b) => (distance(b) > distance(a) ? b : a));
+      const two = () => [...(own?.() ?? []), far];
+      run(c, solved, two, [far, ...near, ...tries(meta.template, bound, far)]);
+    });
+  }
+  for (const c of seeded) {
+    guard(`${where} ${c.id}`, () => {
+      const solved = mod.solve(c);
+      const own = mod.accepts ? () => mod.accepts(c) : undefined;
+      run(c, solved, own, tries(meta.template, views.bindView(meta, c), views.expectedFor(meta, c, solved)));
+    });
+  }
+  for (const [what, ids] of bad) fail(where, `${what} on ${ids.size} cases, first ${[...ids][0]}${shown.get(what)}`);
 }
 
 // Oracle and judge agree, accepts is right and complete, the belief is wrong, extremes and share hold.
@@ -619,6 +864,7 @@ async function checkFamily(family) {
   if (causes) checkCause(family, meta, mod, cases, where, true);
 
   // Level 0 is a retry; level 1 is a reopened station, on half as many seeds.
+  const generated = [];
   for (const level of [0, 1]) {
     const label = level ? `${where} level 1` : where;
     const seeded = [];
@@ -634,6 +880,7 @@ async function checkFamily(family) {
       });
       if (!c) break;
       seeded.push(c);
+      generated.push(c);
       const { id, note, ask, ...inputs } = c;
       distinct.add(JSON.stringify(canon(inputs)));
     }
@@ -663,6 +910,7 @@ async function checkFamily(family) {
     check(differs === 0, label, `solve differs from the oracle on ${differs} seeds, first ${first}`);
     if (causes) checkCause(family, meta, mod, seeded, label, false);
   }
+  if (!causes && views && meta) checkNotes(family, meta, mod, cases, generated, where);
 }
 
 const families = args.family ? args.family
