@@ -339,7 +339,7 @@ function allAnswers(template, bound) {
   let parts;
   if (template === 'mark') {
     const ids = idsOf(bound.items ?? bound.pickable ?? nodes);
-    parts = (bound.parts ?? [{}]).map((p) => lists(ids, p.max ?? bound.max ?? (p.repeat ? MOST : ids.length), p.ordered, p.repeat));
+    parts = (bound.parts ?? [{}]).map((p) => lists(ids, p.max ?? bound.max ?? bound.total ?? (p.repeat ? MOST : ids.length), p.ordered, p.repeat));
   } else if (template === 'connect') {
     const ids = idsOf(nodes);
     const pairs = ids.flatMap((a, i) => ids.filter((b, k) => (bound.directed === false ? k > i : k !== i)).map((b) => [a, b]));
@@ -368,7 +368,8 @@ function allAnswers(template, bound) {
   }
   if (parts.some((p) => !p || p.length > MOST)) return null;
   if (bound.parts === undefined && !bound.flags.length) return parts[0];
-  const cores = product(parts);
+  // `total` limits all trays together; the board takes no more picks than that.
+  const cores = product(parts)?.filter((p) => bound.total === undefined || p.flat().length <= bound.total);
   const flags = product(bound.flags.map(() => [false, true]));
   if (!cores || cores.length * flags.length > MOST) return null;
   return cores.flatMap((p) => flags.map((f) => (bound.flags.length
