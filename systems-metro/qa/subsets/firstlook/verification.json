@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "game": "systems-metro",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-24T11:49:55.246Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "firstlook": {
+      "status": "FAIL",
+      "summary": "en opening: about was \"Learning how systems work, shown as a metro map (which kind of systems is not said)\"",
+      "details": {
+        "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc",
+        "contractSha256": "3f82e174e334dd737cf6372d8d1391733d6959ced05768d718de7609d7a9fa7d",
+        "reviewer": "agent newcomer (Sonnet 5.6), a-firstlook; not a person",
+        "source": "human",
+        "problems": [
+          "en opening: about was \"Learning how systems work, shown as a metro map (which kind of systems is not said)\"",
+          "en opening: goal was \"Go through the stations, reading each and then trying it on a board, so that I understand how systems work\""
+        ],
+        "unavailable": [],
+        "rows": [
+          {
+            "lang": "en",
+            "phase": "opening",
+            "ms": 0,
+            "screenshot": "qa/shots/firstlook/capture-gT00fo/en-opening.png",
+            "sha256": "9f796cc261e4ef944188c78e9bd9fd0d82b27f06430f90e068b89c7d261e1ca1",
+            "scores": {
+              "about": {
+                "answer": "Learning how systems work, shown as a metro map (which kind of systems is not said)",
+                "correct": false
+              },
+              "goal": {
+                "answer": "Go through the stations, reading each and then trying it on a board, so that I understand how systems work",
+                "correct": false
+              },
+              "firstAction": {
+                "answer": "Start",
+                "correct": true
+              }
+            }
+          },
+          {
+            "lang": "en",
+            "phase": "after",
+            "ms": 100,
+            "screenshot": "qa/shots/firstlook/capture-gT00fo/en-after.png",
+            "sha256": "7b1c41dcc8bcbef1f572195cbf20caac39edb5649096ff39737eb530b5509620",
+            "scores": {
+              "confirmed": {
+                "answer": "How to play",
+                "correct": true
+              },
+              "nextAction": {
+                "answer": "Got it",
+                "correct": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:136f9aad715cc3fbad991c7abbe32fea7afa197f5d86a4d4dd3e698f72bb94bc"
+  },
+  "reportFile": "qa/subsets/firstlook/verification.json",
+  "savedFullReport": null
+}
