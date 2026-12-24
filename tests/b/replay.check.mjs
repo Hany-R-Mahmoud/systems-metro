@@ -385,3 +385,23 @@ for (const size of ['phone', 'desktop']) {
     assert.deepEqual(dev.errors, []);
   });
 }
+
+test('a token the last frame does not name goes away; a named one stays', async (t) => {
+  const dev = await openDev({ t: 'trace', f: 'trace-cache-read', size: 'phone', replay: true });
+  t.after(dev.close);
+  const { page } = dev;
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [last, stays] of [[{ badges: { store: '40 ms' } }, false], [{}, false], [{ token: 'app' }, true]]) {
+    await page.evaluate((board) => { window.__run = window.__dev.handle.replay([{ board: { token: 'cache' }, note: 'Asks the cache' }, { board, note: 'Done' }]); }, last);
+    await page.waitForTimeout(450);
+    const node = page.locator('.sm-replay-board .sm-board-node.is-token');
+    assert.equal(await node.getAttribute('data-id'), 'cache');
+    await page.getByRole('button', { name: 'Next picture' }).click();
+    await page.waitForTimeout(450);
+    assert.equal(await node.count(), stays ? 1 : 0);
+    assert.equal(await page.locator('.sm-replay-board .sm-board-token').isVisible(), stays);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await page.evaluate(() => window.__run);
+  }
+  assert.deepEqual(dev.errors, []);
+});

@@ -317,7 +317,7 @@ A family whose `solve.js` exports `judge` needs no `expect`. For it the checker 
 | `at` | whole number from 0, or left out | The place in the strip that lights up. Open places count, also when the player left them empty; make no frame for an empty one |
 | `holds` | list of ids, or left out | What is held after this frame, from the end that leaves next to the safe end. An id of `items` shows that item's label and piece; any other id shows as it is |
 | `leaves` | list of ids, or left out | What dropped out in this frame. Left out, it is worked out from `holds` and the frame before |
-| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, `links`, `drop`, as in the board table below. Keys left out keep their last value |
+| `board` | part of a board state, or left out | For a view with a `diagram`: `token`, `path`, `badges`, `load`, `off`, `lost`, `counts`, `marks`, `links`, `drop`, as in the board table below. Keys left out keep their last value; only a `token` that the last frame leaves out goes away |
 | `room` | whole number from 1 to `view.replay.room`, first frame only | How many slots the shelf has in this replay, such as the player's own limit. No frame may hold more |
 | `note` | text, at most 60 characters | What happened, such as "C is new: B leaves" |
 

@@ -309,7 +309,9 @@ export function playReplay({ root, bound, frames, called, chosen, board, light, 
     const pushed = pushes[index];
     pending = null;
     shelf?.classList.remove('is-full');
-    if (f.board) mine.setState(f.board);
+    // the last picture closes the story: a token it doesn't name is not on its way any more
+    const over = mine && index === frames.length - 1 && f.board?.token === undefined;
+    if (f.board || over) mine.setState(over ? { ...f.board, token: null } : f.board);
     if (f.holds && shelf) {
       const was = new Map([...shown].map(([id, node]) => [id, node.getBoundingClientRect()]));
       const waiting = incoming.firstElementChild?.getBoundingClientRect();
