@@ -120,7 +120,7 @@ function fleet({ requestsPerSecond: rps, small: s, large: l, targets }, { small 
   return {
     values: { capacityRps, afterLossRps, cost },
     checks: [
-      check('capacity', capacityRps, '>=', rps, 'K10'),
+      check('capacity', capacityRps, '>=', rps, 'K1321'),
       check('oneDown', afterLossRps, '>=', rps, 'K1301'),
       budget(cost, targets),
     ],
@@ -135,7 +135,7 @@ function pool({ requestsPerSecond: rps, app, holdMs, spareShare, db, targets }, 
   return {
     values: { connectionsNeeded, openConnections, appCapacityRps, cost },
     checks: [
-      check('capacity', appCapacityRps, '>=', rps, 'K10'),
+      check('capacity', appCapacityRps, '>=', rps, 'K1321'),
       check('enough', openConnections, '>=', connectionsNeeded, 'K1302'),
       check('dbLimit', openConnections, '<=', db.maxConnections, 'K1303'),
       budget(cost, targets),
@@ -169,7 +169,7 @@ function burst({ normalRps, burstRps, burstSeconds, worker, queue, targets }, { 
   return {
     values: { workRps, backlog, queueHolds, drainSeconds, cost },
     checks: [
-      check('keepsUp', workRps, '>=', normalRps, 'K10'),
+      check('keepsUp', workRps, '>=', normalRps, 'K1321'),
       check('queueFits', backlog, '<=', queueHolds, 'K1306'),
       drainSeconds === 'never'
         ? { id: 'drain', ok: false, actual: 'never', limit: num(targets.drainSeconds), op: '<=', rule: 'K1307' }
@@ -208,7 +208,7 @@ function shortener(S, { appServers = 0, dbCopies = 0, cache: cached }) {
   return {
     values: { dbReadRps, dbNodeRps, redirectMs, cost },
     checks: [
-      check('appCapacity', mul(appServers, app.capacityRps), '>=', add(reads, writes), 'K10'),
+      check('appCapacity', mul(appServers, app.capacityRps), '>=', add(reads, writes), 'K1321'),
       { ...dbLoad, ok: dbLoad.ok && dbCopies > 0 },
       check('latency', redirectMs, '<=', targets.redirectMs, 'K11'),
       budget(cost, targets),
@@ -225,8 +225,8 @@ function limiter(S, { servers = 0, storeNodes = 0, batch = 0 }) {
   return {
     values: { storeRps, overshoot, addedMs, cost },
     checks: [
-      check('serverCapacity', mul(servers, server.capacityRps), '>=', rps, 'K10'),
-      check('storeCapacity', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K10'),
+      check('serverCapacity', mul(servers, server.capacityRps), '>=', rps, 'K1321'),
+      check('storeCapacity', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K1321'),
       check('latency', addedMs, '<=', targets.addedMs, 'K1309'),
       check('overshoot', overshoot, '<=', targets.overshoot, 'K1309'),
       budget(cost, targets),
@@ -245,7 +245,7 @@ function feed(S, { workers = 0, storeNodes = 0, mergeStars }) {
     values: { feedWritesPerSecond, storeRps, feedMs, cost },
     checks: [
       check('workers', mul(workers, worker.writesPerSecond), '>=', feedWritesPerSecond, 'K1310'),
-      check('store', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K10'),
+      check('store', mul(storeNodes, store.capacityRps), '>=', storeRps, 'K1321'),
       check('latency', feedMs, '<=', targets.feedMs, 'K1318'),
       budget(cost, targets),
     ],
@@ -286,8 +286,8 @@ function notify(S, { workers = 0, recordNodes = 0 }) {
     checks: [
       check('workers', workerMs, '>=', workMs, 'K1310'),
       checked
-        ? check('record', mul(recordNodes, record.capacityRps), '>=', attemptsPerSecond, 'K10')
-        : check('record', 0, '>=', 0, 'K10'),
+        ? check('record', mul(recordNodes, record.capacityRps), '>=', attemptsPerSecond, 'K1321')
+        : check('record', 0, '>=', 0, 'K1321'),
       check('repeats', repeatsPerSecond, '<=', targets.repeatsPerSecond, 'K1313'),
       budget(cost, targets),
     ],

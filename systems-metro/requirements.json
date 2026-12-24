@@ -41,7 +41,7 @@
     },
     {
       "id": "R5",
-      "text": "D5: No pilot. The whole curriculum, 13 lines and 114 stations, is built in this run. Owner words: U5.",
+      "text": "D5: No pilot. The whole curriculum, 13 lines and 114 stations, is built in this run. Owner words: U5. Amendment 12 (owner, 2026-12-24) adds six stations: 120.",
       "source": "user",
       "quote": "إحنا مش هنعمل تجربة أولى، ممكن نبدأ التنفيذ كله على بعضه",
       "check": {
@@ -149,7 +149,7 @@
     },
     {
       "id": "R17",
-      "text": "A2: The curriculum is the 13 lines and 114 stations in `curriculum.json`, ordered along the path of a request.",
+      "text": "A2: The curriculum is the 13 lines and 114 stations in `curriculum.json`, ordered along the path of a request, plus six Build Under Load stations at the end of lines 1, 2, 8, 10, 11 and 12 (amendment 12): 120.",
       "source": "user",
       "assumed": true,
       "check": {

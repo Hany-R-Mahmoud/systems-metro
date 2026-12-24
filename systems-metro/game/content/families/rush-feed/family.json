@@ -1,7 +1,7 @@
 {
   "family": "rush-feed",
   "template": "build",
-  "rules": ["K10", "K1310", "K1318", "K1319"],
+  "rules": ["K1321", "K1310", "K1318", "K1319"],
   "replay": "A seed changes post rates, follower counts, feed reads, stars followed, capacities, costs, read times, targets and starting build.",
   "view": {
     "label": "Simplified model",

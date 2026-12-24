@@ -7,7 +7,7 @@
    "id": "fleet-three-small",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -37,7 +37,7 @@
    "id": "fleet-two-small",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -67,7 +67,7 @@
    "id": "fleet-four-small",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -97,7 +97,7 @@
    "id": "fleet-one-large",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -127,7 +127,7 @@
    "id": "fleet-two-large",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -157,7 +157,7 @@
    "id": "fleet-busy-six-large",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -187,7 +187,7 @@
    "id": "fleet-busy-seven-large",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],
@@ -217,7 +217,7 @@
    "id": "fleet-busy-all-small",
    "tag": "rush-fleet",
    "rules": [
-    "K10",
+    "K1321",
     "K1301",
     "K1319"
    ],

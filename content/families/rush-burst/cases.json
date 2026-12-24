@@ -7,7 +7,7 @@
    "id": "burst-fits",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"
@@ -41,7 +41,7 @@
    "id": "burst-queue-short",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"
@@ -75,7 +75,7 @@
    "id": "burst-slow-drain",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"
@@ -109,7 +109,7 @@
    "id": "burst-over-budget",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"
@@ -143,7 +143,7 @@
    "id": "burst-falls-behind",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"
@@ -177,7 +177,7 @@
    "id": "burst-short-big-queue",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"
@@ -211,7 +211,7 @@
    "id": "burst-short-many-workers",
    "tag": "rush-burst",
    "rules": [
-    "K10",
+    "K1321",
     "K1306",
     "K1307",
     "K1319"

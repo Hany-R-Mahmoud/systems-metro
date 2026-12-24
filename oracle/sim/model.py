@@ -1,5 +1,5 @@
 """Reference model for rush-hour (contract section 6, K7-K12), availability (K7, K8)
-and the Build Under Load extensions (docs/model-extensions.md, K1301-K1320).
+and the Build Under Load extensions (docs/model-extensions.md, K1301-K1321).
 
 All arithmetic is exact: every number becomes a Fraction. Load case JSON with
 parse_float=Fraction so that no value ever passes through a float.
@@ -112,7 +112,7 @@ def _fleet(s, b):
     after = capacity - biggest
     values = {"capacityRps": capacity, "afterLossRps": after,
               "cost": _cost((b["small"], s["small"]), (b["large"], s["large"]))}
-    return values, [("capacity", capacity, ">=", rps, "K10"),
+    return values, [("capacity", capacity, ">=", rps, "K1321"),
                     ("oneDown", after, ">=", rps, "K1301")]
 
 
@@ -123,7 +123,7 @@ def _pool(s, b):
     capacity = b["appServers"] * _num(s["app"]["capacityRps"])
     values = {"connectionsNeeded": needed, "openConnections": opened,
               "appCapacityRps": capacity, "cost": _cost((b["appServers"], s["app"]))}
-    return values, [("capacity", capacity, ">=", rps, "K10"),
+    return values, [("capacity", capacity, ">=", rps, "K1321"),
                     ("enough", opened, ">=", needed, "K1302"),
                     ("dbLimit", opened, "<=", s["db"]["maxConnections"], "K1303")]
 
@@ -152,7 +152,7 @@ def _burst(s, b):
         drain = "never"
     values = {"workRps": work, "backlog": backlog, "queueHolds": holds, "drainSeconds": drain,
               "cost": _cost((b["workers"], s["worker"]), (b["queueBlocks"], s["queue"]))}
-    return values, [("keepsUp", work, ">=", normal, "K10"),
+    return values, [("keepsUp", work, ">=", normal, "K1321"),
                     ("queueFits", backlog, "<=", holds, "K1306"),
                     ("drain", drain, "<=", s["targets"]["drainSeconds"], "K1307")]
 
@@ -181,7 +181,7 @@ def _shortener(s, b):
               "cost": _cost((b["appServers"], app), (copies, db), (b["cache"], cache))}
     limit = _num(db["capacityRps"])
     return values, [
-        ("appCapacity", b["appServers"] * _num(app["capacityRps"]), ">=", reads + writes, "K10"),
+        ("appCapacity", b["appServers"] * _num(app["capacityRps"]), ">=", reads + writes, "K1321"),
         ("dbLoad", node, "<=", limit, "K1304", copies > 0 and node <= limit),
         ("latency", redirect, "<=", s["targets"]["redirectMs"], "K11"),
     ]
@@ -196,8 +196,8 @@ def _limiter(s, b):
     values = {"storeRps": store_rps, "overshoot": overshoot, "addedMs": added,
               "cost": _cost((b["servers"], limiter), (b["storeNodes"], store))}
     return values, [
-        ("serverCapacity", b["servers"] * _num(limiter["capacityRps"]), ">=", rps, "K10"),
-        ("storeCapacity", b["storeNodes"] * _num(store["capacityRps"]), ">=", store_rps, "K10"),
+        ("serverCapacity", b["servers"] * _num(limiter["capacityRps"]), ">=", rps, "K1321"),
+        ("storeCapacity", b["storeNodes"] * _num(store["capacityRps"]), ">=", store_rps, "K1321"),
         ("latency", added, "<=", s["targets"]["addedMs"], "K1309"),
         ("overshoot", overshoot, "<=", s["targets"]["overshoot"], "K1309"),
     ]
@@ -215,7 +215,7 @@ def _feed(s, b):
               "cost": _cost((b["workers"], s["worker"]), (b["storeNodes"], s["store"]))}
     return values, [
         ("workers", b["workers"] * _num(s["worker"]["writesPerSecond"]), ">=", writes, "K1310"),
-        ("store", b["storeNodes"] * _num(s["store"]["capacityRps"]), ">=", store_rps, "K10"),
+        ("store", b["storeNodes"] * _num(s["store"]["capacityRps"]), ">=", store_rps, "K1321"),
         ("latency", feed_ms, "<=", s["targets"]["feedMs"], "K1318"),
     ]
 
@@ -252,7 +252,7 @@ def _notify(s, b):
               "cost": _cost((b["workers"], s["worker"]), (b["recordNodes"], s["record"]))}
     record = b["recordNodes"] * _num(s["record"]["capacityRps"])  # 0 when unchecked
     return values, [("workers", worker_ms, ">=", work, "K1310"),
-                    ("record", record, ">=", attempts if checked else 0, "K10"),
+                    ("record", record, ">=", attempts if checked else 0, "K1321"),
                     ("repeats", repeats, "<=", s["targets"]["repeatsPerSecond"], "K1313")]
 
 

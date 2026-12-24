@@ -60,7 +60,7 @@ export function generate(seed, tag = 'rush-pool', level = 0) {
   const made = {
     id: `rush-pool-seed-${seed}`,
     tag,
-    rules: ['K10', 'K1302', 'K1303', 'K1319'],
+    rules: ['K1321', 'K1302', 'K1303', 'K1319'],
     synthetic: true,
     ask: 'Change the build until it carries the load and meets every target.',
     scenario,

@@ -91,6 +91,28 @@ test('reports each problem as file: problem and writes nothing', () => {
   }
 });
 
+test('added.json puts stations after the last one of a line', () => {
+  const content = join(temp, 'added');
+  cpSync(fixtures, content, { recursive: true });
+  mkdirSync(join(content, 'lines/L10'), { recursive: true });
+  const added = join(content, 'lines/L10/added.json');
+  const next = { id: 'L10-S09', title: 'One more', play: 'rush-hour', goal: 'Try it.' };
+  writeFileSync(added, JSON.stringify([next]));
+  const out = join(temp, 'added-out');
+  const run = build(content, out);
+  assert.equal(run.status, 0, run.stderr);
+  const { curriculum } = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
+  assert.deepEqual(curriculum.lines.find((l) => l.id === 'L10').stations.at(-1), next);
+  assert.equal(curriculum.stationCount, 115);
+  assert.equal(existsSync(join(out, 'lines/L10')), false);
+  for (const [change, text] of [[{ id: 'L10-S10' }, 'must be "L10-S09"'], [{ title: '' }, 'needs a title'], [{ play: 'quiz' }, 'play "quiz"']]) {
+    writeFileSync(added, JSON.stringify([{ ...next, ...change }]));
+    const bad = build(content, join(temp, 'added-bad'));
+    assert.equal(bad.status, 1);
+    assert.ok(bad.stderr.includes(text), bad.stderr);
+  }
+});
+
 test('the gold rules and gold cases build and load', async () => {
   const content = join(temp, 'gold');
   const out = join(temp, 'gold-out');

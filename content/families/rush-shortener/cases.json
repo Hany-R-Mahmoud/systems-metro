@@ -7,9 +7,9 @@
    "id": "short-fits",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -48,9 +48,9 @@
    "id": "short-app-short",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -89,9 +89,9 @@
    "id": "short-no-cache-slow",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -130,9 +130,9 @@
    "id": "short-over-budget",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -171,9 +171,9 @@
    "id": "short-writes-one-copy",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -212,9 +212,9 @@
    "id": "short-writes-two-copies",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -253,9 +253,9 @@
    "id": "short-cold-no-cache",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
@@ -294,9 +294,9 @@
    "id": "short-cold-with-cache",
    "tag": "rush-shortener",
    "rules": [
-    "K10",
-    "K11",
     "K1304",
+    "K1321",
+    "K11",
     "K1319"
    ],
    "synthetic": true,
