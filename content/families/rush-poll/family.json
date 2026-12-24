@@ -1,0 +1,160 @@
+{
+ "family": "rush-poll",
+ "template": "build",
+ "rules": [
+  "K233",
+  "K1321",
+  "K234",
+  "K1319"
+ ],
+ "replay": "A seed changes the partners, their change rate, page times, server size and cost, the targets and the build.",
+ "view": {
+  "label": "Simplified model",
+  "facts": [
+   {
+    "label": "Partners",
+    "path": "$.scenario.partners",
+    "unit": "partners"
+   },
+   {
+    "label": "Changes per partner",
+    "path": "$.scenario.changesPerSecond",
+    "unit": "per s"
+   }
+  ],
+  "parts": [
+   {
+    "id": "servers",
+    "label": "API servers",
+    "piece": "service",
+    "kind": "count",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "cost": "$.scenario.server.unitCost",
+    "stats": [
+     {
+      "label": "One takes",
+      "path": "$.scenario.server.capacityRps",
+      "unit": "req/s"
+     }
+    ]
+   },
+   {
+    "id": "pollSeconds",
+    "label": "Seconds between polls",
+    "piece": "clock",
+    "kind": "count",
+    "min": 5,
+    "max": 60,
+    "step": 5,
+    "cost": null,
+    "stats": []
+   },
+   {
+    "id": "pageItems",
+    "label": "Items per page",
+    "piece": "queue",
+    "kind": "count",
+    "min": 20,
+    "max": 200,
+    "step": 20,
+    "cost": null,
+    "stats": [
+     {
+      "label": "Page base time",
+      "path": "$.scenario.baseMs",
+      "unit": "ms"
+     },
+     {
+      "label": "Each item adds",
+      "path": "$.scenario.itemMs",
+      "unit": "ms"
+     }
+    ]
+   }
+  ],
+  "checks": {
+   "capacity": {
+    "label": "Server capacity",
+    "unit": "req/s",
+    "fail": "The servers can take {actual} req/s and the partners send {limit} req/s."
+   },
+   "wait": {
+    "label": "News delay",
+    "unit": "s",
+    "fail": "News can wait {actual} s for the next poll, and the target is {limit} s."
+   },
+   "page": {
+    "label": "Page time",
+    "unit": "ms",
+    "fail": "A page takes {actual} ms to answer, and the target is {limit} ms."
+   },
+   "budget": {
+    "label": "Cost",
+    "unit": "cost",
+    "fail": "Too expensive: this build costs {actual} and the budget is {limit}."
+   }
+  },
+  "diagram": {
+   "nodes": [
+    {
+     "id": "client",
+     "piece": "client",
+     "label": "Partners",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "poll",
+     "piece": "clock",
+     "label": "Poll interval",
+     "part": "pollSeconds",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "api",
+     "piece": "service",
+     "label": "API servers",
+     "part": "servers",
+     "at": [
+      2,
+      0
+     ]
+    },
+    {
+     "id": "page",
+     "piece": "queue",
+     "label": "Page of changes",
+     "part": "pageItems",
+     "at": [
+      3,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "client",
+     "to": "poll",
+     "label": "waits"
+    },
+    {
+     "from": "poll",
+     "to": "api",
+     "label": "asks"
+    },
+    {
+     "from": "api",
+     "to": "page",
+     "label": "sends"
+    }
+   ]
+  }
+ }
+}
