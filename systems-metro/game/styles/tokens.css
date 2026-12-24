@@ -56,6 +56,13 @@
   --t-move: 260ms;
 }
 
+/* a full-size window on a large monitor is read from further away */
+@media (min-width: 1600px) and (min-height: 900px) {
+  :root { --fs-sm: 18px; --fs-base: 18px; --fs-md: 21px; --fs-lg: 27px; --fs-xl: 36px; }
+  /* the drawn map already grows with the window */
+  .map-drawing { --fs-sm: 14px; --fs-base: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --t-fast: 0ms; --t-move: 0ms; }
 }

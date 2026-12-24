@@ -363,7 +363,8 @@ async function boot() {
       el.style.setProperty('--line-text', ['L04', 'L13'].includes(line.id) ? 'var(--ink)' : 'var(--paper)');
     }
     const name = s.screen === 'ruling' ? 'play' : s.screen;
-    Promise.resolve().then(() => SCREENS[name](el, s, from, fromMenu)).then((view) => {
+    // Several moves in one go: only the last screen is worth drawing.
+    Promise.resolve().then(() => (current === mine ? SCREENS[name](el, s, from, fromMenu) : null)).then((view) => {
       if (current !== mine) {
         view?.destroy();
         return;

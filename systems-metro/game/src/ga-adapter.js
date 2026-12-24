@@ -6,14 +6,17 @@ const controls = () => [...document.querySelectorAll('[data-ga-action]')].filter
   el.dataset.gaAction !== 'source' && !el.disabled && el.getClientRects().length > 0
   && getComputedStyle(el).visibility !== 'hidden'));
 
-// A screen is drawn a moment after the state changes. Until then its buttons don't exist, but its moves do.
-const drawn = () => Boolean(document.querySelector('.sm-ui-view')?.childElementCount);
-
 const labelOf = (el) => (el.getAttribute('aria-label') ?? el.textContent).trim();
 
 export function installAdapter({ game, content, store, hook }) {
   const ids = Object.keys(content.stations);
-  const done = () => ids.filter((id) => stationDone(id, content.stations, store.read())).length;
+  const done = () => {
+    const save = store.read();
+    return save.done.length && ids.filter((id) => stationDone(id, content.stations, save)).length;
+  };
+  // A screen is drawn a moment after the state changes. Until then its buttons don't exist, but its moves do.
+  let trying = false;
+  const drawn = () => !trying && Boolean(document.querySelector('.sm-ui-view')?.childElementCount);
 
   window.__GA__ = {
     version: 1,
@@ -39,6 +42,10 @@ export function installAdapter({ game, content, store, hook }) {
     restore(snap) {
       store.scratch(true, snap.save);
       game.restore(snap.game);
+    },
+    withoutNotifications(run) {
+      trying = true;
+      try { return game.quietly(run); } finally { trying = false; }
     },
     actionTags: () => [],
     // Beat ids of design/levels.json during play, else the screen.
