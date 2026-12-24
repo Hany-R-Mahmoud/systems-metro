@@ -1,0 +1,279 @@
+{
+ "family": "rush-signin",
+ "replay": "A seed changes the sign-in rate, the signed-in users, the server size and cost, the targets and the build.",
+ "model": "See docs/model-extensions.md, signin. Steady state, averages only.",
+ "cases": [
+  {
+   "id": "signin-staff-short",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Monday morning on a staff tool. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 40,
+    "activeUsers": 90000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 4000,
+     "unitCost": 60
+    },
+    "targets": {
+     "rounds": 600,
+     "signInMs": 350,
+     "tokenMinutes": 15,
+     "budget": 250
+    }
+   },
+   "build": {
+    "servers": 3,
+    "rounds": 600,
+    "tokenMinutes": 15
+   }
+  },
+  {
+   "id": "signin-staff-weak",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Monday morning on a staff tool. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 40,
+    "activeUsers": 90000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 4000,
+     "unitCost": 60
+    },
+    "targets": {
+     "rounds": 600,
+     "signInMs": 350,
+     "tokenMinutes": 15,
+     "budget": 250
+    }
+   },
+   "build": {
+    "servers": 4,
+    "rounds": 200,
+    "tokenMinutes": 15
+   }
+  },
+  {
+   "id": "signin-staff-long",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Monday morning on a staff tool. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 40,
+    "activeUsers": 90000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 4000,
+     "unitCost": 60
+    },
+    "targets": {
+     "rounds": 600,
+     "signInMs": 350,
+     "tokenMinutes": 15,
+     "budget": 250
+    }
+   },
+   "build": {
+    "servers": 4,
+    "rounds": 600,
+    "tokenMinutes": 60
+   }
+  },
+  {
+   "id": "signin-staff-spare",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Monday morning on a staff tool. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 40,
+    "activeUsers": 90000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 4000,
+     "unitCost": 60
+    },
+    "targets": {
+     "rounds": 600,
+     "signInMs": 350,
+     "tokenMinutes": 15,
+     "budget": 250
+    }
+   },
+   "build": {
+    "servers": 6,
+    "rounds": 600,
+    "tokenMinutes": 15
+   }
+  },
+  {
+   "id": "signin-app-slow",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "A public app with many signed-in users. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 30,
+    "activeUsers": 1800000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 2000,
+     "unitCost": 35
+    },
+    "targets": {
+     "rounds": 300,
+     "signInMs": 200,
+     "tokenMinutes": 30,
+     "budget": 315
+    }
+   },
+   "build": {
+    "servers": 9,
+    "rounds": 500,
+    "tokenMinutes": 30
+   }
+  },
+  {
+   "id": "signin-app-renewals",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "A public app with many signed-in users. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 30,
+    "activeUsers": 1800000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 2000,
+     "unitCost": 35
+    },
+    "targets": {
+     "rounds": 300,
+     "signInMs": 200,
+     "tokenMinutes": 30,
+     "budget": 315
+    }
+   },
+   "build": {
+    "servers": 9,
+    "rounds": 300,
+    "tokenMinutes": 10
+   }
+  },
+  {
+   "id": "signin-staff-ready",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "Monday morning on a staff tool. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 40,
+    "activeUsers": 90000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 4000,
+     "unitCost": 60
+    },
+    "targets": {
+     "rounds": 600,
+     "signInMs": 350,
+     "tokenMinutes": 15,
+     "budget": 250
+    }
+   },
+   "build": {
+    "servers": 4,
+    "rounds": 600,
+    "tokenMinutes": 15
+   }
+  },
+  {
+   "id": "signin-app-ready",
+   "tag": "rush-signin",
+   "rules": [
+    "K1134",
+    "K1107",
+    "K1135",
+    "K1319"
+   ],
+   "synthetic": true,
+   "ask": "A public app with many signed-in users. Change the build until every target of this team is met.",
+   "scenario": {
+    "model": "signin",
+    "loginsPerSecond": 30,
+    "activeUsers": 1800000,
+    "hashMs": 50,
+    "refreshMs": 10,
+    "server": {
+     "workMs": 2000,
+     "unitCost": 35
+    },
+    "targets": {
+     "rounds": 300,
+     "signInMs": 200,
+     "tokenMinutes": 30,
+     "budget": 315
+    }
+   },
+   "build": {
+    "servers": 8,
+    "rounds": 400,
+    "tokenMinutes": 30
+   }
+  }
+ ]
+}
