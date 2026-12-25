@@ -7,3 +7,5 @@ node_modules
 .worktrees
 systems-metro/qa/shots/
 .DS_Store
+.vercel
+.env*
