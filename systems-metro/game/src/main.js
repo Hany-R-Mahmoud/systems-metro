@@ -107,6 +107,7 @@ async function boot() {
     applying = true;
     const [head = '', step] = hash.replace(/^#\/?/, '').split('/');
     if (head === '') game.act('open:title');
+    else if (head === 'start') game.act('open:map', { start: true });
     else if (['credits', 'progress', 'howto'].includes(head)) game.act(`open:${head}`);
     else if (lineOf(head) && step === undefined) game.act(`line:${head}`);
     else if (game.act(`station:${head}`)) {

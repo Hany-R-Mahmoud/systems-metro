@@ -30,9 +30,47 @@
   <link rel="stylesheet" href="src/play/play.css">
   <link rel="stylesheet" href="src/play/build/build.css">
   <link rel="stylesheet" href="styles/ui.css">
-  <script type="module" src="src/main.js"></script>
+  <link rel="stylesheet" href="styles/landing.css">
+  <script type="module" src="src/entry.js"></script>
 </head>
 <body>
-  <main id="app"></main>
+  <main id="app" hidden></main>
+  <main id="landing" hidden>
+    <div class="canvas">
+      <header>
+        <div class="brand"><b>S</b>Systems<sup>Metro</sup></div>
+        <button class="menu glass" aria-label="Metro menu" aria-expanded="false" aria-controls="routes">☰</button>
+        <nav id="routes" aria-label="Explore lines">
+          <a href="?play#/L01">Network</a><a href="?play#/L02">API</a>
+          <a href="?play#/L04">Cache</a><a href="?play#/L05">Database</a>
+          <a href="?play#/L09">Reliability</a><a href="?play#/L11">Security</a>
+          <a class="progress" href="?play#/progress">Progress</a>
+          <a class="pill glass" href="?play#/map">Open map</a>
+        </nav>
+      </header>
+      <section class="intro">
+        <h1><span><span>Learn system</span></span> <span><span>design, station</span></span> <span><span>by station.</span></span></h1>
+        <p>Trace a request from DNS to the database. Fix broken connections and see how your design holds up under load.</p>
+        <div class="actions">
+          <a class="pill primary" href="?play#/start">Start playing</a>
+          <a class="pill glass" href="?play#/howto">How to play</a>
+        </div>
+        <div class="stats"><span>13 <small>lines</small></span><span>120 <small>stations</small></span><span>3 <small>play modes</small></span></div>
+      </section>
+      <div class="stack">
+        <video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <a class="glass note network" href="?play#/L01">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><circle cx="6" cy="24" r="4"/><circle cx="26" cy="24" r="4"/><path d="M14 10 8 20M18 10l6 10M10 24h12"/></svg>
+          <strong>Network Line</strong><span>How does a domain name become an IP address?</span>
+        </a>
+        <a class="glass note security" href="?play#/L11">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V5h5v5h5V5h6v5h5V5h5v22h-4M3 27h4"/><rect x="10" y="21" width="12" height="9" rx="2"/><path d="M13 21v-3a3 3 0 0 1 6 0v3m-3 4v2"/></svg>
+          <strong>Security Line</strong><span>Which requests should get through the gate?</span>
+        </a>
+        <button class="pause glass" aria-label="Pause animation" hidden>Ⅱ</button>
+      </div>
+      <footer aria-label="Topics"><a href="?play#/L01">DNS</a><a href="?play#/L02">HTTP</a><a href="?play#/L05">SQL</a><a href="?play#/L04">CACHE</a></footer>
+    </div>
+  </main>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Template of game/sw.js. tools/build-sw.mjs fills the placeholders; never edit the generated file.
-const VERSION = '893aa66baa0e2a75';
+const VERSION = '59a12478fafdc100';
 const FILES = [
  "art/cast-conductor.webp",
  "art/conductor-cheer.webp",
@@ -32,6 +32,8 @@ const FILES = [
  "art/play-journey.webp",
  "art/play-workshop.webp",
  "art/rush-hour.webp",
+ "art/stack.mp4",
+ "art/stack.webp",
  "art/title.webp",
  "assets/manifest.json",
  "content/families/_model/model.js",
@@ -759,7 +761,11 @@ const FILES = [
  "content/lines/L13/L13-S07.json",
  "content/lines/L13/L13-S08.json",
  "fonts/OFL-atkinson-hyperlegible-next.txt",
+ "fonts/OFL-dm-sans.txt",
+ "fonts/OFL-inter.txt",
  "fonts/atkinson-hyperlegible-next-latin-600.woff2",
+ "fonts/dm-sans.woff2",
+ "fonts/inter.woff2",
  "i18n/en.json",
  "icons/apple-touch-icon.png",
  "icons/icon-192.png",
@@ -775,6 +781,7 @@ const FILES = [
  "src/card/card.js",
  "src/card/ruling.js",
  "src/content.js",
+ "src/entry.js",
  "src/ga-adapter.js",
  "src/game.js",
  "src/i18n.js",
@@ -832,6 +839,7 @@ const FILES = [
  "styles/base.css",
  "styles/card.css",
  "styles/fonts.css",
+ "styles/landing.css",
  "styles/screens.css",
  "styles/tokens.css",
  "styles/ui.css",
