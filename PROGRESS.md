@@ -201,3 +201,4 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Wait for lead notes. Merge on `MERGE READY`. Forward owner gate verdicts to lead A.
 - When `systems-metro/tools/build.mjs` reaches `main`: run it after each merge that changes `/content/` and commit `game/content/` and `game/sw.js`.
 - After the first hour: `owf.py usage` on the build folder, numbers to the owner.
+- 2026-12-25: Published `bfeca10271c59a74dd21b30ce832780c8a2e7f0c` (`published-1`) from the [private GitHub repo](https://github.com/Hany-R-Mahmoud/systems-metro) to [production](https://systems-metro.vercel.app/). CLI and Git-triggered deploys succeeded. All 78 tests and 996 HTTP checks passed. At 390×844 and 1280×800, the landing page and title opened, the map showed 13 lines, and station L01-S01 started with a clean console.
