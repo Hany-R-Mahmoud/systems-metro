@@ -35,3 +35,23 @@ test('the level reaches generate, 0 unless given', () => {
   pickCase(spy, 't', 1, 2, undefined, 1);
   assert.deepEqual(seen, [0, 1]);
 });
+
+test('generateFirst generates on attempt 0 at the given level and retries from attempt 0', () => {
+  const seen = [];
+  const gen = {
+    meta: { family: 't', template: 'trace', view: { diagram: { nodes: [{ id: 'a', label: 'A', piece: 'client' }], links: [] }, start: 'a' } },
+    cases: [{ id: 'static', tag: 't', ask: 'Go.' }],
+    solve: (c) => ({ answer: Array.from({ length: c.size + 1 }, () => 'a') }),
+    generate: (seed, tag, level) => {
+      seen.push([seed, level]);
+      return { id: `g${seed}`, tag, ask: 'Go.', size: seed % 3 };
+    },
+  };
+  const first = pickCase(gen, 't', 42, 0, undefined, 1, null, { generateFirst: true });
+  assert.equal(first.id, 'g42');
+  assert.deepEqual(seen, [[42, 1]]);
+  const seedOf = (n) => 100 + n;
+  const retry = pickCase(gen, 't', seedOf(1), 1, undefined, 1, seedOf, { generateFirst: true });
+  assert.notEqual(retry.id, 'g100');
+  assert.ok(retry.id.startsWith('g'));
+});

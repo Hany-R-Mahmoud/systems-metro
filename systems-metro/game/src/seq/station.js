@@ -28,3 +28,21 @@ export function lineDone(line, stations, save) {
 export function suggestedLine(curriculum, stations, save) {
   return curriculum.lines.find((line) => !lineDone(line, stations, save))?.id ?? null;
 }
+
+export function nextStation(curriculum, stations, save, bookmark) {
+  const route = curriculum.lines.flatMap(line => line.stations);
+  const pending = s => !stationDone(s.id, stations, save);
+  const at = save.seen.includes(bookmark) ? route.findIndex(s => s.id === bookmark) : -1;
+  if (at >= 0) return route.slice(at).find(pending) ?? route.find(pending);
+  return route.find(s => pending(s) && save.done.some(key => key.startsWith(`${s.id}#`)))
+    ?? route.find(s => pending(s) && save.seen.includes(s.id)) ?? route.find(pending);
+}
+
+export const stages = [
+  { name: 'Foundations', lines: [1, 2], goal: 'Trace a request and learn how programs talk.' },
+  { name: 'Serving requests', lines: [3, 4, 5], goal: 'Share traffic, reuse answers and store data.' },
+  { name: 'Distributed systems', lines: [6, 7, 8], goal: 'Split work across machines and keep them in sync.' },
+  { name: 'Production readiness', lines: [9, 10, 11], goal: 'Recover from failure, monitor services and control access.' },
+  { name: 'System architecture', lines: [12], goal: 'Choose service boundaries and how parts communicate.' },
+  { name: 'Final projects', lines: [13], goal: 'Build eight systems under real design constraints.' },
+];

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lineDone, nextStep, states, suggestedLine } from '../../systems-metro/game/src/seq/station.js';
+import { lineDone, nextStation, nextStep, states, suggestedLine } from '../../systems-metro/game/src/seq/station.js';
 
 const curriculum = { lines: [{ id: 'L01', stations: [{ id: 'L01-S01' }, { id: 'L01-S02' }] }] };
 const stations = { 'L01-S01': [{ required: true }, { required: false }] };
@@ -32,4 +32,13 @@ test('a save from before a line grew: everything done stays done, one station is
   assert.deepEqual(states(grown, all, data), { 'L01-S01': 'done', 'L01-S02': 'done', 'L01-S03': 'new' });
   assert.equal(lineDone(grown.lines[0], all, data), false);
   assert.equal(suggestedLine(grown, all, data), 'L01');
+});
+
+test('nextStation recommends L01-S02 after required L01-S01#0 even without optional practices', () => {
+  const all = { ...stations, 'L01-S02': [{ required: true }] };
+  const s = save(['L01-S01#0'], ['L01-S01']);
+  assert.equal(nextStation(curriculum, all, s, 'L01-S01').id, 'L01-S02');
+  assert.equal(nextStation(curriculum, all, s, null).id, 'L01-S02');
+  const full = save(['L01-S01#0', 'L01-S02#0'], ['L01-S01', 'L01-S02']);
+  assert.equal(nextStation(curriculum, all, full, 'L01-S02'), undefined);
 });

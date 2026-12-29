@@ -64,7 +64,16 @@
 
 .sm-ui-fill { flex: 1; min-height: 0; }
 .sm-ui-map { display: flex; flex-direction: column; height: 100%; padding: var(--gap-2); }
-.sm-ui-hint { text-align: center; }
+.sm-ui-hint { display: flex; justify-content: center; align-items: center; gap: 16px; font: 16px/1.2 var(--font-sign); }
+.sm-ui-hint a { color: var(--ink); text-underline-offset: 3px; }
+.sm-stages { flex: none; }
+.sm-stages summary { cursor: pointer; padding: 12px 4px; }
+.sm-ui-hint:has(details[open]) { display: block; overflow: auto; max-height: 100%; padding: 12px; }
+.sm-ui-map:has(.sm-stages[open]) .sm-ui-fill { visibility: hidden; flex: 0; }
+.sm-stages div { display: flex; align-items: center; gap: 0 20px; flex-wrap: wrap; border-top: 1px solid var(--pale); padding-block: 10px; }
+.sm-stages a { display: flex; align-items: center; min-height: 44px; color: var(--line-01); }
+.sm-guide { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.3; }
+.sm-guide img { flex: none; mix-blend-mode: multiply; }
 .sm-ui-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .sm-ui-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-2); }

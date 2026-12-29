@@ -1,7 +1,7 @@
 import { make, button, heading, sourceLink } from './card.js';
 import { markIcon } from '../play/frame.js';
 
-export function mountRuling(el, { t, outcome, rules = [], sources = [], simplified, last, pose, onRetry, onNext }) {
+export function mountRuling(el, { t, outcome, rules = [], sources = [], simplified, last, pose, practice, onRetry, onNext }) {
   const root = make('section', 'sm-ruling');
   const head = make('div', 'sm-ruling-head');
   if (pose) head.append(pose);
@@ -13,6 +13,7 @@ export function mountRuling(el, { t, outcome, rules = [], sources = [], simplifi
   root.append(head);
 
   const scroll = make('div', 'sm-ruling-scroll');
+  if (outcome.ok && practice) scroll.append(practice);
   if (simplified) scroll.append(make('p', 'sm-ruling-model', t('model.label', 'Simplified model')));
   if (outcome.notes?.length) {
     const notes = make('ul', 'sm-ruling-notes');

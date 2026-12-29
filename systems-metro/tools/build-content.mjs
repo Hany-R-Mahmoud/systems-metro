@@ -69,6 +69,20 @@ for (const line of curriculum.lines) {
 }
 curriculum.stationCount = curriculum.lines.reduce((n, l) => n + l.stations.length, 0);
 const stationInfo = new Map(curriculum.lines.flatMap((l) => l.stations.map((s) => [s.id, { station: s, line: l.id }])));
+// Optional preparation, never a gate. Only link backwards in the published route.
+const warmupsFile = 'warmups.json';
+if (existsSync(join(contentDir, warmupsFile))) {
+  const warmups = parse(warmupsFile, readFileSync(join(contentDir, warmupsFile))) ?? {};
+  const earlier = new Set();
+  for (const [id, { station }] of stationInfo) {
+    const ids = warmups[id];
+    if (!Array.isArray(ids) || !ids.every(ref => earlier.has(ref))) {
+      problem(warmupsFile, `${id} needs a list of earlier stations`);
+    } else station.warmups = ids;
+    earlier.add(id);
+  }
+  for (const id of Object.keys(warmups)) if (!stationInfo.has(id)) problem(warmupsFile, `unknown station ${id}`);
+}
 
 // Rules and sources. All files are read first: a rule may use a source named in another file.
 const rules = new Map();

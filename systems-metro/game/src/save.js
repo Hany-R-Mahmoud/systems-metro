@@ -65,6 +65,14 @@ export function createStore(storage) {
 
   return {
     read,
+    // A local bookmark, separate from transferable achievements.
+    bookmark(id) {
+      if (mem) return null;
+      try {
+        if (id) target().setItem(`${KEY}:station`, id);
+        else return target().getItem(`${KEY}:station`);
+      } catch { return null; }
+    },
     // Reads again first, so what a second tab saved is kept. Returns true when the save is stored.
     write(update, { replaceCorrupt = false } = {}) {
       if (mem) {

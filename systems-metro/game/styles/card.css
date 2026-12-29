@@ -151,6 +151,20 @@
 .sm-card-text { display: flex; flex: 0 1 auto; flex-direction: column; align-items: flex-end; gap: var(--gap-2); min-height: 0; }
 .sm-card .sm-card-points { flex: 0 1 auto; align-self: stretch; min-height: 0; overflow-y: auto; padding-left: var(--gap-5); }
 .sm-card-points li + li { margin-top: var(--gap-2); }
+.sm-card-warmups {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--gap-1) var(--gap-3);
+  font-size: var(--fs-sm);
+}
+.sm-card-warmups-label { font-weight: 600; white-space: nowrap; }
+@media (max-width: 799px) {
+  .sm-card-warmups { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+  .sm-card-warmups .sm-card-link { flex: none; white-space: nowrap; }
+}
 .sm-card-diagram {
   position: relative;
   flex: 1 1 0;

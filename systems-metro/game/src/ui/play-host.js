@@ -119,6 +119,14 @@ export function mountPlay(el, { game, content, t, from = null }) {
 
     const options = { family: family.meta, view: family.meta.view, data: family.data, case: c, onSubmit };
     handle = template.mount(host, options);
+    if (def.family === 'dns-lookup') {
+      const cold = !c.address && !c.domainNs && !c.tldNs;
+      if (cold) host.querySelector('.sm-play-facts').hidden = true;
+      const tip = cold ? `Nothing cached for ${c.name}. Tap Resolver first. Return to it after each server.`
+        : 'Check the address first. A record expires when its age reaches its TTL.';
+      host.querySelector('.sm-play-ask').before(h('p', { class: 'sm-guide' },
+        h('img', { src: 'art/conductor-point.webp', alt: '', width: 44, height: 44 }), tip));
+    }
     board.addEventListener('scroll', reach, { passive: true });
     observer = new ResizeObserver(reach);
     for (const each of [board, host, host.firstElementChild]) if (each) observer.observe(each);
@@ -141,7 +149,9 @@ export function mountPlay(el, { game, content, t, from = null }) {
       rules,
       sources,
       simplified: family.meta.template !== 'build' && rules.some((r) => r.boundary === 'simplified'),
-      last: step + 1 >= content.stations[station].length,
+      last: !content.stations[station].slice(step + 1).some(s => s.required !== false),
+      practice: content.stations[station][step + 1]?.required === false
+        ? buttonForPractice(step) : null,
       pose: picture(outcome.ok ? 'conductor-cheer' : 'conductor-oops', { width: 768, height: 768 }),
       onRetry: () => game.act('retry'),
       onNext: () => game.act('next'),
@@ -151,6 +161,13 @@ export function mountPlay(el, { game, content, t, from = null }) {
     reach();
     // two frames, so the template's own scroll has run
     requestAnimationFrame(() => requestAnimationFrame(settle));
+  }
+
+  function buttonForPractice(index) {
+    const label = ['A saved address', 'An expired address', 'Mixed records'][index];
+    const button = h('button', { type: 'button', class: 'sm-ui-btn', 'data-ga-action': 'practice' }, `Practice: ${label}`);
+    button.onclick = () => game.act('practice');
+    return button;
   }
 
   // The least scroll from the top that shows what lies between, its top first if it is too tall.

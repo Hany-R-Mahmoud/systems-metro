@@ -35,41 +35,80 @@
 <body>
   <main id="app" hidden></main>
   <main id="landing" hidden>
-    <div class="canvas">
-      <header>
-        <div class="brand"><b>S</b>Systems<sup>Metro</sup></div>
-        <button class="menu glass" aria-label="Metro menu" aria-expanded="false" aria-controls="routes">☰</button>
-        <nav id="routes" aria-label="Explore lines">
-          <a href="?play#/L01">Network</a><a href="?play#/L02">API</a>
-          <a href="?play#/L04">Cache</a><a href="?play#/L05">Database</a>
-          <a href="?play#/L09">Reliability</a><a href="?play#/L11">Security</a>
-          <a class="progress" href="?play#/progress">Progress</a>
-          <a class="pill glass" href="?play#/map">Open map</a>
-        </nav>
-      </header>
-      <section class="intro">
-        <h1><span><span>Learn system</span></span> <span><span>design, station</span></span> <span><span>by station.</span></span></h1>
-        <p>Trace a request from DNS to the database. Fix broken connections and see how your design holds up under load.</p>
-        <div class="actions">
-          <a class="pill primary" href="?play#/start">Start playing</a>
-          <a class="pill glass" href="?play#/howto">How to play</a>
-        </div>
-        <div class="stats"><span>13 <small>lines</small></span><span>120 <small>stations</small></span><span>3 <small>play modes</small></span></div>
-      </section>
-      <div class="stack">
-        <video muted loop playsinline preload="none" aria-hidden="true"></video>
-        <a class="glass note network" href="?play#/L01">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><circle cx="6" cy="24" r="4"/><circle cx="26" cy="24" r="4"/><path d="M14 10 8 20M18 10l6 10M10 24h12"/></svg>
-          <strong>Network Line</strong><span>How does a domain name become an IP address?</span>
-        </a>
-        <a class="glass note security" href="?play#/L11">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V5h5v5h5V5h6v5h5V5h5v22h-4M3 27h4"/><rect x="10" y="21" width="12" height="9" rx="2"/><path d="M13 21v-3a3 3 0 0 1 6 0v3m-3 4v2"/></svg>
-          <strong>Security Line</strong><span>Which requests should get through the gate?</span>
-        </a>
-        <button class="pause glass" aria-label="Pause animation" hidden>Ⅱ</button>
+    <header>
+      <div class="brand"><img src="icons/icon-192.png" alt="" width="48" height="48">Systems Metro</div>
+      <button class="menu" aria-label="Metro menu" aria-expanded="false" aria-controls="routes">☰</button>
+      <nav id="routes" aria-label="Explore Systems Metro">
+        <a href="#challenge">Try a station</a><a href="#lines">Explore lines</a>
+        <a href="?play#/progress">Progress</a><a class="outline" href="?play#/map">Open map</a>
+      </nav>
+    </header>
+    <section class="intro">
+      <div class="copy">
+        <h1>Learn system<br>design, <span>station<br>by station.</span></h1>
+        <p>Follow a web request from DNS to the database. Fix broken connections and see how your design holds up under load.</p>
+        <div class="actions"><a class="start" href="?play#/start">Start learning</a><a href="?play#/howto">How to play</a></div>
+        <div class="next-stop"></div>
+        <div class="stats"><span><b>13</b> lines</span><span><b>120</b> stations</span><span><b>3</b> play modes</span></div>
       </div>
-      <footer aria-label="Topics"><a href="?play#/L01">DNS</a><a href="?play#/L02">HTTP</a><a href="?play#/L05">SQL</a><a href="?play#/L04">CACHE</a></footer>
-    </div>
+      <div class="diagram" role="group" aria-label="Preview a station">
+        <svg viewBox="0 0 760 640" aria-hidden="true"></svg>
+        <button class="conductor" aria-label="Say hello to the conductor"><span></span></button>
+        <a class="sign" href="?play#/L01-S01"><small>Network Line · 01</small><strong>Names to addresses</strong><span>Open station ↗</span></a>
+      </div>
+    </section>
+    <section class="trip">
+      <div class="row"><h2>Follow a request</h2><button class="outline" id="ride">Run the route</button></div>
+      <ol>
+        <li><b>DNS</b>Find the server’s address.</li>
+        <li><b>HTTP</b>Ask for a page.</li>
+        <li><b>Cache</b>Look for a saved answer.</li>
+        <li><b>Database</b>Read the data on a cache miss.</li>
+      </ol>
+    </section>
+    <section class="journey">
+      <h2>Your learning journey</h2>
+      <p>Start with Network or pick a topic. Every line is open.</p>
+      <div class="stages"></div>
+    </section>
+    <section id="challenge" class="split">
+      <div><h2>What stays<br>in the cache?</h2><p>The cache holds two keys. When a third arrives, the key that went unused the longest has to go.</p><small>Practice preview · No progress saved</small></div>
+      <div class="puzzle">
+        <div class="row"><b>④ &nbsp; Cache Line</b><small>Station 05 / 09</small></div>
+        <div class="question">
+          <h3>Make room for C</h3>
+          <div class="sequence"><img loading="lazy" src="art/station-L04-S05.webp" width="118" height="118" alt=""><span>A</span>→<span>B</span>→<span>A</span>→<span>C</span></div>
+          <p>Which key leaves when C arrives?</p>
+          <div class="choices"><button value="A">Remove A</button><button value="B">Remove B</button></div>
+          <div class="feedback"><img loading="lazy" width="72" height="72" src="art/conductor-think.webp" alt=""><output>Choose a key to see why it stays or goes.</output></div>
+          <div class="replay" hidden><button class="outline">Replay</button><span aria-live="polite"></span></div>
+          <div class="after-practice" hidden><a href="?play#/L04-S05">Play the full station</a><a href="?play#/L01-S01">Start from the basics</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="modes">
+      <h2>Three ways to play</h2>
+      <div>
+        <article><img loading="lazy" src="art/play-journey.webp" width="220" height="165" alt=""><h3>Journey</h3><p>Trace how requests, messages and events travel through a system.</p></article>
+        <article><img loading="lazy" src="art/play-workshop.webp" width="220" height="165" alt=""><h3>Workshop</h3><p>Sort, connect, configure and fix parts of a system.</p></article>
+        <article><img loading="lazy" src="art/rush-hour.webp" width="220" height="165" alt=""><h3>Under load</h3><p>Meet traffic and performance targets without going over budget.</p></article>
+      </div>
+    </section>
+    <section id="lines">
+      <div class="row"><h2>Choose your line</h2><a href="?play#/map">Open the full map</a></div>
+      <img class="banner" src="art/line-banner-01.webp" width="1536" height="512" loading="lazy" alt="">
+      <div class="directory"></div>
+    </section>
+    <section class="split inside">
+      <div><h2>Inside a station</h2><p>Build a link shortener at the Grand Interchange. Can it handle the traffic?</p>
+        <div class="steps"><button value="sign" aria-pressed="true">Read</button><button value="build" aria-pressed="false">Build</button><button value="result" aria-pressed="false">Run</button></div>
+        <p aria-live="polite">Read the rules for storing links and serving redirects.</p><a href="?play#/L13-S01">Open the station</a>
+      </div>
+      <a class="shot" href="previews/sign.webp"><img loading="lazy" src="previews/sign.webp" width="1280" height="800" alt="Enlarge the link shortener station sign"></a>
+    </section>
+    <section class="projects"><h2>What you’ll build</h2><p>Try a final project on the Grand Interchange.</p><div></div></section>
+    <section class="row progress"><div><h2>Pick up where you left off</h2><p>Track completed lines and stations on this device. Export a code to take your progress to another one.</p><div class="review"></div></div><a class="outline" href="?play#/progress">Your progress</a></section>
+    <footer><img loading="lazy" src="art/conductor-wave.webp" width="160" height="160" alt=""><h2>Ready for your first station?</h2><a class="start" href="?play#/start">Start learning</a></footer>
   </main>
 </body>
 </html>

@@ -33,7 +33,8 @@ export function createGame({ content, save, seed = null }) {
     const key = `${id}#${step}`;
     const deal = ({ family, first }) => {
       try {
-        return { case: pickCase(family, def.tag, caseSeed, attempt, first, extra.replay ? 1 : 0, (n) => hashSeed(extra.base, id, step, n)) };
+        const generateFirst = def.required === false && !first;
+        return { case: pickCase(family, def.tag, caseSeed, attempt, first, extra.replay ? 1 : 0, (n) => hashSeed(extra.base, id, step, n), { generateFirst }) };
       } catch (error) {
         return { error: error.message };
       }
@@ -133,20 +134,24 @@ export function createGame({ content, save, seed = null }) {
       const steps = stepsOf(state.station);
       if (screen !== 'card' || !steps.length) return false;
       const now = save.read();
-      extra.replay = stationDone(state.station, content.stations, now);
+      const finished = stationDone(state.station, content.stations, now);
       extra.base = fixed ?? Math.floor(Math.random() * 2 ** 32);
-      const step = steps[payload?.step] ? payload.step : (extra.replay ? 0 : nextStep(state.station, content.stations, now) ?? 0);
-      return play(step, extra.replay ? 1 : 0);
+      const step = steps[payload?.step] ? payload.step : (finished ? 0 : nextStep(state.station, content.stations, now) ?? 0);
+      extra.replay = finished;
+      return play(step, finished && steps[step].required !== false ? 1 : 0);
     } else if (verb === 'submit') {
       return submit(payload);
     } else if (verb === 'retry') {
       if (screen !== 'ruling' || state.outcome.ok === true) return false;
       return play(state.step, state.attempt + 1);
+    } else if (verb === 'practice') {
+      if (screen !== 'ruling' || !state.outcome.ok || stepsOf(state.station)[state.step + 1]?.required !== false) return false;
+      return play(state.step + 1, 0);
     } else if (verb === 'next') {
       if (screen === 'lineEnd' || screen === 'network') onward();
       else if (screen === 'howto') set({ screen: extra.from === 'title' ? 'map' : extra.from });
       else if (screen !== 'ruling' || state.outcome.ok !== true) return false;
-      else if (state.step + 1 < stepsOf(state.station).length) return play(state.step + 1, extra.replay ? 1 : 0);
+      else if (stepsOf(state.station).slice(state.step + 1).some(step => step.required !== false)) return play(state.step + 1, extra.replay ? 1 : 0);
       else if (state.justCompleted === state.line) set({ screen: 'lineEnd', case: null, outcome: null });
       else set({ screen: 'line', station: null, case: null, outcome: null });
     } else if (verb === 'back') {
@@ -166,7 +171,10 @@ export function createGame({ content, save, seed = null }) {
       case 'map': return [...lines.map((l) => item(`line:${l.id}`, l.name)), item('back')];
       case 'line': return [...lineById.get(state.line).stations.map((s) => item(`station:${s.id}`, s.title)), ...nav];
       case 'card': return [...(stepsOf(state.station).length ? [item('start')] : []), ...nav];
-      case 'ruling': return [item(state.outcome.ok === true ? 'next' : 'retry'), ...nav];
+      case 'ruling': {
+        const practice = state.outcome.ok && stepsOf(state.station)[state.step + 1]?.required === false;
+        return [item(state.outcome.ok === true ? 'next' : 'retry'), ...(practice ? [item('practice')] : []), ...nav];
+      }
       case 'lineEnd':
       case 'network': return [item('next'), item('open:map')];
       case 'howto': return [item('next'), ...nav];

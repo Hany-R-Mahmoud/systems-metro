@@ -191,3 +191,22 @@ test('loader: a retried import of solve.js gets a new query string', async () =>
   const path = 'families/demo-sum/solve.js';
   assert.deepEqual(asked, [path, `${path}?r=1`, `${path}?r=2`]);
 });
+
+test('warmups.json links backwards only and populates index curriculum', () => {
+  const content = join(temp, 'warmups');
+  cpSync(fixtures, content, { recursive: true });
+  const curriculum = JSON.parse(readFileSync(join(data, 'curriculum.json'), 'utf8'));
+  const ids = curriculum.lines.flatMap((l) => l.stations.map((s) => s.id));
+  const map = Object.fromEntries(ids.map((id, i) => [id, i === 0 ? [] : [ids[0]]]));
+  writeFileSync(join(content, 'warmups.json'), JSON.stringify(map));
+  const out = join(temp, 'warmups-out');
+  const run = build(content, out);
+  assert.equal(run.status, 0, run.stderr);
+  const index = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
+  assert.deepEqual(index.curriculum.lines[0].stations[1].warmups, [ids[0]]);
+  writeFileSync(join(content, 'warmups.json'), JSON.stringify({ ...map, [ids[0]]: [ids[1]], ghost: [] }));
+  const bad = build(content, join(temp, 'warmups-bad'));
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /needs a list of earlier stations/);
+  assert.match(bad.stderr, /unknown station ghost/);
+});

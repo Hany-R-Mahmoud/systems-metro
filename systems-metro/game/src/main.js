@@ -5,7 +5,7 @@ import { loadStrings, t } from './i18n.js';
 import { installAdapter } from './ga-adapter.js';
 import { createStore } from './save.js';
 import * as transfer from './seq/transfer.js';
-import { lineDone, states, suggestedLine } from './seq/station.js';
+import { lineDone, states, nextStation, stages } from './seq/station.js';
 import { h, optional } from './ui/dom.js';
 import { frame, loadPictures, picture } from './ui/frame.js';
 import { mountHowto } from './ui/howto.js';
@@ -179,15 +179,25 @@ async function boot() {
     },
 
     map(el) {
-      const suggestedNow = () => suggestedLine(curriculum, stations, store.read());
-      const hintFor = (id) => {
-        if (!id) return t('map.allDone', 'All lines are done.');
-        if (id === curriculum.lines[0].id) return t('map.hint', 'Suggested: start with line 1');
-        return t('map.next', 'Suggested next: line {n}, {name}')
-          .replace('{n}', Number(id.slice(1))).replace('{name}', lineOf(id).name);
-      };
-      const suggested = suggestedNow();
-      const hint = h('p', { class: 'sm-ui-hint' }, hintFor(suggested));
+      const hint = h('div', { class: 'sm-ui-hint' });
+      function refreshGuide() {
+        const next = nextStation(curriculum, stations, store.read(), store.bookmark());
+        hint.replaceChildren();
+        const suggested = next?.id.slice(0, 3);
+        const guide = h('details', { class: 'sm-stages' }, h('summary', {}, 'Six stages'));
+        for (const stage of stages) {
+          const row = h('div', {}, stage.name);
+          for (const n of stage.lines) {
+            const line = curriculum.lines[n - 1];
+            row.append(h('a', { href: `#/${line.id}` }, `${n}. ${line.name}`));
+          }
+          guide.append(row);
+        }
+        hint.append(next ? h('a', { href: `#/${next.id}` }, `Next: ${Number(suggested.slice(1))} · ${next.title}`)
+          : t('map.allDone', 'All lines are done.'), guide);
+        return suggested;
+      }
+      const suggested = refreshGuide();
       const host = h('div', { class: 'sm-ui-fill', 'data-ga-world': '' });
       el.append(h('div', { class: 'sm-ui-map' },
         h('h1', { class: 'sm-ui-hidden', tabindex: '-1' }, t('map.label', 'Metro map')),
@@ -198,9 +208,7 @@ async function boot() {
       });
       return {
         update() {
-          const next = suggestedNow();
-          hint.textContent = hintFor(next);
-          map.update(statesNow(), next);
+          map.update(statesNow(), refreshGuide());
         },
         destroy: () => map.destroy(),
       };
@@ -227,8 +235,14 @@ async function boot() {
     },
 
     async card(el, s) {
+      store.bookmark(s.station);
       const line = lineOf(s.line);
       const station = line.stations.find((x) => x.id === s.station);
+      const stationById = new Map(curriculum.lines.flatMap((l) => l.stations.map((x) => [x.id, x])));
+      const warmups = (station.warmups ?? [])
+        .map((id) => stationById.get(id))
+        .filter(Boolean)
+        .map(({ id, title }) => ({ id, title }));
       const data = stations[s.station] ? await content.station(s.station) : undefined;
       const rules = data ? await Promise.all(data.card.rules.map((id) => content.rule(id))) : [];
       const sources = await Promise.all(rules.map((rule) => content.source(rule.sourceId)));
@@ -259,7 +273,7 @@ async function boot() {
       let view;
       if (module) {
         view = module.mountCard(el, {
-          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', art, stand, picture: rush, drawDiagram, onStart,
+          t, line, station, card: data?.card, rules, sources, done: statesNow()[s.station] === 'done', warmups, art, stand, picture: rush, drawDiagram, onStart,
         });
       } else {
         el.append(h('ul', {}, ...(data?.card.points ?? []).map((point) => h('li', {}, point))));

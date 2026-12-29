@@ -1,6 +1,6 @@
 {
  "generator": "build-content",
- "version": "4a769ce867fe62a8",
+ "version": "343ab789cc7768f3",
  "model": {
   "label": "Simplified model"
  },
@@ -27,61 +27,91 @@
       "id": "L01-S01",
       "title": "Names to addresses",
       "play": "journey",
-      "goal": "Follow a name lookup from the browser to the answer that holds the address."
+      "goal": "Follow a name lookup from the browser to the answer that holds the address.",
+      "warmups": []
      },
      {
       "id": "L01-S02",
       "title": "Layers and packets",
       "play": "workshop",
-      "goal": "Place what each network layer adds around the data."
+      "goal": "Place what each network layer adds around the data.",
+      "warmups": []
      },
      {
       "id": "L01-S03",
       "title": "TCP handshake and close",
       "play": "journey",
-      "goal": "Order the messages that open and close a TCP connection."
+      "goal": "Order the messages that open and close a TCP connection.",
+      "warmups": [
+       "L01-S02"
+      ]
      },
      {
       "id": "L01-S04",
       "title": "TCP or UDP",
       "play": "workshop",
-      "goal": "Match traffic to the transport that fits its needs."
+      "goal": "Match traffic to the transport that fits its needs.",
+      "warmups": [
+       "L01-S03"
+      ]
      },
      {
       "id": "L01-S05",
       "title": "HTTP request and response",
       "play": "workshop",
-      "goal": "Assemble a request and its response from their parts."
+      "goal": "Assemble a request and its response from their parts.",
+      "warmups": [
+       "L01-S02"
+      ]
      },
      {
       "id": "L01-S06",
       "title": "HTTP/1.1, HTTP/2, HTTP/3",
       "play": "workshop",
-      "goal": "Find which files one lost packet holds back under each HTTP version."
+      "goal": "Find which files one lost packet holds back under each HTTP version.",
+      "warmups": [
+       "L01-S04",
+       "L01-S05"
+      ]
      },
      {
       "id": "L01-S07",
       "title": "TLS handshake",
       "play": "journey",
-      "goal": "Order the steps that give both sides a shared key."
+      "goal": "Order the steps that give both sides a shared key.",
+      "warmups": [
+       "L01-S03"
+      ]
      },
      {
       "id": "L01-S08",
       "title": "WebSocket, SSE and long polling",
       "play": "workshop",
-      "goal": "Pick the channel that fits who needs to speak and when."
+      "goal": "Pick the channel that fits who needs to speak and when.",
+      "warmups": [
+       "L01-S05"
+      ]
      },
      {
       "id": "L01-S09",
       "title": "Opening a URL, end to end",
       "play": "journey",
-      "goal": "Walk one request from the address bar until the browser has the page."
+      "goal": "Walk one request from the address bar until the browser has the page.",
+      "warmups": [
+       "L01-S01",
+       "L01-S05",
+       "L01-S07"
+      ]
      },
      {
       "id": "L01-S10",
       "title": "Rush hour: open enough lanes",
       "play": "rush-hour",
-      "goal": "Choose how many connections each visitor opens, and enough edge servers to hold them all."
+      "goal": "Choose how many connections each visitor opens, and enough edge servers to hold them all.",
+      "warmups": [
+       "L01-S06",
+       "L01-S09"
+      ]
      }
     ]
    },
@@ -97,61 +127,96 @@
       "id": "L02-S01",
       "title": "Resources and verbs",
       "play": "workshop",
-      "goal": "Map actions on a resource to HTTP methods."
+      "goal": "Map actions on a resource to HTTP methods.",
+      "warmups": [
+       "L01-S05"
+      ]
      },
      {
       "id": "L02-S02",
       "title": "Status code families",
       "play": "workshop",
-      "goal": "Sort outcomes into the right status class."
+      "goal": "Sort outcomes into the right status class.",
+      "warmups": [
+       "L01-S05"
+      ]
      },
      {
       "id": "L02-S03",
       "title": "Safe and idempotent methods",
       "play": "workshop",
-      "goal": "Say what a repeated request changes."
+      "goal": "Say what a repeated request changes.",
+      "warmups": [
+       "L02-S01"
+      ]
      },
      {
       "id": "L02-S04",
       "title": "Pagination: offset and cursor",
       "play": "workshop",
-      "goal": "Fetch the next page while rows are being added."
+      "goal": "Fetch the next page while rows are being added.",
+      "warmups": [
+       "L02-S01"
+      ]
      },
      {
       "id": "L02-S05",
       "title": "Versioning",
       "play": "workshop",
-      "goal": "Change an API without breaking old clients."
+      "goal": "Change an API without breaking old clients.",
+      "warmups": [
+       "L02-S01",
+       "L02-S02"
+      ]
      },
      {
       "id": "L02-S06",
       "title": "RPC and gRPC",
       "play": "workshop",
-      "goal": "Compare calling a procedure with addressing a resource."
+      "goal": "Compare calling a procedure with addressing a resource.",
+      "warmups": [
+       "L01-S06",
+       "L02-S01"
+      ]
      },
      {
       "id": "L02-S07",
       "title": "GraphQL",
       "play": "workshop",
-      "goal": "Shape one query that returns exactly the fields asked for."
+      "goal": "Shape one query that returns exactly the fields asked for.",
+      "warmups": [
+       "L02-S01"
+      ]
      },
      {
       "id": "L02-S08",
       "title": "Rate limiting with a token bucket",
       "play": "workshop",
-      "goal": "Decide which requests pass as tokens refill."
+      "goal": "Decide which requests pass as tokens refill.",
+      "warmups": [
+       "L02-S02"
+      ]
      },
      {
       "id": "L02-S09",
       "title": "Webhooks and polling",
       "play": "journey",
-      "goal": "Follow an event from the sender to the receiver and its retry."
+      "goal": "Follow an event from the sender to the receiver and its retry.",
+      "warmups": [
+       "L01-S08",
+       "L02-S03"
+      ]
      },
      {
       "id": "L02-S10",
       "title": "Rush hour: serve the polling partners",
       "play": "rush-hour",
-      "goal": "Set how often partners ask for news and how much each page holds, so news arrives soon enough within the budget."
+      "goal": "Set how often partners ask for news and how much each page holds, so news arrives soon enough within the budget.",
+      "warmups": [
+       "L02-S04",
+       "L02-S08",
+       "L02-S09"
+      ]
      }
     ]
    },
@@ -167,55 +232,88 @@
       "id": "L03-S01",
       "title": "Why spread load",
       "play": "workshop",
-      "goal": "See what one overloaded machine does to everyone."
+      "goal": "See what one overloaded machine does to everyone.",
+      "warmups": [
+       "L01-S05"
+      ]
      },
      {
       "id": "L03-S02",
       "title": "Round robin and weights",
       "play": "workshop",
-      "goal": "Hand out requests by turn, then share them by weight."
+      "goal": "Hand out requests by turn, then share them by weight.",
+      "warmups": [
+       "L03-S01"
+      ]
      },
      {
       "id": "L03-S03",
       "title": "Least connections",
       "play": "workshop",
-      "goal": "Send each request to the server with the fewest open connections."
+      "goal": "Send each request to the server with the fewest open connections.",
+      "warmups": [
+       "L01-S03",
+       "L03-S02"
+      ]
      },
      {
       "id": "L03-S04",
       "title": "Hashing and sticky sessions",
       "play": "workshop",
-      "goal": "Keep a client on one server with a cookie or a hash, and see when that breaks."
+      "goal": "Keep a client on one server with a cookie or a hash, and see when that breaks.",
+      "warmups": [
+       "L03-S02"
+      ]
      },
      {
       "id": "L03-S05",
       "title": "Layer 4 and layer 7",
       "play": "workshop",
-      "goal": "Sort routing decisions by what the balancer can see."
+      "goal": "Sort routing decisions by what the balancer can see.",
+      "warmups": [
+       "L01-S02",
+       "L01-S05"
+      ]
      },
      {
       "id": "L03-S06",
       "title": "Health checks",
       "play": "journey",
-      "goal": "Follow a failing server out of rotation and back in."
+      "goal": "Follow a failing server out of rotation and back in.",
+      "warmups": [
+       "L02-S02",
+       "L03-S02"
+      ]
      },
      {
       "id": "L03-S07",
       "title": "Reverse proxy and API gateway",
       "play": "workshop",
-      "goal": "Sort jobs between the gateway and the services behind it."
+      "goal": "Sort jobs between the gateway and the services behind it.",
+      "warmups": [
+       "L02-S08",
+       "L03-S05"
+      ]
      },
      {
       "id": "L03-S08",
       "title": "CDN edge",
       "play": "journey",
-      "goal": "Follow a request to the lowest-delay edge and back, via the origin on a miss."
+      "goal": "Follow a request to the lowest-delay edge and back, via the origin on a miss.",
+      "warmups": [
+       "L01-S09",
+       "L03-S07"
+      ]
      },
      {
       "id": "L03-S09",
       "title": "Rush hour: size the fleet",
       "play": "rush-hour",
-      "goal": "Add servers until the load fits the budget and the target."
+      "goal": "Add servers until the load fits the budget and the target.",
+      "warmups": [
+       "L03-S01",
+       "L03-S02"
+      ]
      }
     ]
    },
@@ -231,55 +329,86 @@
       "id": "L04-S01",
       "title": "Where caches sit",
       "play": "workshop",
-      "goal": "Place caches along the path from client to data store."
+      "goal": "Place caches along the path from client to data store.",
+      "warmups": [
+       "L03-S08"
+      ]
      },
      {
       "id": "L04-S02",
       "title": "Cache-aside and write-through",
       "play": "journey",
-      "goal": "Order the steps of reads, on a hit and on a miss, and of updates."
+      "goal": "Order the steps of reads, on a hit and on a miss, and of updates.",
+      "warmups": [
+       "L04-S01"
+      ]
      },
      {
       "id": "L04-S03",
       "title": "Write strategies",
       "play": "workshop",
-      "goal": "Compare write-through, write-behind and write-around."
+      "goal": "Compare write-through, write-behind and write-around.",
+      "warmups": [
+       "L04-S02"
+      ]
      },
      {
       "id": "L04-S04",
       "title": "Freshness and TTL",
       "play": "workshop",
-      "goal": "Decide whether a stored response is still fresh."
+      "goal": "Decide whether a stored response is still fresh.",
+      "warmups": [
+       "L01-S01",
+       "L04-S01"
+      ]
      },
      {
       "id": "L04-S05",
       "title": "Eviction: least recently used",
       "play": "workshop",
-      "goal": "Pick the key that leaves when the cache is full."
+      "goal": "Pick the key that leaves when the cache is full.",
+      "warmups": [
+       "L04-S02"
+      ]
      },
      {
       "id": "L04-S06",
       "title": "Eviction: least frequently used and FIFO",
       "play": "workshop",
-      "goal": "Compare which key leaves under each policy."
+      "goal": "Compare which key leaves under each policy.",
+      "warmups": [
+       "L04-S05"
+      ]
      },
      {
       "id": "L04-S07",
       "title": "Invalidation on update",
       "play": "journey",
-      "goal": "Order what happens when a reader overlaps an update."
+      "goal": "Order what happens when a reader overlaps an update.",
+      "warmups": [
+       "L04-S02",
+       "L04-S03"
+      ]
      },
      {
       "id": "L04-S08",
       "title": "Stampede and its guards",
       "play": "workshop",
-      "goal": "Count the reads, waits and old answers one burst causes under each guard."
+      "goal": "Count the reads, waits and old answers one burst causes under each guard.",
+      "warmups": [
+       "L04-S02",
+       "L04-S04"
+      ]
      },
      {
       "id": "L04-S09",
       "title": "Rush hour: offload the database",
       "play": "rush-hour",
-      "goal": "Add a cache and database nodes until the read load fits."
+      "goal": "Add a cache and database nodes until the read load fits.",
+      "warmups": [
+       "L03-S09",
+       "L04-S02"
+      ]
      }
     ]
    },
@@ -295,55 +424,83 @@
       "id": "L05-S01",
       "title": "Tables, rows and keys",
       "play": "workshop",
-      "goal": "Link rows through primary and foreign keys."
+      "goal": "Link rows through primary and foreign keys.",
+      "warmups": []
      },
      {
       "id": "L05-S02",
       "title": "Indexes",
       "play": "workshop",
-      "goal": "Count the pages an index reads against a full scan."
+      "goal": "Count the pages an index reads against a full scan.",
+      "warmups": [
+       "L05-S01"
+      ]
      },
      {
       "id": "L05-S03",
       "title": "Transactions and ACID",
       "play": "workshop",
-      "goal": "Say what each ACID property protects."
+      "goal": "Say what each ACID property protects.",
+      "warmups": [
+       "L05-S01"
+      ]
      },
      {
       "id": "L05-S04",
       "title": "Isolation levels",
       "play": "workshop",
-      "goal": "Match each read anomaly to the level that prevents it."
+      "goal": "Match each read anomaly to the level that prevents it.",
+      "warmups": [
+       "L05-S03"
+      ]
      },
      {
       "id": "L05-S05",
       "title": "Normal forms and joins",
       "play": "workshop",
-      "goal": "Split a table to remove repeated facts, then join it back."
+      "goal": "Split a table to remove repeated facts, then join it back.",
+      "warmups": [
+       "L05-S01"
+      ]
      },
      {
       "id": "L05-S06",
       "title": "B-tree and LSM-tree engines",
       "play": "workshop",
-      "goal": "Compare the read and write path of the two engine types."
+      "goal": "Compare the read and write path of the two engine types.",
+      "warmups": [
+       "L05-S02"
+      ]
      },
      {
       "id": "L05-S07",
       "title": "Document, key-value, column and graph stores",
       "play": "workshop",
-      "goal": "Match a data shape to a store family."
+      "goal": "Match a data shape to a store family.",
+      "warmups": [
+       "L05-S01",
+       "L05-S05"
+      ]
      },
      {
       "id": "L05-S08",
       "title": "Write-ahead log and recovery",
       "play": "journey",
-      "goal": "Order what happens to a write when the power fails."
+      "goal": "Order what happens to a write when the power fails.",
+      "warmups": [
+       "L05-S03",
+       "L05-S06"
+      ]
      },
      {
       "id": "L05-S09",
       "title": "Rush hour: connection pool",
       "play": "rush-hour",
-      "goal": "Size a pool so requests don't wait and the database isn't flooded."
+      "goal": "Size a pool so requests don't wait and the database isn't flooded.",
+      "warmups": [
+       "L03-S01",
+       "L05-S03"
+      ]
      }
     ]
    },
@@ -359,55 +516,88 @@
       "id": "L06-S01",
       "title": "Scale up or scale out",
       "play": "workshop",
-      "goal": "Compare a bigger machine with more machines."
+      "goal": "Compare a bigger machine with more machines.",
+      "warmups": [
+       "L03-S09"
+      ]
      },
      {
       "id": "L06-S02",
       "title": "Leader and follower replication",
       "play": "journey",
-      "goal": "Follow a write from the leader to its followers."
+      "goal": "Follow a write from the leader to its followers.",
+      "warmups": [
+       "L05-S08",
+       "L06-S01"
+      ]
      },
      {
       "id": "L06-S03",
       "title": "Replication lag",
       "play": "workshop",
-      "goal": "Spot a stale read and route it so a user reads their own write."
+      "goal": "Spot a stale read and route it so a user reads their own write.",
+      "warmups": [
+       "L06-S02"
+      ]
      },
      {
       "id": "L06-S04",
       "title": "Sharding by range and by hash",
       "play": "workshop",
-      "goal": "Place keys on shards under each scheme."
+      "goal": "Place keys on shards under each scheme.",
+      "warmups": [
+       "L05-S01",
+       "L06-S01"
+      ]
      },
      {
       "id": "L06-S05",
       "title": "Consistent hashing",
       "play": "workshop",
-      "goal": "Place keys on a ring and see what moves when a node joins or leaves."
+      "goal": "Place keys on a ring and see what moves when a node joins or leaves.",
+      "warmups": [
+       "L06-S04"
+      ]
      },
      {
       "id": "L06-S06",
       "title": "Quorum reads and writes",
       "play": "workshop",
-      "goal": "Choose read and write counts that overlap."
+      "goal": "Choose read and write counts that overlap.",
+      "warmups": [
+       "L06-S02",
+       "L06-S03"
+      ]
      },
      {
       "id": "L06-S07",
       "title": "CAP and PACELC",
       "play": "workshop",
-      "goal": "Say what a store gives up during a partition and otherwise."
+      "goal": "Say what a store gives up during a partition and otherwise.",
+      "warmups": [
+       "L06-S03",
+       "L06-S06"
+      ]
      },
      {
       "id": "L06-S08",
       "title": "Consistency models",
       "play": "workshop",
-      "goal": "Mark which results each guarantee lets a reader see."
+      "goal": "Mark which results each guarantee lets a reader see.",
+      "warmups": [
+       "L06-S03",
+       "L06-S07"
+      ]
      },
      {
       "id": "L06-S09",
       "title": "Rush hour: split the hot shard",
       "play": "rush-hour",
-      "goal": "Split a hot key so that no shard is over its limit and reads stay fast enough."
+      "goal": "Split a hot key so that no shard is over its limit and reads stay fast enough.",
+      "warmups": [
+       "L06-S04",
+       "L06-S05"
+      ]
      }
     ]
    },
@@ -423,55 +613,87 @@
       "id": "L07-S01",
       "title": "Why queue",
       "play": "workshop",
-      "goal": "See what a queue does when work arrives faster than it is done."
+      "goal": "See what a queue does when work arrives faster than it is done.",
+      "warmups": [
+       "L03-S01"
+      ]
      },
      {
       "id": "L07-S02",
       "title": "Queue and publish-subscribe",
       "play": "workshop",
-      "goal": "Compare one consumer per message with every subscriber getting a copy."
+      "goal": "Compare one consumer per message with every subscriber getting a copy.",
+      "warmups": [
+       "L07-S01"
+      ]
      },
      {
       "id": "L07-S03",
       "title": "Delivery guarantees",
       "play": "workshop",
-      "goal": "Say how often a message's work gets done when a worker crashes."
+      "goal": "Say how often a message's work gets done when a worker crashes.",
+      "warmups": [
+       "L02-S03",
+       "L07-S02"
+      ]
      },
      {
       "id": "L07-S04",
       "title": "Ordering and partitions",
       "play": "workshop",
-      "goal": "Keep one key's messages in order when a topic has several partitions."
+      "goal": "Keep one key's messages in order when a topic has several partitions.",
+      "warmups": [
+       "L06-S04",
+       "L07-S02"
+      ]
      },
      {
       "id": "L07-S05",
       "title": "Consumer groups and offsets",
       "play": "workshop",
-      "goal": "Track what each group has read and where it resumes."
+      "goal": "Track what each group has read and where it resumes.",
+      "warmups": [
+       "L07-S03",
+       "L07-S04"
+      ]
      },
      {
       "id": "L07-S06",
       "title": "Backpressure",
       "play": "workshop",
-      "goal": "Slow the sender when the receiver falls behind."
+      "goal": "Slow the sender when the receiver falls behind.",
+      "warmups": [
+       "L07-S01"
+      ]
      },
      {
       "id": "L07-S07",
       "title": "Retries and dead-letter queue",
       "play": "journey",
-      "goal": "Follow a failing message through its retries to the side queue."
+      "goal": "Follow a failing message through its retries to the side queue.",
+      "warmups": [
+       "L07-S03"
+      ]
      },
      {
       "id": "L07-S08",
       "title": "Transactional outbox",
       "play": "journey",
-      "goal": "Order the steps that save a change and its message together."
+      "goal": "Order the steps that save a change and its message together.",
+      "warmups": [
+       "L05-S03",
+       "L07-S03"
+      ]
      },
      {
       "id": "L07-S09",
       "title": "Rush hour: smooth the spike",
       "play": "rush-hour",
-      "goal": "Size a queue and its workers so a burst drains in time."
+      "goal": "Size a queue and its workers so a burst drains in time.",
+      "warmups": [
+       "L07-S01",
+       "L07-S06"
+      ]
      }
     ]
    },
@@ -487,61 +709,98 @@
       "id": "L08-S01",
       "title": "Clocks that disagree",
       "play": "workshop",
-      "goal": "See why wall-clock stamps can misorder events on different machines."
+      "goal": "See why wall-clock stamps can misorder events on different machines.",
+      "warmups": [
+       "L07-S04"
+      ]
      },
      {
       "id": "L08-S02",
       "title": "Lamport clocks",
       "play": "workshop",
-      "goal": "Stamp events so every cause comes before its effect."
+      "goal": "Stamp events so every cause comes before its effect.",
+      "warmups": [
+       "L08-S01"
+      ]
      },
      {
       "id": "L08-S03",
       "title": "Vector clocks",
       "play": "workshop",
-      "goal": "Tell whether two events are ordered or concurrent."
+      "goal": "Tell whether two events are ordered or concurrent.",
+      "warmups": [
+       "L08-S02"
+      ]
      },
      {
       "id": "L08-S04",
       "title": "Leader election",
       "play": "journey",
-      "goal": "Follow nodes from a lost leader to a new one."
+      "goal": "Follow nodes from a lost leader to a new one.",
+      "warmups": [
+       "L06-S02",
+       "L06-S06"
+      ]
      },
      {
       "id": "L08-S05",
       "title": "Replicated log",
       "play": "journey",
-      "goal": "Follow one entry from the leader to a committed state."
+      "goal": "Follow one entry from the leader to a committed state.",
+      "warmups": [
+       "L05-S08",
+       "L08-S04"
+      ]
      },
      {
       "id": "L08-S06",
       "title": "Majority and split brain",
       "play": "workshop",
-      "goal": "Count the votes that keep two leaders from both committing."
+      "goal": "Count the votes that keep two leaders from both committing.",
+      "warmups": [
+       "L06-S06",
+       "L08-S05"
+      ]
      },
      {
       "id": "L08-S07",
       "title": "Locks and fencing tokens",
       "play": "workshop",
-      "goal": "Work out when a store turns away a late write from an expired holder."
+      "goal": "Work out when a store turns away a late write from an expired holder.",
+      "warmups": [
+       "L08-S01",
+       "L08-S06"
+      ]
      },
      {
       "id": "L08-S08",
       "title": "Two-phase commit",
       "play": "journey",
-      "goal": "Order prepare and commit across participants."
+      "goal": "Order prepare and commit across participants.",
+      "warmups": [
+       "L05-S03",
+       "L06-S04"
+      ]
      },
      {
       "id": "L08-S09",
       "title": "Sagas",
       "play": "journey",
-      "goal": "Choose between undoing and retrying when a step fails."
+      "goal": "Choose between undoing and retrying when a step fails.",
+      "warmups": [
+       "L02-S03",
+       "L08-S08"
+      ]
      },
      {
       "id": "L08-S10",
       "title": "Rush hour: keep the log moving",
       "play": "rush-hour",
-      "goal": "Pick a cluster size and a batch size that survive lost nodes and still commit in time."
+      "goal": "Pick a cluster size and a batch size that survive lost nodes and still commit in time.",
+      "warmups": [
+       "L08-S05",
+       "L08-S06"
+      ]
      }
     ]
    },
@@ -557,55 +816,89 @@
       "id": "L09-S01",
       "title": "Ways to fail",
       "play": "workshop",
-      "goal": "Sort failures by what the caller sees."
+      "goal": "Sort failures by what the caller sees.",
+      "warmups": [
+       "L02-S02",
+       "L03-S06"
+      ]
      },
      {
       "id": "L09-S02",
       "title": "Timeouts",
       "play": "workshop",
-      "goal": "Set a timeout from the callee's response times."
+      "goal": "Set a timeout from the callee's response times.",
+      "warmups": [
+       "L09-S01"
+      ]
      },
      {
       "id": "L09-S03",
       "title": "Retries, backoff and jitter",
       "play": "workshop",
-      "goal": "Time each retry, and send again only what is safe to repeat."
+      "goal": "Time each retry, and send again only what is safe to repeat.",
+      "warmups": [
+       "L02-S03",
+       "L09-S02"
+      ]
      },
      {
       "id": "L09-S04",
       "title": "Circuit breaker",
       "play": "workshop",
-      "goal": "Move a breaker between closed, open and half-open."
+      "goal": "Move a breaker between closed, open and half-open.",
+      "warmups": [
+       "L09-S02",
+       "L09-S03"
+      ]
      },
      {
       "id": "L09-S05",
       "title": "Bulkheads",
       "play": "workshop",
-      "goal": "Split a resource pool so one caller can't use it all."
+      "goal": "Split a resource pool so one caller can't use it all.",
+      "warmups": [
+       "L05-S09",
+       "L09-S01"
+      ]
      },
      {
       "id": "L09-S06",
       "title": "Redundancy and failover",
       "play": "journey",
-      "goal": "Follow traffic as servers fail, then bring in a standby database."
+      "goal": "Follow traffic as servers fail, then bring in a standby database.",
+      "warmups": [
+       "L03-S06",
+       "L06-S02"
+      ]
      },
      {
       "id": "L09-S07",
       "title": "Availability in series and in parallel",
       "play": "workshop",
-      "goal": "Work out the availability of a chain and of redundant copies."
+      "goal": "Work out the availability of a chain and of redundant copies.",
+      "warmups": [
+       "L09-S06"
+      ]
      },
      {
       "id": "L09-S08",
       "title": "Load shedding and graceful degradation",
       "play": "workshop",
-      "goal": "Choose what to drop first when the system is over its limit."
+      "goal": "Choose what to drop first when the system is over its limit.",
+      "warmups": [
+       "L02-S08",
+       "L07-S06"
+      ]
      },
      {
       "id": "L09-S09",
       "title": "Rush hour: survive a zone loss",
       "play": "rush-hour",
-      "goal": "Add redundancy until the target holds with one zone down."
+      "goal": "Add redundancy until the target holds with one zone down.",
+      "warmups": [
+       "L03-S09",
+       "L09-S07"
+      ]
      }
     ]
    },
@@ -621,55 +914,87 @@
       "id": "L10-S01",
       "title": "Logs, metrics and traces",
       "play": "workshop",
-      "goal": "Match a question to the signal that answers it."
+      "goal": "Match a question to the signal that answers it.",
+      "warmups": [
+       "L01-S09"
+      ]
      },
      {
       "id": "L10-S02",
       "title": "Percentiles and averages",
       "play": "workshop",
-      "goal": "Read a latency distribution by its percentiles."
+      "goal": "Read a latency distribution by its percentiles.",
+      "warmups": [
+       "L10-S01"
+      ]
      },
      {
       "id": "L10-S03",
       "title": "SLI, SLO and error budget",
       "play": "workshop",
-      "goal": "Work out how much failure a target still allows."
+      "goal": "Work out how much failure a target still allows.",
+      "warmups": [
+       "L09-S07",
+       "L10-S02"
+      ]
      },
      {
       "id": "L10-S04",
       "title": "Following a trace",
       "play": "journey",
-      "goal": "Follow one request across services by its spans."
+      "goal": "Follow one request across services by its spans.",
+      "warmups": [
+       "L10-S01"
+      ]
      },
      {
       "id": "L10-S05",
       "title": "Alerts on symptoms",
       "play": "workshop",
-      "goal": "Decide what should page someone, and when an alert fires."
+      "goal": "Decide what should page someone, and when an alert fires.",
+      "warmups": [
+       "L10-S03"
+      ]
      },
      {
       "id": "L10-S06",
       "title": "Rolling, blue-green and canary deploys",
       "play": "journey",
-      "goal": "Order the steps of each rollout and its rollback."
+      "goal": "Order the steps of each rollout and its rollback.",
+      "warmups": [
+       "L03-S06",
+       "L10-S05"
+      ]
      },
      {
       "id": "L10-S07",
       "title": "Autoscaling signals",
       "play": "workshop",
-      "goal": "Pick a scaling signal and work out how many machines it asks for."
+      "goal": "Pick a scaling signal and work out how many machines it asks for.",
+      "warmups": [
+       "L06-S01",
+       "L10-S01"
+      ]
      },
      {
       "id": "L10-S08",
       "title": "Capacity estimation",
       "play": "workshop",
-      "goal": "Estimate requests, storage and bandwidth from daily users."
+      "goal": "Estimate requests, storage and bandwidth from daily users.",
+      "warmups": [
+       "L03-S09",
+       "L10-S01"
+      ]
      },
      {
       "id": "L10-S09",
       "title": "Rush hour: keep the right traces",
       "play": "rush-hour",
-      "goal": "Choose what share of traces to keep, and enough collectors and storage for them."
+      "goal": "Choose what share of traces to keep, and enough collectors and storage for them.",
+      "warmups": [
+       "L10-S04",
+       "L10-S08"
+      ]
      }
     ]
    },
@@ -685,61 +1010,98 @@
       "id": "L11-S01",
       "title": "Authentication and authorization",
       "play": "workshop",
-      "goal": "Separate proving identity from granting access."
+      "goal": "Separate proving identity from granting access.",
+      "warmups": [
+       "L01-S05"
+      ]
      },
      {
       "id": "L11-S02",
       "title": "Storing passwords",
       "play": "workshop",
-      "goal": "Store a password as a salted slow hash."
+      "goal": "Store a password as a salted slow hash.",
+      "warmups": [
+       "L11-S01"
+      ]
      },
      {
       "id": "L11-S03",
       "title": "Sessions and tokens",
       "play": "workshop",
-      "goal": "Compare state kept on the server with state carried by the client."
+      "goal": "Compare state kept on the server with state carried by the client.",
+      "warmups": [
+       "L11-S01"
+      ]
      },
      {
       "id": "L11-S04",
       "title": "Signed tokens",
       "play": "workshop",
-      "goal": "Check a token's signature, expiry and audience."
+      "goal": "Check a token's signature, expiry and audience.",
+      "warmups": [
+       "L11-S03"
+      ]
      },
      {
       "id": "L11-S05",
       "title": "OAuth 2.0 authorization code flow",
       "play": "journey",
-      "goal": "Order the redirects and exchanges that give an app limited access."
+      "goal": "Order the redirects and exchanges that give an app limited access.",
+      "warmups": [
+       "L11-S01",
+       "L11-S03"
+      ]
      },
      {
       "id": "L11-S06",
       "title": "OpenID Connect",
       "play": "journey",
-      "goal": "Add identity to the flow with an ID token."
+      "goal": "Add identity to the flow with an ID token.",
+      "warmups": [
+       "L11-S04",
+       "L11-S05"
+      ]
      },
      {
       "id": "L11-S07",
       "title": "Encryption in transit and at rest",
       "play": "workshop",
-      "goal": "Place where data is protected on the wire and on disk."
+      "goal": "Place where data is protected on the wire and on disk.",
+      "warmups": [
+       "L01-S07",
+       "L05-S01"
+      ]
      },
      {
       "id": "L11-S08",
       "title": "Injection, XSS and CSRF",
       "play": "workshop",
-      "goal": "Match each attack to the defence that stops it."
+      "goal": "Match each attack to the defence that stops it.",
+      "warmups": [
+       "L05-S01",
+       "L11-S03"
+      ]
      },
      {
       "id": "L11-S09",
       "title": "Secrets and least privilege",
       "play": "workshop",
-      "goal": "Give each service only the access it needs."
+      "goal": "Give each service only the access it needs.",
+      "warmups": [
+       "L11-S01",
+       "L11-S07"
+      ]
      },
      {
       "id": "L11-S10",
       "title": "Rush hour: Monday sign-ins",
       "play": "rush-hour",
-      "goal": "Make each password guess costly and each token short-lived, with servers that still keep up."
+      "goal": "Make each password guess costly and each token short-lived, with servers that still keep up.",
+      "warmups": [
+       "L03-S09",
+       "L11-S02",
+       "L11-S04"
+      ]
      }
     ]
    },
@@ -755,55 +1117,91 @@
       "id": "L12-S01",
       "title": "Monolith and modular monolith",
       "play": "workshop",
-      "goal": "Draw boundaries inside one deployable."
+      "goal": "Draw boundaries inside one deployable.",
+      "warmups": [
+       "L02-S01"
+      ]
      },
      {
       "id": "L12-S02",
       "title": "Service boundaries",
       "play": "workshop",
-      "goal": "Split services so each owns its data."
+      "goal": "Split services so each owns its data.",
+      "warmups": [
+       "L05-S03",
+       "L12-S01"
+      ]
      },
      {
       "id": "L12-S03",
       "title": "Synchronous and asynchronous calls",
       "play": "workshop",
-      "goal": "Choose which calls must wait for an answer."
+      "goal": "Choose which calls must wait for an answer.",
+      "warmups": [
+       "L02-S06",
+       "L07-S01"
+      ]
      },
      {
       "id": "L12-S04",
       "title": "Service discovery",
       "play": "journey",
-      "goal": "Follow a caller from a service name to a live instance."
+      "goal": "Follow a caller from a service name to a live instance.",
+      "warmups": [
+       "L01-S01",
+       "L03-S06",
+       "L12-S02"
+      ]
      },
      {
       "id": "L12-S05",
       "title": "Event-driven architecture",
       "play": "journey",
-      "goal": "Follow one event to every service that reacts to it."
+      "goal": "Follow one event to every service that reacts to it.",
+      "warmups": [
+       "L07-S02",
+       "L12-S03"
+      ]
      },
      {
       "id": "L12-S06",
       "title": "CQRS",
       "play": "workshop",
-      "goal": "Separate the write model from the read model."
+      "goal": "Separate the write model from the read model.",
+      "warmups": [
+       "L06-S03",
+       "L12-S05"
+      ]
      },
      {
       "id": "L12-S07",
       "title": "Event sourcing",
       "play": "journey",
-      "goal": "Rebuild current state by replaying events in order."
+      "goal": "Rebuild current state by replaying events in order.",
+      "warmups": [
+       "L07-S04",
+       "L12-S06"
+      ]
      },
      {
       "id": "L12-S08",
       "title": "Serverless functions",
       "play": "workshop",
-      "goal": "Say what the platform runs and scales for you, and what it costs you."
+      "goal": "Say what the platform runs and scales for you, and what it costs you.",
+      "warmups": [
+       "L10-S07",
+       "L12-S05"
+      ]
      },
      {
       "id": "L12-S09",
       "title": "Rush hour: calls that can wait",
       "play": "rush-hour",
-      "goal": "Decide which calls the order waits for and which go to a queue, then size both sides."
+      "goal": "Decide which calls the order waits for and which go to a queue, then size both sides.",
+      "warmups": [
+       "L07-S09",
+       "L12-S03"
+      ]
      }
     ]
    },
@@ -819,49 +1217,89 @@
       "id": "L13-S01",
       "title": "URL shortener",
       "play": "rush-hour",
-      "goal": "Serve redirects fast while new links are written."
+      "goal": "Serve redirects fast while new links are written.",
+      "warmups": [
+       "L02-S02",
+       "L04-S09",
+       "L06-S04"
+      ]
      },
      {
       "id": "L13-S02",
       "title": "Rate limiter service",
       "play": "rush-hour",
-      "goal": "Enforce limits across many servers."
+      "goal": "Enforce limits across many servers.",
+      "warmups": [
+       "L02-S08",
+       "L03-S07",
+       "L06-S06"
+      ]
      },
      {
       "id": "L13-S03",
       "title": "News feed",
       "play": "rush-hour",
-      "goal": "Deliver posts to followers within the latency target."
+      "goal": "Deliver posts to followers within the latency target.",
+      "warmups": [
+       "L07-S02",
+       "L07-S09",
+       "L12-S06"
+      ]
      },
      {
       "id": "L13-S04",
       "title": "Chat",
       "play": "rush-hour",
-      "goal": "Deliver messages in order to users who may be offline."
+      "goal": "Deliver messages in order to users who may be offline.",
+      "warmups": [
+       "L01-S08",
+       "L07-S04",
+       "L07-S05"
+      ]
      },
      {
       "id": "L13-S05",
       "title": "Notification service",
       "play": "rush-hour",
-      "goal": "Fan out notices without falling behind, and stop most repeats."
+      "goal": "Fan out notices without falling behind, and stop most repeats.",
+      "warmups": [
+       "L07-S02",
+       "L07-S03",
+       "L07-S09"
+      ]
      },
      {
       "id": "L13-S06",
       "title": "File storage and sharing",
       "play": "rush-hour",
-      "goal": "Store large files and serve them from near the reader."
+      "goal": "Store large files and serve them from near the reader.",
+      "warmups": [
+       "L03-S08",
+       "L06-S02",
+       "L10-S08"
+      ]
      },
      {
       "id": "L13-S07",
       "title": "Search autocomplete",
       "play": "rush-hour",
-      "goal": "Answer each keystroke within the latency target."
+      "goal": "Answer each keystroke within the latency target.",
+      "warmups": [
+       "L04-S09",
+       "L05-S02",
+       "L10-S02"
+      ]
      },
      {
       "id": "L13-S08",
       "title": "Video delivery",
       "play": "rush-hour",
-      "goal": "Serve segments from the edge under peak load."
+      "goal": "Serve segments from the edge under peak load.",
+      "warmups": [
+       "L03-S08",
+       "L04-S09",
+       "L10-S08"
+      ]
      }
     ]
    }
@@ -873,6 +1311,21 @@
     "family": "dns-lookup",
     "tag": "dns-lookup",
     "required": true
+   },
+   {
+    "family": "dns-lookup",
+    "tag": "dns-lookup",
+    "required": false
+   },
+   {
+    "family": "dns-lookup",
+    "tag": "dns-lookup",
+    "required": false
+   },
+   {
+    "family": "dns-lookup",
+    "tag": "dns-lookup",
+    "required": false
    }
   ],
   "L01-S02": [

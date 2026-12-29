@@ -22,10 +22,11 @@ function measure(family, c) {
 
 // Amendment 9: of up to 12 draws, the new case nearest in size to the first try. The tries before this
 // one are dealt again from their seeds, so the same seed gives the same cases after a restore too.
-function pickRetry(family, tag, attempt, first, level, seedOf) {
-  const tries = [measure(family, pickCase(family, tag, seedOf(level), level, first, level))];
+function pickRetry(family, tag, attempt, first, level, seedOf, { generateFirst = false } = {}) {
+  const start = generateFirst ? 0 : level;
+  const tries = [measure(family, pickCase(family, tag, seedOf(start), start, first, level, null, { generateFirst }))];
   const gap = (x) => Math.abs(x.size - tries[0].size);
-  for (let n = level + 1; n <= attempt; n += 1) {
+  for (let n = start + 1; n <= attempt; n += 1) {
     const drawn = [];
     for (let i = 0; i < DRAWS; i += 1) {
       const x = measure(family, pickCase(family, tag, (seedOf(n) + i * 1000003) >>> 0, n, first, level));
@@ -43,11 +44,13 @@ function pickRetry(family, tag, attempt, first, level, seedOf) {
 // `first` is the step's optional case id for attempt 0. `level` 1 asks for a harder case (amendment 4);
 // a finished station then starts at attempt 1. `seedOf` gives the seed of any attempt of this sitting:
 // with it, an attempt after the first is a retry that stays near the size of the first.
-export function pickCase(family, tag, seed, attempt, first, level = 0, seedOf = null) {
+// `generateFirst` generates from attempt 0 when an optional practice step has no named first case.
+export function pickCase(family, tag, seed, attempt, first, level = 0, seedOf = null, { generateFirst = false } = {}) {
   // A build step has no answer to count, and every case of it shows the same parts.
   const counted = family.meta?.view && family.meta.template !== 'build' && family.solve;
-  if (seedOf && attempt > level && counted) return pickRetry(family, tag, attempt, first, level, seedOf);
-  if (attempt > 0) {
+  const start = generateFirst ? 0 : level;
+  if (seedOf && attempt > start && counted) return pickRetry(family, tag, attempt, first, level, seedOf, { generateFirst });
+  if (attempt > 0 || generateFirst) {
     for (let i = 0; i < 200; i += 1) {
       const c = family.generate((seed + i) >>> 0, tag, level);
       if (c.tag === tag) return c;

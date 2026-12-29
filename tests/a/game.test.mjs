@@ -149,3 +149,79 @@ test('the network card follows the last line-complete card, once', async () => {
     assert.equal(game.state.screen, 'line');
   }
 });
+
+test('optional practices do not gate progress, preserve legacy saves, and generate from attempt 0 at current difficulty', async () => {
+  const calls = [];
+  const save = createStore();
+  save.scratch(true);
+  const game = createGame({
+    save,
+    seed: 11,
+    content: {
+      curriculum: { lines: [{ id: 'L01', stations: [{ id: 'L01-S01', title: 'DNS' }, { id: 'L01-S02', title: 'Layers' }] }] },
+      stations: {
+        'L01-S01': [
+          { family: 'dns-lookup', tag: 'dns-lookup', required: true },
+          { family: 'dns-lookup', tag: 'dns-lookup', required: false },
+          { family: 'dns-lookup', tag: 'dns-lookup', required: false },
+          { family: 'dns-lookup', tag: 'dns-lookup', required: false },
+        ],
+        'L01-S02': [{ family: 'layers', tag: 't', required: true }],
+      },
+      station: async () => ({
+        steps: [
+          { first: 'cold' },
+          { first: 'fresh' },
+          { first: 'expired' },
+          {},
+        ],
+      }),
+      family: async () => ({
+        cases: [
+          { id: 'cold', tag: 'dns-lookup' },
+          { id: 'fresh', tag: 'dns-lookup' },
+          { id: 'expired', tag: 'dns-lookup' },
+        ],
+        generate: (s, tag, level) => {
+          calls.push(level);
+          return { id: `gen-${level}-${s}`, tag };
+        },
+      }),
+    },
+  });
+
+  // First visit: level 0 throughout.
+  await toPlay(game);
+  assert.equal(game.state.case.id, 'cold');
+  game.act('submit', { ok: true });
+  assert.deepEqual(game.legal().map((a) => a.id), ['next', 'practice', 'back', 'open:map']);
+  await game.act('practice');
+  assert.equal(game.state.case.id, 'fresh');
+  game.act('submit', { ok: true });
+  await game.act('practice');
+  assert.equal(game.state.case.id, 'expired');
+  game.act('submit', { ok: true });
+  await game.act('practice');
+  assert.match(game.state.case.id, /^gen-0-/);
+  assert.deepEqual(calls, [0]);
+
+  // Revisit of legacy completed station (`L01-S01#0` only): level 1 on optional retries and final practice from attempt 0.
+  calls.length = 0;
+  save.write(() => ({ seen: ['L01-S01'], done: ['L01-S01#0'], best: {} }));
+  game.act('station:L01-S01');
+  await game.act('start');
+  assert.match(game.state.case.id, /^gen-1-/);
+  game.act('submit', { ok: true });
+  await game.act('practice');
+  assert.equal(game.state.case.id, 'fresh');
+  game.act('submit', { ok: false });
+  await game.act('retry');
+  assert.match(game.state.case.id, /^gen-1-/);
+  game.act('submit', { ok: true });
+  await game.act('practice');
+  assert.equal(game.state.case.id, 'expired');
+  game.act('submit', { ok: true });
+  await game.act('practice');
+  assert.match(game.state.case.id, /^gen-1-/);
+  assert.deepEqual(calls, [1, 1, 1]);
+});

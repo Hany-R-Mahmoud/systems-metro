@@ -4,7 +4,8 @@
   "points": [
    "DNS turns a name like example.com into an address. A resolver finds it for your device.",
    "With nothing cached, it asks a root server, a .com server, then the domain's own.",
-   "It keeps what it learns until its time to live (TTL) ends, and starts from the closest server it still knows.",
+   "A cached address saves the whole search. A name server (NS) record tells the resolver where to ask next.",
+   "Use a record only while its age is below its time to live (TTL). Start at the closest server still known.",
    "Root and .com servers only point onward. The domain's own server holds the address.",
    "The resolver does the legwork and returns the final answer. Then your device can connect."
   ],
@@ -69,7 +70,25 @@
   {
    "family": "dns-lookup",
    "tag": "dns-lookup",
+   "first": "dns-nothing-cached",
    "required": true
+  },
+  {
+   "family": "dns-lookup",
+   "tag": "dns-lookup",
+   "first": "dns-address-fresh",
+   "required": false
+  },
+  {
+   "family": "dns-lookup",
+   "tag": "dns-lookup",
+   "first": "dns-tempting-root",
+   "required": false
+  },
+  {
+   "family": "dns-lookup",
+   "tag": "dns-lookup",
+   "required": false
   }
  ]
 }

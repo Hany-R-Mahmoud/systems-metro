@@ -51,7 +51,7 @@ export function lineBand(className, line) {
   return band;
 }
 
-export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, art = [], stand, picture, drawDiagram, onStart }) {
+export function mountCard(el, { t, line, station, card, rules = [], sources = [], done, warmups = [], art = [], stand, picture, drawDiagram, onStart }) {
   const root = make('section', 'sm-card');
   lineColours(root, line);
   const head = make('header', 'sm-card-head');
@@ -120,7 +120,19 @@ export function mountCard(el, { t, line, station, card, rules = [], sources = []
   dialog.addEventListener('close', () => open.focus());
   const start = button('sm-card-btn sm-card-start', 'start', t('card.start', 'Start'), onStart);
   actions.append(open, start);
-  root.append(body, actions, dialog);
+  let review = null;
+  if (warmups.length) {
+    review = make('nav', 'sm-card-warmups');
+    review.setAttribute('aria-label', t('card.warmups', 'Optional review'));
+    review.append(make('span', 'sm-card-warmups-label', t('card.warmupsLabel', 'Optional review:')));
+    for (const ref of warmups) {
+      const link = make('a', 'sm-card-link', ref.title);
+      link.href = `#/${ref.id}`;
+      link.dataset.gaAction = `station:${ref.id}`;
+      review.append(link);
+    }
+  }
+  root.append(body, ...(review ? [review] : []), actions, dialog);
 
   // On a short phone the row of pictures is hidden (card.css), so the station's own picture moves into the line's sign,
   // and More sits between Sources and Start so that it takes no row from the text.
