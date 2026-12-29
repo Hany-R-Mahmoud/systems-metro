@@ -1,5 +1,5 @@
-// Cuts the app icons and the share image from the owner's files in assets/owner/. Run by hand when they change.
-// Needs macOS `sips` and `agent-browser`.   node systems-metro/tools/make-images.mjs
+// Cuts the app icons from the conductor mascot sprite and the share image from assets/owner/social.png. Run by hand when they change.
+// Needs `ffmpeg`, macOS `sips` and `agent-browser`.   node systems-metro/tools/make-images.mjs
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,11 +10,24 @@ const path = (rel) => fileURLToPath(new URL(rel, import.meta.url));
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'ignore', 'inherit'], timeout: 60000 });
 const report = (file) => console.log(`${file.slice(path('../').length)}: ${statSync(file).size} bytes`);
 
-// The subject of icon.png already sits inside the maskable safe circle (radius 40 percent), so it needs no padding.
+// Center cell of the 3x3 conductor-directions sprite (360x360 at 360,360), tightly cropped to 200x276 with 3px margin.
+// Maskable keeps the full mascot inside the 80% safe circle on solid #F7F5EF.
+const mascot = path('../game/mascots/conductor-directions.webp');
 mkdirSync(path('../game/icons/'), { recursive: true });
-for (const [name, size] of [['icon-192', 192], ['icon-512', 512], ['icon-maskable-512', 512], ['apple-touch-icon', 180]]) {
+for (const [name, size, height] of [
+  ['icon-192', 192, 160],
+  ['icon-512', 512, 420],
+  ['icon-maskable-512', 512, 344],
+  ['apple-touch-icon', 180, 150],
+]) {
   const out = path(`../game/icons/${name}.png`);
-  run('sips', ['-z', `${size}`, `${size}`, path('../../assets/owner/icon.png'), '--out', out]);
+  run('ffmpeg', [
+    '-y', '-v', 'error',
+    '-f', 'lavfi', '-i', `color=c=#F7F5EF:s=${size}x${size}:d=1`,
+    '-i', mascot,
+    '-filter_complex', `[1:v]crop=200:276:438:390,scale=-1:${height}:flags=lanczos[m];[0:v][m]overlay=(W-w)/2:(H-h)/2:format=auto,format=rgb24`,
+    '-frames:v', '1', out,
+  ]);
   report(out);
 }
 
