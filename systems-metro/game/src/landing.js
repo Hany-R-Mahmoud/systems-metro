@@ -201,9 +201,43 @@ const captions = {
   result: 'Run the board to see which targets you met and why.',
 };
 const steps = root.querySelectorAll('.steps button');
+const shot = find('.shot');
+const shotImage = shot.querySelector('img');
+const shotStatus = find('.shot-status');
+const shotRetry = find('.shot-retry');
+function previewAvailable(available) {
+  shot.hidden = !available;
+  shotStatus.hidden = available;
+  shotRetry.hidden = available;
+  if (!available) shotStatus.textContent = 'Preview unavailable. Open it online to save it; once the game download is complete, the station itself is playable offline.';
+}
+shotImage.addEventListener('load', () => previewAvailable(true));
+shotImage.addEventListener('error', () => previewAvailable(false));
+if (shotImage.complete && !shotImage.naturalWidth) previewAvailable(false);
+function openPreview(step, retry = false) {
+  const url = `previews/${step.value}.webp`;
+  shot.hidden = true;
+  shotStatus.hidden = false;
+  shotRetry.hidden = true;
+  shotStatus.textContent = 'Loading preview…';
+  shot.href = url;
+  shotImage.alt = `Enlarge the ${step.textContent} screen`;
+  shotImage.loading = 'eager';
+  // A different selection or a returning connection retries a missing preview.
+  // The worker's later cache keys ignore the query string.
+  shotImage.src = retry ? `${url}?retry=${Date.now()}` : url;
+}
 for (const step of steps) step.onclick = () => {
+  if (step.ariaPressed === 'true' && shotStatus.hidden) return;
   for (const other of steps) other.ariaPressed = String(step === other);
-  find('.shot').href = find('.shot img').src = `previews/${step.value}.webp`;
-  find('.shot img').alt = `Enlarge the ${step.textContent} screen`;
+  openPreview(step, !shotStatus.hidden);
   find('.inside [aria-live]').textContent = captions[step.value];
 };
+function retryPreview() {
+  const active = [...steps].find(step => step.ariaPressed === 'true');
+  if (active) openPreview(active, true);
+}
+shotRetry.addEventListener('click', retryPreview);
+window.addEventListener('online', () => {
+  if (!shotRetry.hidden) retryPreview();
+});

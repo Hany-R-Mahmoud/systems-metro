@@ -191,3 +191,39 @@ test('an update keeps unchanged pictures, fetches changed ones again and drops u
   await next.fire('message', { data: { type: 'line', id: 'L04' } });
   assert.deepEqual(next.log.fetched, [url(LINE[0])]);
 });
+
+test('landing previews are saved when opened; unreferenced build/font files do not block first install', async (t) => {
+  const previews = ['previews/sign.webp', 'previews/build.webp', 'previews/result.webp'];
+  const unused = ['fonts/inter.woff2', 'assets/manifest.json', 'src/package.json'];
+  const core = ['index.html', 'fonts/dm-sans.woff2', 'content/lines/L01/L01-S01.json',
+    'content/families/dns/cases.json', 'content/families/dns/family.json', 'content/families/dns/solve.js'];
+  const sw = worker(t, { files: [...core, ...previews, ...unused], fail: previews[1] });
+  await sw.fire('install');
+  assert.equal(sw.stores.get(sw.name).size, core.length);
+  assert.deepEqual(Object.keys(sw.later).sort(), previews.slice().sort());
+  for (const path of unused) assert.ok(!sw.stores.get(sw.name).has(url(path)));
+  sw.log.offline = true;
+  assert.equal((await sw.get(url(previews[0]))).status, 204, 'not downloaded: explicit empty result');
+  assert.equal((await sw.get(url(core[2]))).from, 'cache', 'station still available');
+  sw.log.offline = false;
+  assert.equal((await sw.get(url(previews[0]))).ok, true);
+  assert.equal((await sw.get(url(previews[1]))).ok, false, 'a failed preview was not cached');
+  sw.log.offline = true;
+  assert.equal((await sw.get(`${url(previews[0])}?retry=1`)).from, 'network', 'saved preview body reused by canonical key');
+  assert.equal((await sw.get(url(previews[1]))).status, 204);
+});
+
+test('generated precache preserves every station, family and rule/source data file', (t) => {
+  const root = new URL('../../systems-metro/game/', import.meta.url);
+  const index = JSON.parse(readFileSync(new URL('content/index.json', root), 'utf8'));
+  const built = readFileSync(new URL('sw.js', root), 'utf8');
+  const saved = new Set(JSON.parse(built.match(/const FILES = (\[[\s\S]*?\]);/)[1]));
+  assert.equal(Object.keys(index.stations).length, 120);
+  assert.equal(Object.keys(index.families).length, 196);
+  for (const id of Object.keys(index.stations)) assert.ok(saved.has(`content/lines/${id.split('-')[0]}/${id}.json`), id);
+  for (const family of Object.keys(index.families)) {
+    for (const file of ['cases.json', 'family.json', 'solve.js']) assert.ok(saved.has(`content/families/${family}/${file}`), `${family}/${file}`);
+  }
+  for (const path of [...Object.values(index.rules), ...Object.values(index.sources)]) assert.ok(saved.has(`content/${path}`), path);
+  for (const file of ['content/index.json', 'src/entry.js', 'src/sim/model.js', 'content/families/_model/model.js', 'fonts/dm-sans.woff2', 'fonts/atkinson-hyperlegible-next-latin-600.woff2']) assert.ok(saved.has(file), file);
+});

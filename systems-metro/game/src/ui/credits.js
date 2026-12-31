@@ -3,7 +3,8 @@ import { h } from './progress.js';
 import { picture } from './frame.js';
 
 const LICENCES = [
-  ['credits.font', 'Fonts', 'Atkinson Hyperlegible Next, by the Braille Institute of America. SIL Open Font License 1.1.'],
+  ['credits.font', 'Game font', 'Atkinson Hyperlegible Next, by the Braille Institute of America. SIL Open Font License 1.1.'],
+  ['credits.fontDM', 'Landing font', 'DM Sans, by the DM Sans Project Authors. SIL Open Font License 1.1.'],
   ['credits.engine', 'Engine code', "Reused from an earlier game by this game's owner. MIT licence."],
   ['credits.tool', 'Game-Anything', 'MIT licence.'],
 ];
@@ -19,7 +20,18 @@ export function groupSources(list) {
     const title = cut < 0 ? source.summary || publisher : publisher.slice(cut + 2);
     const url = typeof source.url === 'string' && source.url.startsWith('https://') ? source.url : null;
     if (!groups.has(name)) groups.set(name, new Map());
-    groups.get(name).set(`${title}|${url}`, { title, url });
+    const items = groups.get(name);
+    // A repeated title can refer to a different document. Merge only the same
+    // publisher, title and URL; retain every source note and rule scope.
+    const key = JSON.stringify([title, url]);
+    if (!items.has(key)) items.set(key, { title, url });
+    const item = items.get(key);
+    if (typeof source.summary === 'string' && source.summary && source.summary !== title) {
+      item.notes = [...new Set([...(item.notes ?? []), source.summary])];
+    }
+    if (typeof source.scope === 'string' && source.scope) {
+      item.scopes = [...new Set([...(item.scopes ?? []), source.scope])];
+    }
   }
   const by = (a, b) => a.localeCompare(b, 'en');
   return [...groups].sort(([a], [b]) => by(a, b)).map(([name, items]) => ({
@@ -44,14 +56,17 @@ export function mountCredits(el, { t, sources, licences }) {
       h('p', { class: 'sm-credits-statement' }, t('credits.original',
         'All text, diagrams and challenges in this game are original work. Facts are drawn from the sources listed at each station.')),
       h('h2', {}, t('card.sources', 'Sources')),
+      h('p', {}, t('credits.sourceNotes', 'Source notes and rule scope distinguish documents with similar titles. See Sources on a station for its context.')),
       list,
       h('h2', {}, t('credits.licences', 'Licences')),
       h('dl', { class: 'sm-credits-licences' },
         ...rows.map((row) => h('div', {}, h('dt', {}, row.name), h('dd', {}, row.text))))));
 
-  const item = ({ title, url }) => h('li', {}, url
+  const item = ({ title, url, notes, scopes }) => h('li', {}, url
     ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', 'data-ga-action': 'source' }, title)
-    : h('span', {}, title));
+    : h('span', {}, title),
+    ...(notes ?? []).map(note => h('small', { class: 'sm-credit-note' }, note)),
+    ...(scopes?.length ? [h('small', { class: 'sm-credit-note' }, `${t('credits.scope', 'Rule scope')}: ${scopes.join('; ')}`)] : []));
 
   function failed() {
     // The promise is already spent, so trying again means loading the page again; the hash keeps the screen.

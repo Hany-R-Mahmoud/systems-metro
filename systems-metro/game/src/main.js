@@ -31,8 +31,10 @@ function licences() {
     }, t('credits.full', 'Full text'))),
   });
   return [
-    row('credits.font', 'Fonts', 'Atkinson Hyperlegible Next, by the Braille Institute of America. SIL Open Font License 1.1.',
+    row('credits.font', 'Game font', 'Atkinson Hyperlegible Next, by the Braille Institute of America. SIL Open Font License 1.1.',
       '../fonts/OFL-atkinson-hyperlegible-next.txt'),
+    row('credits.fontDM', 'Landing font', 'DM Sans, by the DM Sans Project Authors. SIL Open Font License 1.1.',
+      '../fonts/OFL-dm-sans.txt'),
     row('credits.engine', 'Engine code', "Reused from an earlier game by this game's owner. MIT licence.", 'engine-MIT.txt'),
     row('credits.tool', 'Game-Anything', 'MIT licence.', 'game-anything-MIT.txt'),
   ];

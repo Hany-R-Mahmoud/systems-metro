@@ -17,7 +17,7 @@ Instead of adapting a single book or course, the curriculum brings together dive
 | Learning stages | 6 (Foundations → Final projects) |
 | Play modes | 3 (Journey, Workshop, Under Load) |
 | Final build projects | 8 (URL shortener, rate limiter, news feed, chat, notification service, file storage, search autocomplete, video delivery) |
-| Offline support | Installable PWA (works offline after first load) |
+| Offline support | Installable PWA (plays offline after the game download completes) |
 | Price | Free, no account, no ads |
 
 ### Six learning stages
@@ -65,7 +65,7 @@ The browser version uses static HTML, CSS, and JavaScript. It runs without an in
 
 ## Install it on your phone
 
-Systems Metro is an installable Progressive Web App (PWA) with the metro conductor mascot as its app icon. After the first visit, the service worker caches the game for offline play.
+Systems Metro is an installable Progressive Web App (PWA) with the metro conductor mascot as its app icon. Open the game online (Start learning or any station), and keep it open until the offline download completes. Check **How to play** for the offline-ready status. The complete station and challenge content is then available offline; some station pictures and landing screenshots are saved only when opened online. If a preview is unavailable offline, open the station itself or revisit the preview online. If the download does not complete, reload the game while connected.
 
 - **Android (Chrome):** Open the site, tap **Install**, or use the menu → **Install app**.
 - **iPhone and iPad (Safari):** Tap **Share** → **Add to Home Screen**.

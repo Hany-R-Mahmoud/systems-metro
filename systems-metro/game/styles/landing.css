@@ -140,7 +140,9 @@
   & details a + a:hover { color: var(--blue); text-decoration: underline; }
   & details a + a::before { content: ''; position: absolute; left: -39px; width: 14px; height: 14px; background: white; border: 2px solid var(--ink); border-radius: 50%; }
   & details a + a:hover::before, & details a + a:focus-visible::before { background: var(--route); }
-  & .shot { cursor: zoom-in; }
+  & .shot-preview { min-width: 0; }
+  & .shot { cursor: zoom-in; width: 100%; }
+  & .shot-status { padding: 16px; border: var(--rule); }
   & .shot img { width: 100%; height: auto; }
   & .progress { background: var(--paper); }
   & .progress p { max-width: 40em; margin-bottom: 0; }
