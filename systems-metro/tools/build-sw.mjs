@@ -7,13 +7,17 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const TEMPLATE = fileURLToPath(new URL('./sw.template.js', import.meta.url));
-// Saved when their line is opened or when shown, so the install stays small. line-end.webp itself is saved at install.
-const LATER = /^art\/(station-|line-banner-|line-end-\d\d\.)/;
+// Save line artwork and landing-only screenshots when opened/shown, not on game install.
+// Keep every station, family, solver, rule and game UI asset in the mandatory cache.
+const LATER = /^(?:art\/(station-|line-banner-|line-end-\d\d\.)|previews\/(?:sign|build|result)\.webp$)/;
+// These shipped files are not read by the browser game (or its landing page).
+const NON_RUNTIME = ['fonts/inter.woff2', 'assets/manifest.json', 'src/package.json'];
 
 // Sorted paths under root. Left out: dot files, `_` names (but `_` folders under content/families stay), sw.js, the output,
 // share.jpg (only link previews fetch it).
 export function listFiles(root, out = join(root, 'sw.js')) {
-  const skip = new Set([resolve(root, 'sw.js'), resolve(out), resolve(root, 'share.jpg')]);
+  const skip = new Set([resolve(root, 'sw.js'), resolve(out), resolve(root, 'share.jpg'),
+    ...NON_RUNTIME.map((path) => resolve(root, path))]);
   const files = [];
   const walk = (dir) => {
     for (const name of readdirSync(join(root, dir))) {

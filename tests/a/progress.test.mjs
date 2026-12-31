@@ -38,3 +38,15 @@ test('groups sources by publisher and links https only', () => {
     { name: 'Zed', items: [{ title: 'First', url: 'https://example.com/1' }, { title: 'Second', url: null }] },
   ]);
 });
+
+test('credits preserve distinct URLs for repeated titles and all source notes/scopes for an identical row', () => {
+  const [group] = groupSources([
+    { publisher: 'Docs, Networking', url: 'https://example.com/a', summary: 'Route selection', scope: 'K101' },
+    { publisher: 'Docs, Networking', url: 'https://example.com/a', summary: 'Health probes', scope: 'K201' },
+    { publisher: 'Docs, Networking', url: 'https://example.com/b', summary: 'TLS termination', scope: 'K301' },
+  ]);
+  assert.deepEqual(group.items, [
+    { title: 'Networking', url: 'https://example.com/a', notes: ['Route selection', 'Health probes'], scopes: ['K101', 'K201'] },
+    { title: 'Networking', url: 'https://example.com/b', notes: ['TLS termination'], scopes: ['K301'] },
+  ]);
+});

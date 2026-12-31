@@ -136,12 +136,13 @@
 .sm-credits-sources { padding-bottom: var(--gap-5); }
 .sm-credits-group { padding-top: var(--gap-4); }
 .sm-credits-group ul { padding: var(--gap-1) 0 0; list-style: none; }
-.sm-credits-group li > * {
+.sm-credits-group li > :is(a, span) {
   display: flex;
   align-items: center;
   min-height: var(--touch);
   color: var(--ink);
 }
+.sm-credit-note { display: block; overflow-wrap: anywhere; margin: 0 0 var(--gap-1); }
 .sm-credits-group li + li { margin-top: var(--gap-2); }
 .sm-credits-group a { text-decoration: underline; text-underline-offset: 3px; }
 .sm-credits-button { margin-top: var(--gap-3); }

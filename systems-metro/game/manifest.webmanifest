@@ -1,6 +1,8 @@
 {
   "name": "Systems Metro",
   "short_name": "Systems Metro",
+  "lang": "en",
+  "description": "Learn system design station by station through a metro map of 120 interactive challenges.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

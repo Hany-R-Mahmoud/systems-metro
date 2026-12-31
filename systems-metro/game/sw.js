@@ -1,5 +1,5 @@
 // Template of game/sw.js. tools/build-sw.mjs fills the placeholders; never edit the generated file.
-const VERSION = '5222a3a5b11e11bd';
+const VERSION = 'bd74705e53d702bb';
 const FILES = [
  "art/cast-conductor.webp",
  "art/conductor-cheer.webp",
@@ -33,7 +33,6 @@ const FILES = [
  "art/play-workshop.webp",
  "art/rush-hour.webp",
  "art/title.webp",
- "assets/manifest.json",
  "content/families/_model/model.js",
  "content/families/access-verdict/cases.json",
  "content/families/access-verdict/family.json",
@@ -763,7 +762,6 @@ const FILES = [
  "fonts/OFL-inter.txt",
  "fonts/atkinson-hyperlegible-next-latin-600.woff2",
  "fonts/dm-sans.woff2",
- "fonts/inter.woff2",
  "i18n/en.json",
  "icons/apple-touch-icon.png",
  "icons/icon-192.png",
@@ -775,9 +773,6 @@ const FILES = [
  "manifest.webmanifest",
  "mascots/conductor-directions.webp",
  "mascots/conductor-reactions.webp",
- "previews/build.webp",
- "previews/result.webp",
- "previews/sign.webp",
  "src/board/board.css",
  "src/board/board.js",
  "src/board/layout.js",
@@ -792,7 +787,6 @@ const FILES = [
  "src/icons/pieces.js",
  "src/landing.js",
  "src/main.js",
- "src/package.json",
  "src/play/answer.js",
  "src/play/bind.js",
  "src/play/build/build.css",
@@ -998,7 +992,10 @@ const LATER = {
  "art/station-L13-S05.webp": "350fe8a0e163",
  "art/station-L13-S06.webp": "241b0d4593b2",
  "art/station-L13-S07.webp": "0a68c4758f53",
- "art/station-L13-S08.webp": "0142b7b658ee"
+ "art/station-L13-S08.webp": "0142b7b658ee",
+ "previews/build.webp": "7d8792c07a76",
+ "previews/result.webp": "bff1636ed5c8",
+ "previews/sign.webp": "ff9e8acb76ff"
 };
 
 const scope = self.registration.scope;

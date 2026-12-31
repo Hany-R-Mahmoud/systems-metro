@@ -20,12 +20,30 @@ export function mountHowto(el, { t, fromMenu, onDone }) {
         t('howto.run.text', 'Set your answer on the board and press Run when you are ready.')),
       panel(3, t('howto.watch.title', 'Watch it play back'),
         t('howto.watch.text', 'The board shows what your call does and whether it holds.'))),
+    h('div', { class: 'sm-howto-notes' },
+      h('p', {}, t('howto.complete', 'Pass all required steps to complete a station; optional practice is extra. Complete every station on a line to finish it, and every line to finish the network.')),
+      h('p', {}, t('howto.save', 'Progress is saved on this browser when storage is available. Open Progress to export a code for a backup or import it on another device. No account or automatic sync.')),
+      h('p', { role: 'status', class: 'sm-howto-offline' })),
     button('next', t('howto.go', 'Got it'), onDone, 'sm-ui-btn sm-ui-primary'));
   // Opened by the title's Start (not the menu): the heading answers that press, the button is the next one.
   if (!fromMenu) {
     root.querySelector('h1').dataset.gaConfirmed = 'open:map';
     root.querySelector('[data-ga-action="next"]').dataset.gaPrompt = 'next';
   }
+  const offlineStatus = root.querySelector('.sm-howto-offline');
+  const sw = globalThis.navigator?.serviceWorker;
+  function showOffline() {
+    offlineStatus.textContent = sw?.controller
+      ? t('howto.offlineReady', 'Game ready offline. Some station pictures and landing previews are saved only when opened online.')
+      : sw
+        ? t('howto.offlineWaiting', 'Open the game online and wait for the offline download. If it does not finish, reload online to retry.')
+        : t('howto.offlineUnsupported', 'Offline download is not available in this browser.');
+  }
+  showOffline();
+  sw?.addEventListener('controllerchange', showOffline);
   el.append(root);
-  return { destroy: () => root.remove() };
+  return { destroy() {
+    sw?.removeEventListener('controllerchange', showOffline);
+    root.remove();
+  } };
 }

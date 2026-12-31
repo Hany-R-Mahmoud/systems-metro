@@ -178,6 +178,9 @@
 .sm-howto-panel .sm-pic { width: 128px; height: 96px; }
 .sm-howto-panel h2 { margin: 0 0 var(--gap-1); font: 600 var(--fs-md) / 1.2 var(--font-sign); }
 .sm-howto-panel p { margin: 0; }
+.sm-howto-notes { width: 100%; max-width: 1080px; }
+.sm-howto-notes p { margin: 0 0 var(--gap-2); }
+.sm-howto-offline { font-weight: 600; }
 .sm-howto > .sm-ui-btn { min-width: 200px; }
 @media (min-width: 800px) {
   .sm-howto { gap: var(--gap-5); }
